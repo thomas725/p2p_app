@@ -254,7 +254,10 @@ Flutter through the `getNetworkDetails` FRB/JSON method (Settings polls it every
 DHT presence is real, not inferred: the node publishes a
 `/p2p-chat/peer/<peer_id>` record (value `{peerId, addresses, public}`) after
 it has routing peers and reachable addresses, rate-limited to one attempt per
-60 s; `PutRecord`'s result drives the "announced" status.
+60 s; `PutRecord`'s result drives the "announced" status. That custom key is not
+accepted by the public IPFS DHT's record validators; public
+`PeerId` → address resolution will use Kademlia peer routing instead, as
+described in [`peer_discovery_by_id.md`](peer_discovery_by_id.md).
 
 NAT'd nodes get relayed reachability. `P2P_RELAY` (comma-separated relay
 multiaddrs, each carrying `/p2p/<relay-peer-id>`) makes the swarm handler

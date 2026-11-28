@@ -1,0 +1,153 @@
+# Peer discovery by public ID (design)
+
+Status: **planned** — 2026-11-29. Tracked in [`backlog.md`](backlog.md).
+
+## Goal
+
+Let a user add a remote, non-LAN peer from a public identifier instead of a
+full dial string. The identifier starts as the peer's libp2p `PeerId`; account
+`user_id` support is a later step (see [Identity mapping](#identity-mapping)).
+The remote side must explicitly accept the relationship; no contact is persisted
+before that decision.
+
+## Why the current dial surfaces are not enough
+
+Every existing connect path needs a location:
+
+- TUI `d`, Flutter Settings, and `api::dialPeer` require a full multiaddr.
+- mDNS only works on the LAN.
+- Bootstrap/relay entries in [`network_config.rs`](../src/network_config.rs) are
+  validated as multiaddrs; relays must end in `/p2p/<peer-id>`.
+- Identify learns addresses only **after** a connection exists.
+- Device binding ([`identity.rs`](../src/identity.rs)) signs a claim about a
+  peer that is already reachable; `user_id` is public-key-derived but is not a
+  routable address.
+
+So a `PeerId` alone needs a resolution step: `PeerId → reachable addresses`.
+
+## Decision: public DHT peer routing, no private DHT network
+
+Hosting our own bootstrap/DHT swarm is not feasible right now. We will use the
+public IPFS/Amino DHT instead.
+
+The public DHT is **not** a general key/value store. Its value record validators
+accept only `/pk/<peer-id>` and `/ipns/...`; other prefixes are rejected. Our
+current announce in `swarm_handler::maybe_announce` writes a custom
+`/p2p-chat/peer/<peer-id>` JSON record, so that record cannot be relied on for
+public discovery. It stays useful for diagnostics and for any future private
+swarm, but the public path uses **peer routing**:
+
+1. `libp2p-kad`'s `get_closest_peers(peer_id)` performs the `FIND_NODE` walk.
+2. Successful results contain `PeerInfo { peer_id, addrs }`.
+3. We take the entry whose `peer_id` equals the requested ID, verify/filter the
+   addresses, and dial with the expected `/p2p/<target>` suffix.
+4. Relay circuit addresses are dialed as-is; AutoNAT/DCUtR may then upgrade to
+   a direct connection. The Noise handshake still proves we reached the right
+   identity.
+
+To be found, our node must keep its current addresses in the peerstores of the
+DHT servers closest to us. That means connecting periodically while opted in;
+it is not achieved by the custom value record.
+
+## Signed Identify peer records
+
+Enable Identify's signed peer record support unconditionally in
+[`behavior.rs`](../src/behavior.rs): the behaviour signs
+`{ peer_id, sequence, addresses }` with the local libp2p key and includes it in
+Identify. Recipients can verify that the addresses belong to the Peer ID rather
+than trusting unsigned `listenAddrs`.
+
+This is local protocol hardening, not a network mode:
+
+- no new daemon or dependency;
+- no connection to a third party;
+- no user prompt;
+- it signs only addresses already revealed in Identify.
+
+Caveat: `identify::Config::new_with_signed_peer_record` in the pinned libp2p
+emits the legacy Rust envelope. `libp2p-core` has `*_interop` constructors for
+the Go/JS standard, but Identify 0.48 does not expose them. Treat public-IPFS
+interop as best-effort: if servers ignore the record they fall back to the
+unsigned address list, and the Noise handshake remains the identity authority.
+
+## Public DHT opt-in
+
+Joining the public DHT is the privacy decision and must stay explicit. Default
+installs remain local/mDNS-only. Precedence (from `bootstrap_addrs`) stays:
+
+1. LAN-only mode wins outright — no public bootstrap, even if enabled.
+2. `P2P_BOOTSTRAP` wins when set, even when empty.
+3. Persisted bootstrap entries from `network_config.rs`.
+4. Public IPFS bootstrap nodes when public DHT is enabled.
+
+The new persisted choice is a tri-state in `app_settings`, following the
+existing `lan_only` accessor pattern in [`settings.rs`](../src/settings.rs):
+`unset`, `enabled`, `disabled`.
+
+### Frontend contract
+
+- First start with `unset` shows a prompt **before** the node starts:
+
+  > Public peer discovery lets friends find you by Peer ID through public
+  > IPFS bootstrap nodes. It connects to those nodes and shares your reachable
+  > addresses. You can keep the app local to your LAN instead.
+  >
+  > **Enable public discovery** / **Keep local only**
+
+- The answer is stored and the node starts with that choice.
+- Settings later offers the same toggle. The swarm is built once, so a change
+  applies on the **next node start**; offer an explicit restart action where it
+  is safe to interrupt active sessions.
+- Declining leaves mDNS, manual multiaddr dials, and configured relays working.
+- `p2p_chat_server` accepts `--public-dht` as a friendly alias for
+  `P2P_PUBLIC_DHT=1`. CLI/env remain overrides for headless and automated use.
+
+## Friend request and consent
+
+Discovery is not consent. Once a stream can be opened, a new app-level
+`request_response` lane carries a signed request containing the sender's peer
+ID, account ID when known, and a display label. The receiver sees an
+accept/decline prompt. Rust owns validation and persistence:
+
+- blocklist checks stay at the swarm boundary;
+- a decline creates no contact row;
+- acceptance writes the canonical contact/account binding;
+- retransmits of the same request are idempotent.
+
+This is analogous to device binding's intro/claim split, but it is for social
+contacts rather than device ownership.
+
+## Identity mapping
+
+The first version resolves a device `PeerId`. Account `user_id` support needs a
+signed mapping from account key to device peer IDs. Existing device-binding
+claims already prove that relationship; reuse them instead of trusting a
+claimed user ID. Defer account-ID resolution until the device-ID path works.
+
+## Implementation phases
+
+1. Enable signed Identify records; add the persisted tri-state, CLI/env
+   plumbing, first-run prompt, and Settings toggle.
+2. Add an internal `LookupPeer { peer_id }` command plus `QueryResult`
+   handling, address verification/filtering, and TUI/Flutter "add by ID" entry
+   points. No wire-format change to messages.
+3. Add the friend-request lane, Rust policy, accept/decline UI, and persistence.
+4. Add account-ID resolution with signed device mapping.
+
+## Non-goals
+
+- Hosting a private DHT/bootstrap swarm or rendezvous service.
+- Automatically accepting a discovered peer as a contact.
+- Making a `PeerId` itself into a routable address.
+- Database at-rest encryption (tracked separately).
+
+## Tests
+
+- Settings accessor and bootstrap-precedence tests for the tri-state and
+  LAN-only/cli/env overrides.
+- Identify construction test asserting signed peer records are enabled.
+- Pure selection tests for `PeerInfo` → dial address (expected `/p2p/<target>`
+  suffix, blocklist filtering, relay circuit preserved).
+- TUI and Flutter widget tests for the first-run prompt and next-start label.
+- Any new FRB/web binding needs a matching `src/web/methods.rs` arm and
+  dispatch test, per the repo rule.

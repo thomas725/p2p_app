@@ -315,6 +315,17 @@ The two-node blob-pull → apply test shipped with separate per-thread databases
 and blob stores; see
 [`archive/2026-11-24_two_node_share_blob_pull.md`](archive/2026-11-24_two_node_share_blob_pull.md).
 
+### Peer discovery by public ID — **planned**
+
+Add a remote friend flow that starts from a public `PeerId` instead of a full
+multiaddr. The decision is to use the public IPFS DHT's peer routing rather than
+host a private bootstrap swarm, with signed Identify records always enabled and
+public-DHT participation explicitly opted into before node start (first-run
+prompt, Settings toggle, CLI/env override). Resolution is followed by an
+app-level signed friend request so the remote side can accept or decline.
+See [`peer_discovery_by_id.md`](peer_discovery_by_id.md) for the design,
+precedence rules, and implementation phases.
+
 ### Public bootstrap nodes (US-050) — **shipped**
 
 All stages (Kademlia + Identify, NAT traversal, network details view, public
