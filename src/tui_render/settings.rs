@@ -1,9 +1,15 @@
-//! Settings-tab rendering (mirrors Flutter's `_Settings` screen).
+//! Info-tab rendering: the TUI's combined settings and status panel.
+//!
+//! The pane is split horizontally into live `Settings` values and the
+//! `Info` / stats that cannot be edited here (identity, node status, network
+//! details). Both frontends keep the same underlying data sources.
 
 use crate::tui_render_state::TuiRenderState;
 use num_traits::ToPrimitive;
 use ratatui::{
-    layout::Rect,
+    layout::{Constraint, Direction, Layout, Rect},
+    style::{Modifier, Style},
+    text::{Line as TextLine, Span},
     widgets::{Block, Borders, Paragraph},
 };
 use std::collections::HashSet;
@@ -12,15 +18,18 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 /// One visual Settings row and the peer it opens, if any.
 ///
-/// Rendering and mouse hit-testing both consume [`settings_visual_lines`], so a
-/// wrapped peer row stays clickable on every line it occupies. Rows without a
-/// `peer_id` are informational and ignore clicks.
+/// Rendering and mouse hit-testing both consume [`settings_pane_visual_lines`]
+/// at the same widths, so a wrapped peer row stays clickable on every line it
+/// occupies. Rows without a `peer_id` are informational and ignore clicks.
+/// Section headers are styled distinctly by the renderer.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SettingsLine {
     /// Exact text rendered on this visual row.
     pub text: String,
     /// Peer whose Peer Info this row opens.
     pub peer_id: Option<String>,
+    /// Whether this row is a section header (rendered in bold).
+    pub section: bool,
 }
 
 impl SettingsLine {
@@ -30,6 +39,17 @@ impl SettingsLine {
         Self {
             text: text.into(),
             peer_id: None,
+            section: false,
+        }
+    }
+
+    /// A bold section header.
+    #[must_use]
+    pub fn section(text: impl Into<String>) -> Self {
+        Self {
+            text: text.into(),
+            peer_id: None,
+            section: true,
         }
     }
 
@@ -39,6 +59,7 @@ impl SettingsLine {
         Self {
             text: text.into(),
             peer_id: Some(peer_id.into()),
+            section: false,
         }
     }
 }
@@ -94,8 +115,10 @@ fn push_word(
     current: &mut String,
     current_width: &mut usize,
     has_word: &mut bool,
-    peer_id: Option<&String>,
+    line: &SettingsLine,
 ) {
+    let peer_id = line.peer_id.as_ref();
+    let section = line.section;
     let word_width = word.width();
     let separator = usize::from(*has_word);
     if current_width
@@ -116,6 +139,7 @@ fn push_word(
         rows.push(SettingsLine {
             text: std::mem::take(current),
             peer_id: peer_id.cloned(),
+            section,
         });
         *current_width = 0;
         *has_word = false;
@@ -135,6 +159,7 @@ fn push_word(
                 rows.push(SettingsLine {
                     text: std::mem::take(current),
                     peer_id: peer_id.cloned(),
+                    section,
                 });
             }
             current.clear();
@@ -186,19 +211,21 @@ fn wrap_settings_line(line: SettingsLine, width: usize) -> Vec<SettingsLine> {
             &mut current,
             &mut current_width,
             &mut has_word,
-            line.peer_id.as_ref(),
+            &line,
         );
     }
     if has_word || !current.is_empty() {
         rows.push(SettingsLine {
             text: current,
             peer_id: line.peer_id.clone(),
+            section: line.section,
         });
     }
     if rows.is_empty() {
         rows.push(SettingsLine {
             text: String::new(),
             peer_id: line.peer_id,
+            section: line.section,
         });
     }
     rows
@@ -211,7 +238,7 @@ fn wrap_settings_line(line: SettingsLine, width: usize) -> Vec<SettingsLine> {
 /// highlighted entry. The node only reads the list at start, so the header
 /// says so.
 fn render_network_peers(lines: &mut Vec<SettingsLine>, state: &TuiRenderState) {
-    lines.push(SettingsLine::plain(format!(
+    lines.push(SettingsLine::section(format!(
         "Network peers ({}) — applies on next node start:",
         state.network_peers.len()
     )));
@@ -231,7 +258,7 @@ fn render_network_peers(lines: &mut Vec<SettingsLine>, state: &TuiRenderState) {
         }
     }
     lines.push(SettingsLine::plain(
-        "  b: add bootstrap | r: add relay | x: remove | Up/Down: select",
+        "  d: dial | b: bootstrap | r: relay | x: remove | Up/Down: select",
     ));
 }
 
@@ -251,7 +278,7 @@ fn last_connected_info(state: &TuiRenderState) -> Option<(String, String)> {
 
 /// Append the network-diagnostics block (interfaces, reachability, DHT/relay).
 fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::NetworkDetails) {
-    lines.push(SettingsLine::plain("Network details:"));
+    lines.push(SettingsLine::section("Network details:"));
     lines.push(SettingsLine::plain(format!(
         "  Reachability: {}",
         net.reachability
@@ -346,8 +373,8 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
     }
 }
 
-/// Logical Settings rows, before wrapping to the terminal width.
-fn settings_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
+/// Logical rows for the two panes, before wrapping to the terminal width.
+fn settings_panes_logical_lines(state: &TuiRenderState) -> (Vec<SettingsLine>, Vec<SettingsLine>) {
     let connected = state.peer_count;
     let node_status = if state.runtime.node_running {
         "Running"
@@ -355,21 +382,54 @@ fn settings_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
         "Stopped"
     };
 
-    let mut lines: Vec<SettingsLine> = Vec::new();
-    lines.push(SettingsLine::plain(format!(
-        "Nickname: {}  (press 'n' to edit)",
+    let mut settings: Vec<SettingsLine> = Vec::new();
+    settings.push(SettingsLine::section("Preferences (press the key)"));
+    settings.push(SettingsLine::plain(format!(
+        "Nickname: {}  (n to edit)",
         state.own_nickname
     )));
-    lines.push(SettingsLine::plain(format!(
+    let lan_only = crate::settings::lan_only();
+    settings.push(SettingsLine::plain(format!(
+        "LAN only: {}  (l to toggle; next node start)",
+        if lan_only { "yes" } else { "no" }
+    )));
+    settings.push(SettingsLine::plain(format!(
+        "Theme: {} / {}  (t dark/light, c accent)",
+        if state.palette.dark { "dark" } else { "light" },
+        state.palette.accent.as_str()
+    )));
+    let notification_settings = crate::notifications::settings();
+    settings.push(SettingsLine::plain(format!(
+        "Notification sound: {}  (s to toggle)",
+        if notification_settings.sound {
+            "yes"
+        } else {
+            "no"
+        }
+    )));
+    settings.push(SettingsLine::plain(format!(
+        "Desktop notifications: {}  (o to toggle)",
+        if notification_settings.desktop {
+            "yes"
+        } else {
+            "no"
+        }
+    )));
+    settings.push(SettingsLine::plain(""));
+    render_network_peers(&mut settings, state);
+
+    let mut info: Vec<SettingsLine> = Vec::new();
+    info.push(SettingsLine::section("Identity"));
+    info.push(SettingsLine::plain(format!(
         "Peer ID: {}",
         state.local_peer_id
     )));
     match &state.own_user_id {
-        Some(user_id) => lines.push(SettingsLine::plain(format!("User ID: {user_id}"))),
-        None => lines.push(SettingsLine::plain("User ID: —")),
+        Some(user_id) => info.push(SettingsLine::plain(format!("User ID: {user_id}"))),
+        None => info.push(SettingsLine::plain("User ID: —")),
     }
     if !state.own_user_devices.is_empty() {
-        lines.push(SettingsLine::plain(format!(
+        info.push(SettingsLine::plain(format!(
             "Bound devices: {}",
             state.own_user_devices.len()
         )));
@@ -377,52 +437,27 @@ fn settings_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
         devices.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.cmp(&b.1)));
         for (device_peer, bound_at) in devices {
             let display = crate::get_peer_display_name_or_short(&device_peer);
-            lines.push(SettingsLine::peer(
+            info.push(SettingsLine::peer(
                 format!("› {display} (bound {bound_at})"),
                 device_peer,
             ));
         }
     }
-    render_network_peers(&mut lines, state);
-    let lan_only = crate::settings::lan_only();
-    lines.push(SettingsLine::plain(format!(
-        "LAN only: {} (press 'l' to toggle; applies on next node start)",
-        if lan_only { "yes" } else { "no" }
-    )));
-    lines.push(SettingsLine::plain(format!(
-        "Theme: {} / {} (press 't' for dark/light, 'c' for accent color)",
-        if state.palette.dark { "dark" } else { "light" },
-        state.palette.accent.as_str()
-    )));
-    let notification_settings = crate::notifications::settings();
-    lines.push(SettingsLine::plain(format!(
-        "Notification sound: {} (press 's' to toggle)",
-        if notification_settings.sound {
-            "yes"
-        } else {
-            "no"
-        }
-    )));
-    lines.push(SettingsLine::plain(format!(
-        "Desktop notifications: {} (press 'o' to toggle)",
-        if notification_settings.desktop {
-            "yes"
-        } else {
-            "no"
-        }
-    )));
-    lines.push(SettingsLine::plain(format!("Database: {}", state.db_url)));
-    lines.push(SettingsLine::plain(format!("Platform: {}", state.platform)));
-    lines.push(SettingsLine::plain(format!("Node: {node_status}")));
-    lines.push(SettingsLine::plain(format!(
+    info.push(SettingsLine::plain(""));
+
+    info.push(SettingsLine::section("Status"));
+    info.push(SettingsLine::plain(format!("Database: {}", state.db_url)));
+    info.push(SettingsLine::plain(format!("Platform: {}", state.platform)));
+    info.push(SettingsLine::plain(format!("Node: {node_status}")));
+    info.push(SettingsLine::plain(format!(
         "Network name: {}",
         crate::CHAT_TOPIC
     )));
-    lines.push(SettingsLine::plain(format!(
+    info.push(SettingsLine::plain(format!(
         "Network size: {}",
         state.network_size
     )));
-    lines.push(SettingsLine::plain(format!("Connected peers: {connected}")));
+    info.push(SettingsLine::plain(format!("Connected peers: {connected}")));
     if state.connected_peer_ids.is_empty() {
         // Only ever show "currently connected" peers. When none are connected,
         // say when we last were (this session's record, else the most recently
@@ -430,40 +465,128 @@ fn settings_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
         match last_connected_info(state) {
             Some((peer_id, ts)) => {
                 let display = crate::get_peer_display_name_or_short(&peer_id);
-                lines.push(SettingsLine::plain(format!(
+                info.push(SettingsLine::plain(format!(
                     "  Last connected {ts} to peer {display}"
                 )));
             }
-            None => lines.push(SettingsLine::plain("  —")),
+            None => info.push(SettingsLine::plain("  —")),
         }
     } else {
         let connected_peers = sorted_settings_peer_ids(&state.connected_peer_ids);
         for peer_id in connected_peers {
             let display = crate::get_peer_display_name_or_short(&peer_id);
-            lines.push(SettingsLine::peer(format!("› {display}"), peer_id));
+            info.push(SettingsLine::peer(format!("› {display}"), peer_id));
         }
     }
-    render_network_details(&mut lines, &state.network);
-    lines
+    info.push(SettingsLine::plain(""));
+    render_network_details(&mut info, &state.network);
+    (settings, info)
 }
 
-/// Exact visual rows for the Settings pane at the given inner width.
+/// Horizontal split shared by the renderer and the mouse hit-tester.
+#[must_use]
+pub fn settings_pane_rects(area: Rect) -> (Rect, Rect) {
+    let chunks = Layout::default()
+        .direction(Direction::Horizontal)
+        .constraints([Constraint::Percentage(45), Constraint::Percentage(55)])
+        .split(area);
+    let default = Rect::default();
+    (
+        chunks.first().copied().unwrap_or(default),
+        chunks.get(1).copied().unwrap_or(default),
+    )
+}
+
+/// Wrapped rows for each pane at its own inner width.
+#[must_use]
+pub fn settings_pane_visual_lines(
+    state: &TuiRenderState,
+    settings_width: usize,
+    info_width: usize,
+) -> (Vec<SettingsLine>, Vec<SettingsLine>) {
+    let (settings, info) = settings_panes_logical_lines(state);
+    (
+        settings
+            .into_iter()
+            .flat_map(|line| wrap_settings_line(line, settings_width))
+            .collect(),
+        info.into_iter()
+            .flat_map(|line| wrap_settings_line(line, info_width))
+            .collect(),
+    )
+}
+
+/// Compatibility view: both panes wrapped at one width (used by the render
+/// integration tests and by helpers that do not care about the split).
 #[must_use]
 pub fn settings_visual_lines(state: &TuiRenderState, width: usize) -> Vec<SettingsLine> {
-    settings_logical_lines(state)
-        .into_iter()
-        .flat_map(|line| wrap_settings_line(line, width))
-        .collect()
+    let (settings, info) = settings_pane_visual_lines(state, width, width);
+    settings.into_iter().chain(info).collect()
 }
 
-/// Render the Settings tab (mirrors the Flutter `_Settings` screen).
-pub fn render_settings_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
-    let width = usize::from(area.width.saturating_sub(2));
-    let text = settings_visual_lines(state, width)
+/// Resolve a click on the Info tab to a peer row, using the exact same
+/// horizontal split and wrapping as [`render_settings_content`].
+///
+/// `mouse_row`/`mouse_column` are absolute terminal coordinates; the content
+/// pane starts at row 1 with its border on that row, hence the `-2` row offset.
+#[must_use]
+pub fn settings_click_peer_target(
+    state: &TuiRenderState,
+    terminal_width: u16,
+    mouse_row: u16,
+    mouse_column: u16,
+) -> Option<String> {
+    let (settings_rect, info_rect) = settings_pane_rects(Rect::new(0, 1, terminal_width, 1));
+    let (settings_lines, info_lines) = settings_pane_visual_lines(
+        state,
+        usize::from(settings_rect.width.saturating_sub(2)),
+        usize::from(info_rect.width.saturating_sub(2)),
+    );
+    let lines = if mouse_column >= info_rect.x {
+        info_lines
+    } else {
+        settings_lines
+    };
+    lines
+        .get(usize::from(mouse_row).saturating_sub(2))
+        .and_then(|line| line.peer_id.clone())
+}
+
+fn render_settings_pane(
+    f: &mut ratatui::Frame,
+    area: Rect,
+    title: &str,
+    lines: Vec<SettingsLine>,
+    accent: ratatui::style::Color,
+) {
+    let text = lines
         .into_iter()
-        .map(|line| line.text)
-        .collect::<Vec<_>>()
-        .join("\n");
-    let para = Paragraph::new(text).block(Block::default().title("Settings").borders(Borders::ALL));
-    f.render_widget(para, area);
+        .map(|line| {
+            let style = if line.section {
+                Style::default().add_modifier(Modifier::BOLD)
+            } else {
+                Style::default()
+            };
+            TextLine::from(Span::styled(line.text, style))
+        })
+        .collect::<Vec<_>>();
+    let block = Block::default()
+        .title(title)
+        .borders(Borders::ALL)
+        .border_style(Style::default().fg(accent));
+    f.render_widget(Paragraph::new(text).block(block), area);
+}
+
+/// Render the Info tab as two panes: editable settings on the left, identity
+/// and network status on the right.
+pub fn render_settings_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
+    let (settings_area, info_area) = settings_pane_rects(area);
+    let (settings_lines, info_lines) = settings_pane_visual_lines(
+        state,
+        usize::from(settings_area.width.saturating_sub(2)),
+        usize::from(info_area.width.saturating_sub(2)),
+    );
+    let accent = state.palette.accent();
+    render_settings_pane(f, settings_area, "Settings", settings_lines, accent);
+    render_settings_pane(f, info_area, "Info", info_lines, accent);
 }

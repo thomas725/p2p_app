@@ -427,23 +427,24 @@ fn handle_message_click(
     }
 }
 
-/// Open the Peer Info tab for a clickable Settings row.
+/// Open the Peer Info tab for a clickable row on the combined Info tab.
 ///
-/// Settings pre-wraps its rows in the library renderer, so hit-testing must use
-/// the exact same visual lines (and width) as `render_settings_content`.
-fn handle_settings_row_click(state: &mut AppState, mouse_row: u16) -> bool {
+/// The Info tab wraps its rows in two independently sized panes, so hit-testing
+/// must use the same split and width as `render_settings_content`.
+fn handle_settings_row_click(state: &mut AppState, mouse_row: u16, mouse_column: u16) -> bool {
     let render_state = super::render_loop::app_state_to_render_state(state);
-    let width = state.terminal_width.saturating_sub(2);
-    let line_index = usize::from(mouse_row).saturating_sub(2);
-    let Some(peer_id) = p2p_app::tui_render::settings_visual_lines(&render_state, width)
-        .get(line_index)
-        .and_then(|line| line.peer_id.clone())
-    else {
+    let Some(peer_id) = p2p_app::tui_render::settings_click_peer_target(
+        &render_state,
+        u16::try_from(state.terminal_width).unwrap_or(u16::MAX),
+        mouse_row,
+        mouse_column,
+    ) else {
         return false;
     };
+
     let idx = state.dynamic_tabs.add_peer_info_tab(peer_id.clone());
     state.switch_to_tab(idx);
-    p2plog_debug(format!("Opened Peer Info from Settings: {peer_id}"));
+    p2plog_debug(format!("Opened Peer Info from Info tab: {peer_id}"));
     true
 }
 
@@ -498,7 +499,7 @@ pub fn handle_mouse_left_click(
             return handle_share_row_click(state, mouse_row, mouse_column);
         }
         if is_settings_tab {
-            return handle_settings_row_click(state, mouse_row);
+            return handle_settings_row_click(state, mouse_row, mouse_column);
         }
         return handle_message_click(state, mouse_row, &tab_content);
     }

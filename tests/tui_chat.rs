@@ -267,7 +267,7 @@ mod tests {
         assert!(titles[3].contains("[X]"));
         assert!(titles[4].contains("[X]"));
         assert_eq!(titles[5], "Log");
-        assert_eq!(titles[6], "Settings");
+        assert_eq!(titles[6], "Info");
         assert_eq!(titles[7], "Shares");
     }
 
@@ -516,7 +516,7 @@ mod tests {
         assert_eq!(titles[1], "Contacts");
         assert_eq!(titles[2], "Groups");
         assert_eq!(titles[3], "Log");
-        assert_eq!(titles[4], "Settings");
+        assert_eq!(titles[4], "Info");
         assert_eq!(titles[5], "Shares");
     }
 }

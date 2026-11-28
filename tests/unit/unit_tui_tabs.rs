@@ -296,7 +296,7 @@ fn test_all_titles_with_dms() {
     let titles = tabs.all_titles();
     assert_eq!(
         titles,
-        vec!["Chat", "Contacts", "Groups", "Log", "Settings", "Shares"]
+        vec!["Chat", "Contacts", "Groups", "Log", "Info", "Shares"]
     );
     tabs.add_dm_tab(peer_id.to_string());
     let titles = tabs.all_titles();
@@ -308,7 +308,7 @@ fn test_all_titles_with_dms() {
         .unwrap_or_else(|_| crate::fmt::short_peer_id(peer_id));
     assert_eq!(titles[3], format!("{expected_label} [X]"));
     assert_eq!(titles[4], "Log");
-    assert_eq!(titles[5], "Settings");
+    assert_eq!(titles[5], "Info");
     assert_eq!(titles[6], "Shares");
 }
 
@@ -325,7 +325,7 @@ fn test_all_titles_with_group_chat() {
             "Groups",
             "Group: Rust Devs [X]",
             "Log",
-            "Settings",
+            "Info",
             "Shares"
         ]
     );

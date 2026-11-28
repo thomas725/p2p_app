@@ -405,7 +405,7 @@ mod tui_tests {
     fn dynamic_tabs_titles_without_dms() {
         assert_eq!(
             DynamicTabs::new().all_titles(),
-            vec!["Chat", "Contacts", "Groups", "Log", "Settings", "Shares"]
+            vec!["Chat", "Contacts", "Groups", "Log", "Info", "Shares"]
         );
     }
 

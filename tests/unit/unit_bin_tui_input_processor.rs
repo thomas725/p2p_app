@@ -348,7 +348,7 @@ async fn test_mouse_wheel_moves_settings_selection_through_real_dispatch() {
         },
     ];
     state.network_peer_selection = 0;
-    assert_wheel_moves_list_selection(state, "Settings", "/ip4/127.0.0.2/tcp/4001", |s| {
+    assert_wheel_moves_list_selection(state, "Info", "/ip4/127.0.0.2/tcp/4001", |s| {
         s.network_peer_selection
     })
     .await;

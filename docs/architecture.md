@@ -240,8 +240,9 @@ for the full records.
 
 ### Network diagnostics
 
-`src/net_diag.rs` is the single live-state store behind the Settings-tab
-network details in **both** frontends. The swarm handler records every
+`src/net_diag.rs` is the single live-state store behind the network details on
+the TUI's Info tab (internally `TabContent::Settings`) and Flutter's Settings
+screen in **both** frontends. The swarm handler records every
 transport/reachability event there (listen + external addresses, AutoNAT
 verdict and probe outcomes, DCUtR hole-punch results, relay reservations and
 circuits, Kademlia mode/routing size/bootstrap results, DHT announcements), and
@@ -291,7 +292,7 @@ Resolution precedence is deliberate and asymmetric:
 
 Both lists are read **only at node start** — the Settings surface (and every
 saved-add toast) says "applies on next node start", and there is no live
-reload. The TUI edits the list on the Settings tab (`b` add bootstrap, `r` add
+reload. The TUI edits the list in the Settings pane of the Info tab (`b` add bootstrap, `r` add
 relay through a shared prompt under `InputMode::AddingNetworkPeer`, `x` remove
 the highlighted row, Up/Down/Home/End to move the highlight); Flutter uses a
 "Network peers" card with an add dialog and a per-row delete.

@@ -36,30 +36,54 @@ fn settings_click_state() -> (TempDir, AppState) {
     (dir, state)
 }
 
-/// Global terminal row of the `nth` visual Settings row targeting `peer_id`.
-fn settings_peer_row(state: &AppState, peer_id: &str, nth: usize) -> u16 {
+/// Global terminal row and column of the `nth` visual Info row targeting `peer_id`.
+fn settings_peer_row(state: &AppState, peer_id: &str, nth: usize) -> (u16, u16) {
     let render_state = crate::tui::render_loop::app_state_to_render_state(state);
-    let width = state.terminal_width.saturating_sub(2);
-    let index = p2p_app::tui_render::settings_visual_lines(&render_state, width)
+    let terminal_width = u16::try_from(state.terminal_width).unwrap_or(u16::MAX);
+    let (settings_rect, info_rect) = p2p_app::tui_render::settings_pane_rects(
+        ratatui::layout::Rect::new(0, 1, terminal_width, 1),
+    );
+    let (settings_lines, info_lines) = p2p_app::tui_render::settings_pane_visual_lines(
+        &render_state,
+        usize::from(settings_rect.width.saturating_sub(2)),
+        usize::from(info_rect.width.saturating_sub(2)),
+    );
+    let (column, lines) = if settings_lines
+        .iter()
+        .any(|line| line.peer_id.as_deref() == Some(peer_id))
+    {
+        (settings_rect.x, settings_lines)
+    } else {
+        (info_rect.x, info_lines)
+    };
+    let index = lines
         .iter()
         .enumerate()
         .filter(|(_, line)| line.peer_id.as_deref() == Some(peer_id))
         .nth(nth)
-        .map_or_else(
-            || panic!("no Settings row for {peer_id}"),
-            |(index, _)| index,
-        );
-    u16::try_from(index.saturating_add(2)).unwrap()
+        .map_or_else(|| panic!("no Info row for {peer_id}"), |(index, _)| index);
+    (
+        u16::try_from(index.saturating_add(2)).unwrap(),
+        column.saturating_add(2),
+    )
 }
 
-/// Global terminal row of the first informational Settings row with `prefix`.
+/// Global terminal row of the first informational Info row with `prefix`.
 fn settings_info_row(state: &AppState, prefix: &str) -> u16 {
     let render_state = crate::tui::render_loop::app_state_to_render_state(state);
-    let width = state.terminal_width.saturating_sub(2);
-    let index = p2p_app::tui_render::settings_visual_lines(&render_state, width)
+    let terminal_width = u16::try_from(state.terminal_width).unwrap_or(u16::MAX);
+    let (settings_rect, info_rect) = p2p_app::tui_render::settings_pane_rects(
+        ratatui::layout::Rect::new(0, 1, terminal_width, 1),
+    );
+    let (_, info_lines) = p2p_app::tui_render::settings_pane_visual_lines(
+        &render_state,
+        usize::from(settings_rect.width.saturating_sub(2)),
+        usize::from(info_rect.width.saturating_sub(2)),
+    );
+    let index = info_lines
         .iter()
         .position(|line| line.text.starts_with(prefix) && line.peer_id.is_none())
-        .unwrap_or_else(|| panic!("no informational Settings row {prefix:?}"));
+        .unwrap_or_else(|| panic!("no informational Info row {prefix:?}"));
     u16::try_from(index.saturating_add(2)).unwrap()
 }
 
@@ -548,8 +572,8 @@ fn test_settings_click_opens_connected_peer_info() {
     state.connected.on_peer_connected("peer-a".to_string());
     state.own_user_devices = vec![("device-a".to_string(), "bound at".to_string())];
 
-    let row = settings_peer_row(&state, "peer-a", 0);
-    let handled = handle_mouse_left_click(&mut state, row, 0, false);
+    let (row, column) = settings_peer_row(&state, "peer-a", 0);
+    let handled = handle_mouse_left_click(&mut state, row, column, false);
 
     assert!(handled);
     let content = state.dynamic_tabs.tab_index_to_content(state.active_tab);
@@ -572,8 +596,8 @@ fn test_settings_click_opens_bound_device_info() {
         ("device-a".to_string(), "earlier".to_string()),
     ];
 
-    let row = settings_peer_row(&state, "device-z", 0);
-    let handled = handle_mouse_left_click(&mut state, row, 0, false);
+    let (row, column) = settings_peer_row(&state, "device-z", 0);
+    let handled = handle_mouse_left_click(&mut state, row, column, false);
 
     assert!(handled);
     let content = state.dynamic_tabs.tab_index_to_content(state.active_tab);
@@ -599,8 +623,8 @@ fn test_settings_click_on_wrapped_peer_row_opens_peer_info() {
     state.connected.on_peer_connected(peer_id.to_string());
     state.terminal_width = 30;
 
-    let row = settings_peer_row(&state, peer_id, 1);
-    let handled = handle_mouse_left_click(&mut state, row, 0, false);
+    let (row, column) = settings_peer_row(&state, peer_id, 1);
+    let handled = handle_mouse_left_click(&mut state, row, column, false);
 
     assert!(handled, "continuation rows must be clickable");
     let content = state.dynamic_tabs.tab_index_to_content(state.active_tab);
@@ -621,7 +645,14 @@ fn test_settings_click_on_informational_row_is_noop() {
     state.connected.on_peer_connected("peer-a".to_string());
 
     let row = settings_info_row(&state, "Connected peers:");
-    let handled = handle_mouse_left_click(&mut state, row, 0, false);
+    let terminal_width = u16::try_from(state.terminal_width).unwrap_or(u16::MAX);
+    let (_, info_rect) = p2p_app::tui_render::settings_pane_rects(ratatui::layout::Rect::new(
+        0,
+        1,
+        terminal_width,
+        1,
+    ));
+    let handled = handle_mouse_left_click(&mut state, row, info_rect.x.saturating_add(2), false);
 
     assert!(!handled);
     assert_eq!(state.active_tab, active);

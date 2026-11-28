@@ -12,10 +12,14 @@ fn peer_display_label(peer_id: &str) -> String {
 /// tab, `FIXED_TAB_COUNT - 1`).
 pub const FIXED_TAB_COUNT: usize = 3;
 
-/// Fixed tabs that always appear after any dynamic tabs (Log, Settings, Shares)
+/// Fixed tabs that always appear after any dynamic tabs (Log, Info, Shares)
 const SUFFIX_TAB_COUNT: usize = 3;
 const LOG_TITLE: &str = "Log";
-const SETTINGS_TITLE: &str = "Settings";
+/// Display label for the combined info/settings panel.
+///
+/// Internally it is still `TabContent::Settings`, matching Flutter's Settings
+/// surface and the keys that live here (nickname, theme, network peers).
+pub const INFO_TITLE: &str = "Info";
 const SHARES_TITLE: &str = "Shares";
 const GROUPS_TITLE: &str = "Groups";
 
@@ -240,7 +244,7 @@ impl DynamicTabs {
         titles.extend(self.dm_tab_titles());
         titles.extend(self.peer_info_tab_titles());
         titles.push(LOG_TITLE.to_string());
-        titles.push(SETTINGS_TITLE.to_string());
+        titles.push(INFO_TITLE.to_string());
         titles.push(SHARES_TITLE.to_string());
         titles
     }

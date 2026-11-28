@@ -14,7 +14,8 @@ pub use log::render_log_content;
 pub use peer_info::render_peer_info_content;
 pub use peers::render_peers_content;
 pub use settings::{
-    SettingsLine, render_settings_content, settings_peer_target, settings_visual_lines,
+    SettingsLine, render_settings_content, settings_click_peer_target, settings_pane_rects,
+    settings_pane_visual_lines, settings_peer_target, settings_visual_lines,
     sorted_settings_device_ids, sorted_settings_peer_ids,
 };
 pub use shares::render_shares_content;
@@ -200,7 +201,7 @@ pub fn render_input_section(
 /// Bindings are documented only where they are active: Ctrl+Up/Down moves the
 /// message cursor on the three chat tabs (verbs then act on the selected row,
 /// newest if none selected), Ctrl+P on every tab with a peer target (Contacts,
-/// Direct, Chat, Group, Settings), Ctrl+I (kitty) on a Direct/DM tab, `i` on
+/// Direct, Chat, Group, Info), Ctrl+I (kitty) on a Direct/DM tab, `i` on
 /// Contacts, `Ctrl+N` (owner-side contact name) on Contacts, `n` (local
 /// nickname) on a Peer Info tab, `Ctrl+G` (canonical map link) on the three
 /// chat tabs, `Ctrl+L` (GPX export) on a Direct tab, `Del` on the three chat
@@ -262,14 +263,14 @@ Chat / DM / Group: /file <path> -> attach and send a local file
 DM: Ctrl+I (kitty) / Ctrl+P -> partner's Peer Info
 DM: Ctrl+L -> export this device's location track to GPX
 Chat / Group: Ctrl+P -> newest/sender target (unchanged by selection) | Contacts: Ctrl+P -> selected peer
-Settings: Ctrl+P -> connected peer / bound device | click a peer row for its Peer Info
+Info: Ctrl+P -> connected peer / bound device | click a peer row for its Peer Info
 
 Contacts: i Info | e expand | c call | d link device | Ctrl+N edit contact name | / search | 1-5 sort | o reverse
 Groups: g create/join | d leave | y confirm leave
 Peer Info: n local nickname | c call | d link device | b block / unblock
 Shares: Up/Down share | Left/Right peer | Ctrl+Up/Down grant | Ctrl+Left/Right file | c create | b bind/clear folder | s snapshot | u publish | p private/public | w anon writes | f discover | j/k offer | Enter accept | d mark delete | Ctrl+D publish deletions | D delete share | a add | x revoke | m manifest | o re-advertise | r refresh
 Log: Ctrl+C copy all logs | c clear logs
-Settings: n own nickname | d dial | b/r add peer | x remove | l LAN only | t dark/light | c accent | s sound | o desktop alert
+Info: n own nickname | d dial | b/r add peer | x remove | l LAN only | t dark/light | c accent | s sound | o desktop alert
 
 Prompts own the input; Esc unwinds one layer: active prompt/editor -> reply draft -> message selection -> Chat. Full reference: KEYBOARD_SHORTCUTS.md"
 }

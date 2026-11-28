@@ -20,9 +20,11 @@ a **Help / controls** dialog describing the on-screen actions instead.
 | `Ctrl+W` | Close the current DM, Peer Info, or Group chat tab |
 
 Tabs are ordered: **Chat**, **Contacts**, **Groups**, group chats, DMs,
-Peer Info tabs, **Log**, **Settings**, **Shares**. Peer Info and DM tabs are
+Peer Info tabs, **Log**, **Info**, **Shares**. Peer Info and DM tabs are
 transient — they are inserted, deduplicated by peer, and closed with `Ctrl+W`.
-Shares is a permanent suffix tab after Settings. While a modal prompt owns the
+The TUI's **Info** tab (internally `TabContent::Settings`) splits editable
+preferences on the left from identity/status/network details on the right.
+Shares is a permanent suffix tab after Info. While a modal prompt owns the
 input (nickname, message edit, reaction, group name, dial, network peer, share
 creation or share grant), `Tab` and `Shift+Tab` are no-ops so the prompt cannot be stranded
 on another tab — except in the add-grant prompt, where `Tab` toggles the mode.
@@ -302,7 +304,10 @@ The `Ctrl+Up`/`Ctrl+Down` cursor targets only the bottom DM transcript — bare
 arrows and the wheel still scroll whichever pane the pointer hovers (top
 broadcast or bottom DM) and never move the cursor.
 
-## Settings tab
+## Info tab (settings + status)
+
+The left pane holds the live settings; the right pane holds identity, node
+status and network details.
 
 | Key | Action |
 |-----|--------|
@@ -334,7 +339,7 @@ uses the shared input box; `Esc` cancels it without dialing.
 The same box serves `b`/`r`; saved network peers are only read when the node
 starts, so an added or removed entry applies on the next start. Outside the
 add prompt these keys act immediately, so `b`/`r`/`x` cannot be typed into a
-message while the Settings tab is active.
+message while the Info tab is active.
 
 ## Shares tab
 

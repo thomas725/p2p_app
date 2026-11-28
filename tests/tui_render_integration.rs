@@ -13,7 +13,7 @@ mod render_tests {
             render_input_section, render_log_content, render_peer_info_content,
             render_peers_content, render_popup, render_settings_content, render_shares_content,
             render_shortcuts, render_shortcuts_help_popup, render_status_bar, render_tabs,
-            shortcuts_help_text, shortcuts_text,
+            settings_pane_rects, shortcuts_help_text, shortcuts_text,
         },
         tui_tabs::TabContent,
     };
@@ -861,7 +861,7 @@ mod render_tests {
             "Ctrl+P -> newest/sender target (unchanged by selection)",
             "Esc unwinds one layer: active prompt/editor -> reply draft -> message selection -> Chat",
             "Ctrl+I (kitty) / Ctrl+P",
-            "Settings: Ctrl+P -> connected peer / bound device",
+            "Info: Ctrl+P -> connected peer / bound device",
             "click a peer row for its Peer Info",
             "i Info",
             "g create/join",
@@ -958,7 +958,7 @@ mod render_tests {
 
     #[test]
     fn test_render_settings_content_no_connections_shows_last_connected() {
-        let mut terminal = create_test_terminal();
+        let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
         let mut state = TuiRenderState::new();
         // No peer currently connected: only the last-seen peer is remembered.
         state.add_peer(
@@ -1196,7 +1196,7 @@ mod render_tests {
 
     #[test]
     fn test_render_settings_content_own_user_identity() {
-        let mut terminal = create_test_terminal();
+        let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
         let mut state = TuiRenderState::new();
         state.own_user_id = Some("user-abc".to_string());
         state.own_user_devices = vec![
@@ -1249,6 +1249,41 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_settings_content_splits_settings_from_info() {
+        let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
+        let state = TuiRenderState::new();
+        terminal
+            .draw(|f| render_settings_content(f, f.area(), &state))
+            .unwrap();
+
+        let buf = terminal.backend().buffer();
+        let (settings_rect, info_rect) = settings_pane_rects(Rect::new(0, 0, 120, 40));
+        let pane_text = |rect: Rect| -> String {
+            buf.content
+                .chunks(120)
+                .skip(usize::from(rect.y))
+                .take(usize::from(rect.height))
+                .flat_map(|row| {
+                    row.iter()
+                        .skip(usize::from(rect.x))
+                        .take(usize::from(rect.width))
+                })
+                .map(ratatui::buffer::Cell::symbol)
+                .collect()
+        };
+        let settings = pane_text(settings_rect);
+        let info = pane_text(info_rect);
+        assert!(settings.contains("Settings"), "got: {settings:?}");
+        assert!(settings.contains("LAN only:"), "got: {settings:?}");
+        assert!(settings.contains("Network peers (0)"), "got: {settings:?}");
+        assert!(info.contains("Info"), "got: {info:?}");
+        assert!(info.contains("Peer ID:"), "got: {info:?}");
+        assert!(info.contains("Network details:"), "got: {info:?}");
+        assert!(!settings.contains("Peer ID:"), "got: {settings:?}");
+        assert!(!info.contains("LAN only:"), "got: {info:?}");
+    }
+
+    #[test]
     fn test_render_settings_content_network_details() {
         let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
         let mut state = TuiRenderState::new();
@@ -1296,7 +1331,8 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("AutoNAT: Public (/ip4/203.0.113.7/tcp/4001) — probes 2 ok / 1 failed"),
+            text.contains("AutoNAT: Public (/ip4/203.0.113.7/tcp/4001) — probes 2 ok / 1")
+                && text.contains("failed"),
             "got: {text:?}"
         );
         assert!(
@@ -1308,7 +1344,8 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("DHT: connected (Server, 7 routing peers; bootstrap 2 ok / 0 failed)"),
+            text.contains("DHT: connected (Server, 7 routing peers; bootstrap 2 ok / 0")
+                && text.contains("failed)"),
             "got: {text:?}"
         );
         assert!(
@@ -1401,7 +1438,7 @@ mod render_tests {
             "the highlighted row is marked: {text:?}"
         );
         assert!(
-            text.contains("b: add bootstrap | r: add relay | x: remove"),
+            text.contains("d: dial | b: bootstrap | r: relay | x: remove"),
             "got: {text:?}"
         );
     }
