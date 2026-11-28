@@ -1,6 +1,6 @@
-// Widget tests for publishing a manifest deletion. The widget owns only the
-// selection/peer/error state; every node call is an injected callback, so no
-// FFI or live peer is needed.
+// Widget tests for publishing a manifest revision (deletion or the cached
+// snapshot). The widget owns only the selection/peer/error state; every node
+// call is an injected callback, so no FFI or live peer is needed.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -84,6 +84,14 @@ Future<void> submit(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> submitSnapshot(WidgetTester tester) async {
+  const key = Key('share-publish-snapshot-submit');
+  await tester.ensureVisible(find.byKey(key));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(key));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   test('revision conversion stays at the transport boundary', () {
     expect(shareRevisionToPlatformInt64(BigInt.from(42)), 42);
@@ -104,6 +112,10 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('share-publish-submit')), findsNothing);
+    expect(
+      find.byKey(const Key('share-publish-snapshot-submit')),
+      findsNothing,
+    );
   });
 
   testWidgets('manifest from another revision is marked stale', (tester) async {
@@ -119,6 +131,10 @@ void main() {
     expect(find.byKey(const Key('share-publish-stale')), findsOneWidget);
     expect(find.textContaining('Manifest is stale'), findsOneWidget);
     expect(find.byKey(const Key('share-publish-submit')), findsNothing);
+    expect(
+      find.byKey(const Key('share-publish-snapshot-submit')),
+      findsNothing,
+    );
   });
 
   testWidgets('no peer disables publishing', (tester) async {
@@ -140,6 +156,10 @@ void main() {
       find.byKey(const Key('share-publish-submit')),
     );
     expect(button.onPressed, isNull);
+    final snapshot = tester.widget<OutlinedButton>(
+      find.byKey(const Key('share-publish-snapshot-submit')),
+    );
+    expect(snapshot.onPressed, isNull);
   });
 
   testWidgets('publish sends peer, base revision and deletion manifest', (
@@ -178,6 +198,97 @@ void main() {
     expect(calls.single.$3.entries.map((e) => e.path), ['docs/a.md']);
     expect(completions, 1);
     expect(find.byKey(const Key('share-publish-status')), findsOneWidget);
+  });
+
+  testWidgets(
+    'snapshot publish sends cached manifest against previous revision',
+    (tester) async {
+      final manifest = makeManifest();
+      final calls = <(String, BigInt, ShareManifest)>[];
+      var completions = 0;
+      await tester.pumpWidget(
+        publishApp(
+          manifest: manifest,
+          peerIds: const ['peer-1', 'peer-2'],
+          onPublish: (peerId, base, candidate) async {
+            calls.add((peerId, base, candidate));
+          },
+          onCompleted: () async => completions++,
+        ),
+      );
+      await tester.pump();
+
+      await selectPeer(tester, 'peer-2');
+      await submitSnapshot(tester);
+
+      expect(calls, hasLength(1));
+      expect(calls.single.$1, 'peer-2');
+      expect(calls.single.$2, BigInt.one);
+      expect(calls.single.$3, same(manifest));
+      expect(completions, 1);
+      expect(find.byKey(const Key('share-publish-status')), findsOneWidget);
+      expect(find.textContaining('Submitted revision 2'), findsOneWidget);
+    },
+  );
+
+  testWidgets('revision one publishes against the initial base zero', (
+    tester,
+  ) async {
+    final bases = <BigInt>[];
+    await tester.pumpWidget(
+      publishApp(
+        share: makeShare(revision: 1),
+        manifest: makeManifest(revision: 1),
+        peerIds: const ['peer-1'],
+        onPublish: (_, base, _) async => bases.add(base),
+      ),
+    );
+    await tester.pump();
+
+    await submitSnapshot(tester);
+
+    expect(bases, orderedEquals([BigInt.zero]));
+  });
+
+  testWidgets('initial revision has no snapshot to publish', (tester) async {
+    await tester.pumpWidget(
+      publishApp(
+        share: makeShare(revision: 0),
+        manifest: makeManifest(revision: 0),
+        peerIds: const ['peer-1'],
+        onPublish: (_, _, _) async => throw Exception('unexpected'),
+      ),
+    );
+    await tester.pump();
+
+    final button = tester.widget<OutlinedButton>(
+      find.byKey(const Key('share-publish-snapshot-submit')),
+    );
+    expect(button.onPressed, isNull);
+    expect(
+      find.text('The initial revision has no previous version to publish.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('snapshot publish failure shows the shared inline error', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      publishApp(
+        manifest: makeManifest(),
+        peerIds: const ['peer-1'],
+        onPublish: (_, _, _) async => throw Exception('stale revision'),
+      ),
+    );
+    await tester.pump();
+
+    await submitSnapshot(tester);
+
+    expect(find.byKey(const Key('share-publish-error')), findsOneWidget);
+    expect(find.textContaining('Publish failed'), findsOneWidget);
+    expect(find.textContaining('stale revision'), findsOneWidget);
+    expect(find.byKey(const Key('share-publish-status')), findsNothing);
   });
 
   testWidgets('stale peer selection resets when the roster changes', (

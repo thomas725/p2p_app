@@ -289,6 +289,12 @@ Shipped after the core:
   facade, and the browser hides the actions because it cannot supply a
   server-local path. Record:
   [`archive/2026-11-28_native_share_folder_ui.md`](archive/2026-11-28_native_share_folder_ui.md).
+- Flutter share snapshot publishing: the detail route's publish section submits
+  the cached manifest with `revision - 1` as its base, alongside the existing
+  deletion revision; revision `0` has no previous version and is disabled. Rust
+  still owns ACLs and stale-base rejection, and the browser can publish (but
+  not create) a snapshot. Record:
+  [`archive/2026-11-29_flutter_share_snapshot_publish.md`](archive/2026-11-29_flutter_share_snapshot_publish.md).
 
 Still open (UI/integration, not protocol work):
 
@@ -367,6 +373,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Flutter publishes cached share snapshots | 2026-11-29 | [`archive/2026-11-29_flutter_share_snapshot_publish.md`](archive/2026-11-29_flutter_share_snapshot_publish.md) |
 | Unused location facade methods removed | 2026-11-28 | [`archive/2026-11-28_dead_location_facade_methods.md`](archive/2026-11-28_dead_location_facade_methods.md) |
 | Uncalled FRB surfaces removed | 2026-11-28 | [`archive/2026-11-28_dead_frb_surfaces.md`](archive/2026-11-28_dead_frb_surfaces.md) |
 | Web parameter DTOs extracted from the dispatcher | 2026-11-28 | [`archive/2026-11-28_web_param_dtos.md`](archive/2026-11-28_web_param_dtos.md) |

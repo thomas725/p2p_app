@@ -757,6 +757,56 @@ void main() {
     expect(calls.single.$3.entries.map((e) => e.path), ['docs/readme.md']);
   });
 
+  testWidgets('publish editor submits the cached snapshot revision', (
+    tester,
+  ) async {
+    final manifest = ShareManifest(
+      shareId: 'share-a',
+      name: 'Docs',
+      revision: BigInt.from(2),
+      entries: [
+        ShareEntry(
+          path: 'docs/readme.md',
+          fileId: 'abcdef0123456789',
+          size: BigInt.from(12),
+        ),
+      ],
+    );
+    final calls = <(String, BigInt, ShareManifest)>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: makeShare(
+            'share-a',
+            name: 'Docs',
+            kind: 'private',
+            revision: 2,
+          ),
+          loadManifest: (_) async => manifest,
+          loadGrants: (_) async => const [],
+          peerIds: const ['peer-1'],
+          onReviseManifest: (_, _) async => manifest,
+          onPublish: (peerId, baseRevision, candidate) async {
+            calls.add((peerId, baseRevision, candidate));
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(
+      find.byKey(const Key('share-publish-snapshot-submit')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('share-publish-snapshot-submit')));
+    await tester.pumpAndSettle();
+
+    expect(calls, hasLength(1));
+    expect(calls.single.$1, 'peer-1');
+    expect(calls.single.$2, BigInt.one);
+    expect(calls.single.$3, same(manifest));
+  });
+
   testWidgets('add grant sends the trimmed user and selected mode', (
     tester,
   ) async {

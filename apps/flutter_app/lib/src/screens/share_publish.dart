@@ -4,15 +4,20 @@ import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
 
-/// Publish a deletion back to the peer that owns a share.
+/// Publish a revision back to the peer that owns a share.
 ///
-/// The manifest loaded in the detail route is the base revision. Rust builds
-/// the next revision from its canonical snapshot, so Dart only collects the
-/// paths to remove. The selected peer is just the destination: Rust checks its
-/// verified user id against the share's ACL and rejects a stale `baseRevision`
-/// atomically. A browser can publish a deletion because it needs no new
-/// filesystem snapshot; adding new files stays a native snapshot/binding
-/// operation.
+/// The manifest loaded in the detail route is the cached base. Two submissions
+/// share one peer picker and one Rust-bound callback:
+///
+/// - **deletion** — Rust builds the next revision from its canonical snapshot,
+///   so Dart only collects paths to remove;
+/// - **snapshot** — the cached manifest is sent verbatim with the previous
+///   revision as its base, exactly like the TUI's `u` action.
+///
+/// The selected peer is just the destination: Rust checks its verified user id
+/// against the share's ACL and rejects a stale `baseRevision` atomically. Both
+/// work in the browser because neither needs a server-local filesystem path;
+/// creating a new snapshot stays a native folder operation.
 class SharePublishSection extends StatefulWidget {
   const SharePublishSection({
     super.key,
@@ -102,30 +107,21 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     });
   }
 
-  Future<void> _publish() async {
-    final base = widget.manifest;
-    final peerId = _peerId;
-    if (base == null || peerId == null || _busy || !_matchesShare(base)) {
-      return;
-    }
-    if (_removed.isEmpty) return;
-
+  /// Shared busy/error/completion handling for both publish paths. The action
+  /// returns the revision actually submitted so the status line names it.
+  Future<void> _submit(Future<BigInt> Function() action) async {
     setState(() {
       _busy = true;
       _error = null;
       _status = null;
     });
     try {
-      final revised = await widget.onReviseManifest(
-        base.shareId,
-        _removed.toList(),
-      );
-      await widget.onPublish(peerId, base.revision, revised);
+      final revision = await action();
       if (!mounted) return;
       setState(() {
         _removed.clear();
         _status =
-            'Submitted revision ${revised.revision.toInt()}; '
+            'Submitted revision ${revision.toInt()}; '
             'the owner may still reject it.';
       });
       await widget.onCompleted?.call();
@@ -136,6 +132,47 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       if (mounted) setState(() => _busy = false);
     }
   }
+
+  Future<void> _publish() async {
+    final base = widget.manifest;
+    final peerId = _peerId;
+    if (base == null || peerId == null || _busy || !_matchesShare(base)) {
+      return;
+    }
+    if (_removed.isEmpty) return;
+
+    await _submit(() async {
+      final revised = await widget.onReviseManifest(
+        base.shareId,
+        _removed.toList(),
+      );
+      await widget.onPublish(peerId, base.revision, revised);
+      return revised.revision;
+    });
+  }
+
+  /// Submit the cached snapshot unchanged. The receiving peer accepts only a
+  /// write based on the immediately preceding revision, so Dart derives the
+  /// base from Rust's stored manifest and never builds one itself.
+  Future<void> _publishSnapshot() async {
+    final base = widget.manifest;
+    final peerId = _peerId;
+    if (base == null || peerId == null || _busy || !_matchesShare(base)) {
+      return;
+    }
+    if (!_hasPreviousRevision(base)) return;
+
+    await _submit(() async {
+      await widget.onPublish(peerId, base.revision - BigInt.one, base);
+      return base.revision;
+    });
+  }
+
+  /// Revision `0` is the initial share row with no snapshot: there is no
+  /// previous version to write against (the TUI rejects it the same way).
+  /// Revision `1` publishes against base `0`.
+  bool _hasPreviousRevision(ShareManifest manifest) =>
+      manifest.revision > BigInt.zero;
 
   @override
   Widget build(BuildContext context) {
@@ -196,13 +233,35 @@ class _SharePublishSectionState extends State<SharePublishSection> {
                         },
                 ),
               const SizedBox(height: 8),
-              FilledButton.tonalIcon(
-                key: const Key('share-publish-submit'),
-                icon: const Icon(Icons.publish),
-                label: const Text('Publish deletion'),
-                onPressed: _busy || _removed.isEmpty || widget.peerIds.isEmpty
-                    ? null
-                    : _publish,
+              if (!_hasPreviousRevision(manifest))
+                const Text(
+                  'The initial revision has no previous version to publish.',
+                ),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton.tonalIcon(
+                    key: const Key('share-publish-submit'),
+                    icon: const Icon(Icons.publish),
+                    label: const Text('Publish deletion'),
+                    onPressed:
+                        _busy || _removed.isEmpty || widget.peerIds.isEmpty
+                        ? null
+                        : _publish,
+                  ),
+                  OutlinedButton.icon(
+                    key: const Key('share-publish-snapshot-submit'),
+                    icon: const Icon(Icons.cloud_upload_outlined),
+                    label: const Text('Publish snapshot'),
+                    onPressed:
+                        _busy ||
+                            !_hasPreviousRevision(manifest) ||
+                            widget.peerIds.isEmpty
+                        ? null
+                        : _publishSnapshot,
+                  ),
+                ],
               ),
             ],
             if (_status != null)
