@@ -51,6 +51,46 @@ fn set_lan_only_is_an_upsert_not_a_second_row() {
 
 #[test]
 #[serial]
+fn public_dht_choice_starts_unset_and_roundtrips() {
+    with_test_db(|| {
+        assert_eq!(
+            public_dht_choice(),
+            PublicDhtChoice::Unset,
+            "a fresh install has not answered the first-run prompt"
+        );
+        assert!(!public_dht_enabled());
+
+        set_public_dht_enabled(true).expect("enable");
+        assert_eq!(public_dht_choice(), PublicDhtChoice::Enabled);
+        assert!(public_dht_enabled());
+
+        set_public_dht_enabled(false).expect("disable");
+        assert_eq!(public_dht_choice(), PublicDhtChoice::Disabled);
+        assert!(!public_dht_enabled());
+    });
+}
+
+#[test]
+#[serial]
+fn public_dht_choice_is_an_upsert_and_unknown_values_are_unset() {
+    with_test_db(|| {
+        set_public_dht_enabled(true).expect("first write");
+        set_public_dht_enabled(true).expect("repeated write");
+        let conn = &mut crate::sqlite_connect().expect("connect");
+        let count: i64 = app_settings::table
+            .filter(app_settings::key.eq(KEY_PUBLIC_DHT))
+            .count()
+            .get_result(conn)
+            .expect("count");
+        assert_eq!(count, 1, "the key has one row regardless of writes");
+
+        set(KEY_PUBLIC_DHT, "maybe").expect("seed unknown value");
+        assert_eq!(public_dht_choice(), PublicDhtChoice::Unset);
+    });
+}
+
+#[test]
+#[serial]
 fn broadcast_last_viewed_id_is_none_until_written_and_roundtrips() {
     with_test_db(|| {
         assert_eq!(

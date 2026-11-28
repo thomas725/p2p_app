@@ -635,12 +635,13 @@ pub fn build_behaviour(
         kad
     };
     #[cfg(feature = "kad")]
-    let identify = libp2p::identify::Behaviour::new(libp2p::identify::Config::new(
-        // Use the IPFS identify protocol name so public bootstrap nodes can
-        // exchange addresses with us; our own nodes still identify fine.
-        "/ipfs/id/1.0.0".to_string(),
-        key.public(),
-    ));
+    let identify =
+        libp2p::identify::Behaviour::new(libp2p::identify::Config::new_with_signed_peer_record(
+            // Use the IPFS identify protocol name so public bootstrap nodes can
+            // exchange addresses with us; our own nodes still identify fine.
+            "/ipfs/id/1.0.0".to_string(),
+            &key,
+        ));
 
     #[cfg(feature = "relay")]
     let relay_server = {

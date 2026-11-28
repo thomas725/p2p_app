@@ -18,6 +18,8 @@ use serde::{Deserialize, Serialize};
 
 /// `app_settings.key` for LAN-only mode (US-051).
 const KEY_LAN_ONLY: &str = "lan_only";
+/// `app_settings.key` for public-DHT discovery opt-in.
+const KEY_PUBLIC_DHT: &str = "public_dht";
 /// `app_settings.key` for the dark/light theme (US-025).
 const KEY_THEME_DARK: &str = "theme_dark";
 /// `app_settings.key` for the accent colour (US-026).
@@ -79,6 +81,57 @@ pub fn lan_only() -> bool {
 /// Returns a human-readable error if the database write fails.
 pub fn set_lan_only(enabled: bool) -> Result<(), String> {
     set(KEY_LAN_ONLY, if enabled { "1" } else { "0" })
+}
+
+/// The persisted public-DHT discovery choice.
+///
+/// `Unset` means the first-run consent prompt has not been answered yet. A
+/// broken or unrecognised row is also treated as `Unset`, so a fresh or
+/// damaged install never silently opts into third-party bootstrap nodes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PublicDhtChoice {
+    Unset,
+    Enabled,
+    Disabled,
+}
+
+impl PublicDhtChoice {
+    /// Whether this choice opts into public bootstrap nodes.
+    #[must_use]
+    pub const fn is_enabled(self) -> bool {
+        matches!(self, Self::Enabled)
+    }
+}
+
+/// Read the persisted public-DHT choice.
+///
+/// This is a next-start setting: the swarm is built once, so changing it only
+/// affects the next node start. CLI/env overrides are applied by the node-start
+/// readers, not here.
+#[must_use]
+pub fn public_dht_choice() -> PublicDhtChoice {
+    match get(KEY_PUBLIC_DHT).as_deref() {
+        Some("1" | "true" | "yes" | "on") => PublicDhtChoice::Enabled,
+        Some("0" | "false" | "no" | "off") => PublicDhtChoice::Disabled,
+        _ => PublicDhtChoice::Unset,
+    }
+}
+
+/// Whether the persisted choice opts into public bootstrap nodes.
+#[must_use]
+pub fn public_dht_enabled() -> bool {
+    public_dht_choice().is_enabled()
+}
+
+/// Persist the public-DHT discovery choice.
+///
+/// The value is stored as `"1"`/`"0"`; [`public_dht_choice`] is the only
+/// reader. Like [`set_lan_only`], the change applies on the **next node start**.
+///
+/// # Errors
+/// Returns a human-readable error if the database write fails.
+pub fn set_public_dht_enabled(enabled: bool) -> Result<(), String> {
+    set(KEY_PUBLIC_DHT, if enabled { "1" } else { "0" })
 }
 
 /// Whether the dark palette is active (US-025).

@@ -257,7 +257,14 @@ it has routing peers and reachable addresses, rate-limited to one attempt per
 60 s; `PutRecord`'s result drives the "announced" status. That custom key is not
 accepted by the public IPFS DHT's record validators; public
 `PeerId` → address resolution will use Kademlia peer routing instead, as
-described in [`peer_discovery_by_id.md`](peer_discovery_by_id.md).
+described in [`peer_discovery_by_id.md`](peer_discovery_by_id.md). Identify now
+always includes a signed peer record so connected peers can verify the
+addresses we advertise; this is local hardening and does not join any DHT.
+
+Public bootstrap nodes are opt-in beyond the persisted `network_peers` rows: a
+first-run/Settings choice in `app_settings` (`public_dht`, tri-state) joins the
+public IPFS bootstrap set, and `P2P_PUBLIC_DHT` / `--public-dht` remain
+overrides. LAN-only wins outright, and the choice is read only at node start.
 
 NAT'd nodes get relayed reachability. `P2P_RELAY` (comma-separated relay
 multiaddrs, each carrying `/p2p/<relay-peer-id>`) makes the swarm handler

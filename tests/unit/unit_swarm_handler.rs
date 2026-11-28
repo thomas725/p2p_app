@@ -459,3 +459,29 @@ fn test_parse_bootstrap_addrs_trims_dedupes_and_skips_garbage() {
     assert_eq!(parsed, expected);
     assert_eq!(parse_bootstrap_addrs("  ,  "), Vec::new());
 }
+
+#[cfg(feature = "kad")]
+#[test]
+#[serial]
+fn test_bootstrap_addrs_honor_persisted_public_dht_choice_and_lan_only() {
+    with_test_db(|| {
+        unsafe {
+            std::env::remove_var("P2P_BOOTSTRAP");
+            std::env::remove_var("P2P_PUBLIC_DHT");
+        }
+        assert!(
+            bootstrap_addrs().is_empty(),
+            "an unanswered first-run prompt keeps the node local"
+        );
+
+        crate::settings::set_public_dht_enabled(true).expect("enable public DHT");
+        let public = bootstrap_addrs();
+        assert_eq!(public.len(), 4, "all public bootstrap peers are returned");
+
+        crate::settings::set_lan_only(true).expect("enable LAN-only");
+        assert!(
+            bootstrap_addrs().is_empty(),
+            "LAN-only wins over the persisted public choice"
+        );
+    });
+}
