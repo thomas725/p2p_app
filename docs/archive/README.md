@@ -116,6 +116,8 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_dm_tab_scroll_and_close_state.md](2026-11-29_dm_tab_scroll_and_close_state.md) | Direct-tab scroll panes and typing cleanup owned by `AppState` on both close paths | 2026-11-29 |
 | [2026-11-29_call_media_teardown_generation.md](2026-11-29_call_media_teardown_generation.md) | Call media teardown invalidates an in-flight start before the device can open | 2026-11-29 |
 | [2026-11-29_last_inline_test_modules.md](2026-11-29_last_inline_test_modules.md) | Final library inline test suites moved to the canonical `#[path]` layout | 2026-11-29 |
+| [2026-11-29_flutter_chat_send_lifecycle.md](2026-11-29_flutter_chat_send_lifecycle.md) | Flutter composer send/reply races: one save at a time, generations, mounted guards and honest unread counts | 2026-11-29 |
+| [2026-11-29_flutter_nickname_dialog_lifecycle.md](2026-11-29_flutter_nickname_dialog_lifecycle.md) | Settings nickname dialog controller ownership, mounted guards and one save at a time | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |

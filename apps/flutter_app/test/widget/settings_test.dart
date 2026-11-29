@@ -1,3 +1,4 @@
+import 'dart:async' show Completer;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -139,6 +140,26 @@ void _useTallSurface(WidgetTester tester) {
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+/// Local fake that parks [validateNickname] on a completer, so a nickname save
+/// can be held in flight (and cancelled) without touching the shared helper.
+class _GatedNicknameApi extends FakeNodeApi {
+  _GatedNicknameApi() {
+    networkSizeLabelOverride = (_) async => 'Small';
+  }
+
+  final validation = Completer<bool>();
+  final savedNicknames = <String>[];
+
+  @override
+  Future<bool> validateNickname({required String nickname}) =>
+      validation.future;
+
+  @override
+  Future<void> setSelfNickname({required String nickname}) async {
+    savedNicknames.add(nickname);
+  }
 }
 
 void main() {
@@ -560,5 +581,74 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Small'), findsOneWidget);
     expect(requestedCounts, [4, 16, 0]);
+  });
+
+  testWidgets('Nickname dialog ignores a pending save after it closes', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+    final fake = _GatedNicknameApi();
+    nodeApi = fake;
+
+    await tester.pumpWidget(_app(userId: 'user-abc', devices: const []));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.edit));
+    await tester.pumpAndSettle();
+
+    final field = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(field, 'Brave Otter');
+    await tester.tap(find.text('Save'));
+    await tester.pump();
+
+    // Cancel while validation is still in flight; completing it later must not
+    // rebuild a dialog that is already gone.
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit Nickname'), findsNothing);
+
+    fake.validation.complete(false);
+    await tester.pump();
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(fake.savedNicknames, isEmpty);
+  });
+
+  testWidgets('Nickname dialog writes the nickname only once on double Save', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+    final fake = _GatedNicknameApi();
+    nodeApi = fake;
+
+    await tester.pumpWidget(_app(userId: 'user-abc', devices: const []));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.edit));
+    await tester.pumpAndSettle();
+
+    final field = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(field, 'Brave Otter');
+    final save = find.text('Save');
+    await tester.tap(save);
+    await tester.pump();
+    await tester.tap(save);
+    await tester.pump();
+
+    fake.validation.complete(true);
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(fake.savedNicknames, ['Brave Otter']);
+    expect(find.text('Edit Nickname'), findsNothing);
   });
 }

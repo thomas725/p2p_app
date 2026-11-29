@@ -1223,21 +1223,115 @@ class _SettingsState extends State<Settings> {
   }
 
   void _editNickname() {
-    final ctrl = TextEditingController(text: _nickname ?? '');
     _nicknameError = null;
-    showDialog(
+    showDialog<void>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
+      builder: (_) => _NicknameDialog(
+        initialNickname: _nickname ?? '',
+        getError: () => _nicknameError,
+        save: (ctx, ctrl, setDialogState, isSubmitting, setSubmitting) =>
+            _saveNickname(
+              ctx,
+              ctrl,
+              setDialogState,
+              isSubmitting: isSubmitting,
+              setSubmitting: setSubmitting,
+            ),
+      ),
+    );
+  }
+
+  Future<void> _saveNickname(
+    BuildContext ctx,
+    TextEditingController ctrl,
+    StateSetter setDialogState, {
+    required bool Function() isSubmitting,
+    required void Function(bool) setSubmitting,
+  }) async {
+    final nick = ctrl.text.trim();
+    if (nick.isEmpty || isSubmitting()) return;
+    // Ignore further Save taps (and Enter submissions) while the save is in
+    // flight; the dialog stays open until the write finishes.
+    setSubmitting(true);
+    try {
+      // Reject via the Rust single source of truth: alphanumeric + dash, max 20.
+      final valid = await nodeApi.validateNickname(nickname: nick);
+      if (!ctx.mounted) return;
+      if (!valid) {
+        setDialogState(() {
+          _nicknameError = 'Use letters, numbers or dashes (max 20 characters)';
+        });
+        setSubmitting(false);
+        return;
+      }
+      await nodeApi.setSelfNickname(nickname: nick);
+      if (!ctx.mounted) return;
+      if (mounted) setState(() => _nickname = nick);
+      Navigator.pop(ctx);
+    } catch (e) {
+      debugPrint('Failed to set nickname: $e');
+      if (ctx.mounted) setSubmitting(false);
+    }
+  }
+}
+
+/// Owns the nickname dialog's controller and in-flight flag.
+///
+/// The controller must live until the dialog route is gone: disposing it as
+/// soon as the `showDialog` future completes is too early, because the text
+/// field is still rebuilding during the route's exit transition.
+class _NicknameDialog extends StatefulWidget {
+  const _NicknameDialog({
+    required this.initialNickname,
+    required this.getError,
+    required this.save,
+  });
+
+  final String initialNickname;
+  final String? Function() getError;
+  final Future<void> Function(
+    BuildContext ctx,
+    TextEditingController ctrl,
+    StateSetter setDialogState,
+    bool Function() isSubmitting,
+    void Function(bool) setSubmitting,
+  )
+  save;
+
+  @override
+  State<_NicknameDialog> createState() => _NicknameDialogState();
+}
+
+class _NicknameDialogState extends State<_NicknameDialog> {
+  late final TextEditingController _ctrl = TextEditingController(
+    text: widget.initialNickname,
+  );
+  bool _submitting = false;
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return StatefulBuilder(
+      builder: (ctx, setDialogState) {
+        Future<void> save() =>
+            widget.save(ctx, _ctrl, setDialogState, () => _submitting, (value) {
+              if (ctx.mounted) setDialogState(() => _submitting = value);
+            });
+        return AlertDialog(
           title: const Text('Edit Nickname'),
           content: TextField(
-            controller: ctrl,
+            controller: _ctrl,
             autofocus: true,
-            onSubmitted: (_) => _saveNickname(ctx, ctrl, setDialogState),
+            onSubmitted: (_) => save(),
             decoration: InputDecoration(
               hintText: 'Enter nickname',
               border: const OutlineInputBorder(),
-              errorText: _nicknameError,
+              errorText: widget.getError(),
             ),
           ),
           actions: [
@@ -1246,37 +1340,13 @@ class _SettingsState extends State<Settings> {
               child: const Text('Cancel'),
             ),
             FilledButton(
-              onPressed: () => _saveNickname(ctx, ctrl, setDialogState),
+              onPressed: _submitting ? null : () => save(),
               child: const Text('Save'),
             ),
           ],
-        ),
-      ),
+        );
+      },
     );
-  }
-
-  Future<void> _saveNickname(
-    BuildContext ctx,
-    TextEditingController ctrl,
-    StateSetter setDialogState,
-  ) async {
-    final nick = ctrl.text.trim();
-    if (nick.isEmpty) return;
-    // Reject via the Rust single source of truth: alphanumeric + dash, max 20.
-    if (!await nodeApi.validateNickname(nickname: nick)) {
-      setDialogState(() {
-        _nicknameError = 'Use letters, numbers or dashes (max 20 characters)';
-      });
-      return;
-    }
-    try {
-      await nodeApi.setSelfNickname(nickname: nick);
-      if (!ctx.mounted) return;
-      if (mounted) setState(() => _nickname = nick);
-      Navigator.pop(ctx);
-    } catch (e) {
-      debugPrint('Failed to set nickname: $e');
-    }
   }
 }
 

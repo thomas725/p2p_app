@@ -363,6 +363,14 @@ Shipped after the core:
 - The final inline library test modules moved to the canonical `#[path]` layout
   without changing test logic. Record:
   [`archive/2026-11-29_last_inline_test_modules.md`](archive/2026-11-29_last_inline_test_modules.md).
+- Flutter chat composers allow one save at a time, preserve text typed during a
+  save, invalidate older reply drafts with a generation counter and check
+  `mounted` before touching disposed screens. Record:
+  [`archive/2026-11-29_flutter_chat_send_lifecycle.md`](archive/2026-11-29_flutter_chat_send_lifecycle.md).
+- The Settings nickname dialog owns its controller for the route's lifetime,
+  ignores late saves after Cancel and blocks repeat submissions while one write
+  is in flight. Record:
+  [`archive/2026-11-29_flutter_nickname_dialog_lifecycle.md`](archive/2026-11-29_flutter_nickname_dialog_lifecycle.md).
 
 Still open (UI/integration, not protocol work):
 
