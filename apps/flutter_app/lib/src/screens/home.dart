@@ -628,14 +628,24 @@ class _HomeScreenState extends State<HomeScreen> {
     } catch (_) {}
   }
 
+  /// Sequence for share-list loads. Share events, route pop callbacks and
+  /// detail actions can all start a reload while another is in flight; only the
+  /// newest successful read may replace the list and its notifier.
+  int _shareLoadSequence = 0;
+  int _lastShareWrite = -1;
+
   /// Refresh the read-only share list. New manifests arrive on the event bus;
   /// the loader itself is the same Rust facade both transports expose.
   Future<void> _refreshShares() async {
+    final sequence = ++_shareLoadSequence;
     try {
       final shares = await nodeApi.listShares();
-      if (mounted) {
-        setState(() => _shares = shares);
-        _shareRows.value = shares;
+      if (mounted && sequence > _lastShareWrite) {
+        setState(() {
+          _shares = shares;
+          _shareRows.value = shares;
+        });
+        _lastShareWrite = sequence;
       }
     } catch (_) {}
   }

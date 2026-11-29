@@ -1096,6 +1096,16 @@ class FakeNodeApi implements NodeApi {
   /// Returned by [listShares] verbatim.
   List<MobileShare> Function()? listSharesOverride;
 
+  /// Number of [listShares] calls, starting at 1. Tests can gate a specific
+  /// read to model overlapping refreshes without a production-only seam.
+  int listSharesCallCount = 0;
+
+  /// Optional per-call gate held before [listShares] returns its rows.
+  Future<void>? Function(int call)? listSharesGate;
+
+  /// Per-call rows, used before [listSharesOverride] when set.
+  List<MobileShare> Function(int call)? listSharesForCallOverride;
+
   /// Returned by [listShareGrants] and [loadShareManifest] when set.
   Future<List<MobileShareGrant>> Function(String shareId)?
   listShareGrantsOverride;
@@ -1114,7 +1124,12 @@ class FakeNodeApi implements NodeApi {
   @override
   Future<List<MobileShare>> listShares() async {
     _record('listShares');
-    return listSharesOverride?.call() ?? const [];
+    final call = ++listSharesCallCount;
+    final gate = listSharesGate?.call(call);
+    if (gate != null) await gate;
+    return listSharesForCallOverride?.call(call) ??
+        listSharesOverride?.call() ??
+        const [];
   }
 
   @override

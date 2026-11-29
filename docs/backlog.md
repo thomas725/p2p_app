@@ -488,6 +488,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Home share refreshes keep the newest read | 2026-11-29 | [`archive/2026-11-29_share_refresh_sequence.md`](archive/2026-11-29_share_refresh_sequence.md) |
 | Broadcast history reloads keep live rows | 2026-11-29 | [`archive/2026-11-29_broadcast_history_reload.md`](archive/2026-11-29_broadcast_history_reload.md) |
 | Broadcast sends share one in-flight guard | 2026-11-29 | [`archive/2026-11-29_broadcast_send_guard.md`](archive/2026-11-29_broadcast_send_guard.md) |
 | Stored attachment lookup consolidated in Rust | 2026-11-29 | [`archive/2026-11-29_canonical_attachment_lookup.md`](archive/2026-11-29_canonical_attachment_lookup.md) |

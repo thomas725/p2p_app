@@ -2,6 +2,8 @@
 // test drives the real Home wiring with FakeNodeApi and checks that a confirmed
 // delete goes through NodeApi, then refreshes the already-open list route.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,6 +12,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' show MobilePeerStatus;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show SwarmEventJson;
 import 'package:p2p_app_flutter/src/screens/home.dart';
+import 'package:p2p_app_flutter/src/util/event_bus.dart';
 
 import '../helpers/fake_node_api.dart';
 
@@ -151,7 +154,74 @@ void main() {
 
     expect(pickerPeers(), ['peer-2']);
   });
+
+  testWidgets('an older share refresh cannot overwrite a newer one', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+
+    final olderGate = Completer<void>();
+    final fake = FakeNodeApi(isRemoteTransport: true);
+    fake.mobilePeerStatus = const MobilePeerStatus(
+      databaseUrl: ':memory:',
+      localPeerId: 'me',
+    );
+    fake.networkSizeLabelOverride = ((_) async => 'Small');
+    fake.listSharesGate = (call) => call == 1 ? olderGate.future : null;
+    fake.listSharesForCallOverride = (call) =>
+        call == 1 ? [_share('share-old', 'Old')] : [_share('share-new', 'New')];
+    fake.loadShareManifestOverride = ((_) async => null);
+    fake.listShareGrantsOverride = ((_) async => const []);
+    nodeApi = fake;
+    addTearDown(() => setEventSink(null));
+    startEventPolling();
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    // The first refresh is held open; pump until _init reaches it.
+    for (var i = 0; i < 12 && fake.listSharesCallCount == 0; i++) {
+      await tester.pump();
+    }
+    expect(fake.listSharesCallCount, 1);
+
+    // A share event starts a newer refresh while the first read is in flight.
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'share_updated',
+        peerId: 'peer-x',
+        encrypted: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(fake.listSharesCallCount, 2);
+
+    olderGate.complete();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('settings-shares')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-row-share-new')), findsOneWidget);
+    expect(find.byKey(const Key('share-row-share-old')), findsNothing);
+  });
 }
+
+MobileShare _share(String id, String name) => MobileShare(
+  shareId: id,
+  ownerUserId: 'user-owner',
+  name: name,
+  kind: 'private',
+  publicWrite: false,
+  localRoot: null,
+  revision: 1,
+);
 
 /// Deliver a connection event through the active FakeNodeApi event pump. The
 /// helper keeps the test body about the Home wiring, not the DTO boilerplate.
