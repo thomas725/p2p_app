@@ -584,7 +584,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
                 if (widget.onBindShare != null ||
                     widget.onSnapshotShare != null ||
                     widget.onAddFiles != null)
-                  _folderSection(),
+                  _localFilesSection(),
                 if (_canEditVisibility) _visibilitySection(),
                 if (_share.kind == 'private') _grantsSection(),
                 if (widget.onRequestManifest != null &&
@@ -632,7 +632,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   /// Native-only file controls. The pickers are injected so the widget never
   /// talks to a platform channel; clearing and snapshotting use the root Rust
   /// already canonicalised, never a Dart-derived path.
-  Widget _folderSection() {
+  Widget _localFilesSection() {
     return _section('Local files', [
       Wrap(
         spacing: 8,
