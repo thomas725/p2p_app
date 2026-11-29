@@ -316,6 +316,11 @@ Shipped after the core:
 - Bound-device display names: Flutter Settings renders the same canonical
   Rust-resolved name as the TUI while taps still target the peer ID. Record:
   [`archive/2026-11-29_bound_devices_display_name_parity.md`](archive/2026-11-29_bound_devices_display_name_parity.md).
+- Rust-minted disconnect clock: `PeerDisconnected` carries the close-time
+  timestamp and `SwarmEventJson` carries one canonical `LastConnection` DTO, so
+  both frontends render the same label and clock with no Dart-side time math.
+  Record:
+  [`archive/2026-11-29_rust_minted_disconnect_clock.md`](archive/2026-11-29_rust_minted_disconnect_clock.md).
 
 Still open (UI/integration, not protocol work):
 

@@ -136,7 +136,10 @@ fn test_swarm_event_debug() {
     let connected_debug = format!("{connected:?}");
     assert!(connected_debug.contains("peer4"));
 
-    let disconnected = SwarmEvent::PeerDisconnected("peer5".to_string());
+    let disconnected = SwarmEvent::PeerDisconnected {
+        peer_id: "peer5".to_string(),
+        at: 1.0,
+    };
     let disconnected_debug = format!("{disconnected:?}");
     assert!(disconnected_debug.contains("peer5"));
 

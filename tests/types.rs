@@ -59,8 +59,14 @@ fn swarm_event_peer_connected() {
 
 #[test]
 fn swarm_event_peer_disconnected() {
-    let ev = SwarmEvent::PeerDisconnected("12D3KooWABC".into());
-    assert_eq!(format!("{ev:?}"), "PeerDisconnected(\"12D3KooWABC\")");
+    let ev = SwarmEvent::PeerDisconnected {
+        peer_id: "12D3KooWABC".into(),
+        at: 1.0,
+    };
+    assert_eq!(
+        format!("{ev:?}"),
+        "PeerDisconnected { peer_id: \"12D3KooWABC\", at: 1.0 }"
+    );
 }
 
 #[test]

@@ -397,9 +397,9 @@ fn process_event_for_mobile(ev: &SwarmEvent) -> Option<SwarmCommand> {
                 reply_to: None,
             })
         }
-        SwarmEvent::PeerDisconnected(peer_id) => {
+        SwarmEvent::PeerDisconnected { peer_id, at } => {
             if let Ok(mut set) = CONNECTED_PEERS.lock() {
-                set.on_peer_disconnected(peer_id, crate::current_timestamp());
+                set.on_peer_disconnected(peer_id, *at);
                 // Feed the peer-session history used for `get_network_size()`.
                 let _ =
                     crate::peers::record_peer_session(i32::try_from(set.len()).unwrap_or(i32::MAX));
@@ -1447,6 +1447,10 @@ pub struct SwarmEventJson {
     pub peer_id: Option<String>,
     /// Event-specific payload (group name, user ID, call ID, NAT status…).
     pub content: Option<String>,
+    /// Canonical last-connection snapshot for a disconnect event. Rust mints
+    /// the timestamp at close time and resolves the label, so no frontend
+    /// assembles its own clock or petname.
+    pub last_connection: Option<crate::connected::LastConnection>,
     /// Round-trip time of a live message, in canonical display form.
     pub latency: Option<String>,
     /// Nickname announced by the peer, when applicable.
@@ -1503,7 +1507,7 @@ fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
             peer_id: Some(id),
             ..event_with_type("peer_connected")
         },
-        SwarmEvent::PeerDisconnected(id) => disconnected_event_json(id),
+        SwarmEvent::PeerDisconnected { peer_id, at } => disconnected_event_json(peer_id, at),
         SwarmEvent::ListenAddrEstablished(addr) => SwarmEventJson {
             address: Some(addr),
             ..event_with_type("listen_addr")
@@ -1661,14 +1665,16 @@ fn call_lane_event_json(ev: SwarmEvent) -> SwarmEventJson {
     }
 }
 
-/// JSON envelope for a lost connection: `content` carries the canonical Rust
-/// display label so both frontends name the last-lost peer the same way, even
-/// when that peer is no longer in the roster.
-fn disconnected_event_json(peer_id: String) -> SwarmEventJson {
+/// JSON envelope for a lost connection: Rust mints the canonical
+/// [`crate::connected::LastConnection`] from the timestamp carried by the
+/// swarm event, so both frontends render the same label and local clock even
+/// when that peer has already left the roster.
+fn disconnected_event_json(peer_id: String, at: f64) -> SwarmEventJson {
+    let last_connection = crate::connected::LastConnection::from_epoch(&peer_id, at);
     SwarmEventJson {
         event_type: "peer_disconnected".into(),
-        content: Some(crate::nickname::get_peer_display_name_or_short(&peer_id)),
         peer_id: Some(peer_id),
+        last_connection: Some(last_connection),
         ..default_event()
     }
 }
@@ -1711,6 +1717,7 @@ const fn default_event() -> SwarmEventJson {
         event_type: String::new(),
         peer_id: None,
         content: None,
+        last_connection: None,
         latency: None,
         nickname: None,
         msg_id: None,
@@ -1740,6 +1747,7 @@ fn message_event_json(event_type: &str, m: crate::MessageEvent) -> SwarmEventJso
         event_type: event_type.to_string(),
         peer_id: Some(m.peer_id),
         content: Some(m.content),
+        last_connection: None,
         latency: m.latency,
         nickname: m.nickname,
         msg_id: m.msg_id,

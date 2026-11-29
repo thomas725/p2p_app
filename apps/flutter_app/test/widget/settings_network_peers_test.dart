@@ -12,7 +12,6 @@ const _live = LiveStatus(
   connectedCount: 0,
   connectedPeerIds: [],
   listenAddresses: [],
-  lastConnectionAt: null,
 );
 
 Widget _app() => MaterialApp(
@@ -98,7 +97,10 @@ void main() {
     expect(fake.networkPeers.single.kind, 'bootstrap');
     expect(fake.networkPeers.single.multiaddr, '/ip4/9.9.9.9/tcp/4001');
     expect(find.text('/ip4/9.9.9.9/tcp/4001'), findsOneWidget);
-    expect(find.textContaining('applies on the next node start'), findsOneWidget);
+    expect(
+      find.textContaining('applies on the next node start'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('shows Rust validation errors without adding a row', (

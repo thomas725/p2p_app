@@ -664,7 +664,10 @@ async fn handle_connection_closed(
     // not decrement the frontends' counts or record a phantom session sample.
     if announced.on_disconnected(&peer_id.to_string()) {
         let _ = event_tx
-            .send(SwarmEvent::PeerDisconnected(peer_id.to_string()))
+            .send(SwarmEvent::PeerDisconnected {
+                peer_id: peer_id.to_string(),
+                at: crate::current_timestamp(),
+            })
             .await;
     }
     // Once the peer's last connection is gone it can no longer serve any pull

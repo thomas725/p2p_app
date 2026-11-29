@@ -882,13 +882,17 @@ fn test_process_swarm_event_dm_adds_message() {
 async fn test_process_swarm_event_peer_disconnected_decrements() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let disconnected_at = 1_700_000_000.0;
     {
         let mut s = state.lock().await;
         s.concurrent_peers = 3;
     }
 
     process_swarm_event(
-        SwarmEvent::PeerDisconnected("peer-x".to_string()),
+        SwarmEvent::PeerDisconnected {
+            peer_id: "peer-x".to_string(),
+            at: disconnected_at,
+        },
         &state,
         &swarm_cmd_tx,
     )
@@ -896,6 +900,10 @@ async fn test_process_swarm_event_peer_disconnected_decrements() {
 
     let s = state.lock().await;
     assert_eq!(s.concurrent_peers, 2);
+    assert_eq!(
+        s.connected.last_disconnection(),
+        Some(("peer-x", disconnected_at))
+    );
 }
 
 #[test]
@@ -933,7 +941,10 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
         )
         .await;
         process_swarm_event(
-            SwarmEvent::PeerDisconnected("peer-a".to_string()),
+            SwarmEvent::PeerDisconnected {
+                peer_id: "peer-a".to_string(),
+                at: 1.0,
+            },
             &state,
             &swarm_cmd_tx,
         )
@@ -945,7 +956,10 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
         }
 
         process_swarm_event(
-            SwarmEvent::PeerDisconnected("peer-b".to_string()),
+            SwarmEvent::PeerDisconnected {
+                peer_id: "peer-b".to_string(),
+                at: 2.0,
+            },
             &state,
             &swarm_cmd_tx,
         )

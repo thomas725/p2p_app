@@ -75,9 +75,15 @@ fn test_swarm_event_peer_connected() {
 
 #[test]
 fn test_swarm_event_peer_disconnected() {
-    let event = SwarmEvent::PeerDisconnected("peer1".to_string());
+    let event = SwarmEvent::PeerDisconnected {
+        peer_id: "peer1".to_string(),
+        at: 1_700_000_000.0,
+    };
     match event {
-        SwarmEvent::PeerDisconnected(id) => assert_eq!(id, "peer1"),
+        SwarmEvent::PeerDisconnected { peer_id, at } => {
+            assert_eq!(peer_id, "peer1");
+            assert_eq!(at, 1_700_000_000.0);
+        }
         _ => panic!("expected PeerDisconnected"),
     }
 }

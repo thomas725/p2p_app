@@ -16,7 +16,6 @@ const _live = LiveStatus(
   connectedCount: 0,
   connectedPeerIds: [],
   listenAddresses: [],
-  lastConnectionAt: null,
 );
 
 Widget _app({
@@ -293,7 +292,6 @@ void main() {
           connectedCount: 3,
           connectedPeerIds: ['peer-z', 'peer-a', 'peer-m'],
           listenAddresses: [],
-          lastConnectionAt: null,
         ),
         peers: const [
           MobilePeerRecord(
@@ -334,7 +332,7 @@ void main() {
     expect(opened, ['peer-a']);
   });
 
-  testWidgets('Last connection lost names the peer from the event', (
+  testWidgets('Last connection lost renders the Rust DTO verbatim', (
     tester,
   ) async {
     _useTallSurface(tester);
@@ -346,15 +344,20 @@ void main() {
           connectedCount: 0,
           connectedPeerIds: [],
           listenAddresses: [],
-          lastConnectionAt: null,
-          lastConnectionPeerId: '12D3KooWLastPeer',
+          lastConnection: LastConnection(
+            peerId: '12D3KooWLastPeer',
+            label: 'Brave Otter (er9)',
+            timestamp: '2026-11-28 09:41:12',
+          ),
         ),
+        // A stale roster name must not override the snapshot Rust minted when
+        // the connection closed.
         peers: const [
           MobilePeerRecord(
             peerId: '12D3KooWLastPeer',
             firstSeen: '2026-11-20 10:00:00',
             lastSeen: '2026-11-21 09:00:00',
-            displayName: 'Brave Otter (er9)',
+            displayName: 'Renamed Otter (zz9)',
           ),
         ],
       ),
@@ -362,37 +365,45 @@ void main() {
     await tester.pump();
 
     expect(find.text('Last connection lost'), findsOneWidget);
-    expect(find.text('Never · Brave Otter (er9)'), findsOneWidget);
+    expect(
+      find.text('2026-11-28 09:41:12 · Brave Otter (er9)'),
+      findsOneWidget,
+    );
+    expect(find.text('Renamed Otter (zz9)'), findsNothing);
   });
 
-  testWidgets(
-    'Last connection lost prefers the Rust label for a departed peer',
-    (tester) async {
-      _useTallSurface(tester);
-      await tester.pumpWidget(
-        _app(
-          userId: 'user-abc',
-          devices: const [],
-          liveStatus: const LiveStatus(
-            connectedCount: 0,
-            connectedPeerIds: [],
-            listenAddresses: [],
-            lastConnectionAt: null,
-            lastConnectionPeerId: '12D3KooWDepartedPeer',
-            lastConnectionLabel: 'Brave Otter (er9)',
+  testWidgets('Last connection lost keeps the Rust label for a departed peer', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        liveStatus: const LiveStatus(
+          connectedCount: 0,
+          connectedPeerIds: [],
+          listenAddresses: [],
+          lastConnection: LastConnection(
+            peerId: '12D3KooWDepartedPeer',
+            label: 'Brave Otter (er9)',
+            timestamp: '2026-11-28 09:41:12',
           ),
-          // No roster row: the label came from Rust at disconnect time and must
-          // survive the peer leaving the roster.
-          peers: const [],
         ),
-      );
-      await tester.pump();
+        // No roster row: the label came from Rust at disconnect time and must
+        // survive the peer leaving the roster.
+        peers: const [],
+      ),
+    );
+    await tester.pump();
 
-      expect(find.text('Last connection lost'), findsOneWidget);
-      expect(find.text('Never · Brave Otter (er9)'), findsOneWidget);
-      expect(find.text('12D3KooWDepartedPeer'), findsNothing);
-    },
-  );
+    expect(find.text('Last connection lost'), findsOneWidget);
+    expect(
+      find.text('2026-11-28 09:41:12 · Brave Otter (er9)'),
+      findsOneWidget,
+    );
+    expect(find.text('12D3KooWDepartedPeer'), findsNothing);
+  });
 
   testWidgets('Last connection lost uses the Rust fallback after a restart', (
     tester,
@@ -406,7 +417,6 @@ void main() {
           connectedCount: 0,
           connectedPeerIds: [],
           listenAddresses: [],
-          lastConnectionAt: null,
           lastConnection: LastConnection(
             peerId: '12D3KooWRestartedPeer',
             label: 'Calm Falcon (k2m)',
@@ -521,7 +531,6 @@ void main() {
         connectedCount: 4,
         connectedPeerIds: [],
         listenAddresses: [],
-        lastConnectionAt: null,
       ),
     );
     addTearDown(notifier.dispose);
@@ -538,7 +547,6 @@ void main() {
       connectedCount: 16,
       connectedPeerIds: [],
       listenAddresses: [],
-      lastConnectionAt: null,
     );
     await tester.pumpAndSettle();
     expect(find.text('Large'), findsOneWidget);
@@ -548,7 +556,6 @@ void main() {
       connectedCount: 0,
       connectedPeerIds: [],
       listenAddresses: [],
-      lastConnectionAt: null,
     );
     await tester.pumpAndSettle();
     expect(find.text('Small'), findsOneWidget);

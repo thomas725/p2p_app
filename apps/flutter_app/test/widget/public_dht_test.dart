@@ -12,7 +12,6 @@ const _live = LiveStatus(
   connectedCount: 0,
   connectedPeerIds: [],
   listenAddresses: [],
-  lastConnectionAt: null,
 );
 
 void _useTallSurface(WidgetTester tester) {

@@ -4700,6 +4700,8 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
         let mut var_eventType = <String>::sse_decode(deserializer);
         let mut var_peerId = <Option<String>>::sse_decode(deserializer);
         let mut var_content = <Option<String>>::sse_decode(deserializer);
+        let mut var_lastConnection =
+            <Option<crate::connected::LastConnection>>::sse_decode(deserializer);
         let mut var_latency = <Option<String>>::sse_decode(deserializer);
         let mut var_nickname = <Option<String>>::sse_decode(deserializer);
         let mut var_msgId = <Option<String>>::sse_decode(deserializer);
@@ -4718,6 +4720,7 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
             event_type: var_eventType,
             peer_id: var_peerId,
             content: var_content,
+            last_connection: var_lastConnection,
             latency: var_latency,
             nickname: var_nickname,
             msg_id: var_msgId,
@@ -5792,6 +5795,7 @@ impl flutter_rust_bridge::IntoDart for crate::mobile_node::SwarmEventJson {
             self.event_type.into_into_dart().into_dart(),
             self.peer_id.into_into_dart().into_dart(),
             self.content.into_into_dart().into_dart(),
+            self.last_connection.into_into_dart().into_dart(),
             self.latency.into_into_dart().into_dart(),
             self.nickname.into_into_dart().into_dart(),
             self.msg_id.into_into_dart().into_dart(),
@@ -6646,6 +6650,7 @@ impl SseEncode for crate::mobile_node::SwarmEventJson {
         <String>::sse_encode(self.event_type, serializer);
         <Option<String>>::sse_encode(self.peer_id, serializer);
         <Option<String>>::sse_encode(self.content, serializer);
+        <Option<crate::connected::LastConnection>>::sse_encode(self.last_connection, serializer);
         <Option<String>>::sse_encode(self.latency, serializer);
         <Option<String>>::sse_encode(self.nickname, serializer);
         <Option<String>>::sse_encode(self.msg_id, serializer);

@@ -83,9 +83,9 @@ fn test_event_to_json_peer_connected() {
 #[test]
 #[serial(db)]
 fn test_event_to_json_peer_disconnected() {
-    // The disconnect event carries the canonical Rust display label, so
-    // isolate the DB and clear the global name cache for a deterministic
-    // assertion (resolution can persist a generated name).
+    // The disconnect event carries the canonical Rust DTO, so isolate the DB
+    // and clear the global name cache for a deterministic assertion (resolution
+    // can persist a generated name).
     let _guard = crate::db::shared_db_test_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -102,10 +102,22 @@ fn test_event_to_json_peer_disconnected() {
     crate::nickname::set_peer_local_nickname("peer-disconnect-label", "Alice")
         .expect("set nickname");
 
-    let j = event_to_json(SwarmEvent::PeerDisconnected("peer-disconnect-label".into()));
+    let at = 1_700_000_000.0;
+    let j = event_to_json(SwarmEvent::PeerDisconnected {
+        peer_id: "peer-disconnect-label".into(),
+        at,
+    });
     assert_eq!(j.event_type, "peer_disconnected");
     assert_eq!(j.peer_id.as_deref(), Some("peer-disconnect-label"));
-    assert_eq!(j.content.as_deref(), Some("Alice (bel)"));
+    assert!(j.content.is_none());
+    assert_eq!(
+        j.last_connection,
+        Some(crate::connected::LastConnection {
+            peer_id: "peer-disconnect-label".into(),
+            label: "Alice (bel)".into(),
+            timestamp: crate::fmt::format_epoch_seconds(at),
+        })
+    );
 }
 
 #[test]
@@ -600,7 +612,13 @@ fn test_process_event_peer_connected_returns_greeting() {
 
 #[test]
 fn test_process_event_ignored_variants() {
-    assert!(process_event_for_mobile(&SwarmEvent::PeerDisconnected("p1".into())).is_none());
+    assert!(
+        process_event_for_mobile(&SwarmEvent::PeerDisconnected {
+            peer_id: "p1".into(),
+            at: 1.0,
+        })
+        .is_none()
+    );
     assert!(
         process_event_for_mobile(&SwarmEvent::ListenAddrEstablished(
             "/ip4/0.0.0.0/tcp/0".into()

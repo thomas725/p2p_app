@@ -512,6 +512,7 @@ class HttpNodeApi implements NodeApi {
       eventType: m['eventType'] as String,
       peerId: m['peerId'] as String?,
       content: m['content'] as String?,
+      lastConnection: lastConnectionFromJson(m['lastConnection']),
       latency: m['latency'] as String?,
       nickname: m['nickname'] as String?,
       msgId: m['msgId'] as String?,

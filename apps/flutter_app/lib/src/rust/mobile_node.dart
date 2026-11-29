@@ -3,6 +3,7 @@
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
+import 'connected.dart';
 import 'frb_generated.dart';
 import 'notifications.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -423,6 +424,11 @@ class SwarmEventJson {
   /// Event-specific payload (group name, user ID, call ID, NAT status…).
   final String? content;
 
+  /// Canonical last-connection snapshot for a disconnect event. Rust mints
+  /// the timestamp at close time and resolves the label, so no frontend
+  /// assembles its own clock or petname.
+  final LastConnection? lastConnection;
+
   /// Round-trip time of a live message, in canonical display form.
   final String? latency;
 
@@ -466,6 +472,7 @@ class SwarmEventJson {
     required this.eventType,
     this.peerId,
     this.content,
+    this.lastConnection,
     this.latency,
     this.nickname,
     this.msgId,
@@ -485,6 +492,7 @@ class SwarmEventJson {
       eventType.hashCode ^
       peerId.hashCode ^
       content.hashCode ^
+      lastConnection.hashCode ^
       latency.hashCode ^
       nickname.hashCode ^
       msgId.hashCode ^
@@ -506,6 +514,7 @@ class SwarmEventJson {
           eventType == other.eventType &&
           peerId == other.peerId &&
           content == other.content &&
+          lastConnection == other.lastConnection &&
           latency == other.latency &&
           nickname == other.nickname &&
           msgId == other.msgId &&

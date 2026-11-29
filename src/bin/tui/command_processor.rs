@@ -440,7 +440,9 @@ async fn process_swarm_event(
         SwarmEvent::PeerConnected(peer_id) => {
             handle_peer_connected(state, swarm_cmd_tx, peer_id).await;
         }
-        SwarmEvent::PeerDisconnected(peer_id) => handle_peer_disconnected(state, peer_id).await,
+        SwarmEvent::PeerDisconnected { peer_id, at } => {
+            handle_peer_disconnected(state, peer_id, at).await;
+        }
         SwarmEvent::ListenAddrEstablished(addr) => {
             p2plog_debug(format!("Listening on: {addr}"));
         }
@@ -750,13 +752,13 @@ async fn handle_peer_connected(
 }
 
 /// Peer disconnect: count-down + connected-overlay bookkeeping, and feed the
-/// peer-session history used for `get_network_size()`.
-async fn handle_peer_disconnected(state: &SharedState, peer_id: String) {
+/// peer-session history used for `get_network_size()`. The timestamp is minted
+/// once by the swarm handler and carried on the event, so both frontends agree.
+async fn handle_peer_disconnected(state: &SharedState, peer_id: String, at: f64) {
     let count = {
         let mut s = state.lock().await;
         let count = apply_peer_disconnected_count(&mut s);
-        s.connected
-            .on_peer_disconnected(&peer_id, p2p_app::current_timestamp());
+        s.connected.on_peer_disconnected(&peer_id, at);
         s.clear_typing(&peer_id);
         s.clamp_share_peer_selection();
         count

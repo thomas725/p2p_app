@@ -14,7 +14,6 @@ import 'package:p2p_app_flutter/src/rust/theme.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show requestNotificationPermission;
 import 'package:p2p_app_flutter/src/util/theme.dart';
-import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
 /// Immutable snapshot of the live connection state shown on the Settings page.
 ///
@@ -26,30 +25,17 @@ class LiveStatus {
     required this.connectedCount,
     required this.connectedPeerIds,
     required this.listenAddresses,
-    required this.lastConnectionAt,
-    this.lastConnectionPeerId,
-    this.lastConnectionLabel,
     this.lastConnection,
   });
 
   final int connectedCount;
   final List<String> connectedPeerIds;
   final List<String> listenAddresses;
-  final DateTime? lastConnectionAt;
 
-  /// Peer whose loss produced [lastConnectionAt]. The `peer_disconnected`
-  /// event already carries it, so the Settings row can name the peer as well
-  /// as the time — matching the TUI's "Last connected … to peer …" line.
-  final String? lastConnectionPeerId;
-
-  /// Canonical display label resolved in Rust at disconnect time. Preferred
-  /// over the roster lookup so a peer that has since left the roster is still
-  /// named exactly as the TUI names it. Older/synthetic events omit it.
-  final String? lastConnectionLabel;
-
-  /// Rust-owned fallback for sessions with no disconnect event yet (e.g. just
-  /// after a restart): label and local timestamp already resolved by Rust.
-  /// The live event fields above take precedence whenever present.
+  /// Single Rust-owned snapshot for the "Last connection lost" row. A live
+  /// disconnect supplies the DTO minted at close time; after a restart Rust's
+  /// DB-backed fallback supplies the same shape. Dart never formats a clock
+  /// or resolves a petname itself.
   final LastConnection? lastConnection;
 }
 
@@ -1171,25 +1157,13 @@ class _SettingsState extends State<Settings> {
     return peerId;
   }
 
-  /// The "Last connection lost" value: timestamp plus the peer's display name,
-  /// mirroring the TUI's "Last connected … to peer …" line. The live disconnect
-  /// event wins while this session has one (Rust resolved its label at
-  /// disconnect time so a peer that left the roster is still named correctly).
-  /// With no event yet — e.g. after a restart — use Rust's DB-backed fallback,
-  /// which already carries the label and local timestamp. Never assemble a
-  /// clock or petname here.
+  /// The "Last connection lost" value, copied verbatim from Rust's canonical
+  /// snapshot: the timestamp was minted when the connection closed and the
+  /// label was resolved at that same moment, so a peer that has since left the
+  /// roster is still named correctly. Never assemble a clock or petname here.
   String _lastConnectionLabel() {
-    final peerId = _live.lastConnectionPeerId;
-    if (peerId != null) {
-      final ts = formatTimestamp(_live.lastConnectionAt);
-      final label = _live.lastConnectionLabel ?? _peerDisplay(peerId);
-      return '$ts · $label';
-    }
-    final fallback = _live.lastConnection;
-    if (fallback != null) {
-      return '${fallback.timestamp} · ${fallback.label}';
-    }
-    return 'Never';
+    final last = _live.lastConnection;
+    return last == null ? 'Never' : '${last.timestamp} · ${last.label}';
   }
 
   List<Widget> _connectedPeerRows() {

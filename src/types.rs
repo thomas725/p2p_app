@@ -235,8 +235,13 @@ pub enum SwarmEvent {
     },
     /// Peer connected to the network
     PeerConnected(String),
-    /// Peer disconnected from the network
-    PeerDisconnected(String),
+    /// Peer disconnected from the network, with the Rust clock at close time
+    PeerDisconnected {
+        /// Peer whose connection ended
+        peer_id: String,
+        /// Epoch seconds when the connection closed
+        at: f64,
+    },
     /// Local address established for listening
     ListenAddrEstablished(String),
     /// An externally observed address (from `AutoNAT`/identify) — means we may be

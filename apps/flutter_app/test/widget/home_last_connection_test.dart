@@ -1,7 +1,7 @@
-// The disconnect event carries Rust's canonical display label in `content`.
-// This test drives the real Home event sink and checks that Settings renders
-// that label through the shared LiveStatus notifier, even when the peer never
-// appears in the roster.
+// The disconnect event carries Rust's canonical `LastConnection` DTO (label
+// resolved and timestamp minted at close time). This test drives the real Home
+// event sink and checks that Settings renders that DTO through the shared
+// LiveStatus notifier, even when the peer never appears in the roster.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +42,11 @@ void main() {
       const SwarmEventJson(
         eventType: 'peer_disconnected',
         peerId: '12D3KooWDepartedPeer',
-        content: 'Brave Otter (er9)',
+        lastConnection: LastConnection(
+          peerId: '12D3KooWDepartedPeer',
+          label: 'Brave Otter (er9)',
+          timestamp: '2026-11-28 09:41:12',
+        ),
         encrypted: false,
       ),
     );
@@ -54,7 +58,10 @@ void main() {
     await tester.pump();
 
     expect(find.text('Last connection lost'), findsOneWidget);
-    expect(find.textContaining('Brave Otter (er9)'), findsOneWidget);
+    expect(
+      find.textContaining('2026-11-28 09:41:12 · Brave Otter (er9)'),
+      findsOneWidget,
+    );
     expect(find.textContaining('12D3KooWDepartedPeer'), findsNothing);
   });
 

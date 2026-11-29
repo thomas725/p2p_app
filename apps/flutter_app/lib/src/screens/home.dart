@@ -130,21 +130,12 @@ class _HomeScreenState extends State<HomeScreen> {
   int _connectedCount = 0;
   final List<String> _connectedPeerIds = [];
   final List<String> _listenAddresses = [];
-  DateTime? _lastConnectionAt;
 
-  /// Peer whose loss produced [_lastConnectionAt], so Settings can name the
-  /// last peer as well as the time (mirrors the TUI's last-connected line).
-  String? _lastConnectionPeerId;
-
-  /// Canonical display label resolved by Rust on the disconnect event. Kept
-  /// alongside the id so Settings can name a peer that has left the roster.
-  String? _lastConnectionLabel;
-
-  /// Rust-owned fallback for the last-connected row when this session has seen
-  /// no disconnect (e.g. right after a restart). Holds both the label and the
-  /// locally formatted timestamp, so Dart never recomputes either. The live
-  /// event above always wins when present; this is only used when it is not.
-  LastConnection? _rustLastConnection;
+  /// Single Rust-owned snapshot for the Settings "Last connection lost" row.
+  /// A live disconnect supplies the DTO minted at close time; after a restart
+  /// Rust's DB-backed fallback supplies the same shape. Dart never assembles
+  /// a clock or a display name.
+  LastConnection? _lastConnection;
 
   /// Device-binding intros already being prompted for (peer_id → device_pubkey),
   /// so repeated `device_binding_intro` events never stack dialogs.
@@ -169,10 +160,6 @@ class _HomeScreenState extends State<HomeScreen> {
       connectedCount: 0,
       connectedPeerIds: [],
       listenAddresses: [],
-      lastConnectionAt: null,
-      lastConnectionPeerId: null,
-      lastConnectionLabel: null,
-      lastConnection: null,
     ),
   );
 
@@ -205,10 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
       connectedCount: _connectedCount,
       connectedPeerIds: List<String>.from(_connectedPeerIds),
       listenAddresses: List<String>.from(_listenAddresses),
-      lastConnectionAt: _lastConnectionAt,
-      lastConnectionPeerId: _lastConnectionPeerId,
-      lastConnectionLabel: _lastConnectionLabel,
-      lastConnection: _rustLastConnection,
+      lastConnection: _lastConnection,
     );
   }
 
@@ -223,11 +207,11 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!_serviceRunning) return;
     // Load the Rust-owned last-connected fallback. Live disconnect events win
     // while this session has one, so only fill it when none has been seen.
-    if (_lastConnectionPeerId == null) {
+    if (_lastConnection == null) {
       try {
         final last = await nodeApi.getLastConnection();
-        if (mounted && last != null && _lastConnectionPeerId == null) {
-          setState(() => _rustLastConnection = last);
+        if (mounted && last != null && _lastConnection == null) {
+          setState(() => _lastConnection = last);
         }
       } catch (_) {}
     }
@@ -791,12 +775,10 @@ class _HomeScreenState extends State<HomeScreen> {
             _connectedPeerIds.remove(event.peerId!);
           }
           _connectedCount = _connectedPeerIds.length;
-          _lastConnectionAt = DateTime.now();
-          // Rust resolves the canonical display label at disconnect time; keep
-          // both it and the id so Settings can name a peer that has since left
-          // the roster (the TUI's last-connected row does the same).
-          _lastConnectionPeerId = event.peerId;
-          _lastConnectionLabel = event.content;
+          // Rust mints the timestamp at close time and resolves the display
+          // name from the canonical lookup, so use its DTO verbatim — never
+          // assemble a clock or petname here.
+          _lastConnection = event.lastConnection;
         });
         _refreshRoster();
         break;
@@ -1069,10 +1051,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _connectedPeerIds.clear();
           _listenAddresses.clear();
           _groups = [];
-          _lastConnectionAt = null;
-          _lastConnectionPeerId = null;
-          _lastConnectionLabel = null;
-          _rustLastConnection = null;
+          _lastConnection = null;
         });
         _syncLiveStatus();
       } else {
@@ -1091,10 +1070,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _connectedCount = 0;
           _connectedPeerIds.clear();
           _listenAddresses.clear();
-          _lastConnectionAt = null;
-          _lastConnectionPeerId = null;
-          _lastConnectionLabel = null;
-          _rustLastConnection = null;
+          _lastConnection = null;
         });
         final status = await nodeApi.getMobilePeerStatus();
         setState(() => _status = status);

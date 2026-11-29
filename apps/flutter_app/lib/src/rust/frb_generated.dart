@@ -4540,24 +4540,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SwarmEventJson dco_decode_swarm_event_json(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 15)
-      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
+    if (arr.length != 16)
+      throw Exception('unexpected arr length: expect 16 but see ${arr.length}');
     return SwarmEventJson(
       eventType: dco_decode_String(arr[0]),
       peerId: dco_decode_opt_String(arr[1]),
       content: dco_decode_opt_String(arr[2]),
-      latency: dco_decode_opt_String(arr[3]),
-      nickname: dco_decode_opt_String(arr[4]),
-      msgId: dco_decode_opt_String(arr[5]),
-      replyTo: dco_decode_opt_box_autoadd_reply_ref(arr[6]),
-      attachment: dco_decode_opt_box_autoadd_mobile_attachment(arr[7]),
-      encrypted: dco_decode_bool(arr[8]),
-      address: dco_decode_opt_String(arr[9]),
-      groupId: dco_decode_opt_String(arr[10]),
-      devicePubkey: dco_decode_opt_list_prim_u_8_strict(arr[11]),
-      audio: dco_decode_opt_list_prim_i_16_strict(arr[12]),
-      notification: dco_decode_opt_box_autoadd_notification(arr[13]),
-      notice: dco_decode_opt_String(arr[14]),
+      lastConnection: dco_decode_opt_box_autoadd_last_connection(arr[3]),
+      latency: dco_decode_opt_String(arr[4]),
+      nickname: dco_decode_opt_String(arr[5]),
+      msgId: dco_decode_opt_String(arr[6]),
+      replyTo: dco_decode_opt_box_autoadd_reply_ref(arr[7]),
+      attachment: dco_decode_opt_box_autoadd_mobile_attachment(arr[8]),
+      encrypted: dco_decode_bool(arr[9]),
+      address: dco_decode_opt_String(arr[10]),
+      groupId: dco_decode_opt_String(arr[11]),
+      devicePubkey: dco_decode_opt_list_prim_u_8_strict(arr[12]),
+      audio: dco_decode_opt_list_prim_i_16_strict(arr[13]),
+      notification: dco_decode_opt_box_autoadd_notification(arr[14]),
+      notice: dco_decode_opt_String(arr[15]),
     );
   }
 
@@ -5879,6 +5880,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_eventType = sse_decode_String(deserializer);
     var var_peerId = sse_decode_opt_String(deserializer);
     var var_content = sse_decode_opt_String(deserializer);
+    var var_lastConnection = sse_decode_opt_box_autoadd_last_connection(
+      deserializer,
+    );
     var var_latency = sse_decode_opt_String(deserializer);
     var var_nickname = sse_decode_opt_String(deserializer);
     var var_msgId = sse_decode_opt_String(deserializer);
@@ -5899,6 +5903,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       eventType: var_eventType,
       peerId: var_peerId,
       content: var_content,
+      lastConnection: var_lastConnection,
       latency: var_latency,
       nickname: var_nickname,
       msgId: var_msgId,
@@ -7024,6 +7029,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.eventType, serializer);
     sse_encode_opt_String(self.peerId, serializer);
     sse_encode_opt_String(self.content, serializer);
+    sse_encode_opt_box_autoadd_last_connection(self.lastConnection, serializer);
     sse_encode_opt_String(self.latency, serializer);
     sse_encode_opt_String(self.nickname, serializer);
     sse_encode_opt_String(self.msgId, serializer);

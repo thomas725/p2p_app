@@ -162,7 +162,10 @@ fn test_swarm_event_variants() {
     let connected = SwarmEvent::PeerConnected("ConnectedPeer".to_string());
     assert!(format!("{connected:?}").contains("PeerConnected"));
 
-    let disconnected = SwarmEvent::PeerDisconnected("DisconnectedPeer".to_string());
+    let disconnected = SwarmEvent::PeerDisconnected {
+        peer_id: "DisconnectedPeer".to_string(),
+        at: 1.0,
+    };
     assert!(format!("{disconnected:?}").contains("PeerDisconnected"));
 
     // Test ListenAddrEstablished
