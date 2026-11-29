@@ -19,13 +19,18 @@
 
 mod test_utils;
 
+use chrono::DateTime;
+use diesel::prelude::{ExpressionMethods, QueryDsl, RunQueryDsl};
 use p2p_app::location::{self, LocationShareInput};
 use p2p_app::messages::MessageMeta;
+use p2p_app::types::MAX_DM_HISTORY;
 use serial_test::serial;
 use test_utils::with_test_db;
 
 /// 2023-11-14T22:13:20Z, matching the unit suite's canonical timestamp fixture.
 const BASE_TIME: f64 = 1_700_000_000.0;
+/// Integer form of [`BASE_TIME`] for deterministic `messages.created_at` rows.
+const BASE_CREATED_SECS: i64 = 1_700_000_000;
 
 fn share_input(sequence: u32, latitude: f64) -> LocationShareInput {
     LocationShareInput {
@@ -77,6 +82,19 @@ fn save_incoming_dm(
     p2p_app::messages::save_message_with_meta(body, Some(sender), "chat", true, Some(target), meta)
         .expect("save incoming DM")
         .id
+}
+
+/// Override the database clock on one row so a cap test can distinguish the
+/// newest DMs from the oldest ones without sleeping.
+fn backdate_message(id: i32, created_secs: i64) {
+    let created_at = DateTime::from_timestamp(created_secs, 0)
+        .expect("valid timestamp")
+        .naive_utc();
+    let conn = &mut p2p_app::db::sqlite_connect().expect("connect");
+    diesel::update(p2p_app::generated::schema::messages::table.find(id))
+        .set(p2p_app::generated::schema::messages::created_at.eq(created_at))
+        .execute(conn)
+        .expect("backdate message");
 }
 
 #[test]
@@ -225,6 +243,64 @@ fn load_location_track_filters_by_device_direction_and_time_window() {
         )
         .expect("track from api wrapper");
         assert_eq!(via_api, points);
+    });
+}
+
+#[test]
+#[serial]
+fn load_location_track_caps_to_the_newest_dms() {
+    with_test_db(|| {
+        let sender = "12D3KooLocationCapSender";
+        let local = "12D3KooLocationCapLocal";
+        let cap = i64::try_from(MAX_DM_HISTORY).expect("history cap fits i64");
+
+        // Fill the cap with older, non-location DMs, then add two fresh points.
+        // The old ASC-before-LIMIT query kept the filler and dropped both points.
+        for index in 0..MAX_DM_HISTORY {
+            let id = save_incoming_dm(
+                sender,
+                local,
+                "plain chat filler",
+                BASE_TIME,
+                &format!("loc-cap-filler-{index}"),
+            );
+            let offset = i64::try_from(index).expect("loop index fits i64");
+            backdate_message(id, BASE_CREATED_SECS + offset);
+        }
+
+        let first = save_incoming_dm(
+            sender,
+            local,
+            &canonical_body_at(1, 52.61, BASE_TIME + 1.0),
+            BASE_TIME + 1.0,
+            "loc-cap-newest-1",
+        );
+        backdate_message(first, BASE_CREATED_SECS + cap);
+        let second = save_incoming_dm(
+            sender,
+            local,
+            &canonical_body_at(2, 52.62, BASE_TIME + 2.0),
+            BASE_TIME + 2.0,
+            "loc-cap-newest-2",
+        );
+        backdate_message(second, BASE_CREATED_SECS + cap + 1);
+
+        let points = p2p_app::messages::load_location_track(sender.to_string(), None, None)
+            .expect("track from messages loader");
+        assert_eq!(
+            points
+                .iter()
+                .map(|point| point.sequence)
+                .collect::<Vec<_>>(),
+            vec![1, 2]
+        );
+        assert_eq!(
+            points
+                .iter()
+                .map(|point| point.latitude)
+                .collect::<Vec<_>>(),
+            vec![52.61, 52.62]
+        );
     });
 }
 

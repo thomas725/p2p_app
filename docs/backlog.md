@@ -333,6 +333,10 @@ Shipped after the core:
   joined the parameterized-router assertions, closing the last two gaps the
   exhaustive FRB↔web audit found. Record:
   [`archive/2026-11-29_web_dispatch_guard_full_coverage.md`](archive/2026-11-29_web_dispatch_guard_full_coverage.md).
+- Location tracks apply the DM history cap to the newest rows: the loader now
+  selects DESC + `LIMIT` before sorting by the sender's embedded timestamp, so
+  busy peers no longer lose their freshest samples. Record:
+  [`archive/2026-11-29_location_track_newest_cap.md`](archive/2026-11-29_location_track_newest_cap.md).
 
 Still open (UI/integration, not protocol work):
 

@@ -302,6 +302,11 @@ pub fn load_direct_messages(target_peer: &str, limit: usize) -> color_eyre::Resu
 /// (`"24 hours ago"`, ISO dates, `"now"`, or empty for unbounded); Rust owns
 /// their grammar via [`crate::location::parse_location_time_filter`].
 ///
+/// As with [`load_direct_messages`], the cap applies to the *newest* rows:
+/// select DESC + `LIMIT`, then sort by the sender's embedded timestamp. Ordering
+/// ASC before limiting would keep the oldest DMs and silently drop recent
+/// samples once one device exceeds the cap.
+///
 /// # Errors
 /// Returns a validation error for a bad filter or a human-readable DB error.
 pub fn load_location_track(
@@ -325,7 +330,8 @@ pub fn load_location_track(
         .filter(crate::generated::schema::messages::is_direct.eq(1))
         .filter(crate::generated::schema::messages::sent.eq(0))
         .filter(crate::generated::schema::messages::deleted_at.is_null())
-        .order_by(crate::generated::schema::messages::created_at.asc())
+        .order_by(crate::generated::schema::messages::created_at.desc())
+        .then_order_by(crate::generated::schema::messages::id.desc())
         .limit(crate::usize_limit_to_i64(crate::types::MAX_DM_HISTORY))
         .select(Message::as_select())
         .load(conn)
