@@ -26,7 +26,7 @@ fn test_app_state_to_render_state_defaults() {
     assert_eq!(rs.peers.len(), 0);
     assert_eq!(rs.input_text, "");
     assert!(!rs.is_editing_nickname());
-    assert!(rs.runtime.connected);
+    assert_eq!(rs.network_size, "Small");
     assert_eq!(rs.peer_count, 0);
     assert!(rs.mouse_capture);
     assert_eq!(rs.popup, None);

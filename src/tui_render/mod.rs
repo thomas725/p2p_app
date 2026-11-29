@@ -302,12 +302,7 @@ pub fn render_shortcuts(f: &mut ratatui::Frame, area: Rect, tab_content: &TabCon
 /// Render status bar
 pub fn render_status_bar(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
     let mouse = if state.mouse_capture { "ON" } else { "OFF" };
-    let conn = if state.runtime.connected {
-        "Connected"
-    } else {
-        "Disconnected"
-    };
-    let status = Paragraph::new(format!("{conn} [Mouse: {mouse}]"));
+    let status = Paragraph::new(format!("Connected [Mouse: {mouse}]"));
     f.render_widget(status, area);
 }
 

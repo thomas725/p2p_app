@@ -921,6 +921,13 @@ mod render_tests {
         terminal
             .draw(|f| render_status_bar(f, f.area(), &state))
             .unwrap();
+        let buf = terminal.backend().buffer();
+        let text: String = buf
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Connected [Mouse: OFF]"), "got: {text:?}");
     }
 
     #[test]
@@ -1278,6 +1285,7 @@ mod render_tests {
         assert!(settings.contains("Network peers (0)"), "got: {settings:?}");
         assert!(info.contains("Info"), "got: {info:?}");
         assert!(info.contains("Peer ID:"), "got: {info:?}");
+        assert!(info.contains("Node: Running"), "got: {info:?}");
         assert!(info.contains("Network details:"), "got: {info:?}");
         assert!(!settings.contains("Peer ID:"), "got: {settings:?}");
         assert!(!info.contains("LAN only:"), "got: {info:?}");
@@ -2100,9 +2108,9 @@ fn test_get_tab_content_different_tabs() {
 // ── TuiRenderState field access tests ────────────────────────────────────────
 
 #[test]
-fn test_state_connected_default() {
+fn test_state_connected_peer_ids_default() {
     let state = p2p_app::tui_render_state::TuiRenderState::new();
-    assert!(state.runtime.connected);
+    assert!(state.connected_peer_ids.is_empty());
     assert_eq!(state.peer_count, 0);
 }
 
@@ -2158,7 +2166,7 @@ fn test_state_peer_selection() {
 fn test_state_with_sample_data_extra() {
     let state = p2p_app::tui_render_state::TuiRenderState::with_sample_data();
     assert_eq!(state.tab_titles.len(), 4);
-    assert!(state.runtime.connected);
+    assert_eq!(state.peer_count, 2);
 }
 
 #[test]
@@ -2167,7 +2175,7 @@ fn test_state_default_equals_new() {
     let b = p2p_app::tui_render_state::TuiRenderState::new();
     assert_eq!(a.tab_titles, b.tab_titles);
     assert_eq!(a.active_tab, b.active_tab);
-    assert_eq!(a.runtime.connected, b.runtime.connected);
+    assert_eq!(a.peer_count, b.peer_count);
 }
 
 // ── Contacts muted markers (US-054) ─────────────────────────────────────────

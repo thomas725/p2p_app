@@ -481,7 +481,6 @@ mod tui_tests {
         assert_eq!(state.active_tab, 0);
         assert_eq!(state.messages, VecDeque::new());
         assert_eq!(state.peers.len(), 0);
-        assert!(state.runtime.connected);
     }
 
     #[test]

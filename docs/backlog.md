@@ -488,6 +488,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Always-true TUI runtime status removed | 2026-11-29 | [`archive/2026-11-29_runtime_status_removed.md`](archive/2026-11-29_runtime_status_removed.md) |
 | Mobile test locks recover from poisoning | 2026-11-29 | [`archive/2026-11-29_test_lock_poison_recovery.md`](archive/2026-11-29_test_lock_poison_recovery.md) |
 | Small Rust dead-code cleanup | 2026-11-29 | [`archive/2026-11-29_rust_small_dead_code.md`](archive/2026-11-29_rust_small_dead_code.md) |
 | Open DM routes follow live Home peer rows | 2026-11-29 | [`archive/2026-11-29_flutter_dm_live_rows.md`](archive/2026-11-29_flutter_dm_live_rows.md) |

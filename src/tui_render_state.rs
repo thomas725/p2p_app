@@ -7,15 +7,6 @@ use crate::PeerRecord;
 use crate::types::StringMap;
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
-/// App-liveness flags for the renderer (Settings-tab node status + connection).
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct RuntimeStatus {
-    /// Whether connected to the network.
-    pub connected: bool,
-    /// Whether the node is running (always true in the TUI).
-    pub node_running: bool,
-}
-
 /// Minimum state needed to render a TUI frame
 #[derive(Clone, Debug)]
 pub struct TuiRenderState {
@@ -75,8 +66,6 @@ pub struct TuiRenderState {
     /// Display label of the user contact whose owner-side nickname is being
     /// edited (`None` outside the Contacts-tab nickname prompt).
     pub contact_nickname_target: Option<String>,
-    /// App-liveness flags (connected + node running)
-    pub runtime: RuntimeStatus,
     /// Number of connected peers
     pub peer_count: usize,
     /// Whether mouse is captured (for text input)
@@ -254,10 +243,6 @@ impl TuiRenderState {
             input_mode: crate::InputMode::Chat,
             nickname_peer_id: String::new(),
             contact_nickname_target: None,
-            runtime: RuntimeStatus {
-                connected: true,
-                node_running: true,
-            },
             peer_count: 0,
             mouse_capture: false,
             kitty_keyboard_active: false,

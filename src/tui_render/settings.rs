@@ -435,11 +435,6 @@ fn settings_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
 /// Identity, status and network rows in the right pane.
 fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
     let connected = state.peer_count;
-    let node_status = if state.runtime.node_running {
-        "Running"
-    } else {
-        "Stopped"
-    };
 
     let mut info: Vec<SettingsLine> = Vec::new();
     info.push(SettingsLine::section("Identity"));
@@ -471,7 +466,7 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
     info.push(SettingsLine::section("Status"));
     info.push(SettingsLine::plain(format!("Database: {}", state.db_url)));
     info.push(SettingsLine::plain(format!("Platform: {}", state.platform)));
-    info.push(SettingsLine::plain(format!("Node: {node_status}")));
+    info.push(SettingsLine::plain("Node: Running"));
     info.push(SettingsLine::plain(format!(
         "Network name: {}",
         crate::CHAT_TOPIC

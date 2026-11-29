@@ -14,7 +14,6 @@ fn test_tui_render_state_default() {
 #[test]
 fn test_tui_render_state_new() {
     let state = TuiRenderState::new();
-    assert!(state.runtime.connected);
     assert!(!state.mouse_capture);
     assert!(state.popup.is_none());
     assert!(state.auto_scroll.log);

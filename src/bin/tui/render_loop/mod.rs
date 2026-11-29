@@ -163,10 +163,10 @@ fn share_grant_render_meta(
         })
 }
 
-/// Network settings and liveness fields, shared by the Settings renderer and
-/// the mouse hit-testing path. Kept separate so the full state projection stays
-/// under the project's function-size budget.
-fn network_and_runtime_render_state(state: &AppState) -> p2p_app::TuiRenderState {
+/// Network settings fields, shared by the Settings renderer and the mouse
+/// hit-testing path. Kept separate so the full state projection stays under
+/// the project's function-size budget.
+fn network_render_state(state: &AppState) -> p2p_app::TuiRenderState {
     let connected_peer_count = i64::try_from(state.connected.len()).unwrap_or(i64::MAX);
     p2p_app::TuiRenderState {
         network_size: p2p_app::network::network_size_label(connected_peer_count),
@@ -175,10 +175,6 @@ fn network_and_runtime_render_state(state: &AppState) -> p2p_app::TuiRenderState
         palette: state.palette,
         network_peer_selection: state.network_peer_selection,
         network_peer_kind: state.network_peer_kind.map(|kind| kind.as_str().to_owned()),
-        runtime: p2p_app::tui_render_state::RuntimeStatus {
-            connected: true,
-            node_running: true,
-        },
         ..p2p_app::TuiRenderState::default()
     }
 }
@@ -280,7 +276,7 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
         local_nicknames: state.local_nicknames.clone(),
         received_nicknames: state.received_nicknames.clone(),
         peer_table_offset: state.peer_table_offset,
-        ..network_and_runtime_render_state(state)
+        ..network_render_state(state)
     }
 }
 
