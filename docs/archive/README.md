@@ -142,6 +142,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_peer_lookup_lifecycle.md](2026-11-29_peer_lookup_lifecycle.md) | Public-ID lookup owns its in-flight query; late results cannot clobber the TUI popup | 2026-11-29 |
 | [2026-11-29_unverified_account_hint_notice.md](2026-11-29_unverified_account_hint_notice.md) | One Rust-owned friend-request notice labels the account hint unverified in TUI and Flutter | 2026-11-29 |
 | [2026-11-29_dm_tab_accessor_removed.md](2026-11-29_dm_tab_accessor_removed.md) | Test-only `DynamicTabs::get_dm_tab` removed; assertions use the public `dm_tabs` field | 2026-11-29 |
+| [2026-11-29_android_location_cleanup_fix.md](2026-11-29_android_location_cleanup_fix.md) | Android APK build restored by using `LocationManager.removeUpdates` for live fixes | 2026-11-29 |
 | [2026-11-29_gate_const_regression.md](2026-11-29_gate_const_regression.md) | Restored the non-const `seed_broadcast_unread` signature after a gate-cleanup regression | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |

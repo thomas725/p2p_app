@@ -494,6 +494,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Android location-update cleanup fixed | 2026-11-29 | [`archive/2026-11-29_android_location_cleanup_fix.md`](archive/2026-11-29_android_location_cleanup_fix.md) |
 | Test-only DM tab accessor removed | 2026-11-29 | [`archive/2026-11-29_dm_tab_accessor_removed.md`](archive/2026-11-29_dm_tab_accessor_removed.md) |
 | Unverified account-hint notice parity | 2026-11-29 | [`archive/2026-11-29_unverified_account_hint_notice.md`](archive/2026-11-29_unverified_account_hint_notice.md) |
 | Public-ID lookup lifecycle hardened | 2026-11-29 | [`archive/2026-11-29_peer_lookup_lifecycle.md`](archive/2026-11-29_peer_lookup_lifecycle.md) |

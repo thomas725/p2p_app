@@ -15,12 +15,12 @@
 | Avg Lines/Dart File   |       441 |
 | Avg Chars/Dart File   |    14,403 |
 | Total Kotlin Files    |         5 |
-| Total Kotlin Lines    |     1,060 |
-| Total Kotlin Chars    |    39,580 |
-| Avg Lines/Kotlin File |       212 |
-| Avg Chars/Kotlin File |     7,916 |
+| Total Kotlin Lines    |     1,066 |
+| Total Kotlin Chars    |    39,756 |
+| Avg Lines/Kotlin File |       213 |
+| Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 148 files, 76,123 lines, 2,754,056 characters
+**Grand Total:** 148 files, 76,129 lines, 2,754,232 characters
 
 ## Rust Source Files
 
@@ -305,12 +305,12 @@
 | Folder                      | File                    | Depth | Chars | Lines | Testable | Covered | Purpose                                      |
 |:----------------------------|:------------------------|------:|------:|------:|---------:|--------:|---------------------------------------------:|
 | com/example/p2p_app_flutter | CallAudio.kt            |     6 | 10250 |   286 |        - |       - | Kotlin source file                           |
-| com/example/p2p_app_flutter | LocationSensor.kt       |     7 | 16923 |   436 |        - |       - | Kotlin source file                           |
+| com/example/p2p_app_flutter | LocationSensor.kt       |     7 | 17099 |   442 |        - |       - | Kotlin source file                           |
 | com/example/p2p_app_flutter | MainActivity.kt         |     5 |  4694 |   126 |        - |       - | Flutter activity & method channel bridge     |
 | com/example/p2p_app_flutter | MessageNotifications.kt |     4 |  3431 |    85 |        - |       - | Kotlin source file                           |
 | com/example/p2p_app_flutter | P2pForegroundService.kt |     4 |  4282 |   127 |        - |       - | Foreground service for background networking |
 
-**Total:** 5 files, 1,060 lines, 39,580 characters
+**Total:** 5 files, 1,066 lines, 39,756 characters
 
 ## Kotlin Test Files
 

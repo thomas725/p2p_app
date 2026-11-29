@@ -416,7 +416,13 @@ object LocationSensor {
     }
 
     private fun stopLocationRequest() {
-        locationListener?.let { listener -> locationManager?.unregisterListener(listener) }
+        locationListener?.let { listener ->
+            try {
+                locationManager?.removeUpdates(listener)
+            } catch (_: Exception) {
+                // Best-effort cleanup; the pending reply below still settles the call.
+            }
+        }
         locationListener = null
         locationManager = null
         locationTimeout?.let { mainHandler.removeCallbacks(it) }
