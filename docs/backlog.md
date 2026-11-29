@@ -423,10 +423,11 @@ prompt, Settings toggle, CLI/env override). Phase 2 shipped `LookupPeer` and
 Kademlia peer routing with TUI/Flutter entry points. Phase 3 shipped the signed
 `/p2p-chat/friend-request/1.0.0` lane, observed-peer signature verification,
 fail-open blocklist gating, idempotent live-only invites, explicit accept/decline
-prompts in all three frontends, and consent-gated contact persistence. Phase 4
-(account-ID resolution through a signed device mapping) remains open: an
-unverified `user_id` hint is display-only and never authorizes an owner-level
-contact. See [`peer_discovery_by_id.md`](peer_discovery_by_id.md) for the design,
+prompts in all three frontends, and consent-gated contact persistence. A signed
+`user_id` hint is shown in Rust's canonical notice, explicitly marked
+unverified, but never authorizes an owner-level contact. Phase 4 (account-ID
+resolution through a signed device mapping) remains open. See
+[`peer_discovery_by_id.md`](peer_discovery_by_id.md) for the design,
 precedence rules, and implementation phases.
 
 ### Public bootstrap nodes (US-050) — **shipped**
@@ -493,6 +494,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Unverified account-hint notice parity | 2026-11-29 | [`archive/2026-11-29_unverified_account_hint_notice.md`](archive/2026-11-29_unverified_account_hint_notice.md) |
 | Public-ID lookup lifecycle hardened | 2026-11-29 | [`archive/2026-11-29_peer_lookup_lifecycle.md`](archive/2026-11-29_peer_lookup_lifecycle.md) |
 | Gate-cleanup const regression fixed | 2026-11-29 | [`archive/2026-11-29_gate_const_regression.md`](archive/2026-11-29_gate_const_regression.md) |
 | Dependency features tightened; docs corrected | 2026-11-29 | [`archive/2026-11-29_dependency_feature_audit.md`](archive/2026-11-29_dependency_feature_audit.md) |

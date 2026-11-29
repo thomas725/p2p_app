@@ -348,16 +348,21 @@ fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
         group_id: "g-1".to_string(),
         display_name: "Team Rocket".to_string(),
     });
+    let notice = "Friend request from Alice (eer) — claimed account 12D3KooWaccount (unverified)"
+        .to_string();
     state.friend_request_prompt = Some(crate::tui::state::FriendRequestPrompt {
         request_id: "req-1".to_string(),
         peer_id: "12D3Koooprompt-peer".to_string(),
         display_label: Some("Alice".to_string()),
+        notice: notice.clone(),
     });
 
     // The signed invite outranks an ad-hoc popup and the group-leave prompt,
-    // and spells out that nothing is persisted until the user accepts.
+    // shows Rust's exact notice (including the unverified account hint), and
+    // spells out that nothing is persisted until the user accepts.
     let text = render_popup_text(&state).expect("friend prompt text");
-    assert!(text.contains("Friend request from Alice"));
+    assert!(text.contains(&notice));
+    assert!(text.contains("claimed account 12D3KooWaccount (unverified)"));
     assert!(text.contains("Nothing is added to Contacts until you accept"));
     assert!(text.contains("Accept with 'a'"));
     assert!(!text.contains("ad-hoc"));

@@ -1087,6 +1087,35 @@ async fn test_foreign_peer_lookup_result_leaves_pending_query_armed() {
     assert!(s.popup.is_none());
 }
 
+#[tokio::test]
+async fn test_friend_request_incoming_preserves_rust_notice_in_prompt() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let notice =
+        "Friend request from Alice (eer) \u{2014} claimed account 12D3KooWaccount (unverified)";
+
+    process_swarm_event(
+        SwarmEvent::FriendRequestIncoming {
+            request_id: "req-notice".to_string(),
+            peer_id: "12D3Koooprompt-peer".to_string(),
+            display_label: Some("Alice".to_string()),
+            user_id: Some("12D3KooWaccount".to_string()),
+            notice: notice.to_string(),
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    let prompt = s
+        .friend_request_prompt
+        .as_ref()
+        .expect("friend request prompt");
+    assert_eq!(prompt.request_id, "req-notice");
+    assert_eq!(prompt.notice, notice);
+}
+
 #[test]
 fn test_process_swarm_event_share_peer_selection_clamps() {
     let _guard = p2p_app::db::shared_db_test_lock()

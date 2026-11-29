@@ -32,12 +32,11 @@ fn render_popup_text(state: &AppState) -> Option<String> {
         })
         .or_else(|| {
             state.friend_request_prompt.as_ref().map(|p| {
-                let label = p.display_label.as_deref().unwrap_or(p.peer_id.as_str());
                 format!(
-                    "Friend request from {label} ({})\n\
+                    "{}\n\
                      \nAccept with 'a' \u{b7} decline with 'd' or Esc. \
                      Nothing is added to Contacts until you accept.",
-                    p2p_app::fmt::peer_id_suffix(&p.peer_id)
+                    p.notice
                 )
             })
         })

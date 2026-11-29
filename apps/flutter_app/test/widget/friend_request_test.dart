@@ -6,8 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
-import 'package:p2p_app_flutter/src/rust/mobile_api.dart'
-    show MobilePeerStatus;
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart' show MobilePeerStatus;
 import 'package:p2p_app_flutter/src/screens/home.dart' show promptFriendRequest;
 import 'package:p2p_app_flutter/src/screens/settings.dart';
 
@@ -129,7 +128,10 @@ void main() {
     await tester.pump();
 
     expect(lookup.value, '12D3KooWpeer');
-    expect(find.text('Friend request failed: Bad state: offline'), findsOneWidget);
+    expect(
+      find.text('Friend request failed: Bad state: offline'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('friend-request dialog forwards an explicit accept', (
@@ -142,7 +144,8 @@ void main() {
       requestId: 'req-1',
       peerId: '12D3KooWpeer',
       displayLabel: 'Alice',
-      notice: 'Signed request from Alice',
+      notice:
+          'Friend request from Alice (eer) — claimed account 12D3KooWaccount (unverified)',
       respond: (id, accepted) async {
         decisions.add((requestId: id, accepted: accepted));
       },
@@ -150,17 +153,17 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('friend-request-dialog')), findsOneWidget);
-    expect(find.textContaining('Signed request from Alice'), findsOneWidget);
+    expect(
+      find.textContaining('claimed account 12D3KooWaccount (unverified)'),
+      findsOneWidget,
+    );
     expect(find.textContaining('Add Alice to your contacts?'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('friend-request-accept')));
     await tester.pumpAndSettle();
     await future;
 
-    expect(
-      decisions,
-      [(requestId: 'req-1', accepted: true)],
-    );
+    expect(decisions, [(requestId: 'req-1', accepted: true)]);
   });
 
   testWidgets('friend-request dialog can decline without adding a contact', (
@@ -184,9 +187,6 @@ void main() {
     await tester.pumpAndSettle();
     await future;
 
-    expect(
-      decisions,
-      [(requestId: 'req-2', accepted: false)],
-    );
+    expect(decisions, [(requestId: 'req-2', accepted: false)]);
   });
 }

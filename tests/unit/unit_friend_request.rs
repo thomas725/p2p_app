@@ -160,6 +160,35 @@ fn request_tracking_is_idempotent_and_responder_scoped() {
     );
 }
 
+#[test]
+fn incoming_notice_labels_the_account_hint_as_unverified() {
+    let sender = Keypair::generate_ed25519();
+    let target = peer();
+    let account = peer();
+    let mut request = signed_request("invite", &sender, &target, "req-notice-hint", None);
+    request.display_label = Some("Alice".to_string());
+    request.user_id = Some(account.to_string());
+    sign_with(&mut request, &sender);
+
+    let notice = incoming_notice(&request);
+    assert!(notice.contains("Alice"));
+    assert!(notice.contains(&account.to_string()));
+    assert!(notice.contains("unverified"));
+}
+
+#[test]
+fn incoming_notice_without_account_hint_keeps_the_existing_wording() {
+    let sender = Keypair::generate_ed25519();
+    let target = peer();
+    let mut request = signed_request("invite", &sender, &target, "req-notice-no-hint", None);
+    request.display_label = Some("Alice".to_string());
+    sign_with(&mut request, &sender);
+
+    let notice = incoming_notice(&request);
+    assert!(notice.starts_with("Friend request from Alice ("));
+    assert!(!notice.contains("unverified"));
+}
+
 #[cfg(feature = "test-utils")]
 #[test]
 #[serial(db)]

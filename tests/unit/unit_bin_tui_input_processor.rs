@@ -499,7 +499,12 @@ async fn test_friend_request_prompt_swallows_wheel_and_tab_click() {
     let sender = libp2p::identity::Keypair::generate_ed25519();
     let sender_id = libp2p::PeerId::from_public_key(&sender.public()).to_string();
     s.local_peer_id = sender_id.clone();
-    s.begin_friend_request("tui-friend-mouse".to_string(), sender_id.clone(), None);
+    s.begin_friend_request(
+        "tui-friend-mouse".to_string(),
+        sender_id.clone(),
+        None,
+        "Friend request from a signed peer".to_string(),
+    );
     assert_mouse_is_inert(s, "Friend request", 1, |s| {
         let prompt = s
             .friend_request_prompt
@@ -2562,6 +2567,7 @@ fn friend_prompt_state(request_id: &str, invite: &p2p_app::behavior::FriendReque
         request_id.to_string(),
         invite.sender_peer_id.clone(),
         invite.display_label.clone(),
+        p2p_app::friend_request::incoming_notice(invite),
     );
     assert!(p2p_app::friend_request::store_incoming(invite));
     s

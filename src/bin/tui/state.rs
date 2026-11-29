@@ -443,6 +443,9 @@ pub struct FriendRequestPrompt {
     pub request_id: String,
     pub peer_id: String,
     pub display_label: Option<String>,
+    /// Rust-owned notice from the incoming event, including any unverified
+    /// account hint. Frontends render it verbatim instead of rebuilding text.
+    pub notice: String,
 }
 
 /// A group the user asked to leave, pending a `y`/Enter confirmation.
@@ -1134,11 +1137,13 @@ impl AppState {
         request_id: String,
         peer_id: String,
         display_label: Option<String>,
+        notice: String,
     ) {
         self.friend_request_prompt = Some(FriendRequestPrompt {
             request_id,
             peer_id,
             display_label,
+            notice,
         });
     }
 

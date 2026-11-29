@@ -366,9 +366,14 @@ pub fn incoming_notice(request: &FriendRequest) -> String {
         .display_label
         .as_deref()
         .unwrap_or(request.sender_peer_id.as_str());
-    format!(
-        "Friend request from {label} ({})",
-        crate::fmt::peer_id_suffix(&request.sender_peer_id)
+    let suffix = crate::fmt::peer_id_suffix(&request.sender_peer_id);
+    request.user_id.as_deref().map_or_else(
+        || format!("Friend request from {label} ({suffix})"),
+        |user_id| {
+            format!(
+                "Friend request from {label} ({suffix}) \u{2014} claimed account {user_id} (unverified)"
+            )
+        },
     )
 }
 

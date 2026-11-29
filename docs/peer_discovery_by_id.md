@@ -183,7 +183,10 @@ ownership.
 The first version resolves a device `PeerId`. Account `user_id` support needs a
 signed mapping from account key to device peer IDs. Existing device-binding
 claims already prove that relationship; reuse them instead of trusting a
-claimed user ID. Defer account-ID resolution until the device-ID path works.
+claimed user ID. The phase 3 request may carry a signed but unverified hint;
+Rust labels it `(unverified)` in the canonical notice rendered verbatim by the
+TUI and Flutter, and never uses it to persist an owner-level contact. Defer
+account-ID resolution until the device-ID path works.
 
 ## Implementation phases
 
@@ -193,7 +196,8 @@ claimed user ID. Defer account-ID resolution until the device-ID path works.
    `QueryResult` handling, address verification/filtering, and TUI/Flutter
    "add by ID" entry points. No wire-format change to messages.
 3. **Shipped.** Add the signed friend-request lane, Rust policy, accept/decline
-   UI in all three frontends, and consent-gated persistence.
+   UI in all three frontends, and consent-gated persistence. Any account hint
+   is display-only and marked unverified by Rust.
 4. **Pending.** Add account-ID resolution with signed device mapping so a
    claimed `user_id` can authorize an owner-level contact without a local
    verification seam.

@@ -504,9 +504,9 @@ async fn process_swarm_event(
             peer_id,
             display_label,
             user_id: _,
-            notice: _,
+            notice,
         } => {
-            handle_friend_request_incoming(state, request_id, peer_id, display_label).await;
+            handle_friend_request_incoming(state, request_id, peer_id, display_label, notice).await;
         }
         SwarmEvent::FriendRequestResolved {
             request_id: _,
@@ -612,10 +612,11 @@ async fn handle_friend_request_incoming(
     request_id: String,
     peer_id: String,
     display_label: Option<String>,
+    notice: String,
 ) {
     let mut s = state.lock().await;
     if s.friend_request_prompt.is_none() && s.device_binding_prompt.is_none() {
-        s.begin_friend_request(request_id, peer_id, display_label);
+        s.begin_friend_request(request_id, peer_id, display_label, notice);
         drop(s);
     } else {
         drop(s);
