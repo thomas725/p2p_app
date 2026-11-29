@@ -2555,7 +2555,9 @@ impl AppState {
     /// unread rows the pane opens on the first unread message (as in Flutter)
     /// instead of auto-scrolling past them while claiming "N new".
     pub fn seed_broadcast_unread(&mut self, unread: usize) {
-        if unread == 0 || self.messages.is_empty() {
+        // `front` keeps this plain method (VecDeque's length accessors are not
+        // const on stable), while `is_none` is the same empty-deque guard.
+        if unread == 0 || self.messages.front().is_none() {
             return;
         }
         self.chat_unread_count = unread;
