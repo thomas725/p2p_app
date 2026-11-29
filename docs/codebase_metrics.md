@@ -6,7 +6,7 @@
 |:----------------------|:----------|
 | Total Rust Files      |        78 |
 | Total Rust Lines      |    46,366 |
-| Total Rust Chars      | 1,778,103 |
+| Total Rust Chars      | 1,778,097 |
 | Avg Lines/Rust File   |       594 |
 | Avg Chars/Rust File   |    22,796 |
 | Total Dart Files      |        65 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 148 files, 76,119 lines, 2,753,912 characters
+**Grand Total:** 148 files, 76,119 lines, 2,753,906 characters
 
 ## Rust Source Files
 
@@ -85,7 +85,7 @@
 | src/bin/tui             | message_handlers.rs  |     4 | 18202 |   544 |        - |       - | Message sending logic                              |
 | src/bin/tui             | scroll_handlers.rs   |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | share_actions.rs     |     5 | 29288 |   799 |        - |       - | Source file                                        |
-| src/bin/tui             | state.rs             |     8 | 115010 |  2720 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs             |     8 | 115004 |  2720 |        - |       - | Shared application state                           |
 | src/bin/tui/render_loop | layout.rs            |     5 |  4971 |   124 |        - |       - | UI layout component rendering                      |
 | src/bin/tui/render_loop | mod.rs               |     6 | 18373 |   456 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/generated           | columns.rs           |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
@@ -105,7 +105,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 13176 |   501 |        - |       - | Source file                                        |
 
-**Total:** 78 files, 46,366 lines, 1,778,103 characters
+**Total:** 78 files, 46,366 lines, 1,778,097 characters
 
 ## Rust Test Files
 
