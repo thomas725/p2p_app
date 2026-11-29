@@ -128,6 +128,18 @@ fn test_ensure_self_nickname_idempotent() {
     });
 }
 
+#[serial]
+#[test]
+fn test_ensure_self_nickname_regenerates_invalid_stored_name() {
+    with_test_db(|| {
+        p2p_app::nickname::set_self_nickname("this-name-is-way-too-long").unwrap();
+        let nick = p2p_app::nickname::ensure_self_nickname().unwrap();
+        assert!(p2p_app::nickname::validate_nickname(&nick));
+        let stored = p2p_app::nickname::get_self_nickname().unwrap();
+        assert_eq!(stored.as_deref(), Some(nick.as_str()));
+    });
+}
+
 // ── peer local nickname ───────────────────────────────────────────────────────
 
 #[serial]
