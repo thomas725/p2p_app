@@ -360,6 +360,9 @@ Shipped after the core:
   Rust or device open cannot leave the microphone live or forward stale PCM.
   Record:
   [`archive/2026-11-29_call_media_teardown_generation.md`](archive/2026-11-29_call_media_teardown_generation.md).
+- The final inline library test modules moved to the canonical `#[path]` layout
+  without changing test logic. Record:
+  [`archive/2026-11-29_last_inline_test_modules.md`](archive/2026-11-29_last_inline_test_modules.md).
 
 Still open (UI/integration, not protocol work):
 
