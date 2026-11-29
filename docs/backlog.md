@@ -130,7 +130,7 @@ Still open (device adapters, not protocol work):
   both un-gated. Do **not** gate either behind it; that happened once and was
   corrected.
 
-### File shares / folder sync UI — **Rust core, both frontends' list/detail/grant editor, creation, discovery, network actions, deletion publishing and native folder binding/snapshot shipped; adding files deferred**
+### File shares / folder sync UI — **Rust core, both frontends' list/detail/grant editor, creation, discovery, network actions, deletion publishing, native folder binding/snapshot and TUI add-file shipped; Flutter picker deferred**
 
 The Rust core landed in `7dfaefe` (domain, DB, ACLs) and the share-lane
 follow-up (`/p2p-chat/shares/1.0.0` wire protocol, swarm handlers, events, GC
@@ -399,15 +399,17 @@ Shipped after the core:
   snapshots instead of constructor rows, with group writes sequenced so a stale
   load cannot evict a newer invite. Record:
   [`archive/2026-11-29_flutter_live_detail_routes.md`](archive/2026-11-29_flutter_live_detail_routes.md).
+- The TUI Shares tab adds one explicit file from a bound folder through a
+  captured-target prompt: Rust validates the path, stores the blob and bumps the
+  manifest revision. Record:
+  [`archive/2026-11-29_tui_share_add_file.md`](archive/2026-11-29_tui_share_add_file.md).
 
 Still open (UI/integration, not protocol work):
 
-- TUI Shares tab action for adding files (the list, detail, event notice,
-  creation, local deletion, folder binding/snapshot/publish, grant/visibility
-  editors, network refresh/re-advertise, deletion publishing and discovery
-  already ship). Native installs can now bind a folder and snapshot it from
-  Flutter too; the browser remains a display client, so adding new files from an
-  explicit picker still needs a native snapshot.
+- Flutter's share detail route still needs a native picker for adding one
+  explicit file. The TUI's typed-path `A` action and both frontends' folder
+  binding/snapshot/publish flows already ship; the browser remains a display
+  client and cannot supply a server-local path.
 
 The two-node blob-pull → apply test shipped with separate per-thread databases
 and blob stores; see

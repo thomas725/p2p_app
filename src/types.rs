@@ -69,6 +69,9 @@ pub enum InputMode {
     /// tab). An empty prompt clears the binding; Rust canonicalises and
     /// validates the folder before it is stored.
     BindingShare,
+    /// Capturing one explicit file from a share's bound folder to add to its
+    /// manifest (Shares tab). Rust derives the relative path from the binding.
+    AddingShareFile,
     /// Capturing a `from;to` time filter for a device location-track GPX export
     /// (Direct/DM tab; the source device is held in `AppState::location_export_peer_id`).
     ExportingLocationTrack,
@@ -98,6 +101,7 @@ impl InputMode {
                 | Self::EditingShareGrant
                 | Self::CreatingShare
                 | Self::BindingShare
+                | Self::AddingShareFile
                 | Self::ExportingLocationTrack
         )
     }

@@ -57,7 +57,15 @@ pub fn render_input_section(
         format!(
             "Bind folder for {} - Enter to save (empty clears), Esc to cancel",
             state
-                .share_binding_prompt
+                .share_prompt_target
+                .as_ref()
+                .map_or("share", |prompt| prompt.share_id.as_str())
+        )
+    } else if state.is_adding_share_file() {
+        format!(
+            "Add file to {} (path in bound folder) - Enter to add, Esc to cancel",
+            state
+                .share_prompt_target
                 .as_ref()
                 .map_or("share", |prompt| prompt.share_id.as_str())
         )

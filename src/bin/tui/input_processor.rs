@@ -1,8 +1,8 @@
 use super::event_source::InputEvent;
 use super::main_loop::RenderEvent;
 use super::share_actions::{
-    confirm_create_share, confirm_share_binding, confirm_share_delete, confirm_share_grant,
-    handle_shares_tab_keys, handle_shares_tab_shortcut,
+    confirm_create_share, confirm_share_add_file, confirm_share_binding, confirm_share_delete,
+    confirm_share_grant, handle_shares_tab_keys, handle_shares_tab_shortcut,
 };
 use super::state::{CallMediaStatus, SharedState};
 use p2p_app::{SwarmCommand, p2plog_debug};
@@ -834,6 +834,8 @@ async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender<RenderEven
         p2plog_debug("Cancelled share grant edit".to_string());
     } else if s.cancel_share_binding() {
         p2plog_debug("Cancelled share folder binding".to_string());
+    } else if s.cancel_share_add_file() {
+        p2plog_debug("Cancelled share file add".to_string());
     } else if s.cancel_create_share() {
         p2plog_debug("Cancelled share creation".to_string());
     } else if s.is_exporting_location_track() {
@@ -2051,6 +2053,8 @@ async fn handle_enter_dispatch(
         confirm_create_share(s);
     } else if s.is_binding_share() {
         confirm_share_binding(s);
+    } else if s.is_adding_share_file() {
+        confirm_share_add_file(s);
     } else if s.is_exporting_location_track() {
         let root = super::location_export::default_export_root();
         super::location_export::submit_location_export(s, &root);

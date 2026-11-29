@@ -559,7 +559,7 @@ fn arm_bind_share(s: &mut super::state::AppState) {
 /// empty line clears the binding; a rejected path keeps the editor open with its
 /// text so the operator can correct it without retargeting another share.
 pub(super) fn confirm_share_binding(s: &mut super::state::AppState) {
-    let Some(prompt) = s.share_binding_prompt.clone() else {
+    let Some(prompt) = s.share_prompt_target.clone() else {
         return;
     };
     let root = s.chat_input.lines().join("\n").trim().to_string();
@@ -579,6 +579,57 @@ pub(super) fn confirm_share_binding(s: &mut super::state::AppState) {
         }
         Err(error) => {
             s.popup = Some(format!("Could not bind share folder: {error}"));
+        }
+    }
+}
+
+/// Arm the explicit-file editor for the highlighted share. The share id is
+/// captured now; Rust revalidates ownership and the bound folder on commit.
+fn arm_add_share_file(s: &mut super::state::AppState) {
+    let Some(share) = s.shares.get(s.share_selection).cloned() else {
+        s.popup = Some("No share selected".to_string());
+        return;
+    };
+    s.begin_add_share_file(share.share_id);
+}
+
+/// Add one explicit file to the captured share through the canonical store.
+/// Rust resolves the path under the share's bound folder, stores the blob and
+/// bumps the manifest revision; a rejected path keeps the prompt open with its
+/// text so the operator can correct it without retargeting another share.
+pub(super) fn confirm_share_add_file(s: &mut super::state::AppState) {
+    let Some(prompt) = s.share_prompt_target.clone() else {
+        return;
+    };
+    let path = s.chat_input.lines().join("\n").trim().to_string();
+    if path.is_empty() {
+        s.popup = Some("Enter a file inside the share's bound folder".to_string());
+        return;
+    }
+    let Some(owner) = s.own_user_id.clone() else {
+        s.popup = Some("Local user is not provisioned".to_string());
+        return;
+    };
+    match p2p_app::shares::add_file_to_share(&prompt.share_id, &owner, &path) {
+        Ok(manifest) => {
+            s.cancel_share_add_file();
+            s.share_event_notice = Some(format!(
+                "File added to {} (revision {})",
+                s.shares
+                    .iter()
+                    .find(|share| share.share_id == prompt.share_id)
+                    .map_or(prompt.share_id.as_str(), |share| share.name.as_str()),
+                manifest.revision
+            ));
+            s.reload_shares();
+            select_share_by_id(s, &prompt.share_id);
+            p2plog_debug(format!(
+                "Added file to share {} (revision {})",
+                prompt.share_id, manifest.revision
+            ));
+        }
+        Err(error) => {
+            s.popup = Some(format!("Could not add share file: {error}"));
         }
     }
 }
@@ -750,6 +801,10 @@ pub(super) fn handle_shares_tab_shortcut(
         }
         crossterm::event::KeyCode::Char('b') => {
             arm_bind_share(s);
+            true
+        }
+        crossterm::event::KeyCode::Char('A') => {
+            arm_add_share_file(s);
             true
         }
         crossterm::event::KeyCode::Char('s') => {

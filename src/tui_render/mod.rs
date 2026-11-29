@@ -163,6 +163,12 @@ pub fn render_input_section(
         )
     } else if state.is_editing_public_dht_addresses() {
         "Published DHT addresses (comma-separated IPs)".to_string()
+    } else if state.input_mode == crate::InputMode::AddingShareFile {
+        "Add share file (path in bound folder)".to_string()
+    } else if state.input_mode == crate::InputMode::BindingShare {
+        "Bind share folder".to_string()
+    } else if state.input_mode == crate::InputMode::CreatingShare {
+        "Create share".to_string()
     } else if state.input_mode == crate::InputMode::ExportingLocationTrack {
         "Export location track (from;to)".to_string()
     } else if state.is_creating_group() {
@@ -238,7 +244,7 @@ pub const fn shortcuts_text(tab_content: &TabContent, kitty: bool) -> &'static s
             "Tab: next | PgUp/PgDn: scroll | Home/End: jump | Ctrl+C: copy all | c: clear logs | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Shares => {
-            "Tab: next | Up/Down: share | Left/Right: peer | Ctrl+Up/Down: grant | Ctrl+Left/Right: file | j/k: offer | Enter: accept | c: create | b: bind folder | s: snapshot | u: publish | f: discover | d: mark delete | Ctrl+D: publish deletions | D: delete share | a: add grant | x: revoke grant | m: refresh manifest | o: re-advertise | r: refresh | F12: mouse | ?: help | Ctrl+Q: quit"
+            "Tab: next | Up/Down: share | Left/Right: peer | Ctrl+Up/Down: grant | Ctrl+Left/Right: file | j/k: offer | Enter: accept | c: create | b: bind folder | A: add file | s: snapshot | u: publish | f: discover | d: mark delete | Ctrl+D: publish deletions | D: delete share | a: add grant | x: revoke grant | m: refresh manifest | o: re-advertise | r: refresh | F12: mouse | ?: help | Ctrl+Q: quit"
         }
     }
 }

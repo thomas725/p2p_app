@@ -358,13 +358,13 @@ event" line. Locally owned shares can be toggled between private/public and can
 allow anonymous writes while public; the canonical store refuses changes to
 accepted peer shares. Grants are editable here too, and connected peers are
 ordered by peer ID. `c` creates a private, read-only share, `b` binds or clears
-its local folder, `s` snapshots that folder into the next revision, and `u`
-publishes the cached snapshot to the selected peer. Manifest files can be marked
-for deletion and the next revision submitted to a connected peer. `D` deletes
-the selected share locally after confirmation; the share row, entries and grants
-are removed while the bound folder and stored blobs are kept. Adding files from
-an explicit picker remains a Flutter/web action; the TUI snapshots a bound
-folder.
+its local folder, `A` adds one explicit file from that folder, `s` snapshots the
+folder into the next revision, and `u` publishes the cached snapshot to the
+selected peer. Adding a file asks for a path under the bound folder; Rust
+validates it, stores the blob and bumps the manifest revision. Manifest files
+can be marked for deletion and the next revision submitted to a connected peer.
+`D` deletes the selected share locally after confirmation; the share row, entries
+and grants are removed while the bound folder and stored blobs are kept.
 
 | Key | Action |
 |-----|--------|
@@ -380,6 +380,7 @@ folder.
 | `Click` in the list pane | Select that share (the detail pane follows) |
 | `c` | Create a private, read-only share from a name prompt |
 | `b` | Bind or clear a local folder for the selected share |
+| `A` | Add one file from the bound folder to the next manifest revision |
 | `s` | Snapshot the bound folder into the next manifest revision |
 | `u` | Publish the cached snapshot to the selected connected peer |
 | `a` | Add or upgrade a grant on the selected private share |

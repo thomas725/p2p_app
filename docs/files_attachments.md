@@ -10,9 +10,9 @@ the blob lifecycle. It also covers the versioned file-share/folder-sync
 extension built on the same store. Its Rust core and both frontends' list,
 detail, private-share grant and visibility editors, creation, discovery,
 network actions and deletion publishing have shipped; the TUI additionally
-binds a local folder, snapshots it and publishes that snapshot. Adding files
-from an explicit picker stays open in [`backlog.md`](backlog.md). The code is
-the authority.
+binds a local folder, adds one explicit file by typed path, snapshots it and
+publishes that snapshot. A native explicit-file picker in Flutter stays open in
+[`backlog.md`](backlog.md). The code is the authority.
 
 ## Wire design
 
@@ -226,7 +226,9 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
   frontends. Native Flutter detail routes now also bind/clear the local folder
   and snapshot it into the next revision through the same Rust facade; the
   browser hides those actions because it cannot supply a server-local path.
-  Adding files from an explicit picker remains the open TUI gap.
+  The TUI also adds one explicit file with `A`: Rust resolves it under the bound
+  folder, stores the blob and bumps the manifest revision. A native explicit
+  picker remains the open Flutter gap.
 
 ## Blob lifecycle / GC (`attachment-gc` feature) — 2026-10-04
 

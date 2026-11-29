@@ -104,6 +104,29 @@ fn test_live_input_section_shows_share_creation_title_and_name() {
     assert!(text.contains("Docs"), "missing typed name in: {text}");
 }
 
+/// The add-file prompt is the only shared editor on the Shares tab that takes a
+/// path. Its live title must name the captured share and tell the user where the
+/// typed path is resolved.
+#[test]
+fn test_live_input_section_shows_share_add_file_title_and_path() {
+    let mut state = test_app_state();
+    state.begin_add_share_file("share-a".to_string());
+    state.chat_input.insert_str("note.txt");
+    assert!(state.is_adding_share_file());
+
+    let tab = TabContent::Shares;
+    let mut terminal = Terminal::new(TestBackend::new(80, 5)).unwrap();
+    terminal
+        .draw(|f| render_input_section(f, Rect::new(0, 0, 80, 5), &state, &tab))
+        .unwrap();
+    let text = buffer_text(&terminal);
+    assert!(
+        text.contains("Add file to share-a (path in bound folder)"),
+        "missing add-file title in: {text}"
+    );
+    assert!(text.contains("note.txt"), "missing typed path in: {text}");
+}
+
 /// Outside search mode the Contacts tab keeps the plain input-block chrome —
 /// the special search title/textarea must not leak into ordinary rendering.
 #[test]

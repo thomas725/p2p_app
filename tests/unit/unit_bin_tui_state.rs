@@ -1676,7 +1676,7 @@ fn share_creation_prompt_is_modal_and_cancels_on_tab_switch() {
 }
 
 #[test]
-fn share_binding_prompt_captures_its_target_and_prefills_the_root() {
+fn share_prompt_target_captures_binding_and_prefills_the_root() {
     let mut s = test_app_state();
     assert!(!s.is_binding_share());
     assert!(!s.is_modal_editor());
@@ -1685,7 +1685,7 @@ fn share_binding_prompt_captures_its_target_and_prefills_the_root() {
     assert!(s.is_binding_share());
     assert!(s.is_modal_editor());
     assert_eq!(
-        s.share_binding_prompt
+        s.share_prompt_target
             .as_ref()
             .map(|prompt| prompt.share_id.as_str()),
         Some("share-a")
@@ -1694,7 +1694,7 @@ fn share_binding_prompt_captures_its_target_and_prefills_the_root() {
 
     s.finalize_tab_input();
     assert!(!s.is_binding_share());
-    assert!(s.share_binding_prompt.is_none());
+    assert!(s.share_prompt_target.is_none());
     assert_eq!(s.chat_input.lines().join("\n"), "");
 
     s.begin_bind_share("share-b".to_string(), None);

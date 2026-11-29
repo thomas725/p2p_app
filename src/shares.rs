@@ -1032,6 +1032,95 @@ pub fn manifest_with_deletions(
     Ok(manifest)
 }
 
+/// Add one explicit file from a share's bound local folder to its next manifest
+/// revision.
+///
+/// The caller supplies only a share id, the resolved local user and a file path
+/// (absolute or relative to the bound root): ownership, the bound root, the
+/// relative manifest path, blob storage, entry deduplication and the version
+/// bump all come from the canonical store. A file outside the root, a symlinked
+/// component, a non-regular file, or a peer-owned share is rejected instead of
+/// smuggling an untrusted path into the manifest. Re-adding an existing path
+/// replaces its blob and still bumps the revision, so an edited file can be
+/// published with the same workflow.
+///
+/// # Errors
+/// Returns an error for an unknown or unowned share, a missing/unsafe file, a
+/// stale cached manifest, a full manifest, or a DB/blob-store failure.
+pub fn add_file_to_share(
+    share_id: &str,
+    expected_owner_user_id: &str,
+    file_path: &str,
+) -> color_eyre::Result<ShareManifest> {
+    let share = get_share(share_id)?.ok_or_else(|| eyre!("unknown share: {share_id}"))?;
+    if share.owner_user_id != expected_owner_user_id {
+        return Err(eyre!("share is not owned by the local user"));
+    }
+    let root = share
+        .local_root
+        .as_deref()
+        .ok_or_else(|| eyre!("share has no bound local folder"))?;
+    let root = Path::new(root)
+        .canonicalize()
+        .wrap_err_with(|| format!("failed to resolve share root {root}"))?;
+    let selected = Path::new(file_path);
+    let relative = if selected.is_absolute() {
+        selected
+            .strip_prefix(&root)
+            .map_err(|_| eyre!("file is outside the share's bound folder"))?
+            .to_string_lossy()
+            .into_owned()
+    } else {
+        file_path.to_string()
+    };
+    let relative = validate_share_path(&relative).map_err(|error| eyre!("{error}"))?;
+    let target = resolve_share_path(&root, &relative)?;
+    let metadata = std::fs::symlink_metadata(&target)
+        .wrap_err_with(|| format!("failed to inspect share file {}", target.display()))?;
+    if !metadata.is_file() {
+        return Err(eyre!(
+            "share file is not a regular file: {}",
+            target.display()
+        ));
+    }
+    let bytes = std::fs::read(&target)
+        .wrap_err_with(|| format!("failed to read share file {}", target.display()))?;
+    let name = Path::new(&relative).file_name().map_or_else(
+        || relative.clone(),
+        |part| part.to_string_lossy().into_owned(),
+    );
+    let attachment = crate::files::store_outgoing_bytes(&name, &bytes)?;
+    let entry = ShareEntry::new(
+        relative,
+        attachment.file_id,
+        attachment.size,
+        attachment.mime,
+    );
+
+    let mut manifest = share.manifest.clone().unwrap_or_else(|| ShareManifest {
+        share_id: share_id.to_string(),
+        name: share.name.clone(),
+        revision: 0,
+        entries: Vec::new(),
+    });
+    if manifest.revision != share.revision {
+        return Err(eyre!(
+            "cached manifest revision {} does not match share revision {}",
+            manifest.revision,
+            share.revision
+        ));
+    }
+    manifest
+        .entries
+        .retain(|current| current.path != entry.path);
+    manifest.entries.push(entry);
+    manifest.entries.sort_by(|a, b| a.path.cmp(&b.path));
+    manifest.revision = manifest.revision.saturating_add(1);
+    validate_manifest(&manifest)?;
+    save_manifest(share_id, &manifest)?;
+    Ok(manifest)
+}
+
 /// Content addresses referenced by any live share. Used by attachment GC so a
 /// manifest's blobs are never swept as orphans.
 ///
