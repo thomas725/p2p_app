@@ -352,6 +352,10 @@ Shipped after the core:
 - Sending a DM pins that conversation pane to the tail and clears its unread
   marker, matching group and broadcast sends. Record:
   [`archive/2026-11-29_outgoing_dm_jumps_to_tail.md`](archive/2026-11-29_outgoing_dm_jumps_to_tail.md).
+- Direct-tab scroll panes and typing cleanup are owned by `AppState`: every open
+  path seeds both maps, both close paths clear typing, and input self-heals a
+  missing entry. Record:
+  [`archive/2026-11-29_dm_tab_scroll_and_close_state.md`](archive/2026-11-29_dm_tab_scroll_and_close_state.md).
 
 Still open (UI/integration, not protocol work):
 

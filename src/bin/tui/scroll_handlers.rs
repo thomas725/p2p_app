@@ -215,6 +215,7 @@ fn scroll_broadcast_section(
     let max_offset =
         p2p_app::max_list_scroll_offset(&line_counts, broadcast_pane_visible_lines(state));
 
+    state.ensure_dm_scroll_state(peer_id);
     if let Some((scroll_offset, auto_scroll)) = state.dm_broadcast_scroll_state.get_mut(peer_id) {
         handle_scroll_key_for_section(key_code, scroll_offset, auto_scroll, max_offset);
     }
@@ -230,6 +231,7 @@ fn scroll_dm_section(key_code: crossterm::event::KeyCode, state: &mut AppState, 
     }
     let line_counts = string_line_counts(msgs.iter());
     let max_offset = p2p_app::max_list_scroll_offset(&line_counts, dm_pane_visible_lines(state));
+    state.ensure_dm_scroll_state(peer_id);
     if let Some((scroll_offset, auto_scroll)) = state.dm_scroll_state.get_mut(peer_id) {
         let was_auto_scroll = *auto_scroll;
         handle_scroll_key_for_section(key_code, scroll_offset, auto_scroll, max_offset);
@@ -499,6 +501,7 @@ fn mouse_scroll_direct_broadcast(state: &mut AppState, scroll_dir: &str, peer_id
     );
     let max_offset =
         p2p_app::max_list_scroll_offset(&line_counts, broadcast_pane_visible_lines(state));
+    state.ensure_dm_scroll_state(peer_id);
     let Some((scroll_offset, auto_scroll)) = state.dm_broadcast_scroll_state.get_mut(peer_id)
     else {
         return false;
@@ -512,6 +515,7 @@ fn mouse_scroll_direct_conversation(state: &mut AppState, scroll_dir: &str, peer
         let line_counts = string_line_counts(msgs.iter());
         p2p_app::max_list_scroll_offset(&line_counts, dm_pane_visible_lines(state))
     });
+    state.ensure_dm_scroll_state(peer_id);
     let Some((scroll_offset, auto_scroll)) = state.dm_scroll_state.get_mut(peer_id) else {
         return false;
     };

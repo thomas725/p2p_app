@@ -124,7 +124,7 @@ fn apply_dm_to_state(
             .or_default();
         *unread = unread.saturating_add(1);
     }
-    state.dynamic_tabs.add_dm_tab(peer_id.to_string());
+    state.open_dm_tab(peer_id);
     msg
 }
 

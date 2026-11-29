@@ -244,6 +244,11 @@ fn test_apply_dm_to_state_adds_message_and_tab() {
     let dm_count_before = state.dynamic_tabs.dm_tab_count();
     let msg = apply_dm_to_state(&mut state, "hey", "p2", None, Some("dm1".to_string()), None);
     assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before + 1);
+    // A live DM auto-opens its tab through the canonical path, so both panes
+    // are scrollable on the very next keypress, before any frame is drawn.
+    // `auto_scroll` makes the renderer show the tail regardless of the offset.
+    assert_eq!(state.dm_scroll_state.get("p2"), Some(&(0, true)));
+    assert_eq!(state.dm_broadcast_scroll_state.get("p2"), Some(&(0, true)));
     assert!(state.dm_messages.contains_key("p2"));
     assert_eq!(state.dm_messages["p2"].len(), 1);
     assert!(msg.contains("Bob"));

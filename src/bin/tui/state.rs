@@ -28,6 +28,19 @@ pub fn trim_history<T>(queue: &mut VecDeque<T>, limit: usize) {
     }
 }
 
+/// Pick a valid active tab after `closed_idx` is removed.
+///
+/// A tab at or after the closed one shifts down by one; an earlier tab keeps
+/// its position. `saturating_sub` keeps the focus valid when the first tab is
+/// closed. Pure so the keyboard and mouse close paths cannot disagree.
+pub(super) const fn focus_after_close(active_tab: usize, closed_idx: usize) -> usize {
+    if active_tab >= closed_idx {
+        active_tab.saturating_sub(1)
+    } else {
+        active_tab
+    }
+}
+
 pub type SharedState = Arc<tokio::sync::Mutex<AppState>>;
 
 /// Shared application state for all tasks
@@ -648,6 +661,47 @@ impl AppState {
     pub fn switch_to_tab(&mut self, tab_index: usize) {
         self.finalize_tab_input();
         self.active_tab = tab_index;
+    }
+
+    /// Ensure both panes of a Direct tab have scroll state in `AppState`.
+    ///
+    /// The renderer projects these maps into `TuiRenderState` and used to be the
+    /// only place that inserted defaults. An input event arriving before the
+    /// first frame (or for a tab opened by a path that predates this helper)
+    /// then hit a `get_mut` miss and was silently dropped. Keeping the canonical
+    /// maps authoritative makes keyboard and wheel scrolling work from open.
+    pub fn ensure_dm_scroll_state(&mut self, peer_id: &str) {
+        self.dm_scroll_state
+            .entry(peer_id.to_string())
+            .or_insert((0, true));
+        self.dm_broadcast_scroll_state
+            .entry(peer_id.to_string())
+            .or_insert((0, true));
+    }
+
+    /// Open (or focus) a Direct tab with both scroll panes ready for input.
+    pub fn open_dm_tab(&mut self, peer_id: &str) -> usize {
+        self.ensure_dm_scroll_state(peer_id);
+        self.dynamic_tabs.add_dm_tab(peer_id.to_string())
+    }
+
+    /// Close a dynamic tab through one path for keyboard and pointer input.
+    ///
+    /// Direct tabs also forget their transient typing state so a reopened
+    /// conversation never inherits a stale "typing…" title. Returns `true`
+    /// when a tab was actually removed.
+    pub fn close_dynamic_tab(&mut self, tab_content: &p2p_app::tui_tabs::TabContent) -> bool {
+        let Some(closed_idx) = self.dynamic_tabs.remove_tab(tab_content) else {
+            return false;
+        };
+        if let p2p_app::tui_tabs::TabContent::Direct(peer_id) = tab_content {
+            self.clear_typing(peer_id);
+        }
+        let next_tab = focus_after_close(self.active_tab, closed_idx);
+        self.switch_to_tab(next_tab);
+        self.peer_selection = 0;
+        p2p_app::p2plog_debug(format!("Closed tab: {tab_content:?}"));
+        true
     }
 
     /// Open the shared editor for this install's own nickname (Settings tab).

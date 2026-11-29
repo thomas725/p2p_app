@@ -636,24 +636,14 @@ async fn handle_quick_reaction_key(
     true
 }
 
-/// Handles Ctrl+W (close DM or Peer Info tab)
+/// Handles Ctrl+W (close DM or Peer Info tab).
+///
+/// Cleanup lives on `AppState` so the mouse close button cannot skip it.
 fn handle_close_dm_tab(
     state: &mut super::state::AppState,
     tab_content: &p2p_app::tui_tabs::TabContent,
 ) {
-    if let p2p_app::tui_tabs::TabContent::Direct(peer_id) = tab_content {
-        state.clear_typing(peer_id);
-    }
-    if let Some(closed_idx) = state.dynamic_tabs.remove_tab(tab_content) {
-        let next_tab = if closed_idx > 0 {
-            closed_idx.saturating_sub(1)
-        } else {
-            0
-        };
-        state.switch_to_tab(next_tab);
-        state.peer_selection = 0;
-        p2plog_debug(format!("Closed tab: {tab_content:?}"));
-    }
+    state.close_dynamic_tab(tab_content);
 }
 
 /// Queue a call signal to `peer_id` on the calls lane (invite/accept/reject/
@@ -987,7 +977,7 @@ async fn handle_enter_key(
     } else if matches!(tab_content, p2p_app::tui_tabs::TabContent::Contacts) {
         if let Some(peer_id) = state.selected_contact_peer_id() {
             load_dm_messages(state, &peer_id);
-            let tab_idx = state.dynamic_tabs.add_dm_tab(peer_id.clone());
+            let tab_idx = state.open_dm_tab(&peer_id);
             state.switch_to_tab(tab_idx);
             p2plog_debug(format!("Opened DM with peer: {peer_id}"));
         }
@@ -1000,7 +990,7 @@ async fn handle_enter_key(
         }
     } else if let p2p_app::tui_tabs::TabContent::PeerInfo(peer_id) = &tab_content {
         load_dm_messages(state, peer_id);
-        let tab_idx = state.dynamic_tabs.add_dm_tab(peer_id.clone());
+        let tab_idx = state.open_dm_tab(peer_id);
         state.switch_to_tab(tab_idx);
         p2plog_debug(format!("Opened DM with peer: {peer_id}"));
     } else if tab_content.is_input_enabled() {

@@ -1806,3 +1806,50 @@ fn discovered_share_selection_follows_rows_across_merge_and_removal() {
     s.clamp_share_discovery_selection();
     assert_eq!(s.share_discovery_selection, 0);
 }
+
+#[test]
+fn test_open_dm_tab_initializes_both_scroll_panes() {
+    let mut s = test_app_state();
+    let idx = s.open_dm_tab("peer-open");
+    assert!(matches!(
+        s.dynamic_tabs.tab_index_to_content(idx),
+        p2p_app::tui_tabs::TabContent::Direct(peer) if peer == "peer-open"
+    ));
+    assert_eq!(s.dm_scroll_state.get("peer-open"), Some(&(0, true)));
+    assert_eq!(
+        s.dm_broadcast_scroll_state.get("peer-open"),
+        Some(&(0, true))
+    );
+
+    // Reopening focuses the same tab without resetting a scroll position the
+    // user already chose.
+    s.dm_scroll_state
+        .insert("peer-open".to_string(), (4, false));
+    let again = s.open_dm_tab("peer-open");
+    assert_eq!(again, idx);
+    assert_eq!(s.dynamic_tabs.dm_tab_count(), 1);
+    assert_eq!(s.dm_scroll_state.get("peer-open"), Some(&(4, false)));
+}
+
+#[test]
+fn test_close_dynamic_tab_forgets_typing_and_focuses_left() {
+    let mut s = test_app_state();
+    let idx = s.open_dm_tab("peer-close");
+    s.switch_to_tab(idx);
+    assert!(s.receive_typing("peer-close", true));
+
+    assert!(s.close_dynamic_tab(&p2p_app::tui_tabs::TabContent::Direct(
+        "peer-close".to_string()
+    )));
+    assert!(s.typing_peers.is_empty());
+    assert!(s.typing_sent_at.is_empty());
+    assert_eq!(s.dynamic_tabs.dm_tab_count(), 0);
+    assert!(s.active_tab < s.dynamic_tabs.total_tab_count());
+
+    // Closing a tab that is not open is a no-op, including its side effects.
+    assert!(s.receive_typing("peer-absent", true));
+    assert!(!s.close_dynamic_tab(&p2p_app::tui_tabs::TabContent::Direct(
+        "peer-absent".to_string()
+    )));
+    assert!(s.typing_peers.contains_key("peer-absent"));
+}

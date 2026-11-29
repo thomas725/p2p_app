@@ -11,6 +11,7 @@
 #![allow(clippy::used_underscore_binding, clippy::arithmetic_side_effects)]
 
 use super::*;
+use crate::tui::state::focus_after_close;
 use crate::tui::test_helpers::{app_state_with_dm_messages, app_state_with_peers, test_app_state};
 use p2p_app::tui_tabs::TabContent;
 use std::collections::HashMap;
@@ -177,6 +178,26 @@ fn test_tab_click_out_of_bounds() {
     let titles = state.dynamic_tabs.all_titles();
     let handled = handle_tab_click(&mut state, 999, &titles);
     assert!(!handled);
+}
+
+#[test]
+fn test_tab_click_close_button_clears_dm_typing() {
+    // The mouse `[X]` must run the same cleanup as Ctrl+W.
+    let mut state = app_state_with_dm_messages("p1", 3);
+    assert!(state.receive_typing("p1", true));
+    assert!(state.typing_peers.contains_key("p1"));
+
+    let titles = state.dynamic_tabs.all_titles();
+    let dm_idx = titles.iter().position(|t| t.contains("[X]")).unwrap();
+    let (_, title_end, _) = tab_span(&titles, dm_idx);
+    assert!(handle_tab_click(
+        &mut state,
+        u16::try_from(title_end - 1).unwrap(),
+        &titles
+    ));
+
+    assert!(!state.typing_peers.contains_key("p1"));
+    assert!(!state.typing_sent_at.contains_key("p1"));
 }
 
 #[test]

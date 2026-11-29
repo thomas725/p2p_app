@@ -432,6 +432,82 @@ fn state_with_broadcasts_from_peer(peer_id: &str, count: usize) -> AppState {
 }
 
 #[test]
+fn test_scroll_broadcast_section_heals_missing_state() {
+    // A tab can receive input before the renderer inserts its clone-local
+    // default. The keyboard handler must still move both canonical panes.
+    let mut state = state_with_broadcasts_from_peer("peer-heal-broadcast", 10);
+    assert!(
+        !state
+            .dm_broadcast_scroll_state
+            .contains_key("peer-heal-broadcast")
+    );
+
+    // A fresh pane is pinned to the tail (`auto_scroll = true`), so `Up`
+    // detaches it at the last offset and steps back one row.
+    scroll_broadcast_section(KeyCode::Up, &mut state, "peer-heal-broadcast");
+
+    assert_eq!(
+        state.dm_broadcast_scroll_state.get("peer-heal-broadcast"),
+        Some(&(8, false))
+    );
+}
+
+#[test]
+fn test_scroll_dm_section_heals_missing_state() {
+    let mut state = app_state_with_dm_messages("peer-heal-dm", 10);
+    state.dm_scroll_state.remove("peer-heal-dm");
+    state.dm_unread_count.insert("peer-heal-dm".to_string(), 2);
+
+    // Heal at a detached position first; reaching the tail again clears unread.
+    scroll_dm_section(KeyCode::Up, &mut state, "peer-heal-dm");
+    assert_eq!(state.dm_scroll_state.get("peer-heal-dm"), Some(&(8, false)));
+    assert_eq!(state.dm_unread_count.get("peer-heal-dm").copied(), Some(2));
+
+    scroll_dm_section(KeyCode::End, &mut state, "peer-heal-dm");
+
+    assert_eq!(state.dm_scroll_state.get("peer-heal-dm"), Some(&(9, true)));
+    assert_eq!(state.dm_unread_count.get("peer-heal-dm").copied(), None);
+}
+
+#[test]
+fn test_mouse_scroll_dm_tab_heals_missing_state() {
+    // Wheel input targets a pane by row, so both halves must self-heal even if
+    // no frame has projected their scroll state yet.
+    let mut state = state_with_broadcasts_from_peer("peer-heal-wheel", 10);
+    state.active_tab = state.open_dm_tab("peer-heal-wheel");
+    state.chat_area_height = 20;
+    state.last_mouse_row = 5;
+    state.dm_broadcast_scroll_state.remove("peer-heal-wheel");
+
+    // A healed pane starts pinned to the tail; wheel up detaches it.
+    assert!(handle_mouse_scroll(
+        &mut state,
+        "up",
+        Some("peer-heal-wheel")
+    ));
+    assert_eq!(
+        state.dm_broadcast_scroll_state.get("peer-heal-wheel"),
+        Some(&(0, false))
+    );
+
+    let mut state = app_state_with_dm_messages("peer-heal-wheel-dm", 10);
+    state.active_tab = state.open_dm_tab("peer-heal-wheel-dm");
+    state.chat_area_height = 20;
+    state.last_mouse_row = 15;
+    state.dm_scroll_state.remove("peer-heal-wheel-dm");
+
+    assert!(handle_mouse_scroll(
+        &mut state,
+        "up",
+        Some("peer-heal-wheel-dm")
+    ));
+    assert_eq!(
+        state.dm_scroll_state.get("peer-heal-wheel-dm"),
+        Some(&(0, false))
+    );
+}
+
+#[test]
 fn test_scroll_broadcast_section_down() {
     let mut state = state_with_broadcasts_from_peer("peer-b", 10);
     state

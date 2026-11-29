@@ -3,22 +3,6 @@ use super::state::{MAX_DM_HISTORY, trim_history};
 use p2p_app::p2plog_debug;
 use std::collections::{HashMap, HashSet, VecDeque};
 
-/// Pick a valid active tab after `closed_idx` is removed.
-///
-/// A tab at or after the closed one shifts down by one; an earlier tab keeps
-/// its position. `saturating_sub` keeps the focus valid when the first tab is
-/// closed. Pure so the close-button handler stays a flat sequence of steps.
-const fn focus_after_close(active_tab: usize, closed_idx: usize) -> usize {
-    // A tab at or after the closed one shifts down by one (when they are equal,
-    // subtracting from `active_tab` is the same as from `closed_idx`); an
-    // earlier tab keeps its place. One comparison stays const and has no chain.
-    if active_tab >= closed_idx {
-        active_tab.saturating_sub(1)
-    } else {
-        active_tab
-    }
-}
-
 /// Handles tab bar clicks and close button.
 ///
 /// Mirrors how ratatui's `Tabs` widget lays a bar out: every tab renders as
@@ -41,11 +25,7 @@ fn handle_tab_click(state: &mut AppState, mouse_column: u16, tab_titles: &[Strin
             let close_start = title_end.saturating_sub(3);
             if title.contains("[X]") && click_col >= close_start && click_col < title_end {
                 let tab_content = state.dynamic_tabs.tab_index_to_content(idx);
-                if let Some(closed_idx) = state.dynamic_tabs.remove_tab(&tab_content) {
-                    let next_tab = focus_after_close(state.active_tab, closed_idx);
-                    state.switch_to_tab(next_tab);
-                    p2plog_debug(format!("Closed tab via mouse: {tab_content:?}"));
-                }
+                state.close_dynamic_tab(&tab_content);
                 return true;
             }
             if idx != state.active_tab {
@@ -326,7 +306,7 @@ fn handle_peer_row_click(state: &mut AppState, row: u16) -> bool {
         let peer_id = peer_id.to_string();
         state.peer_selection = flat_row;
         load_dm_messages(state, &peer_id);
-        let tab_idx = state.dynamic_tabs.add_dm_tab(peer_id.clone());
+        let tab_idx = state.open_dm_tab(&peer_id);
         state.switch_to_tab(tab_idx);
         p2plog_debug(format!("Opened DM with peer via mouse: {peer_id}"));
         return true;
