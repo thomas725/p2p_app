@@ -1548,6 +1548,18 @@ fn test_handle_group_invite_materializes_group_and_subscribes() {
             p2p_app::groups::get_group_member_count("group-abc").unwrap(),
             1
         );
+        // ...the Groups tab's cached rows refresh immediately; otherwise the
+        // invited group stays invisible until a message or manual refresh.
+        {
+            let s = state.lock().await;
+            let summary = s
+                .group_summaries
+                .iter()
+                .find(|row| row.group.group_id == "group-abc")
+                .expect("invited group is in the Groups tab");
+            assert_eq!(summary.group.display_name, "group-abc");
+            assert_eq!(summary.member_count, 1);
+        }
         // ...and we subscribed: the swarm only delivers subscribed topics.
         match swarm_cmd_rx.try_recv() {
             Ok(SwarmCommand::SubscribeGroup { group_id }) => assert_eq!(group_id, "group-abc"),
@@ -1592,6 +1604,17 @@ fn test_handle_group_invite_keeps_an_existing_group_name() {
             p2p_app::groups::get_group_member_count(&created.group_id).unwrap(),
             1
         );
+        // The cached Groups row keeps the canonical name and current count.
+        {
+            let s = state.lock().await;
+            let summary = s
+                .group_summaries
+                .iter()
+                .find(|row| row.group.group_id == created.group_id)
+                .expect("invited group is in the Groups tab");
+            assert_eq!(summary.group.display_name, "Team Rocket");
+            assert_eq!(summary.member_count, 1);
+        }
     });
     p2p_app::db::reset_db_url();
 }

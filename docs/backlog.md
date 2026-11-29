@@ -383,6 +383,10 @@ Shipped after the core:
 - A live share-row notice cannot be undone by a slower read of the previous
   revision: the detail route generation-guards its manifest/grant loads. Record:
   [`archive/2026-11-29_flutter_share_detail_reload_race.md`](archive/2026-11-29_flutter_share_detail_reload_race.md).
+- The TUI refreshes its cached Groups rows as soon as an invite is accepted, so
+  the joined group appears without waiting for a message or manual refresh,
+  matching Flutter's accept path. Record:
+  [`archive/2026-11-29_tui_group_invite_refresh.md`](archive/2026-11-29_tui_group_invite_refresh.md).
 
 Still open (UI/integration, not protocol work):
 

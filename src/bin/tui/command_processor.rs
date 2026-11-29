@@ -709,6 +709,12 @@ async fn handle_group_invite(
         // references `groups`, and the group must show up in the Groups tab.
         let _ = p2p_app::groups::ensure_group_for_invite(&group_id);
         let _ = p2p_app::groups::record_group_member(&group_id, &local_peer_id);
+        // The Groups tab renders from this cached list, not a database query
+        // per frame. Reload it now so the invited group is visible immediately
+        // (Flutter refreshes its group list in the same accept path).
+        let mut s = state.lock().await;
+        s.reload_group_summaries();
+        drop(s);
         sender_display
     };
     p2plog_debug(format!(

@@ -120,6 +120,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_flutter_nickname_dialog_lifecycle.md](2026-11-29_flutter_nickname_dialog_lifecycle.md) | Settings nickname dialog controller ownership, mounted guards and one save at a time | 2026-11-29 |
 | [2026-11-29_flutter_reaction_lifecycle.md](2026-11-29_flutter_reaction_lifecycle.md) | Reaction chips target the stable wire id; custom dialog owns its controller and blocks repeat submits | 2026-11-29 |
 | [2026-11-29_flutter_share_detail_reload_race.md](2026-11-29_flutter_share_detail_reload_race.md) | Generation-guarded share-detail loads keep live row revisions from being overwritten by stale reads | 2026-11-29 |
+| [2026-11-29_tui_group_invite_refresh.md](2026-11-29_tui_group_invite_refresh.md) | TUI accepts a group invite and immediately refreshes its cached Groups rows | 2026-11-29 |
 | [2026-11-29_flutter_share_live_state.md](2026-11-29_flutter_share_live_state.md) | Share detail/discovery routes follow live Home peer rows, notices and canonical share state | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
