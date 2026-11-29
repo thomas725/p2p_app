@@ -10,6 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show PlatformInt64, PlatformInt64Util;
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/api.dart' as bridge;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
 import 'package:p2p_app_flutter/src/rust/location.dart'
@@ -48,6 +49,9 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<NetworkDetails> getNetworkDetails() => bridge.getNetworkDetails();
+
+  @override
+  Future<LastConnection?> getLastConnection() => bridge.getLastConnection();
 
   @override
   Future<PeerQuality> getPeerQuality(String peerId) =>
@@ -247,7 +251,8 @@ class FrbNodeApi implements NodeApi {
       bridge.setPublicDhtEnabled(enabled: enabled);
 
   @override
-  Future<List<String>> getPublicDhtAddresses() => bridge.getPublicDhtAddresses();
+  Future<List<String>> getPublicDhtAddresses() =>
+      bridge.getPublicDhtAddresses();
 
   @override
   Future<void> setPublicDhtAddresses({required List<String> addresses}) =>

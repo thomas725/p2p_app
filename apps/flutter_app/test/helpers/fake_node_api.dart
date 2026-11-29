@@ -10,6 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show PlatformInt64;
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/api.dart'
     show
         BindShareParams,
@@ -166,6 +167,15 @@ class FakeNodeApi implements NodeApi {
 
   /// Returned by [getNetworkDetails] when set; otherwise the call throws.
   NetworkDetails? networkDetails;
+
+  @override
+  Future<LastConnection?> getLastConnection() async {
+    _record('getLastConnection');
+    return lastConnection;
+  }
+
+  /// Returned by [getLastConnection]. Defaults to null (nothing to report).
+  LastConnection? lastConnection;
 
   @override
   Future<PeerQuality> getPeerQuality(String peerId) async {

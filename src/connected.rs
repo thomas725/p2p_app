@@ -9,6 +9,42 @@
 use std::collections::HashSet;
 use std::hash::BuildHasher;
 
+/// Display-ready description of the most recent connection, shared by both
+/// frontends.
+///
+/// Rust resolves the label through the canonical nickname/petname lookup and
+/// formats the timestamp locally, so a peer that has since left the roster is
+/// still named correctly and the TUI and Flutter rows read the same. The
+/// `peer_id` is kept for click-through and stable identity.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LastConnection {
+    /// Peer ID of the last connected peer (or, after a restart, last seen).
+    pub peer_id: String,
+    /// Canonical display name for that peer.
+    pub label: String,
+    /// Local `YYYY-MM-DD HH:MM:SS` timestamp.
+    pub timestamp: String,
+}
+
+impl LastConnection {
+    /// Build from a peer ID and an already-formatted timestamp string.
+    #[must_use]
+    pub fn new(peer_id: &str, timestamp: String) -> Self {
+        Self {
+            peer_id: peer_id.to_string(),
+            label: crate::nickname::get_peer_display_name_or_short(peer_id),
+            timestamp,
+        }
+    }
+
+    /// Build from an in-session disconnection time (epoch seconds).
+    #[must_use]
+    pub fn from_epoch(peer_id: &str, at: f64) -> Self {
+        Self::new(peer_id, crate::fmt::format_epoch_seconds(at))
+    }
+}
+
 /// Currently connected peers in deterministic peer-ID order.
 ///
 /// Every frontend-facing list that lets a user choose a peer uses this order,

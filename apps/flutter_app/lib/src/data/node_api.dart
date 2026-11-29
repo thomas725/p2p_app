@@ -22,6 +22,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show PlatformInt64;
 
 import 'package:p2p_app_flutter/src/data/frb_node_api.dart';
+import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/api.dart'
     show
         BindShareParams,
@@ -68,6 +69,12 @@ abstract class NodeApi {
   /// DCUtR reachability, relay reservations, and DHT connectivity/announcement
   /// state. One polled snapshot shared by the Settings views.
   Future<NetworkDetails> getNetworkDetails();
+
+  /// The last connection to show when no peer is currently connected. Rust
+  /// resolves both the peer label and the local timestamp: this session's last
+  /// disconnect, or (after a restart) the most recently seen known peer. Null
+  /// means there is nothing to report yet.
+  Future<LastConnection?> getLastConnection();
 
   /// Live ping-based connection quality for [peerId] (RTT, ping counts, loss),
   /// with the Rust-formatted display labels. Zeroed/`n/a` when the peer is not

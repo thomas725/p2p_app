@@ -256,6 +256,21 @@ pub fn stop_node() -> Result<(), String> {
     Ok(())
 }
 
+/// Most recent disconnection observed in this mobile-node session, as owned
+/// values (the tracker sits behind a mutex).
+///
+/// Used by the canonical last-connection resolver so Flutter survives a
+/// restart with the DB-backed fallback instead of showing "Never".
+#[flutter_rust_bridge::frb(ignore)]
+#[must_use]
+pub fn last_disconnection() -> Option<(String, f64)> {
+    CONNECTED_PEERS.lock().ok().and_then(|tracker| {
+        tracker
+            .last_disconnection()
+            .map(|(peer, at)| (peer.to_string(), at))
+    })
+}
+
 /// Poll the next swarm event (non-blocking). Returns None if no event ready.
 /// Also processes events: saves peers, sends nickname DMs, stores received nicknames.
 #[flutter_rust_bridge::frb(ignore)]

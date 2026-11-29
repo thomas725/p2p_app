@@ -37,6 +37,19 @@ pub fn format_peer_datetime(time: chrono::NaiveDateTime) -> String {
     time.format("%Y-%m-%d %H:%M:%S").to_string()
 }
 
+/// Format epoch seconds into the same local display timestamp as
+/// [`format_peer_datetime`], or an empty string when out of range.
+///
+/// This is the canonical bridge from the live `ConnectedTracker` (which stores
+/// epoch seconds) to the frontends, so neither the TUI nor Dart formats a
+/// disconnection clock itself.
+#[must_use]
+pub fn format_epoch_seconds(secs: f64) -> String {
+    num_traits::ToPrimitive::to_i64(&secs)
+        .and_then(|whole| chrono::DateTime::from_timestamp(whole, 0))
+        .map_or_default(|dt| format_peer_datetime(dt.with_timezone(&chrono::Local).naive_local()))
+}
+
 /// Get current timestamp as formatted string "YYYY-MM-DD HH:MM:SS"
 #[must_use]
 pub fn now_timestamp() -> String {

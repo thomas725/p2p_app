@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/connected.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -170,9 +171,7 @@ void main() {
     expect(find.text('Network details'), findsOneWidget);
     expect(find.text('Public (directly reachable)'), findsOneWidget);
     expect(
-      find.text(
-        'Public (/ip4/198.51.100.9/tcp/4001) — probes 2 ok / 1 failed',
-      ),
+      find.text('Public (/ip4/198.51.100.9/tcp/4001) — probes 2 ok / 1 failed'),
       findsOneWidget,
     );
     expect(find.text('1/3 succeeded'), findsOneWidget);
@@ -223,9 +222,7 @@ void main() {
       _app(
         userId: 'user-abc',
         devices: const [],
-        networkDetails: ValueNotifier(
-          _networkWithListenAddrs(const []),
-        ),
+        networkDetails: ValueNotifier(_networkWithListenAddrs(const [])),
       ),
     );
     await tester.pump();
@@ -384,6 +381,40 @@ void main() {
       expect(find.text('12D3KooWDepartedPeer'), findsNothing);
     },
   );
+
+  testWidgets('Last connection lost uses the Rust fallback after a restart', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        liveStatus: const LiveStatus(
+          connectedCount: 0,
+          connectedPeerIds: [],
+          listenAddresses: [],
+          lastConnectionAt: null,
+          lastConnection: LastConnection(
+            peerId: '12D3KooWRestartedPeer',
+            label: 'Calm Falcon (k2m)',
+            timestamp: '2026-11-28 09:41:12',
+          ),
+        ),
+        // No roster row and no live event: after a restart Rust resolves the
+        // newest known peer and formats its timestamp; Dart just renders it.
+        peers: const [],
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Last connection lost'), findsOneWidget);
+    expect(
+      find.text('2026-11-28 09:41:12 · Calm Falcon (k2m)'),
+      findsOneWidget,
+    );
+    expect(find.text('Never'), findsNothing);
+  });
 
   testWidgets('Help card opens and closes the controls dialog', (tester) async {
     _useTallSurface(tester);

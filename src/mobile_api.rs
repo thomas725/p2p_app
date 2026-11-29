@@ -413,6 +413,30 @@ pub fn get_peer_quality(peer_id: &str) -> crate::net_diag::PeerQuality {
     crate::net_diag::peer_quality(peer_id)
 }
 
+/// The most recent connection to report when no peer is currently connected.
+///
+/// This session's last disconnection wins; after a restart we fall back to the
+/// known peer with the newest `last_seen`, matching the TUI's Settings row.
+/// Both the label and the timestamp are resolved here so Dart never formats a
+/// clock or regenerates a petname — the web transport serializes the same
+/// struct. DB errors degrade to `None` rather than failing the view.
+#[flutter_rust_bridge::frb(ignore)]
+#[must_use]
+pub fn get_last_connection() -> Option<crate::connected::LastConnection> {
+    if let Some((peer_id, at)) = crate::mobile_node::last_disconnection() {
+        return Some(crate::connected::LastConnection::from_epoch(&peer_id, at));
+    }
+    crate::peers::load_peers()
+        .ok()
+        .and_then(|peers| peers.into_iter().max_by_key(|p| p.last_seen))
+        .map(|peer| {
+            crate::connected::LastConnection::new(
+                &peer.peer_id,
+                crate::fmt::format_peer_datetime(peer.last_seen),
+            )
+        })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

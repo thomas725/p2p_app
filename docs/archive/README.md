@@ -102,6 +102,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_rust_owned_share_size_labels.md](2026-11-29_rust_owned_share_size_labels.md) | Share manifest entries carry a Rust-rendered size label; Flutter stops formatting raw bytes | 2026-11-29 |
 | [2026-11-29_rust_owned_share_event_notices.md](2026-11-29_rust_owned_share_event_notices.md) | One Rust formatter drives the TUI and Flutter "Last event" share notices | 2026-11-29 |
 | [2026-11-29_discovered_share_parity.md](2026-11-29_discovered_share_parity.md) | Flutter discovery matches Rust's empty-share-id guard and shows the advertised share id | 2026-11-29 |
+| [2026-11-29_last_connection_restart_fallback.md](2026-11-29_last_connection_restart_fallback.md) | Rust-owned last-connection fallback in Flutter after a restart | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |

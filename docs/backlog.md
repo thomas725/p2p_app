@@ -309,6 +309,10 @@ Shipped after the core:
 - Discovered-share parity: Flutter's merge mirrors Rust's empty-share-id guard
   and the discovery row shows the advertised share id like the TUI. Record:
   [`archive/2026-11-29_discovered_share_parity.md`](archive/2026-11-29_discovered_share_parity.md).
+- Rust-owned last-connection fallback: Settings reports the newest known peer
+  after a restart instead of "Never", with label and timestamp resolved in
+  Rust on both transports. Record:
+  [`archive/2026-11-29_last_connection_restart_fallback.md`](archive/2026-11-29_last_connection_restart_fallback.md).
 
 Still open (UI/integration, not protocol work):
 

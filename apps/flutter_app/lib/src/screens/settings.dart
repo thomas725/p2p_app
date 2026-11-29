@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -28,6 +29,7 @@ class LiveStatus {
     required this.lastConnectionAt,
     this.lastConnectionPeerId,
     this.lastConnectionLabel,
+    this.lastConnection,
   });
 
   final int connectedCount;
@@ -44,6 +46,11 @@ class LiveStatus {
   /// over the roster lookup so a peer that has since left the roster is still
   /// named exactly as the TUI names it. Older/synthetic events omit it.
   final String? lastConnectionLabel;
+
+  /// Rust-owned fallback for sessions with no disconnect event yet (e.g. just
+  /// after a restart): label and local timestamp already resolved by Rust.
+  /// The live event fields above take precedence whenever present.
+  final LastConnection? lastConnection;
 }
 
 /// Peer IDs in the same lexicographic order as the TUI's Settings rows.
@@ -325,9 +332,9 @@ class _SettingsState extends State<Settings> {
     final addresses = anyAvailable
         ? <String>[]
         : _publicDhtAddressController.text
-            .split(RegExp(r'[,\s]+'))
-            .where((value) => value.isNotEmpty)
-            .toList();
+              .split(RegExp(r'[,\s]+'))
+              .where((value) => value.isNotEmpty)
+              .toList();
     setState(() {
       _publicDhtAnyAddress = anyAvailable;
       _publicDhtAddresses = List<String>.unmodifiable(addresses);
@@ -344,9 +351,9 @@ class _SettingsState extends State<Settings> {
           _publicDhtAddresses = previousAddresses;
           _publicDhtAddressController.text = previousText;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('DHT addresses not saved: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('DHT addresses not saved: $e')));
       }
     }
   }
@@ -662,10 +669,10 @@ class _SettingsState extends State<Settings> {
                   subtitle: Text(
                     _publicDhtChoice == 'unset'
                         ? 'Not answered yet. Joining the public IPFS DHT '
-                            'connects to third-party bootstrap nodes and '
-                            'shares your reachable addresses.'
+                              'connects to third-party bootstrap nodes and '
+                              'shares your reachable addresses.'
                         : 'Join the public IPFS DHT so friends can find this '
-                            'peer by ID. Applies on the next node start.',
+                              'peer by ID. Applies on the next node start.',
                   ),
                   value: _publicDhtChoice == 'enabled',
                   onChanged: _setPublicDht,
@@ -688,7 +695,8 @@ class _SettingsState extends State<Settings> {
                     decoration: const InputDecoration(
                       labelText: 'Published IP addresses',
                       hintText: '203.0.113.7, 2001:db8::1',
-                      helperText: 'Comma-separated IP addresses; empty means '
+                      helperText:
+                          'Comma-separated IP addresses; empty means '
                           'any available. Applies on the next node start.',
                     ),
                   ),
@@ -710,9 +718,8 @@ class _SettingsState extends State<Settings> {
                     alignment: Alignment.centerLeft,
                     child: FilledButton(
                       key: const Key('public-dht-addresses-save'),
-                      onPressed: () => _savePublicDhtAddresses(
-                        anyAvailable: false,
-                      ),
+                      onPressed: () =>
+                          _savePublicDhtAddresses(anyAvailable: false),
                       child: const Text('Save address selection'),
                     ),
                   ),
@@ -1164,17 +1171,25 @@ class _SettingsState extends State<Settings> {
     return peerId;
   }
 
-  /// The "Last connection lost" value: timestamp plus the peer's display name
-  /// when the disconnect event carried one, mirroring the TUI's
-  /// "Last connected … to peer …" line. Rust resolves the label at disconnect
-  /// time so a peer that has since left the roster is still named correctly;
-  /// older/synthetic events fall back to the roster (then the raw id).
+  /// The "Last connection lost" value: timestamp plus the peer's display name,
+  /// mirroring the TUI's "Last connected … to peer …" line. The live disconnect
+  /// event wins while this session has one (Rust resolved its label at
+  /// disconnect time so a peer that left the roster is still named correctly).
+  /// With no event yet — e.g. after a restart — use Rust's DB-backed fallback,
+  /// which already carries the label and local timestamp. Never assemble a
+  /// clock or petname here.
   String _lastConnectionLabel() {
-    final ts = formatTimestamp(_live.lastConnectionAt);
     final peerId = _live.lastConnectionPeerId;
-    if (peerId == null) return ts;
-    final label = _live.lastConnectionLabel ?? _peerDisplay(peerId);
-    return '$ts · $label';
+    if (peerId != null) {
+      final ts = formatTimestamp(_live.lastConnectionAt);
+      final label = _live.lastConnectionLabel ?? _peerDisplay(peerId);
+      return '$ts · $label';
+    }
+    final fallback = _live.lastConnection;
+    if (fallback != null) {
+      return '${fallback.timestamp} · ${fallback.label}';
+    }
+    return 'Never';
   }
 
   List<Widget> _connectedPeerRows() {

@@ -52,6 +52,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "getPeersWithStats"
         | "getNetworkDetails"
         | "getPeerQuality"
+        | "getLastConnection"
         | "dialPeer") => node_state(m, params),
         m @ ("loadBroadcastMessages"
         | "loadDmMessages"
@@ -169,6 +170,7 @@ fn node_state(method: &str, params: Value) -> Result<Value, String> {
         "getKnownPeers" => json(api::get_known_peers()),
         "getPeersWithStats" => json(mobile_api::get_peers_with_stats()),
         "getNetworkDetails" => ok(api::get_network_details()),
+        "getLastConnection" => ok(api::get_last_connection()),
         "getPeerQuality" => {
             let p: PeerIdParams = parse(params)?;
             ok(api::get_peer_quality(&p.peer_id))

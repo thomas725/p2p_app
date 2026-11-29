@@ -3,6 +3,7 @@
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
+import 'connected.dart';
 import 'frb_generated.dart';
 import 'location.dart';
 import 'mobile_api.dart';
@@ -48,6 +49,14 @@ Future<NetworkDetails> getNetworkDetails() =>
 /// show the same Rust-formatted strings on the Peer Info page.
 Future<PeerQuality> getPeerQuality({required String peerId}) =>
     RustLib.instance.api.crateApiGetPeerQuality(peerId: peerId);
+
+/// The last connection to show when no peer is currently connected.
+///
+/// Rust resolves this session's last disconnect, or (after a restart) the
+/// most recently seen known peer, including the display label and local
+/// timestamp. Both frontends render the same struct.
+Future<LastConnection?> getLastConnection() =>
+    RustLib.instance.api.crateApiGetLastConnection();
 
 /// Persisted network peers (bootstrap + relay multiaddrs): the Settings-editable
 /// replacement for the `P2P_BOOTSTRAP` / `P2P_RELAY` env vars.

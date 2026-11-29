@@ -5,7 +5,6 @@
 //! details). Both frontends keep the same underlying data sources.
 
 use crate::tui_render_state::TuiRenderState;
-use num_traits::ToPrimitive;
 use ratatui::{
     layout::{Constraint, Direction, Layout, Rect},
     style::{Modifier, Style},
@@ -95,12 +94,10 @@ pub fn settings_peer_target<S: BuildHasher>(
 }
 
 /// Format an optional epoch-seconds timestamp as a readable local datetime.
+/// The clock formatting itself is owned by the canonical Rust helper shared
+/// with Flutter; this wrapper only supplies the TUI's dash for a missing row.
 fn format_lost_at(ts: Option<f64>) -> String {
-    ts.and_then(|t| {
-        chrono::DateTime::from_timestamp(t.to_i64().unwrap_or_default(), 0)
-            .map(|dt| crate::format_peer_datetime(dt.with_timezone(&chrono::Local).naive_local()))
-    })
-    .unwrap_or_else(|| "—".to_string())
+    ts.map_or_else(|| "—".to_string(), crate::fmt::format_epoch_seconds)
 }
 
 /// Append one word to a wrapped row, splitting overlong words by display width.

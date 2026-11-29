@@ -12,6 +12,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 import 'package:p2p_app_flutter/src/data/location_json.dart';
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/data/node_transport.dart';
+import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/data/shares_json.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart'
     show
@@ -371,6 +372,16 @@ class HttpNodeApi implements NodeApi {
     );
   }
 
+  static LastConnection? lastConnectionFromJson(dynamic raw) {
+    if (raw == null) return null;
+    final m = raw as Map<String, dynamic>;
+    return LastConnection(
+      peerId: m['peerId'] as String,
+      label: m['label'] as String,
+      timestamp: m['timestamp'] as String,
+    );
+  }
+
   static PeerQuality peerQualityFromJson(dynamic raw) {
     final m = raw as Map<String, dynamic>;
     return PeerQuality(
@@ -559,6 +570,10 @@ class HttpNodeApi implements NodeApi {
   @override
   Future<NetworkDetails> getNetworkDetails() async =>
       networkDetailsFromJson(await _call('getNetworkDetails'));
+
+  @override
+  Future<LastConnection?> getLastConnection() async =>
+      lastConnectionFromJson(await _call('getLastConnection'));
 
   @override
   Future<PeerQuality> getPeerQuality(String peerId) async =>

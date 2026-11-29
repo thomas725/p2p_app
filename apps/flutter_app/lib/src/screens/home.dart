@@ -13,6 +13,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         CreateShareParams,
         MobileShare,
         ReviseShareManifestForDeletionParams;
+import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -139,6 +140,12 @@ class _HomeScreenState extends State<HomeScreen> {
   /// alongside the id so Settings can name a peer that has left the roster.
   String? _lastConnectionLabel;
 
+  /// Rust-owned fallback for the last-connected row when this session has seen
+  /// no disconnect (e.g. right after a restart). Holds both the label and the
+  /// locally formatted timestamp, so Dart never recomputes either. The live
+  /// event above always wins when present; this is only used when it is not.
+  LastConnection? _rustLastConnection;
+
   /// Device-binding intros already being prompted for (peer_id → device_pubkey),
   /// so repeated `device_binding_intro` events never stack dialogs.
   final Map<String, Uint8List> _pendingDeviceBindings = {};
@@ -165,6 +172,7 @@ class _HomeScreenState extends State<HomeScreen> {
       lastConnectionAt: null,
       lastConnectionPeerId: null,
       lastConnectionLabel: null,
+      lastConnection: null,
     ),
   );
 
@@ -200,6 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
       lastConnectionAt: _lastConnectionAt,
       lastConnectionPeerId: _lastConnectionPeerId,
       lastConnectionLabel: _lastConnectionLabel,
+      lastConnection: _rustLastConnection,
     );
   }
 
@@ -212,6 +221,16 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _refreshSettingsOnOpen() async {
     await _refreshNetworkDetails();
     if (!_serviceRunning) return;
+    // Load the Rust-owned last-connected fallback. Live disconnect events win
+    // while this session has one, so only fill it when none has been seen.
+    if (_lastConnectionPeerId == null) {
+      try {
+        final last = await nodeApi.getLastConnection();
+        if (mounted && last != null && _lastConnectionPeerId == null) {
+          setState(() => _rustLastConnection = last);
+        }
+      } catch (_) {}
+    }
     try {
       final status = await nodeApi.getMobilePeerStatus();
       if (mounted) {
@@ -1053,6 +1072,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _lastConnectionAt = null;
           _lastConnectionPeerId = null;
           _lastConnectionLabel = null;
+          _rustLastConnection = null;
         });
         _syncLiveStatus();
       } else {
@@ -1074,6 +1094,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _lastConnectionAt = null;
           _lastConnectionPeerId = null;
           _lastConnectionLabel = null;
+          _rustLastConnection = null;
         });
         final status = await nodeApi.getMobilePeerStatus();
         setState(() => _status = status);

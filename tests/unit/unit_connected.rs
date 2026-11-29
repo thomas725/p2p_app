@@ -1,4 +1,4 @@
-use super::ConnectedTracker;
+use super::{ConnectedTracker, LastConnection};
 
 #[test]
 fn starts_empty() {
@@ -82,4 +82,35 @@ fn sorted_connected_peer_ids_is_deterministic_and_tracks_disconnects() {
             .iter()
             .all(|id| id != "peer-a")
     );
+}
+
+#[test]
+fn last_connection_keeps_id_and_formats_epoch() {
+    // A midday UTC instant stays on the same calendar date in every local zone,
+    // so the shape assertions are timezone-independent.
+    let conn = LastConnection::from_epoch("peer-abc-12345678", 1_700_000_000.0);
+    assert_eq!(conn.peer_id, "peer-abc-12345678");
+    assert_eq!(conn.timestamp.len(), 19);
+    assert!(conn.timestamp.contains("2023-11-1"));
+    assert!(conn.timestamp.contains(':'));
+    assert_ne!(conn.label, "");
+}
+
+#[test]
+fn last_connection_out_of_range_epoch_is_blank() {
+    let conn = LastConnection::from_epoch("peer-1", f64::NAN);
+    assert_eq!(conn.peer_id, "peer-1");
+    assert_eq!(conn.timestamp, "");
+}
+
+#[test]
+fn last_connection_serializes_to_camel_case() {
+    let conn = LastConnection {
+        peer_id: "p1".to_string(),
+        label: "Brave Otter (p1)".to_string(),
+        timestamp: "2026-01-02 03:04:05".to_string(),
+    };
+    let json = serde_json::to_string(&conn).unwrap_or_default();
+    assert!(json.contains("\"peerId\""));
+    assert!(json.contains("\"timestamp\""));
 }

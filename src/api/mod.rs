@@ -42,6 +42,16 @@ pub fn get_peer_quality(peer_id: &str) -> crate::net_diag::PeerQuality {
     crate::mobile_api::get_peer_quality(peer_id)
 }
 
+/// The last connection to show when no peer is currently connected.
+///
+/// Rust resolves this session's last disconnect, or (after a restart) the
+/// most recently seen known peer, including the display label and local
+/// timestamp. Both frontends render the same struct.
+#[must_use]
+pub fn get_last_connection() -> Option<crate::connected::LastConnection> {
+    crate::mobile_api::get_last_connection()
+}
+
 /// Persisted network peers (bootstrap + relay multiaddrs): the Settings-editable
 /// replacement for the `P2P_BOOTSTRAP` / `P2P_RELAY` env vars.
 ///
