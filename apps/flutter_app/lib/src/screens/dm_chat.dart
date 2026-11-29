@@ -91,6 +91,15 @@ class _DmChatScreenState extends State<DmChatScreen>
   /// Frozen quote for the next DM we send; independent of selection mode.
   ReplyRef? _replyTo;
 
+  /// Replies are built asynchronously in Rust. A later reply (or a cancel)
+  /// invalidates any earlier draft still being built, so a slow draft cannot
+  /// overwrite the newer one.
+  int _replyGeneration = 0;
+
+  /// One save at a time: the button stays disabled until the round trip ends,
+  /// so a double tap cannot persist the same body twice.
+  bool _sending = false;
+
   /// One live location session at a time. The dialog only returns a config;
   /// this screen owns the controller so leaving the DM ends the session.
   LocationSessionController? _locationSession;
@@ -100,11 +109,16 @@ class _DmChatScreenState extends State<DmChatScreen>
 
   void _onReply(int index) async {
     if (index < 0 || index >= _messages.length) return;
+    final generation = ++_replyGeneration;
     final draft = await replyDraftFor(_messages[index]);
-    if (draft != null) setState(() => _replyTo = draft);
+    if (!mounted || generation != _replyGeneration || draft == null) return;
+    setState(() => _replyTo = draft);
   }
 
-  void _cancelReply() => setState(() => _replyTo = null);
+  void _cancelReply() {
+    _replyGeneration++;
+    setState(() => _replyTo = null);
+  }
 
   String get _peerId => widget.peer.peerId;
   String get _label =>
@@ -389,35 +403,48 @@ class _DmChatScreenState extends State<DmChatScreen>
   }
 
   Future<void> _send() async {
-    final text = _controller.text.trim();
+    if (_sending) return;
+    final rawText = _controller.text;
+    final text = rawText.trim();
     if (text.isEmpty) return;
-    unawaited(_emitTyping(false));
     final reply = _replyTo;
+    // Disable the send actions before the first await so a double tap cannot
+    // start a second save. The field stays editable; a follow-up typed while
+    // this save is pending must survive the round trip.
+    setState(() => _sending = true);
+    unawaited(_emitTyping(false));
     try {
       final msg = await nodeApi.saveOutgoingDm(
         peerId: _peerId,
         content: text,
         replyTo: reply,
       );
-      _controller.clear();
+      if (!mounted) return;
       setState(() {
+        if (_controller.text == rawText) _controller.clear();
         _messages.add(msg);
-        _replyTo = null;
+        // Only drop the quote that was actually sent. The user may have
+        // replaced or cancelled it while this save was in flight.
+        if (identical(_replyTo, reply)) _replyTo = null;
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
       debugPrint('DM send failed: $e');
+    } finally {
+      if (mounted) setState(() => _sending = false);
     }
   }
 
   /// Pick a file and send it as an attachment-only DM (files lane §12).
   /// Native picks send by path; web picks upload the picked bytes.
   Future<void> _pickAndSend() async {
-    final picked = await pickFileOverride();
-    if (picked == null) return;
-    unawaited(_emitTyping(false));
-    final reply = _replyTo;
+    if (_sending) return;
+    setState(() => _sending = true);
     try {
+      final picked = await pickFileOverride();
+      if (!mounted || picked == null) return;
+      unawaited(_emitTyping(false));
+      final reply = _replyTo;
       final msg = await nodeApi.saveOutgoingDm(
         peerId: _peerId,
         content: '',
@@ -426,13 +453,16 @@ class _DmChatScreenState extends State<DmChatScreen>
         attachmentName: picked.name,
         replyTo: reply,
       );
+      if (!mounted) return;
       setState(() {
         _messages.add(msg);
-        _replyTo = null;
+        if (identical(_replyTo, reply)) _replyTo = null;
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
       debugPrint('DM attachment send failed: $e');
+    } finally {
+      if (mounted) setState(() => _sending = false);
     }
   }
 
@@ -747,6 +777,7 @@ class _DmChatScreenState extends State<DmChatScreen>
             onChanged: _onComposerChanged,
             replyTo: _replyTo,
             onCancelReply: _cancelReply,
+            sending: _sending,
           ),
         ],
       ),

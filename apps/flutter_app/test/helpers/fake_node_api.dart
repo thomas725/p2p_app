@@ -60,6 +60,10 @@ class FakeNodeApi implements NodeApi {
   )?
   replyDraftOverride;
 
+  /// Future that holds [replyDraft] open after the call is recorded, so tests
+  /// can race two draft builds and assert the newer one wins.
+  Future<void>? replyDraftGate;
+
   /// Recorded calls (method name + arguments), for assertions.
   final List<({String method, Object? argument})> calls = [];
 
@@ -111,6 +115,8 @@ class FakeNodeApi implements NodeApi {
     MobileAttachment? attachment,
   }) async {
     _record('replyDraft', msgId);
+    final gate = replyDraftGate;
+    if (gate != null) await gate;
     final override = replyDraftOverride;
     if (override == null) {
       throw UnimplementedError('set replyDraftOverride in this test');
@@ -324,6 +330,12 @@ class FakeNodeApi implements NodeApi {
     return const [];
   }
 
+  /// Futures that hold an outgoing save open *after* the call is recorded, so
+  /// tests can exercise the UI's in-flight guards deterministically.
+  Future<void>? saveOutgoingBroadcastGate;
+  Future<void>? saveOutgoingDmGate;
+  Future<void>? saveOutgoingGroupGate;
+
   /// Recorded outgoing sends, in call order. Each includes the frozen reply
   /// draft (when one was active) so a test can assert the quote was threaded
   /// through to the transport.
@@ -354,6 +366,8 @@ class FakeNodeApi implements NodeApi {
   }) async {
     broadcastSends.add((content: content, replyTo: replyTo));
     _record('saveOutgoingBroadcast', (content: content, replyTo: replyTo));
+    final gate = saveOutgoingBroadcastGate;
+    if (gate != null) await gate;
     final override = saveOutgoingBroadcastOverride;
     if (override == null) {
       throw UnimplementedError(
@@ -374,6 +388,8 @@ class FakeNodeApi implements NodeApi {
   }) async {
     dmSends.add((peerId: peerId, content: content, replyTo: replyTo));
     _record('saveOutgoingDm', (content: content, replyTo: replyTo));
+    final gate = saveOutgoingDmGate;
+    if (gate != null) await gate;
     final override = saveOutgoingDmOverride;
     if (override == null) {
       throw UnimplementedError('set saveOutgoingDmOverride in this test');
@@ -659,6 +675,8 @@ class FakeNodeApi implements NodeApi {
   }) async {
     groupSends.add((groupId: groupId, content: content, replyTo: replyTo));
     _record('saveOutgoingGroup', (content: content, replyTo: replyTo));
+    final gate = saveOutgoingGroupGate;
+    if (gate != null) await gate;
     final override = saveOutgoingGroupOverride;
     if (override == null) {
       throw UnimplementedError('set saveOutgoingGroupOverride in this test');

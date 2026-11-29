@@ -100,6 +100,9 @@ class _HomeScreenState extends State<HomeScreen> {
   /// never clears it — only the Reply affordance or a send does.
   ReplyRef? _replyTo;
 
+  /// A later reply (or a cancel) invalidates any draft still being built.
+  int _replyGeneration = 0;
+
   final List<ChatMessage> _messages = [];
   List<MobilePeerRecord> _peers = [];
   List<MobileContactRow> _contacts = [];
@@ -314,12 +317,16 @@ class _HomeScreenState extends State<HomeScreen> {
   /// independent of selection mode, so clearing that mode keeps it visible.
   void _onReply(int index) async {
     if (index < 0 || index >= _messages.length) return;
+    final generation = ++_replyGeneration;
     final draft = await replyDraftFor(_messages[index]);
-    if (draft == null) return;
+    if (!mounted || generation != _replyGeneration || draft == null) return;
     setState(() => _replyTo = draft);
   }
 
-  void _cancelReply() => setState(() => _replyTo = null);
+  void _cancelReply() {
+    _replyGeneration++;
+    setState(() => _replyTo = null);
+  }
 
   Future<void> _copySelected() async {
     await copySelectedMessages(context, _messages, _selectedIndices);
@@ -991,9 +998,10 @@ class _HomeScreenState extends State<HomeScreen> {
         content: text,
         replyTo: reply,
       );
+      if (!mounted) return;
       setState(() {
         _messages.add(msg);
-        _replyTo = null;
+        if (identical(_replyTo, reply)) _replyTo = null;
       });
       _forceScrollToBottom();
     } catch (e) {
@@ -1005,7 +1013,7 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Native picks send by path; web picks upload the picked bytes.
   Future<void> _pickAndSendBroadcast() async {
     final picked = await pickFileOverride();
-    if (picked == null) return;
+    if (!mounted || picked == null) return;
     final reply = _replyTo;
     try {
       final msg = await nodeApi.saveOutgoingBroadcast(
@@ -1015,9 +1023,10 @@ class _HomeScreenState extends State<HomeScreen> {
         attachmentName: picked.name,
         replyTo: reply,
       );
+      if (!mounted) return;
       setState(() {
         _messages.add(msg);
-        _replyTo = null;
+        if (identical(_replyTo, reply)) _replyTo = null;
       });
       _forceScrollToBottom();
     } catch (e) {

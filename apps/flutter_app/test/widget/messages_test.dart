@@ -19,7 +19,7 @@ import 'package:p2p_app_flutter/src/screens/home.dart';
 import 'package:p2p_app_flutter/src/screens/messages.dart';
 import 'package:p2p_app_flutter/src/screens/peer_info.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart'
-    show openRemoteUrlOverride;
+    show PickedAttachment, openRemoteUrlOverride, pickFileOverride;
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 
@@ -115,6 +115,15 @@ MobileGroup groupRecord() => MobileGroup(
 /// calls. Driving the recognizer with synthetic pointer events is brittle in
 /// widget tests, and the action under test is the delete flow, not the gesture.
 void _selectMessage(WidgetTester tester, Type screenType, int index) {
+  if (screenType == HomeScreen) {
+    // The shell owns its selection handler as a private method; drive the
+    // bubble's real callback instead of reaching into the State.
+    tester
+        .widget<MessageBubble>(find.byType(MessageBubble).at(index))
+        .onDoubleTap!
+        .call();
+    return;
+  }
   final state = tester.state(find.byType(screenType));
   (state as dynamic).onBubbleDoubleTap(index);
 }
@@ -1978,5 +1987,436 @@ void main() {
         .onBodyTap!
         .call();
     expect(opened, ['group-sender']);
+  });
+
+  testWidgets('a pending DM save cannot be submitted twice', (tester) async {
+    final gate = Completer<void>();
+    final fake = FakeNodeApi();
+    fake.saveOutgoingDmGate = gate.future;
+    fake.saveOutgoingDmOverride = (peerId, content, replyTo) =>
+        chatMessage(id: 30, content: content);
+    fake.loadDmMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'only once');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(fake.dmSends, hasLength(1));
+    expect(fake.dmSends.single.content, 'only once');
+    expect(find.text('only once'), findsOneWidget);
+  });
+
+  testWidgets('a DM follow-up typed during a save survives completion', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    final fake = FakeNodeApi();
+    fake.saveOutgoingDmGate = gate.future;
+    fake.saveOutgoingDmOverride = (peerId, content, replyTo) =>
+        chatMessage(id: 31, content: content);
+    fake.loadDmMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    final composer = find.byType(TextField);
+    await tester.enterText(composer, 'first message');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.enterText(composer, 'draft for the next one');
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(fake.dmSends.single.content, 'first message');
+    expect(
+      tester.widget<TextField>(composer).controller?.text,
+      'draft for the next one',
+    );
+  });
+
+  testWidgets('a newer DM reply survives completion of an older send', (
+    tester,
+  ) async {
+    const firstQuote = ReplyRef(msgId: 'dm-a', sender: 'Alice', preview: 'A');
+    const secondQuote = ReplyRef(msgId: 'dm-b', sender: 'Bob', preview: 'B');
+    final gate = Completer<void>();
+    final fake = FakeNodeApi();
+    fake.saveOutgoingDmGate = gate.future;
+    fake.saveOutgoingDmOverride = (peerId, content, replyTo) => chatMessage(
+      id: 32,
+      content: content,
+      msgId: 'dm-sent',
+      replyTo: replyTo,
+    );
+    fake.loadDmMessagesOverride = (_, _) => [
+      chatMessage(
+        id: 1,
+        content: 'A',
+        peerId: 'peer-abc',
+        msgId: 'dm-a',
+        senderNickname: 'Alice',
+        sent: false,
+      ),
+      chatMessage(
+        id: 2,
+        content: 'B',
+        peerId: 'peer-abc',
+        msgId: 'dm-b',
+        senderNickname: 'Bob',
+        sent: false,
+      ),
+    ];
+    fake.replyDraftOverride = (msgId, nickname, peerId, content, attachment) =>
+        msgId == 'dm-a' ? firstQuote : secondQuote;
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    _selectMessage(tester, DmChatScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.text('↳ Alice: A'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'answer');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('reply-cancel')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('cancel-selection')));
+    await tester.pumpAndSettle();
+    _selectMessage(tester, DmChatScreen, 1);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.text('↳ Bob: B'), findsOneWidget);
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(fake.dmSends.single.replyTo, firstQuote);
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+    expect(find.text('↳ Bob: B'), findsOneWidget);
+  });
+
+  testWidgets('a late DM reply draft cannot overwrite a newer draft', (
+    tester,
+  ) async {
+    const firstQuote = ReplyRef(msgId: 'dm-a', sender: 'Alice', preview: 'A');
+    const secondQuote = ReplyRef(msgId: 'dm-b', sender: 'Bob', preview: 'B');
+    final draftGate = Completer<void>();
+    final fake = FakeNodeApi();
+    fake.replyDraftGate = draftGate.future;
+    fake.loadDmMessagesOverride = (_, _) => [
+      chatMessage(
+        id: 1,
+        content: 'A',
+        peerId: 'peer-abc',
+        msgId: 'dm-a',
+        senderNickname: 'Alice',
+        sent: false,
+      ),
+      chatMessage(
+        id: 2,
+        content: 'B',
+        peerId: 'peer-abc',
+        msgId: 'dm-b',
+        senderNickname: 'Bob',
+        sent: false,
+      ),
+    ];
+    fake.replyDraftOverride = (msgId, nickname, peerId, content, attachment) =>
+        msgId == 'dm-a' ? firstQuote : secondQuote;
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    _selectMessage(tester, DmChatScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pump();
+    // Only the first draft is gated; the second resolves immediately while the
+    // first one is still building.
+    fake.replyDraftGate = null;
+    await tester.tap(find.byKey(const Key('cancel-selection')));
+    await tester.pumpAndSettle();
+    _selectMessage(tester, DmChatScreen, 1);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.text('↳ Bob: B'), findsOneWidget);
+
+    draftGate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('↳ Bob: B'), findsOneWidget);
+    expect(find.text('↳ Alice: A'), findsNothing);
+  });
+
+  testWidgets('a DM send finishing after pop does not touch disposed state', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    final fake = FakeNodeApi();
+    fake.saveOutgoingDmGate = gate.future;
+    fake.saveOutgoingDmOverride = (peerId, content, replyTo) =>
+        chatMessage(id: 33, content: content);
+    fake.loadDmMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    DmChatScreen(peer: peerRecord(), serviceRunning: true),
+              ),
+            ),
+            child: const Text('open DM'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open DM'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'send then leave');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    Navigator.of(tester.element(find.byType(DmChatScreen))).pop();
+    await tester.pumpAndSettle();
+
+    gate.complete();
+    await tester.pump();
+    await tester.pump();
+    expect(fake.dmSends, hasLength(1));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a DM picker returning after pop does not persist a send', (
+    tester,
+  ) async {
+    final pickerGate = Completer<PickedAttachment?>();
+    final previousPicker = pickFileOverride;
+    addTearDown(() => pickFileOverride = previousPicker);
+    pickFileOverride = () => pickerGate.future;
+    final fake = FakeNodeApi()..loadDmMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => ElevatedButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) =>
+                    DmChatScreen(peer: peerRecord(), serviceRunning: true),
+              ),
+            ),
+            child: const Text('open DM'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open DM'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pump();
+    Navigator.of(tester.element(find.byType(DmChatScreen))).pop();
+    await tester.pumpAndSettle();
+
+    pickerGate.complete(
+      const PickedAttachment(path: '/tmp/late.txt', name: 'late.txt'),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(fake.dmSends, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a pending group save cannot be submitted twice', (tester) async {
+    final gate = Completer<void>();
+    final fake = FakeNodeApi();
+    fake.saveOutgoingGroupGate = gate.future;
+    fake.saveOutgoingGroupOverride = (_, content, replyTo) =>
+        MobileGroupMessage(
+          id: 34,
+          content: content,
+          sent: true,
+          edited: false,
+          createdAt: '2026-01-01 10:02:00',
+          reactions: const [],
+        );
+    fake.loadGroupMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GroupChatScreen(group: groupRecord(), serviceRunning: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'group once');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    gate.complete();
+    await tester.pumpAndSettle();
+
+    expect(fake.groupSends, hasLength(1));
+    expect(fake.groupSends.single.content, 'group once');
+    expect(find.text('group once'), findsOneWidget);
+  });
+
+  testWidgets('a group reload never counts our own row as unread', (
+    tester,
+  ) async {
+    final history = MobileGroupMessage(
+      id: 1,
+      content: 'history row',
+      sent: false,
+      edited: false,
+      createdAt: '2026-01-01 10:00:00',
+      reactions: const [],
+    );
+    final own = MobileGroupMessage(
+      id: 2,
+      content: 'sent during reload',
+      sent: true,
+      edited: false,
+      createdAt: '2026-01-01 10:01:00',
+      reactions: const [],
+    );
+    final reloadGate = Completer<List<MobileGroupMessage>>();
+    final saveGate = Completer<void>();
+    var loads = 0;
+    final fake = FakeNodeApi();
+    fake.saveOutgoingGroupGate = saveGate.future;
+    fake.saveOutgoingGroupOverride = (_, content, replyTo) => own;
+    fake.loadGroupMessagesOverride = (_, _) {
+      loads += 1;
+      return loads == 1 ? [history] : reloadGate.future;
+    };
+    fake.isAtBottomOverride = (_, _, _) => false;
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GroupChatScreen(group: groupRecord(), serviceRunning: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'group_message',
+        groupId: 'group-1',
+        content: 'incoming',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'sent during reload');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+
+    // The DB snapshot includes our row even though its save callback has not
+    // landed yet. It must not raise the unread banner.
+    reloadGate.complete([history, own]);
+    await tester.pumpAndSettle();
+    expect(find.text('1 new'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(MessageBubble),
+        matching: find.text('sent during reload'),
+      ),
+      findsOneWidget,
+    );
+
+    saveGate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('1 new'), findsNothing);
+  });
+
+  testWidgets('a newer broadcast reply survives completion of an older send', (
+    tester,
+  ) async {
+    const firstQuote = ReplyRef(msgId: 'bc-a', sender: 'Alice', preview: 'A');
+    const secondQuote = ReplyRef(msgId: 'bc-b', sender: 'Bob', preview: 'B');
+    final gate = Completer<void>();
+    final fake = FakeNodeApi(isRemoteTransport: true);
+    fake.mobilePeerStatus = const MobilePeerStatus(
+      databaseUrl: ':memory:',
+      localPeerId: 'me',
+    );
+    fake.saveOutgoingBroadcastGate = gate.future;
+    fake.saveOutgoingBroadcastOverride = (content, replyTo) =>
+        chatMessage(id: 35, content: content, replyTo: replyTo);
+    fake.loadBroadcastMessagesOverride = (_) => [
+      broadcastMessage(
+        id: 1,
+        content: 'A',
+        peerId: 'peer-a',
+        msgId: 'bc-a',
+        senderNickname: 'Alice',
+      ),
+      broadcastMessage(
+        id: 2,
+        content: 'B',
+        peerId: 'peer-b',
+        msgId: 'bc-b',
+        senderNickname: 'Bob',
+      ),
+    ];
+    fake.replyDraftOverride = (msgId, nickname, peerId, content, attachment) =>
+        msgId == 'bc-a' ? firstQuote : secondQuote;
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+    _selectMessage(tester, HomeScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'answer');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('reply-cancel')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('cancel-selection')));
+    await tester.pumpAndSettle();
+    _selectMessage(tester, HomeScreen, 1);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(fake.broadcastSends.single.replyTo, firstQuote);
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+    expect(find.text('↳ Bob: B'), findsOneWidget);
   });
 }

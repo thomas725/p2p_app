@@ -55,14 +55,25 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   /// Frozen quote for the next group message we send; independent of selection.
   ReplyRef? _replyTo;
 
+  /// A later reply (or a cancel) invalidates any draft still being built, so a
+  /// slow Rust draft cannot overwrite the newer choice.
+  int _replyGeneration = 0;
+
+  /// One save at a time: the button stays disabled until the round trip ends.
+  bool _sending = false;
+
   void _onReply(int index) async {
     if (index < 0 || index >= _messages.length) return;
+    final generation = ++_replyGeneration;
     final draft = await replyDraftFor(_messages[index]);
-    if (!mounted || draft == null) return;
+    if (!mounted || generation != _replyGeneration || draft == null) return;
     setState(() => _replyTo = draft);
   }
 
-  void _cancelReply() => setState(() => _replyTo = null);
+  void _cancelReply() {
+    _replyGeneration++;
+    setState(() => _replyTo = null);
+  }
 
   String get _groupId => widget.group.groupId;
   int get _memberCount => widget.group.memberCount.toInt();
@@ -190,7 +201,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           ..clear()
           ..addAll(msgs.map(_toChatMessage))
           ..addAll(live);
-        if (added.isNotEmpty && !atBottom) unreadCount += added.length;
+        // Our own row can land during the fetch; never count it as unread.
+        final incoming = added.where((m) => !m.sent);
+        if (incoming.isNotEmpty && !atBottom) unreadCount += incoming.length;
       });
       scrollToBottom(_scrollController);
     } catch (_) {
@@ -246,9 +259,12 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   }
 
   Future<void> _send() async {
-    final text = _controller.text.trim();
+    if (_sending) return;
+    final rawText = _controller.text;
+    final text = rawText.trim();
     if (text.isEmpty) return;
     final reply = _replyTo;
+    setState(() => _sending = true);
     try {
       final msg = await nodeApi.saveOutgoingGroup(
         groupId: _groupId,
@@ -256,24 +272,28 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         replyTo: reply,
       );
       if (!mounted) return;
-      _controller.clear();
       setState(() {
+        if (_controller.text == rawText) _controller.clear();
         _messages.add(_toChatMessage(msg));
-        _replyTo = null;
+        if (identical(_replyTo, reply)) _replyTo = null;
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
       debugPrint('Group send failed: $e');
+    } finally {
+      if (mounted) setState(() => _sending = false);
     }
   }
 
   /// Pick a file and send it as an attachment-only group message (files lane
   /// §12). Native picks send by path; web picks upload the picked bytes.
   Future<void> _pickAndSend() async {
-    final picked = await pickFileOverride();
-    if (picked == null) return;
-    final reply = _replyTo;
+    if (_sending) return;
+    setState(() => _sending = true);
     try {
+      final picked = await pickFileOverride();
+      if (!mounted || picked == null) return;
+      final reply = _replyTo;
       final msg = await nodeApi.saveOutgoingGroup(
         groupId: _groupId,
         content: '',
@@ -285,11 +305,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       if (!mounted) return;
       setState(() {
         _messages.add(_toChatMessage(msg));
-        _replyTo = null;
+        if (identical(_replyTo, reply)) _replyTo = null;
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
       debugPrint('Group attachment send failed: $e');
+    } finally {
+      if (mounted) setState(() => _sending = false);
     }
   }
 
@@ -377,6 +399,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             onPickFile: _pickAndSend,
             replyTo: _replyTo,
             onCancelReply: _cancelReply,
+            sending: _sending,
           ),
         ],
       ),

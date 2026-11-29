@@ -627,6 +627,7 @@ class MessageInputBar extends StatelessWidget {
     this.onChanged,
     this.replyTo,
     this.onCancelReply,
+    this.sending = false,
   });
 
   final TextEditingController controller;
@@ -634,6 +635,10 @@ class MessageInputBar extends StatelessWidget {
   final String hintText;
   final VoidCallback onSend;
   final VoidCallback? onPickFile;
+
+  /// While a save is in flight the composer stays editable (so a follow-up can
+  /// be typed) but neither send action may start a second save.
+  final bool sending;
 
   /// Notified on every composer edit; DM screens use it to send transient
   /// typing signals (US-009).
@@ -713,12 +718,12 @@ class MessageInputBar extends StatelessWidget {
                 const SizedBox(width: 8),
                 if (onPickFile != null)
                   IconButton(
-                    onPressed: enabled ? onPickFile : null,
+                    onPressed: enabled && !sending ? onPickFile : null,
                     icon: const Icon(Icons.attach_file),
                     tooltip: 'Attach a file',
                   ),
                 IconButton.filled(
-                  onPressed: enabled ? onSend : null,
+                  onPressed: enabled && !sending ? onSend : null,
                   icon: const Icon(Icons.send),
                 ),
               ],
