@@ -227,11 +227,14 @@ fn archive_peer_name(peer_id: &str, name: &str, kind: &str) -> color_eyre::Resul
 ///
 /// If it differs from the name we had stored, the old one is archived into
 /// `peer_name_history` with a timestamp so we keep a record of the names we
-/// knew this peer by before.
+/// knew this peer by before. Invalid nicknames are ignored.
 ///
 /// # Errors
 /// Returns an error if the database operation fails.
 pub fn record_peer_received_name_change(peer_id: &str, new_name: &str) -> color_eyre::Result<()> {
+    if !validate_nickname(new_name) {
+        return Ok(());
+    }
     let current = get_peer_received_nickname(peer_id)?;
     match current {
         Some(old) if old == new_name => Ok(()),

@@ -173,6 +173,23 @@ fn received_name_changes_archive_previous_names() {
 
 #[test]
 #[serial(db)]
+fn record_peer_received_name_change_ignores_invalid_names() {
+    with_test_db(|| {
+        record_peer_received_name_change("peer-bad", "Alice").expect("record Alice");
+        record_peer_received_name_change("peer-bad", "bad name!").expect("invalid ignored");
+        record_peer_received_name_change("peer-bad", "").expect("empty ignored");
+
+        assert_eq!(
+            get_peer_received_nickname("peer-bad").expect("get"),
+            Some("Alice".to_string())
+        );
+        let history = get_peer_name_history("peer-bad").expect("history");
+        assert!(history.is_empty());
+    });
+}
+
+#[test]
+#[serial(db)]
 fn peer_display_name_received_then_fallback() {
     with_test_db(|| {
         set_peer_received_nickname("peer-r", "recv").expect("set received");
