@@ -626,6 +626,68 @@ void main() {
     expect(calls.single.paths, ['/tmp/notes.txt']);
   });
 
+  testWidgets('local file actions are disabled while one is in flight', (
+    tester,
+  ) async {
+    final addCompleter = Completer<ShareManifest>();
+    await tester.pumpWidget(
+      detailApp(
+        loadGrants: (_) async => const [],
+        localRoot: '/tmp/docs',
+        pickDirectory: () async => '/tmp/other',
+        pickFiles: () async => ['/tmp/notes.txt'],
+        onBindShare: (shareId, root) async =>
+            makeShare(shareId, name: 'Docs', kind: 'private', localRoot: root),
+        onSnapshotShare: (shareId, root) async => makeShare(
+          shareId,
+          name: 'Docs',
+          kind: 'private',
+          localRoot: root,
+          revision: 2,
+        ),
+        onAddFiles: (_, _) => addCompleter.future,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('share-add-files')));
+    await tester.pump();
+
+    final bindButton = tester.widget<FilledButton>(
+      find.byKey(const Key('share-folder-bind')),
+    );
+    final clearButton = tester.widget<OutlinedButton>(
+      find.byKey(const Key('share-folder-clear')),
+    );
+    final addButton = tester.widget<FilledButton>(
+      find.byKey(const Key('share-add-files')),
+    );
+    final snapshotButton = tester.widget<FilledButton>(
+      find.byKey(const Key('share-folder-snapshot')),
+    );
+    expect(bindButton.onPressed, isNull);
+    expect(clearButton.onPressed, isNull);
+    expect(addButton.onPressed, isNull);
+    expect(snapshotButton.onPressed, isNull);
+
+    addCompleter.complete(
+      ShareManifest(
+        shareId: 'share-a',
+        name: 'Docs',
+        revision: BigInt.from(2),
+        entries: const [],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('share-add-files')))
+          .onPressed,
+      isNotNull,
+    );
+  });
+
   testWidgets('snapshot uses the bound root and refreshes the detail', (
     tester,
   ) async {
