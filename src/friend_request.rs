@@ -413,7 +413,7 @@ pub fn accept_contact(
     if let Some(label) = display_label
         && crate::nickname::validate_nickname(label)
     {
-        crate::nickname::set_peer_received_nickname(peer_id, label)?;
+        crate::nickname::record_peer_received_name_change(peer_id, label)?;
     }
 
     let contact_user = if let Some(proof) = account_proof {

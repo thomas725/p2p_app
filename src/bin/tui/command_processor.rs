@@ -341,7 +341,7 @@ fn handle_incoming_message(s: &mut AppState, msg: p2p_app::MessageEvent, is_dire
         && p2p_app::nickname::validate_nickname(n)
     {
         s.received_nicknames.insert(peer_id.clone(), n.to_string());
-        let _ = p2p_app::set_peer_received_nickname(&peer_id, n);
+        let _ = p2p_app::record_peer_received_name_change(&peer_id, n);
     }
     if content.trim().is_empty() && nickname.is_some() && attachment.is_none() && reply_to.is_none()
     {
@@ -782,7 +782,7 @@ async fn handle_group_message(state: &SharedState, msg: p2p_app::GroupMessageEve
         && p2p_app::nickname::validate_nickname(n)
     {
         s.received_nicknames.insert(msg.peer_id.clone(), n.clone());
-        let _ = p2p_app::set_peer_received_nickname(&msg.peer_id, n);
+        let _ = p2p_app::record_peer_received_name_change(&msg.peer_id, n);
     }
     let sender_display =
         p2p_app::peer_display_name(&msg.peer_id, &s.local_nicknames, &s.received_nicknames);
