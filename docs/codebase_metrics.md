@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        77 |
-| Total Rust Lines      |    46,992 |
-| Total Rust Chars      | 1,803,935 |
+| Total Rust Lines      |    46,996 |
+| Total Rust Chars      | 1,804,081 |
 | Avg Lines/Rust File   |       610 |
-| Avg Chars/Rust File   |    23,427 |
+| Avg Chars/Rust File   |    23,429 |
 | Total Dart Files      |        66 |
 | Total Dart Lines      |    28,894 |
 | Total Dart Chars      |   942,967 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 148 files, 76,952 lines, 2,786,658 characters
+**Grand Total:** 148 files, 76,956 lines, 2,786,804 characters
 
 ## Rust Source Files
 
@@ -54,7 +54,7 @@
 | src                     | net_diag.rs          |     4 | 22750 |   632 |        - |       - | Source file                                        |
 | src                     | network.rs           |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs    |     3 |  7751 |   216 |        - |       - | Source file                                        |
-| src                     | nickname.rs          |     5 | 13725 |   359 |        - |       - | Nickname management                                |
+| src                     | nickname.rs          |     5 | 13871 |   363 |        - |       - | Nickname management                                |
 | src                     | notifications.rs     |     4 | 10791 |   303 |        - |       - | Source file                                        |
 | src                     | peer_lookup.rs       |     5 |  3246 |    88 |        - |       - | Source file                                        |
 | src                     | peers.rs             |     4 | 10590 |   294 |        - |       - | Peer management & tracking                         |
@@ -104,7 +104,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 13414 |   509 |        - |       - | Source file                                        |
 
-**Total:** 77 files, 46,992 lines, 1,803,935 characters
+**Total:** 77 files, 46,996 lines, 1,804,081 characters
 
 ## Rust Test Files
 
@@ -121,7 +121,7 @@
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   519 | 16470 |     5 | messages module tests                 |
 | tests  | network.rs                         |    49 |  1638 |     1 | network module tests                  |
-| tests  | nickname.rs                        |   437 | 14200 |     4 | nickname module tests                 |
+| tests  | nickname.rs                        |   448 | 14653 |     5 | nickname module tests                 |
 | tests  | p2p_integration.rs                 |  1099 | 39671 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9240 |     4 | peers module tests                    |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
@@ -185,7 +185,7 @@
 | unit   | unit_types.rs                      |   442 | 13565 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1312 | 45572 |     9 | Test file                             |
 
-**Total:** 74 test files, 42,090 lines, 1,436,582 characters
+**Total:** 74 test files, 42,101 lines, 1,437,035 characters
 
 ## Dart Source Files
 
