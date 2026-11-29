@@ -130,7 +130,7 @@ Still open (device adapters, not protocol work):
   both un-gated. Do **not** gate either behind it; that happened once and was
   corrected.
 
-### File shares / folder sync UI — **Rust core, both frontends' list/detail/grant editor, creation, discovery, network actions, deletion publishing, native folder binding/snapshot and TUI add-file shipped; Flutter picker deferred**
+### File shares / folder sync UI — **Rust core, both frontends' list/detail/grant editor, creation, discovery, network actions, deletion publishing, native folder binding/snapshot and native/TUI add-file shipped; web rejects server-local paths**
 
 The Rust core landed in `7dfaefe` (domain, DB, ACLs) and the share-lane
 follow-up (`/p2p-chat/shares/1.0.0` wire protocol, swarm handlers, events, GC

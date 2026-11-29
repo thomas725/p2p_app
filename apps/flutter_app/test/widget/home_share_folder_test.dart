@@ -14,7 +14,7 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/screens/home.dart';
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
-    show pickDirectoryOverride;
+    show pickDirectoryOverride, pickFilesOverride;
 
 import '../helpers/fake_node_api.dart';
 
@@ -117,5 +117,71 @@ void main() {
     expect(snapshotCalls.single.root, '/tmp/native-share');
     expect(find.text('Revision'), findsOneWidget);
     expect(find.text('2'), findsWidgets);
+  });
+
+  testWidgets('native share detail adds explicit files through NodeApi', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final previousApi = nodeApi;
+    final previousPicker = pickFilesOverride;
+    addTearDown(() => nodeApi = previousApi);
+    addTearDown(() => pickFilesOverride = previousPicker);
+
+    var share = _share(root: null, revision: 1);
+    final fake = FakeNodeApi(isRemoteTransport: false)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      )
+      ..networkSizeLabelOverride = ((_) async => 'Small')
+      ..listSharesOverride = (() => [share])
+      ..loadShareManifestOverride = ((_) async => null)
+      ..listShareGrantsOverride = ((_) async => const [])
+      ..getShareOverride = ((id) async => id == share.shareId ? share : null)
+      ..addFilesToShareOverride = ((id, paths) async {
+        share = _share(root: share.localRoot, revision: share.revision + 1);
+        return ShareManifest(
+          shareId: id,
+          name: share.name,
+          revision: BigInt.from(share.revision),
+          entries: [
+            ShareEntry(
+              path: 'notes.txt',
+              fileId: 'abcdef0123456789',
+              size: BigInt.from(5),
+              sizeLabel: '5 B',
+            ),
+          ],
+        );
+      });
+    nodeApi = fake;
+    pickFilesOverride = () async => ['/tmp/notes.txt'];
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('File shares'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Docs'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-add-files')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('share-add-files')));
+    await tester.pumpAndSettle();
+
+    final addCalls = fake.calls
+        .where((call) => call.method == 'addFilesToShare')
+        .map((call) => call.argument as ({String shareId, List<String> paths}))
+        .toList();
+    expect(addCalls, hasLength(1));
+    expect(addCalls.single.shareId, 'share-a');
+    expect(addCalls.single.paths, ['/tmp/notes.txt']);
   });
 }

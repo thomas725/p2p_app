@@ -10,7 +10,7 @@ import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
 import 'package:p2p_app_flutter/src/screens/share_publish.dart';
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
-    show PickDirectoryOverride;
+    show PickDirectoryOverride, PickFilesOverride;
 
 /// List of this install's file shares. An empty private share can be created
 /// here; binding a local folder and native folder snapshots stay on native
@@ -243,7 +243,9 @@ class ShareDetailScreen extends StatefulWidget {
     this.onDeleteShare,
     this.onBindShare,
     this.onSnapshotShare,
+    this.onAddFiles,
     this.pickDirectory,
+    this.pickFiles,
     this.shareRows,
     this.notice,
     this.peerIds = const [],
@@ -291,10 +293,13 @@ class ShareDetailScreen extends StatefulWidget {
   final Future<MobileShare> Function(String shareId, String? root)? onBindShare;
   final Future<MobileShare> Function(String shareId, String root)?
   onSnapshotShare;
+  final Future<ShareManifest> Function(String shareId, List<String> paths)?
+  onAddFiles;
 
   /// Directory picker used by [onBindShare]. Kept separate from the bind
   /// callback so widget tests can drive the flow without a platform channel.
   final PickDirectoryOverride? pickDirectory;
+  final PickFilesOverride? pickFiles;
 
   /// Optional live canonical row and Rust-built event notice from Home. A
   /// detail route can stay open while a manifest arrives from a peer; following
@@ -490,6 +495,23 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     );
   }
 
+  Future<void> _addFiles() async {
+    final pick = widget.pickFiles;
+    final add = widget.onAddFiles;
+    if (pick == null || add == null) return;
+    final paths = await pick();
+    if (paths == null || paths.isEmpty || !mounted) return;
+    setState(() => _folderError = null);
+    try {
+      await add(_share.shareId, paths);
+      if (!mounted) return;
+      await _reload();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _folderError = 'Failed to add files: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -559,8 +581,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
                       child: _row('Last event', _notice!),
                     ),
                 ]),
-                if (widget.onBindShare != null &&
-                    widget.onSnapshotShare != null)
+                if (widget.onBindShare != null ||
+                    widget.onSnapshotShare != null ||
+                    widget.onAddFiles != null)
                   _folderSection(),
                 if (_canEditVisibility) _visibilitySection(),
                 if (_share.kind == 'private') _grantsSection(),
@@ -615,24 +638,33 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         spacing: 8,
         runSpacing: 8,
         children: [
-          FilledButton.tonalIcon(
-            key: const Key('share-folder-bind'),
-            icon: const Icon(Icons.folder_open),
-            label: const Text('Bind folder'),
-            onPressed: widget.pickDirectory == null ? null : _bindFolder,
-          ),
-          if (_share.localRoot != null)
+          if (widget.onBindShare != null)
+            FilledButton.tonalIcon(
+              key: const Key('share-folder-bind'),
+              icon: const Icon(Icons.folder_open),
+              label: const Text('Bind folder'),
+              onPressed: widget.pickDirectory == null ? null : _bindFolder,
+            ),
+          if (widget.onBindShare != null && _share.localRoot != null)
             OutlinedButton(
               key: const Key('share-folder-clear'),
               onPressed: _clearBinding,
               child: const Text('Clear binding'),
             ),
-          FilledButton.tonalIcon(
-            key: const Key('share-folder-snapshot'),
-            icon: const Icon(Icons.photo_library_outlined),
-            label: const Text('Snapshot folder'),
-            onPressed: _snapshotFolder,
-          ),
+          if (widget.onAddFiles != null)
+            FilledButton.tonalIcon(
+              key: const Key('share-add-files'),
+              icon: const Icon(Icons.note_add_outlined),
+              label: const Text('Add files'),
+              onPressed: widget.pickFiles == null ? null : _addFiles,
+            ),
+          if (widget.onSnapshotShare != null)
+            FilledButton.tonalIcon(
+              key: const Key('share-folder-snapshot'),
+              icon: const Icon(Icons.photo_library_outlined),
+              label: const Text('Snapshot folder'),
+              onPressed: _snapshotFolder,
+            ),
         ],
       ),
       if (_folderError != null)

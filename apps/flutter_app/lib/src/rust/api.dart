@@ -929,6 +929,22 @@ Future<ShareManifest> snapshotShare({
   required String root,
 }) => RustLib.instance.api.crateApiSnapshotShare(shareId: shareId, root: root);
 
+/// Add explicit local files to a share manifest.
+///
+/// Only native installs can call this with server-local paths; the web
+/// transport rejects it because browsers cannot name server paths.
+///
+/// # Errors
+/// Returns an error if the share is unknown, the manifest is stale/missing,
+/// a source path is invalid, or the blob store/DB write fails.
+Future<ShareManifest> addFilesToShare({
+  required String shareId,
+  required List<String> paths,
+}) => RustLib.instance.api.crateApiAddFilesToShare(
+  shareId: shareId,
+  paths: paths,
+);
+
 /// Ask a peer for every share we are allowed to read.
 ///
 /// # Errors

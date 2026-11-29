@@ -1156,6 +1156,8 @@ class FakeNodeApi implements NodeApi {
   Future<void> Function(String shareId, String? root)? bindShareOverride;
   Future<ShareManifest> Function(String shareId, String root)?
   snapshotShareOverride;
+  Future<ShareManifest> Function(String shareId, List<String> paths)?
+  addFilesToShareOverride;
 
   @override
   Future<List<MobileShare>> listShares() async {
@@ -1251,6 +1253,17 @@ class FakeNodeApi implements NodeApi {
     _record('snapshotShare', (shareId: shareId, root: root));
     final override = snapshotShareOverride;
     if (override != null) return override(shareId, root);
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<ShareManifest> addFilesToShare({
+    required String shareId,
+    required List<String> paths,
+  }) async {
+    _record('addFilesToShare', (shareId: shareId, paths: paths));
+    final override = addFilesToShareOverride;
+    if (override != null) return override(shareId, paths);
     throw UnimplementedError();
   }
 

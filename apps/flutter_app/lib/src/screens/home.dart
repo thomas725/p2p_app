@@ -14,6 +14,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         CreateShareParams,
         MobileShare,
         ReviseShareManifestForDeletionParams;
+import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareManifest;
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
@@ -40,7 +41,7 @@ import 'package:p2p_app_flutter/src/util/notifications.dart'
 import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
-    show pickDirectoryOverride;
+    show pickDirectoryOverride, pickFilesOverride;
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedShareActionPeerIds;
 
@@ -1606,6 +1607,20 @@ class _HomeScreenState extends State<HomeScreen> {
     return _reloadedShare(shareId);
   }
 
+  /// Add explicit local files through Rust's canonical share path validator and
+  /// manifest store. The picker is native-only; web rejects server-local paths.
+  Future<ShareManifest> _addFilesToShare(
+    String shareId,
+    List<String> paths,
+  ) async {
+    final manifest = await nodeApi.addFilesToShare(
+      shareId: shareId,
+      paths: paths,
+    );
+    await _refreshShares();
+    return manifest;
+  }
+
   Future<MobileShare> _reloadedShare(String shareId) async {
     await _refreshShares();
     final share = await nodeApi.getShare(shareId);
@@ -1683,7 +1698,9 @@ class _HomeScreenState extends State<HomeScreen> {
             onDeleteShare: _deleteShare,
             onBindShare: nativeFolders ? _bindShare : null,
             onSnapshotShare: nativeFolders ? _snapshotShare : null,
+            onAddFiles: nativeFolders ? _addFilesToShare : null,
             pickDirectory: nativeFolders ? pickDirectoryOverride : null,
+            pickFiles: nativeFolders ? pickFilesOverride : null,
             peerIds: peerIds,
             onRequestManifest: (shareId, peerId) =>
                 nodeApi.requestShareManifest(peerId: peerId, shareId: shareId),

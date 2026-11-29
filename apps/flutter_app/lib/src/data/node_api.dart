@@ -492,6 +492,12 @@ abstract class NodeApi {
     required String root,
   });
 
+  /// Native-only: the web transport rejects server-local [paths].
+  Future<ShareManifest> addFilesToShare({
+    required String shareId,
+    required List<String> paths,
+  });
+
   Future<void> requestPeerShares(String peerId);
 
   Future<void> requestShareManifest({

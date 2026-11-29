@@ -622,6 +622,12 @@ class FrbNodeApi implements NodeApi {
   }) => bridge.snapshotShare(shareId: shareId, root: root);
 
   @override
+  Future<shares.ShareManifest> addFilesToShare({
+    required String shareId,
+    required List<String> paths,
+  }) => bridge.addFilesToShare(shareId: shareId, paths: paths);
+
+  @override
   Future<void> requestPeerShares(String peerId) =>
       bridge.requestPeerShares(peerId: peerId);
 

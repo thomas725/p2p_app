@@ -1193,6 +1193,21 @@ pub fn snapshot_share(share_id: &str, root: &str) -> Result<crate::shares::Share
         .map_err(|error| error.to_string())
 }
 
+/// Add explicit local files to a share manifest.
+///
+/// Only native installs can call this with server-local paths; the web
+/// transport rejects it because browsers cannot name server paths.
+///
+/// # Errors
+/// Returns an error if the share is unknown, the manifest is stale/missing,
+/// a source path is invalid, or the blob store/DB write fails.
+pub fn add_files_to_share(
+    share_id: &str,
+    paths: &[String],
+) -> Result<crate::shares::ShareManifest, String> {
+    crate::shares::add_files_to_share(share_id, paths).map_err(|error| error.to_string())
+}
+
 /// Ask a peer for every share we are allowed to read.
 ///
 /// # Errors

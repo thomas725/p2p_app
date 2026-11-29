@@ -488,6 +488,13 @@ pub struct SnapshotShareParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct AddFilesToShareParams {
+    pub share_id: String,
+    pub paths: Vec<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct RequestShareManifestParams {
     pub peer_id: String,
     pub share_id: String,

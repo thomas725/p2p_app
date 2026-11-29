@@ -1025,6 +1025,7 @@ void main() {
           switch (request['method']) {
             case 'loadShareManifest':
             case 'snapshotShare':
+            case 'addFilesToShare':
               fake.respond(request, ok: manifestJson);
             default:
               fake.respond(request, ok: null);
@@ -1042,12 +1043,23 @@ void main() {
             fake.frame(1)['params']! as Map<String, dynamic>;
         expect(readvertiseParams, {'shareId': 'share-1', 'peerId': 'peer-2'});
 
+        final added = await api.addFilesToShare(
+          shareId: 'share-1',
+          paths: ['/tmp/a.txt'],
+        );
+        expect(fake.frame(2)['method'], 'addFilesToShare');
+        expect(fake.frame(2)['params'], {
+          'shareId': 'share-1',
+          'paths': ['/tmp/a.txt'],
+        });
+        expect(added.revision, BigInt.from(4));
+
         await api.publishShareSnapshot(
           peerId: 'peer-1',
           baseRevision: PlatformInt64Util.from(4),
           manifest: manifest!,
         );
-        final publishParams = fake.frame(2)['params']! as Map<String, dynamic>;
+        final publishParams = fake.frame(3)['params']! as Map<String, dynamic>;
         expect(publishParams['baseRevision'], 4);
         expect(
           (publishParams['manifest'] as Map)['entries'],

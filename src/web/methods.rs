@@ -16,19 +16,20 @@ use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    AcceptShareOfferParams, BuildLocationMessageParams, CallMediaMuteParams, CallSignalParams,
-    ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams, EditMessageParams,
-    EmojiParams, FormatTimeParams, FriendRequestDecisionParams, GroupIdParams, GroupLimitParams,
-    IdParams, IsAtBottomParams, IsLocationMessageParams, LanOnlyParams, LimitParams,
-    LoadLocationTrackParams, LocationGpxParams, LocationQueryDueParams, LocationSendDueParams,
-    LocationSessionParams, LocationTrackUrlParams, MsgIdParams, NameParams, NetworkPeerParams,
-    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
-    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams,
-    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
-    SendCallMediaParams, SendDmParams, SendGroupParams, SendLocationParams, SendParams,
-    ShareGrantParams, ShareIdParams, ShareVisibilityParams, SnapshotShareParams,
-    SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams,
-    UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams, parse,
+    AcceptShareOfferParams, AddFilesToShareParams, BuildLocationMessageParams, CallMediaMuteParams,
+    CallSignalParams, ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams,
+    EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams, GroupIdParams,
+    GroupLimitParams, IdParams, IsAtBottomParams, IsLocationMessageParams, LanOnlyParams,
+    LimitParams, LoadLocationTrackParams, LocationGpxParams, LocationQueryDueParams,
+    LocationSendDueParams, LocationSessionParams, LocationTrackUrlParams, MsgIdParams, NameParams,
+    NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams,
+    PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
+    ReactionParams, ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams,
+    SaveShareManifestParams, SendCallMediaParams, SendDmParams, SendGroupParams,
+    SendLocationParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
+    SnapshotShareParams, SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
+    TypingParams, UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams,
+    parse,
 };
 
 /// Run one method. `params` is the frame's `params` payload (`Null` when
@@ -110,6 +111,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "saveShareManifest"
         | "acceptShareOffer"
         | "snapshotShare"
+        | "addFilesToShare"
         | "requestPeerShares"
         | "requestShareManifest"
         | "readvertiseShare"
@@ -313,6 +315,11 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
         }
         "snapshotShare" => {
             let _root = parse::<SnapshotShareParams>(params)?.root;
+            Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
+        }
+        "addFilesToShare" => {
+            let AddFilesToShareParams { share_id, paths } = parse(params)?;
+            let _ = (share_id, paths);
             Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
         }
         "requestPeerShares" => {
@@ -776,6 +783,7 @@ mod tests {
             "saveShareManifest",
             "acceptShareOffer",
             "snapshotShare",
+            "addFilesToShare",
             "requestPeerShares",
             "requestShareManifest",
             "readvertiseShare",
@@ -816,6 +824,13 @@ mod tests {
             json!({"shareId": "s", "root": "/srv/private"}),
         )
         .expect_err("snapshotting a server directory must fail");
+        assert!(err.contains("server-local share roots"), "{err}");
+
+        let err = dispatch(
+            "addFilesToShare",
+            json!({"shareId": "s", "paths": ["/srv/private/a.txt"]}),
+        )
+        .expect_err("adding server-local files must fail over web transport");
         assert!(err.contains("server-local share roots"), "{err}");
     }
 
