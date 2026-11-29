@@ -49,10 +49,10 @@ fn queue_is_idempotent_per_recipient_and_msg_id() {
             !queue("peer-a", "msg-1", &json, DEFAULT_TTL_SECS).expect("queue duplicate"),
             "a resend must not create a second row"
         );
-        assert_eq!(count().expect("count"), 1);
+        assert_eq!(pending().expect("pending").len(), 1);
         // The same msg_id to a different recipient is a distinct envelope.
         assert!(queue("peer-b", "msg-1", &json, DEFAULT_TTL_SECS).expect("queue other peer"));
-        assert_eq!(count().expect("count"), 2);
+        assert_eq!(pending().expect("pending").len(), 2);
     });
 }
 
@@ -83,8 +83,9 @@ fn prune_expired_removes_only_expired_rows() {
         assert!(queue("peer-a", "fresh", &json, 3600).expect("queue fresh"));
         assert!(queue("peer-a", "stale", &json, -10).expect("queue stale"));
         assert_eq!(prune_expired().expect("prune"), 1);
-        assert_eq!(count().expect("count"), 1);
-        assert_eq!(pending().expect("pending")[0].msg_id, "fresh");
+        let remaining = pending().expect("pending");
+        assert_eq!(remaining.len(), 1);
+        assert_eq!(remaining[0].msg_id, "fresh");
     });
 }
 
@@ -99,8 +100,9 @@ fn remove_deletes_only_the_matching_row() {
         // A different recipient or an unknown id is a harmless no-op.
         assert_eq!(remove("peer-b", "msg-2").expect("remove other"), 0);
         assert_eq!(remove("peer-a", "missing").expect("remove missing"), 0);
-        assert_eq!(count().expect("count"), 1);
-        assert_eq!(pending().expect("pending")[0].msg_id, "msg-2");
+        let remaining = pending().expect("pending");
+        assert_eq!(remaining.len(), 1);
+        assert_eq!(remaining[0].msg_id, "msg-2");
     });
 }
 

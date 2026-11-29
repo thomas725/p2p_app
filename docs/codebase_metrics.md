@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        76 |
-| Total Rust Lines      |    44,597 |
-| Total Rust Chars      | 1,712,579 |
+| Total Rust Lines      |    44,584 |
+| Total Rust Chars      | 1,712,213 |
 | Avg Lines/Rust File   |       586 |
-| Avg Chars/Rust File   |    22,533 |
+| Avg Chars/Rust File   |    22,529 |
 | Total Dart Files      |        65 |
 | Total Dart Lines      |    28,183 |
 | Total Dart Chars      |   917,762 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 146 files, 73,840 lines, 2,669,921 characters
+**Grand Total:** 146 files, 73,827 lines, 2,669,555 characters
 
 ## Rust Source Files
 
@@ -35,7 +35,7 @@
 | src                     | connected.rs         |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs          |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db.rs                |     5 | 27253 |   686 |        - |       - | Database connection & identity mgmt                |
-| src                     | dm_outbox.rs         |     3 |  5631 |   155 |        - |       - | Source file                                        |
+| src                     | dm_outbox.rs         |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs               |     4 | 16995 |   421 |        - |       - | Source file                                        |
 | src                     | file_transfer.rs     |     5 | 20140 |   507 |        - |       - | Source file                                        |
 | src                     | files.rs             |     6 | 30295 |   791 |        - |       - | Content-addressed attachment store                 |
@@ -103,7 +103,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 12908 |   492 |        - |       - | Source file                                        |
 
-**Total:** 76 files, 44,597 lines, 1,712,579 characters
+**Total:** 76 files, 44,584 lines, 1,712,213 characters
 
 ## Rust Test Files
 
@@ -152,7 +152,7 @@
 | unit   | unit_connected.rs                  |   116 |  3688 |     3 | Unit tests for connected module       |
 | unit   | unit_contacts.rs                   |   435 | 14754 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 | 10040 |     3 | Unit tests for database module        |
-| unit   | unit_dm_outbox.rs                  |   169 |  5739 |     4 | Test file                             |
+| unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
 | unit   | unit_e2e.rs                        |   339 | 12694 |     3 | Test file                             |
 | unit   | unit_file_transfer.rs              |   276 |  9628 |     4 | Test file                             |
 | unit   | unit_files.rs                      |   538 | 20323 |     4 | files module tests                    |
@@ -182,7 +182,7 @@
 | unit   | unit_types.rs                      |   433 | 13136 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1294 | 44914 |     9 | Test file                             |
 
-**Total:** 72 test files, 40,588 lines, 1,381,047 characters
+**Total:** 72 test files, 40,590 lines, 1,381,121 characters
 
 ## Dart Source Files
 

@@ -137,19 +137,6 @@ pub fn prune_expired() -> color_eyre::Result<usize> {
     Ok(removed)
 }
 
-/// Total number of queued rows (used by tests and diagnostics).
-///
-/// # Errors
-/// Returns an error if the database query fails.
-pub fn count() -> color_eyre::Result<i64> {
-    let conn = &mut crate::sqlite_connect()?;
-    let total = dm_dsl::dm_outbox
-        .count()
-        .get_result(conn)
-        .wrap_err("failed to count queued DMs")?;
-    Ok(total)
-}
-
 #[cfg(test)]
 #[path = "../tests/unit/unit_dm_outbox.rs"]
 mod tests;
