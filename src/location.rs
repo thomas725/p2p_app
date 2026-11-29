@@ -374,12 +374,6 @@ pub fn location_map_url(latitude: f64, longitude: f64) -> String {
     format!("{MAP_URL_PREFIX}?mlat={lat:.6}&mlon={lon:.6}#map=17/{lat:.6}/{lon:.6}")
 }
 
-/// Whether `content` is a canonical location message.
-#[must_use]
-pub fn is_location_message(content: &str) -> bool {
-    content.trim_start().starts_with(MESSAGE_PREFIX)
-}
-
 /// Extract the canonical map URL from a location message body.
 ///
 /// Frontends use this to offer an "open map" action without parsing or

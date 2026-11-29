@@ -265,7 +265,7 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
             // first (so malformed params still report `invalid params:`) then
             // reject the operation outright.
             let _: ShareIdParams = parse(params)?;
-            Err("server-local share roots are not supported over the web transport".into())
+            Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
         }
         "setShareVisibility" => {
             let p: ShareVisibilityParams = parse(params)?;
@@ -313,7 +313,7 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
         }
         "snapshotShare" => {
             let _root = parse::<SnapshotShareParams>(params)?.root;
-            Err("server-local share roots are not supported over the web transport".into())
+            Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
         }
         "requestPeerShares" => {
             let p: PeerIdParams = parse(params)?;
@@ -356,9 +356,12 @@ fn share_id_methods(method: &str, params: Value) -> Result<Value, String> {
     }
 }
 
+const WEB_LOCAL_SHARE_ROOT_UNSUPPORTED: &str =
+    "server-local share roots are not supported over the web transport";
+
 fn reject_web_share_root(root: Option<&str>) -> Result<(), String> {
     if root.is_some() {
-        return Err("server-local share roots are not supported over the web transport".into());
+        return Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into());
     }
     Ok(())
 }

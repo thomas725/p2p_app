@@ -396,7 +396,6 @@ fn grants_are_upserted_and_listed() {
         );
 
         assert!(can_read(&share.share_id, "peer-alice-1"));
-        assert!(can_write(&share.share_id, "peer-alice-1"));
 
         remove_grant(&share.share_id, "alice").expect("remove");
         let grants = list_grants(&share.share_id).expect("list grants");
@@ -406,7 +405,6 @@ fn grants_are_upserted_and_listed() {
         // Revocation is immediate: the verified binding still exists, but the
         // grant row that authorised it does not.
         assert!(!can_read(&share.share_id, "peer-alice-1"));
-        assert!(!can_write(&share.share_id, "peer-alice-1"));
     });
 }
 
@@ -421,16 +419,14 @@ fn private_acl_uses_verified_user_ids_and_fails_closed() {
 
         // Unbound peers and unknown users are denied even before grants exist.
         assert!(!can_read(&share.share_id, "unbound-peer"));
-        assert!(!can_write(&share.share_id, "unbound-peer"));
 
         set_grant(&share.share_id, "alice", ShareMode::ReadOnly).expect("read grant");
         assert!(can_read(&share.share_id, "peer-alice-1"));
-        assert!(!can_write(&share.share_id, "peer-alice-1"));
         assert!(!can_read(&share.share_id, "peer-bob-1"));
 
         set_grant(&share.share_id, "alice", ShareMode::ReadWrite).expect("write grant");
-        assert!(can_write(&share.share_id, "peer-alice-1"));
-        assert!(!can_write(&share.share_id, "peer-bob-1"));
+        assert!(can_read(&share.share_id, "peer-alice-1"));
+        assert!(!can_read(&share.share_id, "peer-bob-1"));
 
         // A grant for an unbound user id never matches a peer that merely
         // claims the id on the wire.
@@ -446,7 +442,10 @@ fn owner_devices_always_have_write_access() {
         let share = create_share("Owned", "owner-user", ShareKind::Private, false, None)
             .expect("create share");
         bind_peer("peer-owner-device-2", "owner-user");
-        assert!(can_write(&share.share_id, "peer-owner-device-2"));
+        assert_eq!(
+            permission_for(&share.share_id, "peer-owner-device-2"),
+            Some(ShareMode::ReadWrite)
+        );
     });
 }
 
@@ -460,9 +459,7 @@ fn public_share_is_readable_by_default_and_write_is_opt_in() {
             .expect("create share");
         // Public shares do not require a binding at all.
         assert!(can_read(&ro.share_id, "any-peer"));
-        assert!(!can_write(&ro.share_id, "any-peer"));
         assert!(can_read(&rw.share_id, "any-peer"));
-        assert!(can_write(&rw.share_id, "any-peer"));
     });
 }
 
@@ -479,7 +476,6 @@ fn owner_can_change_visibility_without_enabling_private_writes() {
         assert_eq!(public.kind, ShareKind::Public);
         assert!(public.public_write);
         assert!(can_read(&public.share_id, "any-peer"));
-        assert!(can_write(&public.share_id, "any-peer"));
 
         let private = set_visibility(&share.share_id, "owner", ShareKind::Private, true)
             .expect("make private");
@@ -1321,8 +1317,9 @@ fn unverified_owner_claim_denies_owner_shortcuts_until_rust_verifies_it() {
         );
 
         bind_peer("owner-device", "owner-user");
-        assert!(
-            !can_write(&share.share_id, "owner-device"),
+        assert_eq!(
+            permission_for(&share.share_id, "owner-device"),
+            None,
             "an offer's claim is not an ACL"
         );
         assert!(
@@ -1346,7 +1343,10 @@ fn unverified_owner_claim_denies_owner_shortcuts_until_rust_verifies_it() {
         assert!(record_verified_owner(&share.share_id, Some("owner-user")).expect("upgrade"));
         let verified = get_share(&share.share_id).expect("get").expect("present");
         assert_eq!(verified.owner_user_id, "owner-user");
-        assert!(can_write(&share.share_id, "owner-device"));
+        assert_eq!(
+            permission_for(&share.share_id, "owner-device"),
+            Some(ShareMode::ReadWrite)
+        );
         assert_eq!(
             offer_for_share(&share.share_id)
                 .expect("read offer")

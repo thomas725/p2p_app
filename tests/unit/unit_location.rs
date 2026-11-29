@@ -62,8 +62,8 @@ fn message_body_is_canonical_and_detectable() {
     assert!(body.contains("52.520000,13.405000"), "{body}");
     assert!(body.contains("±12 m"), "{body}");
     assert!(body.contains("(once)"), "{body}");
-    assert!(is_location_message(&body));
-    assert!(!is_location_message("hello there"));
+    assert!(location_message_url(&body).is_some());
+    assert!(location_message_url("hello there").is_none());
 }
 
 #[test]

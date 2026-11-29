@@ -1184,12 +1184,6 @@ pub fn can_read(share_id: &str, peer_id: &str) -> bool {
     permission_for(share_id, peer_id).is_some()
 }
 
-/// Whether `peer_id` may submit a new snapshot for this share.
-#[must_use]
-pub fn can_write(share_id: &str, peer_id: &str) -> bool {
-    permission_for(share_id, peer_id) == Some(ShareMode::ReadWrite)
-}
-
 /// Build an offer for a share, or `None` if the share is unknown.
 ///
 /// # Errors
