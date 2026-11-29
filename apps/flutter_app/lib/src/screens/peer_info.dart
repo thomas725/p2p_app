@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
@@ -92,14 +94,26 @@ class PeerInfoScreen extends StatefulWidget {
 }
 
 class _PeerInfoScreenState extends State<PeerInfoScreen> {
+  /// Rust clears live ping samples on disconnect, so a snapshot taken when the
+  /// page opens goes stale while it stays visible. Poll at the same cadence as
+  /// the Settings network card without adding a new node call.
+  static const Duration _qualityRefreshInterval = Duration(seconds: 5);
+
   /// Nickname set during this visit, and the refreshed record if the roster
   /// answered — so the page reflects the edit without being reopened.
   String? _localNickname;
   MobilePeerRecord? _refreshed;
 
-  /// Live ping sample fetched when the page opens (null until it arrives, or
-  /// when [PeerInfoScreen.loadQuality] is not supplied).
+  /// Live ping sample, refreshed while the page is open (null until it arrives,
+  /// or when [PeerInfoScreen.loadQuality] is not supplied).
   PeerQuality? _quality;
+
+  /// Quality is live-only in Rust: the TUI reads it every frame, so this page
+  /// polls the same injected seam while mounted. A slow load is skipped by the
+  /// next tick, and a result from a cancelled load is never applied.
+  Timer? _qualityTimer;
+  bool _qualityLoadInFlight = false;
+  int _qualityLoadGeneration = 0;
 
   /// Blocklist state fetched when the page opens (null until it arrives).
   bool? _blocked;
@@ -117,12 +131,19 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
   void initState() {
     super.initState();
     _focusGuard = pushFocusedConversation(null);
-    _loadQuality();
-    _loadBlocked();
+    unawaited(_loadQuality());
+    if (widget.loadQuality != null) {
+      _qualityTimer = Timer.periodic(_qualityRefreshInterval, (_) {
+        unawaited(_loadQuality());
+      });
+    }
+    unawaited(_loadBlocked());
   }
 
   @override
   void dispose() {
+    _qualityLoadGeneration += 1;
+    _qualityTimer?.cancel();
     _focusGuard.release();
     super.dispose();
   }
@@ -173,14 +194,19 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
 
   Future<void> _loadQuality() async {
     final load = widget.loadQuality;
-    if (load == null) return;
+    if (load == null || _qualityLoadInFlight) return;
+    _qualityLoadInFlight = true;
+    final generation = _qualityLoadGeneration;
     try {
       final quality = await load(widget.peer.peerId);
-      if (!mounted) return;
+      if (!mounted || generation != _qualityLoadGeneration) return;
       setState(() => _quality = quality);
     } catch (e) {
+      if (!mounted || generation != _qualityLoadGeneration) return;
       // Quality is a live extra, never a reason to fail the page.
       debugPrint('Failed to load peer quality for ${widget.peer.peerId}: $e');
+    } finally {
+      _qualityLoadInFlight = false;
     }
   }
 

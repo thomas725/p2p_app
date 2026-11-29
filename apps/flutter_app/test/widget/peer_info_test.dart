@@ -4,6 +4,8 @@
 // from the supplied contact row, so all can be exercised without a loaded Rust
 // library.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,6 +13,24 @@ import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/screens/peer_info.dart';
+
+PeerQuality quality({
+  String peerId = 'peer-abc',
+  double? rttMs = 12,
+  int pingSuccesses = 12,
+  int pingFailures = 0,
+  double pingLoss = 0,
+  String rttLabel = '12 ms',
+  String lossLabel = '0% (0/12)',
+}) => PeerQuality(
+  peerId: peerId,
+  rttMs: rttMs,
+  pingSuccesses: pingSuccesses,
+  pingFailures: pingFailures,
+  pingLoss: pingLoss,
+  rttLabel: rttLabel,
+  lossLabel: lossLabel,
+);
 
 MobilePeerRecord peer({
   String id = 'peer-abc',
@@ -296,6 +316,73 @@ void main() {
     expect(find.text('Connection quality'), findsOneWidget);
     expect(find.text('12 ms'), findsOneWidget);
     expect(find.text('0% (0/12)'), findsOneWidget);
+  });
+
+  testWidgets('connection-quality card refreshes while the page is open', (
+    tester,
+  ) async {
+    final samples = [
+      quality(),
+      quality(
+        rttMs: 42,
+        pingSuccesses: 8,
+        pingFailures: 2,
+        pingLoss: 0.2,
+        rttLabel: '42 ms',
+        lossLabel: '20% (2/10)',
+      ),
+    ];
+    var calls = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PeerInfoScreen(
+          peer: peer(),
+          serviceRunning: true,
+          loadQuality: (peerId) async {
+            expect(peerId, 'peer-abc');
+            final index = calls < samples.length ? calls : samples.length - 1;
+            calls += 1;
+            return samples[index];
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+    expect(find.text('12 ms'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(calls, 2);
+    expect(find.text('42 ms'), findsOneWidget);
+    expect(find.text('20% (2/10)'), findsOneWidget);
+    expect(find.text('12 ms'), findsNothing);
+
+    // Removing the route disposes the timer; later ticks cannot call Rust.
+    await tester.pumpWidget(const SizedBox.shrink());
+    final callsAtDispose = calls;
+    await tester.pump(const Duration(seconds: 5));
+    expect(calls, callsAtDispose);
+  });
+
+  testWidgets('a quality result arriving after dispose is ignored', (
+    tester,
+  ) async {
+    final pending = Completer<PeerQuality>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PeerInfoScreen(
+          peer: peer(),
+          serviceRunning: true,
+          loadQuality: (_) => pending.future,
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pumpWidget(const SizedBox.shrink());
+    pending.complete(quality());
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('renders no connection-quality card without loadQuality', (

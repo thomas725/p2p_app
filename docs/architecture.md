@@ -321,7 +321,10 @@ connection goes away, so a stale RTT is never shown as current, and nothing is
 persisted. Rust owns the display strings (`fmt::format_rtt` → `12 ms`,
 `fmt::format_ping_loss` → `3% (1/32)`, `n/a` before the first ping) so the TUI
 Peer Info tab and Flutter's `getPeerQuality` card cannot format numbers
-differently.
+differently. The TUI reads the sample on every frame; Flutter polls the same
+Rust seam every five seconds while the route is open and cancels the poll on
+dispose, so a page opened before the first ping and a peer that disconnects
+while the page stays visible both reach the current value.
 
 ### Peer blocklist / mute (US-054)
 

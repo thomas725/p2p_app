@@ -488,6 +488,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Flutter Peer Info follows live ping quality | 2026-11-29 | [`archive/2026-11-29_flutter_peer_info_live_quality.md`](archive/2026-11-29_flutter_peer_info_live_quality.md) |
 | Closing a TUI chat drops its transient state | 2026-11-29 | [`archive/2026-11-29_tui_close_transient_state.md`](archive/2026-11-29_tui_close_transient_state.md) |
 | Always-true TUI runtime status removed | 2026-11-29 | [`archive/2026-11-29_runtime_status_removed.md`](archive/2026-11-29_runtime_status_removed.md) |
 | Mobile test locks recover from poisoning | 2026-11-29 | [`archive/2026-11-29_test_lock_poison_recovery.md`](archive/2026-11-29_test_lock_poison_recovery.md) |
