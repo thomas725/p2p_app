@@ -171,6 +171,11 @@ TUI/Flutter sort parity).
   tab and Flutter exposes it only on `isUser` rows. Unbound/device rows keep the separate
   device-level nickname editor on Peer Info. Roster reloads re-read the override from SQLite, so
   the memoized device display-name cache needs no invalidation.
+- **Nickname editors prefill their current value in both frontends.** Flutter's dialogs start from
+  the displayed self/local nickname; the TUI's Settings editor starts from `own_nickname` and its
+  Peer Info editor starts from the explicit `local_nicknames` entry only (never from the presented
+  or own nickname). An unchanged local submit is a no-op, and both frontends keep the editor open
+  with the canonical validation hint on bad input.
 
 ### Canonical backend shape (both frontends render against this)
 

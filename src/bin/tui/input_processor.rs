@@ -193,6 +193,16 @@ fn handle_local_nickname_submission(state: &mut super::state::AppState, peer_id:
         state.cancel_nickname_edit();
         return;
     }
+    // The editor is prefilled from this map, so an unchanged submit must not
+    // write the same alias again (Flutter's peer dialog pops on `name == initial`).
+    if state
+        .local_nicknames
+        .get(peer_id)
+        .is_some_and(|current| current.as_str() == trimmed)
+    {
+        state.cancel_nickname_edit();
+        return;
+    }
     if !p2p_app::nickname::validate_nickname(trimmed) {
         state.popup =
             Some("Local nickname: letters, numbers or dashes (max 20 characters)".to_string());

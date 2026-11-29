@@ -710,20 +710,32 @@ impl AppState {
         true
     }
 
-    /// Open the shared editor for this install's own nickname (Settings tab).
+    /// Open the shared editor for this install's own nickname (Settings tab),
+    /// prefilled with the current value and with the cursor at the end.
     pub fn begin_self_nickname_edit(&mut self) {
         self.input_mode = p2p_app::InputMode::EditingNickname;
         self.editing_nickname_peer = None;
-        self.chat_input = TextArea::default();
+        let mut input = TextArea::new(vec![self.own_nickname.clone()]);
+        input.move_cursor(CursorMove::End);
+        self.chat_input = input;
     }
 
     /// Open the shared editor for the local display name of `peer_id` (the name
-    /// only this install shows). The editor starts empty, like the self-nickname
-    /// one; canceling leaves the stored nickname untouched.
+    /// only this install shows). Only an explicit local alias is prefilled —
+    /// neither the name we present to that peer nor our own nickname — so an
+    /// unchanged submit cannot silently create an alias. Canceling leaves the
+    /// stored nickname untouched.
     pub fn begin_local_nickname_edit(&mut self, peer_id: String) {
+        let current = self
+            .local_nicknames
+            .get(&peer_id)
+            .cloned()
+            .unwrap_or_default();
         self.input_mode = p2p_app::InputMode::EditingLocalNickname;
         self.editing_nickname_peer = Some(peer_id);
-        self.chat_input = TextArea::default();
+        let mut input = TextArea::new(vec![current]);
+        input.move_cursor(CursorMove::End);
+        self.chat_input = input;
     }
 
     /// Cancel an in-progress "create/join group" name entry.

@@ -552,6 +552,7 @@ async fn test_call_overlay_swallows_wheel_and_tab_click() {
 #[tokio::test]
 async fn test_modal_editor_swallows_wheel_and_tab_click() {
     let mut s = overlay_contacts_state();
+    s.own_nickname.clear();
     s.begin_self_nickname_edit();
     s.chat_input.insert_str("draft");
     assert_mouse_is_inert(s, "Edit Nickname", 1, |s| {
@@ -1835,6 +1836,69 @@ fn test_nickname_key_branches_by_tab() {
         assert!(!s.is_editing_nickname(), "no edit on {tab:?}");
         assert_eq!(s.editing_nickname_peer, None);
     }
+}
+
+/// The Settings editor starts from the current own nickname, with the cursor at
+/// the end so typing edits the value instead of prepending to it.
+#[test]
+fn test_self_nickname_edit_prefills_current_value() {
+    let mut s = test_app_state();
+    s.own_nickname = "Current".to_string();
+
+    s.begin_self_nickname_edit();
+
+    assert!(s.is_editing_nickname());
+    assert_eq!(s.editing_nickname_peer, None);
+    assert_eq!(s.chat_input.lines().join(""), "Current");
+    s.chat_input.insert_str("X");
+    assert_eq!(s.chat_input.lines().join(""), "CurrentX");
+}
+
+/// The Peer Info editor starts from the explicit local alias only. A received
+/// name or the name we present to that peer must not become an alias just by
+/// opening (and submitting) the editor.
+#[test]
+fn test_local_nickname_edit_prefills_only_explicit_alias() {
+    let mut s = test_app_state();
+    s.own_nickname = "Global".to_string();
+    s.self_nicknames_for_peers
+        .insert("peer-alias".to_string(), "Presented".to_string());
+    s.local_nicknames
+        .insert("peer-alias".to_string(), "LocalAlias".to_string());
+    s.self_nicknames_for_peers
+        .insert("peer-bare".to_string(), "Presented".to_string());
+
+    s.begin_local_nickname_edit("peer-alias".to_string());
+    assert_eq!(s.chat_input.lines().join(""), "LocalAlias");
+    s.chat_input.insert_str("X");
+    assert_eq!(s.chat_input.lines().join(""), "LocalAliasX");
+
+    // Enter without editing pops the dialog in Flutter; the TUI must not issue
+    // a redundant write for the same alias.
+    s.begin_local_nickname_edit("peer-alias".to_string());
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(handle_nickname_submission(&mut s, &swarm_cmd_tx));
+    assert!(!s.is_editing_local_nickname());
+    assert_eq!(s.popup, None);
+    assert_eq!(
+        s.local_nicknames.get("peer-alias").map(String::as_str),
+        Some("LocalAlias")
+    );
+
+    s.begin_local_nickname_edit("peer-bare".to_string());
+    assert_eq!(
+        s.chat_input.lines().join(""),
+        "",
+        "no alias must not inherit the presented or own nickname"
+    );
+
+    // An unchanged submit of an unset alias cancels without writing a row.
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(handle_nickname_submission(&mut s, &swarm_cmd_tx));
+    assert!(!s.is_editing_local_nickname());
+    assert!(!s.local_nicknames.contains_key("peer-bare"));
 }
 
 #[tokio::test]
@@ -7371,6 +7435,7 @@ async fn test_ctrl_n_is_inert_while_another_editor_owns_input() {
     let mut state = test_app_state();
     state.active_tab = contacts_tab_index(&state);
     state.contacts = vec![user_contact_row("alice", "Alice", "alice-device")];
+    state.own_nickname.clear();
     state.begin_self_nickname_edit();
     state.chat_input.insert_str("my draft");
     let mut session = KeySession::new(state);
