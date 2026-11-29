@@ -938,6 +938,7 @@ async fn respond_friend_request_prompt(
             s.resort_peers();
         }
     }
+    drop(s);
     p2plog_debug(format!(
         "{} friend request from {}",
         if accepted { "Accepted" } else { "Declined" },

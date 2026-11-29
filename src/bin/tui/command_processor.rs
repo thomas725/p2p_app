@@ -3,7 +3,7 @@ use super::input_processor::process_input_event;
 use super::main_loop::RenderEvent;
 use super::state::{AppState, CallMediaStatus, SharedState};
 use super::state::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY, trim_history};
-use p2p_app::{DisplayMessage, PeerRecord, SwarmCommand, SwarmEvent, p2plog_debug};
+use p2p_app::{DisplayMessage, PeerRecord, SwarmCommand, SwarmEvent, p2plog_debug, p2plog_error};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::mpsc;
@@ -453,22 +453,12 @@ async fn process_swarm_event(
         SwarmEvent::PeerDisconnected { peer_id, at } => {
             handle_peer_disconnected(state, peer_id, at).await;
         }
-        SwarmEvent::ListenAddrEstablished(addr) => {
-            p2plog_debug(format!("Listening on: {addr}"));
-        }
-        SwarmEvent::ExternalAddressAdded(addr) => {
-            p2plog_debug(format!("External address: {addr}"));
+        SwarmEvent::ListenAddrEstablished(_) | SwarmEvent::ExternalAddressAdded(_) => {
+            handle_log_only_event(swarm_event);
         }
         #[cfg(feature = "nat")]
-        SwarmEvent::NatStatusChanged(status) => {
-            p2plog_debug(format!("NAT status: {status}"));
-        }
-        #[cfg(feature = "nat")]
-        SwarmEvent::HolePunchResult { peer_id, success } => {
-            p2plog_debug(format!(
-                "Hole punch with {peer_id}: {}",
-                if success { "established" } else { "failed" }
-            ));
+        SwarmEvent::NatStatusChanged(_) | SwarmEvent::HolePunchResult { .. } => {
+            handle_log_only_event(swarm_event);
         }
         #[cfg(feature = "mdns")]
         SwarmEvent::PeerDiscovered { peer_id, .. } => {
@@ -477,9 +467,7 @@ async fn process_swarm_event(
             drop(s);
         }
         #[cfg(feature = "mdns")]
-        SwarmEvent::PeerExpired { peer_id } => {
-            p2plog_debug(format!("Peer expired: {peer_id}"));
-        }
+        SwarmEvent::PeerExpired { .. } => handle_log_only_event(swarm_event),
         SwarmEvent::DeviceBindingIntro {
             peer_id,
             device_pubkey,
@@ -487,17 +475,11 @@ async fn process_swarm_event(
         SwarmEvent::DeviceBindingReceived { user_id } => {
             handle_device_binding_received(state, user_id).await;
         }
-        SwarmEvent::CallInvite { call_id, peer_id } => {
-            handle_call_event(state, swarm_cmd_tx, "invite", &call_id, &peer_id).await;
-        }
-        SwarmEvent::CallAccepted { call_id, peer_id } => {
-            handle_call_event(state, swarm_cmd_tx, "accept", &call_id, &peer_id).await;
-        }
-        SwarmEvent::CallRejected { call_id, peer_id } => {
-            handle_call_event(state, swarm_cmd_tx, "reject", &call_id, &peer_id).await;
-        }
-        SwarmEvent::CallEnded { call_id, peer_id } => {
-            handle_call_event(state, swarm_cmd_tx, "end", &call_id, &peer_id).await;
+        SwarmEvent::CallInvite { .. }
+        | SwarmEvent::CallAccepted { .. }
+        | SwarmEvent::CallRejected { .. }
+        | SwarmEvent::CallEnded { .. } => {
+            handle_call_signal_event(state, swarm_cmd_tx, swarm_event).await;
         }
         SwarmEvent::CallMediaFrame { call_id, pcm, .. } => {
             // The frame counter is the transport-level signal in every build;
@@ -535,10 +517,61 @@ async fn process_swarm_event(
         } => {
             handle_friend_request_resolved(state, &peer_id, accepted, notice).await;
         }
-        SwarmEvent::FileReceived { .. } => log_file_received_event(swarm_event),
+        SwarmEvent::FileReceived { .. } => handle_log_only_event(swarm_event),
         SwarmEvent::ShareOffered { .. }
         | SwarmEvent::ShareUpdated { .. }
         | SwarmEvent::ShareRejected { .. } => handle_share_event(state, swarm_event).await,
+    }
+}
+
+/// Route the four call-signaling events through one session handler. Split out
+/// of the main dispatcher so both stay inside the project's line budget.
+async fn handle_call_signal_event(
+    state: &SharedState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+    ev: SwarmEvent,
+) {
+    let (kind, call_id, peer_id) = match ev {
+        SwarmEvent::CallInvite { call_id, peer_id } => ("invite", call_id, peer_id),
+        SwarmEvent::CallAccepted { call_id, peer_id } => ("accept", call_id, peer_id),
+        SwarmEvent::CallRejected { call_id, peer_id } => ("reject", call_id, peer_id),
+        SwarmEvent::CallEnded { call_id, peer_id } => ("end", call_id, peer_id),
+        other => {
+            p2plog_error(format!("unexpected call event: {other:?}"));
+            return;
+        }
+    };
+    handle_call_event(state, swarm_cmd_tx, kind, &call_id, &peer_id).await;
+}
+
+/// Events that only write a log line (no state mutation, no command). Keeping
+/// them together shrinks the main dispatcher without changing what the Log tab
+/// shows; the file-received wording stays owned by `log_file_received_event`.
+fn handle_log_only_event(ev: SwarmEvent) {
+    match ev {
+        SwarmEvent::ListenAddrEstablished(addr) => {
+            p2plog_debug(format!("Listening on: {addr}"));
+        }
+        SwarmEvent::ExternalAddressAdded(addr) => {
+            p2plog_debug(format!("External address: {addr}"));
+        }
+        #[cfg(feature = "nat")]
+        SwarmEvent::NatStatusChanged(status) => {
+            p2plog_debug(format!("NAT status: {status}"));
+        }
+        #[cfg(feature = "nat")]
+        SwarmEvent::HolePunchResult { peer_id, success } => {
+            p2plog_debug(format!(
+                "Hole punch with {peer_id}: {}",
+                if success { "established" } else { "failed" }
+            ));
+        }
+        #[cfg(feature = "mdns")]
+        SwarmEvent::PeerExpired { peer_id } => {
+            p2plog_debug(format!("Peer expired: {peer_id}"));
+        }
+        SwarmEvent::FileReceived { .. } => log_file_received_event(ev),
+        other => p2plog_error(format!("unexpected log-only event: {other:?}")),
     }
 }
 
@@ -576,7 +609,9 @@ async fn handle_friend_request_incoming(
     let mut s = state.lock().await;
     if s.friend_request_prompt.is_none() && s.device_binding_prompt.is_none() {
         s.begin_friend_request(request_id, peer_id, display_label);
+        drop(s);
     } else {
+        drop(s);
         p2plog_debug("Friend request dropped: another prompt is active".to_string());
     }
 }

@@ -1537,7 +1537,7 @@ async fn handle_device_binding(
 /// incoming invite; only a matching signed decision can reach
 /// [`crate::friend_request::accept_contact`].
 fn answer_friend_request_message(
-    request: crate::behavior::FriendRequest,
+    request: &crate::behavior::FriendRequest,
     peer: &libp2p::PeerId,
     swarm: &Swarm<AppBehaviour>,
 ) -> (Option<SwarmEvent>, crate::behavior::FriendRequestAck) {
@@ -1550,7 +1550,7 @@ fn answer_friend_request_message(
             },
         )
     };
-    if let Err(e) = crate::friend_request::verify(&request, peer) {
+    if let Err(e) = crate::friend_request::verify(request, peer) {
         return reject(format!("invalid friend request: {e}"));
     }
     if request.target_peer_id != swarm.local_peer_id().to_string() {
@@ -1563,8 +1563,8 @@ fn answer_friend_request_message(
     };
     match request.kind.as_str() {
         "invite" => {
-            let event = crate::friend_request::store_incoming(&request)
-                .then(|| crate::friend_request::incoming_event(&request));
+            let event = crate::friend_request::store_incoming(request)
+                .then(|| crate::friend_request::incoming_event(request));
             (event, ack)
         }
         "decision" => {
@@ -1582,7 +1582,7 @@ fn answer_friend_request_message(
                 return reject(format!("could not accept friend request: {e}"));
             }
             (
-                Some(crate::friend_request::result_event(&request, accepted)),
+                Some(crate::friend_request::result_event(request, accepted)),
                 ack,
             )
         }
@@ -1604,7 +1604,7 @@ async fn handle_friend_request(
         libp2p::request_response::Message::Request {
             request, channel, ..
         } => {
-            let (event, response) = answer_friend_request_message(request, &peer, swarm);
+            let (event, response) = answer_friend_request_message(&request, &peer, swarm);
             if let Some(ev) = event {
                 let _ = event_tx.send(ev).await;
             }
@@ -1982,6 +1982,37 @@ async fn handle_command(
         SwarmCommand::SendCallSignal { peer_id, signal } => {
             send_call_signal(&peer_id, *signal, swarm);
         }
+        cmd @ (SwarmCommand::StartCallMedia { .. }
+        | SwarmCommand::StopCallMedia
+        | SwarmCommand::SendCallMedia { .. }
+        | SwarmCommand::SetCallMediaMute { .. }) => handle_call_media_command(cmd, media, swarm),
+        SwarmCommand::SendTyping { peer_id, is_typing } => {
+            send_typing(&peer_id, is_typing, swarm);
+        }
+        SwarmCommand::SendReaction { peer_ids, signal } => {
+            send_reaction(&peer_ids, signal.as_ref(), swarm);
+        }
+        SwarmCommand::UnsubscribeGroup { group_id } => unsubscribe_from_group(&group_id, swarm),
+        SwarmCommand::Dial { address } => dial_peer(&address, swarm),
+        SwarmCommand::LookupPeer { peer_id } => {
+            start_peer_lookup(&peer_id, event_tx, swarm).await;
+        }
+        SwarmCommand::DisconnectPeer { peer_id } => disconnect_peer(&peer_id, swarm),
+        cmd @ (SwarmCommand::ListShares { .. }
+        | SwarmCommand::RequestShareManifest { .. }
+        | SwarmCommand::SendShareOffer { .. }
+        | SwarmCommand::PublishShareSnapshot { .. }) => handle_share_command(cmd, swarm),
+    }
+}
+
+/// Dispatch the call-media subset of [`SwarmCommand`]. Split out of the main
+/// command handler so both stay inside the project's per-function lint budget.
+fn handle_call_media_command(
+    cmd: SwarmCommand,
+    media: &mut Option<MediaSession>,
+    swarm: &mut Swarm<AppBehaviour>,
+) {
+    match cmd {
         SwarmCommand::StartCallMedia { call_id, peer_id } => {
             if peer_id.parse::<libp2p::PeerId>().is_err() {
                 p2plog_error(format!("Invalid peer id for call media session: {peer_id}"));
@@ -2004,22 +2035,7 @@ async fn handle_command(
                 session.set_muted(muted);
             }
         }
-        SwarmCommand::SendTyping { peer_id, is_typing } => {
-            send_typing(&peer_id, is_typing, swarm);
-        }
-        SwarmCommand::SendReaction { peer_ids, signal } => {
-            send_reaction(&peer_ids, signal.as_ref(), swarm);
-        }
-        SwarmCommand::UnsubscribeGroup { group_id } => unsubscribe_from_group(&group_id, swarm),
-        SwarmCommand::Dial { address } => dial_peer(&address, swarm),
-        SwarmCommand::LookupPeer { peer_id } => {
-            start_peer_lookup(&peer_id, event_tx, swarm).await;
-        }
-        SwarmCommand::DisconnectPeer { peer_id } => disconnect_peer(&peer_id, swarm),
-        cmd @ (SwarmCommand::ListShares { .. }
-        | SwarmCommand::RequestShareManifest { .. }
-        | SwarmCommand::SendShareOffer { .. }
-        | SwarmCommand::PublishShareSnapshot { .. }) => handle_share_command(cmd, swarm),
+        other => p2plog_error(format!("unexpected non-media command: {other:?}")),
     }
 }
 

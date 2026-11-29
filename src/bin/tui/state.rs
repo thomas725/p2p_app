@@ -2412,7 +2412,31 @@ impl AppState {
         self_nicknames_for_peers: HashMap<String, String>,
         data: InitialStateData,
     ) -> Self {
-        let mut state = Self {
+        let mut state = Self::with_initial_fields(
+            topic_str,
+            own_nickname,
+            local_peer_id,
+            local_nicknames,
+            received_nicknames,
+            self_nicknames_for_peers,
+            data,
+        );
+        state.finish_initialization();
+        state
+    }
+
+    /// Field-by-field construction, kept separate from [`Self::new`] so the DB-
+    /// backed derived views are initialized in one short, reviewable caller.
+    fn with_initial_fields(
+        topic_str: String,
+        own_nickname: String,
+        local_peer_id: String,
+        local_nicknames: HashMap<String, String>,
+        received_nicknames: HashMap<String, String>,
+        self_nicknames_for_peers: HashMap<String, String>,
+        data: InitialStateData,
+    ) -> Self {
+        Self {
             messages: data.messages,
             message_ids: data.message_ids,
             message_db_ids: data.message_db_ids,
@@ -2511,9 +2535,7 @@ impl AppState {
             pending_peer_lookup: None,
             own_user_id: None,
             own_user_devices: Vec::new(),
-        };
-        state.finish_initialization();
-        state
+        }
     }
 
     /// Load the derived views that depend on the canonical DB after construction.
@@ -2527,7 +2549,7 @@ impl AppState {
     /// Seed the broadcast badge from the persisted watermark at startup. With
     /// unread rows the pane opens on the first unread message (as in Flutter)
     /// instead of auto-scrolling past them while claiming "N new".
-    pub fn seed_broadcast_unread(&mut self, unread: usize) {
+    pub const fn seed_broadcast_unread(&mut self, unread: usize) {
         if unread == 0 || self.messages.is_empty() {
             return;
         }

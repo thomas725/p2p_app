@@ -1587,48 +1587,10 @@ fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
             ..event_with_type("peer_connected")
         },
         SwarmEvent::PeerDisconnected { peer_id, at } => disconnected_event_json(peer_id, at),
-        SwarmEvent::PeerLookupResult {
-            peer_id,
-            addresses,
-            error,
-        } => SwarmEventJson {
-            peer_id: Some(peer_id.clone()),
-            address: addresses.first().cloned(),
-            content: Some(crate::peer_lookup::result_notice(
-                &peer_id,
-                &addresses,
-                error.as_deref(),
-            )),
-            ..event_with_type("peer_lookup_result")
-        },
-        SwarmEvent::FriendRequestIncoming {
-            request_id,
-            peer_id,
-            display_label,
-            user_id,
-            notice,
-        } => SwarmEventJson {
-            peer_id: Some(peer_id),
-            request_id: Some(request_id),
-            nickname: display_label,
-            user_id,
-            notice: Some(notice),
-            ..event_with_type("friend_request_incoming")
-        },
-        SwarmEvent::FriendRequestResolved {
-            request_id,
-            peer_id,
-            display_label,
-            accepted,
-            notice,
-        } => SwarmEventJson {
-            peer_id: Some(peer_id),
-            request_id: Some(request_id),
-            nickname: display_label,
-            notice: Some(notice),
-            content: Some(if accepted { "accept" } else { "decline" }.to_string()),
-            ..event_with_type("friend_request_resolved")
-        },
+        SwarmEvent::PeerLookupResult { .. } => peer_lookup_event_json(ev),
+        SwarmEvent::FriendRequestIncoming { .. } | SwarmEvent::FriendRequestResolved { .. } => {
+            friend_request_event_json(ev)
+        }
         SwarmEvent::ListenAddrEstablished(addr) => SwarmEventJson {
             address: Some(addr),
             ..event_with_type("listen_addr")
@@ -1695,6 +1657,65 @@ fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
         SwarmEvent::ShareOffered { .. }
         | SwarmEvent::ShareUpdated { .. }
         | SwarmEvent::ShareRejected { .. } => share_event_json(ev),
+    }
+}
+
+/// Public-ID lookup results use the canonical Rust-built notice and expose the
+/// first dial candidate as the event's `address`.
+fn peer_lookup_event_json(ev: SwarmEvent) -> SwarmEventJson {
+    match ev {
+        SwarmEvent::PeerLookupResult {
+            peer_id,
+            addresses,
+            error,
+        } => SwarmEventJson {
+            peer_id: Some(peer_id.clone()),
+            address: addresses.first().cloned(),
+            content: Some(crate::peer_lookup::result_notice(
+                &peer_id,
+                &addresses,
+                error.as_deref(),
+            )),
+            ..event_with_type("peer_lookup_result")
+        },
+        other => event_with_type(&format!("unexpected lookup event: {other:?}")),
+    }
+}
+
+/// Signed friend-request events. The unverified account hint rides along for
+/// display only, and the decision's `content` is the canonical `accept` /
+/// `decline` token Flutter uses to refresh its roster.
+fn friend_request_event_json(ev: SwarmEvent) -> SwarmEventJson {
+    match ev {
+        SwarmEvent::FriendRequestIncoming {
+            request_id,
+            peer_id,
+            display_label,
+            user_id,
+            notice,
+        } => SwarmEventJson {
+            peer_id: Some(peer_id),
+            request_id: Some(request_id),
+            nickname: display_label,
+            user_id,
+            notice: Some(notice),
+            ..event_with_type("friend_request_incoming")
+        },
+        SwarmEvent::FriendRequestResolved {
+            request_id,
+            peer_id,
+            display_label,
+            accepted,
+            notice,
+        } => SwarmEventJson {
+            peer_id: Some(peer_id),
+            request_id: Some(request_id),
+            nickname: display_label,
+            notice: Some(notice),
+            content: Some(if accepted { "accept" } else { "decline" }.to_string()),
+            ..event_with_type("friend_request_resolved")
+        },
+        other => event_with_type(&format!("unexpected friend event: {other:?}")),
     }
 }
 

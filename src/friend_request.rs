@@ -23,7 +23,7 @@ use tokio::sync::mpsc;
 
 /// Pending friend requests are intentionally live-only. A restart drops an
 /// unanswered prompt; retransmits within this window are idempotent.
-const PENDING_TTL: Duration = Duration::from_secs(60 * 60);
+const PENDING_TTL: Duration = Duration::from_hours(1);
 
 #[derive(Default)]
 struct PendingRequests {
@@ -133,7 +133,7 @@ fn validate_request(request: &FriendRequest) -> color_eyre::Result<()> {
 /// Verify the signature and bind it to the Noise-authenticated connection peer.
 ///
 /// A claim that `sender_peer_id` is somebody else is rejected even if its
-/// signature is valid: the request_response transport already authenticated the
+/// signature is valid: the `request_response` transport already authenticated the
 /// peer on the other end of the stream, and that is the authority here.
 ///
 /// # Errors
@@ -159,7 +159,7 @@ pub fn verify(request: &FriendRequest, observed_peer: &PeerId) -> color_eyre::Re
 }
 
 fn my_display_label() -> color_eyre::Result<String> {
-    Ok(crate::nickname::ensure_self_nickname()?)
+    crate::nickname::ensure_self_nickname()
 }
 
 fn my_account_hint() -> color_eyre::Result<Option<String>> {
@@ -228,7 +228,7 @@ pub fn decision(
     let mut request = FriendRequest {
         kind: "decision".to_string(),
         request_id: invite.request_id.clone(),
-        sender_peer_id: local_peer.clone(),
+        sender_peer_id: local_peer,
         target_peer_id: invite.sender_peer_id.clone(),
         display_label: Some(my_display_label()?),
         user_id: my_account_hint()?,
@@ -272,6 +272,9 @@ pub fn accept_contact(peer_id: &str, display_label: Option<&str>) -> color_eyre:
 
 /// Track an outgoing invite so a later decision can only be matched to a real
 /// request this install sent.
+///
+/// # Errors
+/// Returns an error if the invite is malformed or its signature does not verify.
 pub fn track_outgoing(request: &FriendRequest) -> color_eyre::Result<()> {
     verify(request, &request.sender_peer_id.parse::<PeerId>()?)?;
     ensure!(
@@ -362,7 +365,7 @@ pub fn incoming_notice(request: &FriendRequest) -> String {
     let label = request
         .display_label
         .as_deref()
-        .unwrap_or_else(|| request.sender_peer_id.as_str());
+        .unwrap_or(request.sender_peer_id.as_str());
     format!(
         "Friend request from {label} ({})",
         crate::fmt::peer_id_suffix(&request.sender_peer_id)
