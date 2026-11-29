@@ -58,7 +58,9 @@ Widget detailApp({
   Future<void> Function(String)? onDeleteShare,
   Future<MobileShare> Function(String, String?)? onBindShare,
   Future<MobileShare> Function(String, String)? onSnapshotShare,
+  Future<ShareManifest> Function(String, List<String>)? onAddFiles,
   Future<String?> Function()? pickDirectory,
+  Future<List<String>?> Function()? pickFiles,
   String? localRoot,
   int revision = 1,
 }) => MaterialApp(
@@ -77,7 +79,9 @@ Widget detailApp({
     onDeleteShare: onDeleteShare,
     onBindShare: onBindShare,
     onSnapshotShare: onSnapshotShare,
+    onAddFiles: onAddFiles,
     pickDirectory: pickDirectory,
+    pickFiles: pickFiles,
   ),
 );
 
@@ -509,7 +513,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Local folder'), findsOneWidget);
+    expect(find.text('Local files'), findsOneWidget);
     expect(find.byKey(const Key('share-folder-bind')), findsOneWidget);
     expect(find.byKey(const Key('share-folder-clear')), findsNothing);
 
@@ -581,6 +585,45 @@ void main() {
     ]);
     expect(find.text('Not bound on this device'), findsOneWidget);
     expect(find.byKey(const Key('share-folder-clear')), findsNothing);
+  });
+
+  testWidgets('add files uses the picker and calls the native callback', (
+    tester,
+  ) async {
+    final calls = <({String shareId, List<String> paths})>[];
+    await tester.pumpWidget(
+      detailApp(
+        loadGrants: (_) async => const [],
+        pickFiles: () async => ['/tmp/notes.txt'],
+        onAddFiles: (shareId, paths) async {
+          calls.add((shareId: shareId, paths: paths));
+          return ShareManifest(
+            shareId: 'share-a',
+            name: 'Docs',
+            revision: BigInt.from(2),
+            entries: [
+              ShareEntry(
+                path: 'notes.txt',
+                fileId: 'abcdef0123456789',
+                size: BigInt.from(5),
+                sizeLabel: '5 B',
+              ),
+            ],
+          );
+        },
+        onBindShare: (_, _) async => throw StateError('not used'),
+        onSnapshotShare: (_, _) async => throw StateError('not used'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-add-files')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('share-add-files')));
+    await tester.pumpAndSettle();
+
+    expect(calls, hasLength(1));
+    expect(calls.single.shareId, 'share-a');
+    expect(calls.single.paths, ['/tmp/notes.txt']);
   });
 
   testWidgets('snapshot uses the bound root and refreshes the detail', (
@@ -799,7 +842,7 @@ void main() {
     );
     expect(find.text('Network'), findsNothing);
     expect(find.text('Publish revision'), findsNothing);
-    expect(find.text('Local folder'), findsNothing);
+    expect(find.text('Local files'), findsNothing);
   });
 
   testWidgets('network actions reload the detail after success', (
