@@ -162,8 +162,8 @@
 | unit   | unit_location.rs                   |   317 | 11364 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   425 | 13117 |     3 | Test file                             |
-| unit   | unit_mobile_node.rs                |   981 | 30498 |     4 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   437 | 13477 |     3 | Test file                             |
+| unit   | unit_mobile_node.rs                |   989 | 30738 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    51 |  1650 |     2 | Unit tests for network module         |
 | unit   | unit_network_config.rs             |   167 |  5564 |     4 | Test file                             |
@@ -182,7 +182,7 @@
 | unit   | unit_types.rs                      |   433 | 13136 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1294 | 44914 |     9 | Test file                             |
 
-**Total:** 72 test files, 40,450 lines, 1,375,531 characters
+**Total:** 72 test files, 40,470 lines, 1,376,131 characters
 
 ## Dart Source Files
 

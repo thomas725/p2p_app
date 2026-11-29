@@ -360,7 +360,9 @@ fn test_message_to_chat_broadcast() {
 fn test_message_to_chat_dm() {
     // Isolate DB state so the resolved display name is deterministic and
     // not contaminated by other tests running in parallel.
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_url = dir
         .path()
@@ -672,7 +674,9 @@ async fn test_forward_swarm_events_sends_greeting_without_blocking() {
     // implementation called `blocking_send` for the nickname greeting,
     // which panics ("Cannot block the current thread from within a
     // runtime") and killed the whole event pipeline on first connect.
-    let guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("forwarder_test.sqlite");
     crate::reset_db_url();
@@ -839,7 +843,9 @@ fn test_poll_event_without_start_fails() {
 #[test]
 #[serial(db)]
 fn test_load_broadcast_messages_empty_db() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("bc_test.sqlite");
     crate::reset_db_url();
@@ -853,7 +859,9 @@ fn test_load_broadcast_messages_empty_db() {
 #[test]
 #[serial(db)]
 fn test_load_dm_messages_empty_db() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("dm_test.sqlite");
     crate::reset_db_url();

@@ -93,7 +93,9 @@ fn reply_draft_requires_a_stable_wire_id() {
 #[test]
 #[serial(db)]
 fn device_info_from_uses_canonical_display_name() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("device_info.sqlite");
     crate::reset_db_url();
@@ -126,7 +128,9 @@ fn device_info_from_uses_canonical_display_name() {
 #[test]
 #[serial(db)]
 fn init_mobile_database_uses_supplied_path() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("mobile.sqlite");
     crate::reset_db_url();
@@ -141,7 +145,9 @@ fn init_mobile_database_uses_supplied_path() {
 #[test]
 #[serial(db)]
 fn init_mobile_database_creates_missing_parent_dirs() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     // Simulate Android: nested `databases` folder does not exist yet.
     let db_path = dir.path().join("databases").join("p2p.db");
@@ -156,7 +162,9 @@ fn init_mobile_database_creates_missing_parent_dirs() {
 #[test]
 #[serial(db)]
 fn get_mobile_peer_status_returns_current_state() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("status_test.sqlite");
     let db_url = db_path.to_string_lossy().into_owned();
@@ -347,7 +355,9 @@ fn sort_contacts_count_columns_unchanged_by_unrelated_columns() {
 #[test]
 #[serial(db)]
 fn get_peers_with_stats_returns_peers_and_counts() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("peers_stats.sqlite");
     crate::reset_db_url();
@@ -375,7 +385,9 @@ fn get_peers_with_stats_returns_peers_and_counts() {
 #[test]
 #[serial(db)]
 fn get_contacts_with_stats_collapses_user_devices() {
-    let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
     let db_path = dir.path().join("contacts_stats.sqlite");
     crate::reset_db_url();
