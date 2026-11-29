@@ -34,8 +34,7 @@ fn render_popup_text(state: &AppState) -> Option<String> {
             state.friend_request_prompt.as_ref().map(|p| {
                 format!(
                     "{}\n\
-                     \nAccept with 'a' \u{b7} decline with 'd' or Esc. \
-                     Nothing is added to Contacts until you accept.",
+                     \nAccept with 'a' \u{b7} decline with 'd' or Esc.",
                     p.notice
                 )
             })

@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        78 |
-| Total Rust Lines      |    46,603 |
-| Total Rust Chars      | 1,787,555 |
+| Total Rust Lines      |    46,607 |
+| Total Rust Chars      | 1,787,756 |
 | Avg Lines/Rust File   |       597 |
-| Avg Chars/Rust File   |    22,917 |
+| Avg Chars/Rust File   |    22,919 |
 | Total Dart Files      |        65 |
-| Total Dart Lines      |    28,693 |
-| Total Dart Chars      |   936,229 |
+| Total Dart Lines      |    28,692 |
+| Total Dart Chars      |   936,077 |
 | Avg Lines/Dart File   |       441 |
-| Avg Chars/Dart File   |    14,403 |
+| Avg Chars/Dart File   |    14,401 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 148 files, 76,362 lines, 2,763,540 characters
+**Grand Total:** 148 files, 76,365 lines, 2,763,589 characters
 
 ## Rust Source Files
 
@@ -41,7 +41,7 @@
 | src                     | files.rs             |     6 | 31465 |   821 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs               |     4 |  6807 |   205 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs     |     6 | 286476 |  6889 |        - |       - | flutter_rust_bridge codegen                        |
-| src                     | friend_request.rs    |     4 | 23848 |   656 |        - |       - | Source file                                        |
+| src                     | friend_request.rs    |     4 | 24119 |   661 |        - |       - | Source file                                        |
 | src                     | groups.rs            |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs          |     4 | 32740 |   859 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs               |     1 |  7643 |   207 |        - |       - | Module declarations & re-exports                   |
@@ -87,7 +87,7 @@
 | src/bin/tui             | share_actions.rs     |     5 | 29288 |   799 |        - |       - | Source file                                        |
 | src/bin/tui             | state.rs             |     8 | 115390 |  2727 |        - |       - | Shared application state                           |
 | src/bin/tui/render_loop | layout.rs            |     5 |  4971 |   124 |        - |       - | UI layout component rendering                      |
-| src/bin/tui/render_loop | mod.rs               |     6 | 18225 |   455 |        - |       - | Render loop orchestration (60 FPS)                 |
+| src/bin/tui/render_loop | mod.rs               |     6 | 18155 |   454 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/generated           | columns.rs           |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs               |     0 |   488 |    11 |        - |       - | Module declarations                                |
 | src/generated           | models_insertable.rs |     1 | 11215 |   317 |        - |       - | Insertable data models                             |
@@ -105,7 +105,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 13176 |   501 |        - |       - | Source file                                        |
 
-**Total:** 78 files, 46,603 lines, 1,787,555 characters
+**Total:** 78 files, 46,607 lines, 1,787,756 characters
 
 ## Rust Test Files
 
@@ -144,7 +144,7 @@
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   480 | 15536 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   154 |  5448 |     2 | Test file                             |
-| unit   | unit_bin_tui_render_loop_mod.rs    |   593 | 21100 |     3 | Unit tests for TUI render loop        |
+| unit   | unit_bin_tui_render_loop_mod.rs    |   594 | 21126 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   979 | 32062 |     4 | Unit tests for TUI scroll handlers    |
 | unit   | unit_bin_tui_state.rs              |  1944 | 65964 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8615 |     5 | Unit tests for TUI test helpers       |
@@ -158,7 +158,7 @@
 | unit   | unit_e2e.rs                        |   339 | 12694 |     3 | Test file                             |
 | unit   | unit_file_transfer.rs              |   276 |  9628 |     4 | Test file                             |
 | unit   | unit_files.rs                      |   603 | 22666 |     4 | files module tests                    |
-| unit   | unit_friend_request.rs             |   488 | 17382 |     4 | Test file                             |
+| unit   | unit_friend_request.rs             |   493 | 17593 |     4 | Test file                             |
 | unit   | unit_groups.rs                     |   649 | 23459 |     5 | Unit tests for groups module          |
 | unit   | unit_identity.rs                   |   747 | 29217 |     4 | identity module tests                 |
 | unit   | unit_lib.rs                        |   298 |  8790 |     3 | Unit tests for library re-exports/api |
@@ -186,7 +186,7 @@
 | unit   | unit_types.rs                      |   442 | 13565 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1312 | 45572 |     9 | Test file                             |
 
-**Total:** 74 test files, 41,452 lines, 1,412,984 characters
+**Total:** 74 test files, 41,458 lines, 1,413,221 characters
 
 ## Dart Source Files
 
@@ -222,7 +222,7 @@
 | lib          | dm_chat.dart                     |    12 | 30274 |   836 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 15433 |   441 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |    17 |  7931 |   235 |        - |       - | Group list screen                |
-| lib          | home.dart                        |    10 | 66008 |  1841 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                        |    10 | 65856 |  1840 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    13 | 14465 |   409 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7843 |   242 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
@@ -258,7 +258,7 @@
 | lib          | ui_utils.dart                    |     2 |   902 |    21 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 65 files, 28,693 lines, 936,229 characters
+**Total:** 65 files, 28,692 lines, 936,077 characters
 
 ## Dart Test Files
 
@@ -278,7 +278,7 @@
 | widget  | call_screen_test.dart            |   737 | 22466 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart           |   933 | 30635 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart         |    72 |  1990 |     5 | Device-binding prompt tests           |
-| widget  | friend_request_test.dart         |   192 |  5931 |     6 | Dart test file                        |
+| widget  | friend_request_test.dart         |   188 |  5917 |     6 | Dart test file                        |
 | widget  | group_list_test.dart             |   233 |  7128 |     5 | Group list widget tests               |
 | widget  | home_contact_nickname_test.dart  |   101 |  3475 |     5 | Dart test file                        |
 | widget  | home_last_connection_test.dart   |   108 |  3735 |     5 | Dart test file                        |
@@ -298,7 +298,7 @@
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 33 test files, 13,501 lines, 422,096 characters
+**Total:** 33 test files, 13,497 lines, 422,082 characters
 
 ## Kotlin Source Files
 

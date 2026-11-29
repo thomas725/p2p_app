@@ -196,6 +196,10 @@ fn incoming_notice_labels_the_account_hint_as_unverified() {
     assert!(notice.contains("Alice"));
     assert!(notice.contains(&account.to_string()));
     assert!(notice.contains("unverified"));
+    assert!(
+        notice.ends_with("\n\nAdd Alice to your contacts?"),
+        "the Rust notice owns the consent question: {notice:?}"
+    );
 }
 
 #[test]
@@ -209,6 +213,7 @@ fn incoming_notice_without_account_hint_keeps_the_existing_wording() {
     let notice = incoming_notice(&request);
     assert!(notice.starts_with("Friend request from Alice ("));
     assert!(!notice.contains("unverified"));
+    assert!(notice.ends_with("\n\nAdd Alice to your contacts?"));
 }
 
 #[cfg(feature = "test-utils")]

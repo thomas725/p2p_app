@@ -89,18 +89,15 @@ Future<void> promptDeviceBinding(
 Future<bool?> promptFriendRequest(
   BuildContext context, {
   required String requestId,
-  required String peerId,
-  String? displayLabel,
   required String notice,
   required Future<void> Function(String requestId, bool accepted) respond,
 }) async {
-  final label = displayLabel ?? peerId;
   final accepted = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
       key: const Key('friend-request-dialog'),
       title: const Text('Friend request'),
-      content: Text('$notice\n\nAdd $label to your contacts?'),
+      content: Text(notice),
       actions: [
         TextButton(
           key: const Key('friend-request-decline'),
@@ -824,7 +821,9 @@ class _HomeScreenState extends State<HomeScreen> {
     if (responder == null) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Node is not ready to answer friend requests')),
+          const SnackBar(
+            content: Text('Node is not ready to answer friend requests'),
+          ),
         );
       }
       return;
@@ -969,8 +968,6 @@ class _HomeScreenState extends State<HomeScreen> {
             promptFriendRequest(
               context,
               requestId: event.requestId!,
-              peerId: event.peerId!,
-              displayLabel: event.nickname,
               notice:
                   event.notice ?? event.content ?? 'Friend request received',
               respond: _respondFriendRequest,
@@ -981,7 +978,9 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'friend_request_resolved':
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(event.notice ?? event.content ?? 'Friend request resolved'),
+            content: Text(
+              event.notice ?? event.content ?? 'Friend request resolved',
+            ),
             duration: const Duration(seconds: 3),
           ),
         );

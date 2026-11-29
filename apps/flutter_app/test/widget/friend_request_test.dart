@@ -139,13 +139,13 @@ void main() {
   ) async {
     final decisions = <({String requestId, bool accepted})>[];
     final context = await _pumpDialogHost(tester);
+    const notice =
+        'Friend request from Alice (eer) — claimed account 12D3KooWaccount (unverified)\n\n'
+        'Add Alice to your contacts?';
     final future = promptFriendRequest(
       context,
       requestId: 'req-1',
-      peerId: '12D3KooWpeer',
-      displayLabel: 'Alice',
-      notice:
-          'Friend request from Alice (eer) — claimed account 12D3KooWaccount (unverified)',
+      notice: notice,
       respond: (id, accepted) async {
         decisions.add((requestId: id, accepted: accepted));
       },
@@ -153,11 +153,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('friend-request-dialog')), findsOneWidget);
-    expect(
-      find.textContaining('claimed account 12D3KooWaccount (unverified)'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('Add Alice to your contacts?'), findsOneWidget);
+    // Rust owns the whole prompt, including the consent question: Flutter must
+    // render the event notice verbatim with no Dart-built label fallback.
+    expect(find.text(notice), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('friend-request-accept')));
     await tester.pumpAndSettle();
@@ -174,9 +172,7 @@ void main() {
     final future = promptFriendRequest(
       context,
       requestId: 'req-2',
-      peerId: '12D3KooWpeer',
-      displayLabel: 'Alice',
-      notice: 'Signed request from Alice',
+      notice: 'Signed request from Alice\n\nAdd Alice to your contacts?',
       respond: (id, accepted) async {
         decisions.add((requestId: id, accepted: accepted));
       },

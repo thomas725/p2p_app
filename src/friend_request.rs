@@ -527,6 +527,10 @@ pub fn take_incoming(request_id: &str, responder: &str) -> Option<FriendRequest>
 }
 
 /// Human-readable prompt shown by both frontends for an incoming invite.
+///
+/// The consent question is part of this canonical string so neither frontend
+/// rebuilds it from a display label (which could disagree with the Rust label
+/// or be missing on one transport).
 #[must_use]
 pub fn incoming_notice(request: &FriendRequest) -> String {
     let label = request
@@ -534,14 +538,15 @@ pub fn incoming_notice(request: &FriendRequest) -> String {
         .as_deref()
         .unwrap_or(request.sender_peer_id.as_str());
     let suffix = crate::fmt::peer_id_suffix(&request.sender_peer_id);
-    request.user_id.as_deref().map_or_else(
+    let details = request.user_id.as_deref().map_or_else(
         || format!("Friend request from {label} ({suffix})"),
         |user_id| {
             format!(
                 "Friend request from {label} ({suffix}) \u{2014} claimed account {user_id} (unverified)"
             )
         },
-    )
+    );
+    format!("{details}\n\nAdd {label} to your contacts?")
 }
 
 /// Human-readable result notice shown by both frontends for a decision.
