@@ -16,7 +16,7 @@ fn keypair() -> libp2p_identity::Keypair {
 #[test]
 fn hex_round_trips_and_rejects_junk() {
     let bytes = [0u8, 1, 15, 16, 127, 128, 255];
-    let encoded = to_hex(&bytes);
+    let encoded = crate::fmt::to_lower_hex(&bytes);
     assert_eq!(encoded, "00010f107f80ff");
     assert_eq!(from_hex(&encoded), Some(bytes.to_vec()));
     assert_eq!(from_hex("ABCD"), from_hex("abcd"));

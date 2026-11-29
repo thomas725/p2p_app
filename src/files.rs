@@ -149,16 +149,8 @@ pub fn render_stored_display_body(
 #[must_use]
 pub fn hash_bytes(data: &[u8]) -> String {
     use sha2::{Digest, Sha256};
-    use std::fmt::Write;
-
-    let mut hasher = Sha256::new();
-    hasher.update(data);
-    let digest = hasher.finalize();
-    let mut hex = String::with_capacity(digest.len().saturating_mul(2));
-    for byte in digest {
-        let _ = write!(hex, "{byte:02x}");
-    }
-    hex
+    let digest = Sha256::digest(data);
+    crate::fmt::to_lower_hex(&digest)
 }
 
 /// Directory that holds the attachment blobs, derived from the active database

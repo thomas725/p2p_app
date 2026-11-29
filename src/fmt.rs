@@ -203,3 +203,14 @@ pub fn format_latency(sent_at: Option<f64>, received_at: SystemTime) -> String {
         },
     )
 }
+
+/// Encode bytes as lowercase hexadecimal with no prefix.
+#[must_use]
+pub fn to_lower_hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    let mut out = String::with_capacity(bytes.len().saturating_mul(2));
+    for byte in bytes {
+        let _ = write!(out, "{byte:02x}");
+    }
+    out
+}

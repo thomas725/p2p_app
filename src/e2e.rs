@@ -67,7 +67,6 @@ use chacha20poly1305::aead::{Aead as _, Payload};
 use chacha20poly1305::{ChaCha20Poly1305, KeyInit as _, Nonce};
 use color_eyre::eyre::eyre;
 use serde::{Deserialize, Serialize};
-use std::fmt::Write as _;
 use x25519_dalek::{PublicKey, StaticSecret};
 
 /// Version of the sealed-envelope format.
@@ -302,9 +301,9 @@ fn seal_with_randomness(
         .map_err(|_| eyre!("dm-e2e: sealing failed"))?;
     Ok(EncryptedDm {
         version: ENVELOPE_VERSION,
-        ephemeral_key: to_hex(ephemeral_public.as_bytes()),
-        nonce: to_hex(nonce),
-        ciphertext: to_hex(&ciphertext),
+        ephemeral_key: crate::fmt::to_lower_hex(ephemeral_public.as_bytes()),
+        nonce: crate::fmt::to_lower_hex(nonce),
+        ciphertext: crate::fmt::to_lower_hex(&ciphertext),
     })
 }
 
@@ -391,16 +390,6 @@ pub fn open_incoming(
     let secret =
         device_secret(&keypair).ok_or_else(|| eyre!("dm-e2e: local identity is not Ed25519"))?;
     open_body(envelope, &secret, msg_id)
-}
-
-/// Hex-encode bytes (lowercase, no prefix).
-fn to_hex(bytes: &[u8]) -> String {
-    let mut out = String::with_capacity(bytes.len().saturating_mul(2));
-    for byte in bytes {
-        // Writing to a `String` cannot fail.
-        let _ = write!(out, "{byte:02x}");
-    }
-    out
 }
 
 /// Decode lowercase or uppercase hex; `None` on any malformed input.
