@@ -133,8 +133,9 @@ Implemented and verified end to end:
   revisions take only a share id plus selected paths: Rust builds the canonical
   offer and the next manifest, so the browser never authors a `ShareOffer` or a
   manifest revision. Web calls cannot pass a server-local path:
-  `createShare`/`snapshotShare` reject such parameters before touching the DB and
-  `bindShare` is rejected outright (a browser has no folder to bind). Share
+  `createShare`/`snapshotShare` reject such parameters before touching the DB,
+  `bindShare` is rejected outright (a browser has no folder to bind), and
+  `addFilesToShare` is rejected because browsers cannot name server-local paths. Share
   objects use camelCase at the browser/event boundary — `src/shares_json.rs`
   converts explicitly so a name mismatch cannot silently default every field;
   the domain types stay snake_case for the wire protocol and stored JSON.

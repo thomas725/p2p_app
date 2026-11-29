@@ -167,7 +167,7 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
 - **Facade**: `src/api/mod.rs` exposes the share store as `createShare`,
   `listShares`, `getShare`, `bindShare`, `deleteShare`, `listShareGrants`,
   `setShareGrant`, `removeShareGrant`, `loadShareManifest`, `saveShareManifest`,
-  `acceptShareOffer`, `snapshotShare`, `requestPeerShares`,
+  `acceptShareOffer`, `snapshotShare`, `addFilesToShare`, `requestPeerShares`,
   `requestShareManifest`, `readvertiseShare` and `publishShareSnapshot`.
   Re-advertising is Rust-owned: the binding takes only share and peer IDs and
   builds the canonical offer through `shares::offer_for_share`; the raw
@@ -175,6 +175,7 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
   `src/web/methods.rs` mirrors all of them: `createShare`/`snapshotShare` reject
   client-supplied server paths, `bindShare` is rejected outright (a browser has
   no folder to bind, and a null root could clear a native binding), and
+  `addFilesToShare` is rejected because browsers cannot name server-local paths.
   `saveShareManifest` is native-only because it skips ACLs and `base_revision`
   checks — web clients use `publishShareSnapshot` instead.
   The domain types keep snake_case for the wire protocol and stored JSON; the
