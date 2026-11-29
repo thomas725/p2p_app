@@ -12,7 +12,7 @@
 // by a conditional import so this file compiles on the native VM too.
 library;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter/services.dart';
 
 import 'package:p2p_app_flutter/src/rust/notifications.dart' as api;
@@ -32,10 +32,8 @@ const MethodChannel _channel = MethodChannel(
 typedef SoundDelivery = Future<void> Function();
 
 /// Injectable system-notification delivery. Replaced in tests.
-typedef SystemDelivery = Future<void> Function({
-  required String title,
-  required String body,
-});
+typedef SystemDelivery =
+    Future<void> Function({required String title, required String body});
 
 SoundDelivery soundDelivery = _deliverSound;
 SystemDelivery systemDelivery = _deliverSystem;
@@ -118,16 +116,14 @@ Future<void> deliverNotification(MessageNotification? notification) async {
     try {
       await soundDelivery();
     } catch (e) {
-      // ignore: avoid_print
-      print('notification sound failed: $e');
+      debugPrint('notification sound failed: $e');
     }
   }
   if (n.desktop) {
     try {
       await systemDelivery(title: n.title, body: n.body);
     } catch (e) {
-      // ignore: avoid_print
-      print('system notification failed: $e');
+      debugPrint('system notification failed: $e');
     }
   }
 }
