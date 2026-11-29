@@ -284,6 +284,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ShareManifest? dco_decode_opt_box_autoadd_share_manifest(dynamic raw);
 
   @protected
+  ShareOffer? dco_decode_opt_box_autoadd_share_offer(dynamic raw);
+
+  @protected
   SwarmEventJson? dco_decode_opt_box_autoadd_swarm_event_json(dynamic raw);
 
   @protected
@@ -664,6 +667,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShareManifest? sse_decode_opt_box_autoadd_share_manifest(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ShareOffer? sse_decode_opt_box_autoadd_share_offer(
     SseDeserializer deserializer,
   );
 
@@ -1163,6 +1171,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_share_manifest(
     ShareManifest? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_share_offer(
+    ShareOffer? self,
     SseSerializer serializer,
   );
 

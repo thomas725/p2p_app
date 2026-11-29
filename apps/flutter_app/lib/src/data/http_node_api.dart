@@ -534,6 +534,9 @@ class HttpNodeApi implements NodeApi {
           : Int16List.fromList((audio as List<dynamic>).cast<int>()),
       notification: notificationFromJson(m['notification']),
       notice: m['notice'] as String?,
+      shareOffer: m['shareOffer'] == null
+          ? null
+          : shareOfferFromJson(m['shareOffer'] as Map<String, dynamic>),
     );
   }
 

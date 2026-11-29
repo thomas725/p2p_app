@@ -2,8 +2,6 @@
 // and error state; offers arrive through a notifier and every node call is an
 // injected callback, so no FFI or live peer is needed.
 
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -138,32 +136,6 @@ void main() {
     expect(
       find.byKey(const Key('discovered-share-peer-1-share-a')),
       findsOneWidget,
-    );
-  });
-
-  test('event payload decodes camelCase and rejects malformed offers', () {
-    final payload = jsonEncode({
-      'shareId': 'share-a',
-      'name': 'Docs',
-      'kind': 'public',
-      'revision': 3,
-      'publicWrite': false,
-      'ownerUserId': null,
-    });
-
-    final parsed = discoveredShareFromEvent('peer-1', payload);
-    expect(parsed, isNotNull);
-    expect(parsed!.peerId, 'peer-1');
-    expect(parsed.offer.shareId, 'share-a');
-    expect(parsed.offer.name, 'Docs');
-    expect(parsed.offer.kind, ShareKind.public);
-    expect(parsed.offer.revision, BigInt.from(3));
-
-    expect(discoveredShareFromEvent(null, payload), isNull);
-    expect(discoveredShareFromEvent('peer-1', 'not json'), isNull);
-    expect(
-      discoveredShareFromEvent('peer-1', jsonEncode({'shareId': 'x'})),
-      isNull,
     );
   });
 

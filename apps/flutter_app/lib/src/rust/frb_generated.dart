@@ -4367,6 +4367,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ShareOffer? dco_decode_opt_box_autoadd_share_offer(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_share_offer(raw);
+  }
+
+  @protected
   SwarmEventJson? dco_decode_opt_box_autoadd_swarm_event_json(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_swarm_event_json(raw);
@@ -4540,8 +4546,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SwarmEventJson dco_decode_swarm_event_json(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 16)
-      throw Exception('unexpected arr length: expect 16 but see ${arr.length}');
+    if (arr.length != 17)
+      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
     return SwarmEventJson(
       eventType: dco_decode_String(arr[0]),
       peerId: dco_decode_opt_String(arr[1]),
@@ -4559,6 +4565,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       audio: dco_decode_opt_list_prim_i_16_strict(arr[13]),
       notification: dco_decode_opt_box_autoadd_notification(arr[14]),
       notice: dco_decode_opt_String(arr[15]),
+      shareOffer: dco_decode_opt_box_autoadd_share_offer(arr[16]),
     );
   }
 
@@ -5664,6 +5671,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ShareOffer? sse_decode_opt_box_autoadd_share_offer(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_share_offer(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   SwarmEventJson? sse_decode_opt_box_autoadd_swarm_event_json(
     SseDeserializer deserializer,
   ) {
@@ -5899,6 +5919,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       deserializer,
     );
     var var_notice = sse_decode_opt_String(deserializer);
+    var var_shareOffer = sse_decode_opt_box_autoadd_share_offer(deserializer);
     return SwarmEventJson(
       eventType: var_eventType,
       peerId: var_peerId,
@@ -5916,6 +5937,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       audio: var_audio,
       notification: var_notification,
       notice: var_notice,
+      shareOffer: var_shareOffer,
     );
   }
 
@@ -6862,6 +6884,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_share_offer(
+    ShareOffer? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_share_offer(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_swarm_event_json(
     SwarmEventJson? self,
     SseSerializer serializer,
@@ -7042,6 +7077,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_list_prim_i_16_strict(self.audio, serializer);
     sse_encode_opt_box_autoadd_notification(self.notification, serializer);
     sse_encode_opt_String(self.notice, serializer);
+    sse_encode_opt_box_autoadd_share_offer(self.shareOffer, serializer);
   }
 
   @protected

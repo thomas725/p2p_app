@@ -21,7 +21,8 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
-import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareEntry;
+import 'package:p2p_app_flutter/src/rust/shares.dart'
+    show ShareEntry, ShareKind;
 
 /// In-memory stand-in for `WsRemoteTransport`: records outbound frames and
 /// uploads, and lets tests inject response/event frames.
@@ -577,6 +578,42 @@ void main() {
         attachment: event.attachment,
       );
       expect(fake.frame(0)['params']['attachment'], descriptor);
+    });
+
+    test('share_offered events carry the Rust-built typed offer', () {
+      final event = HttpNodeApi.eventFromJson({
+        'eventType': 'share_offered',
+        'peerId': 'peer-7',
+        'shareOffer': {
+          'shareId': 'share-42',
+          'name': 'Photos',
+          'kind': 'public',
+          'revision': 3,
+          'publicWrite': true,
+          'ownerUserId': 'owner',
+        },
+      });
+      final offer = event.shareOffer;
+      expect(offer, isNotNull);
+      expect(offer!.shareId, 'share-42');
+      expect(offer.name, 'Photos');
+      expect(offer.kind, ShareKind.public);
+      expect(offer.revision, BigInt.from(3));
+      expect(offer.publicWrite, isTrue);
+      expect(offer.ownerUserId, 'owner');
+
+      // Non-offer events (including an explicit null) stay quote-free.
+      expect(
+        HttpNodeApi.eventFromJson({'eventType': 'peer_connected'}).shareOffer,
+        isNull,
+      );
+      expect(
+        HttpNodeApi.eventFromJson({
+          'eventType': 'share_offered',
+          'shareOffer': null,
+        }).shareOffer,
+        isNull,
+      );
     });
 
     test(

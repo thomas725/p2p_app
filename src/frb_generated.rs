@@ -4469,6 +4469,17 @@ impl SseDecode for Option<crate::shares::ShareManifest> {
     }
 }
 
+impl SseDecode for Option<crate::shares::ShareOffer> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::shares::ShareOffer>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::mobile_node::SwarmEventJson> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -4716,6 +4727,7 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
         let mut var_notification =
             <Option<crate::notifications::Notification>>::sse_decode(deserializer);
         let mut var_notice = <Option<String>>::sse_decode(deserializer);
+        let mut var_shareOffer = <Option<crate::shares::ShareOffer>>::sse_decode(deserializer);
         return crate::mobile_node::SwarmEventJson {
             event_type: var_eventType,
             peer_id: var_peerId,
@@ -4733,6 +4745,7 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
             audio: var_audio,
             notification: var_notification,
             notice: var_notice,
+            share_offer: var_shareOffer,
         };
     }
 }
@@ -5808,6 +5821,7 @@ impl flutter_rust_bridge::IntoDart for crate::mobile_node::SwarmEventJson {
             self.audio.into_into_dart().into_dart(),
             self.notification.into_into_dart().into_dart(),
             self.notice.into_into_dart().into_dart(),
+            self.share_offer.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -6487,6 +6501,16 @@ impl SseEncode for Option<crate::shares::ShareManifest> {
     }
 }
 
+impl SseEncode for Option<crate::shares::ShareOffer> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::shares::ShareOffer>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::mobile_node::SwarmEventJson> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -6663,6 +6687,7 @@ impl SseEncode for crate::mobile_node::SwarmEventJson {
         <Option<Vec<i16>>>::sse_encode(self.audio, serializer);
         <Option<crate::notifications::Notification>>::sse_encode(self.notification, serializer);
         <Option<String>>::sse_encode(self.notice, serializer);
+        <Option<crate::shares::ShareOffer>>::sse_encode(self.share_offer, serializer);
     }
 }
 

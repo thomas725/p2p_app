@@ -555,16 +555,18 @@ class _HomeScreenState extends State<HomeScreen> {
     if (notice != null && notice.isNotEmpty) _shareNotice.value = notice;
   }
 
-  /// Keep the offer from a `share_offered` event in the discovery notifier.
-  /// Parsing/dedup live beside the discovery widget so both are testable
-  /// without a live node.
+  /// Keep the Rust-built offer from a `share_offered` event in the discovery
+  /// notifier. Rust parses the wire advertisement into a typed DTO, so no
+  /// frontend re-decodes JSON; only the merge stays here because the notifier
+  /// is Dart state.
   void _recordDiscoveredOffer(SwarmEventJson event) {
-    final discovered = discoveredShareFromEvent(event.peerId, event.content);
-    if (discovered == null) return;
+    final offer = event.shareOffer;
+    final peerId = event.peerId;
+    if (offer == null || peerId == null) return;
     _discoveredShares.value = mergeDiscoveredShares(
       _discoveredShares.value,
-      discovered.peerId,
-      discovered.offer,
+      peerId,
+      offer,
     );
   }
 

@@ -321,6 +321,10 @@ Shipped after the core:
   both frontends render the same label and clock with no Dart-side time math.
   Record:
   [`archive/2026-11-29_rust_minted_disconnect_clock.md`](archive/2026-11-29_rust_minted_disconnect_clock.md).
+- Typed share-offer events: `share_offered` carries a Rust-built `ShareOffer`
+  DTO instead of JSON in `content`, so Flutter no longer decodes a Rust-built
+  JSON string (web still gets camelCase through the canonical view). Record:
+  [`archive/2026-11-29_typed_share_offer_event.md`](archive/2026-11-29_typed_share_offer_event.md).
 
 Still open (UI/integration, not protocol work):
 

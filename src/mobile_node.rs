@@ -1478,6 +1478,29 @@ pub struct SwarmEventJson {
     /// Rust-rendered "last event" line for share-lane events. The frontends
     /// show it verbatim so both use the same wording.
     pub notice: Option<String>,
+    /// Typed advertisement on a `share_offered` event. Rust builds it so no
+    /// frontend re-parses a JSON string; web serialization goes through the
+    /// canonical camelCase view.
+    #[serde(serialize_with = "SerializeShareOffer::serialize_offer")]
+    pub share_offer: Option<crate::shares::ShareOffer>,
+}
+
+/// Serde bridge for the event's typed offer. Serde hands `serialize_with`
+/// helpers a reference to the whole field (`&Option<ShareOffer>`); a trait
+/// method keeps that shape without tripping clippy's `ref_option` lint.
+/// Delegating to [`crate::shares_json::ShareOfferJson`] keeps web JSON camelCase
+/// while the domain type stays snake_case for the p2p wire and DB.
+trait SerializeShareOffer {
+    fn serialize_offer<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error>;
+}
+
+impl SerializeShareOffer for Option<crate::shares::ShareOffer> {
+    fn serialize_offer<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Some(offer) => crate::shares_json::ShareOfferJson::from(offer).serialize(serializer),
+            None => serializer.serialize_none(),
+        }
+    }
 }
 
 /// Build an event envelope with only `event_type` populated, so match arms
@@ -1585,7 +1608,7 @@ fn share_event_json(ev: SwarmEvent) -> SwarmEventJson {
     match ev {
         SwarmEvent::ShareOffered { peer_id, offer } => SwarmEventJson {
             peer_id: Some(peer_id),
-            content: serde_json::to_string(&crate::shares_json::ShareOfferJson::from(&offer)).ok(),
+            share_offer: Some(offer),
             notice: Some(notice),
             ..event_with_type("share_offered")
         },
@@ -1730,6 +1753,7 @@ const fn default_event() -> SwarmEventJson {
         audio: None,
         notification: None,
         notice: None,
+        share_offer: None,
     }
 }
 
@@ -1760,6 +1784,7 @@ fn message_event_json(event_type: &str, m: crate::MessageEvent) -> SwarmEventJso
         audio: None,
         notification,
         notice: None,
+        share_offer: None,
     }
 }
 

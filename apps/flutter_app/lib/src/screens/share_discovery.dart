@@ -1,10 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
-import 'package:p2p_app_flutter/src/data/shares_json.dart'
-    show shareOfferFromJson;
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareOffer;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 
@@ -38,21 +34,6 @@ List<DiscoveredShare> mergeDiscoveredShares(
     next[index] = entry;
   }
   return next;
-}
-
-/// Decode the `share_offered` event payload into a discovery row. Returns null
-/// for a missing peer/content or a malformed payload: one bad announcement
-/// must never break the rest of the event stream.
-DiscoveredShare? discoveredShareFromEvent(String? peerId, String? content) {
-  if (peerId == null || content == null) return null;
-  try {
-    return (
-      peerId: peerId,
-      offer: shareOfferFromJson(jsonDecode(content) as Map<String, dynamic>),
-    );
-  } catch (_) {
-    return null;
-  }
 }
 
 /// Ask a connected peer what it shares, then add an advertised share to this
