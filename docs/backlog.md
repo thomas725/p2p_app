@@ -349,6 +349,9 @@ Shipped after the core:
   marker tracks the actual SQLite load, and live rows merge into the snapshot
   by wire id so earlier sessions stay visible exactly once. Record:
   [`archive/2026-11-29_dm_history_after_live_message.md`](archive/2026-11-29_dm_history_after_live_message.md).
+- Sending a DM pins that conversation pane to the tail and clears its unread
+  marker, matching group and broadcast sends. Record:
+  [`archive/2026-11-29_outgoing_dm_jumps_to_tail.md`](archive/2026-11-29_outgoing_dm_jumps_to_tail.md).
 
 Still open (UI/integration, not protocol work):
 

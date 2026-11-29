@@ -99,6 +99,7 @@ fn push_outgoing_dm_to_state(state: &mut AppState, dm: OutgoingDm<'_>) -> usize 
         .or_default()
         .push_back(None);
     trim_history(dm_msgs, MAX_DM_HISTORY);
+    let scroll_len = dm_msgs.len();
     if let Some(ids) = state.dm_message_ids.get_mut(peer_id) {
         trim_history(ids, MAX_DM_HISTORY);
     }
@@ -107,6 +108,13 @@ fn push_outgoing_dm_to_state(state: &mut AppState, dm: OutgoingDm<'_>) -> usize 
     }
     state
         .invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Direct(peer_id.to_string()));
+    // Our own message is on screen by definition: pin to the tail and drop
+    // any unread count accrued while the user was scrolled up (group sends do
+    // the same, keeping both chat transports in step).
+    state
+        .dm_scroll_state
+        .insert(peer_id.to_string(), (scroll_len, true));
+    state.dm_unread_count.remove(peer_id);
     state
         .dm_message_db_ids
         .get(peer_id)

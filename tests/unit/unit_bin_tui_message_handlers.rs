@@ -286,6 +286,10 @@ fn test_send_dm_updates_state_and_sends_command() {
         let mut state = test_app_state();
         let peer_id = "peer-dm";
         state.dynamic_tabs.add_dm_tab(peer_id.to_string());
+        state
+            .dm_scroll_state
+            .insert(peer_id.to_string(), (0, false));
+        state.dm_unread_count.insert(peer_id.to_string(), 3);
         let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(1);
 
         send_message(
@@ -300,6 +304,15 @@ fn test_send_dm_updates_state_and_sends_command() {
         assert!(state.dm_messages.contains_key(peer_id));
         assert!(state.dm_messages[peer_id][0].contains("secret"));
         assert_eq!(state.chat_input.lines().join(""), "");
+        assert_eq!(
+            state.dm_scroll_state.get(peer_id),
+            Some(&(1, true)),
+            "sending pins the conversation pane to the new tail"
+        );
+        assert!(
+            !state.dm_unread_count.contains_key(peer_id),
+            "our own message has been seen"
+        );
 
         let cmd = swarm_cmd_rx.try_recv().unwrap();
         match cmd {

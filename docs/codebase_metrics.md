@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        76 |
-| Total Rust Lines      |    45,256 |
-| Total Rust Chars      | 1,735,146 |
+| Total Rust Lines      |    45,264 |
+| Total Rust Chars      | 1,735,529 |
 | Avg Lines/Rust File   |       595 |
-| Avg Chars/Rust File   |    22,830 |
+| Avg Chars/Rust File   |    22,835 |
 | Total Dart Files      |        64 |
 | Total Dart Lines      |    27,629 |
 | Total Dart Chars      |   894,909 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 145 files, 73,945 lines, 2,669,635 characters
+**Grand Total:** 145 files, 73,953 lines, 2,670,018 characters
 
 ## Rust Source Files
 
@@ -80,7 +80,7 @@
 | src/bin/tui             | key_probe.rs         |     6 |  6272 |   172 |        - |       - | Keyboard enhancement probe                         |
 | src/bin/tui             | location_export.rs   |     5 | 18948 |   499 |        - |       - | Source file                                        |
 | src/bin/tui             | main_loop.rs         |     6 | 15979 |   400 |        - |       - | Task orchestration & async                         |
-| src/bin/tui             | message_handlers.rs  |     4 | 17819 |   536 |        - |       - | Message sending logic                              |
+| src/bin/tui             | message_handlers.rs  |     4 | 18202 |   544 |        - |       - | Message sending logic                              |
 | src/bin/tui             | scroll_handlers.rs   |     4 | 22994 |   621 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | share_actions.rs     |     5 | 29288 |   799 |        - |       - | Source file                                        |
 | src/bin/tui             | state.rs             |     8 | 107787 |  2542 |        - |       - | Shared application state                           |
@@ -103,7 +103,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 12908 |   492 |        - |       - | Source file                                        |
 
-**Total:** 76 files, 45,256 lines, 1,735,146 characters
+**Total:** 76 files, 45,264 lines, 1,735,529 characters
 
 ## Rust Test Files
 
@@ -139,7 +139,7 @@
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
 | unit   | unit_bin_tui_input_processor.rs    |  7494 | 267027 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
-| unit   | unit_bin_tui_message_handlers.rs   |   467 | 15073 |     5 | Unit tests for TUI message handlers   |
+| unit   | unit_bin_tui_message_handlers.rs   |   480 | 15536 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   154 |  5448 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   553 | 19239 |     3 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   903 | 29318 |     4 | Unit tests for TUI scroll handlers    |
@@ -180,7 +180,7 @@
 | unit   | unit_types.rs                      |   433 | 13136 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1294 | 44914 |     9 | Test file                             |
 
-**Total:** 70 test files, 39,581 lines, 1,347,234 characters
+**Total:** 70 test files, 39,594 lines, 1,347,697 characters
 
 ## Dart Source Files
 
