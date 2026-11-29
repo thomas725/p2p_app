@@ -380,6 +380,9 @@ Shipped after the core:
   current set, and the open detail view tracks revision changes and Rust's
   `Last event` notice. Record:
   [`archive/2026-11-29_flutter_share_live_state.md`](archive/2026-11-29_flutter_share_live_state.md).
+- A live share-row notice cannot be undone by a slower read of the previous
+  revision: the detail route generation-guards its manifest/grant loads. Record:
+  [`archive/2026-11-29_flutter_share_detail_reload_race.md`](archive/2026-11-29_flutter_share_detail_reload_race.md).
 
 Still open (UI/integration, not protocol work):
 

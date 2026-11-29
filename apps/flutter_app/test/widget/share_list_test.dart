@@ -5,6 +5,8 @@
 // page takes injected manifest/grant loaders and edit callbacks (the same seam
 // pattern as PeerInfoScreen). No Rust library or NodeApi is needed here.
 
+import 'dart:async' show Completer;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -142,6 +144,85 @@ void main() {
       findsOneWidget,
     );
     expect(manifestLoads, 2);
+  });
+
+  testWidgets('a stale live-row reload cannot overwrite a newer snapshot', (
+    tester,
+  ) async {
+    final rows = ValueNotifier<List<MobileShare>>([
+      makeShare('share-a', name: 'Docs', kind: 'private', revision: 1),
+    ]);
+    addTearDown(rows.dispose);
+    final manifestGates = <Completer<ShareManifest?>>[];
+    final grantGates = <Completer<List<MobileShareGrant>>>[];
+
+    ShareManifest manifest(String path, int revision) => ShareManifest(
+      shareId: 'share-a',
+      name: 'Docs',
+      revision: BigInt.from(revision),
+      entries: [
+        ShareEntry(
+          path: path,
+          fileId: 'abcdef0123456789',
+          size: BigInt.from(12),
+          mime: 'text/plain',
+          sizeLabel: '12 B',
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: rows.value.first,
+          shareRows: rows,
+          loadManifest: (_) {
+            final gate = Completer<ShareManifest?>();
+            manifestGates.add(gate);
+            return gate.future;
+          },
+          loadGrants: (_) {
+            final gate = Completer<List<MobileShareGrant>>();
+            grantGates.add(gate);
+            return gate.future;
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(manifestGates, hasLength(1));
+    expect(grantGates, isEmpty);
+
+    // The canonical row changes before the first read finishes, starting a
+    // second load that is allowed to win.
+    rows.value = [
+      makeShare('share-a', name: 'Docs', kind: 'private', revision: 3),
+    ];
+    await tester.pump();
+    expect(manifestGates, hasLength(2));
+
+    manifestGates[1].complete(manifest('docs/fresh.md', 3));
+    await tester.pump();
+    expect(grantGates, hasLength(1));
+    grantGates[0].complete(const [
+      MobileShareGrant(userId: 'user-friend', mode: 'readonly'),
+    ]);
+    await tester.pumpAndSettle();
+    expect(find.text('docs/fresh.md'), findsOneWidget);
+    expect(find.text('user-friend'), findsOneWidget);
+
+    // The first read finishes later with the old revision; its result must be
+    // ignored because the generation moved on.
+    manifestGates[0].complete(manifest('docs/stale.md', 1));
+    await tester.pump();
+    grantGates[1].complete(const [
+      MobileShareGrant(userId: 'user-stale', mode: 'readwrite'),
+    ]);
+    await tester.pumpAndSettle();
+    expect(find.text('docs/fresh.md'), findsOneWidget);
+    expect(find.text('docs/stale.md'), findsNothing);
+    expect(find.text('user-friend'), findsOneWidget);
+    expect(find.text('user-stale'), findsNothing);
   });
 
   testWidgets('Rust-built share notice renders verbatim as Last event', (

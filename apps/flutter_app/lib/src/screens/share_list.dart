@@ -338,6 +338,11 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   String? _visibilityError;
   String? _folderError;
 
+  /// A row notice can start a second load while the first is still in flight.
+  /// Only the newest load may write the snapshot; otherwise a slow read of the
+  /// old revision could overwrite the manifest/grants the row just announced.
+  int _reloadGeneration = 0;
+
   @override
   void initState() {
     super.initState();
@@ -389,6 +394,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   }
 
   Future<void> _reload({bool showLoading = true}) async {
+    final generation = ++_reloadGeneration;
     setState(() {
       if (showLoading) _loading = true;
       _error = null;
@@ -397,14 +403,14 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     try {
       final manifest = await widget.loadManifest(_share.shareId);
       final grants = await widget.loadGrants(_share.shareId);
-      if (!mounted) return;
+      if (!mounted || generation != _reloadGeneration) return;
       setState(() {
         _manifest = manifest;
         _grants = grants;
         _loading = false;
       });
     } catch (e) {
-      if (!mounted) return;
+      if (!mounted || generation != _reloadGeneration) return;
       setState(() {
         _error = e.toString();
         _loading = false;
