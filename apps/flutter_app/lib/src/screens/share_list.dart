@@ -342,6 +342,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   String? _actionError;
   String? _visibilityError;
   String? _folderError;
+  bool _folderBusy = false;
 
   /// A row notice can start a second load while the first is still in flight.
   /// Only the newest load may write the snapshot; otherwise a slow read of the
@@ -442,46 +443,59 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   /// Apply a native folder action and keep the visible share in step with the
   /// canonical store. Rust owns path validation, blob storage and versioning;
   /// this only reports the returned row or the failure inline.
-  Future<void> _applyFolderAction(
-    Future<MobileShare> Function() action, {
+  Future<void> _runFolderAction(
+    Future<void> Function() action, {
     required String failureLabel,
   }) async {
-    setState(() => _folderError = null);
     try {
-      final updated = await action();
+      await action();
       if (!mounted) return;
-      setState(() => _share = updated);
       await _reload();
     } catch (e) {
       if (!mounted) return;
       setState(() => _folderError = 'Failed to $failureLabel: $e');
+    } finally {
+      if (mounted) setState(() => _folderBusy = false);
     }
   }
 
   Future<void> _bindFolder() async {
     final pick = widget.pickDirectory;
     final bind = widget.onBindShare;
-    if (pick == null || bind == null) return;
+    if (_folderBusy || pick == null || bind == null) return;
+    setState(() {
+      _folderBusy = true;
+      _folderError = null;
+    });
     final root = await pick();
-    if (root == null || !mounted) return;
-    await _applyFolderAction(
-      () => bind(_share.shareId, root),
-      failureLabel: 'bind folder',
-    );
+    if (root == null || !mounted) {
+      if (mounted) setState(() => _folderBusy = false);
+      return;
+    }
+    await _runFolderAction(() async {
+      final updated = await bind(_share.shareId, root);
+      if (!mounted) return;
+      setState(() => _share = updated);
+    }, failureLabel: 'bind folder');
   }
 
   Future<void> _clearBinding() async {
     final bind = widget.onBindShare;
-    if (bind == null) return;
-    await _applyFolderAction(
-      () => bind(_share.shareId, null),
-      failureLabel: 'clear folder binding',
-    );
+    if (_folderBusy || bind == null) return;
+    setState(() {
+      _folderBusy = true;
+      _folderError = null;
+    });
+    await _runFolderAction(() async {
+      final updated = await bind(_share.shareId, null);
+      if (!mounted) return;
+      setState(() => _share = updated);
+    }, failureLabel: 'clear folder binding');
   }
 
   Future<void> _snapshotFolder() async {
     final snapshot = widget.onSnapshotShare;
-    if (snapshot == null) return;
+    if (_folderBusy || snapshot == null) return;
     final root = _share.localRoot;
     if (root == null) {
       setState(
@@ -489,27 +503,34 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       );
       return;
     }
-    await _applyFolderAction(
-      () => snapshot(_share.shareId, root),
-      failureLabel: 'snapshot folder',
-    );
+    setState(() {
+      _folderBusy = true;
+      _folderError = null;
+    });
+    await _runFolderAction(() async {
+      final updated = await snapshot(_share.shareId, root);
+      if (!mounted) return;
+      setState(() => _share = updated);
+    }, failureLabel: 'snapshot folder');
   }
 
   Future<void> _addFiles() async {
     final pick = widget.pickFiles;
     final add = widget.onAddFiles;
-    if (pick == null || add == null) return;
+    if (_folderBusy || pick == null || add == null) return;
+    setState(() {
+      _folderBusy = true;
+      _folderError = null;
+    });
     final paths = await pick();
-    if (paths == null || paths.isEmpty || !mounted) return;
-    setState(() => _folderError = null);
-    try {
-      await add(_share.shareId, paths);
-      if (!mounted) return;
-      await _reload();
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => _folderError = 'Failed to add files: $e');
+    if (paths == null || paths.isEmpty || !mounted) {
+      if (mounted) setState(() => _folderBusy = false);
+      return;
     }
+    await _runFolderAction(
+      () => add(_share.shareId, paths),
+      failureLabel: 'add files',
+    );
   }
 
   @override
@@ -643,12 +664,14 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
               key: const Key('share-folder-bind'),
               icon: const Icon(Icons.folder_open),
               label: const Text('Bind folder'),
-              onPressed: widget.pickDirectory == null ? null : _bindFolder,
+              onPressed: widget.pickDirectory == null || _folderBusy
+                  ? null
+                  : _bindFolder,
             ),
           if (widget.onBindShare != null && _share.localRoot != null)
             OutlinedButton(
               key: const Key('share-folder-clear'),
-              onPressed: _clearBinding,
+              onPressed: _folderBusy ? null : _clearBinding,
               child: const Text('Clear binding'),
             ),
           if (widget.onAddFiles != null)
@@ -656,14 +679,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
               key: const Key('share-add-files'),
               icon: const Icon(Icons.note_add_outlined),
               label: const Text('Add files'),
-              onPressed: widget.pickFiles == null ? null : _addFiles,
+              onPressed: widget.pickFiles == null || _folderBusy
+                  ? null
+                  : _addFiles,
             ),
           if (widget.onSnapshotShare != null)
             FilledButton.tonalIcon(
               key: const Key('share-folder-snapshot'),
               icon: const Icon(Icons.photo_library_outlined),
               label: const Text('Snapshot folder'),
-              onPressed: _snapshotFolder,
+              onPressed: _folderBusy ? null : _snapshotFolder,
             ),
         ],
       ),
