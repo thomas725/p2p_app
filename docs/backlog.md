@@ -153,7 +153,7 @@ Shipped in core:
 Shipped after the core:
 
 - FRB/web facade parity for create/list/bind/delete/snapshot/grants, manifest
-  load/save, offer acceptance and the four share commands, mirrored in the Dart
+  load/save, explicit file adds, offer acceptance and the four share commands, mirrored in the Dart
   `NodeApi`/`FrbNodeApi`/`HttpNodeApi` transports. Web clients cannot pass a
   server-local path; `bindShare` is rejected outright (a null root could clear a
   native binding), and only native installs can snapshot a folder. Share objects
