@@ -13,6 +13,7 @@
 use super::*;
 use crate::tui::test_helpers::{KeySession, test_app_state};
 use crossterm::event::KeyCode;
+use diesel::{ExpressionMethods, QueryDsl, RunQueryDsl as _};
 use p2p_app::{MessageEvent, PeerRecord, SwarmEvent};
 use serial_test::serial;
 use std::collections::VecDeque;
@@ -361,6 +362,71 @@ fn test_is_dm_receipt_false_for_broadcast_msg_id() {
     let mut state = test_app_state();
     state.message_ids.push_back(Some("bcast-1".to_string()));
     assert!(!is_dm_receipt(&state, "bcast-1"));
+}
+
+/// A receipt for a message sent in an earlier session has no in-memory id. The
+/// handler must classify it from SQLite, both for the live tick and for the
+/// receipt kind stored on disk.
+#[test]
+fn test_handle_receipt_classifies_db_known_messages() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().unwrap();
+    let db_path = dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+
+    let dm = p2p_app::messages::save_message_with_meta(
+        "outgoing dm",
+        None,
+        "chat",
+        true,
+        Some("peer-b"),
+        p2p_app::messages::MessageMeta {
+            msg_id: Some("dm-ack".to_string()),
+            ..p2p_app::messages::MessageMeta::default()
+        },
+    )
+    .unwrap();
+    p2p_app::messages::mark_message_sent(dm.id).unwrap();
+    let broadcast = p2p_app::messages::save_message_with_meta(
+        "outgoing broadcast",
+        None,
+        "chat",
+        false,
+        None,
+        p2p_app::messages::MessageMeta {
+            msg_id: Some("bc-ack".to_string()),
+            ..p2p_app::messages::MessageMeta::default()
+        },
+    )
+    .unwrap();
+    p2p_app::messages::mark_message_sent(broadcast.id).unwrap();
+
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        // Empty transcript: these ids are known only to the DB, like after a
+        // restart or before the DM tab has ever been opened.
+        let state = Arc::new(Mutex::new(test_app_state()));
+        handle_receipt(&state, "peer-b".to_string(), "dm-ack".to_string()).await;
+        handle_receipt(&state, "peer-b".to_string(), "bc-ack".to_string()).await;
+        let s = state.lock().await;
+        assert!(s.dm_receipts.contains_key("dm-ack"));
+        assert!(!s.dm_receipts.contains_key("bc-ack"));
+    });
+
+    let conn = &mut p2p_app::db::sqlite_connect().unwrap();
+    let mut kind_for = |msg_id: &str| {
+        p2p_app::generated::schema::message_receipts::table
+            .filter(p2p_app::generated::schema::message_receipts::msg_id.eq(msg_id))
+            .select(p2p_app::generated::schema::message_receipts::kind)
+            .load::<i32>(conn)
+            .unwrap()
+    };
+    assert_eq!(kind_for("dm-ack"), vec![1]);
+    assert_eq!(kind_for("bc-ack"), vec![0]);
+    p2p_app::db::reset_db_url();
 }
 
 // ── apply_receipt_to_state ───────────────────────────────────────────────

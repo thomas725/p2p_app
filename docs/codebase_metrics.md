@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        76 |
-| Total Rust Lines      |    45,195 |
-| Total Rust Chars      | 1,732,209 |
+| Total Rust Lines      |    45,208 |
+| Total Rust Chars      | 1,732,901 |
 | Avg Lines/Rust File   |       594 |
-| Avg Chars/Rust File   |    22,792 |
+| Avg Chars/Rust File   |    22,801 |
 | Total Dart Files      |        64 |
 | Total Dart Lines      |    27,629 |
 | Total Dart Chars      |   894,909 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 145 files, 73,884 lines, 2,666,698 characters
+**Grand Total:** 145 files, 73,897 lines, 2,667,390 characters
 
 ## Rust Source Files
 
@@ -46,7 +46,7 @@
 | src                     | lib.rs               |     1 |  7613 |   205 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs          |     5 | 29879 |   810 |        - |       - | Source file                                        |
 | src                     | logging.rs           |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
-| src                     | messages.rs          |     5 | 25708 |   649 |        - |       - | Message persistence & retrieval                    |
+| src                     | messages.rs          |     5 | 25758 |   649 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs        |     4 | 31411 |   866 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs       |     5 | 71388 |  1804 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | mod.rs               |     5 | 52739 |  1476 |        - |       - | FRB API surface                                    |
@@ -74,7 +74,7 @@
 | src/bin                 | p2p_chat_tui.rs      |     6 | 13865 |   384 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_audio.rs        |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs    |     7 | 25987 |   618 |        - |       - | Click handlers & index mapping                     |
-| src/bin/tui             | command_processor.rs |     6 | 31926 |   858 |        - |       - | Event routing & state updates                      |
+| src/bin/tui             | command_processor.rs |     6 | 32568 |   871 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | event_source.rs      |     4 |  1227 |    40 |        - |       - | Terminal event polling (60 FPS)                    |
 | src/bin/tui             | input_processor.rs   |     7 | 87513 |  2220 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs         |     6 |  6272 |   172 |        - |       - | Keyboard enhancement probe                         |
@@ -103,7 +103,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 12908 |   492 |        - |       - | Source file                                        |
 
-**Total:** 76 files, 45,195 lines, 1,732,209 characters
+**Total:** 76 files, 45,208 lines, 1,732,901 characters
 
 ## Rust Test Files
 
@@ -135,7 +135,7 @@
 | tests  | types.rs                           |   668 | 20673 |     3 | types module tests                    |
 | unit   | unit_behavior.rs                   |   122 |  3894 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_tui_click_handlers.rs     |   972 | 35973 |     4 | Unit tests for TUI click handlers     |
-| unit   | unit_bin_tui_command_processor.rs  |  1749 | 59546 |     5 | Unit tests for TUI command processor  |
+| unit   | unit_bin_tui_command_processor.rs  |  1815 | 62053 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
 | unit   | unit_bin_tui_input_processor.rs    |  7494 | 267027 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
@@ -180,7 +180,7 @@
 | unit   | unit_types.rs                      |   433 | 13136 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1294 | 44914 |     9 | Test file                             |
 
-**Total:** 70 test files, 39,418 lines, 1,341,293 characters
+**Total:** 70 test files, 39,484 lines, 1,343,800 characters
 
 ## Dart Source Files
 

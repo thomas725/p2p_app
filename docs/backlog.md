@@ -341,6 +341,10 @@ Shipped after the core:
   stale snapshot is merged by id instead of clobbering live sends, and async
   reply/send paths check `mounted` before touching widget state. Record:
   [`archive/2026-11-29_group_chat_reload_race.md`](archive/2026-11-29_group_chat_reload_race.md).
+- TUI receipts classify DB-known DMs from SQLite before falling back to the
+  live in-memory id queues, so restart-era acks tick in the DM and persist with
+  `kind = 1`. Record:
+  [`archive/2026-11-29_tui_receipts_uses_db_kind.md`](archive/2026-11-29_tui_receipts_uses_db_kind.md).
 
 Still open (UI/integration, not protocol work):
 

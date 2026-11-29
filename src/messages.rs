@@ -437,9 +437,9 @@ pub fn confirmed_message_ids(
 /// Resolve whether the message identified by `msg_id` is a direct message.
 /// Returns `None` when the message id is unknown (nothing was persisted for it).
 ///
-/// Used by the mobile receipt handler to pick the receipt `kind` (`i32::from`) —
-/// mirroring the TUI's `is_dm_receipt`, which answers the same question from
-/// in-memory state.
+/// Used by both receipt handlers to pick the receipt `kind` (`i32::from`). The
+/// TUI consults this first and only falls back to its in-memory ids when the DB
+/// has no sent row yet (or is unavailable); mobile uses it directly.
 ///
 /// # Errors
 /// Returns an error if the database query fails.
