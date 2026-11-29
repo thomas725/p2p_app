@@ -1032,88 +1032,197 @@ pub fn manifest_with_deletions(
     Ok(manifest)
 }
 
-/// Add one explicit file from a share's bound local folder to its next manifest
-/// revision.
+/// Reject a source path whose traversed components include a symlink.
 ///
-/// The caller supplies only a share id, the resolved local user and a file path
-/// (absolute or relative to the bound root): ownership, the bound root, the
-/// relative manifest path, blob storage, entry deduplication and the version
-/// bump all come from the canonical store. A file outside the root, a symlinked
-/// component, a non-regular file, or a peer-owned share is rejected instead of
-/// smuggling an untrusted path into the manifest. Re-adding an existing path
-/// replaces its blob and still bumps the revision, so an edited file can be
-/// published with the same workflow.
-///
-/// # Errors
-/// Returns an error for an unknown or unowned share, a missing/unsafe file, a
-/// stale cached manifest, a full manifest, or a DB/blob-store failure.
-pub fn add_file_to_share(
-    share_id: &str,
-    expected_owner_user_id: &str,
-    file_path: &str,
-) -> color_eyre::Result<ShareManifest> {
-    let share = get_share(share_id)?.ok_or_else(|| eyre!("unknown share: {share_id}"))?;
-    if share.owner_user_id != expected_owner_user_id {
-        return Err(eyre!("share is not owned by the local user"));
+/// The final node is checked again by the caller for the regular-file rule, but
+/// checking every component here is what stops a manifest from publishing bytes
+/// reached through a symlinked directory the operator never saw.
+fn reject_symlink_components(path: &Path) -> color_eyre::Result<()> {
+    let mut checked = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::Prefix(_) | Component::RootDir => checked.push(component.as_os_str()),
+            Component::CurDir => {}
+            Component::ParentDir => {
+                checked.pop();
+            }
+            Component::Normal(part) => {
+                checked.push(part);
+                match std::fs::symlink_metadata(&checked) {
+                    Ok(metadata) if metadata.file_type().is_symlink() => {
+                        return Err(eyre!(
+                            "share source traverses a symlink: {}",
+                            checked.display()
+                        ));
+                    }
+                    Ok(_) => {}
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => {
+                        return Err(error).wrap_err_with(|| {
+                            format!("failed to inspect share source {}", checked.display())
+                        });
+                    }
+                }
+            }
+        }
     }
+    Ok(())
+}
+
+/// Resolve one explicit local source and the manifest path it should occupy.
+///
+/// Paths inside a share's bound folder keep their relative layout, matching a
+/// folder snapshot. Everything else is flattened to its validated basename so
+/// an arbitrary file can still be added without binding a folder first. OS file
+/// ownership is irrelevant: the process only needs read access, and the symlink
+/// walk above stops a path from smuggling bytes in through a link.
+fn resolve_explicit_share_source(
+    share: &Share,
+    source: &str,
+) -> color_eyre::Result<(String, PathBuf)> {
     let root = share
         .local_root
         .as_deref()
-        .ok_or_else(|| eyre!("share has no bound local folder"))?;
-    let root = Path::new(root)
-        .canonicalize()
-        .wrap_err_with(|| format!("failed to resolve share root {root}"))?;
-    let selected = Path::new(file_path);
-    let relative = if selected.is_absolute() {
-        selected
-            .strip_prefix(&root)
-            .map_err(|_| eyre!("file is outside the share's bound folder"))?
-            .to_string_lossy()
-            .into_owned()
+        .and_then(|root| Path::new(root).canonicalize().ok());
+    let selected = Path::new(source);
+    let candidate = if selected.is_absolute() {
+        selected.to_path_buf()
     } else {
-        file_path.to_string()
+        let base = match root.clone() {
+            Some(root) => root,
+            None => std::env::current_dir().wrap_err("failed to resolve current directory")?,
+        };
+        base.join(selected)
     };
-    let relative = validate_share_path(&relative).map_err(|error| eyre!("{error}"))?;
-    let target = resolve_share_path(&root, &relative)?;
-    let metadata = std::fs::symlink_metadata(&target)
-        .wrap_err_with(|| format!("failed to inspect share file {}", target.display()))?;
-    if !metadata.is_file() {
-        return Err(eyre!(
-            "share file is not a regular file: {}",
-            target.display()
-        ));
+    reject_symlink_components(&candidate)?;
+    let metadata = std::fs::symlink_metadata(&candidate)
+        .wrap_err_with(|| format!("share file does not exist: {source}"))?;
+    if metadata.file_type().is_symlink() || !metadata.is_file() {
+        return Err(eyre!("share file is not a regular file: {source}"));
     }
-    let bytes = std::fs::read(&target)
-        .wrap_err_with(|| format!("failed to read share file {}", target.display()))?;
-    let name = Path::new(&relative).file_name().map_or_else(
-        || relative.clone(),
-        |part| part.to_string_lossy().into_owned(),
-    );
-    let attachment = crate::files::store_outgoing_bytes(&name, &bytes)?;
-    let entry = ShareEntry::new(
-        relative,
-        attachment.file_id,
-        attachment.size,
-        attachment.mime,
-    );
+    let relative = root
+        .as_ref()
+        .and_then(|root| candidate.strip_prefix(root).ok())
+        .filter(|relative| !relative.as_os_str().is_empty())
+        .map(|relative| relative.to_string_lossy().into_owned())
+        .or_else(|| {
+            candidate
+                .file_name()
+                .and_then(|name| name.to_str())
+                .map(str::to_string)
+        })
+        .ok_or_else(|| eyre!("share file has no usable name: {source}"))?;
+    let relative = validate_share_path(&relative)
+        .map_err(|error| eyre!("invalid share file path: {error}"))?;
+    Ok((relative, candidate))
+}
 
-    let mut manifest = share.manifest.clone().unwrap_or_else(|| ShareManifest {
-        share_id: share_id.to_string(),
-        name: share.name.clone(),
-        revision: 0,
-        entries: Vec::new(),
-    });
-    if manifest.revision != share.revision {
+/// Add explicit local files to the next revision of a share's manifest.
+///
+/// The caller supplies only local source paths; the share id, cached entries,
+/// name and base revision come from the canonical store. A source inside the
+/// share's bound folder keeps its relative path, while any other readable
+/// regular file is flattened to its basename. Repeated manifest paths collapse
+/// with the last source winning, and a basename that collides with an existing
+/// entry replaces it. Everything is sorted, validated and committed through
+/// [`save_manifest`], so no frontend can smuggle a hand-built manifest.
+///
+/// Account ownership and the share's grant mode are deliberately not checked
+/// here: staging bytes locally is harmless, and the receiving peer still owns
+/// the ACL and stale-write decision when the revision is published. OS file
+/// ownership is likewise irrelevant — only read access to the chosen bytes
+/// matters, with symlinked components rejected before any read.
+///
+/// # Errors
+/// Returns an error for an empty selection, an unknown share, a missing or
+/// unparseable cached manifest, an unsafe/missing/non-regular source, a
+/// manifest over the entry cap, or a DB/blob-store failure.
+pub fn add_files_to_share(
+    share_id: &str,
+    source_paths: &[String],
+) -> color_eyre::Result<ShareManifest> {
+    if source_paths.is_empty() {
+        return Err(eyre!("no files selected to add"));
+    }
+    let share = get_share(share_id)?.ok_or_else(|| eyre!("unknown share: {share_id}"))?;
+    let mut manifest = match share.manifest.clone() {
+        Some(manifest) if manifest_matches_share(&share) => manifest,
+        Some(_) => {
+            return Err(eyre!(
+                "cached manifest revision does not match share revision for {share_id}"
+            ));
+        }
+        None if share.revision == 0 => ShareManifest {
+            share_id: share.share_id.clone(),
+            name: share.name.clone(),
+            revision: 0,
+            entries: Vec::new(),
+        },
+        None => {
+            return Err(eyre!(
+                "cached manifest is missing while share revision is {}",
+                share.revision
+            ));
+        }
+    };
+    manifest.share_id = share_id.to_string();
+    manifest.name = share.name.clone();
+
+    let mut sources = BTreeMap::new();
+    for source in source_paths {
+        let (relative, candidate) = resolve_explicit_share_source(&share, source)?;
+        sources.insert(relative, candidate);
+    }
+
+    let existing: BTreeSet<String> = manifest
+        .entries
+        .iter()
+        .map(|entry| entry.path.clone())
+        .collect();
+    let new_paths = sources
+        .keys()
+        .filter(|path| !existing.contains(path.as_str()))
+        .count();
+    if existing.len().saturating_add(new_paths) > MAX_SHARE_ENTRIES {
         return Err(eyre!(
-            "cached manifest revision {} does not match share revision {}",
-            manifest.revision,
-            share.revision
+            "share manifest would exceed {MAX_SHARE_ENTRIES} files"
         ));
     }
-    manifest
-        .entries
-        .retain(|current| current.path != entry.path);
-    manifest.entries.push(entry);
+
+    let mut additions = Vec::with_capacity(sources.len());
+    for (relative, candidate) in sources {
+        let bytes = std::fs::read(&candidate)
+            .wrap_err_with(|| format!("failed to read share source {}", candidate.display()))?;
+        let name = Path::new(&relative)
+            .file_name()
+            .and_then(|name| name.to_str())
+            .ok_or_else(|| eyre!("share file path has no usable name: {relative}"))?;
+        let stored_name =
+            validate_share_path(name).map_err(|error| eyre!("invalid share file name: {error}"))?;
+        let attachment = crate::files::store_outgoing_bytes(&stored_name, &bytes)?;
+        if attachment.name != stored_name {
+            return Err(eyre!(
+                "stored share file name {:?} does not match selected path {:?}",
+                attachment.name,
+                relative
+            ));
+        }
+        additions.push(ShareEntry::new(
+            relative,
+            attachment.file_id,
+            attachment.size,
+            attachment.mime,
+        ));
+    }
+
+    let mut by_path: BTreeMap<String, ShareEntry> = std::mem::take(&mut manifest.entries)
+        .into_iter()
+        .map(|entry| (entry.path.clone(), entry))
+        .collect();
+    for entry in additions {
+        by_path.insert(entry.path.clone(), entry);
+    }
+    manifest.entries = by_path.into_values().collect();
     manifest.entries.sort_by(|a, b| a.path.cmp(&b.path));
     manifest.revision = manifest.revision.saturating_add(1);
     validate_manifest(&manifest)?;

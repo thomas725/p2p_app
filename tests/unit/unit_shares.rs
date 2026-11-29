@@ -302,6 +302,138 @@ fn snapshot_share_bumps_revision_and_persists_the_manifest() {
 
 #[test]
 #[serial(db)]
+fn add_files_to_share_stores_blobs_bumps_revision_and_replaces_paths() {
+    with_test_db(|| {
+        let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)
+            .expect("create share");
+        let dir = TempDir::new().expect("source dir");
+        std::fs::write(dir.path().join("a.txt"), b"alpha").expect("write a");
+        std::fs::write(dir.path().join("b.txt"), b"beta").expect("write b");
+        let replacement_dir = TempDir::new().expect("replacement dir");
+        std::fs::write(replacement_dir.path().join("a.txt"), b"gamma").expect("write replacement");
+
+        let sources = vec![
+            dir.path().join("a.txt").to_string_lossy().into_owned(),
+            dir.path().join("b.txt").to_string_lossy().into_owned(),
+            replacement_dir
+                .path()
+                .join("a.txt")
+                .to_string_lossy()
+                .into_owned(),
+        ];
+        let manifest = add_files_to_share(&share.share_id, &sources).expect("add files");
+
+        assert_eq!(manifest.share_id, share.share_id);
+        assert_eq!(manifest.name, "Docs");
+        assert_eq!(manifest.revision, 1);
+        assert_eq!(manifest.entries.len(), 2, "duplicate basenames collapse");
+        assert_eq!(manifest.entries[0].path, "a.txt");
+        assert_eq!(manifest.entries[0].size, 5);
+        assert_eq!(
+            manifest.entries[0].file_id,
+            crate::files::hash_bytes(b"gamma"),
+            "the last explicit source for a path wins"
+        );
+        assert_eq!(manifest.entries[1].path, "b.txt");
+        assert_eq!(
+            manifest.entries[1].file_id,
+            crate::files::hash_bytes(b"beta")
+        );
+
+        let stored = get_share(&share.share_id)
+            .expect("get share")
+            .expect("present");
+        assert_eq!(stored.revision, 1);
+        assert_eq!(stored.manifest, Some(manifest.clone()));
+
+        let referenced = referenced_file_ids().expect("referenced ids");
+        assert!(referenced.contains(&manifest.entries[0].file_id));
+        assert!(referenced.contains(&manifest.entries[1].file_id));
+    });
+}
+
+#[test]
+#[serial(db)]
+fn add_files_to_share_rejects_bad_sources_without_changing_the_manifest() {
+    with_test_db(|| {
+        let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)
+            .expect("create share");
+        let dir = TempDir::new().expect("source dir");
+        let good = dir.path().join("ok.txt");
+        std::fs::write(&good, b"alpha").expect("write good file");
+        let unsafe_name = dir.path().join("bad:name.txt");
+        std::fs::write(&unsafe_name, b"beta").expect("write unsafe file");
+        let missing = dir.path().join("missing.txt");
+        let good_path = good.to_string_lossy().into_owned();
+
+        assert!(
+            add_files_to_share(&share.share_id, &[]).is_err(),
+            "an empty selection must not create a revision"
+        );
+        for source in [
+            missing.to_string_lossy().into_owned(),
+            dir.path().to_string_lossy().into_owned(),
+            unsafe_name.to_string_lossy().into_owned(),
+        ] {
+            assert!(
+                add_files_to_share(&share.share_id, &[source.clone()]).is_err(),
+                "unsafe source should have been rejected: {source}"
+            );
+        }
+        assert!(
+            add_files_to_share("unknown", &[good_path.clone()]).is_err(),
+            "an unknown share must not get a manifest"
+        );
+
+        let stored = get_share(&share.share_id)
+            .expect("get share")
+            .expect("present");
+        assert_eq!(stored.revision, 0);
+        assert_eq!(stored.manifest, None);
+        assert!(
+            add_files_to_share(&share.share_id, &[good_path]).is_ok(),
+            "a valid source still works after rejected attempts"
+        );
+    });
+}
+
+#[test]
+#[serial(db)]
+fn add_files_to_share_refuses_a_stale_cached_manifest() {
+    use diesel::QueryDsl as _;
+    use diesel::RunQueryDsl as _;
+
+    with_test_db(|| {
+        let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)
+            .expect("create share");
+        let manifest = ShareManifest {
+            share_id: share.share_id.clone(),
+            name: share.name.clone(),
+            revision: 1,
+            entries: Vec::new(),
+        };
+        save_manifest(&share.share_id, &manifest).expect("seed manifest");
+
+        let conn = &mut crate::sqlite_connect().expect("db connection");
+        diesel::update(shares::table.filter(shares::share_id.eq(&share.share_id)))
+            .set(shares::revision.eq(2))
+            .execute(conn)
+            .expect("desynchronise cached revision");
+
+        let dir = TempDir::new().expect("source dir");
+        let source = dir.path().join("a.txt");
+        std::fs::write(&source, b"alpha").expect("write source");
+        let error = add_files_to_share(&share.share_id, &[source.to_string_lossy().into_owned()])
+            .expect_err("a stale cached manifest must not be a write base");
+        assert!(
+            format!("{error:?}").contains("does not match share revision"),
+            "unexpected error: {error:?}"
+        );
+    });
+}
+
+#[test]
+#[serial(db)]
 fn create_list_and_delete_share() {
     with_test_db(|| {
         let share = create_share("Photos", "owner-user", ShareKind::Private, false, None)
@@ -728,20 +860,22 @@ fn snapshot_tree_stores_blobs_and_skips_symlinks() {
 
 #[test]
 #[serial(db)]
-fn add_file_to_share_versions_one_explicit_file_from_the_bound_root() {
+fn add_files_to_share_preserves_bound_folder_layout_and_replaces_edited_file() {
     with_test_db(|| {
-        let share =
-            create_share("Docs", "owner", ShareKind::Private, false, None).expect("create share");
+        let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)
+            .expect("create share");
         let dir = TempDir::new().expect("root dir");
         std::fs::create_dir_all(dir.path().join("nested")).expect("nested dir");
-        let root = dir.path().to_str().expect("root path");
-        set_local_root(&share.share_id, Some(root)).expect("bind root");
+        set_local_root(
+            &share.share_id,
+            Some(dir.path().to_str().expect("root path")),
+        )
+        .expect("bind root");
         let file = dir.path().join("nested/note.txt");
         std::fs::write(&file, b"alpha").expect("write file");
-        let path = file.to_str().expect("file path");
 
-        let first =
-            add_file_to_share(&share.share_id, "owner", "nested/note.txt").expect("add file");
+        let first = add_files_to_share(&share.share_id, &["nested/note.txt".to_string()])
+            .expect("add relative file");
         assert_eq!(first.share_id, share.share_id);
         assert_eq!(first.name, "Docs");
         assert_eq!(first.revision, 1);
@@ -749,14 +883,19 @@ fn add_file_to_share_versions_one_explicit_file_from_the_bound_root() {
         assert_eq!(first.entries[0].path, "nested/note.txt");
         assert_eq!(first.entries[0].file_id, crate::files::hash_bytes(b"alpha"));
         assert!(crate::files::file_path(&first.entries[0].file_id).is_some());
-        let stored = get_share(&share.share_id).expect("get").expect("present");
-        assert_eq!(stored.revision, 1);
-        assert_eq!(stored.manifest, Some(first.clone()));
+        assert_eq!(
+            get_share(&share.share_id)
+                .expect("get")
+                .expect("present")
+                .manifest,
+            Some(first.clone())
+        );
 
-        // Re-adding the same relative path replaces its blob and still bumps
-        // the revision, so an edited file has the ordinary publish path.
+        // Re-adding the same path replaces its blob and still bumps the
+        // revision, so an edited file has the ordinary publish path.
         std::fs::write(&file, b"beta").expect("edit file");
-        let second = add_file_to_share(&share.share_id, "owner", path).expect("replace file");
+        let absolute = file.to_string_lossy().into_owned();
+        let second = add_files_to_share(&share.share_id, &[absolute]).expect("replace file");
         assert_eq!(second.revision, 2);
         assert_eq!(second.entries.len(), 1);
         assert_eq!(second.entries[0].path, "nested/note.txt");
@@ -767,74 +906,72 @@ fn add_file_to_share_versions_one_explicit_file_from_the_bound_root() {
 
 #[test]
 #[serial(db)]
-fn add_file_to_share_rejects_untrusted_paths_and_wrong_owners() {
+fn add_files_to_share_allows_arbitrary_paths_but_rejects_symlinks() {
     with_test_db(|| {
-        let share =
-            create_share("Docs", "owner", ShareKind::Private, false, None).expect("create share");
-        let dir = TempDir::new().expect("root dir");
-        let outside = TempDir::new().expect("outside dir");
-        set_local_root(
-            &share.share_id,
-            Some(dir.path().to_str().expect("root path")),
-        )
-        .expect("bind root");
-        let inside = dir.path().join("note.txt");
-        std::fs::write(&inside, b"alpha").expect("write file");
-        let outside_file = outside.path().join("secret.txt");
-        std::fs::write(&outside_file, b"secret").expect("write outside file");
-        let missing = dir.path().join("missing.txt");
-        let path = inside.to_str().expect("inside path");
+        // A peer-owned local mirror is a valid staging target: the receiving
+        // peer still owns the ACL check when the revision is published.
+        let share = create_share("Docs", "peer-user", ShareKind::Private, false, None)
+            .expect("create share");
+        let dir = TempDir::new().expect("source dir");
+        let outside = dir.path().join("secret.txt");
+        std::fs::write(&outside, b"secret").expect("write source");
+        let source = outside.to_string_lossy().into_owned();
 
-        assert!(
-            add_file_to_share(&share.share_id, "other-user", path).is_err(),
-            "a peer cannot add files to our share"
+        let manifest = add_files_to_share(&share.share_id, &[source.clone()]).expect("add file");
+        assert_eq!(manifest.revision, 1);
+        assert_eq!(manifest.entries.len(), 1);
+        assert_eq!(manifest.entries[0].path, "secret.txt");
+        assert_eq!(
+            manifest.entries[0].file_id,
+            crate::files::hash_bytes(b"secret")
         );
+
+        let missing = dir
+            .path()
+            .join("missing.txt")
+            .to_string_lossy()
+            .into_owned();
         assert!(
-            add_file_to_share(
-                &share.share_id,
-                "owner",
-                outside_file.to_str().expect("outside path")
-            )
-            .is_err(),
-            "a file outside the bound root must be refused"
-        );
-        assert!(
-            add_file_to_share(&share.share_id, "owner", "../secret.txt").is_err(),
-            "relative traversal outside the bound root must be refused"
-        );
-        assert!(
-            add_file_to_share(
-                &share.share_id,
-                "owner",
-                missing.to_str().expect("missing path")
-            )
-            .is_err(),
-            "a missing file must be refused"
-        );
-        assert!(
-            add_file_to_share("never-created", "owner", path).is_err(),
-            "an unknown share must be refused"
+            add_files_to_share(&share.share_id, &[missing]).is_err(),
+            "a missing source must be refused"
         );
         assert_eq!(
             get_share(&share.share_id)
                 .expect("get")
                 .expect("present")
                 .revision,
-            0,
-            "every rejection must leave the manifest untouched"
+            1,
+            "a rejected source must not change the manifest"
         );
 
         #[cfg(unix)]
         {
-            std::os::unix::fs::symlink(&inside, dir.path().join("link.txt")).expect("symlink");
+            let link = dir.path().join("link.txt");
+            std::os::unix::fs::symlink(&outside, &link).expect("symlink file");
             assert!(
-                add_file_to_share(
+                add_files_to_share(&share.share_id, &[link.to_string_lossy().into_owned()])
+                    .is_err(),
+                "a symlinked final node must be refused"
+            );
+
+            let link_dir = dir.path().join("linkdir");
+            std::os::unix::fs::symlink(dir.path(), &link_dir).expect("symlink dir");
+            let through_link = link_dir.join("secret.txt");
+            assert!(
+                add_files_to_share(
                     &share.share_id,
-                    "owner",
-                    dir.path().join("link.txt").to_str().expect("symlink path")
+                    &[through_link.to_string_lossy().into_owned()]
                 )
                 .is_err(),
-                "a symlinked file must be refused"
+                "a symlinked parent component must be refused"
+            );
+            assert_eq!(
+                get_share(&share.share_id)
+                    .expect("get")
+                    .expect("present")
+                    .revision,
+                1,
+                "symlink rejections must not change the manifest"
             );
         }
     });
