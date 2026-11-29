@@ -1,9 +1,10 @@
-// Native-only directory picker for file shares.
+// Native-only directory and file pickers for file shares.
 //
-// Rust owns every policy decision here: `bindShare` canonicalises the root and
-// `snapshotShare` walks it into content-addressed blobs with a revision bump.
-// Dart only asks the operating system which directory the user chose, so the
-// plugin call sits behind an injectable seam for FFI-free widget tests.
+// Rust owns every policy decision here: `bindShare` canonicalises the root,
+// `snapshotShare` walks it into content-addressed blobs with a revision bump,
+// and `addFilesToShare` validates/stages explicit files. Dart only asks the
+// operating system which paths the user chose, so plugin calls sit behind
+// injectable seams for FFI-free widget tests.
 library;
 
 import 'package:file_picker/file_picker.dart';
