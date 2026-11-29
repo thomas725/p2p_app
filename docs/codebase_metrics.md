@@ -178,9 +178,9 @@
 | unit   | unit_tui_tabs.rs                   |   340 | 10949 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   433 | 13136 |     3 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1292 | 44869 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1294 | 44914 |     9 | Test file                             |
 
-**Total:** 70 test files, 39,340 lines, 1,338,515 characters
+**Total:** 70 test files, 39,342 lines, 1,338,560 characters
 
 ## Dart Source Files
 

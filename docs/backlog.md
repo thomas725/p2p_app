@@ -329,6 +329,10 @@ Shipped after the core:
   dropped their unused JSON-in-`content` blobs, leaving the Rust notice and
   typed offer as the whole event contract. Record:
   [`archive/2026-11-29_share_events_drop_json_payloads.md`](archive/2026-11-29_share_events_drop_json_payloads.md).
+- Web dispatch drift guard at full coverage: `dialPeer` and `isPeerBlocked`
+  joined the parameterized-router assertions, closing the last two gaps the
+  exhaustive FRB↔web audit found. Record:
+  [`archive/2026-11-29_web_dispatch_guard_full_coverage.md`](archive/2026-11-29_web_dispatch_guard_full_coverage.md).
 
 Still open (UI/integration, not protocol work):
 

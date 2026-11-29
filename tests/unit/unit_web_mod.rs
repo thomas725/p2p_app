@@ -266,6 +266,8 @@ fn documented_params_methods_are_routed() {
         "setPublicDhtAddresses",
         "setTheme",
         "setNotificationSettings",
+        "dialPeer",
+        "isPeerBlocked",
         "blockPeer",
         "unblockPeer",
         "createShare",

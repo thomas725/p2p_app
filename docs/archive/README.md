@@ -107,6 +107,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_rust_minted_disconnect_clock.md](2026-11-29_rust_minted_disconnect_clock.md) | One Rust-minted timestamp and `LastConnection` DTO drive the Settings row in both frontends | 2026-11-29 |
 | [2026-11-29_typed_share_offer_event.md](2026-11-29_typed_share_offer_event.md) | `share_offered` carries a typed Rust DTO instead of JSON-in-`content`, so Dart no longer parses Rust-built JSON | 2026-11-29 |
 | [2026-11-29_share_events_drop_json_payloads.md](2026-11-29_share_events_drop_json_payloads.md) | Share events drop the unused JSON-in-`content` payloads; notice and typed DTO are the whole contract | 2026-11-29 |
+| [2026-11-29_web_dispatch_guard_full_coverage.md](2026-11-29_web_dispatch_guard_full_coverage.md) | Every parameterized web method is now covered by the dispatch drift guard | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |
