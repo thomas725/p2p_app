@@ -43,6 +43,7 @@ fn test_tui_render_state_add_peer() {
     assert_eq!(state.peers.len(), 1);
     assert_eq!(state.peers[0].peer_id, "peer1");
     assert_eq!(state.peers[0].first_seen, "Alice");
+    assert_eq!(state.peers[0].last_seen, "Online");
 }
 
 #[test]
@@ -247,6 +248,7 @@ fn test_broadcast_receipt_prefix_no_msg_id() {
 fn test_dm_receipt_prefix_no_receipt() {
     let receipts = HashMap::new();
     assert_eq!(dm_receipt_prefix(Some("msg-1"), &receipts), "  ");
+    assert_eq!(dm_receipt_prefix(None, &receipts), "  ");
 }
 
 #[test]

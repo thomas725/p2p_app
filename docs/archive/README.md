@@ -143,6 +143,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_unverified_account_hint_notice.md](2026-11-29_unverified_account_hint_notice.md) | One Rust-owned friend-request notice labels the account hint unverified in TUI and Flutter | 2026-11-29 |
 | [2026-11-29_dm_tab_accessor_removed.md](2026-11-29_dm_tab_accessor_removed.md) | Test-only `DynamicTabs::get_dm_tab` removed; assertions use the public `dm_tabs` field | 2026-11-29 |
 | [2026-11-29_android_location_cleanup_fix.md](2026-11-29_android_location_cleanup_fix.md) | Android APK build restored by using `LocationManager.removeUpdates` for live fixes | 2026-11-29 |
+| [2026-11-29_duplicate_tui_test_module_removed.md](2026-11-29_duplicate_tui_test_module_removed.md) | Duplicate legacy TUI test module removed; two unique assertions preserved in the canonical suite | 2026-11-29 |
 | [2026-11-29_gate_const_regression.md](2026-11-29_gate_const_regression.md) | Restored the non-const `seed_broadcast_unread` signature after a gate-cleanup regression | 2026-11-29 |
 | [2026-11-29_public_dht_account_proof.md](2026-11-29_public_dht_account_proof.md) | Public-DHT friend requests resolve account IDs with self-contained signed device proofs (phase 4) | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
