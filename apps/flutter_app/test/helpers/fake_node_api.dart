@@ -3,6 +3,7 @@
 // configurable; everything else throws so an unexpected node call fails loudly
 // instead of silently returning empty data.
 
+import 'dart:async' show FutureOr;
 import 'dart:typed_data';
 
 // ignore_for_file: invalid_use_of_internal_member
@@ -630,7 +631,8 @@ class FakeNodeApi implements NodeApi {
   Future<List<MobileGroup>> listGroups() => throw UnimplementedError();
 
   /// Returned by [loadGroupMessages] when set; otherwise the call throws.
-  List<MobileGroupMessage> Function(String groupId, int limit)?
+  /// May be a future so tests can hold a reload open while another action runs.
+  FutureOr<List<MobileGroupMessage>> Function(String groupId, int limit)?
   loadGroupMessagesOverride;
 
   @override

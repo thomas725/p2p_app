@@ -3,6 +3,8 @@
 // broadcast tab and an open DM screen flip the flag on a live `receipt` event)
 // and the per-message round-trip latency the TUI already renders inline.
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -1200,6 +1202,67 @@ void main() {
     expect(calls, hasLength(1));
     expect(calls.single.argument, (messageId: 11, isGroup: true));
     expect(find.text('group mine'), findsNothing);
+  });
+
+  testWidgets('a group send during a reload survives the stale snapshot', (
+    tester,
+  ) async {
+    final history = MobileGroupMessage(
+      id: 1,
+      content: 'history row',
+      sent: false,
+      edited: false,
+      createdAt: '2026-01-01 10:00:00',
+      reactions: const [],
+    );
+    final reloadGate = Completer<List<MobileGroupMessage>>();
+    var loads = 0;
+    final fake = FakeNodeApi()
+      ..loadGroupMessagesOverride = (_, _) {
+        loads += 1;
+        return loads == 1 ? [history] : reloadGate.future;
+      }
+      ..saveOutgoingGroupOverride = (_, content, _) => MobileGroupMessage(
+        id: 2,
+        content: content,
+        sent: true,
+        edited: false,
+        createdAt: '2026-01-01 10:01:00',
+        reactions: const [],
+      );
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GroupChatScreen(group: groupRecord(), serviceRunning: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('history row'), findsOneWidget);
+
+    // An incoming event starts a reload whose DB snapshot is held open.
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'group_message',
+        groupId: 'group-1',
+        content: 'incoming',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+
+    // The user sends while that snapshot is still in flight.
+    await tester.enterText(find.byType(TextField), 'sent during reload');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(find.text('sent during reload'), findsOneWidget);
+
+    // The snapshot predates the send: the live row must not be clobbered.
+    reloadGate.complete([history]);
+    await tester.pumpAndSettle();
+    expect(find.text('history row'), findsOneWidget);
+    expect(find.text('sent during reload'), findsOneWidget);
   });
 
   testWidgets('a live DM carries its attachment into the chat', (tester) async {

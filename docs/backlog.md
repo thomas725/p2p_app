@@ -337,6 +337,10 @@ Shipped after the core:
   selects DESC + `LIMIT` before sorting by the sender's embedded timestamp, so
   busy peers no longer lose their freshest samples. Record:
   [`archive/2026-11-29_location_track_newest_cap.md`](archive/2026-11-29_location_track_newest_cap.md).
+- Group chat keeps rows appended during an in-flight history reload: the
+  stale snapshot is merged by id instead of clobbering live sends, and async
+  reply/send paths check `mounted` before touching widget state. Record:
+  [`archive/2026-11-29_group_chat_reload_race.md`](archive/2026-11-29_group_chat_reload_race.md).
 
 Still open (UI/integration, not protocol work):
 

@@ -58,7 +58,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   void _onReply(int index) async {
     if (index < 0 || index >= _messages.length) return;
     final draft = await replyDraftFor(_messages[index]);
-    if (draft != null) setState(() => _replyTo = draft);
+    if (!mounted || draft == null) return;
+    setState(() => _replyTo = draft);
   }
 
   void _cancelReply() => setState(() => _replyTo = null);
@@ -179,10 +180,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       );
       if (!mounted) return;
       final added = msgs.where((m) => !knownIds.contains(m.id)).toList();
+      // The DB snapshot was taken before this fetch started. Keep any row we
+      // appended live in the meantime (typically our own just-sent message),
+      // mirroring the initial-history merge in [_loadHistory].
+      final snapshotIds = {for (final m in msgs) m.id};
+      final live = _messages.where((m) => !snapshotIds.contains(m.id)).toList();
       setState(() {
         _messages
           ..clear()
-          ..addAll(msgs.map(_toChatMessage));
+          ..addAll(msgs.map(_toChatMessage))
+          ..addAll(live);
         if (added.isNotEmpty && !atBottom) unreadCount += added.length;
       });
       scrollToBottom(_scrollController);
@@ -248,6 +255,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         content: text,
         replyTo: reply,
       );
+      if (!mounted) return;
       _controller.clear();
       setState(() {
         _messages.add(_toChatMessage(msg));
@@ -274,6 +282,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         attachmentName: picked.name,
         replyTo: reply,
       );
+      if (!mounted) return;
       setState(() {
         _messages.add(_toChatMessage(msg));
         _replyTo = null;
