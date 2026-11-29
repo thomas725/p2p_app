@@ -403,8 +403,8 @@ mod tui_tests {
     fn dynamic_tabs_get() {
         let mut tabs = DynamicTabs::new();
         tabs.add_dm_tab("peer1".into());
-        assert!(tabs.get_dm_tab("peer1").is_some());
-        assert!(tabs.get_dm_tab("nobody").is_none());
+        assert!(tabs.dm_tabs.iter().any(|tab| tab.peer_id == "peer1"));
+        assert!(!tabs.dm_tabs.iter().any(|tab| tab.peer_id == "nobody"));
     }
 
     #[test]

@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        78 |
-| Total Rust Lines      |    46,376 |
-| Total Rust Chars      | 1,778,435 |
+| Total Rust Lines      |    46,370 |
+| Total Rust Chars      | 1,778,247 |
 | Avg Lines/Rust File   |       594 |
-| Avg Chars/Rust File   |    22,800 |
+| Avg Chars/Rust File   |    22,798 |
 | Total Dart Files      |        65 |
 | Total Dart Lines      |    28,693 |
 | Total Dart Chars      |   936,229 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 148 files, 76,129 lines, 2,754,244 characters
+**Grand Total:** 148 files, 76,123 lines, 2,754,056 characters
 
 ## Rust Source Files
 
@@ -69,7 +69,7 @@
 | src                     | theme.rs             |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs       |     5 | 16596 |   509 |        - |       - | TUI helper functions & utilities                   |
 | src                     | tui_render_state.rs  |     4 | 32261 |   831 |        - |       - | TUI render state & tab content                     |
-| src                     | tui_tabs.rs          |     6 | 12224 |   352 |        - |       - | Tab management & navigation                        |
+| src                     | tui_tabs.rs          |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs             |     4 | 23806 |   604 |        - |       - | Event & command type defs                          |
 | src/bin                 | p2p_chat.rs          |     7 |  6917 |   192 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs   |     4 |  4891 |   139 |        - |       - | Headless node + web server entry point             |
@@ -105,7 +105,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 13176 |   501 |        - |       - | Source file                                        |
 
-**Total:** 78 files, 46,376 lines, 1,778,435 characters
+**Total:** 78 files, 46,370 lines, 1,778,247 characters
 
 ## Rust Test Files
 
@@ -128,13 +128,13 @@
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
 | tests  | test_utils.rs                      |    53 |  1864 |     2 | Test utilities                        |
 | tests  | tui_binary_integration.rs          |   333 | 10403 |     3 | TUI binary integration tests          |
-| tests  | tui_chat.rs                        |   741 | 23612 |     4 | TUI chat functionality tests          |
+| tests  | tui_chat.rs                        |   741 | 23664 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   520 | 16672 |     4 | TUI integration tests                 |
 | tests  | tui_render_integration.rs          |  2332 | 83153 |     6 | TUI render integration tests          |
 | tests  | tui_state.rs                       |   269 |  8303 |     2 | TUI state tests                       |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
-| tests  | types.rs                           |   667 | 20631 |     3 | types module tests                    |
+| tests  | types.rs                           |   667 | 20670 |     3 | types module tests                    |
 | unit   | unit_api.rs                        |   259 |  8174 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   122 |  3894 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_tui_click_handlers.rs     |  1087 | 39929 |     4 | Unit tests for TUI click handlers     |
@@ -181,12 +181,12 @@
 | unit   | unit_swarm_handler.rs              |   516 | 17578 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_tui_helpers.rs                |   437 | 14146 |     5 | Unit tests for TUI helpers            |
 | unit   | unit_tui_render_state.rs           |   414 | 13049 |     2 | Unit tests for TUI render state       |
-| unit   | unit_tui_tabs.rs                   |   340 | 10949 |     3 | Unit tests for TUI tabs               |
+| unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   442 | 13565 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1312 | 45572 |     9 | Test file                             |
 
-**Total:** 74 test files, 41,599 lines, 1,416,232 characters
+**Total:** 74 test files, 41,592 lines, 1,416,201 characters
 
 ## Dart Source Files
 

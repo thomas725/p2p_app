@@ -85,12 +85,11 @@ fn test_dynamic_tabs_remove_dm_tab() {
 }
 
 #[test]
-fn test_dynamic_tabs_get_dm_tab() {
+fn test_dynamic_tabs_dm_tabs_are_peer_scoped() {
     let mut tabs = DynamicTabs::new();
     tabs.add_dm_tab("peer1".to_string());
-    let dm = tabs.get_dm_tab("peer1");
-    assert!(dm.is_some());
-    assert_eq!(dm.unwrap().peer_id, "peer1");
+    assert_eq!(tabs.dm_tabs.len(), 1);
+    assert!(tabs.dm_tabs.iter().any(|tab| tab.peer_id == "peer1"));
 }
 
 #[test]
@@ -182,12 +181,6 @@ fn test_tab_index_to_content_group_chat() {
 fn test_remove_dm_tab_nonexistent() {
     let mut tabs = DynamicTabs::new();
     assert_eq!(tabs.remove_dm_tab("nobody"), None);
-}
-
-#[test]
-fn test_get_dm_tab_nonexistent() {
-    let tabs = DynamicTabs::new();
-    assert_eq!(tabs.get_dm_tab("nobody"), None);
 }
 
 #[test]

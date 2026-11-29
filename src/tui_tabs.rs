@@ -159,12 +159,6 @@ impl DynamicTabs {
         None
     }
 
-    /// Get DM tab by peer ID (read-only)
-    #[must_use]
-    pub fn get_dm_tab(&self, peer_id: &str) -> Option<&DmTab> {
-        self.dm_tabs.iter().find(|t| t.peer_id == peer_id)
-    }
-
     /// Count of active DM tabs
     #[must_use]
     pub const fn dm_tab_count(&self) -> usize {

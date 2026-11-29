@@ -348,12 +348,12 @@ mod tests {
     }
 
     #[test]
-    fn test_dynamic_tabs_get_dm_tab() {
+    fn test_dynamic_tabs_dm_tabs_are_peer_scoped() {
         let mut tabs = p2p_app::tui_tabs::DynamicTabs::new();
         tabs.add_dm_tab("peer1".to_string());
 
-        assert!(tabs.get_dm_tab("peer1").is_some());
-        assert!(tabs.get_dm_tab("peer2").is_none());
+        assert!(tabs.dm_tabs.iter().any(|tab| tab.peer_id == "peer1"));
+        assert!(!tabs.dm_tabs.iter().any(|tab| tab.peer_id == "peer2"));
     }
 
     #[test]
