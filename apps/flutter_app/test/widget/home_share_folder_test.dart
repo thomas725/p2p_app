@@ -184,4 +184,40 @@ void main() {
     expect(addCalls.single.shareId, 'share-a');
     expect(addCalls.single.paths, ['/tmp/notes.txt']);
   });
+
+  testWidgets('remote share detail hides native file actions', (tester) async {
+    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+
+    final share = _share(root: '/srv/share', revision: 1);
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      )
+      ..networkSizeLabelOverride = ((_) async => 'Small')
+      ..listSharesOverride = (() => [share])
+      ..loadShareManifestOverride = ((_) async => null)
+      ..listShareGrantsOverride = ((_) async => const []);
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('File shares'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Docs'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-folder-bind')), findsNothing);
+    expect(find.byKey(const Key('share-folder-snapshot')), findsNothing);
+    expect(find.byKey(const Key('share-add-files')), findsNothing);
+  });
 }
