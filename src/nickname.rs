@@ -78,8 +78,12 @@ pub fn get_self_nickname() -> color_eyre::Result<Option<String>> {
 /// resolve for this user's rows), keeping the two-sided-nickname rule coherent.
 ///
 /// # Errors
-/// Returns an error if the database update fails.
+/// Returns an error if the nickname is invalid or the database update fails.
 pub fn set_self_nickname(nickname: &str) -> color_eyre::Result<()> {
+    color_eyre::eyre::ensure!(
+        validate_nickname(nickname),
+        "invalid self nickname: {nickname}"
+    );
     let conn = &mut sqlite_connect()?;
     diesel::update(crate::generated::schema::identities::table)
         .set(crate::generated::schema::identities::self_nickname.eq(nickname))

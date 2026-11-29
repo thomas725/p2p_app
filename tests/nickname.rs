@@ -132,7 +132,19 @@ fn test_ensure_self_nickname_idempotent() {
 #[test]
 fn test_ensure_self_nickname_regenerates_invalid_stored_name() {
     with_test_db(|| {
-        p2p_app::nickname::set_self_nickname("this-name-is-way-too-long").unwrap();
+        // Plant an invalid legacy value directly in DB; set_self_nickname now
+        // rejects invalid names to keep the invariant unrepresentable.
+        use diesel::ExpressionMethods as _;
+        let conn = &mut p2p_app::sqlite_connect().unwrap();
+        diesel::update(p2p_app::generated::schema::identities::table)
+            .set(
+                p2p_app::generated::schema::identities::self_nickname
+                    .eq("this-name-is-way-too-long"),
+            )
+            .execute(conn)
+            .unwrap();
+        drop(conn);
+
         let nick = p2p_app::nickname::ensure_self_nickname().unwrap();
         assert!(p2p_app::nickname::validate_nickname(&nick));
         let stored = p2p_app::nickname::get_self_nickname().unwrap();
@@ -417,12 +429,11 @@ fn test_get_peer_display_name_all_none() {
 
 #[serial]
 #[test]
-fn test_nickname_with_unicode() {
+fn test_nickname_with_unicode_is_rejected() {
     with_test_db(|| {
         let unicode_nick = "Alice👋";
-        p2p_app::nickname::set_self_nickname(unicode_nick).unwrap();
-        let retrieved = p2p_app::nickname::get_self_nickname().unwrap();
-        assert_eq!(retrieved.as_deref(), Some(unicode_nick));
+        let err = p2p_app::nickname::set_self_nickname(unicode_nick).unwrap_err();
+        assert!(err.to_string().contains("invalid self nickname"));
     });
 }
 
@@ -431,7 +442,7 @@ fn test_nickname_with_unicode() {
 fn test_nickname_max_length_enforcement() {
     with_test_db(|| {
         let long_nick = "a".repeat(100);
-        let result = p2p_app::nickname::set_self_nickname(&long_nick);
-        assert!(result.is_ok() || result.is_err());
+        let err = p2p_app::nickname::set_self_nickname(&long_nick).unwrap_err();
+        assert!(err.to_string().contains("invalid self nickname"));
     });
 }
