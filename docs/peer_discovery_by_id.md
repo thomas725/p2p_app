@@ -170,7 +170,9 @@ The receiver sees an accept/decline prompt; Rust owns validation and persistence
   `account_proof` verifies (or the device was already locally bound into a
   verified account). A bare wire `user_id` hint is display-only; Rust labels it
   `(unverified)` in the canonical notice that both frontends render verbatim,
-  and it is never trusted as an account mapping;
+  and it is never trusted as an account mapping. A verified proof is labelled
+  `verified account {user_id}` in that same notice; `verify` returns an opaque
+  `VerifiedFriendRequest` so an unchecked proof cannot be presented as verified;
 - answered outbound invites only accept a decision from the original target, so
   a stale or foreign decision cannot add a contact.
 
@@ -205,9 +207,9 @@ the verified device binding with `None` as the sender (account-key path only),
 and adds the owner-level contact. A repeated accept with a fresh valid claim is
 idempotent; a device already bound to a different account is rejected. A proof
 that is absent or invalid never authorizes the owner row — an already-known
-local mapping remains the only fallback. Proofless hints are still labelled
-`(unverified)` in Rust's canonical notice and rendered verbatim by both
-frontends.
+local mapping remains the only fallback. Proofless hints stay labelled
+`(unverified)` in Rust's canonical notice; a verified proof is labelled
+`verified account {user_id}` there instead. Both frontends render it verbatim.
 
 ## Implementation phases
 

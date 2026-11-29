@@ -1550,9 +1550,10 @@ fn answer_friend_request_message(
             },
         )
     };
-    if let Err(e) = crate::friend_request::verify(request, peer) {
-        return reject(format!("invalid friend request: {e}"));
-    }
+    let verified = match crate::friend_request::verify(request, peer) {
+        Ok(verified) => verified,
+        Err(e) => return reject(format!("invalid friend request: {e}")),
+    };
     if request.target_peer_id != swarm.local_peer_id().to_string() {
         return reject("friend request is addressed to another peer".to_string());
     }
@@ -1563,8 +1564,8 @@ fn answer_friend_request_message(
     };
     match request.kind.as_str() {
         "invite" => {
-            let event = crate::friend_request::store_incoming(request)
-                .then(|| crate::friend_request::incoming_event(request));
+            let event = crate::friend_request::store_incoming(verified.request())
+                .then(|| crate::friend_request::incoming_event(&verified));
             (event, ack)
         }
         "decision" => {

@@ -2564,11 +2564,16 @@ fn friend_prompt_state(request_id: &str, invite: &p2p_app::behavior::FriendReque
     let mut s = test_app_state();
     // The prompt lives on the invited install, never on the inviter's.
     s.local_peer_id = invite.target_peer_id.clone();
+    let observed = invite
+        .sender_peer_id
+        .parse::<libp2p::PeerId>()
+        .expect("valid sender id");
+    let verified = p2p_app::friend_request::verify(invite, &observed).expect("valid invite");
     s.begin_friend_request(
         request_id.to_string(),
         invite.sender_peer_id.clone(),
         invite.display_label.clone(),
-        p2p_app::friend_request::incoming_notice(invite),
+        p2p_app::friend_request::incoming_notice(&verified),
     );
     assert!(p2p_app::friend_request::store_incoming(invite));
     s

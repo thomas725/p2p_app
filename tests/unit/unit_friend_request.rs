@@ -183,16 +183,18 @@ fn request_tracking_is_idempotent_and_responder_scoped() {
 }
 
 #[test]
-fn incoming_notice_labels_the_account_hint_as_unverified() {
+fn incoming_notice_labels_the_proofless_account_hint_as_unverified() {
     let sender = Keypair::generate_ed25519();
+    let sender_id = PeerId::from_public_key(&sender.public());
     let target = peer();
     let account = peer();
     let mut request = signed_request("invite", &sender, &target, "req-notice-hint", None);
     request.display_label = Some("Alice".to_string());
     request.user_id = Some(account.to_string());
     sign_with(&mut request, &sender);
+    let verified = verify(&request, &sender_id).expect("valid invite");
 
-    let notice = incoming_notice(&request);
+    let notice = incoming_notice(&verified);
     assert!(notice.contains("Alice"));
     assert!(notice.contains(&account.to_string()));
     assert!(notice.contains("unverified"));
@@ -203,14 +205,40 @@ fn incoming_notice_labels_the_account_hint_as_unverified() {
 }
 
 #[test]
+fn incoming_notice_labels_a_verified_proof_as_verified() {
+    let account = Keypair::generate_ed25519();
+    let device = Keypair::generate_ed25519();
+    let device_id = PeerId::from_public_key(&device.public());
+    let target = peer();
+    let proof = account_proof(&account, &device);
+    let mut request = signed_request("invite", &device, &target, "req-notice-proof", None);
+    request.display_label = Some("Alice".to_string());
+    request.user_id = Some(proof.user_id.clone());
+    request.account_proof = Some(proof.clone());
+    sign_with(&mut request, &device);
+    let verified = verify(&request, &device_id).expect("proof-bearing invite verifies");
+
+    let notice = incoming_notice(&verified);
+    assert_eq!(verified.verified_account(), Some(proof.user_id.as_str()));
+    assert!(
+        notice.contains(&format!("verified account {}", proof.user_id)),
+        "a verified proof must not be described as a bare claim: {notice:?}"
+    );
+    assert!(!notice.contains("unverified"));
+    assert!(notice.ends_with("\n\nAdd Alice to your contacts?"));
+}
+
+#[test]
 fn incoming_notice_without_account_hint_keeps_the_existing_wording() {
     let sender = Keypair::generate_ed25519();
+    let sender_id = PeerId::from_public_key(&sender.public());
     let target = peer();
     let mut request = signed_request("invite", &sender, &target, "req-notice-no-hint", None);
     request.display_label = Some("Alice".to_string());
     sign_with(&mut request, &sender);
+    let verified = verify(&request, &sender_id).expect("valid invite");
 
-    let notice = incoming_notice(&request);
+    let notice = incoming_notice(&verified);
     assert!(notice.starts_with("Friend request from Alice ("));
     assert!(!notice.contains("unverified"));
     assert!(notice.ends_with("\n\nAdd Alice to your contacts?"));

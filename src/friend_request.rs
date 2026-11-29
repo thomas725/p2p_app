@@ -196,6 +196,32 @@ fn verify_account_proof_for_peer(
     Ok(())
 }
 
+/// A friend request whose signatures have been checked.
+///
+/// The verified account id is the only account value a frontend notice may call
+/// verified. A bare `user_id` hint stays on the request for display, but is not
+/// promoted here; callers cannot accidentally present an unchecked proof as a
+/// verified account.
+#[derive(Clone, Copy, Debug)]
+pub struct VerifiedFriendRequest<'a> {
+    request: &'a FriendRequest,
+    verified_account: Option<&'a str>,
+}
+
+impl<'a> VerifiedFriendRequest<'a> {
+    /// The original signed request.
+    #[must_use]
+    pub const fn request(&self) -> &'a FriendRequest {
+        self.request
+    }
+
+    /// Account id backed by a verified self-contained proof, if one was sent.
+    #[must_use]
+    pub const fn verified_account(&self) -> Option<&'a str> {
+        self.verified_account
+    }
+}
+
 /// Verify the signature and bind it to the Noise-authenticated connection peer.
 ///
 /// A claim that `sender_peer_id` is somebody else is rejected even if its
@@ -206,7 +232,10 @@ fn verify_account_proof_for_peer(
 /// # Errors
 /// Returns an error for a malformed request, a foreign/malformed public key, a
 /// bad signature, or an invalid account proof.
-pub fn verify(request: &FriendRequest, observed_peer: &PeerId) -> color_eyre::Result<()> {
+pub fn verify<'a>(
+    request: &'a FriendRequest,
+    observed_peer: &PeerId,
+) -> color_eyre::Result<VerifiedFriendRequest<'a>> {
     validate_request(request)?;
     let public_key = libp2p_identity::PublicKey::try_decode_protobuf(&request.public_key)
         .wrap_err("friend request has an invalid public key")?;
@@ -222,14 +251,20 @@ pub fn verify(request: &FriendRequest, observed_peer: &PeerId) -> color_eyre::Re
         public_key.verify(&signing_bytes(request), &request.signature),
         "friend-request signature is invalid"
     );
-    if let Some(proof) = &request.account_proof {
+    let verified_account = if let Some(proof) = &request.account_proof {
         ensure!(
             request.user_id.as_deref() == Some(proof.user_id.as_str()),
             "friend-request account hint does not match its proof"
         );
         verify_account_proof_for_peer(&request.sender_peer_id, proof)?;
-    }
-    Ok(())
+        Some(proof.user_id.as_str())
+    } else {
+        None
+    };
+    Ok(VerifiedFriendRequest {
+        request,
+        verified_account,
+    })
 }
 
 fn my_display_label() -> color_eyre::Result<String> {
@@ -530,20 +565,29 @@ pub fn take_incoming(request_id: &str, responder: &str) -> Option<FriendRequest>
 ///
 /// The consent question is part of this canonical string so neither frontend
 /// rebuilds it from a display label (which could disagree with the Rust label
-/// or be missing on one transport).
+/// or be missing on one transport). Taking [`VerifiedFriendRequest`] makes an
+/// unchecked proof impossible to present as a verified account.
 #[must_use]
-pub fn incoming_notice(request: &FriendRequest) -> String {
+pub fn incoming_notice(verified: &VerifiedFriendRequest<'_>) -> String {
+    let request = verified.request();
     let label = request
         .display_label
         .as_deref()
         .unwrap_or(request.sender_peer_id.as_str());
     let suffix = crate::fmt::peer_id_suffix(&request.sender_peer_id);
-    let details = request.user_id.as_deref().map_or_else(
-        || format!("Friend request from {label} ({suffix})"),
-        |user_id| {
-            format!(
-                "Friend request from {label} ({suffix}) \u{2014} claimed account {user_id} (unverified)"
+    let details = verified.verified_account().map_or_else(
+        || {
+            request.user_id.as_deref().map_or_else(
+                || format!("Friend request from {label} ({suffix})"),
+                |user_id| {
+                    format!(
+                        "Friend request from {label} ({suffix}) \u{2014} claimed account {user_id} (unverified)"
+                    )
+                },
             )
+        },
+        |user_id| {
+            format!("Friend request from {label} ({suffix}) \u{2014} verified account {user_id}")
         },
     );
     format!("{details}\n\nAdd {label} to your contacts?")
@@ -634,13 +678,14 @@ pub async fn queue_decision_async(
 
 /// The frontend event emitted when a signed invite arrives.
 #[must_use]
-pub fn incoming_event(request: &FriendRequest) -> SwarmEvent {
+pub fn incoming_event(verified: &VerifiedFriendRequest<'_>) -> SwarmEvent {
+    let request = verified.request();
     SwarmEvent::FriendRequestIncoming {
         request_id: request.request_id.clone(),
         peer_id: request.sender_peer_id.clone(),
         display_label: request.display_label.clone(),
         user_id: request.user_id.clone(),
-        notice: incoming_notice(request),
+        notice: incoming_notice(verified),
     }
 }
 

@@ -147,6 +147,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_gate_const_regression.md](2026-11-29_gate_const_regression.md) | Restored the non-const `seed_broadcast_unread` signature after a gate-cleanup regression | 2026-11-29 |
 | [2026-11-29_public_dht_account_proof.md](2026-11-29_public_dht_account_proof.md) | Public-DHT friend requests resolve account IDs with self-contained signed device proofs (phase 4) | 2026-11-29 |
 | [2026-11-29_rust_owned_friend_request_consent.md](2026-11-29_rust_owned_friend_request_consent.md) | One Rust notice carries the friend-request consent question; Flutter renders it verbatim | 2026-11-29 |
+| [2026-11-29_verified_friend_request_notice.md](2026-11-29_verified_friend_request_notice.md) | A verified account proof is labelled verified in Rust's canonical friend-request notice | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |

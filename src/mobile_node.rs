@@ -1511,7 +1511,7 @@ pub struct SwarmEventJson {
     pub msg_id: Option<String>,
     /// Id of a signed friend request / lookup result, when applicable.
     pub request_id: Option<String>,
-    /// Unverified account hint on a friend-request event (display only).
+    /// Account hint on a friend-request event; the Rust notice carries the trust label.
     pub user_id: Option<String>,
     /// Immutable reply snapshot on a live chat event (US-006).
     pub reply_to: Option<crate::ReplyRef>,
@@ -1682,9 +1682,9 @@ fn peer_lookup_event_json(ev: SwarmEvent) -> SwarmEventJson {
     }
 }
 
-/// Signed friend-request events. The unverified account hint rides along for
-/// display only, and the decision's `content` is the canonical `accept` /
-/// `decline` token Flutter uses to refresh its roster.
+/// Signed friend-request events. The account hint rides along for display while
+/// Rust's notice carries the trust label, and the decision's `content` is the
+/// canonical `accept` / `decline` token Flutter uses to refresh its roster.
 fn friend_request_event_json(ev: SwarmEvent) -> SwarmEventJson {
     match ev {
         SwarmEvent::FriendRequestIncoming {

@@ -394,7 +394,7 @@ pub enum SwarmEvent {
         peer_id: String,
         /// Inviter's signed display label.
         display_label: Option<String>,
-        /// Unverified account hint; display only until phase 4.
+        /// Account hint; the notice marks it verified only when a signed proof checks out.
         user_id: Option<String>,
         /// Rust-rendered prompt notice, shown verbatim by frontends.
         notice: String,
