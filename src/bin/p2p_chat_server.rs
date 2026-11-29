@@ -7,7 +7,8 @@
 //!
 //! ```text
 //! p2p_chat_server [--bind <ip>] [--port <u16>] [--user <name>] \
-//!                 [--password <secret>] [--assets <dir>] [--db <sqlite path>]
+//!                 [--password <secret>] [--assets <dir>] [--db <sqlite path>] \
+//!                 [--public-dht | --no-public-dht]
 //! ```
 //!
 //! Defaults to loopback-only with no credentials (the TUI's trust model).

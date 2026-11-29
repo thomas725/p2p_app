@@ -640,7 +640,7 @@ pub fn build_behaviour(
             // Use the IPFS identify protocol name so public bootstrap nodes can
             // exchange addresses with us; our own nodes still identify fine.
             "/ipfs/id/1.0.0".to_string(),
-            &key,
+            key,
         ));
 
     #[cfg(feature = "relay")]

@@ -1,5 +1,6 @@
 //! TUI binary — ratatui-based terminal interface and headless fallback entry point.
 
+use std::io::IsTerminal;
 use std::sync::Arc;
 
 use p2p_app::logging::{init_logging, p2plog_info};
@@ -149,6 +150,53 @@ impl WebOptions {
     }
 }
 
+/// Whether the pre-start consent prompt is still owed. An operator override or
+/// a non-interactive stdin answers it without blocking a scripted launch.
+fn should_prompt_public_dht(
+    choice: p2p_app::settings::PublicDhtChoice,
+    env_override: Option<bool>,
+    interactive: bool,
+) -> bool {
+    interactive && choice == p2p_app::settings::PublicDhtChoice::Unset && env_override.is_none()
+}
+
+/// Show the first-run public-DHT prompt before the swarm is built.
+///
+/// The answer is persisted through the canonical setting, so both frontends and
+/// the next node start see the same choice.
+fn maybe_prompt_public_dht() -> color_eyre::Result<()> {
+    if !should_prompt_public_dht(
+        p2p_app::settings::public_dht_choice(),
+        p2p_app::settings::public_dht_env_override(),
+        std::io::stdin().is_terminal(),
+    ) {
+        return Ok(());
+    }
+    eprint!(
+        "\nPublic peer discovery lets friends find you by Peer ID through public\n\
+         IPFS bootstrap nodes. It connects to those nodes and shares your reachable\n\
+         addresses. You can keep the app local to your LAN instead.\n\n\
+         Enable public discovery / Keep local only [enable/local]: "
+    );
+    let mut answer = String::new();
+    if std::io::stdin().read_line(&mut answer)? == 0 {
+        eprintln!("\nNo answer; keeping the app local for now.");
+        return Ok(());
+    }
+    let enabled = match answer.trim().to_ascii_lowercase().as_str() {
+        "y" | "yes" | "e" | "enable" | "enabled" => true,
+        "n" | "no" | "l" | "local" => false,
+        other => {
+            return Err(color_eyre::eyre::eyre!(
+                "unrecognised public discovery answer: {other}"
+            ));
+        }
+    };
+    p2p_app::settings::set_public_dht_enabled(enabled)
+        .map_err(|error| color_eyre::eyre::eyre!("public discovery choice not saved: {error}"))?;
+    Ok(())
+}
+
 #[tokio::main]
 async fn main() -> color_eyre::Result<()> {
     run_tui().await
@@ -174,9 +222,9 @@ pub async fn run_tui() -> color_eyre::Result<()> {
     }
 
     // Public DHT (IPFS) opt-in flags. --public-dht enables joining the
-    // public IPFS Kademlia DHT for peer discovery; --no-public-dht forces
-    // LAN-only mode. Defaults to off (LAN-only) unless P2P_PUBLIC_DHT or
-    // P2P_BOOTSTRAP is set.
+    // public IPFS Kademlia DHT for peer discovery; --no-public-dht overrides a
+    // persisted enabled choice. Defaults to off (LAN-only) unless the persisted
+    // choice, P2P_PUBLIC_DHT, or P2P_BOOTSTRAP opts in.
     for arg in std::env::args().skip(1) {
         match arg.as_str() {
             "--public-dht" => unsafe { std::env::set_var("P2P_PUBLIC_DHT", "1") },
@@ -187,6 +235,11 @@ pub async fn run_tui() -> color_eyre::Result<()> {
 
     // Initialize database once at startup (logs database path and peer ID)
     let _db = p2p_app::init_database()?;
+
+    // Ask once, before the swarm is built, whether public discovery may be
+    // used. A CLI/environment override has already decided this, and a
+    // non-interactive stdin leaves the safe local-only default in place.
+    maybe_prompt_public_dht()?;
 
     // Start the shared mobile_node backend (single node) so the TUI and any
     // web frontend share one swarm. (Option A step 2.)
@@ -287,5 +340,45 @@ mod web_options_tests {
     #[test]
     fn unknown_args_are_ignored() {
         assert_eq!(parse(&["--public-dht", "key-probe"]), WebOptions::default());
+    }
+}
+
+#[cfg(test)]
+mod public_dht_prompt_tests {
+    use super::should_prompt_public_dht;
+    use p2p_app::settings::PublicDhtChoice;
+
+    #[test]
+    fn prompt_is_owed_only_once_on_an_interactive_fresh_install() {
+        assert!(should_prompt_public_dht(PublicDhtChoice::Unset, None, true));
+        assert!(!should_prompt_public_dht(
+            PublicDhtChoice::Unset,
+            None,
+            false
+        ));
+        assert!(!should_prompt_public_dht(
+            PublicDhtChoice::Enabled,
+            None,
+            true
+        ));
+        assert!(!should_prompt_public_dht(
+            PublicDhtChoice::Disabled,
+            None,
+            true
+        ));
+    }
+
+    #[test]
+    fn an_environment_override_answers_the_prompt() {
+        assert!(!should_prompt_public_dht(
+            PublicDhtChoice::Unset,
+            Some(true),
+            true
+        ));
+        assert!(!should_prompt_public_dht(
+            PublicDhtChoice::Unset,
+            Some(false),
+            true
+        ));
     }
 }

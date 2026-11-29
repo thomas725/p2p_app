@@ -478,6 +478,13 @@ fn test_bootstrap_addrs_honor_persisted_public_dht_choice_and_lan_only() {
         let public = bootstrap_addrs();
         assert_eq!(public.len(), 4, "all public bootstrap peers are returned");
 
+        unsafe { std::env::set_var("P2P_PUBLIC_DHT", "0") };
+        assert!(
+            bootstrap_addrs().is_empty(),
+            "a falsey env override disables the persisted choice"
+        );
+        unsafe { std::env::remove_var("P2P_PUBLIC_DHT") };
+
         crate::settings::set_lan_only(true).expect("enable LAN-only");
         assert!(
             bootstrap_addrs().is_empty(),

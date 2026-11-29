@@ -85,7 +85,7 @@ The new persisted choice is a tri-state in `app_settings`, following the
 existing `lan_only` accessor pattern in [`settings.rs`](../src/settings.rs):
 `unset`, `enabled`, `disabled`. A second setting,
 `public_dht_addresses`, holds a validated list of IP strings to publish. An
-empty list means **any available** address — the default — so a mobile user can
+empty list means **any available** address — the default — so the user can
 either accept Rust's full external/listen selection or limit it to chosen
 interfaces/addresses. The same choice is exposed in the TUI Info tab and the
 web/Flutter Settings screens; it is never a mobile-only toggle. Relay circuit

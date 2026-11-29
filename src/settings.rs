@@ -103,6 +103,16 @@ impl PublicDhtChoice {
     pub const fn is_enabled(self) -> bool {
         matches!(self, Self::Enabled)
     }
+
+    /// Stable frontend label: `unset`, `enabled`, or `disabled`.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Unset => "unset",
+            Self::Enabled => "enabled",
+            Self::Disabled => "disabled",
+        }
+    }
 }
 
 /// Read the persisted public-DHT choice.
@@ -123,6 +133,22 @@ pub fn public_dht_choice() -> PublicDhtChoice {
 #[must_use]
 pub fn public_dht_enabled() -> bool {
     public_dht_choice().is_enabled()
+}
+
+/// Explicit `P2P_PUBLIC_DHT` override, including the opt-out values.
+///
+/// A falsey value disables public bootstrap even when the persisted choice is
+/// enabled; an absent or unrecognised value leaves the persisted choice in
+/// control. The frontends use this to skip the first-run prompt when an
+/// operator already decided on the command line or in the environment.
+#[must_use]
+pub fn public_dht_env_override() -> Option<bool> {
+    let value = std::env::var("P2P_PUBLIC_DHT").ok()?;
+    match value.trim().to_ascii_lowercase().as_str() {
+        "1" | "true" | "yes" | "on" => Some(true),
+        "0" | "false" | "no" | "off" => Some(false),
+        _ => None,
+    }
 }
 
 /// Persist the public-DHT discovery choice.
@@ -160,7 +186,7 @@ pub fn public_dht_addresses() -> Vec<String> {
 /// Returns a human-readable error if an entry is not an IP address or the
 /// database write fails.
 pub fn set_public_dht_addresses(addresses: Vec<String>) -> Result<(), String> {
-    let canonical = canonical_ip_list(addresses.clone())
+    let canonical = canonical_ip_list(addresses)
         .ok_or_else(|| "public DHT addresses must be valid IP addresses".to_owned())?;
     let raw = serde_json::to_string(&canonical).map_err(|e| e.to_string())?;
     set(KEY_PUBLIC_DHT_ADDRESSES, &raw)

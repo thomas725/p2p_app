@@ -91,6 +91,28 @@ fn public_dht_choice_is_an_upsert_and_unknown_values_are_unset() {
 
 #[test]
 #[serial]
+fn public_dht_env_override_is_tristate_and_case_insensitive() {
+    unsafe { std::env::remove_var("P2P_PUBLIC_DHT") };
+    assert_eq!(public_dht_env_override(), None);
+
+    for truthy in ["1", "true", "YES", "on"] {
+        unsafe { std::env::set_var("P2P_PUBLIC_DHT", truthy) };
+        assert_eq!(public_dht_env_override(), Some(true));
+    }
+    for falsey in ["0", "false", "NO", "off"] {
+        unsafe { std::env::set_var("P2P_PUBLIC_DHT", falsey) };
+        assert_eq!(public_dht_env_override(), Some(false));
+    }
+
+    unsafe {
+        std::env::set_var("P2P_PUBLIC_DHT", "maybe");
+        assert_eq!(public_dht_env_override(), None);
+        std::env::remove_var("P2P_PUBLIC_DHT");
+    }
+}
+
+#[test]
+#[serial]
 fn public_dht_addresses_default_to_any_and_roundtrip_canonically() {
     with_test_db(|| {
         assert!(
@@ -111,7 +133,7 @@ fn public_dht_addresses_default_to_any_and_roundtrip_canonically() {
         );
 
         set_public_dht_addresses(Vec::new()).expect("clear the allow-list");
-        assert!(public_dht_addresses().is_empty());
+        assert_eq!(public_dht_addresses(), Vec::<String>::new());
     });
 }
 

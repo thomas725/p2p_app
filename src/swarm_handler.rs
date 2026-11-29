@@ -2494,9 +2494,10 @@ const PUBLIC_BOOTSTRAP_PEERS: &str = concat!(
 /// 2. The persisted `network_peers` list of kind `bootstrap`, editable from
 ///    Settings in both frontends.
 /// 3. The public IPFS bootstrap nodes, only when public discovery is opted in
-///    — either `P2P_PUBLIC_DHT=1` or the persisted first-run/Settings choice.
-///    A default install stays LAN-only (mDNS) and generates no global DHT
-///    traffic.
+///    — either `P2P_PUBLIC_DHT` or the persisted first-run/Settings choice.
+///    A falsey `P2P_PUBLIC_DHT` overrides the persisted choice; an absent value
+///    leaves it in control. A default install stays LAN-only (mDNS) and
+///    generates no global DHT traffic.
 #[cfg(feature = "kad")]
 fn bootstrap_addrs() -> Vec<libp2p::Multiaddr> {
     // LAN-only mode (US-051): no internet bootstrap, regardless of env or
@@ -2511,9 +2512,9 @@ fn bootstrap_addrs() -> Vec<libp2p::Multiaddr> {
     if !stored.is_empty() {
         return stored;
     }
-    let env_enabled = std::env::var("P2P_PUBLIC_DHT")
-        .is_ok_and(|v| matches!(v.as_str(), "1" | "true" | "yes" | "on"));
-    if env_enabled || crate::settings::public_dht_enabled() {
+    let public_enabled = crate::settings::public_dht_env_override()
+        .unwrap_or_else(crate::settings::public_dht_enabled);
+    if public_enabled {
         return parse_bootstrap_addrs(PUBLIC_BOOTSTRAP_PEERS);
     }
     Vec::new()
