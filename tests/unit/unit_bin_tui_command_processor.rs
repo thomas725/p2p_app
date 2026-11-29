@@ -763,6 +763,10 @@ fn test_handle_incoming_empty_content_with_nickname_returns_early() {
             state.received_nicknames.get("peer-2"),
             Some(&"Nickname".to_string())
         );
+        assert_eq!(
+            p2p_app::get_peer_received_nickname("peer-2").unwrap(),
+            Some("Nickname".to_string())
+        );
     });
     p2p_app::db::reset_db_url();
 }
@@ -796,6 +800,10 @@ fn test_handle_incoming_sets_received_nickname() {
         assert_eq!(
             state.received_nicknames.get("peer-3"),
             Some(&"Alice".to_string())
+        );
+        assert_eq!(
+            p2p_app::get_peer_received_nickname("peer-3").unwrap(),
+            Some("Alice".to_string())
         );
         // Message should still be added
         assert_eq!(state.messages.len(), 1);

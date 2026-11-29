@@ -311,6 +311,29 @@ fn accept_contact_updates_received_nickname() {
 #[cfg(feature = "test-utils")]
 #[test]
 #[serial(db)]
+fn accept_contact_ignores_invalid_display_label() {
+    with_test_db(|| {
+        let sender = Keypair::generate_ed25519();
+        let peer = PeerId::from_public_key(&sender.public()).to_string();
+
+        accept_contact(&peer, Some("bad name!"), None).expect("invalid label ignored");
+        assert_eq!(
+            crate::get_peer_received_nickname(&peer).expect("nickname"),
+            None
+        );
+
+        accept_contact(&peer, Some("Alice"), None).expect("valid label");
+        accept_contact(&peer, Some(""), None).expect("empty label ignored");
+        assert_eq!(
+            crate::get_peer_received_nickname(&peer).expect("nickname"),
+            Some("Alice".to_string())
+        );
+    });
+}
+
+#[cfg(feature = "test-utils")]
+#[test]
+#[serial(db)]
 fn declined_invite_leaves_no_contact() {
     with_test_db(|| {
         let sender = Keypair::generate_ed25519();
