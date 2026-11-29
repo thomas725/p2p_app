@@ -629,11 +629,11 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     );
   }
 
-  /// Native-only folder controls. The picker is injected so the widget never
+  /// Native-only file controls. The pickers are injected so the widget never
   /// talks to a platform channel; clearing and snapshotting use the root Rust
   /// already canonicalised, never a Dart-derived path.
   Widget _folderSection() {
-    return _section('Local folder', [
+    return _section('Local files', [
       Wrap(
         spacing: 8,
         runSpacing: 8,
