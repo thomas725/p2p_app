@@ -88,9 +88,7 @@ void main() {
     expect(completions, 1);
   });
 
-  testWidgets('readvertise passes only the share and peer ids', (
-    tester,
-  ) async {
+  testWidgets('readvertise passes only the share and peer ids', (tester) async {
     final calls = <List<String>>[];
     await tester.pumpWidget(
       networkApp(
@@ -143,6 +141,51 @@ void main() {
     expect(calls, [
       ['share-a', 'peer-3'],
     ]);
+  });
+
+  testWidgets('a preferred peer survives list changes and reconnection', (
+    tester,
+  ) async {
+    final calls = <List<String>>[];
+    var peerIds = ['peer-1', 'peer-2'];
+    late StateSetter rebuild;
+    await tester.pumpWidget(
+      StatefulBuilder(
+        builder: (context, setState) {
+          rebuild = setState;
+          return networkApp(
+            peerIds: peerIds,
+            onRequestManifest: (shareId, peerId) async {
+              calls.add([shareId, peerId]);
+            },
+            onReadvertise: (_, _) async {},
+          );
+        },
+      ),
+    );
+    await tester.pump();
+    await selectPeer(tester, 'peer-2');
+
+    // A reorder that still contains our choice must not discard it.
+    rebuild(() => peerIds = ['peer-2', 'peer-3']);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('share-network-refresh')));
+    await tester.pumpAndSettle();
+    expect(calls.last, ['share-a', 'peer-2']);
+
+    // Losing the peer falls back to the first connected peer ...
+    rebuild(() => peerIds = ['peer-3']);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('share-network-refresh')));
+    await tester.pumpAndSettle();
+    expect(calls.last, ['share-a', 'peer-3']);
+
+    // ... and reconnecting restores the explicit preference.
+    rebuild(() => peerIds = ['peer-3', 'peer-2']);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('share-network-refresh')));
+    await tester.pumpAndSettle();
+    expect(calls.last, ['share-a', 'peer-2']);
   });
 
   testWidgets('network failures show an inline error', (tester) async {

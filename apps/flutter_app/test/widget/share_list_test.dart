@@ -13,6 +13,8 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/screens/share_list.dart';
+import 'package:p2p_app_flutter/src/util/share_peers.dart'
+    show connectedShareActionPeerIds, effectiveSharePeer;
 
 MobileShare makeShare(
   String id, {
@@ -88,6 +90,59 @@ void main() {
       expect(connectedShareActionPeerIds(const <String>[]), isEmpty);
     },
   );
+
+  test('a peer preference is used only while it is connected', () {
+    expect(effectiveSharePeer(const ['peer-a', 'peer-b'], 'peer-b'), 'peer-b');
+    // A disconnected preference falls back to the canonical first peer, and
+    // coming back online restores the user's choice without re-selecting it.
+    expect(effectiveSharePeer(const ['peer-a'], 'peer-b'), 'peer-a');
+    expect(effectiveSharePeer(const ['peer-a', 'peer-b'], 'peer-b'), 'peer-b');
+    expect(effectiveSharePeer(const [], 'peer-b'), isNull);
+    expect(effectiveSharePeer(const ['peer-a', 'peer-b'], null), 'peer-a');
+  });
+
+  testWidgets('detail follows the live share row and Last event notice', (
+    tester,
+  ) async {
+    final rows = ValueNotifier<List<MobileShare>>([
+      makeShare('share-a', name: 'Docs', kind: 'private', revision: 1),
+    ]);
+    final notice = ValueNotifier<String?>(null);
+    addTearDown(rows.dispose);
+    addTearDown(notice.dispose);
+    var manifestLoads = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: rows.value.first,
+          shareRows: rows,
+          notice: notice,
+          loadManifest: (_) async {
+            manifestLoads++;
+            return null;
+          },
+          loadGrants: (_) async => const [],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('share-detail-last-event')), findsNothing);
+    expect(manifestLoads, 1);
+
+    rows.value = [
+      makeShare('share-a', name: 'Docs', kind: 'private', revision: 3),
+    ];
+    notice.value = 'Docs manifest updated by peer-1 (share-a, rev 3)';
+    await tester.pumpAndSettle();
+
+    expect(find.text('3'), findsOneWidget);
+    expect(find.byKey(const Key('share-detail-last-event')), findsOneWidget);
+    expect(
+      find.text('Docs manifest updated by peer-1 (share-a, rev 3)'),
+      findsOneWidget,
+    );
+    expect(manifestLoads, 2);
+  });
 
   testWidgets('Rust-built share notice renders verbatim as Last event', (
     tester,

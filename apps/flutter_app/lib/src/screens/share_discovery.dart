@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareOffer;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
+import 'package:p2p_app_flutter/src/util/share_peers.dart'
+    show effectiveSharePeer;
 
 /// One advertised share together with the connection peer that sent it. Peer
 /// identity matters: the same share id from two peers is two separate offers,
@@ -58,26 +60,9 @@ class ShareDiscoverySection extends StatefulWidget {
 }
 
 class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
-  String? _peerId;
+  String? _preferredPeerId;
   bool _busy = false;
   String? _error;
-
-  @override
-  void initState() {
-    super.initState();
-    _peerId = _firstPeer();
-  }
-
-  @override
-  void didUpdateWidget(covariant ShareDiscoverySection oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (_peerId == null || !widget.peerIds.contains(_peerId)) {
-      final peerId = _firstPeer();
-      if (peerId != _peerId) setState(() => _peerId = peerId);
-    }
-  }
-
-  String? _firstPeer() => widget.peerIds.isEmpty ? null : widget.peerIds.first;
 
   Future<void> _perform(String label, Future<void> Function() action) async {
     if (_busy) return;
@@ -96,7 +81,7 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
   }
 
   Future<void> _discover() async {
-    final peerId = _peerId;
+    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
     if (peerId == null) return;
     await _perform('Discovery', () => widget.onDiscover(peerId));
   }
@@ -107,6 +92,7 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -126,20 +112,20 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
                 else ...[
                   DropdownButtonFormField<String>(
                     key: const Key('share-discovery-peer'),
-                    initialValue: _peerId,
+                    initialValue: peerId,
                     decoration: const InputDecoration(
                       labelText: 'Connected peer',
                       hintText: 'peer-…',
                     ),
                     items: [
-                      for (final peerId in widget.peerIds)
-                        DropdownMenuItem(value: peerId, child: Text(peerId)),
+                      for (final id in widget.peerIds)
+                        DropdownMenuItem(value: id, child: Text(id)),
                     ],
                     onChanged: _busy
                         ? null
-                        : (peerId) {
-                            if (peerId != null) {
-                              setState(() => _peerId = peerId);
+                        : (value) {
+                            if (value != null) {
+                              setState(() => _preferredPeerId = value);
                             }
                           },
                   ),

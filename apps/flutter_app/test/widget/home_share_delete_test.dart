@@ -8,12 +8,84 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' show MobilePeerStatus;
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show SwarmEventJson;
 import 'package:p2p_app_flutter/src/screens/home.dart';
 
 import '../helpers/fake_node_api.dart';
 
 void main() {
-  testWidgets('confirmed share delete uses NodeApi and refreshes the open list', (
+  testWidgets(
+    'confirmed share delete uses NodeApi and refreshes the open list',
+    (tester) async {
+      tester.view.physicalSize = const Size(1000, 4000);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final previousApi = nodeApi;
+      addTearDown(() => nodeApi = previousApi);
+
+      var shares = [
+        MobileShare(
+          shareId: 'share-a',
+          ownerUserId: 'user-owner',
+          name: 'Docs',
+          kind: 'private',
+          publicWrite: false,
+          localRoot: null,
+          revision: 1,
+        ),
+      ];
+      final fake = FakeNodeApi(isRemoteTransport: true)
+        ..mobilePeerStatus = const MobilePeerStatus(
+          databaseUrl: ':memory:',
+          localPeerId: 'me',
+        )
+        ..networkSizeLabelOverride = ((_) async => 'Small')
+        ..listSharesOverride = (() => List.unmodifiable(shares))
+        ..loadShareManifestOverride = ((_) async => null)
+        ..listShareGrantsOverride = ((_) async => const [])
+        ..deleteShareOverride = (id) async {
+          shares = [];
+        };
+      nodeApi = fake;
+
+      await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+      await tester.pump();
+      await tester.pump();
+
+      await tester.tap(find.byIcon(Icons.settings));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('settings-shares')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('share-row-share-a')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('share-row-share-a')));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('share-detail-delete')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('share-delete-submit')));
+      await tester.pumpAndSettle();
+
+      expect(
+        fake.calls
+            .where((call) => call.method == 'deleteShare')
+            .map((call) => call.argument),
+        ['share-a'],
+      );
+      expect(find.byKey(const Key('share-row-share-a')), findsNothing);
+      expect(
+        find.text(
+          'No shares yet. Create one here, or wait for a peer share to be '
+          'accepted.',
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('an open share detail picker follows live connections', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1000, 4000);
@@ -23,8 +95,7 @@ void main() {
 
     final previousApi = nodeApi;
     addTearDown(() => nodeApi = previousApi);
-
-    var shares = [
+    final shares = [
       MobileShare(
         shareId: 'share-a',
         ownerUserId: 'user-owner',
@@ -35,21 +106,23 @@ void main() {
         revision: 1,
       ),
     ];
-    final fake = FakeNodeApi(isRemoteTransport: true)
+    nodeApi = FakeNodeApi(isRemoteTransport: true)
       ..mobilePeerStatus = const MobilePeerStatus(
         databaseUrl: ':memory:',
         localPeerId: 'me',
       )
       ..networkSizeLabelOverride = ((_) async => 'Small')
-      ..listSharesOverride = (() => List.unmodifiable(shares))
+      ..listSharesOverride = (() => shares)
       ..loadShareManifestOverride = ((_) async => null)
-      ..listShareGrantsOverride = ((_) async => const [])
-      ..deleteShareOverride = (id) async {
-        shares = [];
-      };
-    nodeApi = fake;
+      ..listShareGrantsOverride = ((_) async => const []);
 
     await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    for (final peer in const ['peer-1', 'peer-2']) {
+      deliverPeerEvent(tester, peer, 'peer_connected');
+    }
     await tester.pump();
     await tester.pump();
 
@@ -57,29 +130,33 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('settings-shares')));
     await tester.pumpAndSettle();
-
-    expect(find.byKey(const Key('share-row-share-a')), findsOneWidget);
     await tester.tap(find.byKey(const Key('share-row-share-a')));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byKey(const Key('share-detail-delete')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('share-delete-submit')));
-    await tester.pumpAndSettle();
+    List<String> pickerPeers() => tester
+        .widget<DropdownButton<String>>(
+          find.descendant(
+            of: find.byKey(const Key('share-network-peer')),
+            matching: find.byType(DropdownButton<String>),
+          ),
+        )
+        .items!
+        .map((item) => item.value!)
+        .toList();
+    expect(pickerPeers(), ['peer-1', 'peer-2']);
 
-    expect(
-      fake.calls
-          .where((call) => call.method == 'deleteShare')
-          .map((call) => call.argument),
-      ['share-a'],
-    );
-    expect(find.byKey(const Key('share-row-share-a')), findsNothing);
-    expect(
-      find.text(
-        'No shares yet. Create one here, or wait for a peer share to be '
-        'accepted.',
-      ),
-      findsOneWidget,
-    );
+    deliverPeerEvent(tester, 'peer-1', 'peer_disconnected');
+    await tester.pump();
+    await tester.pump();
+
+    expect(pickerPeers(), ['peer-2']);
   });
+}
+
+/// Deliver a connection event through the active FakeNodeApi event pump. The
+/// helper keeps the test body about the Home wiring, not the DTO boilerplate.
+void deliverPeerEvent(WidgetTester tester, String peerId, String eventType) {
+  (nodeApi as FakeNodeApi).deliverEvent(
+    SwarmEventJson(eventType: eventType, peerId: peerId, encrypted: false),
+  );
 }

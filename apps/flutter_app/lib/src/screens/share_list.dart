@@ -12,17 +12,6 @@ import 'package:p2p_app_flutter/src/screens/share_publish.dart';
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride;
 
-/// Peer IDs offered by share network/publish pickers.
-///
-/// Home tracks connected peers in arrival order; the TUI sorts the same set by
-/// peer ID (`connected::sorted_connected_peer_ids`). Sorting here keeps both
-/// frontends deterministic and prevents a known-but-disconnected peer from
-/// being offered for an action that requires a live connection.
-List<String> connectedShareActionPeerIds(Iterable<String> connectedPeerIds) {
-  final ids = connectedPeerIds.toSet().toList()..sort();
-  return ids;
-}
-
 /// List of this install's file shares. An empty private share can be created
 /// here; binding a local folder and native folder snapshots stay on native
 /// installs (see `docs/backlog.md`). Both transports can inspect shares,
@@ -255,6 +244,8 @@ class ShareDetailScreen extends StatefulWidget {
     this.onBindShare,
     this.onSnapshotShare,
     this.pickDirectory,
+    this.shareRows,
+    this.notice,
     this.peerIds = const [],
     this.onRequestManifest,
     this.onReadvertise,
@@ -305,6 +296,12 @@ class ShareDetailScreen extends StatefulWidget {
   /// callback so widget tests can drive the flow without a platform channel.
   final PickDirectoryOverride? pickDirectory;
 
+  /// Optional live canonical row and Rust-built event notice from Home. A
+  /// detail route can stay open while a manifest arrives from a peer; following
+  /// the row keeps the revision/grants in step without rebuilding the route.
+  final ValueListenable<List<MobileShare>>? shareRows;
+  final ValueListenable<String?>? notice;
+
   /// Optional network seams. Both are needed for [ShareNetworkSection] to
   /// appear; Home supplies the currently connected peer IDs alongside them.
   final List<String> peerIds;
@@ -345,12 +342,55 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   void initState() {
     super.initState();
     _share = widget.share;
+    widget.shareRows?.addListener(_onShareRowsChanged);
+    widget.notice?.addListener(_onNoticeChanged);
     unawaited(_reload());
   }
 
-  Future<void> _reload() async {
+  @override
+  void didUpdateWidget(covariant ShareDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.shareRows != widget.shareRows) {
+      oldWidget.shareRows?.removeListener(_onShareRowsChanged);
+      widget.shareRows?.addListener(_onShareRowsChanged);
+    }
+    if (oldWidget.notice != widget.notice) {
+      oldWidget.notice?.removeListener(_onNoticeChanged);
+      widget.notice?.addListener(_onNoticeChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.shareRows?.removeListener(_onShareRowsChanged);
+    widget.notice?.removeListener(_onNoticeChanged);
+    super.dispose();
+  }
+
+  /// Follow Home's canonical row while this route is open. A peer can deliver a
+  /// new manifest at any time; the revision on the row is the authority for
+  /// what the manifest/grants loaders will return, so re-read them on change.
+  void _onShareRowsChanged() {
+    final next = widget.shareRows?.value
+        .where((row) => row.shareId == _share.shareId)
+        .firstOrNull;
+    if (next == null || next == _share) return;
+    setState(() => _share = next);
+    unawaited(_reload(showLoading: false));
+  }
+
+  void _onNoticeChanged() {
+    if (mounted) setState(() {});
+  }
+
+  String? get _notice {
+    final notice = widget.notice?.value;
+    return notice == null || notice.isEmpty ? null : notice;
+  }
+
+  Future<void> _reload({bool showLoading = true}) async {
     setState(() {
-      _loading = true;
+      if (showLoading) _loading = true;
       _error = null;
       _actionError = null;
     });
@@ -507,6 +547,11 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
                     'Local root',
                     _share.localRoot ?? 'Not bound on this device',
                   ),
+                  if (_notice != null)
+                    KeyedSubtree(
+                      key: const Key('share-detail-last-event'),
+                      child: _row('Last event', _notice!),
+                    ),
                 ]),
                 if (widget.onBindShare != null &&
                     widget.onSnapshotShare != null)

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/chat_message_ext.dart';
@@ -29,7 +30,7 @@ import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/peer_info.dart';
 import 'package:p2p_app_flutter/src/screens/share_discovery.dart';
 import 'package:p2p_app_flutter/src/screens/share_list.dart'
-    show ShareListScreen, ShareDetailScreen, connectedShareActionPeerIds;
+    show ShareDetailScreen, ShareListScreen;
 import 'package:p2p_app_flutter/src/screens/settings.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/blocklist.dart';
@@ -40,6 +41,8 @@ import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show pickDirectoryOverride;
+import 'package:p2p_app_flutter/src/util/share_peers.dart'
+    show connectedShareActionPeerIds;
 
 /// Prompt whether to bind an incoming device into this account. Shown when a
 /// peer's `device_binding_intro` arrives; accepting mints a signed claim that
@@ -130,6 +133,12 @@ class _HomeScreenState extends State<HomeScreen> {
     const [],
   );
 
+  /// The canonical connected-peer set for share actions, broadcast to any open
+  /// network/publish/discovery picker. A notifier lets a picker follow a peer
+  /// disconnecting while its route stays open, instead of acting on a stale id
+  /// captured when the route was pushed.
+  final ValueNotifier<List<String>> _sharePeerIds = ValueNotifier(const []);
+
   int _connectedCount = 0;
   final List<String> _connectedPeerIds = [];
   final List<String> _listenAddresses = [];
@@ -197,6 +206,10 @@ class _HomeScreenState extends State<HomeScreen> {
       listenAddresses: List<String>.from(_listenAddresses),
       lastConnection: _lastConnection,
     );
+    final sharePeerIds = connectedShareActionPeerIds(_connectedPeerIds);
+    if (!listEquals(_sharePeerIds.value, sharePeerIds)) {
+      _sharePeerIds.value = sharePeerIds;
+    }
   }
 
   void _syncStatus() {
@@ -268,6 +281,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _statusNotifier.dispose();
     _networkNotifier.dispose();
     _discoveredShares.dispose();
+    _sharePeerIds.dispose();
     _shareRows.dispose();
     _shareNotice.dispose();
     super.dispose();
@@ -1347,13 +1361,16 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ShareDiscoveryScreen(
-          peerIds: connectedShareActionPeerIds(_connectedPeerIds),
-          offers: _discoveredShares,
-          onDiscover: _discoverPeerShares,
-          onAccept: _acceptDiscoveredShare,
-          onNavigate: _navigateToTab,
-          currentTab: 4,
+        builder: (_) => ValueListenableBuilder<List<String>>(
+          valueListenable: _sharePeerIds,
+          builder: (context, peerIds, _) => ShareDiscoveryScreen(
+            peerIds: peerIds,
+            offers: _discoveredShares,
+            onDiscover: _discoverPeerShares,
+            onAccept: _acceptDiscoveredShare,
+            onNavigate: _navigateToTab,
+            currentTab: 4,
+          ),
         ),
       ),
     );
@@ -1382,48 +1399,53 @@ class _HomeScreenState extends State<HomeScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => ShareDetailScreen(
-          share: share,
-          loadManifest: nodeApi.loadShareManifest,
-          loadGrants: nodeApi.listShareGrants,
-          ownUserId: _ownUserId,
-          onSetVisibility: (shareId, kind, publicWrite) =>
-              nodeApi.setShareVisibility(
-                shareId: shareId,
-                kind: kind,
-                publicWrite: publicWrite,
-              ),
-          onSetGrant: (shareId, userId, mode) => nodeApi.setShareGrant(
-            shareId: shareId,
-            userId: userId,
-            mode: mode,
-          ),
-          onRemoveGrant: (shareId, userId) =>
-              nodeApi.removeShareGrant(shareId: shareId, userId: userId),
-          onDeleteShare: _deleteShare,
-          onBindShare: nativeFolders ? _bindShare : null,
-          onSnapshotShare: nativeFolders ? _snapshotShare : null,
-          pickDirectory: nativeFolders ? pickDirectoryOverride : null,
-          peerIds: connectedShareActionPeerIds(_connectedPeerIds),
-          onRequestManifest: (shareId, peerId) =>
-              nodeApi.requestShareManifest(peerId: peerId, shareId: shareId),
-          onReadvertise: (shareId, peerId) =>
-              nodeApi.readvertiseShare(shareId: shareId, peerId: peerId),
-          onReviseManifest: (shareId, removedPaths) =>
-              nodeApi.reviseShareManifestForDeletion(
-                params: ReviseShareManifestForDeletionParams(
+        builder: (_) => ValueListenableBuilder<List<String>>(
+          valueListenable: _sharePeerIds,
+          builder: (context, peerIds, _) => ShareDetailScreen(
+            share: share,
+            shareRows: _shareRows,
+            notice: _shareNotice,
+            loadManifest: nodeApi.loadShareManifest,
+            loadGrants: nodeApi.listShareGrants,
+            ownUserId: _ownUserId,
+            onSetVisibility: (shareId, kind, publicWrite) =>
+                nodeApi.setShareVisibility(
                   shareId: shareId,
-                  removedPaths: removedPaths,
+                  kind: kind,
+                  publicWrite: publicWrite,
                 ),
-              ),
-          onPublish: (peerId, baseRevision, manifest) =>
-              nodeApi.publishShareSnapshot(
-                peerId: peerId,
-                baseRevision: shareRevisionToPlatformInt64(baseRevision),
-                manifest: manifest,
-              ),
-          onNavigate: _navigateToTab,
-          currentTab: 4,
+            onSetGrant: (shareId, userId, mode) => nodeApi.setShareGrant(
+              shareId: shareId,
+              userId: userId,
+              mode: mode,
+            ),
+            onRemoveGrant: (shareId, userId) =>
+                nodeApi.removeShareGrant(shareId: shareId, userId: userId),
+            onDeleteShare: _deleteShare,
+            onBindShare: nativeFolders ? _bindShare : null,
+            onSnapshotShare: nativeFolders ? _snapshotShare : null,
+            pickDirectory: nativeFolders ? pickDirectoryOverride : null,
+            peerIds: peerIds,
+            onRequestManifest: (shareId, peerId) =>
+                nodeApi.requestShareManifest(peerId: peerId, shareId: shareId),
+            onReadvertise: (shareId, peerId) =>
+                nodeApi.readvertiseShare(shareId: shareId, peerId: peerId),
+            onReviseManifest: (shareId, removedPaths) =>
+                nodeApi.reviseShareManifestForDeletion(
+                  params: ReviseShareManifestForDeletionParams(
+                    shareId: shareId,
+                    removedPaths: removedPaths,
+                  ),
+                ),
+            onPublish: (peerId, baseRevision, manifest) =>
+                nodeApi.publishShareSnapshot(
+                  peerId: peerId,
+                  baseRevision: shareRevisionToPlatformInt64(baseRevision),
+                  manifest: manifest,
+                ),
+            onNavigate: _navigateToTab,
+            currentTab: 4,
+          ),
         ),
       ),
     ).then((_) {

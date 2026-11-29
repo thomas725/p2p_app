@@ -9,18 +9,18 @@
 | Total Rust Chars      | 1,713,355 |
 | Avg Lines/Rust File   |       587 |
 | Avg Chars/Rust File   |    22,544 |
-| Total Dart Files      |        64 |
-| Total Dart Lines      |    27,837 |
-| Total Dart Chars      |   902,538 |
-| Avg Lines/Dart File   |       434 |
-| Avg Chars/Dart File   |    14,102 |
+| Total Dart Files      |        65 |
+| Total Dart Lines      |    27,892 |
+| Total Dart Chars      |   905,898 |
+| Avg Lines/Dart File   |       429 |
+| Avg Chars/Dart File   |    13,936 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,060 |
 | Total Kotlin Chars    |    39,580 |
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 145 files, 73,522 lines, 2,655,473 characters
+**Grand Total:** 146 files, 73,577 lines, 2,658,833 characters
 
 ## Rust Source Files
 
@@ -218,7 +218,7 @@
 | lib          | dm_chat.dart                     |    12 | 28350 |   787 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 14374 |   410 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |    17 |  7931 |   235 |        - |       - | Group list screen                |
-| lib          | home.dart                        |     9 | 55155 |  1583 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                        |    10 | 56207 |  1605 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    13 | 14465 |   409 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7843 |   242 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
@@ -226,10 +226,10 @@
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |    11 | 17646 |   518 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    16 | 51340 |  1474 |        - |       - | Settings screen                  |
-| lib          | share_discovery.dart             |    15 |  8797 |   256 |        - |       - | Dart source file                 |
-| lib          | share_list.dart                  |    17 | 35348 |  1062 |        - |       - | Dart source file                 |
-| lib          | share_network.dart               |    12 |  4947 |   151 |        - |       - | Dart source file                 |
-| lib          | share_publish.dart               |    14 | 10152 |   299 |        - |       - | Dart source file                 |
+| lib          | share_discovery.dart             |    15 |  8544 |   242 |        - |       - | Dart source file                 |
+| lib          | share_list.dart                  |    17 | 36919 |  1107 |        - |       - | Dart source file                 |
+| lib          | share_network.dart               |    13 |  4750 |   139 |        - |       - | Dart source file                 |
+| lib          | share_publish.dart               |    14 | 10136 |   289 |        - |       - | Dart source file                 |
 | lib          | attachments.dart                 |     4 |  3656 |    92 |        - |       - | File picker & opener seams       |
 | lib          | blocklist.dart                   |     2 |   755 |    19 |        - |       - | Dart source file                 |
 | lib          | call_audio.dart                  |     4 |  4139 |   104 |        - |       - | Dart source file                 |
@@ -249,11 +249,12 @@
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
 | lib          | reply.dart                       |     3 |  2238 |    44 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart               |     0 |   678 |    16 |        - |       - | Dart source file                 |
+| lib          | share_peers.dart                 |     1 |  1203 |    24 |        - |       - | Dart source file                 |
 | lib          | theme.dart                       |     2 |  1821 |    49 |        - |       - | Dart source file                 |
 | lib          | ui_utils.dart                    |     2 |   902 |    21 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 64 files, 27,837 lines, 902,538 characters
+**Total:** 65 files, 27,892 lines, 905,898 characters
 
 ## Dart Test Files
 
@@ -276,7 +277,7 @@
 | widget  | group_list_test.dart             |   233 |  7128 |     5 | Group list widget tests               |
 | widget  | home_contact_nickname_test.dart  |   101 |  3475 |     5 | Dart test file                        |
 | widget  | home_last_connection_test.dart   |   108 |  3735 |     5 | Dart test file                        |
-| widget  | home_share_delete_test.dart      |    85 |  2842 |     5 | Dart test file                        |
+| widget  | home_share_delete_test.dart      |   162 |  5503 |     6 | Dart test file                        |
 | widget  | home_share_folder_test.dart      |   121 |  4466 |     7 | Dart test file                        |
 | widget  | location_share_test.dart         |   188 |  5999 |     4 | Dart test file                        |
 | widget  | location_track_test.dart         |   149 |  4523 |     4 | Dart test file                        |
@@ -286,12 +287,12 @@
 | widget  | settings_network_peers_test.dart |   130 |  4021 |     3 | Dart test file                        |
 | widget  | settings_test.dart               |   654 | 20172 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart        |   216 |  6847 |     4 | Dart test file                        |
-| widget  | share_list_test.dart             |  1044 | 31833 |     9 | Dart test file                        |
-| widget  | share_network_test.dart          |   168 |  4841 |     7 | Dart test file                        |
+| widget  | share_list_test.dart             |  1099 | 33875 |     9 | Dart test file                        |
+| widget  | share_network_test.dart          |   211 |  6387 |     7 | Dart test file                        |
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 31 test files, 11,915 lines, 373,241 characters
+**Total:** 31 test files, 12,090 lines, 379,490 characters
 
 ## Kotlin Source Files
 

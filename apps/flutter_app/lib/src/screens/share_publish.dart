@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
+import 'package:p2p_app_flutter/src/util/share_peers.dart'
+    show effectiveSharePeer;
 
 /// Publish a revision back to the peer that owns a share.
 ///
@@ -58,36 +60,23 @@ class SharePublishSection extends StatefulWidget {
 
 class _SharePublishSectionState extends State<SharePublishSection> {
   final Set<String> _removed = <String>{};
-  String? _peerId;
+  String? _preferredPeerId;
   bool _busy = false;
   String? _error;
   String? _status;
 
   @override
-  void initState() {
-    super.initState();
-    _peerId = _firstPeer();
-  }
-
-  @override
   void didUpdateWidget(covariant SharePublishSection oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final manifestChanged = oldWidget.manifest != widget.manifest;
-    final nextPeer = _peerId == null || !widget.peerIds.contains(_peerId)
-        ? _firstPeer()
-        : _peerId;
-    if (manifestChanged || nextPeer != _peerId) {
+    // A refreshed manifest is a new snapshot: its paths belong to a different
+    // revision, so previous deletions must not leak into the next submission.
+    if (oldWidget.manifest != widget.manifest) {
       setState(() {
-        if (manifestChanged) {
-          _removed.clear();
-          _error = null;
-        }
-        _peerId = nextPeer;
+        _removed.clear();
+        _error = null;
       });
     }
   }
-
-  String? _firstPeer() => widget.peerIds.isEmpty ? null : widget.peerIds.first;
 
   /// Editing a manifest whose cached revision is not the share row's revision
   /// would ask the owner to accept a write based on a snapshot we no longer
@@ -135,7 +124,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
 
   Future<void> _publish() async {
     final base = widget.manifest;
-    final peerId = _peerId;
+    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
     if (base == null || peerId == null || _busy || !_matchesShare(base)) {
       return;
     }
@@ -156,7 +145,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   /// base from Rust's stored manifest and never builds one itself.
   Future<void> _publishSnapshot() async {
     final base = widget.manifest;
-    final peerId = _peerId;
+    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
     if (base == null || peerId == null || _busy || !_matchesShare(base)) {
       return;
     }
@@ -179,6 +168,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     final cs = Theme.of(context).colorScheme;
     final manifest = widget.manifest;
     final usable = manifest != null && _matchesShare(manifest);
+    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
 
     return Card(
       child: Padding(
@@ -215,20 +205,20 @@ class _SharePublishSectionState extends State<SharePublishSection> {
               else
                 DropdownButtonFormField<String>(
                   key: const Key('share-publish-peer'),
-                  initialValue: _peerId,
+                  initialValue: peerId,
                   decoration: const InputDecoration(
                     labelText: 'Owner peer',
                     hintText: 'peer-…',
                   ),
                   items: [
-                    for (final peerId in widget.peerIds)
-                      DropdownMenuItem(value: peerId, child: Text(peerId)),
+                    for (final id in widget.peerIds)
+                      DropdownMenuItem(value: id, child: Text(id)),
                   ],
                   onChanged: _busy
                       ? null
-                      : (peerId) {
-                          if (peerId != null) {
-                            setState(() => _peerId = peerId);
+                      : (value) {
+                          if (value != null) {
+                            setState(() => _preferredPeerId = value);
                           }
                         },
                 ),

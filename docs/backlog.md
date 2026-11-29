@@ -375,6 +375,11 @@ Shipped after the core:
   delete cannot misapply Rust's canonical chips; the custom-reaction dialog owns
   its controller and ignores repeat submits. Record:
   [`archive/2026-11-29_flutter_reaction_lifecycle.md`](archive/2026-11-29_flutter_reaction_lifecycle.md).
+- Flutter share detail/discovery routes follow Home's live connected peers and
+  canonical share rows: pickers keep only a preference resolved against the
+  current set, and the open detail view tracks revision changes and Rust's
+  `Last event` notice. Record:
+  [`archive/2026-11-29_flutter_share_live_state.md`](archive/2026-11-29_flutter_share_live_state.md).
 
 Still open (UI/integration, not protocol work):
 
