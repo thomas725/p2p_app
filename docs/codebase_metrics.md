@@ -9,18 +9,18 @@
 | Total Rust Chars      | 1,803,935 |
 | Avg Lines/Rust File   |       610 |
 | Avg Chars/Rust File   |    23,427 |
-| Total Dart Files      |        65 |
-| Total Dart Lines      |    28,884 |
-| Total Dart Chars      |   942,641 |
-| Avg Lines/Dart File   |       444 |
-| Avg Chars/Dart File   |    14,502 |
+| Total Dart Files      |        66 |
+| Total Dart Lines      |    28,894 |
+| Total Dart Chars      |   942,967 |
+| Avg Lines/Dart File   |       437 |
+| Avg Chars/Dart File   |    14,287 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 147 files, 76,942 lines, 2,786,332 characters
+**Grand Total:** 148 files, 76,952 lines, 2,786,658 characters
 
 ## Rust Source Files
 
@@ -121,7 +121,7 @@
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   519 | 16470 |     5 | messages module tests                 |
 | tests  | network.rs                         |    49 |  1638 |     1 | network module tests                  |
-| tests  | nickname.rs                        |   425 | 13737 |     4 | nickname module tests                 |
+| tests  | nickname.rs                        |   437 | 14200 |     4 | nickname module tests                 |
 | tests  | p2p_integration.rs                 |  1099 | 39671 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9240 |     4 | peers module tests                    |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
@@ -185,7 +185,7 @@
 | unit   | unit_types.rs                      |   442 | 13565 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1312 | 45572 |     9 | Test file                             |
 
-**Total:** 74 test files, 42,078 lines, 1,436,119 characters
+**Total:** 74 test files, 42,090 lines, 1,436,582 characters
 
 ## Dart Source Files
 
@@ -229,8 +229,9 @@
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |    11 | 20794 |   600 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    18 | 55583 |  1583 |        - |       - | Settings screen                  |
+| lib          | share_detail.dart                |    17 | 28769 |   859 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    15 |  8544 |   242 |        - |       - | Dart source file                 |
-| lib          | share_list.dart                  |    17 | 39271 |  1170 |        - |       - | Dart source file                 |
+| lib          | share_list.dart                  |    12 | 10828 |   321 |        - |       - | Dart source file                 |
 | lib          | share_network.dart               |    13 |  4750 |   139 |        - |       - | Dart source file                 |
 | lib          | share_publish.dart               |    14 | 10136 |   289 |        - |       - | Dart source file                 |
 | lib          | attachments.dart                 |     4 |  3656 |    92 |        - |       - | File picker & opener seams       |
@@ -257,7 +258,7 @@
 | lib          | ui_utils.dart                    |     2 |   902 |    21 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 65 files, 28,884 lines, 942,641 characters
+**Total:** 66 files, 28,894 lines, 942,967 characters
 
 ## Dart Test Files
 
