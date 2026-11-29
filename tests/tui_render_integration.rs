@@ -1031,11 +1031,7 @@ mod render_tests {
     fn test_settings_visual_lines_wrapped_peer_rows_keep_their_target() {
         with_settings_db(|| {
             let peer_id = "peer-wrap-target";
-            p2p_app::set_peer_local_nickname(
-                peer_id,
-                "aVeryLongLocalNicknameThatWillDefinitelyWrapAcrossSeveralRows",
-            )
-            .unwrap();
+            p2p_app::set_peer_local_nickname(peer_id, "long-local-nickname1").unwrap();
             let mut state = TuiRenderState::new();
             state.connected_peer_ids.insert(peer_id.to_string());
             state.peer_count = 1;

@@ -639,11 +639,7 @@ fn test_settings_click_on_wrapped_peer_row_opens_peer_info() {
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let (_dir, mut state) = settings_click_state();
     let peer_id = "peer-wrap-target";
-    p2p_app::set_peer_local_nickname(
-        peer_id,
-        "aVeryLongLocalNicknameThatWillDefinitelyWrapAcrossSeveralRows",
-    )
-    .unwrap();
+    p2p_app::set_peer_local_nickname(peer_id, "long-local-nickname1").unwrap();
     state.connected.on_peer_connected(peer_id.to_string());
     state.terminal_width = 30;
 
