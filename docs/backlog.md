@@ -391,6 +391,10 @@ Shipped after the core:
   or DM, including nickname-less envelopes, and sequence-guards concurrent
   loads so a stale snapshot cannot overwrite a newer one. Record:
   [`archive/2026-11-29_flutter_home_roster_refresh.md`](archive/2026-11-29_flutter_home_roster_refresh.md).
+- Location sharing stops in-flight work on dispose: no sensor/network/timer work
+  resumes after teardown, a continued session owes one final marker, and
+  adapter close plus `onFinished` happen exactly once. Record:
+  [`archive/2026-11-29_flutter_location_session_teardown.md`](archive/2026-11-29_flutter_location_session_teardown.md).
 
 Still open (UI/integration, not protocol work):
 

@@ -99,6 +99,19 @@ class LocationSessionController {
   bool _active = false;
   bool _busy = false;
   bool _closed = false;
+
+  /// Set by [dispose]. An in-flight start/tick checks it after every await so
+  /// teardown cannot be undone by work that was already pending.
+  bool _disposed = false;
+
+  /// Coalesces every teardown path. Adapter close and [onFinished] run once,
+  /// even when dispose races an in-flight start, tick or final sample.
+  Future<void>? _finishFuture;
+  bool _finished = false;
+
+  /// Claimed as soon as a final marker starts, including a one-shot's initial
+  /// send, so a dispose racing it cannot add a second final.
+  bool _finalSent = false;
   bool _once = false;
   String _mode = 'once';
   int? _durationSecs;
@@ -126,17 +139,20 @@ class LocationSessionController {
   Future<void> startContinued() => _start(once: false);
 
   Future<void> _start({required bool once}) async {
-    if (_active || _busy) return;
+    if (_active || _busy || _disposed || _finished || _finishFuture != null) {
+      return;
+    }
     _busy = true;
     try {
       final granted = await adapter.requestPermission();
+      // Permission may outlive the screen. Nothing may activate afterwards.
+      if (await _handleDisposal()) return;
       if (!granted) {
         _report(
           locationDeviceUnavailableReason(adapter) ??
               'Location permission was denied on this device.',
         );
-        await _closeAdapter();
-        onFinished?.call();
+        await _finish();
         return;
       }
       _once = once;
@@ -146,12 +162,15 @@ class LocationSessionController {
       _active = true;
       _startedAt = _now();
       await _sendFreshSample(isFinal: once);
+      // A final sample already in flight is allowed to finish; every other
+      // pending operation is abandoned here.
+      if (await _handleDisposal()) return;
       if (once) {
         // A one-off share has no timer, but it still owns the device sensor.
-        _active = false;
-        await _closeAdapter();
-        onFinished?.call();
-      } else if (_active) {
+        await _finish();
+        return;
+      }
+      if (_active && !_finished && _finishFuture == null) {
         _timer = Timer.periodic(_tickInterval, (_) => unawaited(tick()));
       }
     } finally {
@@ -162,7 +181,9 @@ class LocationSessionController {
   /// One timer beat: ask Rust whether the session is still active and whether a
   /// sensor query / network send is due, then act on those answers only.
   Future<void> tick() async {
-    if (!_active || _busy || _once) return;
+    if (!_active || _busy || _once || _disposed || _finishFuture != null) {
+      return;
+    }
     _busy = true;
     try {
       final now = _now();
@@ -174,9 +195,10 @@ class LocationSessionController {
         durationSecs: _durationSecs,
         now: now,
       );
+      if (await _handleDisposal()) return;
       if (!active) {
         // Expiry is Rust's decision; the final sample closes the session.
-        await _finalize();
+        await _finish(sendFinal: true);
         return;
       }
       final queryDue = await api.locationQueryDue(
@@ -184,6 +206,7 @@ class LocationSessionController {
         now: now,
         intervalSecs: config.sensorIntervalSecs,
       );
+      if (await _handleDisposal()) return;
       // Check the low-power gate and touch the sensor at most once per tick.
       // A stationary device keeps sending its last fix, but never re-queries
       // the GPS sensor just because a network send is also due.
@@ -191,7 +214,9 @@ class LocationSessionController {
       if (queryDue) {
         queried = true;
         if (await _sensorQueryAllowed()) {
+          if (await _handleDisposal()) return;
           final sample = await adapter.sample();
+          if (await _handleDisposal()) return;
           if (sample != null) {
             _cachedSample = sample;
             _lastQueryAt = now;
@@ -205,12 +230,14 @@ class LocationSessionController {
         now: now,
         intervalSecs: config.sendIntervalSecs,
       );
+      if (await _handleDisposal()) return;
       if (!sendDue) return;
       if (_cachedSample != null) {
         // Sending the cached fix is not a sensor query; `_lastQueryAt` stays
         // untouched so Rust's sensor cadence still governs the next fix.
         await _sendCachedSample(isFinal: false, now: now);
       } else if (!queried && await _sensorQueryAllowed()) {
+        if (await _handleDisposal()) return;
         await _sendFreshSample(isFinal: false);
       }
     } finally {
@@ -221,24 +248,43 @@ class LocationSessionController {
   /// Stop an active session: one final canonical sample, then adapter/timer
   /// cleanup. Safe to call more than once.
   Future<void> stop() async {
-    if (!_active || _busy) return;
-    await _finalize();
+    if (!_active || _busy || _disposed || _finishFuture != null) return;
+    await _finish(sendFinal: true);
   }
 
   /// Tear down without awaiting (used from `dispose`). An active session still
-  /// emits its final sample so recipients are not left waiting for a close.
+  /// emits its final sample so recipients are not left waiting for a close;
+  /// a start or tick already in flight is never allowed to revive it.
   void dispose() {
+    _disposed = true;
     _timer?.cancel();
     _timer = null;
-    if (_active && !_busy) unawaited(_finalize());
+    if (_finished || _finishFuture != null) return;
+    unawaited(_finish(sendFinal: _active));
   }
 
-  Future<void> _finalize() async {
-    if (!_active) return;
+  /// Shared checkpoint after every asynchronous step. Returns true when this
+  /// operation was superseded by teardown and must stop immediately.
+  Future<bool> _handleDisposal() async {
+    if (!_disposed) return false;
+    await _finish(sendFinal: _active);
+    return true;
+  }
+
+  Future<void> _finish({bool sendFinal = false}) {
+    final pending = _finishFuture;
+    if (pending != null) return pending;
+    final started = _finishOnce(sendFinal);
+    _finishFuture = started;
+    return started;
+  }
+
+  Future<void> _finishOnce(bool sendFinal) async {
     _active = false;
     _timer?.cancel();
     _timer = null;
     try {
+      if (!sendFinal || _finalSent) return;
       if (_cachedSample != null) {
         // The final marker rides the last known fix. Re-querying a stationary
         // device just to repeat its coordinates would waste sensor power.
@@ -246,9 +292,14 @@ class LocationSessionController {
       } else if (await _sensorQueryAllowed()) {
         await _sendFreshSample(isFinal: true);
       }
+    } catch (e) {
+      debugPrint('Failed to finalize location session: $e');
     } finally {
       await _closeAdapter();
-      onFinished?.call();
+      if (!_finished) {
+        _finished = true;
+        onFinished?.call();
+      }
     }
   }
 
@@ -265,13 +316,17 @@ class LocationSessionController {
 
   Future<void> _sendFreshSample({required bool isFinal}) async {
     final sample = await adapter.sample();
+    // A non-final fix must not cross a teardown boundary; the final marker
+    // owns the only send still allowed after `dispose`.
+    if (_disposed && !isFinal) return;
     if (sample == null) {
       _report(_noFixReason());
       return;
     }
     _cachedSample = sample;
-    _lastQueryAt = _now();
-    await _sendCachedSample(isFinal: isFinal, now: _lastQueryAt ?? _now());
+    final now = _now();
+    _lastQueryAt = now;
+    await _sendCachedSample(isFinal: isFinal, now: now);
   }
 
   Future<void> _sendCachedSample({
@@ -279,8 +334,9 @@ class LocationSessionController {
     required double now,
   }) async {
     final sample = _cachedSample;
-    if (sample == null) return;
+    if (sample == null || (_disposed && !isFinal)) return;
     final sequence = ++_sequence;
+    if (isFinal) _finalSent = true;
     try {
       final body = await api.buildLocationMessage(
         input: LocationShareInput(
@@ -297,11 +353,13 @@ class LocationSessionController {
           isFinal: isFinal,
         ),
       );
+      if (_disposed && !isFinal) return;
       await api.sendLocationToDevices(
         selectedPeerIds: config.selectedPeerIds,
         allDevices: config.allDevices,
         body: body,
       );
+      if (_disposed && !isFinal) return;
       // Only a real sensor read advances the query cadence; re-sending a
       // cached fix must not postpone the next GPS query.
       _lastSentAt = now;
@@ -314,7 +372,9 @@ class LocationSessionController {
   String _noFixReason() =>
       locationDeviceUnavailableReason(adapter) ?? 'No location fix available.';
 
-  void _report(String message) => onError(message);
+  void _report(String message) {
+    if (!_disposed) onError(message);
+  }
 
   Future<void> _closeAdapter() async {
     if (_closed) return;

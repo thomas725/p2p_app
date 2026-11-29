@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       587 |
 | Avg Chars/Rust File   |    22,548 |
 | Total Dart Files      |        65 |
-| Total Dart Lines      |    27,914 |
-| Total Dart Chars      |   907,261 |
-| Avg Lines/Dart File   |       429 |
-| Avg Chars/Dart File   |    13,957 |
+| Total Dart Lines      |    27,974 |
+| Total Dart Chars      |   909,669 |
+| Avg Lines/Dart File   |       430 |
+| Avg Chars/Dart File   |    13,994 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,060 |
 | Total Kotlin Chars    |    39,580 |
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 146 files, 73,605 lines, 2,660,518 characters
+**Grand Total:** 146 files, 73,665 lines, 2,662,926 characters
 
 ## Rust Source Files
 
@@ -243,7 +243,7 @@
 | lib          | location_device_io.dart          |     5 |  4064 |   119 |        - |       - | Dart source file                 |
 | lib          | location_device_web.dart         |     6 |  6872 |   208 |        - |       - | Dart source file                 |
 | lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
-| lib          | location_session.dart            |     7 | 10517 |   328 |        - |       - | Dart source file                 |
+| lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
 | lib          | notifications.dart               |     3 |  5804 |   162 |        - |       - | Dart source file                 |
 | lib          | notifications_platform.dart      |     0 |   931 |    18 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
@@ -254,7 +254,7 @@
 | lib          | ui_utils.dart                    |     2 |   902 |    21 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 65 files, 27,914 lines, 907,261 characters
+**Total:** 65 files, 27,974 lines, 909,669 characters
 
 ## Dart Test Files
 
@@ -267,7 +267,7 @@
 | unit    | call_audio_android_test.dart     |   167 |  5393 |     5 | Dart test file                        |
 | unit    | call_audio_test.dart             |    93 |  3466 |     5 | Dart test file                        |
 | unit    | http_node_api_test.dart          |  1072 | 35148 |    10 | Web transport wire-contract tests     |
-| unit    | location_session_test.dart       |   329 | 10019 |     6 | Dart test file                        |
+| unit    | location_session_test.dart       |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart               |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notifications_test.dart          |   120 |  4374 |     3 | Dart test file                        |
 | widget  | attachment_chip_test.dart        |    91 |  2630 |     7 | Attachment chip widget tests          |
@@ -293,7 +293,7 @@
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 32 test files, 12,454 lines, 390,011 characters
+**Total:** 32 test files, 12,613 lines, 394,973 characters
 
 ## Kotlin Source Files
 

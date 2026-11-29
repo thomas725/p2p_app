@@ -3,6 +3,8 @@
 // motion gating, cached samples and cadence delegation) without GPS, FFI or a
 // browser.
 
+import 'dart:async' show Completer;
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/rust/location.dart' show LocationShareInput;
@@ -22,6 +24,7 @@ class _ControllerAdapter extends LocationAdapter
     this.reason,
     this.moving = true,
     this.motionThrows = false,
+    this.permissionGate,
     List<LocationSample?>? samples,
   }) : _samples = samples ?? const [_fix];
 
@@ -29,6 +32,7 @@ class _ControllerAdapter extends LocationAdapter
   final String? reason;
   final bool moving;
   final bool motionThrows;
+  final Completer<bool>? permissionGate;
   final List<LocationSample?> _samples;
 
   int permissionRequests = 0;
@@ -42,6 +46,8 @@ class _ControllerAdapter extends LocationAdapter
   @override
   Future<bool> requestPermission() async {
     permissionRequests++;
+    final gate = permissionGate;
+    if (gate != null) return gate.future;
     return grantPermission;
   }
 
@@ -97,6 +103,12 @@ _api({bool active = true, bool queryDue = true, bool sendDue = true}) {
   api.locationSendDueOverride = (lastSentAt, now, intervalSecs) async =>
       sendDue;
   return (api: api, built: built, sent: sent);
+}
+
+Future<void> _waitFor(bool Function() ready) async {
+  for (var attempt = 0; attempt < 100 && !ready(); attempt++) {
+    await Future<void>.delayed(Duration.zero);
+  }
 }
 
 void main() {
@@ -325,5 +337,152 @@ void main() {
 
     expect(errors.single, contains('invalid coordinates'));
     expect(harness.sent, isEmpty);
+  });
+
+  test(
+    'dispose during permission prevents activation and closes once',
+    () async {
+      final gate = Completer<bool>();
+      final harness = _api();
+      final adapter = _ControllerAdapter(permissionGate: gate);
+      final errors = <String>[];
+      var finished = 0;
+      final controller = LocationSessionController(
+        api: harness.api,
+        adapter: adapter,
+        config: _config(),
+        onError: errors.add,
+        onFinished: () => finished++,
+        nowSeconds: () => 100,
+        sessionId: 'disposed-permission',
+      );
+
+      final start = controller.startContinued();
+      expect(adapter.permissionRequests, 1);
+      controller.dispose();
+      controller.dispose();
+      expect(controller.active, isFalse);
+
+      gate.complete(true);
+      await start;
+
+      expect(adapter.sampleRequests, 0);
+      expect(adapter.motionChecks, 0);
+      expect(harness.built, isEmpty);
+      expect(harness.sent, isEmpty);
+      expect(errors, isEmpty);
+      expect(adapter.closes, 1);
+      expect(finished, 1);
+    },
+  );
+
+  test('dispose during a one-shot final send does not duplicate it', () async {
+    final harness = _api();
+    final gate = Completer<String>();
+    var builds = 0;
+    harness.api.buildLocationMessageOverride = (input) {
+      harness.built.add(input);
+      builds++;
+      return gate.future;
+    };
+    final adapter = _ControllerAdapter();
+    var finished = 0;
+    final controller = LocationSessionController(
+      api: harness.api,
+      adapter: adapter,
+      config: _config(),
+      onError: (_) => fail('unexpected location error'),
+      onFinished: () => finished++,
+      nowSeconds: () => 100,
+      sessionId: 'disposed-final',
+    );
+
+    final start = controller.startOnce();
+    await _waitFor(() => builds == 1);
+    expect(builds, 1);
+    controller.dispose();
+    gate.complete('final-one');
+    await start;
+
+    expect(harness.built, hasLength(1));
+    expect(harness.built.single.isFinal, isTrue);
+    expect(harness.sent.single.body, 'final-one');
+    expect(adapter.sampleRequests, 1);
+    expect(adapter.closes, 1);
+    expect(finished, 1);
+  });
+
+  test(
+    'dispose during a continued tick drops the normal send and keeps one final',
+    () async {
+      final harness = _api();
+      final gate = Completer<String>();
+      var builds = 0;
+      harness.api.buildLocationMessageOverride = (input) {
+        harness.built.add(input);
+        builds++;
+        if (builds == 2) return gate.future;
+        return Future.value('body-${input.sequence}');
+      };
+      final adapter = _ControllerAdapter();
+      var finished = 0;
+      final controller = LocationSessionController(
+        api: harness.api,
+        adapter: adapter,
+        config: _config(),
+        onError: (_) => fail('unexpected location error'),
+        onFinished: () => finished++,
+        nowSeconds: () => 100,
+        tickInterval: const Duration(minutes: 1),
+        sessionId: 'disposed-tick',
+      );
+
+      await controller.startContinued();
+      expect(builds, 1);
+      final tick = controller.tick();
+      await _waitFor(() => builds == 2);
+      expect(builds, 2);
+      controller.dispose();
+      gate.complete('late-normal');
+      await tick;
+      // `dispose` is intentionally fire-and-forget; let its final send finish.
+      await _waitFor(() => finished == 1);
+
+      // The tick's own sensor query happened before disposal; teardown reuses
+      // that cached fix and adds no extra sample.
+      expect(adapter.sampleRequests, 2);
+      expect(harness.built.map((input) => input.isFinal), [false, false, true]);
+      expect(harness.sent.map((call) => call.body), ['body-1', 'body-3']);
+      expect(adapter.closes, 1);
+      expect(finished, 1);
+    },
+  );
+
+  test('stop and repeated dispose finalize exactly once', () async {
+    final harness = _api();
+    final adapter = _ControllerAdapter();
+    var finished = 0;
+    final controller = LocationSessionController(
+      api: harness.api,
+      adapter: adapter,
+      config: _config(),
+      onError: (_) => fail('unexpected location error'),
+      onFinished: () => finished++,
+      nowSeconds: () => 100,
+      tickInterval: const Duration(minutes: 1),
+      sessionId: 'idempotent',
+    );
+
+    await controller.startContinued();
+    await controller.stop();
+    controller.dispose();
+    controller.dispose();
+    await controller.stop();
+
+    expect(harness.built.map((input) => input.isFinal), [false, true]);
+    expect(harness.sent, hasLength(2));
+    expect(adapter.sampleRequests, 1);
+    expect(adapter.closes, 1);
+    expect(finished, 1);
   });
 }
