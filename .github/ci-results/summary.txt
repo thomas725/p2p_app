@@ -7,8 +7,8 @@ clippy     0     PASS
 test       0     PASS
 build      0     PASS
 minimal    0     PASS
-audit      1     FAIL (exit 1)
-doclinks   0     PASS
+audit      0     PASS
+doclinks   1     FAIL (exit 1)
 docs       0     PASS
 overall: FAIL (1/8 checks failed)
 ============================================================
