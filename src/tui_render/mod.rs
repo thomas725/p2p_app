@@ -2,7 +2,6 @@
 
 mod chat;
 mod groups;
-mod log;
 mod peer_info;
 mod peers;
 mod settings;
@@ -10,7 +9,6 @@ mod shares;
 
 pub use chat::{render_chat_content, render_dm_content};
 pub use groups::{render_group_chat_content, render_groups_content};
-pub use log::render_log_content;
 pub use peer_info::render_peer_info_content;
 pub use peers::render_peers_content;
 pub use settings::{
@@ -21,12 +19,12 @@ pub use settings::{
 pub use shares::render_shares_content;
 
 use crate::fmt::short_peer_id;
-use crate::tui_render_state::{TuiRenderState, get_tab_content};
+use crate::tui_render_state::{TuiRenderState, calc_visible_list_items, get_tab_content};
 use crate::tui_tabs::TabContent;
 use ratatui::{
     layout::{Alignment, Constraint, Direction, Layout, Rect},
     style::{Modifier, Style},
-    widgets::{Block, Borders, Clear, Paragraph, Tabs, Wrap},
+    widgets::{Block, Borders, Clear, List, ListItem, Paragraph, Tabs, Wrap},
 };
 
 /// Render the shared "N new — End: jump to latest" overlay at the bottom of a
@@ -128,6 +126,30 @@ pub fn render_tab_content(
         TabContent::Shares => render_shares_content(f, area, state),
         TabContent::PeerInfo(peer_id) => render_peer_info_content(f, area, peer_id, state),
     }
+}
+
+/// Render log content.
+pub fn render_log_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
+    let usable_height = usize::from(area.height.saturating_sub(2));
+
+    let (visible, effective_offset) = calc_visible_list_items(
+        &state.log_messages,
+        state.auto_scroll.log,
+        state.log_scroll_offset,
+        usable_height,
+    );
+
+    let visible_logs: Vec<ListItem> = state
+        .log_messages
+        .iter()
+        .skip(effective_offset)
+        .take(visible)
+        .map(|line| ListItem::new(line.as_str()))
+        .collect();
+
+    let log_list =
+        List::new(visible_logs).block(Block::default().title("Logs").borders(Borders::ALL));
+    f.render_widget(log_list, area);
 }
 
 /// Shared bordered list/paragraph block with the given title.
