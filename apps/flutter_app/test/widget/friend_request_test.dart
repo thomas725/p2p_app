@@ -202,6 +202,41 @@ void main() {
     ]);
   });
 
+  testWidgets(
+    'resolved friend-request dismisses stale dialog without response',
+    (tester) async {
+      final decisions =
+          <({String requestId, String responder, bool accepted})>[];
+      final dismissers = <String, VoidCallback>{};
+      final context = await _pumpDialogHost(tester);
+      final future = promptFriendRequest(
+        context,
+        requestId: 'req-resolved',
+        responder: '12D3KooWAlice',
+        notice: 'Friend request from Alice',
+        respond: (id, responder, accepted) async {
+          decisions.add((
+            requestId: id,
+            responder: responder,
+            accepted: accepted,
+          ));
+        },
+        activeDismissers: dismissers,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('friend-request-dialog')), findsOneWidget);
+      expect(dismissers.containsKey('req-resolved'), isTrue);
+
+      dismissers.remove('req-resolved')?.call();
+      await tester.pumpAndSettle();
+      await future;
+
+      expect(find.byKey(const Key('friend-request-dialog')), findsNothing);
+      expect(decisions, isEmpty);
+    },
+  );
+
   testWidgets('incoming friend-request event answers with the inviter peer id', (
     tester,
   ) async {

@@ -89,6 +89,8 @@ Future<void> promptDeviceBinding(
 ///
 /// Test-only seam: [respond] replaces the FFI-backed `respondFriendRequest`
 /// call so widget tests can exercise the dialog without a loaded Rust library.
+/// [activeDismissers] lets the caller dismiss a stale dialog when Rust resolves
+/// the same request id out of band.
 @visibleForTesting
 Future<bool?> promptFriendRequest(
   BuildContext context, {
@@ -101,27 +103,38 @@ Future<bool?> promptFriendRequest(
     bool accepted,
   )
   respond,
+  Map<String, VoidCallback>? activeDismissers,
 }) async {
+  var registered = false;
   final accepted = await showDialog<bool>(
     context: context,
-    builder: (ctx) => AlertDialog(
-      key: const Key('friend-request-dialog'),
-      title: const Text('Friend request'),
-      content: Text(notice),
-      actions: [
-        TextButton(
-          key: const Key('friend-request-decline'),
-          onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Decline'),
-        ),
-        FilledButton(
-          key: const Key('friend-request-accept'),
-          onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Accept'),
-        ),
-      ],
-    ),
+    builder: (ctx) {
+      if (!registered) {
+        registered = true;
+        activeDismissers?[requestId] = () {
+          if (ctx.mounted) Navigator.of(ctx).pop();
+        };
+      }
+      return AlertDialog(
+        key: const Key('friend-request-dialog'),
+        title: const Text('Friend request'),
+        content: Text(notice),
+        actions: [
+          TextButton(
+            key: const Key('friend-request-decline'),
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Decline'),
+          ),
+          FilledButton(
+            key: const Key('friend-request-accept'),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Accept'),
+          ),
+        ],
+      );
+    },
   );
+  activeDismissers?.remove(requestId);
   if (accepted != null) {
     await respond(requestId, responder, accepted);
   }
@@ -269,6 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Request ids with an open decision dialog; retransmits are idempotent and
   /// must not stack a second prompt on top of the first.
   final Set<String> _activeFriendRequests = {};
+  final Map<String, VoidCallback> _friendRequestDismissers = {};
 
   /// Periodic refresh while the Settings tab is visible.
   Timer? _networkRefreshTimer;
@@ -976,11 +990,20 @@ class _HomeScreenState extends State<HomeScreen> {
               notice:
                   event.notice ?? event.content ?? 'Friend request received',
               respond: _respondFriendRequest,
-            ).whenComplete(() => _activeFriendRequests.remove(event.requestId)),
+              activeDismissers: _friendRequestDismissers,
+            ).whenComplete(() {
+              _activeFriendRequests.remove(event.requestId);
+              _friendRequestDismissers.remove(event.requestId);
+            }),
           );
         }
         break;
       case 'friend_request_resolved':
+        final requestId = event.requestId;
+        if (requestId != null) {
+          _friendRequestDismissers.remove(requestId)?.call();
+          _activeFriendRequests.remove(requestId);
+        }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
