@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
+import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/rust/reactions.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/screens/dm_chat.dart';
@@ -95,12 +96,16 @@ ChatMessage broadcastMessage({
   reactions: const [],
 );
 
-MobilePeerRecord peerRecord() => MobilePeerRecord(
-  peerId: 'peer-abc',
+MobilePeerRecord peerRecord({
+  String peerId = 'peer-abc',
+  String displayName = 'Alice',
+  String? localNickname,
+}) => MobilePeerRecord(
+  peerId: peerId,
   firstSeen: '',
   lastSeen: '',
-  displayName: 'Alice',
-  localNickname: null,
+  displayName: displayName,
+  localNickname: localNickname,
   nickname: null,
 );
 
@@ -129,10 +134,14 @@ void _selectMessage(WidgetTester tester, Type screenType, int index) {
 }
 
 void main() {
-  // Both the event bus and the URL opener are globals; leaving either patched
-  // would leak into the next test (and into the pump of the next screen).
+  // The node transport, event bus and URL opener are globals; leaving any of
+  // them patched would leak into the next test (and into the pump of the next
+  // screen). Start every test from a clean fake transport.
+  final previousNodeApi = nodeApi;
   final previousOpenRemoteUrl = openRemoteUrlOverride;
+  setUp(() => nodeApi = FakeNodeApi());
   tearDown(() {
+    nodeApi = previousNodeApi;
     setEventSink(null);
     openRemoteUrlOverride = previousOpenRemoteUrl;
   });
@@ -2439,6 +2448,97 @@ void main() {
       tester.widget<TextField>(find.byType(TextField)).decoration?.hintText,
       'Message Renamed group...',
     );
+  });
+
+  testWidgets('an open DM follows Home live peer rows', (tester) async {
+    final peerRows = ValueNotifier<List<MobilePeerRecord>>([
+      peerRecord(displayName: 'Old Alice'),
+    ]);
+    addTearDown(peerRows.dispose);
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => [];
+    fake.loadBroadcastMessagesOverride = (_) => [
+      broadcastMessage(
+        id: 21,
+        content: 'public from Alice',
+        peerId: 'peer-abc',
+        msgId: 'bc-live-row',
+      ),
+    ];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DmChatScreen(
+          // The constructor snapshot is deliberately stale: the notifier wins.
+          peer: peerRecord(displayName: 'Stale Alice'),
+          serviceRunning: true,
+          peerRows: peerRows,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Old Alice'), findsOneWidget);
+    expect(find.text('Broadcast from Old Alice'), findsOneWidget);
+
+    peerRows.value = [peerRecord(displayName: 'Renamed Alice')];
+    await tester.pump();
+
+    expect(find.text('Old Alice'), findsNothing);
+    expect(find.text('Renamed Alice'), findsOneWidget);
+    expect(find.text('Broadcast from Renamed Alice'), findsOneWidget);
+  });
+
+  testWidgets('a DM fallback Peer Info resolves live senders', (tester) async {
+    final peerRows = ValueNotifier<List<MobilePeerRecord>>([
+      peerRecord(),
+      peerRecord(peerId: 'sender-1', displayName: 'Live Sender'),
+    ]);
+    addTearDown(peerRows.dispose);
+    final fake = FakeNodeApi()
+      ..loadDmMessagesOverride = (_, _) => [
+        chatMessage(
+          id: 22,
+          content: 'from another device',
+          peerId: 'sender-1',
+          sent: false,
+          senderNickname: 'Stale Sender',
+        ),
+      ];
+    fake.peerQuality = const PeerQuality(
+      peerId: 'sender-1',
+      rttMs: 12,
+      pingSuccesses: 12,
+      pingFailures: 0,
+      pingLoss: 0,
+      rttLabel: '12 ms',
+      lossLabel: '0% (0/12)',
+    );
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: DmChatScreen(
+          peer: peerRecord(),
+          serviceRunning: true,
+          peerRows: peerRows,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    tester
+        .widget<MessageBubble>(find.byType(MessageBubble).first)
+        .onOpenPeerInfo!('sender-1');
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PeerInfoScreen), findsOneWidget);
+    final opened = tester.widget<PeerInfoScreen>(find.byType(PeerInfoScreen));
+    expect(opened.peer.peerId, 'sender-1');
+    expect(opened.peer.displayName, 'Live Sender');
   });
 
   testWidgets('a group reload never counts our own row as unread', (

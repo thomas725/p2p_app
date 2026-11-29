@@ -488,6 +488,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Open DM routes follow live Home peer rows | 2026-11-29 | [`archive/2026-11-29_flutter_dm_live_rows.md`](archive/2026-11-29_flutter_dm_live_rows.md) |
 | Dead peer-sort helpers removed | 2026-11-29 | [`archive/2026-11-29_dead_peer_sort_helpers.md`](archive/2026-11-29_dead_peer_sort_helpers.md) |
 | Flutter publishes cached share snapshots | 2026-11-29 | [`archive/2026-11-29_flutter_share_snapshot_publish.md`](archive/2026-11-29_flutter_share_snapshot_publish.md) |
 | Unused location facade methods removed | 2026-11-28 | [`archive/2026-11-28_dead_location_facade_methods.md`](archive/2026-11-28_dead_location_facade_methods.md) |

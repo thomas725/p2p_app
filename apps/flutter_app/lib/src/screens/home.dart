@@ -1290,6 +1290,8 @@ class _HomeScreenState extends State<HomeScreen> {
           onNavigate: _navigateToTab,
           currentTab: 1,
           onOpenPeerInfo: _openPeerInfoForPeerId,
+          peerRows: _peerRows,
+          contactRows: _contactRows,
         ),
       ),
     );

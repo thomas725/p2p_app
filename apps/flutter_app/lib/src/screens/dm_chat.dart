@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/chat_message_ext.dart';
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/screens/messages.dart';
@@ -40,6 +42,8 @@ class DmChatScreen extends StatefulWidget {
     this.currentTab = 1,
     this.onOpenPeerInfo,
     this.locationAdapterFactory,
+    this.peerRows,
+    this.contactRows,
   });
   final MobilePeerRecord peer;
   final bool serviceRunning;
@@ -55,6 +59,15 @@ class DmChatScreen extends StatefulWidget {
   /// Injectable device adapter seam. Production uses the platform adapter;
   /// widget tests supply a fake so no plugin channel is touched.
   final LocationAdapter Function()? locationAdapterFactory;
+
+  /// Optional live Home roster. The DM partner is keyed by its stable peer id,
+  /// so an open chat shows the current display name after a roster refresh.
+  /// The constructor snapshot remains the fallback for standalone embeds.
+  final ValueListenable<List<MobilePeerRecord>>? peerRows;
+
+  /// Home's live contact rows, forwarded when this screen pushes its own Peer
+  /// Info (standalone embeds with no host callback keep the snapshot fallback).
+  final ValueListenable<List<MobileContactRow>>? contactRows;
 
   @override
   State<DmChatScreen> createState() => _DmChatScreenState();
@@ -123,6 +136,30 @@ class _DmChatScreenState extends State<DmChatScreen>
   String get _peerId => widget.peer.peerId;
   String get _label =>
       _peerId.length >= 16 ? _peerId.substring(0, 16) : _peerId;
+
+  /// Resolve the conversation partner from Home's live roster by stable peer
+  /// id. A refresh while the chat is open updates its header and context pane;
+  /// the constructor snapshot stays the fallback for standalone embeds.
+  MobilePeerRecord get _peer => _resolvePeer(_peerId);
+
+  /// Peer Info and broadcast bubbles can name another sender even though this
+  /// DM is with [_peerId]. Resolve that id from the same live roster; synthesize
+  /// a minimal record only when the sender is not in the roster yet.
+  MobilePeerRecord _resolvePeer(String peerId) {
+    final rows = widget.peerRows?.value;
+    if (rows != null) {
+      for (final row in rows) {
+        if (row.peerId == peerId) return row;
+      }
+    }
+    if (peerId == _peerId) return widget.peer;
+    return MobilePeerRecord(
+      peerId: peerId,
+      firstSeen: '',
+      lastSeen: '',
+      displayName: peerId,
+    );
+  }
 
   // Sink installed while this screen is open; restored on dispose so the view
   // underneath keeps receiving events (e.g. when opened from Peer info).
@@ -569,14 +606,14 @@ class _DmChatScreenState extends State<DmChatScreen>
   }
 
   /// Open this sender's device-scoped track. The DM partner is never resolved
-  /// through a user/contact: [widget.peer.peerId] is the only key Rust needs.
+  /// through a user/contact: the stable peer id is the only key Rust needs.
   void _openLocationTrack() {
     Navigator.push(
       context,
       MaterialPageRoute<void>(
         builder: (_) => LocationTrackScreen(
           peerId: _peerId,
-          deviceLabel: widget.peer.displayName,
+          deviceLabel: _peer.displayName,
         ),
       ),
     );
@@ -596,13 +633,15 @@ class _DmChatScreenState extends State<DmChatScreen>
       context,
       MaterialPageRoute(
         builder: (_) => PeerInfoScreen(
-          peer: widget.peer,
+          peer: _resolvePeer(peerId),
           serviceRunning: widget.serviceRunning,
           onNavigate: widget.onNavigate,
           currentTab: widget.currentTab,
           loadQuality: nodeApi.getPeerQuality,
           loadBlocked: peerIsBlocked,
           toggleBlock: togglePeerBlock,
+          peerRows: widget.peerRows,
+          contactRows: widget.contactRows,
         ),
       ),
     );
@@ -621,7 +660,7 @@ class _DmChatScreenState extends State<DmChatScreen>
           color: cs.secondaryContainer,
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: Text(
-            'Broadcast from ${widget.peer.displayName}',
+            'Broadcast from ${_peer.displayName}',
             key: const Key('dm-broadcast-header'),
             style: TextStyle(
               fontSize: 12,
@@ -648,13 +687,23 @@ class _DmChatScreenState extends State<DmChatScreen>
 
   @override
   Widget build(BuildContext context) {
+    final rows = widget.peerRows;
+    if (rows == null) return _buildScreen(context);
+    return ListenableBuilder(
+      listenable: rows,
+      builder: (context, _) => _buildScreen(context),
+    );
+  }
+
+  Widget _buildScreen(BuildContext context) {
+    final peer = _peer;
     return Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(widget.peer.displayName),
+            Text(peer.displayName),
             if (_peerTyping)
               const Text(
                 'typing…',

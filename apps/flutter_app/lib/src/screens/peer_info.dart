@@ -464,6 +464,8 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
                   onNavigate: widget.onNavigate,
                   currentTab: widget.currentTab,
                   onOpenPeerInfo: widget.onOpenPeerInfo,
+                  peerRows: widget.peerRows,
+                  contactRows: widget.contactRows,
                 ),
               ),
             ),
