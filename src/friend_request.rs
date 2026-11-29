@@ -7,16 +7,19 @@
 //! contact without going through Rust.
 //!
 //! The wire payload is signed by the sender's **install** keypair (the same
-//! Noise identity that produced its `PeerId`), not by the account key. The
-//! account `user_id` is only an unverified hint until phase 4 lands verified
-//! device→account mapping; it is never used to write an account-level contact
-//! row here.
+//! Noise identity that produced its `PeerId`). An optional self-contained
+//! `account_proof` carries the same signed device→account claim shape used by
+//! the device-binding lane, so acceptance can verify a claimed `user_id`
+//! without a pre-existing local binding. A bare `user_id` stays display-only:
+//! only a verified proof (or an already-known local mapping) can authorize an
+//! owner-level contact row.
 
-use crate::behavior::FriendRequest;
+use crate::behavior::{FriendRequest, FriendRequestAccountProof};
 use crate::types::{SwarmCommand, SwarmEvent};
 use color_eyre::eyre::{WrapErr, ensure};
 use libp2p::PeerId;
 use std::collections::HashMap;
+use std::fmt::Write as _;
 use std::sync::{Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 use tokio::sync::mpsc;
@@ -60,14 +63,32 @@ fn lock_pending() -> std::sync::MutexGuard<'static, PendingRequests> {
     pending().lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+fn push_field(bytes: &mut String, field: &str) {
+    bytes.push_str(&field.len().to_string());
+    bytes.push(':');
+    bytes.push_str(field);
+    bytes.push('\n');
+}
+
+fn hex(bytes: &[u8]) -> String {
+    let mut out = String::with_capacity(bytes.len().saturating_mul(2));
+    for byte in bytes {
+        let _ = write!(out, "{byte:02x}");
+    }
+    out
+}
+
 /// Length-prefixed canonical bytes signed over every trust-relevant field.
 ///
 /// The label and account hint are validated before signing/verification, but
 /// length framing keeps the encoding unambiguous even if a future field allows
-/// separators of its own.
+/// separators of its own. The account proof's account key, device key, claim id
+/// and signature are included so an install signature cannot be replayed with a
+/// substituted proof.
 #[must_use]
 pub fn signing_bytes(request: &FriendRequest) -> Vec<u8> {
-    let fields = [
+    let mut bytes = String::from("p2p-chat-friend-request-v1\n");
+    for field in [
         request.kind.as_str(),
         request.request_id.as_str(),
         request.sender_peer_id.as_str(),
@@ -75,13 +96,19 @@ pub fn signing_bytes(request: &FriendRequest) -> Vec<u8> {
         request.display_label.as_deref().unwrap_or(""),
         request.user_id.as_deref().unwrap_or(""),
         request.decision.as_deref().unwrap_or(""),
-    ];
-    let mut bytes = String::from("p2p-chat-friend-request-v1\n");
-    for field in fields {
-        bytes.push_str(&field.len().to_string());
-        bytes.push(':');
-        bytes.push_str(field);
-        bytes.push('\n');
+    ] {
+        push_field(&mut bytes, field);
+    }
+    if let Some(proof) = &request.account_proof {
+        let account_pubkey = hex(&proof.account_pubkey);
+        let device_pubkey = hex(&proof.device_pubkey);
+        let signature = hex(&proof.signature);
+        push_field(&mut bytes, "account-proof-v1");
+        push_field(&mut bytes, &proof.user_id);
+        push_field(&mut bytes, &account_pubkey);
+        push_field(&mut bytes, &device_pubkey);
+        push_field(&mut bytes, &proof.claim_id);
+        push_field(&mut bytes, &signature);
     }
     bytes.into_bytes()
 }
@@ -130,15 +157,55 @@ fn validate_request(request: &FriendRequest) -> color_eyre::Result<()> {
     Ok(())
 }
 
+/// Verify a self-contained account proof against the install it must belong to.
+///
+/// The account key is checked against its derived `user_id`, the device key
+/// against the observed peer, and the canonical device-binding claim signature
+/// against both. No local `users`/`device_bindings` row is consulted, so the
+/// proof cannot depend on a prior local verification seam.
+fn verify_account_proof_for_peer(
+    peer_id: &str,
+    proof: &FriendRequestAccountProof,
+) -> color_eyre::Result<()> {
+    ensure!(
+        !proof.user_id.is_empty()
+            && proof.user_id.len() <= 128
+            && proof.user_id.parse::<PeerId>().is_ok(),
+        "friend-request proof has an invalid account id"
+    );
+    ensure!(
+        !proof.claim_id.is_empty() && proof.claim_id.len() <= 128,
+        "friend-request proof has an invalid claim id"
+    );
+    let device_key = libp2p_identity::PublicKey::try_decode_protobuf(&proof.device_pubkey)
+        .wrap_err("friend-request proof has an invalid device key")?;
+    ensure!(
+        libp2p::PeerId::from_public_key(&device_key).to_string() == peer_id,
+        "friend-request proof names a different install"
+    );
+    ensure!(
+        crate::identity::verify_account_device_proof(
+            &proof.user_id,
+            &proof.account_pubkey,
+            &proof.device_pubkey,
+            &proof.claim_id,
+            &proof.signature,
+        ),
+        "friend-request account proof failed verification"
+    );
+    Ok(())
+}
+
 /// Verify the signature and bind it to the Noise-authenticated connection peer.
 ///
 /// A claim that `sender_peer_id` is somebody else is rejected even if its
 /// signature is valid: the `request_response` transport already authenticated the
-/// peer on the other end of the stream, and that is the authority here.
+/// peer on the other end of the stream, and that is the authority here. An
+/// attached account proof must agree with the hint and with that same peer.
 ///
 /// # Errors
-/// Returns an error for a malformed request, a foreign/malformed public key, or
-/// a bad signature.
+/// Returns an error for a malformed request, a foreign/malformed public key, a
+/// bad signature, or an invalid account proof.
 pub fn verify(request: &FriendRequest, observed_peer: &PeerId) -> color_eyre::Result<()> {
     validate_request(request)?;
     let public_key = libp2p_identity::PublicKey::try_decode_protobuf(&request.public_key)
@@ -155,6 +222,13 @@ pub fn verify(request: &FriendRequest, observed_peer: &PeerId) -> color_eyre::Re
         public_key.verify(&signing_bytes(request), &request.signature),
         "friend-request signature is invalid"
     );
+    if let Some(proof) = &request.account_proof {
+        ensure!(
+            request.user_id.as_deref() == Some(proof.user_id.as_str()),
+            "friend-request account hint does not match its proof"
+        );
+        verify_account_proof_for_peer(&request.sender_peer_id, proof)?;
+    }
     Ok(())
 }
 
@@ -162,7 +236,43 @@ fn my_display_label() -> color_eyre::Result<String> {
     crate::nickname::ensure_self_nickname()
 }
 
-fn my_account_hint() -> color_eyre::Result<Option<String>> {
+/// Build the account proof this install sends on a friend request.
+///
+/// A proof is only minted when the local device is already bound into the user
+/// derived from its stored account key, so the hint and the proof can never
+/// disagree. Unprovisioned installs keep sending a hint-only request.
+fn my_account_proof() -> color_eyre::Result<Option<FriendRequestAccountProof>> {
+    let Some(account_key) = crate::identity::get_stored_account_key()? else {
+        return Ok(None);
+    };
+    let user_id = crate::identity::user_id_from_account_pubkey(&account_key.public());
+    let local_peer = crate::get_local_peer_id()?.to_string();
+    if crate::identity::find_user_id_for_peer(&local_peer)?.as_deref() != Some(user_id.as_str()) {
+        return Ok(None);
+    }
+    let device_pubkey = crate::get_libp2p_identity()?.public().encode_protobuf();
+    let claim_id = crate::gen_msg_id();
+    let signature = crate::identity::sign_device_binding_claim(
+        &account_key,
+        &user_id,
+        &device_pubkey,
+        &claim_id,
+    )?;
+    Ok(Some(FriendRequestAccountProof {
+        user_id,
+        account_pubkey: account_key.public().encode_protobuf(),
+        device_pubkey,
+        claim_id,
+        signature,
+    }))
+}
+
+fn my_account_hint(
+    proof: Option<&FriendRequestAccountProof>,
+) -> color_eyre::Result<Option<String>> {
+    if let Some(proof) = proof {
+        return Ok(Some(proof.user_id.clone()));
+    }
     let peer_id = crate::get_local_peer_id()?.to_string();
     crate::identity::find_user_id_for_peer(&peer_id)
 }
@@ -188,16 +298,18 @@ pub fn invite(target_peer_id: &str) -> color_eyre::Result<FriendRequest> {
     );
     let sender_peer_id = crate::get_local_peer_id()?.to_string();
     ensure!(sender_peer_id != target_peer_id, "cannot friend yourself");
+    let account_proof = my_account_proof()?;
     let mut request = FriendRequest {
         kind: "invite".to_string(),
         request_id: crate::gen_msg_id(),
         sender_peer_id,
         target_peer_id: target_peer_id.to_string(),
         display_label: Some(my_display_label()?),
-        user_id: my_account_hint()?,
+        user_id: my_account_hint(account_proof.as_ref())?,
         decision: None,
         public_key: Vec::new(),
         signature: Vec::new(),
+        account_proof,
     };
     sign(&mut request)?;
     validate_request(&request)?;
@@ -225,16 +337,18 @@ pub fn decision(
         invite.target_peer_id == local_peer,
         "friend invite is addressed to another peer"
     );
+    let account_proof = my_account_proof()?;
     let mut request = FriendRequest {
         kind: "decision".to_string(),
         request_id: invite.request_id.clone(),
         sender_peer_id: local_peer,
         target_peer_id: invite.sender_peer_id.clone(),
         display_label: Some(my_display_label()?),
-        user_id: my_account_hint()?,
+        user_id: my_account_hint(account_proof.as_ref())?,
         decision: Some(if accepted { "accept" } else { "decline" }.to_string()),
         public_key: Vec::new(),
         signature: Vec::new(),
+        account_proof,
     };
     sign(&mut request)?;
     validate_request(&request)?;
@@ -243,14 +357,19 @@ pub fn decision(
 
 /// Persist the local half of an accepted friend request.
 ///
-/// A peer-level contact is the canonical row when no verified device→account
-/// mapping exists yet (phase 4). If the peer is already known to be bound into
-/// an account, the owner-side `contacts` row is added idempotently too. The
-/// unverified account hint from the wire is never used as that mapping.
+/// A peer-level contact is always written. An owner-level `contacts` row needs a
+/// verified account: either a self-contained `account_proof` on the signed
+/// request, or an already-known local device→user mapping. A bare `user_id`
+/// hint alone never authorizes the owner row. When a proof verifies, the account
+/// root and device binding are materialized from it before the contact is added.
 ///
 /// # Errors
-/// Returns an error if the peer/nickname/contact write fails.
-pub fn accept_contact(peer_id: &str, display_label: Option<&str>) -> color_eyre::Result<()> {
+/// Returns an error if the proof/peer/nickname/contact write fails.
+pub fn accept_contact(
+    peer_id: &str,
+    display_label: Option<&str>,
+    account_proof: Option<&FriendRequestAccountProof>,
+) -> color_eyre::Result<()> {
     ensure!(
         peer_id.parse::<PeerId>().is_ok(),
         "cannot accept a friend request from an invalid peer id"
@@ -261,13 +380,61 @@ pub fn accept_contact(peer_id: &str, display_label: Option<&str>) -> color_eyre:
     {
         crate::nickname::set_peer_received_nickname(peer_id, label)?;
     }
-    if let Some(owner) = crate::identity::my_user_id()?
-        && let Some(contact_user) = crate::identity::find_user_id_for_peer(peer_id)?
+
+    let contact_user = if let Some(proof) = account_proof {
+        verify_account_proof_for_peer(peer_id, proof)?;
+        let user_id = proof.user_id.clone();
+        let existing = crate::identity::find_user_id_for_peer(peer_id)?;
+        if existing.as_deref() == Some(user_id.as_str()) {
+            // A repeated accept must not insert a second binding row.
+        } else {
+            ensure!(
+                existing.is_none(),
+                "peer is already bound to another account"
+            );
+            crate::identity::ensure_user_root(&user_id, &proof.account_pubkey)?;
+            crate::identity::save_device_binding(
+                &user_id,
+                peer_id,
+                &proof.device_pubkey,
+                &proof.claim_id,
+                &proof.signature,
+                None,
+            )?;
+        }
+        Some(user_id)
+    } else {
+        crate::identity::find_user_id_for_peer(peer_id)?
+    };
+    if let Some(contact_user) = contact_user
+        && let Some(owner) = crate::identity::my_user_id()?
         && contact_user != owner
     {
         crate::identity::add_contact(&owner, &contact_user)?;
     }
     Ok(())
+}
+
+/// Snapshot the proof of a still-pending incoming invite for an explicit accept.
+///
+/// The TUI accepts locally for immediate roster feedback before the queued
+/// decision reaches the swarm handler, so it needs the verified proof that came
+/// with the prompt. The invite stays pending until the decision command takes it.
+#[must_use]
+pub fn pending_incoming_proof(
+    request_id: &str,
+    peer_id: &str,
+) -> Option<FriendRequestAccountProof> {
+    let pending = lock_pending();
+    let proof = pending.incoming.get(request_id).and_then(|(request, _)| {
+        if request.sender_peer_id == peer_id {
+            request.account_proof.clone()
+        } else {
+            None
+        }
+    });
+    drop(pending);
+    proof
 }
 
 /// Track an outgoing invite so a later decision can only be matched to a real

@@ -2552,6 +2552,7 @@ fn signed_friend_invite(
         decision: None,
         public_key: sender.public().encode_protobuf(),
         signature: Vec::new(),
+        account_proof: None,
     };
     request.signature = sender
         .sign(&p2p_app::friend_request::signing_bytes(&request))

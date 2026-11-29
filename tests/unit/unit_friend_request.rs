@@ -59,9 +59,31 @@ fn signed_request(
         decision: decision.map(str::to_string),
         public_key: Vec::new(),
         signature: Vec::new(),
+        account_proof: None,
     };
     sign_with(&mut request, sender);
     request
+}
+
+/// Build the phase-4 proof an account holder attaches to a friend request.
+fn account_proof(account: &Keypair, device: &Keypair) -> FriendRequestAccountProof {
+    let user_id = crate::identity::user_id_from_account_pubkey(&account.public());
+    let device_pubkey = device.public().encode_protobuf();
+    let claim_id = "friend-account-proof".to_string();
+    let signature = account
+        .sign(&crate::identity::device_binding_claim_message(
+            &user_id,
+            &device_pubkey,
+            &claim_id,
+        ))
+        .expect("sign account proof");
+    FriendRequestAccountProof {
+        user_id,
+        account_pubkey: account.public().encode_protobuf(),
+        device_pubkey,
+        claim_id,
+        signature,
+    }
 }
 
 #[test]
@@ -211,8 +233,12 @@ fn incoming_invite_writes_no_contact_but_accept_does() {
             "an unanswered invite is live-only: it must not create a contact"
         );
 
-        accept_contact(&sender_id.to_string(), request.display_label.as_deref())
-            .expect("persist accepted friend");
+        accept_contact(
+            &sender_id.to_string(),
+            request.display_label.as_deref(),
+            request.account_proof.as_ref(),
+        )
+        .expect("persist accepted friend");
         assert!(
             crate::peers::load_peers()
                 .expect("load peers")
@@ -289,7 +315,7 @@ fn accepted_contact_adds_owner_row_only_for_a_verified_device_mapping() {
         )
         .expect("bind contact device");
 
-        accept_contact(&contact_peer.to_string(), None).expect("persist accepted friend");
+        accept_contact(&contact_peer.to_string(), None, None).expect("persist accepted friend");
         assert!(
             crate::identity::list_contacts(&owner)
                 .expect("list contacts")
@@ -297,4 +323,166 @@ fn accepted_contact_adds_owner_row_only_for_a_verified_device_mapping() {
                 .any(|c| c.contact_user_id == contact_user)
         );
     });
+}
+
+#[cfg(feature = "test-utils")]
+#[test]
+#[serial(db)]
+fn account_proof_authorizes_owner_contact_without_a_local_binding() {
+    with_test_db(|| {
+        let owner = crate::identity::provision_my_user(None, None).expect("provision local user");
+        let account = Keypair::generate_ed25519();
+        let device = Keypair::generate_ed25519();
+        let device_id = PeerId::from_public_key(&device.public());
+        let device_id_str = device_id.to_string();
+        let local = crate::get_local_peer_id().expect("local peer");
+        let proof = account_proof(&account, &device);
+        let mut request = signed_request("invite", &device, &local, "req-proof-owner", None);
+        request.user_id = Some(proof.user_id.clone());
+        request.account_proof = Some(proof.clone());
+        request.display_label = Some("Alice".to_string());
+        sign_with(&mut request, &device);
+
+        verify(&request, &device_id).expect("proof-bearing invite verifies");
+        assert!(
+            crate::identity::find_user_id_for_peer(&device_id_str)
+                .expect("lookup device")
+                .is_none(),
+            "no local binding may exist before acceptance"
+        );
+        assert!(store_incoming(&request));
+        assert_eq!(
+            pending_incoming_proof(&request.request_id, &device_id_str),
+            Some(proof.clone()),
+            "the TUI must be able to snapshot the proof while the invite is pending"
+        );
+        assert_eq!(
+            pending_incoming_proof(&request.request_id, &local.to_string()),
+            None,
+            "a foreign peer cannot read another invite's proof"
+        );
+
+        accept_contact(
+            &device_id_str,
+            request.display_label.as_deref(),
+            request.account_proof.as_ref(),
+        )
+        .expect("persist accepted friend");
+
+        assert_eq!(
+            crate::identity::find_user_id_for_peer(&device_id_str)
+                .expect("lookup bound device")
+                .as_deref(),
+            Some(proof.user_id.as_str()),
+        );
+        assert!(
+            crate::identity::find_user(&proof.user_id)
+                .expect("lookup account")
+                .is_some(),
+            "the verified proof materializes the account root"
+        );
+        assert!(
+            crate::identity::list_contacts(&owner)
+                .expect("list contacts")
+                .iter()
+                .any(|c| c.contact_user_id == proof.user_id),
+            "the verified account becomes an owner-level contact"
+        );
+    });
+}
+
+#[test]
+fn invalid_account_proof_is_rejected_even_with_a_valid_install_signature() {
+    let account = Keypair::generate_ed25519();
+    let device = Keypair::generate_ed25519();
+    let device_id = PeerId::from_public_key(&device.public());
+    let target = peer();
+    let mut request = signed_request("invite", &device, &target, "req-bad-proof", None);
+    let mut proof = account_proof(&account, &device);
+    proof.signature = vec![0; proof.signature.len()];
+    request.user_id = Some(proof.user_id.clone());
+    request.account_proof = Some(proof);
+    sign_with(&mut request, &device);
+
+    assert!(
+        verify(&request, &device_id).is_err(),
+        "the account signature is independent of the install signature"
+    );
+}
+
+#[cfg(feature = "test-utils")]
+#[test]
+#[serial(db)]
+fn repeated_verified_accept_is_idempotent_and_conflicting_mapping_is_rejected() {
+    with_test_db(|| {
+        crate::identity::provision_my_user(None, None).expect("provision local user");
+        let account = Keypair::generate_ed25519();
+        let device = Keypair::generate_ed25519();
+        let device_id = PeerId::from_public_key(&device.public()).to_string();
+        let local = crate::get_local_peer_id().expect("local peer");
+        let proof = account_proof(&account, &device);
+        let mut request = signed_request("invite", &device, &local, "req-proof-repeat", None);
+        request.user_id = Some(proof.user_id.clone());
+        request.account_proof = Some(proof.clone());
+        sign_with(&mut request, &device);
+        verify(&request, &device_id.parse::<PeerId>().expect("device id"))
+            .expect("valid proof invite");
+
+        for _ in 0..2 {
+            accept_contact(&device_id, None, request.account_proof.as_ref())
+                .expect("repeated accept stays idempotent");
+        }
+        assert_eq!(
+            crate::identity::list_user_devices(&proof.user_id)
+                .expect("list bound devices")
+                .len(),
+            1,
+            "the same peer must not gain a second binding row"
+        );
+
+        let rival_account = Keypair::generate_ed25519();
+        let rival_proof = account_proof(&rival_account, &device);
+        let mut rival_request = signed_request("invite", &device, &local, "req-proof-rival", None);
+        rival_request.user_id = Some(rival_proof.user_id.clone());
+        rival_request.account_proof = Some(rival_proof.clone());
+        sign_with(&mut rival_request, &device);
+        verify(
+            &rival_request,
+            &device_id.parse::<PeerId>().expect("device id"),
+        )
+        .expect("rival proof is independently valid");
+
+        assert!(
+            accept_contact(&device_id, None, rival_request.account_proof.as_ref()).is_err(),
+            "a device already bound to one account cannot be rebound to another"
+        );
+        assert_eq!(
+            crate::identity::find_user_id_for_peer(&device_id)
+                .expect("lookup device")
+                .as_deref(),
+            Some(proof.user_id.as_str()),
+        );
+    });
+}
+
+#[test]
+fn account_proof_is_covered_by_the_install_signature() {
+    let account = Keypair::generate_ed25519();
+    let device = Keypair::generate_ed25519();
+    let device_id = PeerId::from_public_key(&device.public());
+    let target = peer();
+    let mut request = signed_request("invite", &device, &target, "req-proof-tamper", None);
+    let proof = account_proof(&account, &device);
+    request.user_id = Some(proof.user_id.clone());
+    request.account_proof = Some(proof);
+    sign_with(&mut request, &device);
+    verify(&request, &device_id).expect("valid signed invite");
+
+    let mut tampered = request.clone();
+    let proof = tampered.account_proof.as_mut().expect("proof is present");
+    proof.claim_id = "replayed-claim".to_string();
+    assert!(
+        verify(&tampered, &device_id).is_err(),
+        "a substituted account proof must break the install signature"
+    );
 }

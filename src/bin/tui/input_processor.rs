@@ -901,11 +901,17 @@ async fn respond_friend_request_prompt(
 ) {
     let prompt = {
         let s = state.lock().await;
-        s.friend_request_prompt.clone()
+        let prompt = s.friend_request_prompt.clone();
+        drop(s);
+        prompt
     };
     let Some(prompt) = prompt else {
         return;
     };
+    // Read the proof while the invite is still pending: the swarm handler takes
+    // it after the queued decision, so waiting until then would race.
+    let account_proof =
+        p2p_app::friend_request::pending_incoming_proof(&prompt.request_id, &prompt.peer_id);
     // `responder` is the inviter whose signed invite this decision answers:
     // Rust matches it against the stored invite's sender before it signs.
     let responder = prompt.peer_id.clone();
@@ -930,6 +936,7 @@ async fn respond_friend_request_prompt(
         if let Err(e) = p2p_app::friend_request::accept_contact(
             &prompt.peer_id,
             prompt.display_label.as_deref(),
+            account_proof.as_ref(),
         ) {
             s.popup = Some(format!("Could not save accepted friend: {e}"));
         } else if !s.peers.iter().any(|p| p.peer_id == prompt.peer_id) {

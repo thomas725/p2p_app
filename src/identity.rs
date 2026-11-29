@@ -222,6 +222,36 @@ pub fn verify_device_binding_claim(
     Ok(false)
 }
 
+/// Verify a self-contained account→device proof without any local DB state.
+///
+/// This is the phase-4 friend-request path: the proof carries both the account
+/// pubkey and the device claim signature, so the receiver can check that
+/// `user_id` is the peer id of that key and that the key signed the claim for
+/// the device. No pre-existing `users`/`device_bindings` row is needed — unlike
+/// [`verify_device_binding_claim`], which resolves the account key locally.
+///
+/// Malformed inputs are treated as failed verification; this pure predicate
+/// never returns an error.
+#[must_use]
+pub fn verify_account_device_proof(
+    user_id: &str,
+    account_pubkey: &[u8],
+    device_pubkey: &[u8],
+    claim_id: &str,
+    signature: &[u8],
+) -> bool {
+    let Ok(account_key) = libp2p_identity::PublicKey::try_decode_protobuf(account_pubkey) else {
+        return false;
+    };
+    if user_id_from_account_pubkey(&account_key) != user_id {
+        return false;
+    }
+    account_key.verify(
+        &device_binding_claim_message(user_id, device_pubkey, claim_id),
+        signature,
+    )
+}
+
 /// Verify and apply a device-binding claim received from the network.
 ///
 /// This is the single choke point for the receive path. It holds the

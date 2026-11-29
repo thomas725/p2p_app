@@ -1577,6 +1577,7 @@ fn answer_friend_request_message(
                 && let Err(e) = crate::friend_request::accept_contact(
                     &peer_id,
                     request.display_label.as_deref(),
+                    request.account_proof.as_ref(),
                 )
             {
                 return reject(format!("could not accept friend request: {e}"));
@@ -2402,6 +2403,7 @@ fn send_friend_decision(
         && let Err(e) = crate::friend_request::accept_contact(
             &decision.target_peer_id,
             invite.display_label.as_deref(),
+            invite.account_proof.as_ref(),
         )
     {
         p2plog_debug(format!("Could not persist accepted friend: {e}"));

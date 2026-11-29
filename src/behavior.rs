@@ -283,12 +283,35 @@ pub type DeviceBindingCodec =
 /// signed accept/decline so neither side persists a contact before consent.
 pub const FRIEND_REQUEST_PROTOCOL_NAME: &str = "/p2p-chat/friend-request/1.0.0";
 
+/// Self-contained proof that the sending install belongs to `user_id`.
+///
+/// This reuses the canonical device-binding claim bytes
+/// ([`crate::identity::device_binding_claim_message`]) but carries the account
+/// pubkey too, so a receiver can verify the claim without a prior local binding.
+/// The account key is the root of trust: `user_id` must be the peer id derived
+/// from it, and `device_pubkey` must derive the install peer authenticated by the
+/// request-response transport.
+#[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq)]
+#[serde(default)]
+pub struct FriendRequestAccountProof {
+    /// Account id (peer id of `account_pubkey`)
+    pub user_id: String,
+    /// Protobuf-encoded account public key that signs the claim
+    pub account_pubkey: Vec<u8>,
+    /// Protobuf-encoded install public key the claim binds
+    pub device_pubkey: Vec<u8>,
+    /// Unique claim id, covered by the account signature
+    pub claim_id: String,
+    /// Account-key signature over `user_id ‖ device_pubkey ‖ claim_id`
+    pub signature: Vec<u8>,
+}
+
 /// One wire type for the friend-request lane's `invite` and `decision` steps.
 ///
 /// `public_key` is the install key (protobuf) that derives `sender_peer_id`;
 /// `signature` covers every field via [`crate::friend_request::signing_bytes`].
-/// `user_id` is an unverified account hint until phase 4; Rust never writes an
-/// account-level contact from it.
+/// `user_id` is only a hint on its own; an optional `account_proof` is what lets
+/// Rust resolve the claimed account with a self-verifying device mapping.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct FriendRequest {
@@ -302,7 +325,7 @@ pub struct FriendRequest {
     pub target_peer_id: String,
     /// Sender's signed display label (a validated nickname)
     pub display_label: Option<String>,
-    /// Unverified account id hint; never used as an account binding here
+    /// Account id hint; authoritative only when `account_proof` verifies
     pub user_id: Option<String>,
     /// `"accept"` or `"decline"` on a decision
     pub decision: Option<String>,
@@ -310,6 +333,8 @@ pub struct FriendRequest {
     pub public_key: Vec<u8>,
     /// Install-key signature over the canonical request bytes
     pub signature: Vec<u8>,
+    /// Optional self-verifying account→device proof (phase 4)
+    pub account_proof: Option<FriendRequestAccountProof>,
 }
 
 /// Ack for a friend-request message. A received invite is acknowledged as
