@@ -634,6 +634,7 @@ impl AppState {
         self.cancel_share_binding();
         self.cancel_create_share();
         self.cancel_export_location_track();
+        self.cancel_public_dht_addresses();
         self.end_contact_search(true);
     }
 
@@ -705,6 +706,31 @@ impl AppState {
         }
         self.input_mode = p2p_app::InputMode::Chat;
         self.network_peer_kind = None;
+        self.chat_input = TextArea::default();
+    }
+
+    /// True while the shared input captures the public-DHT IP allow-list.
+    #[must_use]
+    pub const fn is_editing_public_dht_addresses(&self) -> bool {
+        matches!(
+            self.input_mode,
+            p2p_app::InputMode::EditingPublicDhtAddresses
+        )
+    }
+
+    /// Open the Settings IP allow-list prompt, prefilled with the saved list.
+    pub fn begin_editing_public_dht_addresses(&mut self) {
+        let current = p2p_app::settings::public_dht_addresses().join(", ");
+        self.input_mode = p2p_app::InputMode::EditingPublicDhtAddresses;
+        self.chat_input = TextArea::new(vec![current]);
+    }
+
+    /// Cancel an in-progress public-DHT address edit without writing anything.
+    pub fn cancel_public_dht_addresses(&mut self) {
+        if !self.is_editing_public_dht_addresses() {
+            return;
+        }
+        self.input_mode = p2p_app::InputMode::Chat;
         self.chat_input = TextArea::default();
     }
 
@@ -2340,7 +2366,7 @@ impl AppState {
     /// Seed the broadcast badge from the persisted watermark at startup. With
     /// unread rows the pane opens on the first unread message (as in Flutter)
     /// instead of auto-scrolling past them while claiming "N new".
-    pub fn seed_broadcast_unread(&mut self, unread: usize) {
+    pub const fn seed_broadcast_unread(&mut self, unread: usize) {
         if unread == 0 || self.messages.is_empty() {
             return;
         }

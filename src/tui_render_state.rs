@@ -362,6 +362,12 @@ impl TuiRenderState {
         matches!(self.input_mode, crate::InputMode::AddingNetworkPeer)
     }
 
+    /// True while the shared input captures the public-DHT IP allow-list.
+    #[must_use]
+    pub const fn is_editing_public_dht_addresses(&self) -> bool {
+        matches!(self.input_mode, crate::InputMode::EditingPublicDhtAddresses)
+    }
+
     /// True while the shared text input captures a Contacts search query.
     #[must_use]
     pub const fn is_searching_contacts(&self) -> bool {

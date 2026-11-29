@@ -857,6 +857,9 @@ async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender<RenderEven
     } else if s.is_adding_network_peer() {
         s.cancel_add_network_peer();
         p2plog_debug("Cancelled network peer entry".to_string());
+    } else if s.is_editing_public_dht_addresses() {
+        s.cancel_public_dht_addresses();
+        p2plog_debug("Cancelled public DHT address entry".to_string());
     } else {
         let tab = s.dynamic_tabs.tab_index_to_content(s.active_tab);
         if s.clear_reply(&tab) {
@@ -1087,11 +1090,16 @@ async fn handle_dial_peer_submission(
 /// Settings-tab single-key shortcuts: `n` edits this install's nickname,
 /// `d` begins a peer dial, `b`/`r` open the network-peer add prompt for a
 /// bootstrap/relay multiaddr, `x` removes the highlighted entry, `l` toggles
-/// LAN-only mode. Other chars fall through to the input box.
+/// LAN-only mode, `p` toggles public discovery, `a` publishes any address, and
+/// `e` edits the explicit IP allow-list. Other chars fall through to the input
+/// box.
 fn handle_settings_shortcut(c: char, s: &mut super::state::AppState) {
     match c {
         'n' => handle_nickname_key(s, &p2p_app::tui_tabs::TabContent::Settings),
         'l' => toggle_lan_only(s),
+        'p' => toggle_public_dht(s),
+        'a' => use_any_public_dht_addresses(s),
+        'e' => s.begin_editing_public_dht_addresses(),
         't' => toggle_theme_dark(s),
         'c' => cycle_theme_accent(s),
         's' => toggle_notification_sound(s),
@@ -1156,6 +1164,44 @@ fn toggle_lan_only(s: &mut super::state::AppState) {
     match p2p_app::settings::set_lan_only(next) {
         Ok(()) => p2plog_debug(format!("LAN-only mode set to {next}")),
         Err(error) => s.popup = Some(format!("LAN-only setting not saved: {error}")),
+    }
+}
+
+/// Toggle public-DHT participation (Settings `p`) through the canonical
+/// setting. Unset counts as disabled so the first use is an explicit opt-in.
+fn toggle_public_dht(s: &mut super::state::AppState) {
+    let next = !p2p_app::settings::public_dht_enabled();
+    match p2p_app::settings::set_public_dht_enabled(next) {
+        Ok(()) => p2plog_debug(format!("Public DHT set to {next}")),
+        Err(error) => s.popup = Some(format!("Public DHT setting not saved: {error}")),
+    }
+}
+
+/// Restore "any available" address publication (Settings `a`).
+fn use_any_public_dht_addresses(s: &mut super::state::AppState) {
+    match p2p_app::settings::set_public_dht_addresses(Vec::new()) {
+        Ok(()) => p2plog_debug("Public DHT addresses set to any available".to_string()),
+        Err(error) => s.popup = Some(format!("DHT addresses not saved: {error}")),
+    }
+}
+
+/// Commit the Settings IP allow-list prompt. Rust validates and canonicalises
+/// the entries; an empty line restores "any available".
+fn submit_public_dht_addresses(s: &mut super::state::AppState) {
+    let text = s.chat_input.lines().join("\n");
+    let addresses: Vec<String> = text
+        .split([',', ' ', '\n', '\t'])
+        .filter(|value| !value.is_empty())
+        .map(str::to_owned)
+        .collect();
+    match p2p_app::settings::set_public_dht_addresses(addresses.clone()) {
+        Ok(()) => {
+            s.cancel_public_dht_addresses();
+            p2plog_debug(format!("Public DHT addresses saved: {addresses:?}"));
+        }
+        Err(error) => {
+            s.popup = Some(format!("DHT addresses not saved: {error}"));
+        }
     }
 }
 
@@ -1840,6 +1886,8 @@ async fn handle_enter_dispatch(
         handle_dial_peer_submission(s, swarm_cmd_tx).await;
     } else if s.is_adding_network_peer() {
         handle_add_network_peer_submission(s);
+    } else if s.is_editing_public_dht_addresses() {
+        submit_public_dht_addresses(s);
     } else {
         handle_enter_key(s, swarm_cmd_tx, shift_held, tab).await;
     }
@@ -1872,6 +1920,7 @@ fn handle_tab_specific_shortcut(
         crossterm::event::KeyCode::Char(c)
             if !s.is_dialing_peer()
                 && !s.is_adding_network_peer()
+                && !s.is_editing_public_dht_addresses()
                 && matches!(tab, p2p_app::tui_tabs::TabContent::Settings) =>
         {
             handle_settings_shortcut(c, s);

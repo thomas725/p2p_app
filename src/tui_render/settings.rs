@@ -375,13 +375,14 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
 
 /// Logical rows for the two panes, before wrapping to the terminal width.
 fn settings_panes_logical_lines(state: &TuiRenderState) -> (Vec<SettingsLine>, Vec<SettingsLine>) {
-    let connected = state.peer_count;
-    let node_status = if state.runtime.node_running {
-        "Running"
-    } else {
-        "Stopped"
-    };
+    (
+        settings_pane_logical_lines(state),
+        info_pane_logical_lines(state),
+    )
+}
 
+/// Live settings rows in the left pane.
+fn settings_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
     let mut settings: Vec<SettingsLine> = Vec::new();
     settings.push(SettingsLine::section("Preferences (press the key)"));
     settings.push(SettingsLine::plain(format!(
@@ -392,6 +393,20 @@ fn settings_panes_logical_lines(state: &TuiRenderState) -> (Vec<SettingsLine>, V
     settings.push(SettingsLine::plain(format!(
         "LAN only: {}  (l to toggle; next node start)",
         if lan_only { "yes" } else { "no" }
+    )));
+    let public_dht = crate::settings::public_dht_choice();
+    let published_ips = crate::settings::public_dht_addresses();
+    settings.push(SettingsLine::plain(format!(
+        "Public DHT: {}  (p to toggle; next node start)",
+        public_dht.as_str()
+    )));
+    settings.push(SettingsLine::plain(format!(
+        "Published IPs: {}  (a any, e edit; next node start)",
+        if published_ips.is_empty() {
+            "any available".to_owned()
+        } else {
+            published_ips.join(", ")
+        }
     )));
     settings.push(SettingsLine::plain(format!(
         "Theme: {} / {}  (t dark/light, c accent)",
@@ -417,6 +432,17 @@ fn settings_panes_logical_lines(state: &TuiRenderState) -> (Vec<SettingsLine>, V
     )));
     settings.push(SettingsLine::plain(""));
     render_network_peers(&mut settings, state);
+    settings
+}
+
+/// Identity, status and network rows in the right pane.
+fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
+    let connected = state.peer_count;
+    let node_status = if state.runtime.node_running {
+        "Running"
+    } else {
+        "Stopped"
+    };
 
     let mut info: Vec<SettingsLine> = Vec::new();
     info.push(SettingsLine::section("Identity"));
@@ -480,7 +506,7 @@ fn settings_panes_logical_lines(state: &TuiRenderState) -> (Vec<SettingsLine>, V
     }
     info.push(SettingsLine::plain(""));
     render_network_details(&mut info, &state.network);
-    (settings, info)
+    info
 }
 
 /// Horizontal split shared by the renderer and the mouse hit-tester.

@@ -47,6 +47,8 @@ pub fn render_input_section(
                 p2p_app::network_config::NetworkPeerKind::as_str
             )
         )
+    } else if state.is_editing_public_dht_addresses() {
+        "Published DHT addresses - Enter to save (empty: any), Esc to cancel".to_string()
     } else if state.is_creating_share() {
         "Create share (name) - Enter to create, Esc to cancel".to_string()
     } else if state.is_binding_share() {

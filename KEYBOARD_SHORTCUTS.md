@@ -320,6 +320,9 @@ status and network details.
 | `x` | Remove the highlighted network peer |
 | `↑` / `↓`, `Home` / `End` | Move the network-peer highlight |
 | `l` | Toggle LAN-only mode (applies on next node start) |
+| `p` | Toggle public IPFS peer discovery (applies on next node start) |
+| `a` | Publish any available address (clears the explicit IP list) |
+| `e` | Edit the explicit list of IPs published to the DHT (empty = any available) |
 | `t` | Toggle dark / light theme |
 | `c` | Cycle the accent color |
 | `s` | Toggle the notification sound |
