@@ -386,6 +386,58 @@ fn test_handle_group_message_persists_received_nickname() {
     p2p_app::db::reset_db_url();
 }
 
+#[test]
+fn test_handle_group_message_nickname_only_returns_early() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let mut state = test_app_state();
+        state
+            .dynamic_tabs
+            .add_group_tab("g1".to_string(), "Group".to_string());
+        state
+            .group_messages
+            .insert("g1".to_string(), VecDeque::new());
+        let state = Arc::new(Mutex::new(state));
+        handle_group_message(
+            &state,
+            p2p_app::GroupMessageEvent {
+                group_id: "g1".to_string(),
+                content: String::new(),
+                peer_id: "peer-g-nick".to_string(),
+                nickname: Some("Alice".to_string()),
+                msg_id: None,
+                attachment: None,
+                reply_to: None,
+            },
+        )
+        .await;
+        let s = state.lock().await;
+        assert_eq!(
+            s.received_nicknames.get("peer-g-nick"),
+            Some(&"Alice".to_string())
+        );
+        assert!(
+            s.group_messages
+                .get("g1")
+                .is_none_or(std::collections::VecDeque::is_empty),
+            "nickname-only group message should not create a chat row"
+        );
+        drop(s);
+        assert_eq!(
+            p2p_app::get_peer_received_nickname("peer-g-nick").unwrap(),
+            Some("Alice".to_string())
+        );
+    });
+    p2p_app::db::reset_db_url();
+}
+
 // ── is_dm_receipt ────────────────────────────────────────────────────────
 
 #[test]

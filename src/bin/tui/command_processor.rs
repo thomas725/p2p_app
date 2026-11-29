@@ -786,6 +786,15 @@ async fn handle_group_message(state: &SharedState, msg: p2p_app::GroupMessageEve
     if let Some(n) = msg.nickname.as_deref() {
         note_received_nickname(&mut s, &msg.peer_id, n);
     }
+    if msg.content.trim().is_empty()
+        && msg.nickname.is_some()
+        && msg.attachment.is_none()
+        && msg.reply_to.is_none()
+    {
+        upsert_peer_last_seen(&mut s, &msg.peer_id, chrono::Utc::now().naive_utc());
+        s.resort_peers();
+        return;
+    }
     let sender_display =
         p2p_app::peer_display_name(&msg.peer_id, &s.local_nicknames, &s.received_nicknames);
     let body = p2p_app::files::render_message_body(&msg.content, msg.attachment.as_ref());
