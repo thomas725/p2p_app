@@ -306,6 +306,9 @@ Shipped after the core:
   field; Flutter's File shares route renders that line verbatim over both
   transports. Record:
   [`archive/2026-11-29_rust_owned_share_event_notices.md`](archive/2026-11-29_rust_owned_share_event_notices.md).
+- Discovered-share parity: Flutter's merge mirrors Rust's empty-share-id guard
+  and the discovery row shows the advertised share id like the TUI. Record:
+  [`archive/2026-11-29_discovered_share_parity.md`](archive/2026-11-29_discovered_share_parity.md).
 
 Still open (UI/integration, not protocol work):
 

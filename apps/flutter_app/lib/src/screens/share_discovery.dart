@@ -21,6 +21,10 @@ List<DiscoveredShare> mergeDiscoveredShares(
   String peerId,
   ShareOffer offer,
 ) {
+  // Mirrors Rust's shares::merge_discovered_share: an offer without an id
+  // cannot be accepted or used for a manifest follow-up, so it never becomes
+  // a row. Home may parse a malformed announcement; it must not reach the UI.
+  if (offer.shareId.isEmpty) return existing;
   final index = existing.indexWhere(
     (discovered) =>
         discovered.peerId == peerId &&
@@ -202,8 +206,9 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
                     key: Key('discovered-share-$key'),
                     title: Text(offer.name),
                     subtitle: Text(
-                      '${offer.kind} · rev ${offer.revision} · from '
-                      '${discovered.peerId}\nowner $owner (unverified)',
+                      'id ${offer.shareId} · ${offer.kind} · rev '
+                      '${offer.revision} · from ${discovered.peerId}\n'
+                      'owner $owner (unverified)',
                     ),
                     isThreeLine: true,
                     trailing: FilledButton.tonal(

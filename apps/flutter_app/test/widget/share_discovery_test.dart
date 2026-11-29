@@ -104,6 +104,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Docs'), findsOneWidget);
+    expect(find.textContaining('id share-a'), findsOneWidget);
     expect(find.textContaining('owner unknown (unverified)'), findsOneWidget);
     await tester.tap(find.byKey(const Key('discovered-accept-peer-1-share-a')));
     await tester.pumpAndSettle();
@@ -181,6 +182,18 @@ void main() {
     expect(merged.first.offer.name, 'Renamed');
     expect(merged.last.peerId, 'peer-2');
     expect(merged.last.offer.name, 'Docs');
+  });
+
+  test('merge ignores an offer without a share id, like Rust', () {
+    final existing = [(peerId: 'peer-1', offer: offer('share-a', 'Docs'))];
+    expect(
+      mergeDiscoveredShares(existing, 'peer-1', offer('', 'Unusable')),
+      same(existing),
+    );
+    expect(
+      mergeDiscoveredShares(const [], 'peer-1', offer('', 'Unusable')),
+      isEmpty,
+    );
   });
 
   testWidgets('discovery failure shows an inline error', (tester) async {
