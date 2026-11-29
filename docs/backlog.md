@@ -488,6 +488,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Test-only `seal_for_peer` wrapper removed | 2026-11-29 | [`archive/2026-11-29_removed_seal_for_peer.md`](archive/2026-11-29_removed_seal_for_peer.md) |
 | TUI nickname editors prefill the current value | 2026-11-29 | [`archive/2026-11-29_tui_nickname_prefill.md`](archive/2026-11-29_tui_nickname_prefill.md) |
 | Flutter Peer Info follows live ping quality | 2026-11-29 | [`archive/2026-11-29_flutter_peer_info_live_quality.md`](archive/2026-11-29_flutter_peer_info_live_quality.md) |
 | Closing a TUI chat drops its transient state | 2026-11-29 | [`archive/2026-11-29_tui_close_transient_state.md`](archive/2026-11-29_tui_close_transient_state.md) |

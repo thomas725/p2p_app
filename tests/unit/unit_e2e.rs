@@ -164,43 +164,21 @@ fn each_message_uses_fresh_randomness() {
 }
 
 #[test]
-fn seal_for_peer_needs_an_ed25519_peer_id() {
+fn can_encrypt_to_str_covers_parse_and_key_fallback() {
+    // The TUI's send path asks this string-form helper whether a DM must be
+    // sealed, so it owns both fallback branches the removed seal_for_peer
+    // wrapper used to test.
     let recipient = keypair();
     let peer_id = recipient.public().to_peer_id();
-    let sealed = seal_for_peer(&peer_id.to_string(), Some("m1"), &body("hi"))
-        .expect("seal")
-        .expect("encryptable peer");
-    let secret = device_secret(&recipient).expect("secret");
-    assert_eq!(
-        open_body(&sealed, &secret, Some("m1")).expect("open"),
-        body("hi")
-    );
+    assert!(can_encrypt_to_str(&peer_id.to_string()));
+    assert!(!can_encrypt_to_str("not-a-peer-id"));
 
-    assert!(
-        seal_for_peer("not-a-peer-id", None, &body("hi"))
-            .expect("fallback")
-            .is_none()
-    );
-}
-
-#[test]
-fn seal_for_peer_falls_back_for_a_valid_non_ed25519_peer_id() {
-    // A SHA-256 multihash peer ID parses fine but embeds no Ed25519 key, so the
-    // public writer must signal the plaintext fallback (`Ok(None)`) instead of
-    // erroring. The existing "not-a-peer-id" test only covers the parse branch.
+    // A SHA-256 multihash peer ID parses fine but embeds no Ed25519 key.
     let mut raw = vec![0x12u8, 0x20];
     raw.extend_from_slice(&[3u8; 32]);
-    let peer_id = libp2p::PeerId::from_bytes(&raw).expect("sha256 peer id");
-    assert_eq!(
-        peer_messaging_key(&peer_id),
-        None,
-        "precondition: no recoverable messaging key"
-    );
-    assert!(
-        seal_for_peer(&peer_id.to_string(), Some("m1"), &body("hi"))
-            .expect("a non-encryptable peer is a fallback, not an error")
-            .is_none()
-    );
+    let sha256_peer_id = libp2p::PeerId::from_bytes(&raw).expect("sha256 peer id");
+    assert_eq!(peer_messaging_key(&sha256_peer_id), None);
+    assert!(!can_encrypt_to_str(&sha256_peer_id.to_string()));
 }
 
 #[test]

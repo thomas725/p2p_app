@@ -136,7 +136,7 @@ pub use db::{
 };
 pub use e2e::{
     ENVELOPE_VERSION, EncryptedDm, HKDF_INFO, SealedDmBody, TUI_ENCRYPTED_MARKER, can_encrypt_to,
-    open_incoming, seal_for_peer,
+    open_incoming,
 };
 pub use files::{GC_GRACE, GcStats, MessageAttachment, file_path, gc, store_outgoing_file};
 pub use fmt::{

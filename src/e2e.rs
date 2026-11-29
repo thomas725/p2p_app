@@ -375,28 +375,6 @@ pub fn open_body(
     Ok(serde_json::from_slice(&plaintext)?)
 }
 
-/// Seal `body` for the peer named by `peer_id`, when it is encryptable.
-///
-/// Returns `None` when the peer ID does not embed an Ed25519 key (plaintext
-/// fallback) or when the local identity cannot be read.
-///
-/// # Errors
-/// Returns an error only when the peer *is* encryptable but sealing failed; the
-/// caller then decides between failing the send and falling back to plaintext.
-pub fn seal_for_peer(
-    peer_id: &str,
-    msg_id: Option<&str>,
-    body: &SealedDmBody,
-) -> color_eyre::Result<Option<EncryptedDm>> {
-    let Ok(peer) = peer_id.parse::<libp2p::PeerId>() else {
-        return Ok(None);
-    };
-    let Some(recipient) = peer_messaging_key(&peer) else {
-        return Ok(None);
-    };
-    seal_body(body, &recipient, msg_id).map(Some)
-}
-
 /// Open an inbound sealed DM with this install's device key.
 ///
 /// The sender's identity needs no separate check: the transport authenticated
