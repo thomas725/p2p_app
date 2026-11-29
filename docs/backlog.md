@@ -345,6 +345,10 @@ Shipped after the core:
   live in-memory id queues, so restart-era acks tick in the DM and persist with
   `kind = 1`. Record:
   [`archive/2026-11-29_tui_receipts_uses_db_kind.md`](archive/2026-11-29_tui_receipts_uses_db_kind.md).
+- DM history loads even after a live message created the transcript: a separate
+  marker tracks the actual SQLite load, and live rows merge into the snapshot
+  by wire id so earlier sessions stay visible exactly once. Record:
+  [`archive/2026-11-29_dm_history_after_live_message.md`](archive/2026-11-29_dm_history_after_live_message.md).
 
 Still open (UI/integration, not protocol work):
 

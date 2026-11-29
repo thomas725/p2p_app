@@ -229,6 +229,9 @@ pub fn app_state_with_dm_messages(peer_id: &str, count: usize) -> AppState {
     state
         .dm_message_db_ids
         .insert(peer_id.to_string(), (0..count).map(|_| None).collect());
+    // Seeded transcripts stand in for history that was already loaded, so the
+    // loader must take its alignment path rather than querying SQLite.
+    state.dm_history_loaded.insert(peer_id.to_string());
     state.dm_scroll_state.insert(peer_id.to_string(), (0, true));
     state
         .dm_broadcast_scroll_state

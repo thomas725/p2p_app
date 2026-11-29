@@ -1,7 +1,7 @@
 use super::state::AppState;
 use super::state::{MAX_DM_HISTORY, trim_history};
 use p2p_app::p2plog_debug;
-use std::collections::{HashMap, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 
 /// Pick a valid active tab after `closed_idx` is removed.
 ///
@@ -64,6 +64,14 @@ fn handle_tab_click(state: &mut AppState, mouse_column: u16, tab_titles: &[Strin
     false
 }
 
+/// The three parallel queues that make up one DM transcript: display lines,
+/// wire ids (for replies/receipts) and DB row ids (for local deletion).
+type FormattedDmMessages = (
+    VecDeque<String>,
+    VecDeque<Option<String>>,
+    VecDeque<Option<i32>>,
+);
+
 /// Pure: formats DB messages into display-ready strings for a DM chat.
 ///
 /// `load_direct_messages` returns chronological (oldest-first) rows, so they are
@@ -76,11 +84,7 @@ fn format_dm_messages_from_db(
     self_nick_for_peer: &str,
     local_nicknames: &HashMap<String, String>,
     received_nicknames: &HashMap<String, String>,
-) -> (
-    VecDeque<String>,
-    VecDeque<Option<String>>,
-    VecDeque<Option<i32>>,
-) {
+) -> FormattedDmMessages {
     let mut messages = VecDeque::new();
     let mut message_ids = VecDeque::new();
     let mut message_db_ids = VecDeque::new();
@@ -109,9 +113,37 @@ fn format_dm_messages_from_db(
     (messages, message_ids, message_db_ids)
 }
 
+/// Merge live rows that arrived before the DB snapshot into the loaded history.
+///
+/// The DB is authoritative: a live row whose wire id is already in the snapshot
+/// is dropped so a message received just before opening the tab is not shown
+/// twice. Live rows without a wire id are nickname-only/control DMs, which never
+/// enter the transcript. Order stays oldest→newest: DB rows first, then any
+/// live row the snapshot did not contain.
+fn merge_dm_history(db: FormattedDmMessages, live: FormattedDmMessages) -> FormattedDmMessages {
+    let (mut messages, mut ids, mut db_ids) = db;
+    let (live_messages, live_ids, live_db_ids) = live;
+    let db_wire_ids: HashSet<String> = ids.iter().flatten().cloned().collect();
+    for ((text, wire_id), db_id) in live_messages.into_iter().zip(live_ids).zip(live_db_ids) {
+        let Some(wire_id) = wire_id else {
+            continue;
+        };
+        if db_wire_ids.contains(wire_id.as_str()) {
+            continue;
+        }
+        messages.push_back(text);
+        ids.push_back(Some(wire_id));
+        db_ids.push_back(db_id);
+    }
+    trim_history(&mut messages, MAX_DM_HISTORY);
+    trim_history(&mut ids, MAX_DM_HISTORY);
+    trim_history(&mut db_ids, MAX_DM_HISTORY);
+    (messages, ids, db_ids)
+}
+
 /// Loads DM messages from database for a peer
 pub fn load_dm_messages(state: &mut AppState, peer_id: &str) {
-    if state.dm_messages.contains_key(peer_id) {
+    if state.dm_history_loaded.contains(peer_id) {
         // A transcript opened before the DB-id queues existed (or seeded by a
         // test helper) must still be aligned: unknown rows are not deletable.
         let msg_count = state.dm_messages.get(peer_id).map_or(0, VecDeque::len);
@@ -134,36 +166,47 @@ pub fn load_dm_messages(state: &mut AppState, peer_id: &str) {
                 .dm_scroll_state
                 .insert(peer_id.to_string(), (msg_count, true));
         }
-    } else if let Ok(db_messages) = p2p_app::load_direct_messages(peer_id, MAX_DM_HISTORY) {
-        let self_nick_for_peer = state
-            .self_nicknames_for_peers
-            .get(peer_id)
-            .cloned()
-            .unwrap_or_else(|| state.own_nickname.clone());
-        let (messages, message_ids, message_db_ids) = format_dm_messages_from_db(
-            &db_messages,
-            &self_nick_for_peer,
-            &state.local_nicknames,
-            &state.received_nicknames,
-        );
-        p2p_app::reactions::hydrate_into(&mut state.reactions, message_ids.iter().cloned());
-        state.dm_messages.insert(peer_id.to_string(), messages);
-        state
-            .dm_message_ids
-            .insert(peer_id.to_string(), message_ids);
-        state
-            .dm_message_db_ids
-            .insert(peer_id.to_string(), message_db_ids);
-        state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Direct(
-            peer_id.to_string(),
-        ));
-        let msg_count = db_messages.len();
-        state
-            .dm_scroll_state
-            .entry(peer_id.to_string())
-            .or_insert((msg_count, true));
-        p2plog_debug(format!("Loaded {msg_count} DM messages for {peer_id}"));
+        return;
     }
+    let Ok(db_messages) = p2p_app::load_direct_messages(peer_id, MAX_DM_HISTORY) else {
+        return;
+    };
+    let self_nick_for_peer = state
+        .self_nicknames_for_peers
+        .get(peer_id)
+        .cloned()
+        .unwrap_or_else(|| state.own_nickname.clone());
+    let from_db = format_dm_messages_from_db(
+        &db_messages,
+        &self_nick_for_peer,
+        &state.local_nicknames,
+        &state.received_nicknames,
+    );
+    // A live DM may have populated the queues before the tab was opened. Take
+    // them only after the DB query succeeded so a failed load cannot lose them.
+    let live = (
+        state.dm_messages.remove(peer_id).unwrap_or_default(),
+        state.dm_message_ids.remove(peer_id).unwrap_or_default(),
+        state.dm_message_db_ids.remove(peer_id).unwrap_or_default(),
+    );
+    let (messages, message_ids, message_db_ids) = merge_dm_history(from_db, live);
+    p2p_app::reactions::hydrate_into(&mut state.reactions, message_ids.iter().cloned());
+    state.dm_history_loaded.insert(peer_id.to_string());
+    state.dm_messages.insert(peer_id.to_string(), messages);
+    state
+        .dm_message_ids
+        .insert(peer_id.to_string(), message_ids);
+    state
+        .dm_message_db_ids
+        .insert(peer_id.to_string(), message_db_ids);
+    state
+        .invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Direct(peer_id.to_string()));
+    let msg_count = state.dm_messages.get(peer_id).map_or(0, VecDeque::len);
+    state
+        .dm_scroll_state
+        .entry(peer_id.to_string())
+        .or_insert((msg_count, true));
+    p2plog_debug(format!("Loaded {msg_count} DM messages for {peer_id}"));
 }
 
 type FormattedGroupMessages = (

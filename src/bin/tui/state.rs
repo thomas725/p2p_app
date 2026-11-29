@@ -162,6 +162,10 @@ pub struct AppState {
     pub dm_message_ids: HashMap<String, VecDeque<Option<String>>>,
     // DB row IDs aligned with dm_messages[peer_id] / dm_message_ids[peer_id].
     pub dm_message_db_ids: HashMap<String, VecDeque<Option<i32>>>,
+    // Peers whose DM history was actually loaded from SQLite. A live DM creates
+    // the transcript queues immediately; only this marker means the persisted
+    // history has been merged in, so opening that tab must still load it.
+    pub dm_history_loaded: HashSet<String>,
     // DM receipts: msg_id -> (peer_id, received_at epoch seconds).
     pub dm_receipts: HashMap<String, (String, f64)>,
     // Aggregated reactions by wire msg_id (US-008), refreshed on history loads
@@ -2263,6 +2267,7 @@ impl AppState {
             dm_messages: HashMap::new(),
             dm_message_ids: HashMap::new(),
             dm_message_db_ids: HashMap::new(),
+            dm_history_loaded: HashSet::new(),
             dm_receipts: data.dm_receipts,
             reactions: HashMap::new(),
             typing_peers: HashMap::new(),

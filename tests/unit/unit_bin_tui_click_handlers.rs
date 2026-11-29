@@ -879,6 +879,100 @@ fn test_format_group_messages_from_db_restores_edit_marker() {
 // ── load_dm_messages ───────────────────────────────────────────────────
 
 #[test]
+fn test_merge_dm_history_keeps_db_rows_and_appends_only_new_live_rows() {
+    let db = (
+        VecDeque::from(["old history".to_string(), "2024-01-01 shared".to_string()]),
+        VecDeque::from([Some("db-1".to_string()), Some("shared-id".to_string())]),
+        VecDeque::from([Some(1), None]),
+    );
+    let live = (
+        VecDeque::from([
+            "live before load".to_string(),
+            "12:00 [Peer] shared".to_string(),
+            "nickname-only control".to_string(),
+        ]),
+        VecDeque::from([
+            Some("live-2".to_string()),
+            Some("shared-id".to_string()),
+            None,
+        ]),
+        VecDeque::from([None, None, None]),
+    );
+
+    let (messages, ids, db_ids) = super::merge_dm_history(db, live);
+    assert_eq!(
+        messages,
+        VecDeque::from([
+            "old history".to_string(),
+            "2024-01-01 shared".to_string(),
+            "live before load".to_string(),
+        ])
+    );
+    assert_eq!(
+        ids,
+        VecDeque::from([
+            Some("db-1".to_string()),
+            Some("shared-id".to_string()),
+            Some("live-2".to_string()),
+        ])
+    );
+    assert_eq!(db_ids, VecDeque::from([Some(1), None, None]));
+}
+
+/// A live DM that arrives before the tab is opened creates the transcript
+/// queues but not the history marker. Loading must still pull persisted rows
+/// and merge the live one in exactly once.
+#[test]
+fn test_load_dm_messages_merges_persisted_history_with_live_rows() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().unwrap();
+    let db_path = dir.path().join("dm-history.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    p2p_app::messages::save_message_with_meta(
+        "persisted line",
+        None,
+        "chat",
+        true,
+        Some("peer-history"),
+        p2p_app::messages::MessageMeta {
+            msg_id: Some("persisted-1".to_string()),
+            ..p2p_app::messages::MessageMeta::default()
+        },
+    )
+    .unwrap();
+
+    let mut state = test_app_state();
+    // Mirror `apply_dm_to_state`: a live DM populates the three queues but
+    // leaves `dm_history_loaded` unset.
+    state.dm_messages.insert(
+        "peer-history".to_string(),
+        VecDeque::from(["live line".to_string()]),
+    );
+    state.dm_message_ids.insert(
+        "peer-history".to_string(),
+        VecDeque::from([Some("live-2".to_string())]),
+    );
+    state
+        .dm_message_db_ids
+        .insert("peer-history".to_string(), VecDeque::from([None]));
+
+    load_dm_messages(&mut state, "peer-history");
+    let lines = state.dm_messages.get("peer-history").unwrap();
+    assert_eq!(lines.len(), 2, "persisted history and the live row coexist");
+    assert!(lines[0].contains("persisted line"));
+    assert_eq!(lines[1], "live line");
+    assert!(state.dm_history_loaded.contains("peer-history"));
+
+    // A second open must not duplicate either row.
+    load_dm_messages(&mut state, "peer-history");
+    assert_eq!(state.dm_messages.get("peer-history").unwrap().len(), 2);
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_load_dm_messages_existing_no_scroll_state_initializes_scroll() {
     let mut state = app_state_with_dm_messages("peer-s", 5);
     // Remove scroll state to trigger the else-if branch
