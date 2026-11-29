@@ -288,6 +288,29 @@ fn incoming_invite_writes_no_contact_but_accept_does() {
 #[cfg(feature = "test-utils")]
 #[test]
 #[serial(db)]
+fn accept_contact_updates_received_nickname() {
+    with_test_db(|| {
+        let sender = Keypair::generate_ed25519();
+        let sender_id = PeerId::from_public_key(&sender.public());
+        let peer = sender_id.to_string();
+
+        accept_contact(&peer, Some("Alice"), None).expect("first accept");
+        assert_eq!(
+            crate::get_peer_received_nickname(&peer).expect("nickname"),
+            Some("Alice".to_string())
+        );
+
+        accept_contact(&peer, Some("Bob"), None).expect("second accept");
+        assert_eq!(
+            crate::get_peer_received_nickname(&peer).expect("nickname"),
+            Some("Bob".to_string())
+        );
+    });
+}
+
+#[cfg(feature = "test-utils")]
+#[test]
+#[serial(db)]
 fn declined_invite_leaves_no_contact() {
     with_test_db(|| {
         let sender = Keypair::generate_ed25519();
