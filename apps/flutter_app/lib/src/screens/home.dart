@@ -115,6 +115,10 @@ class _HomeScreenState extends State<HomeScreen> {
   /// store contents to that route.
   final ValueNotifier<List<MobileShare>> _shareRows = ValueNotifier(const []);
 
+  /// Rust-rendered "last event" line for share events, shown verbatim by the
+  /// File shares route so it matches the TUI Shares tab.
+  final ValueNotifier<String?> _shareNotice = ValueNotifier(null);
+
   /// Offers announced by peers, keyed by peer/share id in
   /// [mergeDiscoveredShares]. A notifier lets an open discovery route see new
   /// `share_offered` events without being rebuilt.
@@ -259,6 +263,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _networkNotifier.dispose();
     _discoveredShares.dispose();
     _shareRows.dispose();
+    _shareNotice.dispose();
     super.dispose();
   }
 
@@ -540,6 +545,13 @@ class _HomeScreenState extends State<HomeScreen> {
     } catch (_) {}
   }
 
+  /// Keep the Rust-built notice from a share event so an already-open File
+  /// shares route can show the same "Last event" line as the TUI.
+  void _recordShareNotice(SwarmEventJson event) {
+    final notice = event.notice;
+    if (notice != null && notice.isNotEmpty) _shareNotice.value = notice;
+  }
+
   /// Keep the offer from a `share_offered` event in the discovery notifier.
   /// Parsing/dedup live beside the discovery widget so both are testable
   /// without a live node.
@@ -701,13 +713,16 @@ class _HomeScreenState extends State<HomeScreen> {
         break;
       // Updated/rejected events mutate persisted rows in Rust, so the UI just
       // reloads. An offer is different: nothing is persisted until the user
-      // accepts it, so Home keeps it for the discovery route.
+      // accepts it, so Home keeps it for the discovery route. The notice is
+      // rendered in Rust and shown verbatim by an open File shares route.
       case 'share_offered':
+        _recordShareNotice(event);
         _recordDiscoveredOffer(event);
         _refreshShares();
         break;
       case 'share_updated':
       case 'share_rejected':
+        _recordShareNotice(event);
         _refreshShares();
         break;
       case 'device_binding_intro':
@@ -1256,6 +1271,7 @@ class _HomeScreenState extends State<HomeScreen> {
         builder: (_) => ShareListScreen(
           shares: _shares,
           shareRows: _shareRows,
+          notice: _shareNotice,
           onOpenShare: _openShareDetail,
           onCreateShare: _createShare,
           onDiscoverShares: _openShareDiscovery,

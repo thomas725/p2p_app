@@ -1456,6 +1456,9 @@ pub struct SwarmEventJson {
     /// Notification built in Rust for incoming messages (US-027/US-028).
     /// `None` when both channels are off or the event is not a user message.
     pub notification: Option<crate::notifications::Notification>,
+    /// Rust-rendered "last event" line for share-lane events. The frontends
+    /// show it verbatim so both use the same wording.
+    pub notice: Option<String>,
 }
 
 /// Build an event envelope with only `event_type` populated, so match arms
@@ -1559,10 +1562,12 @@ fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
 /// consume them in the follow-up UI slice. Kept separate so the main event
 /// dispatcher stays under the project's per-function lint budget.
 fn share_event_json(ev: SwarmEvent) -> SwarmEventJson {
+    let notice = crate::shares::event_notice(&ev);
     match ev {
         SwarmEvent::ShareOffered { peer_id, offer } => SwarmEventJson {
             peer_id: Some(peer_id),
             content: serde_json::to_string(&crate::shares_json::ShareOfferJson::from(&offer)).ok(),
+            notice: Some(notice),
             ..event_with_type("share_offered")
         },
         SwarmEvent::ShareUpdated {
@@ -1580,6 +1585,7 @@ fn share_event_json(ev: SwarmEvent) -> SwarmEventJson {
                 "removed": removed,
             }))
             .ok(),
+            notice: Some(notice),
             ..event_with_type("share_updated")
         },
         SwarmEvent::ShareRejected {
@@ -1593,6 +1599,7 @@ fn share_event_json(ev: SwarmEvent) -> SwarmEventJson {
                 "reason": reason,
             }))
             .ok(),
+            notice: Some(notice),
             ..event_with_type("share_rejected")
         },
         other => event_with_type(&format!("unexpected share event: {other:?}")),
@@ -1700,6 +1707,7 @@ const fn default_event() -> SwarmEventJson {
         device_pubkey: None,
         audio: None,
         notification: None,
+        notice: None,
     }
 }
 
@@ -1728,6 +1736,7 @@ fn message_event_json(event_type: &str, m: crate::MessageEvent) -> SwarmEventJso
         device_pubkey: None,
         audio: None,
         notification,
+        notice: None,
     }
 }
 

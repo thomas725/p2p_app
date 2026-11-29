@@ -89,6 +89,27 @@ void main() {
     },
   );
 
+  testWidgets('Rust-built share notice renders verbatim as Last event', (
+    tester,
+  ) async {
+    const notice = 'Holiday photos offered by peer-offer (share-1, rev 7)';
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ShareList(
+            shares: const [],
+            onOpenShare: (_) {},
+            notice: notice,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('shares-last-event')), findsOneWidget);
+    expect(find.text('Last event: $notice'), findsOneWidget);
+  });
+
   testWidgets('empty state explains where shares come from', (tester) async {
     await tester.pumpWidget(listApp(shares: const [], onOpen: (_) {}));
     await tester.pump();

@@ -522,38 +522,13 @@ fn log_file_received_event(ev: SwarmEvent) {
     ));
 }
 
-/// Human-readable line a share event leaves on the Shares tab. Kept pure so
-/// the wording is testable without a live swarm or state lock.
-fn share_event_notice(ev: &SwarmEvent) -> String {
-    match ev {
-        SwarmEvent::ShareOffered { peer_id, offer } => format!(
-            "{} offered by {peer_id} ({}, rev {})",
-            offer.name, offer.share_id, offer.revision
-        ),
-        SwarmEvent::ShareUpdated {
-            peer_id,
-            share_id,
-            revision,
-            written,
-            removed,
-        } => format!(
-            "{share_id} updated to rev {revision} by {peer_id} ({written} written, {removed} removed)"
-        ),
-        SwarmEvent::ShareRejected {
-            peer_id,
-            share_id,
-            reason,
-        } => format!("{share_id} rejected by {peer_id}: {reason}"),
-        other => format!("unexpected share event: {other:?}"),
-    }
-}
-
 /// Share events refresh the read-only Shares tab and leave a visible notice.
 /// The core already applied any downloaded manifest before the event was
 /// emitted, so this is a notification plus a re-read of the canonical store —
-/// never a second apply.
+/// never a second apply. The wording comes from the canonical Rust formatter
+/// shared with Flutter and the web event envelope.
 async fn handle_share_event(state: &SharedState, ev: SwarmEvent) {
-    let notice = share_event_notice(&ev);
+    let notice = p2p_app::shares::event_notice(&ev);
     let mut s = state.lock().await;
     // An offer is untrusted metadata and is not persisted until the user
     // accepts it. Keep it keyed by announcing peer so one peer cannot replace

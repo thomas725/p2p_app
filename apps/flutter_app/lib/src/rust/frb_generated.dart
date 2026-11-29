@@ -4484,8 +4484,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   SwarmEventJson dco_decode_swarm_event_json(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 14)
-      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
+    if (arr.length != 15)
+      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
     return SwarmEventJson(
       eventType: dco_decode_String(arr[0]),
       peerId: dco_decode_opt_String(arr[1]),
@@ -4501,6 +4501,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       devicePubkey: dco_decode_opt_list_prim_u_8_strict(arr[11]),
       audio: dco_decode_opt_list_prim_i_16_strict(arr[12]),
       notification: dco_decode_opt_box_autoadd_notification(arr[13]),
+      notice: dco_decode_opt_String(arr[14]),
     );
   }
 
@@ -5801,6 +5802,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_notification = sse_decode_opt_box_autoadd_notification(
       deserializer,
     );
+    var var_notice = sse_decode_opt_String(deserializer);
     return SwarmEventJson(
       eventType: var_eventType,
       peerId: var_peerId,
@@ -5816,6 +5818,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       devicePubkey: var_devicePubkey,
       audio: var_audio,
       notification: var_notification,
+      notice: var_notice,
     );
   }
 
@@ -6906,6 +6909,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_list_prim_u_8_strict(self.devicePubkey, serializer);
     sse_encode_opt_list_prim_i_16_strict(self.audio, serializer);
     sse_encode_opt_box_autoadd_notification(self.notification, serializer);
+    sse_encode_opt_String(self.notice, serializer);
   }
 
   @protected

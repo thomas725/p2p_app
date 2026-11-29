@@ -2366,7 +2366,7 @@ impl AppState {
     /// Seed the broadcast badge from the persisted watermark at startup. With
     /// unread rows the pane opens on the first unread message (as in Flutter)
     /// instead of auto-scrolling past them while claiming "N new".
-    pub const fn seed_broadcast_unread(&mut self, unread: usize) {
+    pub fn seed_broadcast_unread(&mut self, unread: usize) {
         if unread == 0 || self.messages.is_empty() {
             return;
         }

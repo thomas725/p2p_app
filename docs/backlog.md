@@ -301,6 +301,11 @@ Shipped after the core:
   Flutter's share detail/publish routes display the label instead of raw bytes.
   Record:
   [`archive/2026-11-29_rust_owned_share_size_labels.md`](archive/2026-11-29_rust_owned_share_size_labels.md).
+- Rust-owned share-event notices: `shares::event_notice` is the one formatter
+  behind the TUI Shares "Last event" line and a new `SwarmEventJson.notice`
+  field; Flutter's File shares route renders that line verbatim over both
+  transports. Record:
+  [`archive/2026-11-29_rust_owned_share_event_notices.md`](archive/2026-11-29_rust_owned_share_event_notices.md).
 
 Still open (UI/integration, not protocol work):
 

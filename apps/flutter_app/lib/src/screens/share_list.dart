@@ -34,6 +34,7 @@ class ShareList extends StatefulWidget {
     required this.shares,
     required this.onOpenShare,
     this.onCreateShare,
+    this.notice,
   });
 
   final List<MobileShare> shares;
@@ -43,6 +44,10 @@ class ShareList extends StatefulWidget {
   /// action when absent keeps read-only embeds honest.
   final Future<void> Function(String name)? onCreateShare;
 
+  /// Rust-built line describing the most recent share event. Displayed
+  /// verbatim so both frontends name offers, updates and rejections the same.
+  final String? notice;
+
   @override
   State<ShareList> createState() => _ShareListState();
 }
@@ -51,6 +56,7 @@ class _ShareListState extends State<ShareList> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final notice = widget.notice;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -79,6 +85,17 @@ class _ShareListState extends State<ShareList> {
             ],
           ),
         ),
+        if (notice != null && notice.isNotEmpty)
+          Container(
+            key: const Key('shares-last-event'),
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: cs.surfaceContainerHighest,
+            child: Text(
+              'Last event: $notice',
+              style: TextStyle(color: cs.onSurfaceVariant),
+            ),
+          ),
         Expanded(
           child: widget.shares.isEmpty
               ? Center(
@@ -148,6 +165,7 @@ class ShareListScreen extends StatelessWidget {
     this.onCreateShare,
     this.onDiscoverShares,
     this.shareRows,
+    this.notice,
     this.onNavigate,
     this.currentTab = 4,
   });
@@ -161,20 +179,29 @@ class ShareListScreen extends StatelessWidget {
   /// share created or deleted from a pushed route is visible on return.
   final ValueListenable<List<MobileShare>>? shareRows;
 
+  /// Rust-built "last event" line. Home updates it from the event envelope so
+  /// an already-open route shows the same notice as the TUI Shares tab.
+  final ValueListenable<String?>? notice;
+
   final void Function(int)? onNavigate;
   final int currentTab;
 
   @override
   Widget build(BuildContext context) {
-    final rows = shareRows;
-    if (rows == null) return _buildScreen(context, shares);
-    return ValueListenableBuilder<List<MobileShare>>(
-      valueListenable: rows,
-      builder: (context, current, _) => _buildScreen(context, current),
+    final listens = <Listenable>[?shareRows, ?notice];
+    if (listens.isEmpty) return _buildScreen(context, shares, null);
+    return ListenableBuilder(
+      listenable: Listenable.merge(listens),
+      builder: (context, _) =>
+          _buildScreen(context, shareRows?.value ?? shares, notice?.value),
     );
   }
 
-  Widget _buildScreen(BuildContext context, List<MobileShare> shares) {
+  Widget _buildScreen(
+    BuildContext context,
+    List<MobileShare> shares,
+    String? notice,
+  ) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('File shares'),
@@ -192,6 +219,7 @@ class ShareListScreen extends StatelessWidget {
         shares: shares,
         onOpenShare: onOpenShare,
         onCreateShare: onCreateShare,
+        notice: notice,
       ),
       bottomNavigationBar: onNavigate == null
           ? null

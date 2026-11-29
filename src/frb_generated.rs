@@ -4654,6 +4654,7 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
         let mut var_audio = <Option<Vec<i16>>>::sse_decode(deserializer);
         let mut var_notification =
             <Option<crate::notifications::Notification>>::sse_decode(deserializer);
+        let mut var_notice = <Option<String>>::sse_decode(deserializer);
         return crate::mobile_node::SwarmEventJson {
             event_type: var_eventType,
             peer_id: var_peerId,
@@ -4669,6 +4670,7 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
             device_pubkey: var_devicePubkey,
             audio: var_audio,
             notification: var_notification,
+            notice: var_notice,
         };
     }
 }
@@ -5718,6 +5720,7 @@ impl flutter_rust_bridge::IntoDart for crate::mobile_node::SwarmEventJson {
             self.device_pubkey.into_into_dart().into_dart(),
             self.audio.into_into_dart().into_dart(),
             self.notification.into_into_dart().into_dart(),
+            self.notice.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -6551,6 +6554,7 @@ impl SseEncode for crate::mobile_node::SwarmEventJson {
         <Option<Vec<u8>>>::sse_encode(self.device_pubkey, serializer);
         <Option<Vec<i16>>>::sse_encode(self.audio, serializer);
         <Option<crate::notifications::Notification>>::sse_encode(self.notification, serializer);
+        <Option<String>>::sse_encode(self.notice, serializer);
     }
 }
 

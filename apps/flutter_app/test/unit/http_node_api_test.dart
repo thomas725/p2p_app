@@ -433,6 +433,27 @@ void main() {
       api.stopEventPump();
     });
 
+    test('share events carry the Rust-rendered notice verbatim', () async {
+      final fake = FakeRemoteTransport();
+      final api = HttpNodeApi(connect: () async => fake);
+      SwarmEventJson? received;
+      api.startEventPump((event) => received = event);
+
+      fake.pushEvent({
+        'eventType': 'share_updated',
+        'peerId': 'peer-9',
+        'notice': 'share-9 updated to rev 4 by peer-9 (2 written, 1 removed)',
+      });
+      await FakeRemoteTransport.pump();
+
+      expect(received!.eventType, 'share_updated');
+      expect(
+        received!.notice,
+        'share-9 updated to rev 4 by peer-9 (2 written, 1 removed)',
+      );
+      api.stopEventPump();
+    });
+
     test('response frames are not delivered as events', () async {
       final fake = FakeRemoteTransport();
       final delivered = <SwarmEventJson>[];

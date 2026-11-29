@@ -520,6 +520,7 @@ class HttpNodeApi implements NodeApi {
           ? null
           : Int16List.fromList((audio as List<dynamic>).cast<int>()),
       notification: notificationFromJson(m['notification']),
+      notice: m['notice'] as String?,
     );
   }
 

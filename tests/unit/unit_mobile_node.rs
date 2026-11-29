@@ -193,6 +193,46 @@ fn test_event_to_json_share_offered_uses_camel_case() {
     assert_eq!(content["publicWrite"], true);
     assert_eq!(content["ownerUserId"], "owner");
     assert!(content.get("share_id").is_none());
+    assert_eq!(
+        j.notice.as_deref(),
+        Some("Photos offered by peer-7 (share-42, rev 3)")
+    );
+}
+
+#[test]
+fn test_event_to_json_share_updated_notice() {
+    let j = event_to_json(SwarmEvent::ShareUpdated {
+        peer_id: "peer-9".into(),
+        share_id: "share-9".into(),
+        revision: 4,
+        written: 2,
+        removed: 1,
+    });
+    assert_eq!(j.event_type, "share_updated");
+    assert_eq!(
+        j.notice.as_deref(),
+        Some("share-9 updated to rev 4 by peer-9 (2 written, 1 removed)")
+    );
+}
+
+#[test]
+fn test_event_to_json_share_rejected_notice() {
+    let j = event_to_json(SwarmEvent::ShareRejected {
+        peer_id: "peer-owner".into(),
+        share_id: "share-3".into(),
+        reason: "stale revision".into(),
+    });
+    assert_eq!(j.event_type, "share_rejected");
+    assert_eq!(
+        j.notice.as_deref(),
+        Some("share-3 rejected by peer-owner: stale revision")
+    );
+}
+
+#[test]
+fn test_event_to_json_non_share_event_has_no_notice() {
+    let j = event_to_json(SwarmEvent::PeerConnected("p1".into()));
+    assert!(j.notice.is_none());
 }
 
 #[test]

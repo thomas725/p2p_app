@@ -1530,7 +1530,7 @@ fn test_share_event_notice_offered() {
         peer_id: "peer-offer".to_string(),
         offer: share_offer(),
     };
-    let notice = share_event_notice(&ev);
+    let notice = p2p_app::shares::event_notice(&ev);
     assert!(notice.contains("Holiday photos"), "got: {notice}");
     assert!(notice.contains("share-1"), "got: {notice}");
     assert!(notice.contains("peer-offer"), "got: {notice}");
@@ -1546,7 +1546,7 @@ fn test_share_event_notice_updated() {
         written: 3,
         removed: 1,
     };
-    let notice = share_event_notice(&ev);
+    let notice = p2p_app::shares::event_notice(&ev);
     assert!(notice.contains("share-2"), "got: {notice}");
     assert!(notice.contains("rev 9"), "got: {notice}");
     assert!(notice.contains("peer-update"), "got: {notice}");
@@ -1561,7 +1561,7 @@ fn test_share_event_notice_rejected() {
         share_id: "share-3".to_string(),
         reason: "stale revision".to_string(),
     };
-    let notice = share_event_notice(&ev);
+    let notice = p2p_app::shares::event_notice(&ev);
     assert!(notice.contains("share-3"), "got: {notice}");
     assert!(notice.contains("peer-owner"), "got: {notice}");
     assert!(notice.contains("stale revision"), "got: {notice}");
@@ -1569,7 +1569,7 @@ fn test_share_event_notice_rejected() {
 
 #[test]
 fn test_share_event_notice_fallback_never_panics() {
-    let notice = share_event_notice(&SwarmEvent::PeerConnected("peer-x".to_string()));
+    let notice = p2p_app::shares::event_notice(&SwarmEvent::PeerConnected("peer-x".to_string()));
     assert!(
         notice.starts_with("unexpected share event:"),
         "got: {notice}"

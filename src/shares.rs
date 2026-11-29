@@ -267,6 +267,37 @@ pub fn merge_discovered_share(
     discovered.push(DiscoveredShare { peer_id, offer });
 }
 
+/// Human-readable line a share-lane event leaves in the frontend's share view.
+///
+/// Both frontends show this verbatim, so the wording lives here rather than in
+/// a TUI handler or a Dart string template. The helper stays total: the event
+/// dispatcher only routes share variants here, while a direct call with any
+/// other event gets an explicit fallback instead of a panic.
+#[must_use]
+pub fn event_notice(ev: &crate::SwarmEvent) -> String {
+    match ev {
+        crate::SwarmEvent::ShareOffered { peer_id, offer } => format!(
+            "{} offered by {peer_id} ({}, rev {})",
+            offer.name, offer.share_id, offer.revision
+        ),
+        crate::SwarmEvent::ShareUpdated {
+            peer_id,
+            share_id,
+            revision,
+            written,
+            removed,
+        } => format!(
+            "{share_id} updated to rev {revision} by {peer_id} ({written} written, {removed} removed)"
+        ),
+        crate::SwarmEvent::ShareRejected {
+            peer_id,
+            share_id,
+            reason,
+        } => format!("{share_id} rejected by {peer_id}: {reason}"),
+        other => format!("unexpected share event: {other:?}"),
+    }
+}
+
 /// One share as the domain layer exposes it (a parsed view of `ShareRow`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Share {

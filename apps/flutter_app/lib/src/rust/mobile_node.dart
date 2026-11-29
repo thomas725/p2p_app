@@ -458,6 +458,10 @@ class SwarmEventJson {
   /// `None` when both channels are off or the event is not a user message.
   final Notification? notification;
 
+  /// Rust-rendered "last event" line for share-lane events. The frontends
+  /// show it verbatim so both use the same wording.
+  final String? notice;
+
   const SwarmEventJson({
     required this.eventType,
     this.peerId,
@@ -473,6 +477,7 @@ class SwarmEventJson {
     this.devicePubkey,
     this.audio,
     this.notification,
+    this.notice,
   });
 
   @override
@@ -490,7 +495,8 @@ class SwarmEventJson {
       groupId.hashCode ^
       devicePubkey.hashCode ^
       audio.hashCode ^
-      notification.hashCode;
+      notification.hashCode ^
+      notice.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -510,5 +516,6 @@ class SwarmEventJson {
           groupId == other.groupId &&
           devicePubkey == other.devicePubkey &&
           audio == other.audio &&
-          notification == other.notification;
+          notification == other.notification &&
+          notice == other.notice;
 }
