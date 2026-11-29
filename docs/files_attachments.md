@@ -113,7 +113,11 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
   are keyed by verified `user_id` from `identity::find_user_id_for_peer`.
   `can_read`/`can_write` fail closed on DB errors and unbound peers.
 - **Snapshots and writes**: `shares::snapshot_tree` stores every regular file
-  content-addressed and skips symlinks. `accept_submitted_manifest` resolves the
+  content-addressed and skips symlinks. `shares::add_files_to_share` is the
+  explicit single-file counterpart: it validates each source as a regular file
+  with a safe basename, copies it through `files::store_outgoing_file`, replaces
+  duplicates by basename, sorts entries, bumps the cached revision and commits
+  through `save_manifest`. `accept_submitted_manifest` resolves the
   requester's ACL on the write transaction's connection and checks `base_revision`
   there too, so a grant revoked or a revision advanced between the check and the
   write is observed and denied; a writer whose base is stale refreshes and
@@ -226,9 +230,14 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
   frontends. Native Flutter detail routes now also bind/clear the local folder
   and snapshot it into the next revision through the same Rust facade; the
   browser hides those actions because it cannot supply a server-local path.
-  The TUI also adds one explicit file with `A`: Rust resolves it under the bound
-  folder, stores the blob and bumps the manifest revision. A native explicit
-  picker remains the open Flutter gap.
+  The TUI now also adds explicit local files with `A`: a captured-target path
+  prompt calls `shares::add_files_to_share` directly. Sources inside the bound
+  folder keep their relative layout; any other readable regular file is
+  flattened to its validated basename. Rust rejects symlinked components,
+  unsafe paths, entry-cap overflows and stale/missing cached manifests, then
+  stores the blobs, replaces duplicate manifest paths and bumps the revision.
+  A rejected path keeps the text open for correction. A native explicit picker
+  remains the open Flutter gap.
 
 ## Blob lifecycle / GC (`attachment-gc` feature) — 2026-10-04
 

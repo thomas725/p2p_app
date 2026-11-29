@@ -185,8 +185,8 @@ pub fn render_input_section(
         )
     } else if state.is_editing_public_dht_addresses() {
         "Published DHT addresses (comma-separated IPs)".to_string()
-    } else if state.input_mode == crate::InputMode::AddingShareFile {
-        "Add share file (path in bound folder)".to_string()
+    } else if state.input_mode == crate::InputMode::AddingShareFiles {
+        "Add local file".to_string()
     } else if state.input_mode == crate::InputMode::BindingShare {
         "Bind share folder".to_string()
     } else if state.input_mode == crate::InputMode::CreatingShare {
@@ -300,7 +300,7 @@ Info: Ctrl+P -> connected peer / bound device | click a peer row for its Peer In
 Contacts: i Info | e expand | c call | d link device | Ctrl+N edit contact name | / search | 1-5 sort | o reverse
 Groups: g create/join | d leave | y confirm leave
 Peer Info: n local nickname | c call | d link device | b block / unblock
-Shares: Up/Down share | Left/Right peer | Ctrl+Up/Down grant | Ctrl+Left/Right file | c create | b bind/clear folder | s snapshot | u publish | p private/public | w anon writes | f discover | j/k offer | Enter accept | d mark delete | Ctrl+D publish deletions | D delete share | a add | x revoke | m manifest | o re-advertise | r refresh
+Shares: Up/Down share | Left/Right peer | Ctrl+Up/Down grant | Ctrl+Left/Right file | c create | b bind/clear folder | A add file | s snapshot | u publish | p private/public | w anon writes | f discover | j/k offer | Enter accept | d mark delete | Ctrl+D publish deletions | D delete share | a add grant | x revoke | m manifest | o re-advertise | r refresh
 Log: Ctrl+C copy all logs | c clear logs
 Info: n own nickname | d dial | Ctrl+D find peer ID | Ctrl+F friend request | b/r add peer | x remove | l LAN only | p public DHT | a any address | e edit IPs | t dark/light | c accent | s sound | o desktop alert
 

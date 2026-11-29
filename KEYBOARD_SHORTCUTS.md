@@ -26,7 +26,8 @@ The TUI's **Info** tab (internally `TabContent::Settings`) splits editable
 preferences on the left from identity/status/network details on the right.
 Shares is a permanent suffix tab after Info. While a modal prompt owns the
 input (nickname, message edit, reaction, group name, dial, network peer, share
-creation or share grant), `Tab` and `Shift+Tab` are no-ops so the prompt cannot be stranded
+creation, share grant, share folder binding or share file path), `Tab` and
+`Shift+Tab` are no-ops so the prompt cannot be stranded
 on another tab — except in the add-grant prompt, where `Tab` toggles the mode.
 Contacts search is inline, not modal: Tab and arrows keep working there.
 Moving focus away from Contacts — by Tab, a tab click, a row click, or opening
@@ -358,13 +359,17 @@ event" line. Locally owned shares can be toggled between private/public and can
 allow anonymous writes while public; the canonical store refuses changes to
 accepted peer shares. Grants are editable here too, and connected peers are
 ordered by peer ID. `c` creates a private, read-only share, `b` binds or clears
-its local folder, `A` adds one explicit file from that folder, `s` snapshots the
-folder into the next revision, and `u` publishes the cached snapshot to the
-selected peer. Adding a file asks for a path under the bound folder; Rust
-validates it, stores the blob and bumps the manifest revision. Manifest files
-can be marked for deletion and the next revision submitted to a connected peer.
-`D` deletes the selected share locally after confirmation; the share row, entries
-and grants are removed while the bound folder and stored blobs are kept.
+its local folder, `A` adds explicit local files from a path prompt, `s`
+snapshots the bound folder into the next revision, and `u` publishes the cached
+snapshot to the selected peer. Sources inside the bound folder keep their
+relative paths; other readable regular files are flattened to their basenames.
+Rust rejects symlinked components, unsafe paths and stale manifests, stores the
+blob and bumps the manifest revision; an account owner check is deliberately
+not applied locally because the receiving peer enforces the share ACL. Manifest
+files can be marked for deletion and the next revision submitted to a connected
+peer. `D` deletes the selected share locally after confirmation; the share row,
+entries and grants are removed while the bound folder and stored blobs are
+kept.
 
 | Key | Action |
 |-----|--------|
@@ -380,7 +385,7 @@ and grants are removed while the bound folder and stored blobs are kept.
 | `Click` in the list pane | Select that share (the detail pane follows) |
 | `c` | Create a private, read-only share from a name prompt |
 | `b` | Bind or clear a local folder for the selected share |
-| `A` | Add one file from the bound folder to the next manifest revision |
+| `A` | Add explicit local file(s) to the selected share from a path prompt |
 | `s` | Snapshot the bound folder into the next manifest revision |
 | `u` | Publish the cached snapshot to the selected connected peer |
 | `a` | Add or upgrade a grant on the selected private share |
@@ -415,6 +420,14 @@ to guess a path when no folder is bound and reloads the manifest after Rust
 walks the folder. `u` requires a fresh, non-initial snapshot and a connected
 peer: it sends the previous revision as the base and leaves ACL and stale-write
 enforcement to the receiving peer.
+
+`A` opens a path prompt for one local file and captures the selected share id in
+the same way. `Enter` calls `shares::add_files_to_share`: Rust validates that the
+source is a regular file with a safe basename, copies its bytes into the blob
+store, replaces any existing entry with that basename, sorts the manifest, bumps
+the revision and reloads the share list with a visible notice. Missing,
+non-regular or unsafe paths and a stale cached manifest keep the prompt open
+with its text and an error popup; `Esc` cancels without writing.
 
 The add prompt takes a verified user id. `Tab` switches between `readonly`
 and `readwrite`, `Enter` saves through Rust's canonical grant store, and `Esc`
@@ -454,7 +467,7 @@ only needed after an action whose result arrives asynchronously.
 
 | Key | Action |
 |-----|--------|
-| `Enter` | Send the message / save a local message edit / save the nickname / confirm the group or share-grant prompt |
+| `Enter` | Send the message / save a local edit, nickname, share name, folder binding or file path / confirm the group or share-grant prompt |
 | `Shift+Enter` | New line in a multi-line message |
 | `Esc` | Cancel the edit in progress, or unwind one layer (see the chain below) |
 | `/file <path>` | Attach a local file and send it (see below) |
@@ -512,7 +525,8 @@ why typing `?` inside a prompt still inserts a question mark.
 decline a device-binding request or friend request, cancel a group leave, or
 cancel a local message deletion — followed by a live call overlay. Otherwise it cancels the
 innermost active layer: dismiss the popup → cancel a local message edit →
-cancel a reaction → cancel a share-grant edit → clear the Contacts search →
+cancel a reaction → cancel a share-grant edit → cancel a share-folder binding →
+cancel a share file add → cancel share creation → clear the Contacts search →
 cancel a nickname edit (own install or selected user contact) → cancel the group create/join
 prompt → cancel a peer dial → cancel a peer lookup → cancel network-peer entry → clear the active conversation's reply
 draft → clear that conversation's message selection → return to the Chat tab. A second `Esc` is

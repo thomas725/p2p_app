@@ -69,9 +69,11 @@ pub enum InputMode {
     /// tab). An empty prompt clears the binding; Rust canonicalises and
     /// validates the folder before it is stored.
     BindingShare,
-    /// Capturing one explicit file from a share's bound folder to add to its
-    /// manifest (Shares tab). Rust derives the relative path from the binding.
-    AddingShareFile,
+    /// Capturing explicit local file paths to add to the selected share's
+    /// manifest (Shares tab). Paths inside the bound folder keep their relative
+    /// layout; any other readable regular file is flattened to its basename.
+    /// Rust owns symlink/path validation, blob storage and versioning.
+    AddingShareFiles,
     /// Capturing a `from;to` time filter for a device location-track GPX export
     /// (Direct/DM tab; the source device is held in `AppState::location_export_peer_id`).
     ExportingLocationTrack,
@@ -101,14 +103,14 @@ impl InputMode {
                 | Self::EditingShareGrant
                 | Self::CreatingShare
                 | Self::BindingShare
-                | Self::AddingShareFile
+                | Self::AddingShareFiles
                 | Self::ExportingLocationTrack
         )
     }
 }
 
 /// Per-tab "keep scrolled to the newest message" toggles.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct AutoScrollFlags {
     /// Broadcast chat tab.
     pub chat: bool,

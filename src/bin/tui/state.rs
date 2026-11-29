@@ -66,7 +66,7 @@ pub struct CallMediaStatus {
 }
 
 /// Terminal input/output environment flags for the TUI runtime.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct TerminalEnv {
     /// Whether the terminal genuinely delivers kitty-keyboard encoding (from
     /// crossterm's `supports_keyboard_enhancement()`). On `WezTerm` (kitty active)
@@ -142,6 +142,7 @@ pub enum MessageSelection {
 /// Single-writer UI state (see the module doc above).
 ///
 /// This single-writer pattern prevents race conditions and simplifies reasoning about state changes.
+#[derive(Default)]
 pub struct AppState {
     // Input mode
     /// What the shared single-line text input is currently capturing. Covers the
@@ -261,9 +262,9 @@ pub struct AppState {
     /// Grant being added/revoked in the shared editor (`None` outside it).
     pub share_grant_prompt: Option<ShareGrantPrompt>,
     /// Share captured for the active share prompt (`None` outside one). The
-    /// target id is frozen when a binding or add-file editor opens, so a reload
-    /// or cursor move cannot retarget the canonical write. `input_mode` says
-    /// which operation the captured id belongs to.
+    /// target id is frozen when a binding or add-files editor opens, so a
+    /// reload or cursor move cannot retarget the canonical write. `input_mode`
+    /// says which operation the captured id belongs to.
     pub share_prompt_target: Option<SharePromptTarget>,
     /// Latest share-lane event text, shown on the Shares tab.
     pub share_event_notice: Option<String>,
@@ -497,7 +498,7 @@ pub struct ReactionPrompt {
 }
 
 /// Share captured for a modal share editor. `InputMode` distinguishes binding
-/// a local folder from adding an explicit file, so one target slot can serve
+/// a local folder from adding explicit files, so one target slot can serve
 /// both without letting a reload or cursor move retarget either write.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SharePromptTarget {
@@ -679,7 +680,7 @@ impl AppState {
         self.cancel_contact_nickname_edit();
         self.cancel_share_grant();
         self.cancel_share_binding();
-        self.cancel_share_add_file();
+        self.cancel_add_share_files();
         self.cancel_create_share();
         self.cancel_export_location_track();
         self.cancel_public_dht_addresses();
@@ -1431,29 +1432,30 @@ impl AppState {
         was_binding
     }
 
-    /// True while the shared input captures one explicit file for a share.
+    /// True while the shared input captures explicit local files for a share.
     #[must_use]
-    pub const fn is_adding_share_file(&self) -> bool {
-        matches!(self.input_mode, p2p_app::InputMode::AddingShareFile)
+    pub const fn is_adding_share_files(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::AddingShareFiles)
     }
 
-    /// Open the file editor for one share. The target is stored so a reload or
-    /// cursor move cannot redirect the canonical `add_file_to_share` write.
-    pub fn begin_add_share_file(&mut self, share_id: String) {
-        self.input_mode = p2p_app::InputMode::AddingShareFile;
+    /// Open the explicit-file editor for one share. The target is stored in the
+    /// same slot as folder binding so a cursor move or reload cannot redirect
+    /// the manifest write.
+    pub fn begin_add_share_files(&mut self, share_id: String) {
+        self.input_mode = p2p_app::InputMode::AddingShareFiles;
         self.share_prompt_target = Some(SharePromptTarget { share_id });
         self.chat_input = TextArea::default();
     }
 
-    /// Close the add-file prompt without touching the canonical store.
-    pub fn cancel_share_add_file(&mut self) -> bool {
-        let was_editing = self.is_adding_share_file();
-        if was_editing {
+    /// Close the explicit-file prompt without touching the canonical store.
+    pub fn cancel_add_share_files(&mut self) -> bool {
+        let was_adding = self.is_adding_share_files();
+        if was_adding {
             self.input_mode = p2p_app::InputMode::Chat;
             self.share_prompt_target = None;
             self.chat_input = TextArea::default();
         }
-        was_editing
+        was_adding
     }
 
     /// Move the highlighted grant in the selected share's detail pane. Bare
@@ -2510,100 +2512,23 @@ impl AppState {
             message_ids: data.message_ids,
             message_db_ids: data.message_db_ids,
             broadcast_receipts: data.broadcast_receipts,
-            dm_messages: HashMap::new(),
-            dm_message_ids: HashMap::new(),
-            dm_message_db_ids: HashMap::new(),
-            dm_history_loaded: HashSet::new(),
             dm_receipts: data.dm_receipts,
-            reactions: HashMap::new(),
-            typing_peers: HashMap::new(),
-            typing_sent_at: HashMap::new(),
             peers: data.peers,
-            contacts: Vec::new(),
-            contacts_all: Vec::new(),
-            contact_search: String::new(),
-            expanded_contact_ids: HashSet::new(),
-            blocked_peers: HashSet::new(),
-            broadcast_sent_to_peer: HashMap::new(),
             group_summaries: data.groups,
-            group_messages: HashMap::new(),
-            group_message_ids: HashMap::new(),
-            group_message_db_ids: HashMap::new(),
-            group_message_peer_ids: HashMap::new(),
-            group_scroll_state: HashMap::new(),
-            group_unread_count: HashMap::new(),
-            group_selection: 0,
-            shares: Vec::new(),
-            share_grants: HashMap::new(),
-            share_selection: 0,
-            share_grant_selection: 0,
-            share_manifest_selection: 0,
-            share_deleted_paths: BTreeSet::new(),
-            share_manifest_revision: None,
-            share_grant_prompt: None,
-            share_prompt_target: None,
-            share_event_notice: None,
-            share_peer_selection: 0,
-            discovered_shares: Vec::new(),
-            share_discovery_selection: 0,
-            input_mode: p2p_app::InputMode::Chat,
-            location_export_peer_id: None,
-            dynamic_tabs: DynamicTabs::new(),
-            active_tab: 0,
-            chat_input: TextArea::default(),
-            peer_selection: 0,
-            peer_sort_column: 3,
-            peer_sort_ascending: false,
-            peer_table_offset: 0,
-            env: INITIAL_TERMINAL_ENV,
-            concurrent_peers: 0,
-            connected: p2p_app::connected::ConnectedTracker::new(),
-            last_mouse_row: 0,
-            chat_scroll_offset: 0,
-            auto_scroll: p2p_app::AutoScrollFlags {
-                chat: true,
-                log: true,
-            },
-            chat_unread_count: 0,
-            chat_area_height: 0,
-            terminal_width: 0,
-            log_scroll_offset: 0,
-            dm_scroll_state: HashMap::new(),
-            dm_unread_count: HashMap::new(),
-            dm_broadcast_scroll_state: HashMap::new(),
             own_nickname,
             local_peer_id,
             local_nicknames,
             received_nicknames,
             self_nicknames_for_peers,
             topic_str,
-            editing_nickname_peer: None,
-            contact_nickname_prompt: None,
-            popup: None,
-            pending_notifications: Vec::new(),
-            pending_clipboard: Vec::new(),
-            reply_drafts: HashMap::new(),
-            message_selection: HashMap::new(),
-            device_binding_prompt: None,
-            friend_request_prompt: None,
-            friend_request_queue: VecDeque::new(),
-            last_peer_lookup: None,
-            group_leave_prompt: None,
-            delete_message_prompt: None,
-            share_delete_prompt: None,
-            editing_message: None,
-            adding_reaction: None,
-            call_session: None,
-            call_media: CallMediaStatus::default(),
-            call_audio: TuiAudioHandle::default(),
-            db_url: String::new(), platform: String::new(),
-            network_peers: Vec::new(),
+            peer_sort_column: 3,
+            env: INITIAL_TERMINAL_ENV,
+            auto_scroll: p2p_app::AutoScrollFlags {
+                chat: true,
+                log: true,
+            },
             palette: p2p_app::theme::Palette::current(),
-            network_peer_selection: 0,
-            network_peer_kind: None,
-            pending_peer_lookup: None,
-            own_user_id: None,
-            own_user_devices: Vec::new(),
+            ..Self::default()
         }
     }
 

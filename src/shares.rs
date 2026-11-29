@@ -1166,7 +1166,7 @@ pub fn add_files_to_share(
         }
     };
     manifest.share_id = share_id.to_string();
-    manifest.name = share.name.clone();
+    manifest.name.clone_from(&share.name);
 
     let mut sources = BTreeMap::new();
     for source in source_paths {

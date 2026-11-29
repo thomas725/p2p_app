@@ -399,15 +399,25 @@ Shipped after the core:
   snapshots instead of constructor rows, with group writes sequenced so a stale
   load cannot evict a newer invite. Record:
   [`archive/2026-11-29_flutter_live_detail_routes.md`](archive/2026-11-29_flutter_live_detail_routes.md).
-- The TUI Shares tab adds one explicit file from a bound folder through a
-  captured-target prompt: Rust validates the path, stores the blob and bumps the
-  manifest revision. Record:
-  [`archive/2026-11-29_tui_share_add_file.md`](archive/2026-11-29_tui_share_add_file.md).
+- TUI Shares tab action for adding explicit local files: `A` opens a
+  captured-target path prompt and calls `shares::add_files_to_share`. The helper
+  accepts one or more arbitrary readable regular files, keeps relative paths
+  for sources inside the bound folder and flattens other sources to a validated
+  basename. It rejects symlinked components, unsafe paths, entry-cap overflows
+  and stale/missing cached manifests, stores blobs, replaces duplicate manifest
+  paths, bumps the revision and reloads the list with a visible notice. Rejected
+  paths keep the prompt text, and a reload or cursor move cannot retarget the
+  write. No local account-owner check is applied because staging bytes is
+  harmless and the receiving peer enforces the share ACL on publish. Records:
+  [`archive/2026-11-29_tui_share_add_file.md`](archive/2026-11-29_tui_share_add_file.md)
+  (original bound-folder scope) and
+  [`archive/2026-11-29_tui_share_add_files.md`](archive/2026-11-29_tui_share_add_files.md)
+  (current arbitrary-path, multi-file helper).
 
 Still open (UI/integration, not protocol work):
 
-- Flutter's share detail route still needs a native picker for adding one
-  explicit file. The TUI's typed-path `A` action and both frontends' folder
+- Flutter's share detail route still needs a native picker for adding one or
+  more explicit files. The TUI's typed-path `A` action and both frontends' folder
   binding/snapshot/publish flows already ship; the browser remains a display
   client and cannot supply a server-local path.
 

@@ -1704,6 +1704,34 @@ fn share_prompt_target_captures_binding_and_prefills_the_root() {
 }
 
 #[test]
+fn share_add_files_prompt_captures_its_target_and_cancels_on_tab_switch() {
+    let mut s = test_app_state();
+    assert!(!s.is_adding_share_files());
+    assert!(!s.is_modal_editor());
+
+    s.begin_add_share_files("share-a".to_string());
+    assert!(s.is_adding_share_files());
+    assert!(s.is_modal_editor());
+    assert_eq!(
+        s.share_prompt_target
+            .as_ref()
+            .map(|prompt| prompt.share_id.as_str()),
+        Some("share-a")
+    );
+    s.chat_input.insert_str("/tmp/a.txt");
+
+    s.finalize_tab_input();
+    assert!(!s.is_adding_share_files());
+    assert!(s.share_prompt_target.is_none());
+    assert_eq!(s.chat_input.lines().join("\n"), "");
+
+    s.begin_add_share_files("share-b".to_string());
+    assert!(s.cancel_add_share_files());
+    assert!(!s.is_adding_share_files());
+    assert!(!s.cancel_add_share_files(), "cancel is idempotent");
+}
+
+#[test]
 fn share_peer_selection_uses_canonical_order_and_clamps() {
     use crossterm::event::KeyCode;
 

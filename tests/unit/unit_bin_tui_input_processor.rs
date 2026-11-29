@@ -7404,6 +7404,185 @@ fn test_share_binding_keeps_captured_target_after_reload_and_rejects_bad_root() 
 
 #[test]
 #[serial]
+fn test_share_add_files_through_real_keys_keeps_target_and_error_text() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_db_dir, mut state, first_id) =
+            share_db_state("owner", p2p_app::shares::ShareKind::Private, false, &[]);
+        let other = p2p_app::shares::create_share(
+            "Other",
+            "owner",
+            p2p_app::shares::ShareKind::Private,
+            false,
+            None,
+        )
+        .expect("create other share");
+        state.reload_shares();
+        let first_index = state
+            .shares
+            .iter()
+            .position(|share| share.share_id == first_id)
+            .expect("first share");
+        state.select_share(first_index);
+        let mut session = KeySession::new(state);
+
+        let frame = session.frame_text().await;
+        assert!(frame.contains("A: add file"), "frame: {frame}");
+
+        assert!(!session.press_char('A').await);
+        {
+            let s = session.state.lock().await;
+            assert!(s.is_adding_share_files());
+            assert!(s.is_modal_editor());
+            assert_eq!(
+                s.share_prompt_target
+                    .as_ref()
+                    .map(|prompt| prompt.share_id.as_str()),
+                Some(first_id.as_str())
+            );
+        }
+        let add_frame = session.frame_text().await;
+        assert!(
+            add_frame.contains("Add local file to"),
+            "frame: {add_frame}"
+        );
+
+        // A modal editor owns navigation and the wheel; share shortcuts only
+        // type into the prompt and cannot snapshot, bind or grant anything.
+        assert!(!session.press_code(KeyCode::Tab).await);
+        assert!(!session.press_code(KeyCode::Down).await);
+        assert!(
+            !session
+                .press_mouse(wheel_event(MouseEventKind::ScrollDown))
+                .await
+        );
+        assert!(!session.press_char('s').await);
+        assert!(!session.press_char('b').await);
+        assert!(!session.press_char('a').await);
+        assert_eq!(
+            session.state.lock().await.chat_input.lines().join("\n"),
+            "sba"
+        );
+        assert_eq!(session.drain_commands().len(), 0);
+        assert_eq!(
+            p2p_app::shares::get_share(&first_id)
+                .expect("get share")
+                .expect("present")
+                .revision,
+            0
+        );
+        for _ in 0..3 {
+            assert!(!session.press_code(KeyCode::Backspace).await);
+        }
+
+        // Simulate a share event that reloads the store and moves the cursor
+        // while the prompt is open: Enter must still write the captured share.
+        {
+            let mut s = session.state.lock().await;
+            s.reload_shares();
+            let other_index = s
+                .shares
+                .iter()
+                .position(|share| share.share_id == other.share_id)
+                .expect("other share");
+            s.select_share(other_index);
+        }
+
+        let bad_path = "/definitely/not/a/file.txt";
+        assert!(!session.type_text(bad_path).await);
+        assert!(!session.press_code(KeyCode::Enter).await);
+        {
+            let s = session.state.lock().await;
+            assert!(s.is_adding_share_files());
+            assert_eq!(s.chat_input.lines().join("\n"), bad_path);
+            assert!(
+                s.popup
+                    .as_deref()
+                    .is_some_and(|hint| hint.starts_with("Could not add share file:"))
+            );
+            assert_eq!(
+                s.share_prompt_target
+                    .as_ref()
+                    .map(|prompt| prompt.share_id.as_str()),
+                Some(first_id.as_str())
+            );
+        }
+        assert!(
+            p2p_app::shares::get_share(&first_id)
+                .expect("get share")
+                .expect("present")
+                .manifest
+                .is_none(),
+            "a rejected path must not write a manifest"
+        );
+        assert!(
+            p2p_app::shares::get_share(&other.share_id)
+                .expect("get share")
+                .expect("present")
+                .manifest
+                .is_none(),
+            "the moved selection must never become the write target"
+        );
+        for _ in 0..bad_path.chars().count() {
+            assert!(!session.press_code(KeyCode::Backspace).await);
+        }
+
+        let source_dir = TempDir::new().expect("source dir");
+        let source_path = source_dir.path().join("new.txt");
+        std::fs::write(&source_path, b"gamma").expect("write source");
+        let source = source_path.to_string_lossy().into_owned();
+        assert!(!session.type_text(&source).await);
+        assert!(!session.press_code(KeyCode::Enter).await);
+
+        let stored = p2p_app::shares::get_share(&first_id)
+            .expect("get share")
+            .expect("present");
+        assert_eq!(stored.revision, 1);
+        let manifest = stored.manifest.expect("manifest");
+        assert_eq!(manifest.share_id, first_id);
+        assert_eq!(manifest.revision, 1);
+        assert_eq!(manifest.entries.len(), 1);
+        assert_eq!(manifest.entries[0].path, "new.txt");
+        assert_eq!(manifest.entries[0].size, 5);
+        assert_eq!(
+            manifest.entries[0].file_id,
+            p2p_app::files::hash_bytes(b"gamma")
+        );
+        assert!(
+            p2p_app::shares::get_share(&other.share_id)
+                .expect("get share")
+                .expect("present")
+                .manifest
+                .is_none(),
+            "the other share stays untouched"
+        );
+        {
+            let s = session.state.lock().await;
+            assert!(!s.is_adding_share_files());
+            assert!(s.share_prompt_target.is_none());
+            assert!(
+                s.share_event_notice
+                    .as_deref()
+                    .is_some_and(|notice| notice.starts_with("Added 1 file(s) to"))
+            );
+            assert_eq!(
+                s.shares
+                    .get(s.share_selection)
+                    .map(|share| share.share_id.as_str()),
+                Some(first_id.as_str()),
+                "the committed share is re-highlighted after the reload"
+            );
+        }
+        assert_eq!(session.drain_commands().len(), 0);
+    });
+    close_share_grant_db();
+}
+
+#[test]
+#[serial]
 fn test_share_bind_snapshot_and_publish_keys_are_inert_while_a_prompt_is_open() {
     let _guard = p2p_app::db::shared_db_test_lock()
         .lock()
@@ -7439,149 +7618,6 @@ fn test_share_bind_snapshot_and_publish_keys_are_inert_while_a_prompt_is_open() 
             None,
             "Esc must leave the canonical store untouched"
         );
-    });
-    close_share_grant_db();
-}
-
-#[test]
-#[serial]
-fn test_share_add_file_through_real_keys() {
-    let _guard = p2p_app::db::shared_db_test_lock()
-        .lock()
-        .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let rt = tokio::runtime::Runtime::new().expect("runtime");
-    rt.block_on(async {
-        let (_db_dir, mut state, share_id) =
-            share_db_state("owner", p2p_app::shares::ShareKind::Private, false, &[]);
-        let other = p2p_app::shares::create_share(
-            "Other",
-            "owner",
-            p2p_app::shares::ShareKind::Private,
-            false,
-            None,
-        )
-        .expect("create other share");
-        let root_dir = TempDir::new().expect("root dir");
-        let inside = root_dir.path().join("note.txt");
-        std::fs::write(&inside, b"alpha").expect("write file");
-        let root = root_dir.path().to_str().expect("root path");
-        p2p_app::shares::set_local_root(&share_id, Some(root)).expect("bind root");
-        state.reload_shares();
-        let other_index = state
-            .shares
-            .iter()
-            .position(|share| share.share_id == other.share_id)
-            .expect("other share");
-        let first_index = state
-            .shares
-            .iter()
-            .position(|share| share.share_id == share_id)
-            .expect("first share");
-        state.select_share(first_index);
-        let mut session = KeySession::new(state);
-
-        let frame = session.frame_text().await;
-        assert!(frame.contains("A: add file"), "frame: {frame}");
-
-        assert!(!session.press_char('A').await);
-        {
-            let s = session.state.lock().await;
-            assert!(s.is_adding_share_file());
-            assert!(s.is_modal_editor());
-            assert_eq!(
-                s.share_prompt_target
-                    .as_ref()
-                    .map(|prompt| prompt.share_id.as_str()),
-                Some(share_id.as_str())
-            );
-        }
-        // The modal editor owns navigation keys and the wheel until it commits.
-        assert!(!session.press_code(KeyCode::Tab).await);
-        assert!(!session.press_code(KeyCode::Down).await);
-        assert!(
-            !session
-                .press_mouse(wheel_event(MouseEventKind::ScrollDown))
-                .await
-        );
-
-        let outside_dir = TempDir::new().expect("outside dir");
-        let outside = outside_dir.path().join("secret.txt");
-        std::fs::write(&outside, b"secret").expect("write outside file");
-        let bad_path = outside.to_str().expect("outside path");
-        assert!(!session.type_text(bad_path).await);
-        assert!(!session.press_code(KeyCode::Enter).await);
-        {
-            let s = session.state.lock().await;
-            assert!(s.is_adding_share_file());
-            assert_eq!(s.chat_input.lines().join("\n"), bad_path);
-            assert!(
-                s.popup
-                    .as_deref()
-                    .is_some_and(|hint| hint.starts_with("Could not add share file:"))
-            );
-        }
-        assert_eq!(
-            p2p_app::shares::get_share(&share_id)
-                .expect("get share")
-                .expect("present")
-                .revision,
-            0,
-            "a rejected path must not write anything"
-        );
-
-        // Clear the rejected text, then reload and move the cursor while the
-        // prompt is open: Enter must still add to the captured share.
-        for _ in 0..bad_path.chars().count() {
-            assert!(!session.press_code(KeyCode::Backspace).await);
-        }
-        {
-            let mut s = session.state.lock().await;
-            s.reload_shares();
-            s.select_share(other_index);
-        }
-        let path = inside.to_str().expect("inside path");
-        assert!(!session.type_text(path).await);
-        assert!(!session.press_code(KeyCode::Enter).await);
-
-        let stored = p2p_app::shares::get_share(&share_id)
-            .expect("get share")
-            .expect("present");
-        assert_eq!(stored.revision, 1);
-        let manifest = stored.manifest.expect("manifest");
-        assert_eq!(manifest.revision, 1);
-        assert_eq!(manifest.entries.len(), 1);
-        assert_eq!(manifest.entries[0].path, "note.txt");
-        {
-            let s = session.state.lock().await;
-            assert!(!s.is_adding_share_file());
-            assert!(s.share_prompt_target.is_none());
-            assert!(
-                s.share_event_notice
-                    .as_deref()
-                    .is_some_and(|notice| notice.starts_with("File added to Docs"))
-            );
-            assert_eq!(
-                s.shares
-                    .get(s.share_selection)
-                    .map(|share| share.share_id.as_str()),
-                Some(share_id.as_str()),
-                "the committed share is re-highlighted after the reload"
-            );
-        }
-
-        // Esc leaves the canonical store untouched.
-        assert!(!session.press_char('A').await);
-        assert!(!session.press_code(KeyCode::Esc).await);
-        assert!(!session.state.lock().await.is_adding_share_file());
-        assert_eq!(
-            p2p_app::shares::get_share(&share_id)
-                .expect("get share")
-                .expect("present")
-                .revision,
-            1,
-            "Esc must not re-version the manifest"
-        );
-        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }

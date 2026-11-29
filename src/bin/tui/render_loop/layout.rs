@@ -61,9 +61,9 @@ pub fn render_input_section(
                 .as_ref()
                 .map_or("share", |prompt| prompt.share_id.as_str())
         )
-    } else if state.is_adding_share_file() {
+    } else if state.is_adding_share_files() {
         format!(
-            "Add file to {} (path in bound folder) - Enter to add, Esc to cancel",
+            "Add local file to {} - Enter to store, Esc to cancel",
             state
                 .share_prompt_target
                 .as_ref()
