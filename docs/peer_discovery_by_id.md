@@ -144,7 +144,7 @@ one is in flight, and only the result matching the armed ID may close the prompt
 or write the popup. Late or cancelled results are ignored, so a stale lookup
 cannot overwrite an unrelated notice.
 
-## Friend request and consent (phase 3 — shipped)
+## Friend request and consent (phases 3–4 — shipped)
 
 Discovery is not consent. The `/p2p-chat/friend-request/1.0.0` lane carries
 `FriendRequest` payloads signed by the sender's **install** key (the same Noise
@@ -223,7 +223,8 @@ local mapping remains the only fallback. Proofless hints stay labelled
    account hint is display-only and marked `(unverified)` by Rust.
 4. **Shipped.** Add account-ID resolution with a self-contained signed device
    proof so a claimed `user_id` can authorize an owner-level contact without a
-   local verification seam.
+   local verification seam. Rust's canonical notice labels the verified id as
+   `verified account {user_id}`; proofless hints keep `(unverified)`.
 
 ## Non-goals
 
