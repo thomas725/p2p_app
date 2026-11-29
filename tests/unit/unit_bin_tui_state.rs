@@ -1833,6 +1833,9 @@ fn test_open_dm_tab_initializes_both_scroll_panes() {
 
 #[test]
 fn test_close_dynamic_tab_forgets_typing_and_focuses_left() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut s = test_app_state();
     let idx = s.open_dm_tab("peer-close");
     s.switch_to_tab(idx);
@@ -1852,4 +1855,70 @@ fn test_close_dynamic_tab_forgets_typing_and_focuses_left() {
         "peer-absent".to_string()
     )));
     assert!(s.typing_peers.contains_key("peer-absent"));
+}
+
+#[test]
+fn test_close_dynamic_tab_drops_only_that_conversations_transient_state() {
+    use p2p_app::tui_tabs::TabContent;
+
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let mut s = test_app_state();
+
+    let chat = TabContent::Chat;
+    s.messages.push_back(p2p_app::DisplayMessage {
+        text: "12:00 [Alice] broadcast line".to_string(),
+        sender_peer_id: Some("peer-a".to_string()),
+    });
+    s.message_ids.push_back(Some("chat-wire".to_string()));
+    s.message_db_ids.push_back(None);
+
+    let dm = TabContent::Direct("peer-close".to_string());
+    s.dm_messages.insert(
+        "peer-close".to_string(),
+        std::collections::VecDeque::from(["12:01 [Alice] dm line".to_string()]),
+    );
+    s.dm_message_ids.insert(
+        "peer-close".to_string(),
+        std::collections::VecDeque::from([Some("dm-wire".to_string())]),
+    );
+    s.open_dm_tab("peer-close");
+
+    let group = TabContent::GroupChat("group-close".to_string());
+    s.group_messages.insert(
+        "group-close".to_string(),
+        std::collections::VecDeque::from(["12:02 [Alice] group line".to_string()]),
+    );
+    s.group_message_ids.insert(
+        "group-close".to_string(),
+        std::collections::VecDeque::from([Some("group-wire".to_string())]),
+    );
+    s.dynamic_tabs
+        .add_group_tab("group-close".to_string(), "Close group".to_string());
+
+    for tab in [&chat, &dm, &group] {
+        assert!(s.select_message(tab, 0));
+        assert!(s.begin_reply(tab).is_some());
+    }
+    for key in ["chat", "dm:peer-close", "group:group-close"] {
+        assert!(s.reply_drafts.contains_key(key));
+        assert!(s.message_selection.contains_key(key));
+    }
+
+    assert!(s.close_dynamic_tab(&dm));
+    assert!(!s.reply_drafts.contains_key("dm:peer-close"));
+    assert!(!s.message_selection.contains_key("dm:peer-close"));
+    assert!(s.reply_drafts.contains_key("chat"));
+    assert!(s.message_selection.contains_key("chat"));
+    assert!(s.reply_drafts.contains_key("group:group-close"));
+    assert!(s.message_selection.contains_key("group:group-close"));
+
+    assert!(s.close_dynamic_tab(&group));
+    assert!(!s.reply_drafts.contains_key("group:group-close"));
+    assert!(!s.message_selection.contains_key("group:group-close"));
+    assert_eq!(s.reply_drafts.len(), 1);
+    assert_eq!(s.message_selection.len(), 1);
+    assert!(s.reply_drafts.contains_key("chat"));
+    assert!(s.message_selection.contains_key("chat"));
 }

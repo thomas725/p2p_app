@@ -687,15 +687,21 @@ impl AppState {
 
     /// Close a dynamic tab through one path for keyboard and pointer input.
     ///
-    /// Direct tabs also forget their transient typing state so a reopened
-    /// conversation never inherits a stale "typing…" title. Returns `true`
-    /// when a tab was actually removed.
+    /// Closing drops the conversation's transient reply draft and message
+    /// cursor (mirroring a Flutter route pop), and a Direct tab also forgets its
+    /// typing state so a reopened conversation never inherits a stale "typing…"
+    /// title. Drafts and cursors still survive ordinary tab *switches*. Returns
+    /// `true` when a tab was actually removed.
     pub fn close_dynamic_tab(&mut self, tab_content: &p2p_app::tui_tabs::TabContent) -> bool {
         let Some(closed_idx) = self.dynamic_tabs.remove_tab(tab_content) else {
             return false;
         };
         if let p2p_app::tui_tabs::TabContent::Direct(peer_id) = tab_content {
             self.clear_typing(peer_id);
+        }
+        if let Some(key) = Self::conversation_key(tab_content) {
+            self.reply_drafts.remove(&key);
+            self.message_selection.remove(&key);
         }
         let next_tab = focus_after_close(self.active_tab, closed_idx);
         self.switch_to_tab(next_tab);
