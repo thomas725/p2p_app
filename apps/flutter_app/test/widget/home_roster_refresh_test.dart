@@ -11,7 +11,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart'
     show MobileContactDevice, MobileContactRow, MobilePeerStatus, PeerWithStats;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart'
-    show ChatMessage, ChatMessageOrigin, SwarmEventJson;
+    show ChatMessage, ChatMessageOrigin, MobileGroup, SwarmEventJson;
 import 'package:p2p_app_flutter/src/screens/home.dart';
 
 import '../helpers/fake_node_api.dart';
@@ -50,6 +50,17 @@ MobileContactRow _contact({
   lastSeen: '',
   dmCount: dm,
   broadcastSentToPeer: broadcast,
+);
+
+MobileGroup _group(
+  String id, {
+  String name = 'Invited group',
+  int members = 1,
+}) => MobileGroup(
+  groupId: id,
+  displayName: name,
+  memberCount: members,
+  isPrivate: false,
 );
 
 FakeNodeApi _fakeWithRoster(
@@ -279,5 +290,71 @@ void main() {
     // The stale load (sequence 2) finishes after the newer one (sequence 3)
     // and must not replace its row.
     expect(_contactCell(tester, 1), '2');
+  });
+
+  testWidgets('a stale group load cannot overwrite a newer invite', (
+    tester,
+  ) async {
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+
+    final gates = <Completer<List<MobileGroup>>>[];
+    final invited = _group('group-new');
+    final fake = _fakeWithRoster(() async => [_contact(peerId: 'peer-1')]);
+    var loads = 0;
+    fake.listGroupsOverride = () {
+      loads += 1;
+      // Let startup finish so events reach Home, then hold every later load.
+      if (loads == 1) return Future.value(<MobileGroup>[]);
+      final gate = Completer<List<MobileGroup>>();
+      gates.add(gate);
+      return gate.future;
+    };
+    fake.acceptGroupInviteOverride = (_) async => invited;
+    nodeApi = fake;
+
+    await _pumpHome(tester);
+    await tester.tap(find.byIcon(Icons.groups));
+    await tester.pumpAndSettle();
+    expect(gates, isEmpty);
+    expect(find.text('Groups (0)'), findsOneWidget);
+
+    // A message refresh starts first and stays in flight while the invite is
+    // accepted directly.
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'group_message',
+        groupId: 'group-other',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    expect(gates, hasLength(1));
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'group_invite',
+        groupId: 'group-new',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    // The direct invite write owns a newer sequence than the held message load;
+    // the refresh it schedules after accepting is held too.
+    expect(gates, hasLength(2));
+    expect(find.text('Invited group'), findsOneWidget);
+
+    gates[1].complete([invited]);
+    await tester.pumpAndSettle();
+    expect(find.text('Groups (1)'), findsOneWidget);
+
+    gates[0].complete([]);
+    await tester.pumpAndSettle();
+
+    // The older message load finishes last with an empty list and must not
+    // evict the group the invite added.
+    expect(find.text('Groups (1)'), findsOneWidget);
+    expect(find.text('Invited group'), findsOneWidget);
   });
 }

@@ -2394,6 +2394,53 @@ void main() {
     expect(find.text('group once'), findsOneWidget);
   });
 
+  testWidgets('an open group chat follows Home live group rows', (
+    tester,
+  ) async {
+    final rows = ValueNotifier<List<MobileGroup>>([groupRecord()]);
+    addTearDown(rows.dispose);
+    final fake = FakeNodeApi();
+    fake.loadGroupMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GroupChatScreen(
+          group: groupRecord(),
+          serviceRunning: true,
+          groupRows: rows,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Test group'), findsOneWidget);
+    expect(find.text('2 members'), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).decoration?.hintText,
+      'Message Test group...',
+    );
+
+    rows.value = [
+      MobileGroup(
+        groupId: 'group-1',
+        displayName: 'Renamed group',
+        memberCount: 5,
+        isPrivate: false,
+      ),
+    ];
+    await tester.pump();
+
+    expect(find.text('Test group'), findsNothing);
+    expect(find.text('Renamed group'), findsOneWidget);
+    expect(find.text('5 members'), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).decoration?.hintText,
+      'Message Renamed group...',
+    );
+  });
+
   testWidgets('a group reload never counts our own row as unread', (
     tester,
   ) async {

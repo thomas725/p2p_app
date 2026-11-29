@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
@@ -27,6 +28,8 @@ class PeerInfoScreen extends StatefulWidget {
     this.toggleBlock,
     this.onOpenPeerInfo,
     this.onLinkDevice,
+    this.peerRows,
+    this.contactRows,
   });
   final MobilePeerRecord peer;
   final bool serviceRunning;
@@ -76,6 +79,13 @@ class PeerInfoScreen extends StatefulWidget {
   /// bind us into their account. Mirrors the TUI Peer Info `d` action and the
   /// Contacts per-device link button. Optional: when null, no action renders.
   final void Function(MobilePeerRecord peer)? onLinkDevice;
+
+  /// Optional live Home roster. When supplied, the page resolves this peer and
+  /// its owning contact row on every rebuild so a refresh while the route is
+  /// open is visible without reopening it. The constructor snapshots remain the
+  /// fallback for standalone embeds and synthesized message senders.
+  final ValueListenable<List<MobilePeerRecord>>? peerRows;
+  final ValueListenable<List<MobileContactRow>>? contactRows;
 
   @override
   State<PeerInfoScreen> createState() => _PeerInfoScreenState();
@@ -174,13 +184,40 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     }
   }
 
-  MobilePeerRecord get _peer => _refreshed ?? widget.peer;
+  /// Resolve the peer by its stable id from Home's live roster. A nickname set
+  /// during this visit stays visible when a refresh failed to return the row.
+  MobilePeerRecord _resolvePeer(List<MobilePeerRecord>? rows) {
+    MobilePeerRecord? live;
+    if (rows != null) {
+      for (final row in rows) {
+        if (row.peerId == widget.peer.peerId) {
+          live = row;
+          break;
+        }
+      }
+    }
+    final base = live ?? _refreshed ?? widget.peer;
+    final nickname = base.localNickname ?? _localNickname;
+    if (nickname == null || nickname == base.localNickname) return base;
+    return MobilePeerRecord(
+      peerId: base.peerId,
+      firstSeen: base.firstSeen,
+      lastSeen: base.lastSeen,
+      nickname: base.nickname,
+      localNickname: nickname,
+      displayName: nickname,
+    );
+  }
 
-  String get _displayName =>
-      _refreshed?.displayName ?? _localNickname ?? widget.peer.displayName;
-
-  String? get _effectiveLocalNickname =>
-      _refreshed?.localNickname ?? _localNickname ?? widget.peer.localNickname;
+  MobileContactRow? _resolveContact(List<MobileContactRow>? rows) {
+    if (rows == null) return widget.contact;
+    for (final contact in rows) {
+      if (contact.deviceRows.any((d) => d.peerId == widget.peer.peerId)) {
+        return contact;
+      }
+    }
+    return widget.contact;
+  }
 
   // Where the displayed name came from: local nickname > received > generated.
   static (String, String) _origin(MobilePeerRecord peer) {
@@ -199,7 +236,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     );
   }
 
-  Future<void> _editNickname() async {
+  Future<void> _editNickname(MobilePeerRecord peer) async {
     final save = widget.onEditLocalNickname;
     if (save == null) return;
     // The dialog performs the save (so a rejected nickname keeps it open) and
@@ -207,8 +244,8 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     final result = await showDialog<(String, MobilePeerRecord?)>(
       context: context,
       builder: (_) => _NicknameDialog(
-        initial: _effectiveLocalNickname ?? '',
-        onSave: (name) => save(widget.peer, name),
+        initial: peer.localNickname ?? _localNickname ?? '',
+        onSave: (name) => save(peer, name),
       ),
     );
     if (result == null || !mounted) return;
@@ -223,9 +260,26 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final peer = _peer;
-    final localNickname = _effectiveLocalNickname;
-    final contact = widget.contact;
+    final listens = <Listenable>[?widget.peerRows, ?widget.contactRows];
+    if (listens.isEmpty) {
+      return _buildScreen(context, _resolvePeer(null), widget.contact);
+    }
+    return ListenableBuilder(
+      listenable: Listenable.merge(listens),
+      builder: (context, _) => _buildScreen(
+        context,
+        _resolvePeer(widget.peerRows?.value),
+        _resolveContact(widget.contactRows?.value),
+      ),
+    );
+  }
+
+  Widget _buildScreen(
+    BuildContext context,
+    MobilePeerRecord peer,
+    MobileContactRow? contact,
+  ) {
+    final localNickname = peer.localNickname;
     final quality = _quality;
     final (origin, originDetail) = _origin(
       MobilePeerRecord(
@@ -234,19 +288,19 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
         lastSeen: peer.lastSeen,
         nickname: peer.nickname,
         localNickname: localNickname,
-        displayName: _displayName,
+        displayName: peer.displayName,
       ),
     );
     return Scaffold(
       appBar: AppBar(
-        title: Text(_displayName),
+        title: Text(peer.displayName),
         actions: [
           if (widget.onEditLocalNickname != null)
             IconButton(
               key: const Key('edit-nickname-peer-info'),
               icon: const Icon(Icons.edit),
               tooltip: 'Set local nickname',
-              onPressed: _editNickname,
+              onPressed: () => _editNickname(peer),
             ),
           if (widget.toggleBlock != null)
             IconButton(
@@ -293,7 +347,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    _displayName,
+                    peer.displayName,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),

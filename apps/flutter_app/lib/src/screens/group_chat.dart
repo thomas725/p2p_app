@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
@@ -25,6 +26,7 @@ class GroupChatScreen extends StatefulWidget {
     this.onNavigate,
     this.currentTab = 2,
     this.onOpenPeerInfo,
+    this.groupRows,
   });
   final MobileGroup group;
   final bool serviceRunning;
@@ -36,6 +38,12 @@ class GroupChatScreen extends StatefulWidget {
   /// sender's Peer Info" rule. Optional so widget tests can pump without a host
   /// callback; when absent, senders are plain (non-interactive) controls.
   final void Function(String)? onOpenPeerInfo;
+
+  /// Optional live Home group list. Home refreshes it on incoming group
+  /// messages, so an open chat shows the current name and member count without
+  /// being rebuilt. The constructor snapshot remains the fallback for
+  /// standalone embeds and widget tests.
+  final ValueListenable<List<MobileGroup>>? groupRows;
 
   @override
   State<GroupChatScreen> createState() => _GroupChatScreenState();
@@ -76,7 +84,20 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   }
 
   String get _groupId => widget.group.groupId;
-  int get _memberCount => widget.group.memberCount.toInt();
+
+  /// Resolve the same group id from Home's live list so a refresh while the
+  /// chat is open updates its header. The constructor snapshot is the fallback.
+  MobileGroup get _group {
+    final rows = widget.groupRows?.value;
+    if (rows != null) {
+      for (final group in rows) {
+        if (group.groupId == widget.group.groupId) return group;
+      }
+    }
+    return widget.group;
+  }
+
+  int get _memberCount => _group.memberCount.toInt();
 
   // Sink installed while this screen is open; restored on dispose so the view
   // underneath keeps receiving events.
@@ -333,12 +354,22 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   @override
   Widget build(BuildContext context) {
+    final rows = widget.groupRows;
+    if (rows == null) return _buildScreen(context);
+    return ListenableBuilder(
+      listenable: rows,
+      builder: (context, _) => _buildScreen(context),
+    );
+  }
+
+  Widget _buildScreen(BuildContext context) {
+    final group = _group;
     return Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(widget.group.displayName),
+            Text(group.displayName),
             Text(
               _memberCount == 1 ? '1 member' : '$_memberCount members',
               style: Theme.of(context).textTheme.bodySmall,
@@ -395,7 +426,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             controller: _controller,
             enabled: widget.serviceRunning,
             hintText: widget.serviceRunning
-                ? 'Message ${widget.group.displayName}...'
+                ? 'Message ${group.displayName}...'
                 : 'Offline',
             onSend: _send,
             onPickFile: _pickAndSend,

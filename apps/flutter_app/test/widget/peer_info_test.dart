@@ -193,6 +193,49 @@ void main() {
     expect(find.text('Broadcasts sent'), findsNothing);
   });
 
+  testWidgets('live roster rows update an open peer info page', (tester) async {
+    final peerRows = ValueNotifier<List<MobilePeerRecord>>([
+      peer(firstSeen: 'stale first', lastSeen: 'stale last'),
+    ]);
+    final contactRows = ValueNotifier<List<MobileContactRow>>([
+      contact(dm: 1, broadcast: 2),
+    ]);
+    addTearDown(() {
+      peerRows.dispose();
+      contactRows.dispose();
+    });
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PeerInfoScreen(
+          peer: peer(),
+          serviceRunning: true,
+          peerRows: peerRows,
+          contactRows: contactRows,
+        ),
+      ),
+    );
+    expect(find.text('stale first'), findsOneWidget);
+    expect(find.text('1'), findsOneWidget);
+
+    peerRows.value = [
+      peer(
+        localNickname: 'Renamed',
+        firstSeen: 'fresh first',
+        lastSeen: 'fresh last',
+      ),
+    ];
+    contactRows.value = [contact(dm: 4, broadcast: 5)];
+    await tester.pump();
+
+    expect(find.text('Renamed'), findsWidgets);
+    expect(find.text('fresh first'), findsOneWidget);
+    expect(find.text('fresh last'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget);
+    expect(find.text('5'), findsOneWidget);
+    expect(find.text('stale first'), findsNothing);
+  });
+
   testWidgets('seen timestamps render verbatim from Rust', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

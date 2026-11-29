@@ -395,6 +395,10 @@ Shipped after the core:
   resumes after teardown, a continued session owes one final marker, and
   adapter close plus `onFinished` happen exactly once. Record:
   [`archive/2026-11-29_flutter_location_session_teardown.md`](archive/2026-11-29_flutter_location_session_teardown.md).
+- Open Flutter Peer Info and Group Chat routes follow Home's live roster/group
+  snapshots instead of constructor rows, with group writes sequenced so a stale
+  load cannot evict a newer invite. Record:
+  [`archive/2026-11-29_flutter_live_detail_routes.md`](archive/2026-11-29_flutter_live_detail_routes.md).
 
 Still open (UI/integration, not protocol work):
 

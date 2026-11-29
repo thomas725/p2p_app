@@ -643,8 +643,19 @@ class FakeNodeApi implements NodeApi {
   Future<MobileGroup> createGroup({required String name}) =>
       throw UnimplementedError();
 
+  /// Returned by [listGroups] when set; otherwise the call throws. A future
+  /// lets a test hold a group load open while another group write happens.
+  FutureOr<List<MobileGroup>> Function()? listGroupsOverride;
+
   @override
-  Future<List<MobileGroup>> listGroups() => throw UnimplementedError();
+  Future<List<MobileGroup>> listGroups() async {
+    _record('listGroups');
+    final override = listGroupsOverride;
+    if (override == null) {
+      throw UnimplementedError('set listGroupsOverride in this test');
+    }
+    return override();
+  }
 
   /// Returned by [loadGroupMessages] when set; otherwise the call throws.
   /// May be a future so tests can hold a reload open while another action runs.
@@ -684,9 +695,18 @@ class FakeNodeApi implements NodeApi {
     return override(groupId, content, replyTo);
   }
 
+  /// Returned by [acceptGroupInvite] when set; otherwise the call throws.
+  FutureOr<MobileGroup> Function(String groupId)? acceptGroupInviteOverride;
+
   @override
-  Future<MobileGroup> acceptGroupInvite({required String groupId}) =>
-      throw UnimplementedError();
+  Future<MobileGroup> acceptGroupInvite({required String groupId}) async {
+    _record('acceptGroupInvite', groupId);
+    final override = acceptGroupInviteOverride;
+    if (override == null) {
+      throw UnimplementedError('set acceptGroupInviteOverride in this test');
+    }
+    return override(groupId);
+  }
 
   /// Group ids passed to [deleteGroup] (records each call).
   final List<String> deletedGroups = [];

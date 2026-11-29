@@ -107,13 +107,31 @@ class _HomeScreenState extends State<HomeScreen> {
   int _replyGeneration = 0;
 
   final List<ChatMessage> _messages = [];
-  List<MobilePeerRecord> _peers = [];
-  List<MobileContactRow> _contacts = [];
+
+  /// Canonical roster/groups snapshots. Notifiers let routes pushed from Home
+  /// follow refreshes while they stay open instead of rendering the constructor
+  /// snapshot; the private getters/setters keep the rest of this screen reading
+  /// plain lists.
+  final ValueNotifier<List<MobilePeerRecord>> _peerRows = ValueNotifier(
+    const [],
+  );
+  List<MobilePeerRecord> get _peers => _peerRows.value;
+  set _peers(List<MobilePeerRecord> rows) => _peerRows.value = rows;
+
+  final ValueNotifier<List<MobileContactRow>> _contactRows = ValueNotifier(
+    const [],
+  );
+  List<MobileContactRow> get _contacts => _contactRows.value;
+  set _contacts(List<MobileContactRow> rows) => _contactRows.value = rows;
 
   /// Peer ids currently muted (on the blocklist). Muted contacts stay in the
   /// roster and keep their history; the Contacts table just marks them.
   Set<String> _blockedPeerIds = <String>{};
-  List<MobileGroup> _groups = [];
+
+  final ValueNotifier<List<MobileGroup>> _groupRows = ValueNotifier(const []);
+  List<MobileGroup> get _groups => _groupRows.value;
+  set _groups(List<MobileGroup> rows) => _groupRows.value = rows;
+
   List<MobileShare> _shares = [];
 
   /// Live view of [_shares] for the already-open File shares route. A detail
@@ -280,6 +298,9 @@ class _HomeScreenState extends State<HomeScreen> {
     _liveStatus.dispose();
     _statusNotifier.dispose();
     _networkNotifier.dispose();
+    _peerRows.dispose();
+    _contactRows.dispose();
+    _groupRows.dispose();
     _discoveredShares.dispose();
     _sharePeerIds.dispose();
     _shareRows.dispose();
@@ -563,10 +584,27 @@ class _HomeScreenState extends State<HomeScreen> {
     return blocked;
   }
 
+  /// Sequence for group-list loads and direct writes. Incoming messages,
+  /// accepted invites and service toggles can all start a load while another is
+  /// in flight; only the newest successful write may replace the snapshot.
+  int _groupLoadSequence = 0;
+  int _lastGroupWrite = -1;
+
+  /// Apply a group snapshot and advance its sequence. Loads pass the sequence
+  /// they captured so an older read cannot overwrite a newer direct write.
+  void _applyGroups(List<MobileGroup> groups, {int? sequence}) {
+    final write = sequence ?? ++_groupLoadSequence;
+    _lastGroupWrite = write;
+    _groups = groups;
+  }
+
   Future<void> _refreshGroups() async {
+    final sequence = ++_groupLoadSequence;
     try {
       final groups = await nodeApi.listGroups();
-      setState(() => _groups = groups);
+      if (mounted && sequence > _lastGroupWrite) {
+        setState(() => _applyGroups(groups, sequence: sequence));
+      }
     } catch (_) {}
   }
 
@@ -676,9 +714,11 @@ class _HomeScreenState extends State<HomeScreen> {
       final group = await nodeApi.acceptGroupInvite(groupId: groupId);
       if (mounted) {
         setState(() {
-          if (!_groups.any((g) => g.groupId == group.groupId)) {
-            _groups.add(group);
+          final updated = List<MobileGroup>.from(_groups);
+          if (!updated.any((g) => g.groupId == group.groupId)) {
+            updated.add(group);
           }
+          _applyGroups(updated);
         });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -1093,7 +1133,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _connectedCount = 0;
           _connectedPeerIds.clear();
           _listenAddresses.clear();
-          _groups = [];
+          _applyGroups(const []);
           _lastConnection = null;
         });
         _syncLiveStatus();
@@ -1195,6 +1235,8 @@ class _HomeScreenState extends State<HomeScreen> {
           toggleBlock: _togglePeerBlock,
           onOpenPeerInfo: _openPeerInfoForPeerId,
           onLinkDevice: (p) => _sendIntroToPeer(p.peerId, p.displayName),
+          peerRows: _peerRows,
+          contactRows: _contactRows,
         ),
       ),
     );
@@ -1289,6 +1331,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onNavigate: _navigateToTab,
           currentTab: 2,
           onOpenPeerInfo: _openPeerInfoForPeerId,
+          groupRows: _groupRows,
         ),
       ),
     ).then((_) {
@@ -1508,6 +1551,8 @@ class _HomeScreenState extends State<HomeScreen> {
           toggleBlock: _togglePeerBlock,
           onOpenPeerInfo: _openPeerInfoForPeerId,
           onLinkDevice: (p) => _sendIntroToPeer(p.peerId, p.displayName),
+          peerRows: _peerRows,
+          contactRows: _contactRows,
         ),
       ),
     );
