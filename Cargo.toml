@@ -55,7 +55,7 @@ kad = [ "dep:libp2p", "libp2p/kad", "libp2p/identify" ]
 relay = [ "dep:libp2p", "libp2p/relay" ]
 nat = [ "dep:libp2p", "libp2p/autonat", "libp2p/dcutr" ]
 sqlite_bundled = [ "dep:libp2p", "dep:libsqlite3-sys" ]
-quic = [ "dep:libp2p" ]
+quic = [ "dep:libp2p", "libp2p/quic" ]
 tracing = [ "dep:libp2p", "dep:tracing", "dep:tracing-subscriber", "tracing-subscriber/env-filter" ]
 tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-width" ]
 # Desktop microphone/speaker adapter for the TUI calls overlay. Deliberately
@@ -85,6 +85,7 @@ web = [
     "dep:subtle",
     "tokio/signal",
     "dep:futures-util",
+    "dep:clap",
     "mobile",
 ]
 
@@ -106,10 +107,11 @@ libsqlite3-sys = { version = "0.39", features = ["bundled"], optional = true }
 # for embedding the migration sql scripts and update the database found during runtime to reflect the expected structure
 diesel_migrations = { version = "^2.3" }
 
-# safe f64 -> integer conversions (ToPrimitive) for timestamp formatting
-# without `as` casts; already in the tree via libp2p/gossipsub.
+# Safe f64 -> integer conversions (ToPrimitive) for timestamp formatting
+# without `as` casts. It also arrives via chrono/x509-parser, but code calls it
+# directly, so keep it a direct dependency.
 num-traits = "0.2"
-clap = { version = "4", features = ["derive", "env"] }
+clap = { version = "4", features = ["derive", "env"], optional = true }
 
 # feature set copied from chat example
 libp2p = { version = "=0.57.1", features = [
@@ -119,7 +121,6 @@ libp2p = { version = "=0.57.1", features = [
     "macros",
     "tcp",
     "yamux",
-    "quic",
     "request-response",
     "serde",
     "json",
@@ -131,10 +132,11 @@ libp2p = { version = "=0.57.1", features = [
 flutter_rust_bridge = { version = "=2.13.0", optional = true }
 
 # async runtime also used for libp2p
-tokio = { version = "1.53.1", features = [ "macros", "rt-multi-thread", "io-util", "io-std" ] }
-# features needed for tokio::main macro: "rt-core" & "macros"
-# feature "io-util" is used for AsyncBufReadExt
-# feature "io-std" gives us io::stdin()
+tokio = { version = "1.53.1", features = [ "macros", "rt-multi-thread", "io-util", "io-std", "sync", "time" ] }
+# "macros"/"rt-multi-thread" power the async runtimes; "io-util" is used for
+# AsyncBufReadExt; "io-std" gives us io::stdin(); "sync" and "time" back the
+# command channels and periodic ticks used by the swarm loop and TUI. `web`
+# additionally enables `signal` for Ctrl-C.
 
 # libp2p uses tracing crate to log events - subscriber can help to debug issues
 # enable with "tracing" feature
@@ -145,7 +147,7 @@ chrono = { version = "0.4.45", features = ["clock"] }
 libp2p-identity = "=0.3.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-petname = "3.0"
+petname = { version = "3.0", default-features = false, features = ["default-rng", "default-words"] }
 unicode-width = { version = "0.2", optional = true }
 # OS network-interface enumeration (name, MAC, IPv4/IPv6) for the network
 # details views in both frontends (US-050). Supports Linux/Android/macOS/Windows.
@@ -158,9 +160,9 @@ sha2 = "0.11"
 # End-to-end encryption for DMs (US-042). Every install derives a static
 # X25519 key from its Ed25519 identity key, the recipient's static public key is
 # recovered from its peer ID, and each message is sealed with an ephemeral
-# X25519 key + HKDF-SHA256 + ChaCha20-Poly1305. All five crates are already in
-# the tree (ed25519/curve25519/hkdf via `libp2p-identity`, chacha20poly1305 via
-# `libp2p-noise`, getrandom via libp2p), so this adds no new transitive surface.
+# X25519 key + HKDF-SHA256 + ChaCha20-Poly1305. These crates also appear in the
+# libp2p stack (some at older majors), but `e2e.rs` calls them directly, so they
+# are direct dependencies with their own version requirements.
 ed25519-dalek = "3.0"
 x25519-dalek = { version = "3.0", features = ["static_secrets"] }
 hkdf = "0.13"

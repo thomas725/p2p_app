@@ -449,13 +449,13 @@ The same day's compatibility sweep took the remaining compatible patches,
 `clap 4.6.9 → 4.6.10` and `sha2 0.11.1 → 0.11.2`.
 
 `cargo outdated --depth 1` now prints a table again (diesel no longer blocks
-the probe) with five direct rows after the 2026-11-22 and 2026-11-27 rounds
-took every compatible patch (`clap`, `ratatui-textarea`, `unicode-width`,
-`sha2`). None is a
+the probe) with six direct rows after the 2026-11-22 and 2026-11-27 rounds
+took the compatible patches (`clap`, `unicode-width`, `sha2`). None is a
 security advisory: two are deliberate pins (`libp2p-identity` 0.3.0, dev-only
-`tokio-tungstenite` 0.29), `base64` is held on libp2p's line, and two are
-semver-incompatible majors. Re-run `cargo outdated --depth 1` before assuming
-this lane is empty.
+`tokio-tungstenite` 0.29), `base64` is held on libp2p's line, two are
+semver-incompatible majors, and one is a compatible `ratatui-textarea` 0.9.5
+patch not yet taken. Re-run `cargo outdated --depth 1` before assuming this
+lane is empty.
 
 Details: [`dependencies.md`](dependencies.md).
 
@@ -481,7 +481,7 @@ here so they are not mistaken for unfinished work.
 | Native Flutter desktop builds deliver no notification sound/system alert | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The `flutter build linux` artifact is currently a display shell without a native notification plugin; TUI users get bell/OSC 777. |
 | DMs are readable by a store-and-forward holder | US-042 seals DM bodies per recipient; a holder sees only the envelope (see `e2e_encryption.md`). |
 | The web frontend's HTTP Basic credentials are not encrypted on the wire | The server has no TLS of its own (it is a LAN display client). Put a TLS-terminating reverse proxy in front for any exposure beyond a trusted LAN; the browser-native credential dialog and the session cookie already keep the secret out of URLs, history and logs. |
-| `cargo outdated` reports five direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, and two semver-incompatible majors — see the dependency lane above. |
+| `cargo outdated` reports six direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, two semver-incompatible majors, and one compatible `ratatui-textarea` patch — see the dependency lane above. |
 
 ---
 
@@ -489,6 +489,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Dependency features tightened; docs corrected | 2026-11-29 | [`archive/2026-11-29_dependency_feature_audit.md`](archive/2026-11-29_dependency_feature_audit.md) |
 | Home share refreshes keep the newest read | 2026-11-29 | [`archive/2026-11-29_share_refresh_sequence.md`](archive/2026-11-29_share_refresh_sequence.md) |
 | Broadcast history reloads keep live rows | 2026-11-29 | [`archive/2026-11-29_broadcast_history_reload.md`](archive/2026-11-29_broadcast_history_reload.md) |
 | Broadcast sends share one in-flight guard | 2026-11-29 | [`archive/2026-11-29_broadcast_send_guard.md`](archive/2026-11-29_broadcast_send_guard.md) |

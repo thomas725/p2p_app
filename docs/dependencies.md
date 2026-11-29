@@ -10,14 +10,15 @@ version; `Cargo.toml` is the authority on the *requirement*.
 
 | Crate | Requirement | Resolved | Why it is here |
 |---|---|---|---|
-| `libp2p` | `=0.57.1` | 0.57.1 | The whole peer-to-peer layer: transports, muxing, discovery, and the eight `request_response` protocols. Features: `tokio`, `gossipsub`, `noise`, `macros`, `tcp`, `yamux`, `quic`, `request-response`, `serde`, `json`, `cbor`, `ping`. Optional — behind `basic` (and `mdns`/`quic`). |
-| `libp2p-identity` | `=0.3.0` | 0.3.0 | Keypair generation and peer-id derivation. Pinned to keep a single copy of `libp2p-identity` in the tree (a second copy would mean two incompatible `PeerId` types). |
-| `tokio` | `1.53.1` | 1.54.1 | The async runtime libp2p runs on. Features: `macros`, `rt-multi-thread`, `io-util`, `io-std`. 1.54.1 also carries the `AsyncFd` I/O-safety fix (RUSTSEC-2026-0386, patched from 1.53.3). |
-| `axum` | `0.8` | 0.8.9 | The web frontend's HTTP + WebSocket server (`src/web/`). Features: `ws`, `json`, `query`, `tokio`, `http1`, `macros`. Optional — behind `web`. |
+| `libp2p` | `=0.57.1` | 0.57.1 | The whole peer-to-peer layer: transports, muxing, discovery, and the eight `request_response` protocols. Base features: `tokio`, `gossipsub`, `noise`, `macros`, `tcp`, `yamux`, `request-response`, `serde`, `json`, `cbor`, `ping`. Optional — enabled by `basic` and the protocol feature groups. QUIC is no longer implicit: the separate `quic` feature enables `libp2p/quic` and is part of `default`/`mobile`. |
+| `libp2p-identity` | `=0.3.0` | 0.3.0 | Keypair generation and peer-id derivation. Kept on libp2p 0.57.1's exact identity line so the whole tree shares one `libp2p-identity` (and therefore one `PeerId` type); 0.3.1 is semver-compatible but not an urgent move. |
+| `tokio` | `1.53.1` | 1.54.1 | The async runtime libp2p runs on. Features: `macros`, `rt-multi-thread`, `io-util`, `io-std`, `sync`, `time`; `web` adds `signal` for Ctrl-C. `sync` and `time` are declared explicitly because the swarm loop uses channels and ticks even in minimal builds. 1.54.1 also carries the `AsyncFd` I/O-safety fix (RUSTSEC-2026-0386, patched from 1.53.3). |
+| `axum` | `0.8` | 0.8.9 | The web frontend's HTTP + WebSocket server (`src/web/`). Features: `ws`, `json`, `query`, `tokio`, `http1`. Optional — behind `web`. |
 | `tower-http` | `0.7` | 0.7.1 | Static-file serving and CORS for the web server (`ServeDir`/`ServeFile`, `CorsLayer`). Features: `cors`, `fs`. Optional — behind `web`. |
 | `futures-util` | `0.3` | 0.3.34 | `Stream`/`Sink` combinators, used to split the axum WebSocket. Optional — behind `web`. |
 | `base64` | `0.22` | 0.22.1 | RFC 7617 `Authorization: Basic` decoding and the session-cookie MAC encoding for the web frontend's auth. Optional — behind `web`. Already in the tree via libp2p (0.22.1 and 0.23.1), so this adds no new crate. |
 | `subtle` | `2` | 2.6.1 | Constant-time comparison of the Basic password and the session-cookie MAC, so auth cannot be probed byte-by-byte by timing. Optional — behind `web`. Already in the tree. |
+| `clap` | `4` | 4.6.10 | Command-line parsing and `P2P_WEB_*` env fallbacks for the `p2p_chat_server` binary. Features: `derive`, `env`. Optional — behind `web`, which the server binary requires; the TUI and mobile library do not link it. |
 | `network-interface` | `=2.0.5` | 2.0.5 | OS network-interface enumeration (name, MAC, IPv4/IPv6) for the Settings network-details view on desktop and Android. Pinned: the `show()` shape (`Vec<NetworkInterface>` with per-address `Addr::V4/V6`) is what `net_diag::group_interfaces` folds. |
 
 > The old `futures` umbrella crate was replaced by `futures-util` — the
@@ -45,8 +46,8 @@ version; `Cargo.toml` is the authority on the *requirement*.
 | Crate | Requirement | Resolved | Why it is here |
 |---|---|---|---|
 | `ratatui` | `=0.30.2` | 0.30.2 | The TUI's rendering library. Optional — behind `tui`. |
-| `ratatui-textarea` | `0.9` | 0.9.4 | The multi-line text input widget. Optional — behind `tui`. |
-| `crossterm` | `=0.29` | 0.29.0 | Terminal raw mode, key events, and mouse capture. Optional — behind `tui`. |
+| `ratatui-textarea` | `0.9` | 0.9.4 | The multi-line text input widget. Optional — behind `tui`. `default-features = false` with `crossterm` only, so no unused backend is compiled. |
+| `crossterm` | `=0.29` | 0.29.0 | Terminal raw mode, key events, mouse capture, and OSC 52 clipboard output (`src/clipboard.rs`). Optional — behind `tui`; feature `osc52` enables the clipboard command. |
 | `cpal` | `0.18` | 0.18.2 | The opt-in TUI microphone/speaker adapter (`src/bin/tui/call_audio.rs`). Behind `tui-audio`, which is **not** in `default` or `tui`: the headless server, the Android library and normal TUI builds compile no `cpal` code. On Linux the `tui-audio` build needs ALSA headers (`libasound2-dev`); CI installs them because its canonical gates use `--all-features`. |
 | `flutter_rust_bridge` | `=2.13.0` | 2.13.0 | The FFI bridge for the Flutter app. Pinned exactly: FRB's codegen and the Rust crate must agree on the version. Optional — behind `mobile`. |
 
@@ -54,12 +55,17 @@ version; `Cargo.toml` is the authority on the *requirement*.
 
 | Crate | Requirement | Resolved | Why it is here |
 |---|---|---|---|
-| `petname` | `3.0` | 3.2.0 | Generates the fallback display names for peers with no nickname. |
+| `petname` | `3.0` | 3.2.0 | Generates the fallback display names for peers with no nickname. `default-features = false` with `default-rng`/`default-words` keeps name generation and drops the unused CLI generator (`clap`/`clap_complete`). |
 | `unicode-width` | `0.2` | 0.2.3 | Display-width measurement, so table cells pad correctly for wide characters. Optional — behind `tui`, so the minimal headless build compiles no unused dependency. |
-| `num-traits` | `0.2` | 0.2.19 | `ToPrimitive` for safe `f64 → i64` timestamp truncation — the project denies `as` conversions. |
+| `num-traits` | `0.2` | 0.2.19 | `ToPrimitive` for safe `f64 → i64` timestamp truncation — the project denies `as` conversions. Also present transitively via `chrono`/X.509 parsing, but code calls it directly. |
 | `tracing` | `=0.1.44` | 0.1.44 | Structured logging; libp2p emits through it. Optional — behind `tracing`. |
-| `tracing-subscriber` | `=0.3.23` | 0.3.23 | The log formatter/filter. Optional — behind `tracing`. |
+| `tracing-subscriber` | `=0.3.23` | 0.3.23 | The log formatter/filter. Optional — behind `tracing`; feature `env-filter` parses `RUST_LOG`. |
 | `color-eyre` | `=0.6.5` | 0.6.5 | Error reporting with context and a readable backtrace. |
+| `ed25519-dalek` | `3.0` | 3.0.0 | Ed25519 → X25519 scalar/Montgomery conversion for sealed DM recipient and sender keys (`src/e2e.rs`). Also present transitively via `libp2p-identity`, but called directly. |
+| `x25519-dalek` | `3.0` | 3.0.0 | Static and ephemeral X25519 key agreement for the DM envelope. Feature `static_secrets`. |
+| `hkdf` | `0.13` | 0.13.0 | HKDF-SHA256 expands the X25519 shared secret into the ChaCha20-Poly1305 message key. |
+| `chacha20poly1305` | `0.10` | 0.10.1 | AEAD seal/open for sealed DM payloads (`src/e2e.rs`). `default-features = false` with `alloc`. |
+| `getrandom` | `0.4` | 0.4.3 | Ephemeral X25519 keys and nonces for each sealed DM. Older 0.2/0.3 lines remain transitive under other crates. |
 
 ## Development dependencies
 
@@ -67,7 +73,7 @@ version; `Cargo.toml` is the authority on the *requirement*.
 |---|---|---|---|
 | `tempfile` | `3` | 3.27.0 | Scratch databases and directories in tests. |
 | `serial_test` | `4` | 4.0.1 | Serializes the tests that touch the shared SQLite file. |
-| `tower` | `0.5` | 0.5.3 | `Router::oneshot` for testing the web server's HTTP routes. Feature `util`. |
+| `tower` | `0.5` | 0.5.3 | `ServiceExt::oneshot` for testing the web server's HTTP routes as a service. Feature `util`. |
 | `tokio-tungstenite` | `0.29` | 0.29.0 | A WebSocket client for the web server's end-to-end frame-protocol test. Held at 0.29 on purpose: axum's `ws` feature already pulls `tokio-tungstenite 0.29 → tungstenite 0.29`, so moving this test-only client to 0.30 would compile a second tungstenite tree (plus `sha1` 0.11 and `rand` 0.10). Revisit when axum moves. |
 
 ## Known dependency state
@@ -85,6 +91,14 @@ silently ignored. Three rows remain, all allowed *warnings*:
 
 Everything else has been fixed upstream and pulled in. Recent rounds:
 
+- **2026-11-29** — a dependency/feature audit found no unused direct
+  dependency, but tightened the manifest to the features the code actually
+  uses: `tokio/sync` and `tokio/time` are explicit (the swarm loop needs them
+  even in minimal builds), QUIC is enabled only by the local `quic` feature,
+  `clap` is optional behind `web`, and `petname` drops its CLI generator. The
+  lockfile loses `clap_complete`; no resolved library version changes. This
+  slice also corrected the purpose/feature tables and the six-row outdated
+  table. See [`archive/2026-11-29_dependency_feature_audit.md`](archive/2026-11-29_dependency_feature_audit.md).
 - **2026-11-27** — `url 2.5.8 → 2.5.9` (RUSTSEC-2026-0592: stack overflow in
   `Url::origin()` on nested `blob:` URLs) and its companion
   `form_urlencoded 1.2.2 → 1.2.3`. Both are transitive (`multiaddr` and
@@ -142,15 +156,16 @@ patches `clap 4.6.7 → 4.6.9` (with `clap_derive` and `syn`),
 `ratatui-textarea 0.9.3 → 0.9.4`, `unicode-width 0.2.2 → 0.2.3`; the 2026-11-27
 sweep took the remaining compatible rows, `clap 4.6.9 → 4.6.10` and
 `sha2 0.11.1 → 0.11.2`. All were lockfile-only bumps with no source change.
-`cargo outdated --depth 1` now reports five direct rows (none is a security
+`cargo outdated --depth 1` now reports six direct rows (none is a security
 advisory):
 
 | Crate | Locked | Newer | Status |
 |---|---|---|---|
 | `base64` | 0.22.1 | 0.23.1 | Held: 0.22 matches libp2p's line; 0.23 is already in the tree via another dep. |
 | `chacha20poly1305` | 0.10.1 | 0.11.0 | DM end-to-end envelope dep (US-042); semver-incompatible bump, no advisory. |
-| `libp2p-identity` | 0.3.0 | 0.3.1 | Pinned `=0.3.0` to keep a single `PeerId` type in the tree. |
+| `libp2p-identity` | 0.3.0 | 0.3.1 | Conservative exact pin matching libp2p 0.57.1's identity line; 0.3.1 is semver-compatible but not an urgent move. |
 | `libsqlite3-sys` | 0.39.1 | 0.40.0 | Semver-incompatible; the security-fixed 0.39 line is in use. |
+| `ratatui-textarea` | 0.9.4 | 0.9.5 | Compatible patch, not yet taken. No source change expected; revisit in a routine bump round. |
 | `tokio-tungstenite` | 0.29.0 | 0.30.0 | Test-only client, held in lockstep with axum's `ws` feature — 0.30 adds a second `tungstenite` tree for no behavioural gain. Revisit when axum moves. |
 
 The full `cargo outdated` output also lists transitive rows. Those are not
