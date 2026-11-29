@@ -509,13 +509,13 @@ async fn process_swarm_event(
             handle_friend_request_incoming(state, request_id, peer_id, display_label, notice).await;
         }
         SwarmEvent::FriendRequestResolved {
-            request_id: _,
+            request_id,
             peer_id,
             display_label: _,
             accepted,
             notice,
         } => {
-            handle_friend_request_resolved(state, &peer_id, accepted, notice).await;
+            handle_friend_request_resolved(state, &request_id, &peer_id, accepted, notice).await;
         }
         SwarmEvent::FileReceived { .. } => handle_log_only_event(swarm_event),
         SwarmEvent::ShareOffered { .. }
@@ -623,11 +623,13 @@ async fn handle_friend_request_incoming(
 /// in the swarm handler, so the roster can be rebuilt from the canonical store.
 async fn handle_friend_request_resolved(
     state: &SharedState,
+    request_id: &str,
     peer_id: &str,
     accepted: bool,
     notice: String,
 ) {
     let mut s = state.lock().await;
+    s.clear_friend_request_prompt(request_id);
     s.popup = Some(notice);
     if accepted {
         s.refresh_my_user();

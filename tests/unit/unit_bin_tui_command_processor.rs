@@ -1165,6 +1165,49 @@ async fn test_friend_request_incoming_queues_behind_active_prompts() {
     assert!(s.friend_request_queue.is_empty());
 }
 
+#[tokio::test]
+async fn test_friend_request_resolved_clears_matching_prompt_and_promotes_queue() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.enqueue_friend_request(
+            "req-active".to_string(),
+            "12D3KooWactive".to_string(),
+            Some("Alice".to_string()),
+            "Friend request from Alice".to_string(),
+        );
+        s.enqueue_friend_request(
+            "req-queued".to_string(),
+            "12D3KooWqueued".to_string(),
+            Some("Bob".to_string()),
+            "Friend request from Bob".to_string(),
+        );
+    }
+
+    process_swarm_event(
+        SwarmEvent::FriendRequestResolved {
+            request_id: "req-active".to_string(),
+            peer_id: "12D3KooWactive".to_string(),
+            display_label: Some("Alice".to_string()),
+            accepted: false,
+            notice: "Friend request declined".to_string(),
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    let prompt = s
+        .friend_request_prompt
+        .as_ref()
+        .expect("queued request promoted after active prompt resolved");
+    assert_eq!(prompt.request_id, "req-queued");
+    assert!(s.friend_request_queue.is_empty());
+    assert_eq!(s.popup.as_deref(), Some("Friend request declined"));
+}
+
 #[test]
 fn test_process_swarm_event_share_peer_selection_clamps() {
     let _guard = p2p_app::db::shared_db_test_lock()

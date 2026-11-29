@@ -1181,6 +1181,25 @@ impl AppState {
         cleared
     }
 
+    /// Remove a resolved friend request from the active slot or queue. The
+    /// resolved event carries the canonical request id, so a stale prompt never
+    /// outlives the invite it represents.
+    pub fn clear_friend_request_prompt(&mut self, request_id: &str) -> bool {
+        let active_matches = self
+            .friend_request_prompt
+            .as_ref()
+            .is_some_and(|prompt| prompt.request_id == request_id);
+        if active_matches {
+            self.friend_request_prompt = None;
+            self.promote_friend_request_prompt();
+            return true;
+        }
+        let before = self.friend_request_queue.len();
+        self.friend_request_queue
+            .retain(|prompt| prompt.request_id != request_id);
+        before != self.friend_request_queue.len()
+    }
+
     /// Remember the last `PeerId` that yielded a dial candidate, so an explicit
     /// friend request can be sent without re-entering the ID.
     pub fn set_last_peer_lookup(&mut self, peer_id: String) {
