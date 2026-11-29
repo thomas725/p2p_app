@@ -113,6 +113,21 @@ impl NetworkDetails {
     /// peers able to use the relay.
     #[must_use]
     pub fn announce_addresses(&self, self_peer_id: &str) -> Vec<String> {
+        self.announce_addresses_for_ips(self_peer_id, &[])
+    }
+
+    /// Addresses to advertise, restricted to an explicit IP allow-list.
+    ///
+    /// An empty `allowed_ips` means "any available" and preserves
+    /// [`Self::announce_addresses`]. Relay circuits stay available even with an
+    /// explicit list: behind NAT they can be the only dialable path, and the
+    /// list is about which local IPs we publish, not the operator's relays.
+    #[must_use]
+    pub fn announce_addresses_for_ips(
+        &self,
+        self_peer_id: &str,
+        allowed_ips: &[String],
+    ) -> Vec<String> {
         let circuits = self.relay_circuit_addresses(self_peer_id);
         if self.nat_status == "Private" && !self.relay_reservations.is_empty() {
             return circuits;
@@ -121,6 +136,9 @@ impl NetworkDetails {
             .reachable_addresses()
             .into_iter()
             .filter(|addr| !addr.contains("/p2p-circuit"))
+            .filter(|addr| {
+                allowed_ips.is_empty() || allowed_ips.iter().any(|ip| address_has_ip(addr, ip))
+            })
             .collect();
         for circuit in circuits {
             if !addrs.contains(&circuit) {
@@ -519,6 +537,24 @@ pub fn is_loopback_addr(addr: &str) -> bool {
     addr.starts_with("/ip4/127.")
         || addr.starts_with("/ip6/::1")
         || addr.starts_with("/ip6/0:0:0:0:0:0:0:1")
+}
+
+/// Whether a multiaddr's `ip4`/`ip6` component matches `ip` exactly.
+///
+/// Comparing whole components (rather than substring matching) keeps a port or
+/// peer ID from accidentally matching an allowed address.
+#[must_use]
+fn address_has_ip(addr: &str, ip: &str) -> bool {
+    let mut parts = addr.split('/').skip(1);
+    while let Some(protocol) = parts.next() {
+        let Some(value) = parts.next() else {
+            break;
+        };
+        if matches!(protocol, "ip4" | "ip6") && value == ip {
+            return true;
+        }
+    }
+    false
 }
 
 // --- Interfaces -------------------------------------------------------------

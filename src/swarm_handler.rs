@@ -162,7 +162,9 @@ fn maybe_announce(swarm: &mut Swarm<AppBehaviour>) {
     if details.dht_routing_peers == 0 {
         return;
     }
-    let addresses = details.announce_addresses(&swarm.local_peer_id().to_string());
+    let allowed_ips = crate::settings::public_dht_addresses();
+    let addresses =
+        details.announce_addresses_for_ips(&swarm.local_peer_id().to_string(), &allowed_ips);
     if addresses.is_empty() {
         return;
     }

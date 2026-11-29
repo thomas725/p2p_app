@@ -91,6 +91,50 @@ fn public_dht_choice_is_an_upsert_and_unknown_values_are_unset() {
 
 #[test]
 #[serial]
+fn public_dht_addresses_default_to_any_and_roundtrip_canonically() {
+    with_test_db(|| {
+        assert!(
+            public_dht_addresses().is_empty(),
+            "an empty list means any available address"
+        );
+
+        let saved = set_public_dht_addresses(vec![
+            " 203.0.113.7 ".to_owned(),
+            "2001:0db8::1".to_owned(),
+            "203.0.113.7".to_owned(),
+        ]);
+        saved.expect("valid IPs");
+        assert_eq!(
+            public_dht_addresses(),
+            vec!["2001:db8::1".to_owned(), "203.0.113.7".to_owned()],
+            "entries are canonicalised, deduplicated and sorted"
+        );
+
+        set_public_dht_addresses(Vec::new()).expect("clear the allow-list");
+        assert!(public_dht_addresses().is_empty());
+    });
+}
+
+#[test]
+#[serial]
+fn invalid_public_dht_addresses_are_rejected_without_writing() {
+    with_test_db(|| {
+        assert!(set_public_dht_addresses(vec!["not-an-ip".to_owned()]).is_err());
+        assert!(
+            get(KEY_PUBLIC_DHT_ADDRESSES).is_none(),
+            "validation happens before the settings write"
+        );
+
+        set(KEY_PUBLIC_DHT_ADDRESSES, "not-json").expect("seed corrupt row");
+        assert!(
+            public_dht_addresses().is_empty(),
+            "a corrupt row falls back to any available"
+        );
+    });
+}
+
+#[test]
+#[serial]
 fn broadcast_last_viewed_id_is_none_until_written_and_roundtrips() {
     with_test_db(|| {
         assert_eq!(

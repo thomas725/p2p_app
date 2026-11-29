@@ -411,6 +411,32 @@ fn announce_addresses_prefers_circuits_behind_nat() {
 
 #[test]
 #[serial(net_diag)]
+fn announce_addresses_for_ips_limits_direct_addresses_only() {
+    reset();
+    record_nat_status("Public", None);
+    record_external_addr("/ip4/203.0.113.7/tcp/4001");
+    record_listen_addr("/ip4/192.168.1.9/tcp/4001");
+    record_listen_addr("/ip4/198.51.100.9/tcp/7000/p2p/relay-a/p2p-circuit");
+
+    let details = snapshot();
+    let allowed = vec!["192.168.1.9".to_owned()];
+    assert_eq!(
+        details.announce_addresses_for_ips("self-1", &allowed),
+        vec![
+            "/ip4/192.168.1.9/tcp/4001".to_string(),
+            "/ip4/198.51.100.9/tcp/7000/p2p/relay-a/p2p-circuit/p2p/self-1".to_string(),
+        ],
+        "the explicit IP filter applies to direct addresses; circuits remain usable"
+    );
+    assert_eq!(
+        details.announce_addresses_for_ips("self-1", &[]),
+        details.announce_addresses("self-1"),
+        "an empty allow-list keeps the any-available behaviour"
+    );
+}
+
+#[test]
+#[serial(net_diag)]
 fn announce_addresses_appends_circuits_when_not_private() {
     reset();
     record_nat_status("Public", Some("/ip4/203.0.113.7/tcp/4001"));

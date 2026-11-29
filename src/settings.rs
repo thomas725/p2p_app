@@ -20,6 +20,8 @@ use serde::{Deserialize, Serialize};
 const KEY_LAN_ONLY: &str = "lan_only";
 /// `app_settings.key` for public-DHT discovery opt-in.
 const KEY_PUBLIC_DHT: &str = "public_dht";
+/// `app_settings.key` for the explicit IP list published to the public DHT.
+const KEY_PUBLIC_DHT_ADDRESSES: &str = "public_dht_addresses";
 /// `app_settings.key` for the dark/light theme (US-025).
 const KEY_THEME_DARK: &str = "theme_dark";
 /// `app_settings.key` for the accent colour (US-026).
@@ -132,6 +134,50 @@ pub fn public_dht_enabled() -> bool {
 /// Returns a human-readable error if the database write fails.
 pub fn set_public_dht_enabled(enabled: bool) -> Result<(), String> {
     set(KEY_PUBLIC_DHT, if enabled { "1" } else { "0" })
+}
+
+/// Read the explicit IP addresses allowed in public-DHT announcements.
+///
+/// An empty list means "any available" and is the default. Corrupt or invalid
+/// rows fall back to that safe default rather than publishing a bad address.
+#[must_use]
+pub fn public_dht_addresses() -> Vec<String> {
+    let Some(raw) = get(KEY_PUBLIC_DHT_ADDRESSES) else {
+        return Vec::new();
+    };
+    let Ok(values) = serde_json::from_str::<Vec<String>>(&raw) else {
+        return Vec::new();
+    };
+    canonical_ip_list(values).unwrap_or_default()
+}
+
+/// Validate, canonicalise and persist the public-DHT address allow-list.
+///
+/// Entries are parsed as IP addresses, deduplicated and sorted. An empty list
+/// restores "any available".
+///
+/// # Errors
+/// Returns a human-readable error if an entry is not an IP address or the
+/// database write fails.
+pub fn set_public_dht_addresses(addresses: Vec<String>) -> Result<(), String> {
+    let canonical = canonical_ip_list(addresses.clone())
+        .ok_or_else(|| "public DHT addresses must be valid IP addresses".to_owned())?;
+    let raw = serde_json::to_string(&canonical).map_err(|e| e.to_string())?;
+    set(KEY_PUBLIC_DHT_ADDRESSES, &raw)
+}
+
+/// Canonicalise a list of IP strings, returning `None` on any invalid entry.
+fn canonical_ip_list(addresses: Vec<String>) -> Option<Vec<String>> {
+    let mut canonical: Vec<String> = addresses
+        .into_iter()
+        .map(|value| {
+            let ip: std::net::IpAddr = value.trim().parse().ok()?;
+            Some(ip.to_string())
+        })
+        .collect::<Option<Vec<_>>>()?;
+    canonical.sort_unstable();
+    canonical.dedup();
+    Some(canonical)
 }
 
 /// Whether the dark palette is active (US-025).
