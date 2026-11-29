@@ -499,7 +499,7 @@ async fn test_friend_request_prompt_swallows_wheel_and_tab_click() {
     let sender = libp2p::identity::Keypair::generate_ed25519();
     let sender_id = libp2p::PeerId::from_public_key(&sender.public()).to_string();
     s.local_peer_id = sender_id.clone();
-    s.begin_friend_request(
+    s.enqueue_friend_request(
         "tui-friend-mouse".to_string(),
         sender_id.clone(),
         None,
@@ -2569,7 +2569,7 @@ fn friend_prompt_state(request_id: &str, invite: &p2p_app::behavior::FriendReque
         .parse::<libp2p::PeerId>()
         .expect("valid sender id");
     let verified = p2p_app::friend_request::verify(invite, &observed).expect("valid invite");
-    s.begin_friend_request(
+    s.enqueue_friend_request(
         request_id.to_string(),
         invite.sender_peer_id.clone(),
         invite.display_label.clone(),

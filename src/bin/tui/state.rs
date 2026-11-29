@@ -357,6 +357,10 @@ pub struct AppState {
     /// Single-slot like the device-binding prompt: 'a' accepts, 'd'/Esc
     /// declines. No contact is persisted until the accept command is queued.
     pub friend_request_prompt: Option<FriendRequestPrompt>,
+    /// Additional verified friend invites waiting behind the active prompt or a
+    /// higher-priority device-binding prompt. Rust has already stored each
+    /// invite; the queue only preserves the UI slot so no invite is stranded.
+    pub friend_request_queue: VecDeque<FriendRequestPrompt>,
 
     /// Last peer whose DHT lookup produced a dial candidate. Used by the Info
     /// tab's `Ctrl+F` to send a signed invite without re-parsing user text.
@@ -1131,27 +1135,50 @@ impl AppState {
         };
     }
 
-    /// Arm a signed friend-request decision prompt (single slot). Rust has
-    /// already verified the signature and stored the invite; this only shows
-    /// the user an explicit choice before any contact is persisted.
-    pub fn begin_friend_request(
+    /// Arm a signed friend-request decision prompt, or queue it behind an
+    /// active prompt/device-binding prompt. Rust has already verified the
+    /// signature and stored the invite; queueing only preserves the UI slot so
+    /// no invite is stranded until expiry.
+    pub fn enqueue_friend_request(
         &mut self,
         request_id: String,
         peer_id: String,
         display_label: Option<String>,
         notice: String,
     ) {
-        self.friend_request_prompt = Some(FriendRequestPrompt {
+        let prompt = FriendRequestPrompt {
             request_id,
             peer_id,
             display_label,
             notice,
-        });
+        };
+        if self.friend_request_prompt.is_none() && self.device_binding_prompt.is_none() {
+            self.friend_request_prompt = Some(prompt);
+        } else {
+            self.friend_request_queue.push_back(prompt);
+        }
     }
 
-    /// Clear the friend-request prompt; true when one was armed.
+    /// Promote the next queued friend-request prompt when the slot is free.
+    /// Device-binding prompts keep precedence, so a queued invite waits behind
+    /// them instead of overwriting the higher-priority decision.
+    pub fn promote_friend_request_prompt(&mut self) {
+        if self.friend_request_prompt.is_none()
+            && self.device_binding_prompt.is_none()
+            && let Some(next) = self.friend_request_queue.pop_front()
+        {
+            self.friend_request_prompt = Some(next);
+        }
+    }
+
+    /// Clear the active friend-request prompt and promote any queued invite;
+    /// true when an active prompt was armed.
     pub fn cancel_friend_request(&mut self) -> bool {
-        self.friend_request_prompt.take().is_some()
+        let cleared = self.friend_request_prompt.take().is_some();
+        if cleared {
+            self.promote_friend_request_prompt();
+        }
+        cleared
     }
 
     /// Remember the last `PeerId` that yielded a dial candidate, so an explicit
@@ -2549,6 +2576,7 @@ impl AppState {
             message_selection: HashMap::new(),
             device_binding_prompt: None,
             friend_request_prompt: None,
+            friend_request_queue: VecDeque::new(),
             last_peer_lookup: None,
             group_leave_prompt: None,
             delete_message_prompt: None,
@@ -2558,8 +2586,7 @@ impl AppState {
             call_session: None,
             call_media: CallMediaStatus::default(),
             call_audio: TuiAudioHandle::default(),
-            db_url: String::new(),
-            platform: String::new(),
+            db_url: String::new(), platform: String::new(),
             network_peers: Vec::new(),
             palette: p2p_app::theme::Palette::current(),
             network_peer_selection: 0,

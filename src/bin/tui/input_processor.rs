@@ -889,6 +889,7 @@ async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender<RenderEven
 pub fn decline_device_binding_prompt(state: &mut super::state::AppState) {
     if state.device_binding_prompt.take().is_some() {
         p2plog_debug("Declined device-binding intro".to_string());
+        state.promote_friend_request_prompt();
     }
 }
 
@@ -986,6 +987,7 @@ pub async fn accept_device_binding_prompt(
             // identity/settings display (device-set grew).
             let mut s = state.lock().await;
             s.refresh_my_user();
+            s.promote_friend_request_prompt();
         }
         Err(e) => {
             p2plog_debug(format!("Failed to accept device binding: {e}"));
@@ -994,6 +996,7 @@ pub async fn accept_device_binding_prompt(
                 "Could not accept device binding from {}: {e}",
                 p2p_app::fmt::peer_id_suffix(&prompt.peer_id)
             ));
+            s.promote_friend_request_prompt();
         }
     }
 }

@@ -615,13 +615,8 @@ async fn handle_friend_request_incoming(
     notice: String,
 ) {
     let mut s = state.lock().await;
-    if s.friend_request_prompt.is_none() && s.device_binding_prompt.is_none() {
-        s.begin_friend_request(request_id, peer_id, display_label, notice);
-        drop(s);
-    } else {
-        drop(s);
-        p2plog_debug("Friend request dropped: another prompt is active".to_string());
-    }
+    s.enqueue_friend_request(request_id, peer_id, display_label, notice);
+    drop(s);
 }
 
 /// Show the Rust-built decision notice; an accept already persisted the contact

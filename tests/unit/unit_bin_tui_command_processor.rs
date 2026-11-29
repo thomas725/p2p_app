@@ -1116,6 +1116,55 @@ async fn test_friend_request_incoming_preserves_rust_notice_in_prompt() {
     assert_eq!(prompt.notice, notice);
 }
 
+#[tokio::test]
+async fn test_friend_request_incoming_queues_behind_active_prompts() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
+            peer_id: "12D3KooWbinding".to_string(),
+            device_pubkey: vec![1, 2, 3],
+        });
+    }
+
+    process_swarm_event(
+        SwarmEvent::FriendRequestIncoming {
+            request_id: "req-queued".to_string(),
+            peer_id: "12D3KooWfriend".to_string(),
+            display_label: Some("Alice".to_string()),
+            user_id: None,
+            notice: "Friend request from Alice".to_string(),
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    {
+        let s = state.lock().await;
+        assert!(
+            s.friend_request_prompt.is_none(),
+            "device-binding prompt keeps precedence"
+        );
+        assert_eq!(s.friend_request_queue.len(), 1);
+        assert_eq!(s.friend_request_queue[0].request_id, "req-queued");
+    }
+
+    {
+        let mut s = state.lock().await;
+        crate::tui::input_processor::decline_device_binding_prompt(&mut s);
+    }
+
+    let s = state.lock().await;
+    let prompt = s
+        .friend_request_prompt
+        .as_ref()
+        .expect("queued friend request promoted after device-binding dismissal");
+    assert_eq!(prompt.request_id, "req-queued");
+    assert!(s.friend_request_queue.is_empty());
+}
+
 #[test]
 fn test_process_swarm_event_share_peer_selection_clamps() {
     let _guard = p2p_app::db::shared_db_test_lock()
