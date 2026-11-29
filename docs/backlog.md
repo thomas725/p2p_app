@@ -413,23 +413,6 @@ The two-node blob-pull → apply test shipped with separate per-thread databases
 and blob stores; see
 [`archive/2026-11-24_two_node_share_blob_pull.md`](archive/2026-11-24_two_node_share_blob_pull.md).
 
-### Peer discovery by public ID — **phases 1–3 shipped, phase 4 pending**
-
-Add a remote friend flow that starts from a public `PeerId` instead of a full
-multiaddr. The decision is to use the public IPFS DHT's peer routing rather than
-host a private bootstrap swarm, with signed Identify records always enabled and
-public-DHT participation explicitly opted into before node start (first-run
-prompt, Settings toggle, CLI/env override). Phase 2 shipped `LookupPeer` and
-Kademlia peer routing with TUI/Flutter entry points. Phase 3 shipped the signed
-`/p2p-chat/friend-request/1.0.0` lane, observed-peer signature verification,
-fail-open blocklist gating, idempotent live-only invites, explicit accept/decline
-prompts in all three frontends, and consent-gated contact persistence. A signed
-`user_id` hint is shown in Rust's canonical notice, explicitly marked
-unverified, but never authorizes an owner-level contact. Phase 4 (account-ID
-resolution through a signed device mapping) remains open. See
-[`peer_discovery_by_id.md`](peer_discovery_by_id.md) for the design,
-precedence rules, and implementation phases.
-
 ### Public bootstrap nodes (US-050) — **shipped**
 
 All stages (Kademlia + Identify, NAT traversal, network details view, public
@@ -496,6 +479,7 @@ here so they are not mistaken for unfinished work.
 |---|---|---|
 | Android location-update cleanup fixed | 2026-11-29 | [`archive/2026-11-29_android_location_cleanup_fix.md`](archive/2026-11-29_android_location_cleanup_fix.md) |
 | Test-only DM tab accessor removed | 2026-11-29 | [`archive/2026-11-29_dm_tab_accessor_removed.md`](archive/2026-11-29_dm_tab_accessor_removed.md) |
+| Public-DHT signed account proofs | 2026-11-29 | [`archive/2026-11-29_public_dht_account_proof.md`](archive/2026-11-29_public_dht_account_proof.md) |
 | Unverified account-hint notice parity | 2026-11-29 | [`archive/2026-11-29_unverified_account_hint_notice.md`](archive/2026-11-29_unverified_account_hint_notice.md) |
 | Public-ID lookup lifecycle hardened | 2026-11-29 | [`archive/2026-11-29_peer_lookup_lifecycle.md`](archive/2026-11-29_peer_lookup_lifecycle.md) |
 | Gate-cleanup const regression fixed | 2026-11-29 | [`archive/2026-11-29_gate_const_regression.md`](archive/2026-11-29_gate_const_regression.md) |

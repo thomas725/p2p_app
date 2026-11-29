@@ -1,13 +1,14 @@
 # Peer discovery by public ID (design)
 
-Status: **shipped through phase 3** — 2026-11-29 (account-ID resolution in
-phase 4 remains pending). Tracked in [`backlog.md`](backlog.md).
+Status: **shipped through phase 4** — 2026-11-29. The completed change is
+recorded in
+[`archive/2026-11-29_public_dht_account_proof.md`](archive/2026-11-29_public_dht_account_proof.md).
 
 ## Goal
 
 Let a user add a remote, non-LAN peer from a public identifier instead of a
 full dial string. The identifier starts as the peer's libp2p `PeerId`; account
-`user_id` support is a later step (see [Identity mapping](#identity-mapping)).
+`user_id`s ride a signed device proof (see [Identity mapping](#identity-mapping)).
 The remote side must explicitly accept the relationship; no contact is persisted
 before that decision. In every frontend, both participation in the public DHT
 and the set of local addresses published there are user-controlled.
@@ -149,11 +150,13 @@ Discovery is not consent. The `/p2p-chat/friend-request/1.0.0` lane carries
 `FriendRequest` payloads signed by the sender's **install** key (the same Noise
 identity behind its `PeerId`), with `kind` either `invite` or `decision`.
 Invites carry a request id, sender/target peer ids, a validated display label,
-and an optional account `user_id` hint. Decisions echo the same request id and
-carry `accept` or `decline`. Canonical length-framed signing bytes cover every
-trust-relevant field, and verification binds the claimed sender to the peer the
-request-response stream authenticated, so a valid signature from a different
-install is still refused.
+an optional account `user_id` hint, and an optional self-contained
+`account_proof`. Decisions echo the same request id, carry `accept` or
+`decline`, and include the responder's own proof so the inviter can resolve the
+account too. Canonical length-framed signing bytes cover every trust-relevant
+field, including the proof's account key, device key, claim id and signature.
+Verification binds the claimed sender to the peer the request-response stream
+authenticated, so a valid signature from a different install is still refused.
 
 The receiver sees an accept/decline prompt; Rust owns validation and persistence:
 
@@ -162,10 +165,12 @@ The receiver sees an accept/decline prompt; Rust owns validation and persistence
 - pending invites live only in memory with a one-hour TTL. The same `request_id`
   retransmitted by its own sender is idempotent and cannot open a second prompt;
 - a decline consumes the prompt and writes no contact;
-- acceptance writes a peer-level contact through the canonical trust path, and
-  adds an owner-level `contacts` row only when a **locally verified** device→user
-  mapping exists. The wire `user_id` hint is display-only; it is never trusted as
-  an account mapping;
+- acceptance always writes a peer-level contact through the canonical trust
+  path. An owner-level `contacts` row is added only when the signed
+  `account_proof` verifies (or the device was already locally bound into a
+  verified account). A bare wire `user_id` hint is display-only; Rust labels it
+  `(unverified)` in the canonical notice that both frontends render verbatim,
+  and it is never trusted as an account mapping;
 - answered outbound invites only accept a decision from the original target, so
   a stale or foreign decision cannot add a contact.
 
@@ -180,13 +185,29 @@ ownership.
 
 ## Identity mapping
 
-The first version resolves a device `PeerId`. Account `user_id` support needs a
-signed mapping from account key to device peer IDs. Existing device-binding
-claims already prove that relationship; reuse them instead of trusting a
-claimed user ID. The phase 3 request may carry a signed but unverified hint;
-Rust labels it `(unverified)` in the canonical notice rendered verbatim by the
-TUI and Flutter, and never uses it to persist an owner-level contact. Defer
-account-ID resolution until the device-ID path works.
+Account `user_id`s reuse the device-binding claim shape rather than trusting a
+claimed id. Each request may carry a `FriendRequestAccountProof` with:
+
+- the account `user_id` (the peer id derived from the account key),
+- the protobuf account public key,
+- the protobuf install public key the claim binds,
+- a fresh claim id, and
+- the account-key signature over `user_id ‖ device_pubkey ‖ claim_id`.
+
+`identity::verify_account_device_proof` checks that the account key derives the
+claimed `user_id` and that its signature covers this exact device key. The
+friend-request verifier additionally checks that the device key derives the
+Noise-authenticated `sender_peer_id` and that the proof's user id matches the
+request hint. Verification needs no local `users` or `device_bindings` row.
+
+On acceptance Rust materializes the account root with `ensure_user_root`, saves
+the verified device binding with `None` as the sender (account-key path only),
+and adds the owner-level contact. A repeated accept with a fresh valid claim is
+idempotent; a device already bound to a different account is rejected. A proof
+that is absent or invalid never authorizes the owner row — an already-known
+local mapping remains the only fallback. Proofless hints are still labelled
+`(unverified)` in Rust's canonical notice and rendered verbatim by both
+frontends.
 
 ## Implementation phases
 
@@ -196,11 +217,11 @@ account-ID resolution until the device-ID path works.
    `QueryResult` handling, address verification/filtering, and TUI/Flutter
    "add by ID" entry points. No wire-format change to messages.
 3. **Shipped.** Add the signed friend-request lane, Rust policy, accept/decline
-   UI in all three frontends, and consent-gated persistence. Any account hint
-   is display-only and marked unverified by Rust.
-4. **Pending.** Add account-ID resolution with signed device mapping so a
-   claimed `user_id` can authorize an owner-level contact without a local
-   verification seam.
+   UI in all three frontends, and consent-gated persistence. Any proofless
+   account hint is display-only and marked `(unverified)` by Rust.
+4. **Shipped.** Add account-ID resolution with a self-contained signed device
+   proof so a claimed `user_id` can authorize an owner-level contact without a
+   local verification seam.
 
 ## Non-goals
 
@@ -222,7 +243,9 @@ account-ID resolution until the device-ID path works.
   canonical `LookupPeer` command and reopening the prompt on a failed result.
 - Friend-request tests for signature/kind agreement, observed-peer binding,
   request-id idempotency, blocklist gating, decline writing no contact, and
-  accept writing a contact only with a verified device→user mapping; plus TUI
+  accept writing a contact only with a verified device→user mapping; plus
+  account-proof coverage for no-local-seam resolution, proof tampering,
+  signature coverage, repeat acceptance and conflicting account rejection, TUI
   prompt precedence/pointer-ownership and Flutter dialog/Settings tests.
 - Any new FRB/web binding needs a matching `src/web/methods.rs` arm and
   dispatch test, per the repo rule.

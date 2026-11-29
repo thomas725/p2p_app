@@ -238,6 +238,12 @@ proposal above are bolded):
   the §11.1 hostile invariant. The account root is materialized insert-if-absent with no display
   data, and the claim's self-declared `self_username`/`self_nickname` are persisted **only after**
   verification succeeds — an unverified claim can never overwrite a known account's display seams.
+- **Friend-request account proof (2026-11-29):** signed friend requests may carry
+  the same account-signed device claim plus the account pubkey. This is verified
+  without any local binding and, on explicit friend acceptance, materializes the
+  account root and device binding before adding the owner-level contact. A bare
+  claimed `user_id` still never authorizes the owner row. See
+  [`peer_discovery_by_id.md`](peer_discovery_by_id.md#identity-mapping).
 - Transport: `device_binding` request/response behaviour (protocol id
   `/p2p-chat/device-binding/1.0.0`) minted/consumed by `identity::{intro,mint,verify}_device_binding*`
   and routed/managed in `swarm_handler`; sends are queued as `SwarmCommand::SendDeviceBinding` and
