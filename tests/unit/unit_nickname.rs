@@ -184,7 +184,7 @@ fn record_peer_received_name_change_ignores_invalid_names() {
             Some("Alice".to_string())
         );
         let history = get_peer_name_history("peer-bad").expect("history");
-        assert!(history.is_empty());
+        assert_eq!(history, [] as [super::PeerNameHistoryEntry; 0]);
     });
 }
 
