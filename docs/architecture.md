@@ -265,6 +265,9 @@ Public bootstrap nodes are opt-in beyond the persisted `network_peers` rows: a
 first-run/Settings choice in `app_settings` (`public_dht`, tri-state) joins the
 public IPFS bootstrap set, and `P2P_PUBLIC_DHT` / `--public-dht` remain
 overrides. LAN-only wins outright, and the choice is read only at node start.
+A companion `public_dht_addresses` setting restricts which local IPs may be
+announced; an empty list means **any available** and is the default. TUI Info,
+Flutter Settings, and web Settings all expose both choices.
 
 NAT'd nodes get relayed reachability. `P2P_RELAY` (comma-separated relay
 multiaddrs, each carrying `/p2p/<relay-peer-id>`) makes the swarm handler

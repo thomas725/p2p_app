@@ -8,7 +8,8 @@ Let a user add a remote, non-LAN peer from a public identifier instead of a
 full dial string. The identifier starts as the peer's libp2p `PeerId`; account
 `user_id` support is a later step (see [Identity mapping](#identity-mapping)).
 The remote side must explicitly accept the relationship; no contact is persisted
-before that decision.
+before that decision. In every frontend, both participation in the public DHT
+and the set of local addresses published there are user-controlled.
 
 ## Why the current dial surfaces are not enough
 
@@ -82,7 +83,15 @@ installs remain local/mDNS-only. Precedence (from `bootstrap_addrs`) stays:
 
 The new persisted choice is a tri-state in `app_settings`, following the
 existing `lan_only` accessor pattern in [`settings.rs`](../src/settings.rs):
-`unset`, `enabled`, `disabled`.
+`unset`, `enabled`, `disabled`. A second setting,
+`public_dht_addresses`, holds a validated list of IP strings to publish. An
+empty list means **any available** address — the default — so a mobile user can
+either accept Rust's full external/listen selection or limit it to chosen
+interfaces/addresses. The same choice is exposed in the TUI Info tab and the
+web/Flutter Settings screens; it is never a mobile-only toggle. Relay circuit
+addresses are still appended when a relay reservation is the only reachable
+path; the explicit list restricts the direct IP addresses we advertise, not the
+operator's relay configuration.
 
 ### Frontend contract
 
@@ -98,6 +107,11 @@ existing `lan_only` accessor pattern in [`settings.rs`](../src/settings.rs):
 - Settings later offers the same toggle. The swarm is built once, so a change
   applies on the **next node start**; offer an explicit restart action where it
   is safe to interrupt active sessions.
+- Every frontend's Settings surface offers **Any available** versus an
+  explicit list of IP addresses drawn from the network-details interface rows
+  (or entered in the TUI's canonical picker). The list is validated and
+  canonicalised in Rust; unknown/corrupt values fall back to "any available"
+  rather than publishing an invalid address.
 - Declining leaves mDNS, manual multiaddr dials, and configured relays working.
 - `p2p_chat_server` accepts `--public-dht` as a friendly alias for
   `P2P_PUBLIC_DHT=1`. CLI/env remain overrides for headless and automated use.
@@ -126,8 +140,8 @@ claimed user ID. Defer account-ID resolution until the device-ID path works.
 
 ## Implementation phases
 
-1. Enable signed Identify records; add the persisted tri-state, CLI/env
-   plumbing, first-run prompt, and Settings toggle.
+1. Enable signed Identify records; add the persisted tri-state and address
+   selection, CLI/env plumbing, first-run prompt, and Settings toggles.
 2. Add an internal `LookupPeer { peer_id }` command plus `QueryResult`
    handling, address verification/filtering, and TUI/Flutter "add by ID" entry
    points. No wire-format change to messages.
