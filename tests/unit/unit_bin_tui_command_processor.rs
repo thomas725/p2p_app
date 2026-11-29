@@ -343,6 +343,49 @@ fn test_group_message_ignored_for_closed_group() {
     assert_eq!(state.group_unread_count.len(), 0);
 }
 
+#[test]
+fn test_handle_group_message_persists_received_nickname() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let mut state = test_app_state();
+        state
+            .group_messages
+            .insert("g1".to_string(), VecDeque::new());
+        let state = Arc::new(Mutex::new(state));
+        handle_group_message(
+            &state,
+            p2p_app::GroupMessageEvent {
+                group_id: "g1".to_string(),
+                content: "hello".to_string(),
+                peer_id: "peer-g".to_string(),
+                nickname: Some("Alice".to_string()),
+                msg_id: None,
+                attachment: None,
+                reply_to: None,
+            },
+        )
+        .await;
+        let s = state.lock().await;
+        assert_eq!(
+            s.received_nicknames.get("peer-g"),
+            Some(&"Alice".to_string())
+        );
+        drop(s);
+        assert_eq!(
+            p2p_app::get_peer_received_nickname("peer-g").unwrap(),
+            Some("Alice".to_string())
+        );
+    });
+    p2p_app::db::reset_db_url();
+}
+
 // ── is_dm_receipt ────────────────────────────────────────────────────────
 
 #[test]

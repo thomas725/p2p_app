@@ -323,6 +323,14 @@ fn queue_notification(
     s.pending_notifications.push(notification);
 }
 
+fn note_received_nickname(s: &mut AppState, peer_id: &str, nickname: &str) {
+    if p2p_app::nickname::validate_nickname(nickname) {
+        s.received_nicknames
+            .insert(peer_id.to_string(), nickname.to_string());
+        let _ = p2p_app::record_peer_received_name_change(peer_id, nickname);
+    }
+}
+
 /// Route one inbound chat message into TUI state (and the DB). `is_direct`
 /// selects a DM vs a broadcast; an empty-content message that only carries a
 /// nickname is treated as a pure nickname update.
@@ -337,11 +345,8 @@ fn handle_incoming_message(s: &mut AppState, msg: p2p_app::MessageEvent, is_dire
         reply_to,
         encrypted,
     } = msg;
-    if let Some(n) = nickname.as_deref()
-        && p2p_app::nickname::validate_nickname(n)
-    {
-        s.received_nicknames.insert(peer_id.clone(), n.to_string());
-        let _ = p2p_app::record_peer_received_name_change(&peer_id, n);
+    if let Some(n) = nickname.as_deref() {
+        note_received_nickname(s, &peer_id, n);
     }
     if content.trim().is_empty() && nickname.is_some() && attachment.is_none() && reply_to.is_none()
     {
@@ -778,11 +783,8 @@ async fn handle_call_event(
 /// Incoming group message: display-name cache + per-group chat state render.
 async fn handle_group_message(state: &SharedState, msg: p2p_app::GroupMessageEvent) {
     let mut s = state.lock().await;
-    if let Some(n) = msg.nickname.as_ref()
-        && p2p_app::nickname::validate_nickname(n)
-    {
-        s.received_nicknames.insert(msg.peer_id.clone(), n.clone());
-        let _ = p2p_app::record_peer_received_name_change(&msg.peer_id, n);
+    if let Some(n) = msg.nickname.as_deref() {
+        note_received_nickname(&mut s, &msg.peer_id, n);
     }
     let sender_display =
         p2p_app::peer_display_name(&msg.peer_id, &s.local_nicknames, &s.received_nicknames);
