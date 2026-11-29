@@ -126,6 +126,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_flutter_live_detail_routes.md](2026-11-29_flutter_live_detail_routes.md) | Open Peer Info and Group Chat routes follow live Home roster/group snapshots | 2026-11-29 |
 | [2026-11-29_flutter_dm_live_rows.md](2026-11-29_flutter_dm_live_rows.md) | Open DM routes follow live Home peer rows; fallback Peer Info resolves live senders | 2026-11-29 |
 | [2026-11-29_flutter_share_live_state.md](2026-11-29_flutter_share_live_state.md) | Share detail/discovery routes follow live Home peer rows, notices and canonical share state | 2026-11-29 |
+| [2026-11-29_rust_small_dead_code.md](2026-11-29_rust_small_dead_code.md) | Unused accent constant, redundant fallback and TUI render forwarder removed | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |

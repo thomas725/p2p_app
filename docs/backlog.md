@@ -488,6 +488,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Small Rust dead-code cleanup | 2026-11-29 | [`archive/2026-11-29_rust_small_dead_code.md`](archive/2026-11-29_rust_small_dead_code.md) |
 | Open DM routes follow live Home peer rows | 2026-11-29 | [`archive/2026-11-29_flutter_dm_live_rows.md`](archive/2026-11-29_flutter_dm_live_rows.md) |
 | Dead peer-sort helpers removed | 2026-11-29 | [`archive/2026-11-29_dead_peer_sort_helpers.md`](archive/2026-11-29_dead_peer_sort_helpers.md) |
 | Flutter publishes cached share snapshots | 2026-11-29 | [`archive/2026-11-29_flutter_share_snapshot_publish.md`](archive/2026-11-29_flutter_share_snapshot_publish.md) |

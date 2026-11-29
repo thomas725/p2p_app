@@ -295,14 +295,6 @@ fn apply_peer_discovered_state(state: &mut AppState, peer_id: &str) {
     }
 }
 
-/// Compose a chat line body from message text plus an attachment chip: text
-/// first, chip appended; an attachment-only message renders as just the chip so
-/// a file never shows up as a blank row. (Shared with the history-reload paths
-/// via `p2p_app::files::render_stored_body`.)
-fn render_message_body(content: &str, attachment: Option<&p2p_app::MessageAttachment>) -> String {
-    p2p_app::files::render_message_body(content, attachment)
-}
-
 /// Build a notification for an incoming user message and queue it for the
 /// render loop, unless its conversation is already the active tab (US-028).
 /// Rust owns the policy and display text via [`p2p_app::notifications`]; the
@@ -353,7 +345,7 @@ fn handle_incoming_message(s: &mut AppState, msg: p2p_app::MessageEvent, is_dire
     let sender_display =
         p2p_app::peer_display_name(&peer_id, &s.local_nicknames, &s.received_nicknames);
     let body = p2p_app::e2e::mark_encrypted(
-        render_message_body(&content, attachment.as_ref()),
+        p2p_app::files::render_message_body(&content, attachment.as_ref()),
         encrypted,
     );
     // Queue the notification while `nickname` is still borrowed — it is moved
@@ -663,7 +655,7 @@ async fn handle_group_message(state: &SharedState, msg: p2p_app::GroupMessageEve
     }
     let sender_display =
         p2p_app::peer_display_name(&msg.peer_id, &s.local_nicknames, &s.received_nicknames);
-    let body = render_message_body(&msg.content, msg.attachment.as_ref());
+    let body = p2p_app::files::render_message_body(&msg.content, msg.attachment.as_ref());
     apply_group_message_to_state(
         &mut s,
         &msg.group_id,

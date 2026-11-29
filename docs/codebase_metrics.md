@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        76 |
-| Total Rust Lines      |    44,631 |
-| Total Rust Chars      | 1,713,677 |
+| Total Rust Lines      |    44,620 |
+| Total Rust Chars      | 1,713,059 |
 | Avg Lines/Rust File   |       587 |
-| Avg Chars/Rust File   |    22,548 |
+| Avg Chars/Rust File   |    22,540 |
 | Total Dart Files      |        65 |
 | Total Dart Lines      |    28,157 |
 | Total Dart Chars      |   916,607 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 146 files, 73,848 lines, 2,669,864 characters
+**Grand Total:** 146 files, 73,837 lines, 2,669,246 characters
 
 ## Rust Source Files
 
@@ -64,7 +64,7 @@
 | src                     | shares_json.rs       |     4 |  6475 |   195 |        - |       - | Source file                                        |
 | src                     | sort.rs              |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs     |     7 | 101457 |  2638 |        - |       - | Network event translation                          |
-| src                     | theme.rs             |     4 |  7223 |   234 |        - |       - | Source file                                        |
+| src                     | theme.rs             |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs       |     5 | 16596 |   509 |        - |       - | TUI helper functions & utilities                   |
 | src                     | tui_render_state.rs  |     4 | 32563 |   840 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs          |     6 | 12224 |   352 |        - |       - | Tab management & navigation                        |
@@ -74,7 +74,7 @@
 | src/bin                 | p2p_chat_tui.rs      |     6 | 13865 |   384 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_audio.rs        |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs    |     7 | 26895 |   641 |        - |       - | Click handlers & index mapping                     |
-| src/bin/tui             | command_processor.rs |     6 | 32866 |   877 |        - |       - | Event routing & state updates                      |
+| src/bin/tui             | command_processor.rs |     6 | 32450 |   869 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | event_source.rs      |     4 |  1227 |    40 |        - |       - | Terminal event polling (60 FPS)                    |
 | src/bin/tui             | input_processor.rs   |     7 | 87136 |  2210 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs         |     6 |  6272 |   172 |        - |       - | Keyboard enhancement probe                         |
@@ -103,7 +103,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 12908 |   492 |        - |       - | Source file                                        |
 
-**Total:** 76 files, 44,631 lines, 1,713,677 characters
+**Total:** 76 files, 44,620 lines, 1,713,059 characters
 
 ## Rust Test Files
 

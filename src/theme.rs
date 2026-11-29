@@ -34,10 +34,8 @@ pub struct Accent(u8);
 impl Accent {
     /// The original teal accent.
     pub const TEAL: Self = Self(0);
-    /// Every accent in display order (used by the TUI cycle shortcut).
-    pub const ALL: [Self; 6] = [Self(0), Self(1), Self(2), Self(3), Self(4), Self(5)];
 
-    /// Next accent in [`Accent::ALL`] (wraps around).
+    /// Next accent in display order (wraps around).
     #[must_use]
     pub const fn next(self) -> Self {
         match self.0 {
@@ -65,7 +63,6 @@ impl Accent {
     pub fn as_str(self) -> &'static str {
         ACCENTS
             .get(usize::from(self.0))
-            .or_else(|| ACCENTS.first())
             .map_or("teal", |(name, _)| *name)
     }
 
