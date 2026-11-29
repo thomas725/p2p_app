@@ -420,6 +420,17 @@ pub fn dial_peer(address: String) -> Result<(), String> {
     crate::mobile_node::dial_peer(address)
 }
 
+/// Look up a peer by public `PeerId` through Kademlia peer routing.
+///
+/// The canonical dial address and any error arrive as a `peer_lookup_result`
+/// event; nothing is persisted until the user explicitly adds the peer.
+///
+/// # Errors
+/// Returns an error if the ID is invalid/blocklisted or the node is not running.
+pub fn lookup_peer(peer_id: String) -> Result<(), String> {
+    crate::mobile_node::lookup_peer(peer_id)
+}
+
 // --- Peer blocklist / mute (US-054) ---
 
 /// Whether a peer is muted. A blocked peer is ignored at the swarm boundary:

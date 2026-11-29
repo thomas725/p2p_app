@@ -221,6 +221,10 @@ class FrbNodeApi implements NodeApi {
   Future<void> dialPeer({required String address}) =>
       bridge.dialPeer(address: address);
 
+  @override
+  Future<void> lookupPeer({required String peerId}) =>
+      bridge.lookupPeer(peerId: peerId);
+
   // ── Persisted network configuration ──────────────────────────────────────
 
   @override

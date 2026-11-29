@@ -407,6 +407,10 @@ pub struct AppState {
     /// ([`p2p_app::InputMode::AddingNetworkPeer`]); `None` otherwise.
     pub network_peer_kind: Option<p2p_app::network_config::NetworkPeerKind>,
 
+    /// Peer ID whose public-DHT lookup is in flight. The editor is closed while
+    /// the query runs; a failed result reopens it with this exact text.
+    pub pending_peer_lookup: Option<String>,
+
     /// Canonical palette snapshotted from Rust settings (US-025/US-026), so
     /// every renderer uses the same dark/light + accent choice as Flutter.
     pub palette: p2p_app::theme::Palette,
@@ -760,6 +764,39 @@ impl AppState {
         }
         self.input_mode = p2p_app::InputMode::Chat;
         self.chat_input = TextArea::default();
+    }
+
+    /// True while the shared input captures a public `PeerId` to look up.
+    #[must_use]
+    pub const fn is_looking_up_peer(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::LookingUpPeer)
+    }
+
+    /// Open the lookup prompt, optionally pre-filled with a failed query.
+    pub fn begin_peer_lookup(&mut self, prefill: &str) {
+        self.input_mode = p2p_app::InputMode::LookingUpPeer;
+        let mut input = TextArea::default();
+        input.insert_str(prefill);
+        self.chat_input = input;
+        self.pending_peer_lookup = None;
+    }
+
+    /// Arm a lookup while the query runs. The prompt closes; a failed result
+    /// reopens it with the original text via [`Self::begin_peer_lookup`].
+    pub fn arm_peer_lookup(&mut self, peer_id: String) {
+        self.input_mode = p2p_app::InputMode::Chat;
+        self.chat_input = TextArea::default();
+        self.pending_peer_lookup = Some(peer_id);
+    }
+
+    /// Cancel a lookup prompt or a query already in flight.
+    pub fn cancel_peer_lookup(&mut self) {
+        if !self.is_looking_up_peer() && self.pending_peer_lookup.is_none() {
+            return;
+        }
+        self.input_mode = p2p_app::InputMode::Chat;
+        self.chat_input = TextArea::default();
+        self.pending_peer_lookup = None;
     }
 
     /// True while the shared input captures a bootstrap/relay multiaddr.
@@ -2424,6 +2461,7 @@ impl AppState {
             palette: p2p_app::theme::Palette::current(),
             network_peer_selection: 0,
             network_peer_kind: None,
+            pending_peer_lookup: None,
             own_user_id: None,
             own_user_devices: Vec::new(),
         };
@@ -2442,7 +2480,7 @@ impl AppState {
     /// Seed the broadcast badge from the persisted watermark at startup. With
     /// unread rows the pane opens on the first unread message (as in Flutter)
     /// instead of auto-scrolling past them while claiming "N new".
-    pub fn seed_broadcast_unread(&mut self, unread: usize) {
+    pub const fn seed_broadcast_unread(&mut self, unread: usize) {
         if unread == 0 || self.messages.is_empty() {
             return;
         }

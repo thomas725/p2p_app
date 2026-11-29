@@ -315,6 +315,7 @@ status and network details.
 | `Ctrl+P` | Open the first connected peer's Peer Info (or the first bound device if none are connected) |
 | `Click` a connected-peer or bound-device row | Open that peer's Peer Info |
 | `d` | Open the "Dial peer" prompt — type a multiaddr (`/ip4/1.2.3.4/tcp/4001/p2p/<peer-id>`) and press `Enter` to dial it |
+| `Ctrl+D` | Open "Look up peer ID" — type a public `PeerId`, press `Enter` to query the DHT and dial its first usable address |
 | `b` | Add a bootstrap multiaddr to the persisted network-peer list |
 | `r` | Add a relay multiaddr (must end in `/p2p/<peer-id>`) |
 | `x` | Remove the highlighted network peer |
@@ -511,7 +512,7 @@ message deletion — followed by a live call overlay. Otherwise it cancels the
 innermost active layer: dismiss the popup → cancel a local message edit →
 cancel a reaction → cancel a share-grant edit → clear the Contacts search →
 cancel a nickname edit (own install or selected user contact) → cancel the group create/join
-prompt → cancel a peer dial → cancel network-peer entry → clear the active conversation's reply
+prompt → cancel a peer dial → cancel a peer lookup → cancel network-peer entry → clear the active conversation's reply
 draft → clear that conversation's message selection → return to the Chat tab. A second `Esc` is
 needed for the next layer; for example, dismissing a network-peer validation popup leaves the
 rejected address open for correction.

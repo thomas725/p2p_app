@@ -453,6 +453,15 @@ class FakeNodeApi implements NodeApi {
   @override
   Future<void> dialPeer({required String address}) async {}
 
+  /// Overrides the lookup submission (e.g. to simulate a validation error).
+  Future<void> Function(String peerId)? lookupPeerOverride;
+
+  @override
+  Future<void> lookupPeer({required String peerId}) async {
+    _record('lookupPeer', peerId);
+    await lookupPeerOverride?.call(peerId);
+  }
+
   // --- persisted network configuration ---
 
   /// Persisted network peers returned by [listNetworkPeers]; [addNetworkPeer]

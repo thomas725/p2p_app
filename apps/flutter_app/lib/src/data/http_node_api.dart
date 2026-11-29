@@ -749,6 +749,11 @@ class HttpNodeApi implements NodeApi {
     await _call('dialPeer', {'address': address});
   }
 
+  @override
+  Future<void> lookupPeer({required String peerId}) async {
+    await _call('lookupPeer', {'peerId': peerId});
+  }
+
   // ── Persisted network configuration ──────────────────────────────────────
 
   @override

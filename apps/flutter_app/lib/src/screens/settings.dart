@@ -163,6 +163,7 @@ class _SettingsState extends State<Settings> {
   bool _publicDhtAnyAddress = true;
   List<String> _publicDhtAddresses = const [];
   late final TextEditingController _publicDhtAddressController;
+  late final TextEditingController _peerLookupController;
   AppTheme _theme = themeNotifier.value;
   NotificationSettings _notifications = const NotificationSettings(
     sound: true,
@@ -173,6 +174,7 @@ class _SettingsState extends State<Settings> {
   void initState() {
     super.initState();
     _publicDhtAddressController = TextEditingController();
+    _peerLookupController = TextEditingController();
     _live = widget.liveStatus.value;
     _statusData = widget.status.value;
     _nickname = _statusData?.selfNickname;
@@ -347,6 +349,7 @@ class _SettingsState extends State<Settings> {
   @override
   void dispose() {
     _publicDhtAddressController.dispose();
+    _peerLookupController.dispose();
     widget.liveStatus.removeListener(_onLive);
     widget.status.removeListener(_onStatus);
     widget.networkDetails?.removeListener(_onNetwork);
@@ -626,6 +629,40 @@ class _SettingsState extends State<Settings> {
             title: const Text('Connect to address'),
             subtitle: const Text('Dial a peer by multiaddr'),
             onTap: _dialPeer,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Find a peer by ID',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  key: const Key('peer-lookup-field'),
+                  controller: _peerLookupController,
+                  decoration: const InputDecoration(
+                    labelText: 'Peer ID',
+                    hintText: '12D3Koo…',
+                    helperText: 'Queries the public DHT when discovery is enabled.',
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: FilledButton(
+                    key: const Key('peer-lookup-button'),
+                    onPressed: _lookupPeer,
+                    child: const Text('Look up peer'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 8),
@@ -1219,6 +1256,29 @@ class _SettingsState extends State<Settings> {
       await nodeApi.dialPeer(address: address);
     } catch (e) {
       debugPrint('Failed to dial $address: $e');
+    }
+  }
+
+  Future<void> _lookupPeer() async {
+    final peerId = _peerLookupController.text.trim();
+    if (peerId.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter a peer ID to look up')),
+      );
+      return;
+    }
+    try {
+      await nodeApi.lookupPeer(peerId: peerId);
+      _peerLookupController.clear();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Looking up $peerId…')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Peer lookup failed: $e')),
+      );
     }
   }
 

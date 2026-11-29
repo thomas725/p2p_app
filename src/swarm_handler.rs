@@ -130,9 +130,16 @@ fn refresh_dht_routing(swarm: &mut Swarm<AppBehaviour>) {
     crate::net_diag::record_dht_routing_peers(u32::try_from(peers).unwrap_or(u32::MAX));
 }
 
-/// Translate a Kademlia query result into the diagnostics snapshot.
+/// Translate a Kademlia query result into the diagnostics snapshot and, for a
+/// final `GetClosestPeers` result, into the app-level lookup event.
 #[cfg(feature = "kad")]
-fn handle_kad_query(result: libp2p::kad::QueryResult) {
+async fn handle_kad_query(
+    id: libp2p::kad::QueryId,
+    result: libp2p::kad::QueryResult,
+    last: bool,
+    event_tx: &mpsc::Sender<SwarmEvent>,
+    swarm: &mut Swarm<AppBehaviour>,
+) {
     match result {
         libp2p::kad::QueryResult::Bootstrap(Ok(_)) => crate::net_diag::record_dht_bootstrap(true),
         libp2p::kad::QueryResult::Bootstrap(Err(_)) => crate::net_diag::record_dht_bootstrap(false),
@@ -142,8 +149,109 @@ fn handle_kad_query(result: libp2p::kad::QueryResult) {
         libp2p::kad::QueryResult::PutRecord(Err(e)) => {
             crate::net_diag::record_dht_announce_result(false, &format!("Announce failed: {e}"));
         }
+        libp2p::kad::QueryResult::GetClosestPeers(Ok(ok)) => {
+            finish_peer_lookup(id, Ok(ok.peers), last, event_tx, swarm).await;
+        }
+        libp2p::kad::QueryResult::GetClosestPeers(Err(e)) => {
+            finish_peer_lookup(id, Err(e.to_string()), last, event_tx, swarm).await;
+        }
         _ => {}
     }
+}
+
+#[cfg(feature = "kad")]
+async fn finish_peer_lookup(
+    id: libp2p::kad::QueryId,
+    result: Result<Vec<libp2p::kad::PeerInfo>, String>,
+    last: bool,
+    event_tx: &mpsc::Sender<SwarmEvent>,
+    swarm: &mut Swarm<AppBehaviour>,
+) {
+    if !last {
+        return;
+    }
+    let Some(target) = lookup_queries()
+        .lock()
+        .map_or(None, |mut queries| queries.remove(&id))
+    else {
+        return;
+    };
+    let Ok(peer) = target.parse::<libp2p::PeerId>() else {
+        return;
+    };
+    let (addresses, error) = match result {
+        Ok(peers) => {
+            let entries = peers
+                .into_iter()
+                .map(|info| (info.peer_id, info.addrs))
+                .collect::<Vec<_>>();
+            let addresses = crate::peer_lookup::dial_addresses_for_peer(&peer, entries);
+            if let Some(first) = addresses.first() {
+                dial_peer(first, swarm);
+                (addresses, None)
+            } else {
+                (addresses, Some("no usable addresses".to_string()))
+            }
+        }
+        Err(error) => (Vec::new(), Some(error)),
+    };
+    let notice = crate::peer_lookup::result_notice(&target, &addresses, error.as_deref());
+    let _ = event_tx
+        .send(SwarmEvent::PeerLookupResult {
+            peer_id: target,
+            addresses,
+            error,
+        })
+        .await;
+    p2plog_debug(notice);
+}
+
+#[cfg(feature = "kad")]
+async fn start_peer_lookup(
+    peer_id: &str,
+    event_tx: &mpsc::Sender<SwarmEvent>,
+    swarm: &mut Swarm<AppBehaviour>,
+) {
+    let Ok(target) = peer_id.parse::<libp2p::PeerId>() else {
+        let _ = event_tx
+            .send(SwarmEvent::PeerLookupResult {
+                peer_id: peer_id.to_string(),
+                addresses: Vec::new(),
+                error: Some("invalid peer ID".to_string()),
+            })
+            .await;
+        return;
+    };
+    let canonical = target.to_string();
+    if crate::blocklist::is_blocked(&canonical) {
+        let _ = event_tx
+            .send(SwarmEvent::PeerLookupResult {
+                peer_id: canonical,
+                addresses: Vec::new(),
+                error: Some("peer is blocked".to_string()),
+            })
+            .await;
+        return;
+    }
+    let id = swarm.behaviour_mut().kad.get_closest_peers(target);
+    if let Ok(mut queries) = lookup_queries().lock() {
+        queries.insert(id, canonical);
+    }
+}
+
+#[cfg(not(feature = "kad"))]
+async fn start_peer_lookup(
+    peer_id: &str,
+    event_tx: &mpsc::Sender<SwarmEvent>,
+    _swarm: &mut Swarm<AppBehaviour>,
+) {
+    let _ = event_tx
+        .send(SwarmEvent::PeerLookupResult {
+            peer_id: peer_id.to_string(),
+            addresses: Vec::new(),
+            error: Some("Kademlia peer routing is disabled".to_string()),
+        })
+        .await;
 }
 
 /// Publish our peer record to the DHT (rate-limited), so other nodes can find
@@ -485,10 +593,12 @@ async fn handle_discovery_event(
         }
         #[cfg(feature = "kad")]
         Libp2pSwarmEvent::Behaviour(AppEv::Kad(libp2p::kad::Event::OutboundQueryProgressed {
+            id,
             result,
+            step,
             ..
         })) => {
-            handle_kad_query(result);
+            handle_kad_query(id, result, step.last, event_tx, swarm).await;
         }
         #[cfg(feature = "kad")]
         Libp2pSwarmEvent::Behaviour(AppEv::Kad(_)) => {}
@@ -1157,6 +1267,17 @@ impl DispatchedDms {
 
 static DISPATCHED_DMS: OnceLock<Mutex<DispatchedDms>> = OnceLock::new();
 
+/// Query ID → requested peer for in-flight public-DHT lookups. The Kademlia
+/// result only carries the key it was asked about, so the app-level request is
+/// kept here until the final `GetClosestPeers` result arrives.
+#[cfg(feature = "kad")]
+static LOOKUP_QUERIES: OnceLock<Mutex<HashMap<libp2p::kad::QueryId, String>>> = OnceLock::new();
+
+#[cfg(feature = "kad")]
+fn lookup_queries() -> &'static Mutex<HashMap<libp2p::kad::QueryId, String>> {
+    LOOKUP_QUERIES.get_or_init(|| Mutex::new(HashMap::new()))
+}
+
 /// How long a dispatch marker is kept before the flush tick prunes it. Two
 /// flush intervals comfortably exceed the time for a frontend to persist an
 /// event while still bounding the set to recently seen messages.
@@ -1692,11 +1813,12 @@ pub fn build_group_message_with_reply(
     }
 }
 
-fn handle_command(
+async fn handle_command(
     cmd: SwarmCommand,
     swarm: &mut Swarm<AppBehaviour>,
     topic: &str,
     media: &mut Option<MediaSession>,
+    event_tx: &mpsc::Sender<SwarmEvent>,
 ) {
     match cmd {
         SwarmCommand::Publish {
@@ -1780,6 +1902,9 @@ fn handle_command(
         }
         SwarmCommand::UnsubscribeGroup { group_id } => unsubscribe_from_group(&group_id, swarm),
         SwarmCommand::Dial { address } => dial_peer(&address, swarm),
+        SwarmCommand::LookupPeer { peer_id } => {
+            start_peer_lookup(&peer_id, event_tx, swarm).await;
+        }
         SwarmCommand::DisconnectPeer { peer_id } => disconnect_peer(&peer_id, swarm),
         cmd @ (SwarmCommand::ListShares { .. }
         | SwarmCommand::RequestShareManifest { .. }
@@ -2610,7 +2735,7 @@ pub fn spawn_swarm_handler(
                     .await;
                 }
                 Some(Event::Command(cmd)) => {
-                    handle_command(*cmd, &mut swarm, &topic, &mut media);
+                    handle_command(*cmd, &mut swarm, &topic, &mut media, &event_tx).await;
                 }
                 Some(Event::Flush) => {
                     flush_pending_outbox(&mut swarm);

@@ -187,6 +187,10 @@ abstract class NodeApi {
 
   Future<void> dialPeer({required String address});
 
+  /// Look up a public `PeerId` through Kademlia peer routing. The result arrives
+  /// as a `peer_lookup_result` event; no contact is persisted here.
+  Future<void> lookupPeer({required String peerId});
+
   // --- Persisted network configuration (bootstrap + relay multiaddrs) ---
 
   /// Every persisted network peer, oldest first. The node reads this list once

@@ -1922,3 +1922,23 @@ fn test_close_dynamic_tab_drops_only_that_conversations_transient_state() {
     assert!(s.reply_drafts.contains_key("chat"));
     assert!(s.message_selection.contains_key("chat"));
 }
+
+#[test]
+fn peer_lookup_prompt_reopens_with_the_failed_query() {
+    let mut s = test_app_state();
+    s.begin_peer_lookup("12D3KooWpeer");
+    assert!(s.is_looking_up_peer());
+    assert_eq!(s.chat_input.lines().join("\n"), "12D3KooWpeer");
+
+    s.arm_peer_lookup("12D3KooWpeer".to_string());
+    assert!(!s.is_looking_up_peer());
+    assert_eq!(s.pending_peer_lookup.as_deref(), Some("12D3KooWpeer"));
+
+    let pending = s.pending_peer_lookup.take();
+    if let Some(query) = pending {
+        s.begin_peer_lookup(&query);
+    }
+    assert!(s.is_looking_up_peer());
+    assert_eq!(s.chat_input.lines().join("\n"), "12D3KooWpeer");
+    assert!(s.pending_peer_lookup.is_none());
+}

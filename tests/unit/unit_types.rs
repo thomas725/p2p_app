@@ -124,6 +124,7 @@ fn test_swarm_command_publish() {
         | SwarmCommand::SendDeviceBinding { .. }
         | SwarmCommand::SendCallSignal { .. }
         | SwarmCommand::Dial { .. }
+        | SwarmCommand::LookupPeer { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
@@ -167,6 +168,7 @@ fn test_swarm_command_send_dm() {
         | SwarmCommand::SendDeviceBinding { .. }
         | SwarmCommand::SendCallSignal { .. }
         | SwarmCommand::Dial { .. }
+        | SwarmCommand::LookupPeer { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
@@ -250,6 +252,7 @@ fn test_swarm_command_clone() {
         | SwarmCommand::SendDeviceBinding { .. }
         | SwarmCommand::SendCallSignal { .. }
         | SwarmCommand::Dial { .. }
+        | SwarmCommand::LookupPeer { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }

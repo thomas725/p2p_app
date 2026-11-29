@@ -228,6 +228,7 @@ fn documented_params_methods_are_routed() {
     // before any node/DB work, so this needs no test DB.
     for method in [
         "startNode",
+        "lookupPeer",
         "loadBroadcastMessages",
         "loadDmMessages",
         "deleteMessage",

@@ -688,6 +688,40 @@ async fn test_ctrl_q_returns_exit_signal() {
 }
 
 #[tokio::test]
+async fn test_ctrl_d_looks_up_a_peer_id_on_the_info_tab() {
+    let mut initial = test_app_state();
+    // Info is found by content, never by a hard-coded suffix index.
+    initial.active_tab = (0..initial.dynamic_tabs.total_tab_count())
+        .find(|i| {
+            matches!(
+                initial.dynamic_tabs.tab_index_to_content(*i),
+                TabContent::Settings
+            )
+        })
+        .expect("Info tab exists");
+    let mut session = KeySession::new(initial);
+
+    session
+        .press_key(KeyEvent::new(KeyCode::Char('d'), KeyModifiers::CONTROL))
+        .await;
+    {
+        let s = session.state.lock().await;
+        assert!(s.is_looking_up_peer());
+    }
+    session.type_text("12D3KooWpeer").await;
+    session.press_code(KeyCode::Enter).await;
+
+    match session.drain_commands().first() {
+        Some(p2p_app::SwarmCommand::LookupPeer { peer_id }) => {
+            assert_eq!(peer_id, "12D3KooWpeer");
+        }
+        other => panic!("expected lookup command, got {other:?}"),
+    }
+    let s = session.state.lock().await;
+    assert_eq!(s.pending_peer_lookup.as_deref(), Some("12D3KooWpeer"));
+}
+
+#[tokio::test]
 async fn test_esc_dismisses_popup() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(1);

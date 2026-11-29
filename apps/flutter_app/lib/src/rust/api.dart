@@ -338,6 +338,16 @@ Future<ChatMessage> saveIncomingMessage({
 Future<void> dialPeer({required String address}) =>
     RustLib.instance.api.crateApiDialPeer(address: address);
 
+/// Look up a peer by public `PeerId` through Kademlia peer routing.
+///
+/// The canonical dial address and any error arrive as a `peer_lookup_result`
+/// event; nothing is persisted until the user explicitly adds the peer.
+///
+/// # Errors
+/// Returns an error if the ID is invalid/blocklisted or the node is not running.
+Future<void> lookupPeer({required String peerId}) =>
+    RustLib.instance.api.crateApiLookupPeer(peerId: peerId);
+
 /// Whether a peer is muted. A blocked peer is ignored at the swarm boundary:
 /// its traffic is dropped, it is never dialed, and an incoming connection is
 /// refused — not merely hidden in the UI.

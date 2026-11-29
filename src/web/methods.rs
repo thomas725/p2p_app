@@ -53,7 +53,8 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "getNetworkDetails"
         | "getPeerQuality"
         | "getLastConnection"
-        | "dialPeer") => node_state(m, params),
+        | "dialPeer"
+        | "lookupPeer") => node_state(m, params),
         m @ ("loadBroadcastMessages"
         | "loadDmMessages"
         | "deleteMessage"
@@ -178,6 +179,10 @@ fn node_state(method: &str, params: Value) -> Result<Value, String> {
         "dialPeer" => {
             let p: DialParams = parse(params)?;
             ok(api::dial_peer(p.address))
+        }
+        "lookupPeer" => {
+            let p: PeerIdParams = parse(params)?;
+            ok(api::lookup_peer(p.peer_id))
         }
         other => Err(format!("method not routed to node_state: {other}")),
     }

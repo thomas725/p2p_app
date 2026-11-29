@@ -507,11 +507,36 @@ async fn process_swarm_event(
                 s.call_audio.play(&pcm);
             }
         }
+        SwarmEvent::PeerLookupResult {
+            peer_id,
+            addresses,
+            error,
+        } => handle_peer_lookup_result(state, &peer_id, &addresses, error.as_deref()).await,
         SwarmEvent::FileReceived { .. } => log_file_received_event(swarm_event),
         SwarmEvent::ShareOffered { .. }
         | SwarmEvent::ShareUpdated { .. }
         | SwarmEvent::ShareRejected { .. } => handle_share_event(state, swarm_event).await,
     }
+}
+
+/// Close a completed lookup. A failed query reopens the prompt with the exact
+/// submitted ID so the user can correct it; the popup carries Rust's canonical
+/// result line in both cases.
+async fn handle_peer_lookup_result(
+    state: &SharedState,
+    peer_id: &str,
+    addresses: &[String],
+    error: Option<&str>,
+) {
+    let notice = p2p_app::peer_lookup::result_notice(peer_id, addresses, error);
+    let mut s = state.lock().await;
+    let pending = s.pending_peer_lookup.take();
+    if error.is_some()
+        && let Some(query) = pending
+    {
+        s.begin_peer_lookup(&query);
+    }
+    s.popup = Some(notice);
 }
 
 fn log_file_received_event(ev: SwarmEvent) {

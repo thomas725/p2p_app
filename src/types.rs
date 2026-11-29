@@ -51,6 +51,8 @@ pub enum InputMode {
     SearchingContacts,
     /// Capturing a peer multiaddr to dial (manual peer address entry, US-053).
     DialingPeer,
+    /// Capturing a public `PeerId` to look up via Kademlia peer routing.
+    LookingUpPeer,
     /// Capturing a bootstrap/relay multiaddr to persist in `network_peers`
     /// (Settings tab; the kind is held in `AppState::network_peer_kind`).
     AddingNetworkPeer,
@@ -90,6 +92,7 @@ impl InputMode {
                 | Self::AddingReaction
                 | Self::CreatingGroup
                 | Self::DialingPeer
+                | Self::LookingUpPeer
                 | Self::AddingNetworkPeer
                 | Self::EditingPublicDhtAddresses
                 | Self::EditingShareGrant
@@ -372,6 +375,16 @@ pub enum SwarmEvent {
         /// Human-readable reason from the owner
         reason: String,
     },
+    /// Result of an opt-in public-DHT lookup by `PeerId`. Ephemeral: no contact
+    /// is persisted and no friend request is sent from this event.
+    PeerLookupResult {
+        /// The peer the user asked to find.
+        peer_id: String,
+        /// Canonical dial candidates, first one already dialed.
+        addresses: Vec<String>,
+        /// Human-readable failure, if the lookup did not yield a usable address.
+        error: Option<String>,
+    },
 }
 
 /// Commands sent to the swarm task
@@ -437,6 +450,12 @@ pub enum SwarmCommand {
     Dial {
         /// The multiaddr to dial (e.g. /ip4/1.2.3.4/tcp/4001)
         address: String,
+    },
+    /// Look up a peer through Kademlia peer routing and dial its first usable
+    /// address (public-DHT discovery, phase 2).
+    LookupPeer {
+        /// Canonical `PeerId` string supplied by the user.
+        peer_id: String,
     },
     /// Send a device-binding request (intro or signed claim) to a peer over the
     /// dedicated request-response protocol (identity lane §11).

@@ -857,6 +857,16 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'peer_discovered':
         _refreshRoster();
         break;
+      case 'peer_lookup_result':
+        // Rust owns the wording and the canonical dial decision. The query is
+        // ephemeral: no roster write happens until an explicit friend request.
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(event.content ?? 'Peer lookup finished'),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+        break;
       case 'receipt':
         // A recipient acknowledged one of our messages: light up its delivery
         // tick in the broadcast chat (DMs are owned by DmChatScreen, which also

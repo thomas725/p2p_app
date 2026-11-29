@@ -116,6 +116,27 @@ operator's relay configuration.
 - `p2p_chat_server` accepts `--public-dht` as a friendly alias for
   `P2P_PUBLIC_DHT=1`. CLI/env remain overrides for headless and automated use.
 
+## Peer ID lookup (phase 2 — shipped)
+
+Lookup is a command/result pair, not a contact write. The frontend submits a
+`PeerId` string; Rust parses it, rejects blocklisted or malformed IDs, and starts
+`kad.get_closest_peers(peer_id)`. The matching `PeerInfo` entry's addresses are
+canonicalised: an address without a `/p2p/...` suffix gets the expected target
+appended, an address carrying a different peer ID is dropped, relay circuits are
+kept intact, duplicates are removed, and the list is capped. The first usable
+address is handed to the existing canonical `Dial` path so "add by ID" is a
+single action; the full candidate list is returned for feedback.
+
+The result event is `PeerLookupResult { peer_id, addresses, error }`. It is
+deliberately ephemeral — no contact is persisted and no friend request is sent
+until phase 3. A failed lookup keeps the prompt open in the TUI and shows a
+snackbar in Flutter so the user can correct the ID.
+
+Entry points: TUI Info tab `Ctrl+D` opens a modal "Look up peer ID" prompt;
+Flutter Settings has a "Find a peer by ID" field. Both go through the shared
+FRB/web `lookupPeer` binding. The canonical dial path still owns blocklist
+checks on the actual connection.
+
 ## Friend request and consent
 
 Discovery is not consent. Once a stream can be opened, a new app-level
@@ -161,7 +182,10 @@ claimed user ID. Defer account-ID resolution until the device-ID path works.
   LAN-only/cli/env overrides.
 - Identify construction test asserting signed peer records are enabled.
 - Pure selection tests for `PeerInfo` → dial address (expected `/p2p/<target>`
-  suffix, blocklist filtering, relay circuit preserved).
+  suffix, foreign peer-ID rejection, relay circuit preserved, deduplication and
+  cap). Blocklist filtering is tested at the command/API boundary.
 - TUI and Flutter widget tests for the first-run prompt and next-start label.
+- TUI/Flutter entry-point tests for `Ctrl+D` / "Find a peer by ID" submitting the
+  canonical `LookupPeer` command and reopening the prompt on a failed result.
 - Any new FRB/web binding needs a matching `src/web/methods.rs` arm and
   dispatch test, per the repo rule.

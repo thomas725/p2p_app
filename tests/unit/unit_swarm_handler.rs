@@ -384,6 +384,7 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::SendDeviceBinding { .. }
         | SwarmCommand::SendCallSignal { .. }
         | SwarmCommand::Dial { .. }
+        | SwarmCommand::LookupPeer { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
@@ -432,6 +433,7 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::SendDeviceBinding { .. }
         | SwarmCommand::SendCallSignal { .. }
         | SwarmCommand::Dial { .. }
+        | SwarmCommand::LookupPeer { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }

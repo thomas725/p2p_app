@@ -341,6 +341,12 @@ impl TuiRenderState {
         matches!(self.input_mode, crate::InputMode::DialingPeer)
     }
 
+    /// True while the shared input captures a public `PeerId` to look up.
+    #[must_use]
+    pub const fn is_looking_up_peer(&self) -> bool {
+        matches!(self.input_mode, crate::InputMode::LookingUpPeer)
+    }
+
     /// True while the shared input captures a bootstrap/relay multiaddr.
     #[must_use]
     pub const fn is_adding_network_peer(&self) -> bool {

@@ -85,6 +85,7 @@ pub mod network;
 pub mod network_config;
 pub mod nickname;
 pub mod notifications;
+pub mod peer_lookup;
 pub mod peers;
 pub mod reactions;
 #[cfg(feature = "relay")]

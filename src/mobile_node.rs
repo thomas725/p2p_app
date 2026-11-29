@@ -606,6 +606,29 @@ pub fn dial_peer(address: String) -> Result<(), String> {
     Ok(())
 }
 
+/// Look up a peer through the public DHT by its canonical `PeerId`.
+///
+/// The result arrives as a `peer_lookup_result` event; the first usable address
+/// is dialed by the swarm. No contact is persisted by this call.
+///
+/// # Errors
+/// Returns an error for an invalid/blocklisted ID or when the node is not
+/// running.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn lookup_peer(peer_id: String) -> Result<(), String> {
+    let target = peer_id
+        .parse::<libp2p::PeerId>()
+        .map_err(|e| format!("invalid peer ID: {e}"))?;
+    let canonical = target.to_string();
+    if crate::blocklist::is_blocked(&canonical) {
+        return Err("peer is blocked".to_string());
+    }
+    if !blocking_send_cmd(SwarmCommand::LookupPeer { peer_id: canonical }) {
+        return Err("Failed to queue peer lookup: node not running".into());
+    }
+    Ok(())
+}
+
 /// Drop the live connection to a peer (blocklist toggle, US-054).
 ///
 /// Best-effort: when the node is not running there is nothing to disconnect.
@@ -1531,6 +1554,20 @@ fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
             ..event_with_type("peer_connected")
         },
         SwarmEvent::PeerDisconnected { peer_id, at } => disconnected_event_json(peer_id, at),
+        SwarmEvent::PeerLookupResult {
+            peer_id,
+            addresses,
+            error,
+        } => SwarmEventJson {
+            peer_id: Some(peer_id.clone()),
+            address: addresses.first().cloned(),
+            content: Some(crate::peer_lookup::result_notice(
+                &peer_id,
+                &addresses,
+                error.as_deref(),
+            )),
+            ..event_with_type("peer_lookup_result")
+        },
         SwarmEvent::ListenAddrEstablished(addr) => SwarmEventJson {
             address: Some(addr),
             ..event_with_type("listen_addr")

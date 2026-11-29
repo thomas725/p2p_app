@@ -23,18 +23,20 @@ void _useTallSurface(WidgetTester tester) {
 
 Widget _settings() {
   return MaterialApp(
-    home: Settings(
-      liveStatus: ValueNotifier(_live),
-      status: ValueNotifier<MobilePeerStatus?>(null),
-      serviceRunning: false,
-      onToggleService: () {},
-      onShareApk: () {},
-      isAndroid: false,
-      peers: const [],
-      networkName: 'test',
-      onOpenPeerInfo: (_) {},
-      userId: null,
-      devices: const [],
+    home: Scaffold(
+      body: Settings(
+        liveStatus: ValueNotifier(_live),
+        status: ValueNotifier<MobilePeerStatus?>(null),
+        serviceRunning: false,
+        onToggleService: () {},
+        onShareApk: () {},
+        isAndroid: false,
+        peers: const [],
+        networkName: 'test',
+        onOpenPeerInfo: (_) {},
+        userId: null,
+        devices: const [],
+      ),
     ),
   );
 }
@@ -112,6 +114,43 @@ void main() {
     expect(
       fake.calls.any((call) => call.method == 'setPublicDhtAddresses'),
       isTrue,
+    );
+  });
+
+  testWidgets('Settings looks up a peer by ID through NodeApi', (tester) async {
+    _useTallSurface(tester);
+    final previous = nodeApi;
+    addTearDown(() => nodeApi = previous);
+    final fake = FakeNodeApi()
+      ..publicDhtChoice = 'enabled'
+      ..networkSizeLabelOverride = (_) async => 'Small';
+    nodeApi = fake;
+
+    await tester.pumpWidget(_settings());
+    await tester.pump();
+    await tester.pump();
+
+    await tester.enterText(
+      find.byKey(const Key('peer-lookup-field')),
+      ' 12D3KooWpeer ',
+    );
+    await tester.tap(find.byKey(const Key('peer-lookup-button')));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      fake.calls.any(
+        (call) =>
+            call.method == 'lookupPeer' && call.argument == '12D3KooWpeer',
+      ),
+      isTrue,
+    );
+    expect(
+      (tester.widget<TextField>(find.byKey(const Key('peer-lookup-field')))
+              .controller ??
+          TextEditingController())
+          .text,
+      isEmpty,
     );
   });
 

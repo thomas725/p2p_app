@@ -854,6 +854,9 @@ async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender<RenderEven
     } else if s.is_dialing_peer() {
         s.cancel_dial_peer();
         p2plog_debug("Cancelled peer dial".to_string());
+    } else if s.is_looking_up_peer() || s.pending_peer_lookup.is_some() {
+        s.cancel_peer_lookup();
+        p2plog_debug("Cancelled peer lookup".to_string());
     } else if s.is_adding_network_peer() {
         s.cancel_add_network_peer();
         p2plog_debug("Cancelled network peer entry".to_string());
@@ -1085,6 +1088,26 @@ async fn handle_dial_peer_submission(
         })
         .await;
     p2plog_debug(format!("Dialing peer: {address}"));
+}
+
+/// Submit a public `PeerId` entered in the Info-tab lookup prompt. The editor
+/// closes while the query runs; a failed result reopens it with the same text.
+async fn handle_peer_lookup_submission(
+    state: &mut super::state::AppState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+) {
+    if state.pending_peer_lookup.is_some() {
+        return;
+    }
+    let peer_id = state.chat_input.lines().join("\n").trim().to_string();
+    if peer_id.is_empty() {
+        state.cancel_peer_lookup();
+        return;
+    }
+    state.arm_peer_lookup(peer_id.clone());
+    let _ = swarm_cmd_tx
+        .send(SwarmCommand::LookupPeer { peer_id })
+        .await;
 }
 
 /// Settings-tab single-key shortcuts: `n` edits this install's nickname,
@@ -1520,6 +1543,27 @@ fn sync_contact_search(s: &mut super::state::AppState) {
     s.set_contact_search(&query);
 }
 
+/// `Ctrl+D` opens the public-ID lookup prompt on the Info tab. Bare `d` stays
+/// the multiaddr dial binding; keeping the chord in its own helper preserves
+/// the main dispatcher's line budget.
+fn handle_info_tab_control_chord(
+    key_event: crossterm::event::KeyEvent,
+    is_ctrl: bool,
+    tab: &p2p_app::tui_tabs::TabContent,
+    s: &mut super::state::AppState,
+) -> bool {
+    if !is_ctrl
+        || s.is_modal_editor()
+        || !matches!(tab, p2p_app::tui_tabs::TabContent::Settings)
+        || !matches!(key_event.code, crossterm::event::KeyCode::Char('d' | 'D'))
+    {
+        return false;
+    }
+    s.begin_peer_lookup("");
+    p2plog_debug("Started public peer ID lookup".to_string());
+    true
+}
+
 /// Dispatch a fully-unlocked key event against the active tab.
 ///
 /// Tab lookups and modifier flags are computed once up front; shared
@@ -1547,6 +1591,10 @@ async fn handle_key_dispatch(
         _ => None,
     };
     let input_enabled = tab.is_input_enabled();
+
+    if handle_info_tab_control_chord(key_event, is_ctrl, &tab, s) {
+        return;
+    }
 
     // `Ctrl+N` edits the owner-side name this install uses for a user contact.
     // Bare `n` stays the Contacts name-sort shortcut; the modifier keeps the
@@ -1884,6 +1932,8 @@ async fn handle_enter_dispatch(
         create_or_join_group(s, swarm_cmd_tx, &name).await;
     } else if s.is_dialing_peer() {
         handle_dial_peer_submission(s, swarm_cmd_tx).await;
+    } else if s.is_looking_up_peer() {
+        handle_peer_lookup_submission(s, swarm_cmd_tx).await;
     } else if s.is_adding_network_peer() {
         handle_add_network_peer_submission(s);
     } else if s.is_editing_public_dht_addresses() {
