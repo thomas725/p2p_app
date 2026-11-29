@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        77 |
-| Total Rust Lines      |    47,004 |
-| Total Rust Chars      | 1,804,533 |
+| Total Rust Lines      |    47,002 |
+| Total Rust Chars      | 1,804,476 |
 | Avg Lines/Rust File   |       610 |
-| Avg Chars/Rust File   |    23,435 |
+| Avg Chars/Rust File   |    23,434 |
 | Total Dart Files      |        66 |
-| Total Dart Lines      |    28,894 |
-| Total Dart Chars      |   942,967 |
+| Total Dart Lines      |    28,890 |
+| Total Dart Chars      |   942,928 |
 | Avg Lines/Dart File   |       437 |
-| Avg Chars/Dart File   |    14,287 |
+| Avg Chars/Dart File   |    14,286 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 148 files, 76,964 lines, 2,787,256 characters
+**Grand Total:** 148 files, 76,958 lines, 2,787,160 characters
 
 ## Rust Source Files
 
@@ -41,7 +41,7 @@
 | src                     | files.rs             |     6 | 31264 |   813 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs               |     4 |  7104 |   216 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs     |     6 | 287974 |  6924 |        - |       - | flutter_rust_bridge codegen                        |
-| src                     | friend_request.rs    |     6 | 25637 |   706 |        - |       - | Source file                                        |
+| src                     | friend_request.rs    |     6 | 25580 |   704 |        - |       - | Source file                                        |
 | src                     | groups.rs            |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs          |     4 | 32740 |   859 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs               |     1 |  7643 |   207 |        - |       - | Module declarations & re-exports                   |
@@ -104,7 +104,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 13414 |   509 |        - |       - | Source file                                        |
 
-**Total:** 77 files, 47,004 lines, 1,804,533 characters
+**Total:** 77 files, 47,002 lines, 1,804,476 characters
 
 ## Rust Test Files
 
@@ -137,7 +137,7 @@
 | unit   | unit_api.rs                        |   259 |  8174 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   122 |  3894 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_tui_click_handlers.rs     |  1083 | 39860 |     4 | Unit tests for TUI click handlers     |
-| unit   | unit_bin_tui_command_processor.rs  |  2125 | 72284 |     5 | Unit tests for TUI command processor  |
+| unit   | unit_bin_tui_command_processor.rs  |  2233 | 75845 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
 | unit   | unit_bin_tui_input_processor.rs    |  8052 | 287545 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
@@ -165,7 +165,7 @@
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
 | unit   | unit_mobile_api.rs                 |   437 | 13477 |     3 | Test file                             |
-| unit   | unit_mobile_node.rs                |   989 | 30738 |     4 | Test file                             |
+| unit   | unit_mobile_node.rs                |  1035 | 32154 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    51 |  1650 |     2 | Unit tests for network module         |
 | unit   | unit_network_config.rs             |   167 |  5564 |     4 | Test file                             |
@@ -185,7 +185,7 @@
 | unit   | unit_types.rs                      |   442 | 13565 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1312 | 45572 |     9 | Test file                             |
 
-**Total:** 74 test files, 42,238 lines, 1,441,780 characters
+**Total:** 74 test files, 42,392 lines, 1,446,757 characters
 
 ## Dart Source Files
 
@@ -248,7 +248,7 @@
 | lib          | location_device_web.dart         |     6 |  6872 |   208 |        - |       - | Dart source file                 |
 | lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
 | lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
-| lib          | notifications.dart               |     3 |  5804 |   162 |        - |       - | Dart source file                 |
+| lib          | notifications.dart               |     3 |  5765 |   158 |        - |       - | Dart source file                 |
 | lib          | notifications_platform.dart      |     0 |   931 |    18 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
 | lib          | reply.dart                       |     3 |  2238 |    44 |        - |       - | Dart source file                 |
@@ -258,7 +258,7 @@
 | lib          | ui_utils.dart                    |     2 |   902 |    21 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 66 files, 28,894 lines, 942,967 characters
+**Total:** 66 files, 28,890 lines, 942,928 characters
 
 ## Dart Test Files
 
