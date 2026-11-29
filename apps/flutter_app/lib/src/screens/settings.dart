@@ -166,6 +166,10 @@ class _SettingsState extends State<Settings> {
   List<NetworkPeer>? _networkPeers;
   String? _networkPeersError;
   bool _lanOnly = false;
+  String _publicDhtChoice = 'unset';
+  bool _publicDhtAnyAddress = true;
+  List<String> _publicDhtAddresses = const [];
+  late final TextEditingController _publicDhtAddressController;
   AppTheme _theme = themeNotifier.value;
   NotificationSettings _notifications = const NotificationSettings(
     sound: true,
@@ -175,6 +179,7 @@ class _SettingsState extends State<Settings> {
   @override
   void initState() {
     super.initState();
+    _publicDhtAddressController = TextEditingController();
     _live = widget.liveStatus.value;
     _statusData = widget.status.value;
     _nickname = _statusData?.selfNickname;
@@ -186,6 +191,7 @@ class _SettingsState extends State<Settings> {
     _refreshNetworkSize();
     _refreshNetworkPeers();
     _refreshLanOnly();
+    _refreshPublicDht();
     _refreshNotifications();
   }
 
@@ -250,8 +256,104 @@ class _SettingsState extends State<Settings> {
     }
   }
 
+  /// Load the persisted public-DHT choice and address allow-list. Best-effort:
+  /// a transport error keeps the safe "unset"/"any available" defaults.
+  Future<void> _refreshPublicDht() async {
+    try {
+      final choice = await nodeApi.getPublicDhtChoice();
+      final addresses = await nodeApi.getPublicDhtAddresses();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _publicDhtChoice = choice;
+        _publicDhtAddresses = List<String>.unmodifiable(addresses);
+        _publicDhtAnyAddress = addresses.isEmpty;
+        _publicDhtAddressController.text = addresses.join(', ');
+      });
+    } catch (e) {
+      debugPrint('Failed to load public-DHT settings: $e');
+    }
+  }
+
+  /// Persist the participation toggle. It applies on the next node start.
+  Future<void> _setPublicDht(bool enabled) async {
+    final previous = _publicDhtChoice;
+    setState(() => _publicDhtChoice = enabled ? 'enabled' : 'disabled');
+    try {
+      await nodeApi.setPublicDhtEnabled(enabled: enabled);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _publicDhtChoice = previous);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Public discovery setting not saved: $e')),
+        );
+      }
+    }
+  }
+
+  /// Non-loopback IPs from the live interface diagnostics, for the picker.
+  List<String> _candidatePublicDhtIps() {
+    final ips = <String>[];
+    for (final interface in _network?.interfaces ?? const []) {
+      for (final ip in [...interface.ipv4, ...interface.ipv6]) {
+        if (!ip.startsWith('127.') && ip != '::1' && !ips.contains(ip)) {
+          ips.add(ip);
+        }
+      }
+    }
+    return ips;
+  }
+
+  void _addPublicDhtIp(String ip) {
+    final values = _publicDhtAddressController.text
+        .split(RegExp(r'[,\s]+'))
+        .where((value) => value.isNotEmpty)
+        .toList();
+    if (!values.contains(ip)) {
+      values.add(ip);
+    }
+    _publicDhtAddressController.text = values.join(', ');
+  }
+
+  /// Persist either "any available" or the explicit IP list. Rust validates and
+  /// canonicalises the list before writing it; Dart only splits the text.
+  Future<void> _savePublicDhtAddresses({required bool anyAvailable}) async {
+    final previousAddresses = _publicDhtAddresses;
+    final previousAny = _publicDhtAnyAddress;
+    final previousText = _publicDhtAddressController.text;
+    final addresses = anyAvailable
+        ? <String>[]
+        : _publicDhtAddressController.text
+            .split(RegExp(r'[,\s]+'))
+            .where((value) => value.isNotEmpty)
+            .toList();
+    setState(() {
+      _publicDhtAnyAddress = anyAvailable;
+      _publicDhtAddresses = List<String>.unmodifiable(addresses);
+      if (anyAvailable) {
+        _publicDhtAddressController.clear();
+      }
+    });
+    try {
+      await nodeApi.setPublicDhtAddresses(addresses: addresses);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _publicDhtAnyAddress = previousAny;
+          _publicDhtAddresses = previousAddresses;
+          _publicDhtAddressController.text = previousText;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('DHT addresses not saved: $e')),
+        );
+      }
+    }
+  }
+
   @override
   void dispose() {
+    _publicDhtAddressController.dispose();
     widget.liveStatus.removeListener(_onLive);
     widget.status.removeListener(_onStatus);
     widget.networkDetails?.removeListener(_onNetwork);
@@ -545,6 +647,78 @@ class _SettingsState extends State<Settings> {
             ),
             value: _lanOnly,
             onChanged: _setLanOnly,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SwitchListTile(
+                  key: const Key('public-dht-toggle'),
+                  title: const Text('Public peer discovery'),
+                  subtitle: Text(
+                    _publicDhtChoice == 'unset'
+                        ? 'Not answered yet. Joining the public IPFS DHT '
+                            'connects to third-party bootstrap nodes and '
+                            'shares your reachable addresses.'
+                        : 'Join the public IPFS DHT so friends can find this '
+                            'peer by ID. Applies on the next node start.',
+                  ),
+                  value: _publicDhtChoice == 'enabled',
+                  onChanged: _setPublicDht,
+                ),
+                SwitchListTile(
+                  key: const Key('public-dht-any-address-toggle'),
+                  title: const Text('Publish any available address'),
+                  subtitle: const Text(
+                    'Let Rust choose from live listen/external addresses. '
+                    'Turn off to publish only the IPs listed below.',
+                  ),
+                  value: _publicDhtAnyAddress,
+                  onChanged: (value) =>
+                      _savePublicDhtAddresses(anyAvailable: value),
+                ),
+                if (!_publicDhtAnyAddress) ...[
+                  TextField(
+                    key: const Key('public-dht-addresses-field'),
+                    controller: _publicDhtAddressController,
+                    decoration: const InputDecoration(
+                      labelText: 'Published IP addresses',
+                      hintText: '203.0.113.7, 2001:db8::1',
+                      helperText: 'Comma-separated IP addresses; empty means '
+                          'any available. Applies on the next node start.',
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  if (_candidatePublicDhtIps().isNotEmpty)
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final ip in _candidatePublicDhtIps())
+                          ActionChip(
+                            key: Key('public-dht-address-$ip'),
+                            label: Text(ip),
+                            onPressed: () => _addPublicDhtIp(ip),
+                          ),
+                      ],
+                    ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FilledButton(
+                      key: const Key('public-dht-addresses-save'),
+                      onPressed: () => _savePublicDhtAddresses(
+                        anyAvailable: false,
+                      ),
+                      child: const Text('Save address selection'),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
         ),
         const SizedBox(height: 16),

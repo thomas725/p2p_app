@@ -757,6 +757,24 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> getPublicDhtChoice() async =>
+      await _call('getPublicDhtChoice') as String;
+
+  @override
+  Future<void> setPublicDhtEnabled({required bool enabled}) async {
+    await _call('setPublicDhtEnabled', {'enabled': enabled});
+  }
+
+  @override
+  Future<List<String>> getPublicDhtAddresses() async =>
+      (await _call('getPublicDhtAddresses') as List<dynamic>).cast<String>();
+
+  @override
+  Future<void> setPublicDhtAddresses({required List<String> addresses}) async {
+    await _call('setPublicDhtAddresses', {'addresses': addresses});
+  }
+
+  @override
   Future<AppTheme> getTheme() async =>
       HttpNodeApi.appThemeFromJson(await _call('getTheme'));
 

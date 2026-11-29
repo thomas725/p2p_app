@@ -489,6 +489,36 @@ class FakeNodeApi implements NodeApi {
     lanOnly = enabled;
   }
 
+  /// In-memory public-DHT state; setters update it so tests can toggle and read
+  /// back without FFI. Tests that exercise the first-run prompt set this to
+  /// `unset` explicitly; existing screens behave like an answered install.
+  String publicDhtChoice = 'disabled';
+  List<String> publicDhtAddresses = const [];
+
+  @override
+  Future<String> getPublicDhtChoice() async {
+    _record('getPublicDhtChoice');
+    return publicDhtChoice;
+  }
+
+  @override
+  Future<void> setPublicDhtEnabled({required bool enabled}) async {
+    _record('setPublicDhtEnabled', enabled);
+    publicDhtChoice = enabled ? 'enabled' : 'disabled';
+  }
+
+  @override
+  Future<List<String>> getPublicDhtAddresses() async {
+    _record('getPublicDhtAddresses');
+    return List<String>.from(publicDhtAddresses);
+  }
+
+  @override
+  Future<void> setPublicDhtAddresses({required List<String> addresses}) async {
+    _record('setPublicDhtAddresses', addresses);
+    publicDhtAddresses = List<String>.from(addresses);
+  }
+
   /// In-memory theme snapshot; [setTheme] updates it so widget tests can
   /// toggle dark/accent and read the result back without FFI.
   AppTheme theme = const AppTheme(

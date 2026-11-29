@@ -360,6 +360,60 @@ class _HomeScreenState extends State<HomeScreen> {
       ..showSnackBar(SnackBar(content: Text(e.toString())));
   }
 
+  /// Ask once, before the node is built, whether public discovery may be used.
+  /// The copy is shared with the TUI's first-run prompt in
+  /// `docs/peer_discovery_by_id.md`.
+  Future<void> _ensurePublicDhtConsent() async {
+    String choice;
+    try {
+      choice = await nodeApi.getPublicDhtChoice();
+    } catch (e) {
+      debugPrint('Failed to read public-DHT choice: $e');
+      return;
+    }
+    if (choice != 'unset' || !mounted) {
+      return;
+    }
+    final enable = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        key: const Key('public-dht-consent-dialog'),
+        title: const Text('Public peer discovery?'),
+        content: const Text(
+          'Public peer discovery lets friends find you by Peer ID through '
+          'public IPFS bootstrap nodes. It connects to those nodes and shares '
+          'your reachable addresses. You can keep the app local to your LAN '
+          'instead.',
+        ),
+        actions: [
+          TextButton(
+            key: const Key('public-dht-consent-local'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Keep local only'),
+          ),
+          FilledButton(
+            key: const Key('public-dht-consent-enable'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Enable public discovery'),
+          ),
+        ],
+      ),
+    );
+    if (enable == null) {
+      return;
+    }
+    try {
+      await nodeApi.setPublicDhtEnabled(enabled: enable);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Public discovery choice not saved: $e')),
+        );
+      }
+    }
+  }
+
   Future<void> _init() async {
     // Retry re-enters here from the full-screen error view. Clear the error and
     // restore the spinner first, otherwise a successful retry would rebuild
@@ -377,6 +431,13 @@ class _HomeScreenState extends State<HomeScreen> {
       }
       if (isAndroid) {
         await nodeApi.initMobileDatabase(dbPath: defaultDbPath);
+      }
+      // The node has not started yet on this path, so this is the only place
+      // where the first-run public-DHT answer can still gate discovery. Web and
+      // an already-running Android service own their node elsewhere; their
+      // choice is made in Settings and applied on the next start.
+      if (!running && !nodeApi.isRemoteTransport) {
+        await _ensurePublicDhtConsent();
       }
       final status = await nodeApi.getMobilePeerStatus();
       setState(() {

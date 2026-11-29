@@ -203,6 +203,18 @@ abstract class NodeApi {
   /// Persist the LAN-only toggle (US-051). Applies on next node start.
   Future<void> setLanOnly({required bool enabled});
 
+  /// Public-DHT choice: `unset`, `enabled`, or `disabled`. Node-start only.
+  Future<String> getPublicDhtChoice();
+
+  /// Persist the public-DHT choice. Applies on next node start.
+  Future<void> setPublicDhtEnabled({required bool enabled});
+
+  /// IPs allowed in DHT announcements; empty means any available.
+  Future<List<String>> getPublicDhtAddresses();
+
+  /// Validate and persist the DHT address allow-list. Node-start only.
+  Future<void> setPublicDhtAddresses({required List<String> addresses});
+
   /// Resolved theme (US-025/US-026), including the available accent swatches.
   Future<AppTheme> getTheme();
 

@@ -240,6 +240,20 @@ class FrbNodeApi implements NodeApi {
       bridge.setLanOnly(enabled: enabled);
 
   @override
+  Future<String> getPublicDhtChoice() => bridge.getPublicDhtChoice();
+
+  @override
+  Future<void> setPublicDhtEnabled({required bool enabled}) =>
+      bridge.setPublicDhtEnabled(enabled: enabled);
+
+  @override
+  Future<List<String>> getPublicDhtAddresses() => bridge.getPublicDhtAddresses();
+
+  @override
+  Future<void> setPublicDhtAddresses({required List<String> addresses}) =>
+      bridge.setPublicDhtAddresses(addresses: addresses);
+
+  @override
   Future<AppTheme> getTheme() => bridge.getTheme();
 
   @override
