@@ -278,6 +278,10 @@ fn incoming_invite_writes_no_contact_but_accept_does() {
                 .iter()
                 .any(|p| p.peer_id == sender_id.to_string())
         );
+        assert_eq!(
+            crate::get_peer_received_nickname(&sender_id.to_string()).expect("nickname"),
+            Some("Alice".to_string())
+        );
     });
 }
 

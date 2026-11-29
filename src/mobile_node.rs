@@ -424,9 +424,7 @@ fn process_event_for_mobile(ev: &SwarmEvent) -> Option<SwarmCommand> {
         }
         SwarmEvent::BroadcastMessage(m) | SwarmEvent::DirectMessage(m) => {
             // Store the sender's announced nickname
-            if let Some(nick) = &m.nickname
-                && crate::nickname::validate_nickname(nick)
-            {
+            if let Some(nick) = &m.nickname {
                 let _ = record_peer_received_name_change(&m.peer_id, nick);
             }
             // Nickname-only DMs are fully handled here (nickname stored above)
@@ -437,9 +435,7 @@ fn process_event_for_mobile(ev: &SwarmEvent) -> Option<SwarmCommand> {
         SwarmEvent::GroupMessage(m) => {
             // Store the sender's announced nickname (the group message itself is
             // persisted by the swarm handler).
-            if let Some(nick) = &m.nickname
-                && crate::nickname::validate_nickname(nick)
-            {
+            if let Some(nick) = &m.nickname {
                 let _ = record_peer_received_name_change(&m.peer_id, nick);
             }
             None
