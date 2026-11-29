@@ -396,29 +396,59 @@ pub fn queue_invite(peer_id: &str, cmd_tx: &mpsc::Sender<SwarmCommand>) -> Resul
         .map_err(|_| "Failed to queue friend request: node not running".to_string())
 }
 
-/// Queue a signed accept/decline for a stored incoming invite.
+/// Build the decision command after checking the stored invite.
 ///
 /// # Errors
-/// Returns an error if the request is unknown, the decision cannot be signed,
-/// or the command cannot be queued.
-pub fn queue_decision(
+/// Returns an error if the responder id is malformed or no matching invite is
+/// awaiting this local decision.
+fn decision_command(
     request_id: &str,
     responder: &str,
     accepted: bool,
-    cmd_tx: &mpsc::Sender<SwarmCommand>,
-) -> Result<(), String> {
+) -> Result<SwarmCommand, String> {
     responder
         .parse::<PeerId>()
         .map_err(|e| format!("invalid responder peer id: {e}"))?;
     if !has_incoming(request_id, responder) {
         return Err("unknown friend request".to_string());
     }
+    Ok(SwarmCommand::RespondFriendRequest {
+        request_id: request_id.to_string(),
+        responder: responder.to_string(),
+        accepted,
+    })
+}
+
+/// Queue a signed accept/decline for a stored incoming invite from a sync
+/// (FRB/web) caller. Async callers must use [`queue_decision_async`]: Tokio
+/// panics if `blocking_send` runs on a task driving the runtime.
+///
+/// # Errors
+/// Returns an error if the request is unknown or the command cannot be queued.
+pub fn queue_decision(
+    request_id: &str,
+    responder: &str,
+    accepted: bool,
+    cmd_tx: &mpsc::Sender<SwarmCommand>,
+) -> Result<(), String> {
     cmd_tx
-        .blocking_send(SwarmCommand::RespondFriendRequest {
-            request_id: request_id.to_string(),
-            responder: responder.to_string(),
-            accepted,
-        })
+        .blocking_send(decision_command(request_id, responder, accepted)?)
+        .map_err(|_| "Failed to queue friend response: node not running".to_string())
+}
+
+/// Async counterpart of [`queue_decision`] for the TUI input loop.
+///
+/// # Errors
+/// Returns an error if the request is unknown or the command cannot be queued.
+pub async fn queue_decision_async(
+    request_id: &str,
+    responder: &str,
+    accepted: bool,
+    cmd_tx: &mpsc::Sender<SwarmCommand>,
+) -> Result<(), String> {
+    cmd_tx
+        .send(decision_command(request_id, responder, accepted)?)
+        .await
         .map_err(|_| "Failed to queue friend response: node not running".to_string())
 }
 

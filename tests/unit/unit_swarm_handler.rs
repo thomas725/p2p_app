@@ -195,6 +195,22 @@ fn test_gossipsub_author_prefers_signed_publisher_over_relay() {
 }
 
 #[test]
+#[serial]
+fn friend_request_lane_is_blocklist_gated() {
+    // The friend-request lane shares the single fail-open gate with every other
+    // request_response lane: a blocked peer's invite must not reach policy at
+    // all, even if its signature would verify.
+    with_test_db(|| {
+        let peer = libp2p::identity::Keypair::generate_ed25519()
+            .public()
+            .to_peer_id();
+        assert!(!drop_blocked_lane("friend request", &peer));
+        crate::blocklist::block_peer(&peer.to_string()).expect("block peer");
+        assert!(drop_blocked_lane("friend request", &peer));
+    });
+}
+
+#[test]
 fn test_newly_persisted_gates_duplicate_and_failed_saves() {
     // A mesh retransmit (Ok(None)) or a failed write must never produce a live
     // frontend event: the TUI appends group events to in-memory history without

@@ -494,6 +494,25 @@ async fn test_device_binding_prompt_swallows_wheel_and_tab_click() {
 }
 
 #[tokio::test]
+async fn test_friend_request_prompt_swallows_wheel_and_tab_click() {
+    let mut s = overlay_contacts_state();
+    let sender = libp2p::identity::Keypair::generate_ed25519();
+    let sender_id = libp2p::PeerId::from_public_key(&sender.public()).to_string();
+    s.local_peer_id = sender_id.clone();
+    s.begin_friend_request("tui-friend-mouse".to_string(), sender_id.clone(), None);
+    assert_mouse_is_inert(s, "Friend request", 1, |s| {
+        let prompt = s
+            .friend_request_prompt
+            .as_ref()
+            .expect("prompt still owns the screen");
+        assert_eq!(prompt.request_id, "tui-friend-mouse");
+        assert_eq!(s.active_tab, 1);
+        assert_eq!(s.peer_selection, 0);
+    })
+    .await;
+}
+
+#[tokio::test]
 async fn test_group_leave_prompt_swallows_wheel_and_tab_click() {
     let mut s = groups_tab_state("g-mouse-1", "First");
     s.group_summaries.push(group_summary("g-mouse-2", "Second"));
@@ -2477,6 +2496,227 @@ fn test_device_binding_accept_mints_and_queues_claim() {
             }
             other => panic!("expected SendDeviceBinding claim, got: {other:?}"),
         }
+    });
+    p2p_app::db::release_db_lock();
+    p2p_app::db::reset_db_url();
+}
+
+/// Build a verifiable invite for a test prompt. The responder in these tests is
+/// the sender's own peer id so `queue_decision` sees a stored invite for the
+/// local install; no wire traffic is involved.
+fn signed_friend_invite(
+    sender: &libp2p::identity::Keypair,
+    target_peer_id: &str,
+    request_id: &str,
+) -> p2p_app::behavior::FriendRequest {
+    let mut request = p2p_app::behavior::FriendRequest {
+        kind: "invite".to_string(),
+        request_id: request_id.to_string(),
+        sender_peer_id: libp2p::PeerId::from_public_key(&sender.public()).to_string(),
+        target_peer_id: target_peer_id.to_string(),
+        display_label: Some("Alice".to_string()),
+        user_id: None,
+        decision: None,
+        public_key: sender.public().encode_protobuf(),
+        signature: Vec::new(),
+    };
+    request.signature = sender
+        .sign(&p2p_app::friend_request::signing_bytes(&request))
+        .expect("sign friend invite");
+    request
+}
+
+fn friend_prompt_state(request_id: &str, invite: &p2p_app::behavior::FriendRequest) -> AppState {
+    let mut s = test_app_state();
+    // The prompt lives on the invited install, never on the inviter's.
+    s.local_peer_id = invite.target_peer_id.clone();
+    s.begin_friend_request(
+        request_id.to_string(),
+        invite.sender_peer_id.clone(),
+        invite.display_label.clone(),
+    );
+    assert!(p2p_app::friend_request::store_incoming(invite));
+    s
+}
+
+#[tokio::test]
+async fn test_friend_request_d_key_declines_and_queues_decision() {
+    let sender = libp2p::identity::Keypair::generate_ed25519();
+    let target =
+        libp2p::PeerId::from_public_key(&libp2p::identity::Keypair::generate_ed25519().public());
+    let invite = signed_friend_invite(&sender, &target.to_string(), "tui-friend-decline");
+    let state = Arc::new(Mutex::new(friend_prompt_state(
+        "tui-friend-decline",
+        &invite,
+    )));
+    let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('d'), KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    assert!(!exited);
+
+    match swarm_cmd_rx.try_recv().expect("decision queued") {
+        SwarmCommand::RespondFriendRequest {
+            request_id,
+            responder,
+            accepted,
+        } => {
+            assert_eq!(request_id, "tui-friend-decline");
+            assert_eq!(responder, invite.sender_peer_id);
+            assert!(!accepted);
+        }
+        other => panic!("expected RespondFriendRequest decision, got: {other:?}"),
+    }
+    let s = state.lock().await;
+    assert!(s.friend_request_prompt.is_none(), "prompt consumed");
+    assert!(s.peers.is_empty(), "a decline must not add a contact");
+}
+
+#[test]
+#[serial]
+fn test_friend_request_a_key_accepts_persists_and_queues_decision() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("test.db");
+    let db_str = db_path.to_str().expect("db path").to_string();
+    p2p_app::db::set_db_url(&db_str);
+    p2p_app::db::init_database().expect("init db");
+    p2p_app::identity::provision_my_user(None, None).expect("provision");
+
+    let sender = libp2p::identity::Keypair::generate_ed25519();
+    let sender_id = libp2p::PeerId::from_public_key(&sender.public()).to_string();
+    let target = p2p_app::get_local_peer_id().expect("local peer");
+    let invite = signed_friend_invite(&sender, &target.to_string(), "tui-friend-accept");
+
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let state = Arc::new(Mutex::new(friend_prompt_state(
+            "tui-friend-accept",
+            &invite,
+        )));
+        let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(1);
+        let (render_tx, _) = mpsc::channel(1);
+
+        let exited = process_key_event(
+            KeyEvent::new(KeyCode::Char('a'), KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+        assert!(!exited);
+
+        match swarm_cmd_rx.try_recv().expect("decision queued") {
+            SwarmCommand::RespondFriendRequest {
+                request_id,
+                responder,
+                accepted,
+            } => {
+                assert_eq!(request_id, "tui-friend-accept");
+                assert_eq!(responder, sender_id);
+                assert!(accepted);
+            }
+            other => panic!("expected RespondFriendRequest decision, got: {other:?}"),
+        }
+        let s = state.lock().await;
+        assert!(s.friend_request_prompt.is_none(), "prompt consumed");
+        assert!(
+            s.peers.iter().any(|p| p.peer_id == sender_id),
+            "accepted friend appears immediately in Contacts"
+        );
+    });
+    assert!(
+        p2p_app::peers::load_peers()
+            .expect("load peers")
+            .iter()
+            .any(|p| p.peer_id == sender_id),
+        "acceptance is persisted through Rust, not just in TUI memory"
+    );
+    p2p_app::db::release_db_lock();
+    p2p_app::db::reset_db_url();
+}
+
+#[tokio::test]
+async fn test_ctrl_f_without_a_lookup_queues_nothing() {
+    let mut initial = test_app_state();
+    initial.active_tab = (0..initial.dynamic_tabs.total_tab_count())
+        .find(|i| {
+            matches!(
+                initial.dynamic_tabs.tab_index_to_content(*i),
+                TabContent::Settings
+            )
+        })
+        .expect("Info tab exists");
+    let mut session = KeySession::new(initial);
+
+    session.press_ctrl_char('f').await;
+    assert!(
+        session.drain_commands().is_empty(),
+        "an unlooked-up peer cannot receive an invite"
+    );
+    let s = session.state.lock().await;
+    assert!(
+        s.popup
+            .as_deref()
+            .is_some_and(|text| text.contains("Look up a peer ID")),
+        "the popup explains why the invite was not sent"
+    );
+}
+
+#[test]
+#[serial]
+fn test_ctrl_f_sends_a_signed_request_to_the_last_lookup() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("test.db");
+    let db_str = db_path.to_str().expect("db path").to_string();
+    p2p_app::db::set_db_url(&db_str);
+    p2p_app::db::init_database().expect("init db");
+    p2p_app::identity::provision_my_user(None, None).expect("provision");
+
+    let target =
+        libp2p::PeerId::from_public_key(&libp2p::identity::Keypair::generate_ed25519().public())
+            .to_string();
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let mut initial = test_app_state();
+        initial.active_tab = (0..initial.dynamic_tabs.total_tab_count())
+            .find(|i| {
+                matches!(
+                    initial.dynamic_tabs.tab_index_to_content(*i),
+                    TabContent::Settings
+                )
+            })
+            .expect("Info tab exists");
+        initial.set_last_peer_lookup(target.clone());
+        let mut session = KeySession::new(initial);
+
+        session.press_ctrl_char('f').await;
+        match session.drain_commands().first() {
+            Some(SwarmCommand::SendFriendRequest { peer_id, request }) => {
+                assert_eq!(peer_id, &target);
+                assert_eq!(request.kind, "invite");
+                assert_eq!(request.target_peer_id, target);
+            }
+            other => panic!("expected SendFriendRequest, got: {other:?}"),
+        }
+        let s = session.state.lock().await;
+        assert!(
+            s.popup
+                .as_deref()
+                .is_some_and(|text| text.contains("Sent friend request")),
+            "the popup reports the queued request"
+        );
     });
     p2p_app::db::release_db_lock();
     p2p_app::db::reset_db_url();

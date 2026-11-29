@@ -196,6 +196,38 @@ fn incoming_invite_writes_no_contact_but_accept_does() {
 #[cfg(feature = "test-utils")]
 #[test]
 #[serial(db)]
+fn declined_invite_leaves_no_contact() {
+    with_test_db(|| {
+        let sender = Keypair::generate_ed25519();
+        let sender_id = PeerId::from_public_key(&sender.public());
+        let local = crate::get_local_peer_id().expect("local peer");
+        let request = signed_request(
+            "invite",
+            &sender,
+            &local,
+            "req-friend-decline-no-contact",
+            None,
+        );
+        assert!(store_incoming(&request));
+
+        // The user's decision consumes the pending invite; the decline path has
+        // no contact-writing branch at all, so only the live prompt disappears.
+        let taken = take_incoming(&request.request_id, &sender_id.to_string())
+            .expect("take pending invite");
+        assert_eq!(taken.request_id, request.request_id);
+        assert!(
+            !crate::peers::load_peers()
+                .expect("load peers")
+                .iter()
+                .any(|p| p.peer_id == sender_id.to_string()),
+            "declining must never persist the sender"
+        );
+    });
+}
+
+#[cfg(feature = "test-utils")]
+#[test]
+#[serial(db)]
 fn accepted_contact_adds_owner_row_only_for_a_verified_device_mapping() {
     with_test_db(|| {
         let owner = crate::identity::provision_my_user(None, None).expect("provision local user");

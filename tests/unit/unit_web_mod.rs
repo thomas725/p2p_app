@@ -310,6 +310,21 @@ fn documented_params_methods_are_routed() {
 }
 
 #[test]
+fn friend_request_decision_params_match_the_web_json_shape() {
+    // Both bindings are camelCase on the wire; Rust must not require the Dart
+    // transport to translate field names for the signed friend-request lane.
+    let p: params::FriendRequestDecisionParams = serde_json::from_value(json!({
+        "requestId": "req-1",
+        "responder": "12D3KooWresponder",
+        "accepted": true,
+    }))
+    .expect("deserialize decision params");
+    assert_eq!(p.request_id, "req-1");
+    assert_eq!(p.responder, "12D3KooWresponder");
+    assert!(p.accepted);
+}
+
+#[test]
 #[serial(db)]
 fn save_incoming_message_frame_carries_canonical_reply_to_and_attachment() {
     let _guard = db_lock();

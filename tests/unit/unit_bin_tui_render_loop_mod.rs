@@ -341,6 +341,41 @@ fn test_device_binding_prompt_renders_and_wins_over_popup() {
 }
 
 #[test]
+fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
+    let mut state = app_state();
+    state.popup = Some("ad-hoc".to_string());
+    state.group_leave_prompt = Some(crate::tui::state::GroupLeavePrompt {
+        group_id: "g-1".to_string(),
+        display_name: "Team Rocket".to_string(),
+    });
+    state.friend_request_prompt = Some(crate::tui::state::FriendRequestPrompt {
+        request_id: "req-1".to_string(),
+        peer_id: "12D3Koooprompt-peer".to_string(),
+        display_label: Some("Alice".to_string()),
+    });
+
+    // The signed invite outranks an ad-hoc popup and the group-leave prompt,
+    // and spells out that nothing is persisted until the user accepts.
+    let text = render_popup_text(&state).expect("friend prompt text");
+    assert!(text.contains("Friend request from Alice"));
+    assert!(text.contains("Nothing is added to Contacts until you accept"));
+    assert!(text.contains("Accept with 'a'"));
+    assert!(!text.contains("ad-hoc"));
+    assert!(!text.contains("Leave group"));
+    let rs = app_state_to_render_state(&state);
+    assert_eq!(rs.popup.as_deref(), Some(text.as_str()));
+
+    // A device-binding intro still outranks the friend prompt.
+    state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
+        peer_id: "12D3Koooprompt-peer".to_string(),
+        device_pubkey: vec![1],
+    });
+    let text = render_popup_text(&state).expect("device prompt wins");
+    assert!(text.contains("Device-binding intro"));
+    assert!(!text.contains("Friend request from Alice"));
+}
+
+#[test]
 fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
     let mut state = app_state();
     state.popup = Some("ad-hoc".to_string());

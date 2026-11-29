@@ -906,16 +906,17 @@ async fn respond_friend_request_prompt(
     let Some(prompt) = prompt else {
         return;
     };
-    let responder = {
-        let s = state.lock().await;
-        s.local_peer_id.clone()
-    };
-    if let Err(e) = p2p_app::friend_request::queue_decision(
+    // `responder` is the inviter whose signed invite this decision answers:
+    // Rust matches it against the stored invite's sender before it signs.
+    let responder = prompt.peer_id.clone();
+    if let Err(e) = p2p_app::friend_request::queue_decision_async(
         &prompt.request_id,
         &responder,
         accepted,
         swarm_cmd_tx,
-    ) {
+    )
+    .await
+    {
         let mut s = state.lock().await;
         s.popup = Some(format!("Could not queue friend response: {e}"));
         return;
