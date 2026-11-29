@@ -1,6 +1,7 @@
 # Peer discovery by public ID (design)
 
-Status: **planned** — 2026-11-29. Tracked in [`backlog.md`](backlog.md).
+Status: **shipped through phase 3** — 2026-11-29 (account-ID resolution in
+phase 4 remains pending). Tracked in [`backlog.md`](backlog.md).
 
 ## Goal
 
@@ -129,28 +130,48 @@ single action; the full candidate list is returned for feedback.
 
 The result event is `PeerLookupResult { peer_id, addresses, error }`. It is
 deliberately ephemeral — no contact is persisted and no friend request is sent
-until phase 3. A failed lookup keeps the prompt open in the TUI and shows a
-snackbar in Flutter so the user can correct the ID.
+until the user explicitly asks for one. A failed lookup keeps the prompt open in
+the TUI and shows a snackbar in Flutter so the user can correct the ID.
 
 Entry points: TUI Info tab `Ctrl+D` opens a modal "Look up peer ID" prompt;
 Flutter Settings has a "Find a peer by ID" field. Both go through the shared
 FRB/web `lookupPeer` binding. The canonical dial path still owns blocklist
 checks on the actual connection.
 
-## Friend request and consent
+## Friend request and consent (phase 3 — shipped)
 
-Discovery is not consent. Once a stream can be opened, a new app-level
-`request_response` lane carries a signed request containing the sender's peer
-ID, account ID when known, and a display label. The receiver sees an
-accept/decline prompt. Rust owns validation and persistence:
+Discovery is not consent. The `/p2p-chat/friend-request/1.0.0` lane carries
+`FriendRequest` payloads signed by the sender's **install** key (the same Noise
+identity behind its `PeerId`), with `kind` either `invite` or `decision`.
+Invites carry a request id, sender/target peer ids, a validated display label,
+and an optional account `user_id` hint. Decisions echo the same request id and
+carry `accept` or `decline`. Canonical length-framed signing bytes cover every
+trust-relevant field, and verification binds the claimed sender to the peer the
+request-response stream authenticated, so a valid signature from a different
+install is still refused.
 
-- blocklist checks stay at the swarm boundary;
-- a decline creates no contact row;
-- acceptance writes the canonical contact/account binding;
-- retransmits of the same request are idempotent.
+The receiver sees an accept/decline prompt; Rust owns validation and persistence:
 
-This is analogous to device binding's intro/claim split, but it is for social
-contacts rather than device ownership.
+- blocklist checks stay at the swarm boundary, fail-open like every other
+  request-response lane, so a blocked peer never reaches friend-request policy;
+- pending invites live only in memory with a one-hour TTL. The same `request_id`
+  retransmitted by its own sender is idempotent and cannot open a second prompt;
+- a decline consumes the prompt and writes no contact;
+- acceptance writes a peer-level contact through the canonical trust path, and
+  adds an owner-level `contacts` row only when a **locally verified** device→user
+  mapping exists. The wire `user_id` hint is display-only; it is never trusted as
+  an account mapping;
+- answered outbound invites only accept a decision from the original target, so
+  a stale or foreign decision cannot add a contact.
+
+The frontends stay thin: TUI Info-tab `Ctrl+F` sends a signed invite to the last
+successfully looked-up peer, and an incoming invite opens a modal prompt
+(`a` accept, `d`/Esc decline). Flutter's Settings exposes the same action after
+a successful lookup and shows an `AlertDialog` for incoming invites; web mirrors
+`sendFriendRequest` and `respondFriendRequest` as JSON methods. A remote accept
+lights up the roster after Rust has already persisted it. This is analogous to
+device binding's intro/claim split, but for social contacts rather than device
+ownership.
 
 ## Identity mapping
 
@@ -161,13 +182,16 @@ claimed user ID. Defer account-ID resolution until the device-ID path works.
 
 ## Implementation phases
 
-1. Enable signed Identify records; add the persisted tri-state and address
-   selection, CLI/env plumbing, first-run prompt, and Settings toggles.
-2. Add an internal `LookupPeer { peer_id }` command plus `QueryResult`
-   handling, address verification/filtering, and TUI/Flutter "add by ID" entry
-   points. No wire-format change to messages.
-3. Add the friend-request lane, Rust policy, accept/decline UI, and persistence.
-4. Add account-ID resolution with signed device mapping.
+1. **Shipped.** Enable signed Identify records; add the persisted tri-state and
+   address selection, CLI/env plumbing, first-run prompt, and Settings toggles.
+2. **Shipped.** Add an internal `LookupPeer { peer_id }` command plus
+   `QueryResult` handling, address verification/filtering, and TUI/Flutter
+   "add by ID" entry points. No wire-format change to messages.
+3. **Shipped.** Add the signed friend-request lane, Rust policy, accept/decline
+   UI in all three frontends, and consent-gated persistence.
+4. **Pending.** Add account-ID resolution with signed device mapping so a
+   claimed `user_id` can authorize an owner-level contact without a local
+   verification seam.
 
 ## Non-goals
 
@@ -187,5 +211,9 @@ claimed user ID. Defer account-ID resolution until the device-ID path works.
 - TUI and Flutter widget tests for the first-run prompt and next-start label.
 - TUI/Flutter entry-point tests for `Ctrl+D` / "Find a peer by ID" submitting the
   canonical `LookupPeer` command and reopening the prompt on a failed result.
+- Friend-request tests for signature/kind agreement, observed-peer binding,
+  request-id idempotency, blocklist gating, decline writing no contact, and
+  accept writing a contact only with a verified device→user mapping; plus TUI
+  prompt precedence/pointer-ownership and Flutter dialog/Settings tests.
 - Any new FRB/web binding needs a matching `src/web/methods.rs` arm and
   dispatch test, per the repo rule.

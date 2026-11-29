@@ -413,16 +413,20 @@ The two-node blob-pull → apply test shipped with separate per-thread databases
 and blob stores; see
 [`archive/2026-11-24_two_node_share_blob_pull.md`](archive/2026-11-24_two_node_share_blob_pull.md).
 
-### Peer discovery by public ID — **phase 2 shipped, phase 3 pending**
+### Peer discovery by public ID — **phases 1–3 shipped, phase 4 pending**
 
 Add a remote friend flow that starts from a public `PeerId` instead of a full
 multiaddr. The decision is to use the public IPFS DHT's peer routing rather than
 host a private bootstrap swarm, with signed Identify records always enabled and
 public-DHT participation explicitly opted into before node start (first-run
-prompt, Settings toggle, CLI/env override). Phase 2 adds `LookupPeer` and the
-Kademlia peer-routing `lookupPeer` with TUI/Flutter entry points shipped; phase 3
-adds the app-level signed friend request so the remote side can accept or decline.
-See [`peer_discovery_by_id.md`](peer_discovery_by_id.md) for the design,
+prompt, Settings toggle, CLI/env override). Phase 2 shipped `LookupPeer` and
+Kademlia peer routing with TUI/Flutter entry points. Phase 3 shipped the signed
+`/p2p-chat/friend-request/1.0.0` lane, observed-peer signature verification,
+fail-open blocklist gating, idempotent live-only invites, explicit accept/decline
+prompts in all three frontends, and consent-gated contact persistence. Phase 4
+(account-ID resolution through a signed device mapping) remains open: an
+unverified `user_id` hint is display-only and never authorizes an owner-level
+contact. See [`peer_discovery_by_id.md`](peer_discovery_by_id.md) for the design,
 precedence rules, and implementation phases.
 
 ### Public bootstrap nodes (US-050) — **shipped**
