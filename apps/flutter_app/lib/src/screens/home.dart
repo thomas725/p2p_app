@@ -510,10 +510,19 @@ class _HomeScreenState extends State<HomeScreen> {
     } catch (_) {}
   }
 
-  /// Refresh the whole roster in one round trip: the peer list + stats (used by
-  /// Settings and broadcast-sender resolution) and the aggregated Contacts-tab
-  /// rows (single round trip via `getContactsWithStats`).
+  /// Sequence for roster loads, and the newest one that has successfully
+  /// written state. Messages, connection events and settings writes can all
+  /// start a load while another is in flight; an older load must never
+  /// overwrite a newer snapshot. A failed newer load leaves the last successful
+  /// sequence untouched, so an older successful load can still apply.
+  int _rosterLoadSequence = 0;
+  int _lastRosterWrite = -1;
+
+  /// Refresh the whole roster in one canonical pass: peer list + stats (used by
+  /// Settings and broadcast-sender resolution), aggregated Contacts rows and
+  /// the blocklist. Only the newest successful load may write the snapshot.
   Future<void> _refreshRoster() async {
+    final sequence = ++_rosterLoadSequence;
     try {
       final rows = await nodeApi.getPeersWithStats();
       final peers = <MobilePeerRecord>[];
@@ -531,14 +540,18 @@ class _HomeScreenState extends State<HomeScreen> {
       }
       final contacts = await nodeApi.getContactsWithStats();
       final blocked = await nodeApi.listBlockedPeers();
-      if (mounted) {
+      if (mounted && sequence > _lastRosterWrite) {
         setState(() {
           _peers = peers;
           _contacts = contacts;
           _blockedPeerIds = {...blocked};
         });
+        _lastRosterWrite = sequence;
       }
-    } catch (_) {}
+    } catch (_) {
+      // Keep the last known roster visible: a failed refresh is not a reason to
+      // pretend the peer list became empty.
+    }
   }
 
   /// Toggle this device's blocklist entry, then refresh the roster so the
@@ -696,11 +709,8 @@ class _HomeScreenState extends State<HomeScreen> {
             attachment: event.attachment,
             encrypted: event.encrypted,
           );
-        }
-        // A nickname in the event means we just learned or updated this peer's
-        // name. Refresh the peer list so the info page (and peer list) reflect
-        // the new name instead of the previously id-only/petname display.
-        if (event.nickname != null) {
+        } else if (event.nickname != null) {
+          // A nickname without a message still updates the display name.
           _refreshRoster();
         }
         break;
@@ -719,8 +729,8 @@ class _HomeScreenState extends State<HomeScreen> {
             attachment: event.attachment,
             encrypted: event.encrypted,
           );
-        }
-        if (event.nickname != null) {
+        } else if (event.nickname != null) {
+          // A nickname without a message still updates the display name.
           _refreshRoster();
         }
         break;
@@ -919,6 +929,10 @@ class _HomeScreenState extends State<HomeScreen> {
           if (!_atBottom) _unreadCount++;
         });
         _scrollToBottom();
+        // Every message changes the sender's last-seen and the contact's
+        // counts. Refresh after the write so Contacts matches the TUI even
+        // when the envelope carries no nickname (common after first contact).
+        await _refreshRoster();
       }
     } catch (e) {
       debugPrint('Failed to save incoming: $e');
@@ -948,6 +962,8 @@ class _HomeScreenState extends State<HomeScreen> {
         attachment: attachment,
         encrypted: encrypted,
       );
+      // DMs update the contact's aggregate count even without a nickname.
+      if (mounted) await _refreshRoster();
     } catch (e) {
       debugPrint('Failed to save incoming DM: $e');
     }

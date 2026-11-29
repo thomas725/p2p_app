@@ -387,6 +387,10 @@ Shipped after the core:
   the joined group appears without waiting for a message or manual refresh,
   matching Flutter's accept path. Record:
   [`archive/2026-11-29_tui_group_invite_refresh.md`](archive/2026-11-29_tui_group_invite_refresh.md).
+- Flutter refreshes Home's roster after every successfully persisted broadcast
+  or DM, including nickname-less envelopes, and sequence-guards concurrent
+  loads so a stale snapshot cannot overwrite a newer one. Record:
+  [`archive/2026-11-29_flutter_home_roster_refresh.md`](archive/2026-11-29_flutter_home_roster_refresh.md).
 
 Still open (UI/integration, not protocol work):
 
