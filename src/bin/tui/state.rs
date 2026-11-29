@@ -1171,16 +1171,6 @@ impl AppState {
         }
     }
 
-    /// Clear the active friend-request prompt and promote any queued invite;
-    /// true when an active prompt was armed.
-    pub fn cancel_friend_request(&mut self) -> bool {
-        let cleared = self.friend_request_prompt.take().is_some();
-        if cleared {
-            self.promote_friend_request_prompt();
-        }
-        cleared
-    }
-
     /// Remove a resolved friend request from the active slot or queue. The
     /// resolved event carries the canonical request id, so a stale prompt never
     /// outlives the invite it represents.

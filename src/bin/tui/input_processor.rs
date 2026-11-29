@@ -931,7 +931,17 @@ async fn respond_friend_request_prompt(
         return;
     }
     let mut s = state.lock().await;
-    s.cancel_friend_request();
+    let active_matches = s
+        .friend_request_prompt
+        .as_ref()
+        .is_some_and(|active| active.request_id == prompt.request_id);
+    if !active_matches {
+        // A resolved/cleared event won the race; the decision is already queued
+        // for this request id, so avoid mutating whichever prompt is now active.
+        drop(s);
+        return;
+    }
+    s.clear_friend_request_prompt(&prompt.request_id);
     if accepted {
         // The responder half is persisted here for immediate roster feedback;
         // the swarm handler applies the same idempotent operation before it
