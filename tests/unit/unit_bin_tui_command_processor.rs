@@ -908,6 +908,61 @@ fn test_handle_incoming_updates_received_nickname_across_messages() {
 }
 
 #[test]
+fn test_handle_incoming_nickname_only_then_message_flow() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let mut state = test_app_state();
+        handle_incoming_message(
+            &mut state,
+            p2p_app::MessageEvent {
+                content: String::new(),
+                peer_id: "peer-flow".to_string(),
+                latency: None,
+                nickname: Some("Alice".to_string()),
+                msg_id: None,
+                attachment: None,
+                reply_to: None,
+                encrypted: false,
+            },
+            false,
+        );
+        assert_eq!(state.messages.len(), 0);
+        assert_eq!(
+            p2p_app::get_peer_received_nickname("peer-flow").unwrap(),
+            Some("Alice".to_string())
+        );
+
+        handle_incoming_message(
+            &mut state,
+            p2p_app::MessageEvent {
+                content: "hello after nick".to_string(),
+                peer_id: "peer-flow".to_string(),
+                latency: None,
+                nickname: None,
+                msg_id: None,
+                attachment: None,
+                reply_to: None,
+                encrypted: false,
+            },
+            false,
+        );
+        assert_eq!(state.messages.len(), 1);
+        assert_eq!(
+            state.received_nicknames.get("peer-flow"),
+            Some(&"Alice".to_string())
+        );
+    });
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_handle_incoming_broadcast_with_latency() {
     let _guard = p2p_app::db::shared_db_test_lock()
         .lock()
