@@ -230,6 +230,11 @@ fn test_event_to_json_share_updated_notice() {
         removed: 1,
     });
     assert_eq!(j.event_type, "share_updated");
+    assert_eq!(j.peer_id.as_deref(), Some("peer-9"));
+    // Both frontends reload the persisted store on this event and show the
+    // Rust notice verbatim, so there is no serialized payload to parse.
+    assert!(j.content.is_none());
+    assert!(j.share_offer.is_none());
     assert_eq!(
         j.notice.as_deref(),
         Some("share-9 updated to rev 4 by peer-9 (2 written, 1 removed)")
@@ -244,6 +249,9 @@ fn test_event_to_json_share_rejected_notice() {
         reason: "stale revision".into(),
     });
     assert_eq!(j.event_type, "share_rejected");
+    assert_eq!(j.peer_id.as_deref(), Some("peer-owner"));
+    assert!(j.content.is_none());
+    assert!(j.share_offer.is_none());
     assert_eq!(
         j.notice.as_deref(),
         Some("share-3 rejected by peer-owner: stale revision")

@@ -1489,7 +1489,7 @@ pub struct SwarmEventJson {
 /// helpers a reference to the whole field (`&Option<ShareOffer>`); a trait
 /// method keeps that shape without tripping clippy's `ref_option` lint.
 /// Delegating to [`crate::shares_json::ShareOfferJson`] keeps web JSON camelCase
-/// while the domain type stays snake_case for the p2p wire and DB.
+/// while the domain type stays `snake_case` for the p2p wire and DB.
 trait SerializeShareOffer {
     fn serialize_offer<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error>;
 }
@@ -1600,9 +1600,10 @@ fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
     }
 }
 
-/// Share-lane events carry their payload as JSON in `content`; the frontends
-/// consume them in the follow-up UI slice. Kept separate so the main event
-/// dispatcher stays under the project's per-function lint budget.
+/// Share-lane events carry a Rust-rendered `notice`; `share_offered` also
+/// carries its typed DTO. Both frontends reload from the DB on every other
+/// kind, so no event needs a serialized payload in `content`. Kept separate so
+/// the main dispatcher stays under the project's per-function lint budget.
 fn share_event_json(ev: SwarmEvent) -> SwarmEventJson {
     let notice = crate::shares::event_notice(&ev);
     match ev {
@@ -1612,35 +1613,13 @@ fn share_event_json(ev: SwarmEvent) -> SwarmEventJson {
             notice: Some(notice),
             ..event_with_type("share_offered")
         },
-        SwarmEvent::ShareUpdated {
-            peer_id,
-            share_id,
-            revision,
-            written,
-            removed,
-        } => SwarmEventJson {
+        SwarmEvent::ShareUpdated { peer_id, .. } => SwarmEventJson {
             peer_id: Some(peer_id),
-            content: serde_json::to_string(&serde_json::json!({
-                "shareId": share_id,
-                "revision": revision,
-                "written": written,
-                "removed": removed,
-            }))
-            .ok(),
             notice: Some(notice),
             ..event_with_type("share_updated")
         },
-        SwarmEvent::ShareRejected {
-            peer_id,
-            share_id,
-            reason,
-        } => SwarmEventJson {
+        SwarmEvent::ShareRejected { peer_id, .. } => SwarmEventJson {
             peer_id: Some(peer_id),
-            content: serde_json::to_string(&serde_json::json!({
-                "shareId": share_id,
-                "reason": reason,
-            }))
-            .ok(),
             notice: Some(notice),
             ..event_with_type("share_rejected")
         },

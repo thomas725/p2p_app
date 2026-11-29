@@ -325,6 +325,10 @@ Shipped after the core:
   DTO instead of JSON in `content`, so Flutter no longer decodes a Rust-built
   JSON string (web still gets camelCase through the canonical view). Record:
   [`archive/2026-11-29_typed_share_offer_event.md`](archive/2026-11-29_typed_share_offer_event.md).
+- Share events carry no serialized payload: `share_updated`/`share_rejected`
+  dropped their unused JSON-in-`content` blobs, leaving the Rust notice and
+  typed offer as the whole event contract. Record:
+  [`archive/2026-11-29_share_events_drop_json_payloads.md`](archive/2026-11-29_share_events_drop_json_payloads.md).
 
 Still open (UI/integration, not protocol work):
 

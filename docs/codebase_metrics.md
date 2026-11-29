@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        76 |
-| Total Rust Lines      |    45,210 |
-| Total Rust Chars      | 1,732,346 |
+| Total Rust Lines      |    45,189 |
+| Total Rust Chars      | 1,731,856 |
 | Avg Lines/Rust File   |       594 |
-| Avg Chars/Rust File   |    22,794 |
+| Avg Chars/Rust File   |    22,787 |
 | Total Dart Files      |        64 |
 | Total Dart Lines      |    27,620 |
 | Total Dart Chars      |   894,447 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 145 files, 73,890 lines, 2,666,373 characters
+**Grand Total:** 145 files, 73,869 lines, 2,665,883 characters
 
 ## Rust Source Files
 
@@ -48,7 +48,7 @@
 | src                     | logging.rs           |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs          |     5 | 25355 |   643 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs        |     4 | 31411 |   866 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs       |     5 | 71878 |  1825 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | mobile_node.rs       |     5 | 71388 |  1804 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | mod.rs               |     5 | 52739 |  1476 |        - |       - | FRB API surface                                    |
 | src                     | net_diag.rs          |     4 | 22750 |   632 |        - |       - | Source file                                        |
 | src                     | network.rs           |     3 |  2655 |    84 |        - |       - | Network size classification                        |
@@ -103,7 +103,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 12908 |   492 |        - |       - | Source file                                        |
 
-**Total:** 76 files, 45,210 lines, 1,732,346 characters
+**Total:** 76 files, 45,189 lines, 1,731,856 characters
 
 ## Rust Test Files
 
@@ -161,7 +161,7 @@
 | unit   | unit_location.rs                   |   317 | 11364 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_node.rs                |   973 | 30093 |     4 | Test file                             |
+| unit   | unit_mobile_node.rs                |   981 | 30498 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    51 |  1650 |     2 | Unit tests for network module         |
 | unit   | unit_network_config.rs             |   167 |  5564 |     4 | Test file                             |
@@ -180,7 +180,7 @@
 | unit   | unit_types.rs                      |   433 | 13136 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1292 | 44869 |     9 | Test file                             |
 
-**Total:** 70 test files, 39,332 lines, 1,338,110 characters
+**Total:** 70 test files, 39,340 lines, 1,338,515 characters
 
 ## Dart Source Files
 
