@@ -114,6 +114,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_dm_history_after_live_message.md](2026-11-29_dm_history_after_live_message.md) | DM history still loads when a live message arrived before the tab opened | 2026-11-29 |
 | [2026-11-29_outgoing_dm_jumps_to_tail.md](2026-11-29_outgoing_dm_jumps_to_tail.md) | Outgoing DMs pin the transcript to the tail and clear unread | 2026-11-29 |
 | [2026-11-29_dm_tab_scroll_and_close_state.md](2026-11-29_dm_tab_scroll_and_close_state.md) | Direct-tab scroll panes and typing cleanup owned by `AppState` on both close paths | 2026-11-29 |
+| [2026-11-29_call_media_teardown_generation.md](2026-11-29_call_media_teardown_generation.md) | Call media teardown invalidates an in-flight start before the device can open | 2026-11-29 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |

@@ -120,6 +120,10 @@ class CallScreenState extends State<CallScreen> {
   // exit path. The counter mirrors the TUI overlay and is the visible proof
   // that peer audio is flowing even on platforms with no device adapter.
   bool _mediaStarted = false;
+
+  /// Invalidates an in-flight start when a stop arrives mid-open. Without it,
+  /// the adapter could open the microphone *after* teardown had already run.
+  int _mediaGeneration = 0;
   bool _muted = false;
   int _audioFrames = 0;
 
@@ -154,16 +158,34 @@ class CallScreenState extends State<CallScreen> {
     }
   }
 
+  /// True only while `generation` still names the live media session.
+  bool _mediaIsCurrent(int generation) =>
+      _mediaStarted && generation == _mediaGeneration;
+
   Future<void> _startMedia() async {
     if (_mediaStarted) return;
+    final generation = ++_mediaGeneration;
     _mediaStarted = true;
     final override = widget.mediaOverrides?.start;
-    await _media(() => override != null
-        ? override(widget.callId, widget.peerId)
-        : nodeApi.startCallMedia(callId: widget.callId, peerId: widget.peerId));
+    await _media(
+      () => override != null
+          ? override(widget.callId, widget.peerId)
+          : nodeApi.startCallMedia(
+              callId: widget.callId,
+              peerId: widget.peerId,
+            ),
+    );
+    if (!_mediaIsCurrent(generation)) return;
     await _media(
       () => _audioAdapter.start(onPcm: (pcm) => unawaited(sendPcm(pcm))),
     );
+    if (!_mediaIsCurrent(generation)) {
+      // Teardown arrived while the device was opening: close what we just
+      // opened instead of leaving the microphone live after the call ended.
+      // A newer session (`_mediaStarted`) owns the adapter now; never stop it.
+      if (!_mediaStarted) await _media(_audioAdapter.stop);
+      return;
+    }
     // Capture can fail for reasons the user can act on (permission, HTTPS);
     // surface that in the status line once the adapter has settled.
     if (mounted) setState(() {});
@@ -172,10 +194,9 @@ class CallScreenState extends State<CallScreen> {
   Future<void> _stopMedia() async {
     if (!_mediaStarted) return;
     _mediaStarted = false;
+    _mediaGeneration++;
     final override = widget.mediaOverrides?.stop;
-    await _media(
-      () => override != null ? override() : nodeApi.stopCallMedia(),
-    );
+    await _media(() => override != null ? override() : nodeApi.stopCallMedia());
     await _media(_audioAdapter.stop);
   }
 
@@ -183,13 +204,15 @@ class CallScreenState extends State<CallScreen> {
   /// The session filter lives in Rust, so a stale call's audio is ignored
   /// there; this guard just avoids pointless FFI traffic.
   Future<void> sendPcm(List<int> pcm) {
-    if (_phase != CallScreenPhase.inCall || pcm.isEmpty) {
+    if (!_mediaStarted || _phase != CallScreenPhase.inCall || pcm.isEmpty) {
       return Future<void>.value();
     }
     final override = widget.mediaOverrides?.sendPcm;
-    return _media(() => override != null
-        ? override(widget.callId, pcm)
-        : nodeApi.sendCallMedia(callId: widget.callId, pcm: pcm));
+    return _media(
+      () => override != null
+          ? override(widget.callId, pcm)
+          : nodeApi.sendCallMedia(callId: widget.callId, pcm: pcm),
+    );
   }
 
   Future<void> _toggleMute() async {
@@ -197,7 +220,9 @@ class CallScreenState extends State<CallScreen> {
     if (mounted) setState(() => _muted = muted);
     final override = widget.mediaOverrides?.mute;
     await _media(
-      () => override != null ? override(muted) : nodeApi.setCallMediaMute(muted: muted),
+      () => override != null
+          ? override(muted)
+          : nodeApi.setCallMediaMute(muted: muted),
     );
   }
 
@@ -224,8 +249,7 @@ class CallScreenState extends State<CallScreen> {
       'call_accepted' ||
       'call_rejected' ||
       'call_ended' ||
-      'call_media' =>
-        true,
+      'call_media' => true,
       _ => false,
     };
     if (!isCallEvent) {
@@ -255,7 +279,7 @@ class CallScreenState extends State<CallScreen> {
   /// Deliver decoded peer PCM to the speaker (and the test seam) and refresh
   /// the status line at most once per second — not once per 20 ms frame.
   void _acceptPeerAudio(List<int>? pcm) {
-    if (pcm == null || pcm.isEmpty) return;
+    if (!_mediaStarted || pcm == null || pcm.isEmpty) return;
     widget.mediaOverrides?.audio?.call(pcm);
     _audioAdapter.play(pcm);
     _audioFrames++;
@@ -275,7 +299,11 @@ class CallScreenState extends State<CallScreen> {
       if (override != null) {
         await override(peerId, callId, 'reject');
       } else {
-        await nodeApi.sendCallSignal(peerId: peerId, callId: callId, kind: 'reject');
+        await nodeApi.sendCallSignal(
+          peerId: peerId,
+          callId: callId,
+          kind: 'reject',
+        );
       }
     } catch (e) {
       debugPrint('Failed to auto-decline second call: $e');
@@ -334,11 +362,7 @@ class CallScreenState extends State<CallScreen> {
     final captureError = _audioAdapter.captureError;
     final (lines, buttons) = switch (_phase) {
       CallScreenPhase.ringing => (
-        (
-          'Incoming call',
-          '${widget.displayName} is calling',
-          Icons.phone,
-        ),
+        ('Incoming call', '${widget.displayName} is calling', Icons.phone),
         [
           _CallButton(
             key: const Key('decline'),
@@ -357,11 +381,7 @@ class CallScreenState extends State<CallScreen> {
         ],
       ),
       CallScreenPhase.calling => (
-        (
-          'Calling',
-          widget.displayName,
-          Icons.phone_in_talk,
-        ),
+        ('Calling', widget.displayName, Icons.phone_in_talk),
         [
           _CallButton(
             key: const Key('cancel'),
@@ -373,11 +393,7 @@ class CallScreenState extends State<CallScreen> {
         ],
       ),
       CallScreenPhase.inCall => (
-        (
-          'In call',
-          widget.displayName,
-          Icons.phone,
-        ),
+        ('In call', widget.displayName, Icons.phone),
         [
           _CallButton(
             key: const Key('mute-toggle'),
@@ -405,9 +421,16 @@ class CallScreenState extends State<CallScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(lines.$3, size: 72, color: Theme.of(context).colorScheme.primary),
+                Icon(
+                  lines.$3,
+                  size: 72,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
                 const SizedBox(height: 16),
-                Text(lines.$1, style: Theme.of(context).textTheme.headlineSmall),
+                Text(
+                  lines.$1,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
                 const SizedBox(height: 8),
                 Text(lines.$2, style: Theme.of(context).textTheme.bodyMedium),
                 if (_phase == CallScreenPhase.inCall)
@@ -423,7 +446,8 @@ class CallScreenState extends State<CallScreen> {
                         if (captureError != null)
                           Text(
                             captureError,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
                                   color: Theme.of(context).colorScheme.error,
                                 ),
                             textAlign: TextAlign.center,

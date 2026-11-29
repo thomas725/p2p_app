@@ -356,6 +356,10 @@ Shipped after the core:
   path seeds both maps, both close paths clear typing, and input self-heals a
   missing entry. Record:
   [`archive/2026-11-29_dm_tab_scroll_and_close_state.md`](archive/2026-11-29_dm_tab_scroll_and_close_state.md).
+- Call media teardown invalidates an in-flight start, so a hang-up during the
+  Rust or device open cannot leave the microphone live or forward stale PCM.
+  Record:
+  [`archive/2026-11-29_call_media_teardown_generation.md`](archive/2026-11-29_call_media_teardown_generation.md).
 
 Still open (UI/integration, not protocol work):
 
