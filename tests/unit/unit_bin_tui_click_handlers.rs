@@ -381,14 +381,17 @@ fn test_peer_header_click_maps_each_column() {
     // every column because moving the sort indicator to the clicked column
     // widens it and shifts the following columns.
     for i in 0..4 {
-        let sender_ids = std::collections::HashMap::new();
-        let peers: Vec<p2p_app::PeerRecord> = state.peers.iter().cloned().collect();
-        let rows = p2p_app::tui_helpers::peer_table_rows_range(
-            &peers,
-            &state.dm_messages,
-            &sender_ids,
+        // Build the visible window exactly as the production click handler
+        // does, from the canonical contact rows (not the raw peer deque).
+        let plan_len = p2p_app::tui_helpers::contact_table_plan_len(
+            &state.contacts,
+            &state.expanded_contact_ids,
+        );
+        let rows = p2p_app::tui_helpers::contact_table_rows_range(
+            &state.contacts,
+            &state.expanded_contact_ids,
             0,
-            peers.len(),
+            plan_len,
         );
         let widths = p2p_app::tui_helpers::peer_table_column_widths(
             &rows,

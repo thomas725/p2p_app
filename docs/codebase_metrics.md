@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        76 |
-| Total Rust Lines      |    44,412 |
-| Total Rust Chars      | 1,699,770 |
-| Avg Lines/Rust File   |       584 |
-| Avg Chars/Rust File   |    22,365 |
+| Total Rust Lines      |    44,259 |
+| Total Rust Chars      | 1,694,459 |
+| Avg Lines/Rust File   |       582 |
+| Avg Chars/Rust File   |    22,295 |
 | Total Dart Files      |        63 |
 | Total Dart Lines      |    26,754 |
 | Total Dart Chars      |   865,389 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 144 files, 72,226 lines, 2,604,739 characters
+**Grand Total:** 144 files, 72,073 lines, 2,599,428 characters
 
 ## Rust Source Files
 
@@ -65,7 +65,7 @@
 | src                     | sort.rs              |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs     |     7 | 101082 |  2630 |        - |       - | Network event translation                          |
 | src                     | theme.rs             |     4 |  7223 |   234 |        - |       - | Source file                                        |
-| src                     | tui_helpers.rs       |     5 | 21932 |   663 |        - |       - | TUI helper functions & utilities                   |
+| src                     | tui_helpers.rs       |     5 | 16596 |   509 |        - |       - | TUI helper functions & utilities                   |
 | src                     | tui_render_state.rs  |     4 | 32320 |   834 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs          |     6 | 12224 |   352 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs             |     4 | 20528 |   530 |        - |       - | Event & command type defs                          |
@@ -83,7 +83,7 @@
 | src/bin/tui             | message_handlers.rs  |     4 | 17819 |   536 |        - |       - | Message sending logic                              |
 | src/bin/tui             | scroll_handlers.rs   |     4 | 22994 |   621 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | share_actions.rs     |     5 | 29288 |   799 |        - |       - | Source file                                        |
-| src/bin/tui             | state.rs             |     8 | 106442 |  2510 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs             |     8 | 106467 |  2511 |        - |       - | Shared application state                           |
 | src/bin/tui/render_loop | layout.rs            |     5 |  4711 |   120 |        - |       - | UI layout component rendering                      |
 | src/bin/tui/render_loop | mod.rs               |     6 | 18029 |   449 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/generated           | columns.rs           |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
@@ -103,7 +103,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 12643 |   480 |        - |       - | Source file                                        |
 
-**Total:** 76 files, 44,412 lines, 1,699,770 characters
+**Total:** 76 files, 44,259 lines, 1,694,459 characters
 
 ## Rust Test Files
 
@@ -134,7 +134,7 @@
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   662 | 20579 |     3 | types module tests                    |
 | unit   | unit_behavior.rs                   |   122 |  3894 |     3 | Unit tests for behavior module        |
-| unit   | unit_bin_tui_click_handlers.rs     |   969 | 35821 |     4 | Unit tests for TUI click handlers     |
+| unit   | unit_bin_tui_click_handlers.rs     |   972 | 35971 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  1735 | 59173 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
 | unit   | unit_bin_tui_input_processor.rs    |  7494 | 267025 |     6 | Unit tests for TUI input processor    |
@@ -143,7 +143,7 @@
 | unit   | unit_bin_tui_render_loop_layout.rs |   154 |  5448 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   553 | 19236 |     3 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   903 | 29318 |     4 | Unit tests for TUI scroll handlers    |
-| unit   | unit_bin_tui_state.rs              |  1752 | 59007 |     3 | Unit tests for TUI state              |
+| unit   | unit_bin_tui_state.rs              |  1808 | 60931 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   237 |  8407 |     5 | Unit tests for TUI test helpers       |
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
@@ -173,14 +173,14 @@
 | unit   | unit_shares.rs                     |  1662 | 59364 |     6 | shares module tests                   |
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
 | unit   | unit_swarm_handler.rs              |   461 | 15592 |     4 | Unit tests for swarm_handler module   |
-| unit   | unit_tui_helpers.rs                |   694 | 23223 |     5 | Unit tests for TUI helpers            |
+| unit   | unit_tui_helpers.rs                |   437 | 14146 |     5 | Unit tests for TUI helpers            |
 | unit   | unit_tui_render_state.rs           |   415 | 13085 |     2 | Unit tests for TUI render state       |
 | unit   | unit_tui_tabs.rs                   |   340 | 10949 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   427 | 12996 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1287 | 44713 |     9 | Test file                             |
 
-**Total:** 70 test files, 39,218 lines, 1,335,213 characters
+**Total:** 70 test files, 39,020 lines, 1,328,210 characters
 
 ## Dart Source Files
 

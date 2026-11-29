@@ -2,7 +2,6 @@ use super::call_audio::TuiAudioHandle;
 use super::{DynamicTabs, TextArea};
 use p2p_app::contacts::ContactDeviceInput;
 use p2p_app::messages::PeerMessageStats;
-use p2p_app::tui_helpers::PeerMessageMap;
 use ratatui_textarea::CursorMove;
 use std::cmp::Ordering;
 use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
@@ -2150,8 +2149,10 @@ impl AppState {
                 (
                     p.peer_id.clone(),
                     PeerMessageStats {
-                        dm_count: i64::try_from(self.dm_messages.dm_count_for(&p.peer_id))
-                            .unwrap_or(0),
+                        dm_count: i64::try_from(
+                            self.dm_messages.get(&p.peer_id).map_or(0, VecDeque::len),
+                        )
+                        .unwrap_or(0),
                         broadcast_sent_to_peer: i64::try_from(
                             self.broadcast_sent_to_peer
                                 .get(&p.peer_id)

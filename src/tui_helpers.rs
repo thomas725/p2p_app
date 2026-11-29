@@ -1,11 +1,11 @@
 //! Pure helper functions for TUI modules that can be unit tested.
 //! These functions avoid async state, channels, and external I/O.
 
-use std::collections::{HashMap, VecDeque};
+use std::collections::VecDeque;
 use unicode_width::UnicodeWidthStr;
 
 use crate::PeerRecord;
-use crate::types::{StringMap, StringSet};
+use crate::types::StringSet;
 
 /// Sort peers by last seen time (descending)
 pub fn sort_peers_by_last_seen(
@@ -169,25 +169,6 @@ pub fn relabel_dm_transcript(
     }
 }
 
-/// Abstraction over the per-peer direct-message map so the peers table can be
-/// built from either a `HashMap` (the app state) or a `BTreeMap` (the render state).
-pub trait PeerMessageMap {
-    /// Number of direct messages stored for `peer_id`.
-    fn dm_count_for(&self, peer_id: &str) -> usize;
-}
-
-impl PeerMessageMap for StringMap<VecDeque<String>> {
-    fn dm_count_for(&self, peer_id: &str) -> usize {
-        self.get(peer_id).map_or(0, VecDeque::len)
-    }
-}
-
-impl PeerMessageMap for std::collections::BTreeMap<String, VecDeque<String>> {
-    fn dm_count_for(&self, peer_id: &str) -> usize {
-        self.get(peer_id).map_or(0, VecDeque::len)
-    }
-}
-
 /// A single row of the peers table, mirroring Flutter's peer list.
 pub struct PeerTableRow {
     /// Stable peer ID, also the sort tie-breaker.
@@ -240,141 +221,6 @@ impl PeerTableRow {
             first_seen: first_seen.to_string(),
         }
     }
-}
-
-/// Build and sort the peers table according to the active column and order.
-///
-/// Mirrors Flutter's peer-list sort. Columns: name (0), DM count (1),
-/// broadcast count (2), last seen (3), first seen (4). The tie-breaker is
-/// always the peer id to keep the ordering stable.
-///
-/// `broadcast_sent_to_peer` maps a peer id to how many broadcasts *we* sent that
-/// peer (from the `broadcast_recipients` table via `messages::get_all_peer_stats`).
-#[must_use]
-pub fn sort_peers_table(
-    peers: &[PeerRecord],
-    dm_messages: &impl PeerMessageMap,
-    broadcast_sent_to_peer: &StringMap<usize>,
-    sort_column: usize,
-    ascending: bool,
-) -> Vec<PeerTableRow> {
-    let mut rows: Vec<(PeerTableRow, String)> = peers
-        .iter()
-        .map(|p| {
-            let row = peer_table_row(p, dm_messages, broadcast_sent_to_peer);
-            let name_key = row.display_name.to_lowercase();
-            (row, name_key)
-        })
-        .collect();
-
-    rows.sort_by(|(a, an), (b, bn)| {
-        let ord = match sort_column {
-            0 => {
-                if an == bn {
-                    a.peer_id.cmp(&b.peer_id)
-                } else {
-                    an.cmp(bn)
-                }
-            }
-            1 => a
-                .dm_count
-                .cmp(&b.dm_count)
-                .then_with(|| a.peer_id.cmp(&b.peer_id)),
-            2 => a
-                .broadcast_count
-                .cmp(&b.broadcast_count)
-                .then_with(|| a.peer_id.cmp(&b.peer_id)),
-            3 => crate::fmt::parse_last_seen_ms(&a.last_seen)
-                .cmp(&crate::fmt::parse_last_seen_ms(&b.last_seen))
-                .then_with(|| a.peer_id.cmp(&b.peer_id)),
-            _ => crate::fmt::parse_last_seen_ms(&a.first_seen)
-                .cmp(&crate::fmt::parse_last_seen_ms(&b.first_seen))
-                .then_with(|| a.peer_id.cmp(&b.peer_id)),
-        };
-        if ascending { ord } else { ord.reverse() }
-    });
-    rows.into_iter().map(|(row, _)| row).collect()
-}
-
-/// Reorder `peers` in place according to the active column/order, preserving
-/// the currently selected peer (by id) and returning its new index.
-#[must_use]
-pub fn sort_peers_by_column(
-    peers: &mut VecDeque<PeerRecord>,
-    dm_messages: &impl PeerMessageMap,
-    broadcast_sent_to_peer: &StringMap<usize>,
-    sort_column: usize,
-    ascending: bool,
-    selection: usize,
-) -> usize {
-    let selected_id = peers.get(selection).map(|p| p.peer_id.clone());
-    // Collect the whole list up front: `peers.as_slices().0` would only cover
-    // the first backing slice when the `VecDeque` has wrapped around.
-    let all: Vec<PeerRecord> = peers.iter().cloned().collect();
-    let rows = sort_peers_table(
-        &all,
-        dm_messages,
-        broadcast_sent_to_peer,
-        sort_column,
-        ascending,
-    );
-    // Index rows by peer id so reordering is O(n) instead of a per-row scan.
-    let ordered = {
-        let by_id: HashMap<&str, PeerRecord> = all
-            .iter()
-            .map(|p| (p.peer_id.as_str(), p.clone()))
-            .collect();
-        rows.iter()
-            .filter_map(|r| by_id.get(r.peer_id.as_str()).cloned())
-            .collect::<VecDeque<PeerRecord>>()
-    };
-    *peers = ordered;
-    selected_id
-        .and_then(|id| peers.iter().position(|p| p.peer_id == id))
-        .unwrap_or(0)
-}
-
-/// Build a single peers-table row, including the display-name lookup.
-fn peer_table_row(
-    peer: &PeerRecord,
-    dm_messages: &impl PeerMessageMap,
-    broadcast_sent_to_peer: &HashMap<String, usize>,
-) -> PeerTableRow {
-    let dm_count = dm_messages.dm_count_for(&peer.peer_id);
-    let broadcast_count = broadcast_sent_to_peer
-        .get(&peer.peer_id)
-        .copied()
-        .unwrap_or(0);
-    let display_name = crate::get_peer_display_name_or_short(&peer.peer_id);
-    PeerTableRow::new(
-        &peer.peer_id,
-        &display_name,
-        dm_count,
-        broadcast_count,
-        &peer.last_seen,
-        &peer.first_seen,
-    )
-}
-
-/// Build table rows for the contiguous `[start, end)` slice of `peers`.
-///
-/// Only peers inside the visible window get a `PeerTableRow`, so paged
-/// rendering pays for the display-name lookups on the visible page instead of
-/// the whole peer list.
-#[must_use]
-pub fn peer_table_rows_range(
-    peers: &[PeerRecord],
-    dm_messages: &impl PeerMessageMap,
-    broadcast_sent_to_peer: &StringMap<usize>,
-    start: usize,
-    end: usize,
-) -> Vec<PeerTableRow> {
-    peers
-        .iter()
-        .skip(start)
-        .take(end.saturating_sub(start))
-        .map(|p| peer_table_row(p, dm_messages, broadcast_sent_to_peer))
-        .collect()
 }
 
 /// One selectable row of the flattened Contacts table.

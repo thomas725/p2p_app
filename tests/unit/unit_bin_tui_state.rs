@@ -797,6 +797,62 @@ fn test_resort_peers_keeps_selected_contact_across_sort_flip() {
     p2p_app::db::reset_db_url();
 }
 
+/// The canonical Contacts sort must keep every peer even when the live
+/// `VecDeque` ring buffer has wrapped. The legacy in-place sort used
+/// `peers.as_slices().0` and silently dropped the wrapped segment; the current
+/// path feeds `rebuild_contacts` the whole deque through `.iter()`.
+#[test]
+fn test_resort_peers_keeps_all_peers_when_deque_wraps() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::TempDir::new().unwrap();
+    let db_path = dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+
+    let mut state = test_app_state();
+    // Fill the 8-slot ring, drop the front, then push one on the back so the
+    // storage wraps and `as_slices().0` would miss the newest peer.
+    for i in 0..8 {
+        state.peers.push_back(p2p_app::PeerRecord {
+            peer_id: format!("peer-{i}"),
+            first_seen: "2024-01-01 12:00:00".to_string(),
+            last_seen: format!("2024-01-01 00:{i:02}:00"),
+        });
+    }
+    state.peers.pop_front();
+    state.peers.push_back(p2p_app::PeerRecord {
+        peer_id: "peer-8".to_string(),
+        first_seen: "2024-01-01 12:00:00".to_string(),
+        last_seen: "2024-01-01 00:08:00".to_string(),
+    });
+    assert!(
+        !state.peers.as_slices().1.is_empty(),
+        "expected a wrapped deque"
+    );
+
+    state.resort_peers();
+
+    let ids: Vec<&str> = state
+        .contacts
+        .iter()
+        .map(|c| c.contact_id.as_str())
+        .collect();
+    assert_eq!(
+        ids.len(),
+        8,
+        "every peer in both ring segments must survive"
+    );
+    assert!(
+        ids.contains(&"peer-8"),
+        "the wrapped segment's peer must survive"
+    );
+    assert!(!ids.contains(&"peer-0"), "the popped peer must be gone");
+
+    p2p_app::db::reset_db_url();
+}
+
 #[test]
 fn toggle_expand_on_device_row_or_single_device_is_noop() {
     let mut state = test_app_state();
