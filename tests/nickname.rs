@@ -52,6 +52,18 @@ fn test_generate_self_nickname_uniqueness() {
     assert!(nicks.len() > 1, "all 10 generated nicknames were identical");
 }
 
+#[serial]
+#[test]
+fn test_generate_self_nickname_always_valid() {
+    for _ in 0..100 {
+        let nick = p2p_app::nickname::generate_self_nickname();
+        assert!(
+            p2p_app::nickname::validate_nickname(&nick),
+            "generated nickname must satisfy validate_nickname: {nick}"
+        );
+    }
+}
+
 // ── get/set self nickname ─────────────────────────────────────────────────────
 
 #[serial]

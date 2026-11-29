@@ -1,7 +1,7 @@
 //! Nickname management for peers and local identity
 
 use crate::generated::models_insertable::NewPeer;
-use crate::logging::p2plog_debug;
+use crate::logging::{p2plog_debug, p2plog_info};
 use crate::sqlite_connect;
 use diesel::{
     ExpressionMethods, OptionalExtension, QueryDsl, RunQueryDsl as _, SelectableHelper as _,
@@ -12,9 +12,20 @@ use std::sync::{LazyLock, Mutex, MutexGuard};
 use crate::generated::schema::peer_name_history;
 
 /// Generate a random two-word nickname (e.g. `"brave-otter"`).
+///
+/// The result always satisfies [`validate_nickname`], so it is safe to store as
+/// a self nickname and to send on the wire in friend requests.
 #[must_use]
 pub fn generate_self_nickname() -> String {
-    petname::petname(2, "-").unwrap_or_else(|| "anonymous-peer".to_string())
+    for _ in 0..32 {
+        let Some(name) = petname::petname(2, "-") else {
+            break;
+        };
+        if validate_nickname(&name) {
+            return name;
+        }
+    }
+    "anonymous-peer".to_string()
 }
 
 /// Cache of fully formatted display names (`"name (abc)"`) keyed by peer id.
@@ -83,8 +94,13 @@ pub fn set_self_nickname(nickname: &str) -> color_eyre::Result<()> {
 /// Returns an error if the database operation fails.
 pub fn ensure_self_nickname() -> color_eyre::Result<String> {
     if let Some(nick) = get_self_nickname()? {
-        p2plog_debug(format!("[Nickname] loaded self nickname from db: {nick}"));
-        return Ok(nick);
+        if validate_nickname(&nick) {
+            p2plog_debug(format!("[Nickname] loaded self nickname from db: {nick}"));
+            return Ok(nick);
+        }
+        p2plog_info(format!(
+            "[Nickname] stored self nickname {nick:?} is invalid; regenerating"
+        ));
     }
     let nickname = generate_self_nickname();
     p2plog_debug(format!(
