@@ -337,7 +337,9 @@ fn handle_incoming_message(s: &mut AppState, msg: p2p_app::MessageEvent, is_dire
         reply_to,
         encrypted,
     } = msg;
-    if let Some(n) = nickname.as_deref() {
+    if let Some(n) = nickname.as_deref()
+        && p2p_app::nickname::validate_nickname(n)
+    {
         s.received_nicknames.insert(peer_id.clone(), n.to_string());
         let _ = p2p_app::set_peer_received_nickname(&peer_id, n);
     }
@@ -776,7 +778,9 @@ async fn handle_call_event(
 /// Incoming group message: display-name cache + per-group chat state render.
 async fn handle_group_message(state: &SharedState, msg: p2p_app::GroupMessageEvent) {
     let mut s = state.lock().await;
-    if let Some(n) = msg.nickname.as_ref() {
+    if let Some(n) = msg.nickname.as_ref()
+        && p2p_app::nickname::validate_nickname(n)
+    {
         s.received_nicknames.insert(msg.peer_id.clone(), n.clone());
         let _ = p2p_app::set_peer_received_nickname(&msg.peer_id, n);
     }

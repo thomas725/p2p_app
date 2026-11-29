@@ -128,11 +128,14 @@ fn get_peer_field(
 }
 
 /// Defines a setter that updates one nickname column for a peer, creating
-/// the peer row first if it doesn't exist yet.
+/// the peer row first if it doesn't exist yet. Nicknames are validated with
+/// [`validate_nickname`] so invalid state is unrepresentable at the storage
+/// layer.
 macro_rules! impl_set_peer_field {
     ($func_name:ident, $column:ident, $doc:literal) => {
         #[doc = $doc]
         pub fn $func_name(peer_id: &str, nickname: &str) -> color_eyre::Result<()> {
+            color_eyre::eyre::ensure!(validate_nickname(nickname), "invalid nickname: {nickname}");
             let _ = crate::save_peer(peer_id, &[]);
             let conn = &mut sqlite_connect()?;
             diesel::update(
@@ -150,17 +153,17 @@ macro_rules! impl_set_peer_field {
 impl_set_peer_field!(
     set_peer_local_nickname,
     peer_local_nickname,
-    "Set the local (user-chosen) nickname for a peer.\n\n# Errors\nReturns an error if the database update fails."
+    "Set the local (user-chosen) nickname for a peer.\n\n# Errors\nReturns an error if the nickname is invalid or the database update fails."
 );
 impl_set_peer_field!(
     set_peer_received_nickname,
     received_nickname,
-    "Set the nickname this peer announced about themselves.\n\n# Errors\nReturns an error if the database update fails."
+    "Set the nickname this peer announced about themselves.\n\n# Errors\nReturns an error if the nickname is invalid or the database update fails."
 );
 impl_set_peer_field!(
     set_peer_self_nickname_for_peer,
     self_nickname_for_peer,
-    "Set the nickname we last sent to this peer for ourselves.\n\n# Errors\nReturns an error if the database update fails."
+    "Set the nickname we last sent to this peer for ourselves.\n\n# Errors\nReturns an error if the nickname is invalid or the database update fails."
 );
 
 /// Get the local (user-chosen) nickname for a peer, if set.

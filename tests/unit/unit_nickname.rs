@@ -234,3 +234,30 @@ fn validate_nickname_invalid() {
         assert!(!nickname::validate_nickname("nick%percent"));
     });
 }
+
+#[test]
+#[serial(db)]
+fn peer_nickname_setters_reject_invalid_names() {
+    with_test_db(|| {
+        for bad in ["", "has space", "bad!", "this-name-is-way-too-long"] {
+            assert!(
+                set_peer_local_nickname("peer-v", bad).is_err(),
+                "local should reject {bad:?}"
+            );
+            assert!(
+                set_peer_received_nickname("peer-v", bad).is_err(),
+                "received should reject {bad:?}"
+            );
+            assert!(
+                set_peer_self_nickname_for_peer("peer-v", bad).is_err(),
+                "self-for-peer should reject {bad:?}"
+            );
+        }
+        assert_eq!(get_peer_local_nickname("peer-v").expect("get"), None);
+        assert_eq!(get_peer_received_nickname("peer-v").expect("get"), None);
+        assert_eq!(
+            get_peer_self_nickname_for_peer("peer-v").expect("get"),
+            None
+        );
+    });
+}
