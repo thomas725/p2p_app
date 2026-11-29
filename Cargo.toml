@@ -212,5 +212,8 @@ name = "p2p_chat_server"
 path = "src/bin/p2p_chat_server.rs"
 required-features = ["web"]
 
-# [patch.crates-io]
+[patch.crates-io]
+# snow 0.10.0 pulls curve25519-dalek 4.1.3, affected by RUSTSEC-2026-0620.
+# Vendored with the dependency bumped to 5.1.0 until upstream releases a fix.
+snow = { path = "vendor/snow-0.10.0" }
 # rustls-webpki = { version = ">=0.103.13" }

@@ -140,6 +140,12 @@ indexes. This file keeps only instruction-type guidance for future tasks.
   `url 2.5.8 → 2.5.9` (with `form_urlencoded 1.2.2 → 1.2.3`) for
   RUSTSEC-2026-0592 (stack overflow in `Url::origin()` on nested `blob:` URLs),
   restoring a clean `cargo audit`.
+  2026-11-29 cleared RUSTSEC-2026-0620
+  (AVX-512 scalar-multiplication bug in curve25519-dalek) by bumping
+  `curve25519-dalek 5.0.0 → 5.1.0` in the lockfile and vendoring
+  `snow 0.10.0` under `vendor/snow-0.10.0` with a `[patch.crates-io]`
+  dependency bump to `curve25519-dalek 5.1.0` (snow 0.10.0 was the last
+  4.1.3 consumer; remove the patch once upstream releases a fixed snow).
   The three remaining rows are *allowed warnings*, not
   failures: the unmaintained `chrono` 0.4.45 (RUSTSEC-2026-0543, no fixed upgrade),
   the unmaintained `paste` 1.0.15 (RUSTSEC-2024-0436, a build-time proc-macro from
