@@ -161,7 +161,7 @@ fn test_relabel_dm_transcript_empty() {
     use std::collections::VecDeque;
     let mut msgs: VecDeque<String> = VecDeque::new();
     relabel_dm_transcript(&mut msgs, "Alice", "New"); // must not panic
-    assert!(msgs.is_empty());
+    assert_eq!(msgs, VecDeque::new());
 }
 
 #[test]

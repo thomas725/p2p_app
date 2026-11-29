@@ -473,7 +473,7 @@ mod tui_tests {
     fn tui_render_state_new() {
         let state = TuiRenderState::new();
         assert_eq!(state.active_tab, 0);
-        assert!(state.messages.is_empty());
+        assert_eq!(state.messages, VecDeque::new());
         assert_eq!(state.peers.len(), 0);
         assert!(state.runtime.connected);
     }

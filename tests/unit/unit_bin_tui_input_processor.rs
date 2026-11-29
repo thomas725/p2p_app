@@ -433,7 +433,7 @@ fn test_share_selection_resets_grant_cursor_through_real_mouse_input() {
             assert_eq!(s.share_selection, 0);
             assert_eq!(s.share_grant_selection, 0);
         }
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
 }
 
@@ -601,7 +601,7 @@ async fn test_click_dismisses_popup_before_modal_editor_keeps_pointer() {
         assert_eq!(s.active_tab, 1);
         assert_eq!(s.peer_selection, 0);
     }
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
 }
 
 /// Contacts search is an inline filter, not a modal editor: the wheel still
@@ -639,7 +639,7 @@ async fn test_contacts_search_keeps_click_to_finalize_and_wheel_selection() {
         assert_eq!(s.contact_search, "peer");
         assert_eq!(s.chat_input.lines().join(""), "");
     }
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
 }
 
 // ── process_key_event ─────────────────────────────────────────────────
@@ -1008,7 +1008,7 @@ async fn test_slash_key_on_contacts_starts_a_search_and_filters() {
     {
         let s = state.lock().await;
         assert_eq!(s.contact_search, query);
-        assert!(s.contacts.is_empty());
+        assert_eq!(s.contacts.len(), 0);
     }
 
     // Backspace widens it again (last char removed).
@@ -2207,7 +2207,7 @@ async fn test_e_key_toggles_selected_contact_expansion() {
         "expected a re-render after collapsing"
     );
     let s = state.lock().await;
-    assert!(s.expanded_contact_ids.is_empty());
+    assert_eq!(s.expanded_contact_ids.len(), 0);
     assert_eq!(
         p2p_app::tui_helpers::contact_table_plan_len(&s.contacts, &s.expanded_contact_ids),
         1
@@ -3279,9 +3279,9 @@ fn test_delete_confirmation_tombstones_db_and_removes_broadcast_line() {
 
             let s = state.lock().await;
             assert!(s.delete_message_prompt.is_none());
-            assert!(s.messages.is_empty());
-            assert!(s.message_ids.is_empty());
-            assert!(s.message_db_ids.is_empty());
+            assert_eq!(s.messages.len(), 0);
+            assert_eq!(s.message_ids.len(), 0);
+            assert_eq!(s.message_db_ids.len(), 0);
             assert!(s.popup.is_none());
         });
     });
@@ -3472,9 +3472,9 @@ fn test_delete_confirmation_tombstones_group_row_and_removes_line() {
             );
             assert!(swarm_cmd_rx.try_recv().is_err());
             let s = state.lock().await;
-            assert!(s.group_messages["g-del"].is_empty());
-            assert!(s.group_message_db_ids["g-del"].is_empty());
-            assert!(s.group_message_peer_ids["g-del"].is_empty());
+            assert_eq!(s.group_messages["g-del"].len(), 0);
+            assert_eq!(s.group_message_db_ids["g-del"].len(), 0);
+            assert_eq!(s.group_message_peer_ids["g-del"].len(), 0);
             assert!(s.delete_message_prompt.is_none());
         });
     });
@@ -4677,7 +4677,7 @@ fn test_dm_session_reply_reaction_edit_delete_through_real_keys() {
         let (db_id, sent_msg_id) = session_reply_and_send(&mut session).await;
         session_quick_reaction(&mut session, &sent_msg_id, &local_peer).await;
         session_edit_then_delete(&mut session, db_id).await;
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     p2p_app::db::release_db_lock();
     p2p_app::db::reset_db_url();
@@ -4787,7 +4787,7 @@ fn test_contacts_search_peer_info_local_nickname_session() {
             .expect("peer1 row");
         assert_eq!(peer.peer_local_nickname.as_deref(), Some("Alice-1"));
         assert!(session.frame_text().await.contains("Alice-1"));
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     p2p_app::db::release_db_lock();
     p2p_app::db::reset_db_url();
@@ -5069,7 +5069,7 @@ fn test_settings_dial_and_network_peer_session_through_real_keys() {
         let frame = session.frame_text().await;
         assert!(frame.contains("/ip4/5.6.7.8/tcp/4001"));
         assert!(!frame.contains("/ip4/1.2.3.4/tcp/4001"));
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     p2p_app::db::release_db_lock();
     p2p_app::db::reset_db_url();
@@ -5173,7 +5173,7 @@ async fn test_message_cursor_moves_clamps_and_highlights_through_real_keys() {
         highlighted.iter().any(|line| line.contains("newest body")),
         "the clamped newest row is not highlighted: {highlighted:?}"
     );
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
 }
 
 #[test]
@@ -5266,7 +5266,7 @@ fn test_targeted_verbs_use_the_selected_row_through_real_keys() {
                 assert_eq!(s.message_selection_index(&dm), Some(1));
                 assert!(s.popup.is_none());
             }
-            assert!(session.drain_commands().is_empty());
+            assert_eq!(session.drain_commands().len(), 0);
         });
     });
 }
@@ -5313,7 +5313,7 @@ async fn test_esc_unwinds_only_the_active_conversation_one_layer_at_a_time() {
     }
     assert!(!session.press_code(KeyCode::Esc).await);
     assert!(session.state.lock().await.reply_draft(&chat).is_none());
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
 }
 
 #[tokio::test]
@@ -5400,7 +5400,7 @@ async fn test_group_message_cursor_highlights_row_through_real_keys() {
             .all(|line| !line.contains("group newest")),
         "an unselected group row inherited the highlight: {highlighted:?}"
     );
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
 }
 
 // ── private-share grant editor (Flutter parity) ──────────────────────────
@@ -5569,7 +5569,7 @@ fn test_share_grant_add_through_real_keys_persists_and_reloads() {
         let frame = session.frame_text().await;
         assert!(frame.contains("alice (readwrite)"), "frame: {frame}");
         assert!(frame.contains("Grant set for alice"), "frame: {frame}");
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5647,7 +5647,7 @@ fn test_share_grant_revoke_uses_highlighted_grant_not_typed_text() {
         }
         let frame = session.frame_text().await;
         assert!(frame.contains(&expected_notice), "frame: {frame}");
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5678,7 +5678,7 @@ fn test_share_grant_add_rejects_empty_user_id_without_writing() {
             p2p_app::shares::list_grants(&share_id).expect("list"),
             Vec::new()
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5712,7 +5712,7 @@ fn test_share_grant_actions_refuse_public_shares_and_missing_grants() {
             p2p_app::shares::list_grants(&share_id).expect("list"),
             Vec::new()
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5739,7 +5739,7 @@ fn test_share_grant_revoke_without_selected_grant_shows_hint() {
             p2p_app::shares::list_grants(&share_id).expect("list"),
             Vec::new()
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5779,7 +5779,7 @@ fn test_share_grant_editor_owns_tab_and_mouse_until_cancelled() {
             assert_eq!(s.chat_input.lines().join("\n"), "bob");
             assert_eq!(s.share_selection, 0);
         }
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
 
         assert!(!session.press_code(KeyCode::Esc).await);
         {
@@ -5796,7 +5796,7 @@ fn test_share_grant_editor_owns_tab_and_mouse_until_cancelled() {
             }],
             "Esc must leave the persisted grants untouched"
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5864,7 +5864,7 @@ fn test_share_creation_through_real_keys_persists_and_selects() {
         let frame = session.frame_text().await;
         assert!(frame.contains("Roadmap"), "frame: {frame}");
         assert!(frame.contains("Share created: Roadmap"), "frame: {frame}");
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5928,7 +5928,7 @@ fn test_share_creation_validation_and_cancel_leave_store_untouched() {
                 .is_empty(),
             "Esc must never create a share"
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -5995,7 +5995,7 @@ fn test_share_delete_key_arms_confirmation_and_captures_the_share() {
                 .is_some(),
             "the DB row must survive until confirmation"
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -6080,7 +6080,7 @@ fn test_share_delete_cancel_and_esc_leave_the_store_untouched() {
             assert_eq!(s.shares.len(), 1);
             assert_eq!(s.active_tab, shares_tab, "Esc only cancels the prompt");
         }
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -6171,7 +6171,7 @@ fn test_share_visibility_keys_persist_and_reload() {
                 .await
                 .contains("Kind: private (writes: no)")
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -6213,7 +6213,7 @@ fn test_share_visibility_keys_refuse_foreign_shares_and_private_writes() {
             share_kind_and_write(&share_id),
             (p2p_app::shares::ShareKind::Private, false)
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -6309,7 +6309,7 @@ fn test_share_network_actions_require_share_and_connected_peer() {
             session.state.lock().await.popup.as_deref(),
             Some("Select a share and a connected peer")
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
         assert!(!session.press_code(KeyCode::Esc).await);
 
         {
@@ -6322,7 +6322,7 @@ fn test_share_network_actions_require_share_and_connected_peer() {
             session.state.lock().await.popup.as_deref(),
             Some("Select a share and a connected peer")
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
         assert!(!session.press_code(KeyCode::Esc).await);
 
         p2p_app::shares::delete_share(&share_id).expect("delete share");
@@ -6337,7 +6337,7 @@ fn test_share_network_actions_require_share_and_connected_peer() {
             session.state.lock().await.popup.as_deref(),
             Some("Share no longer exists")
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -6370,7 +6370,7 @@ fn test_share_network_keys_are_inert_while_grant_editor_is_open() {
             assert_eq!(s.chat_input.lines().join("\n"), "mo");
             assert_eq!(s.share_selection, 0);
         }
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
         assert_eq!(
             p2p_app::shares::list_grants(&share_id)
                 .expect("list grants")
@@ -6450,7 +6450,7 @@ fn test_share_manifest_deletion_publishes_canonical_revision_through_real_keys()
         }
         {
             let s = session.state.lock().await;
-            assert!(s.share_deleted_paths.is_empty());
+            assert_eq!(s.share_deleted_paths.len(), 0);
             assert_eq!(s.share_manifest_selection, 0);
             assert_eq!(s.share_manifest_revision, Some(1));
             assert_eq!(
@@ -6495,13 +6495,13 @@ fn test_share_manifest_deletion_draft_resets_when_a_new_revision_is_reloaded() {
         assert!(!session.press_char('r').await);
         {
             let s = session.state.lock().await;
-            assert!(s.share_deleted_paths.is_empty());
+            assert_eq!(s.share_deleted_paths.len(), 0);
             assert_eq!(s.share_manifest_selection, 0);
             assert_eq!(s.share_manifest_revision, Some(2));
         }
 
         assert!(!session.press_ctrl_char('d').await);
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
         assert!(session.state.lock().await.popup.is_some());
     });
     close_share_grant_db();
@@ -6528,7 +6528,7 @@ fn test_share_manifest_deletion_refuses_publish_when_the_store_moved_after_the_v
         p2p_app::shares::save_manifest(&share_id, &newer).expect("new revision");
 
         assert!(!session.press_ctrl_char('d').await);
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
         let s = session.state.lock().await;
         assert_eq!(
             s.popup.as_deref(),
@@ -6565,10 +6565,10 @@ fn test_share_manifest_deletion_keys_are_inert_while_a_modal_prompt_is_open() {
             let s = session.state.lock().await;
             assert!(s.is_creating_share());
             assert_eq!(s.share_manifest_selection, 0);
-            assert!(s.share_deleted_paths.is_empty());
+            assert_eq!(s.share_deleted_paths.len(), 0);
             assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
         }
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -6633,7 +6633,7 @@ async fn test_share_discovery_f_without_peer_shows_hint_and_sends_nothing() {
     let mut session = KeySession::new(state);
 
     assert!(!session.press_char('f').await);
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
     assert_eq!(
         session.state.lock().await.popup.as_deref(),
         Some("Connect a peer before discovering shares")
@@ -6685,7 +6685,7 @@ async fn test_share_discovery_cursor_keys_move_only_the_offer_selection() {
         assert_eq!(s.share_manifest_selection, 0);
         assert_eq!(s.share_peer_selection, 0);
     }
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
 }
 
 #[tokio::test]
@@ -6706,7 +6706,7 @@ async fn test_share_discovery_keys_are_inert_while_a_modal_editor_is_open() {
         assert_eq!(s.chat_input.lines().join("\n"), "jfk");
         assert!(s.share_event_notice.is_none());
     }
-    assert!(session.drain_commands().is_empty());
+    assert_eq!(session.drain_commands().len(), 0);
 }
 
 #[test]
@@ -6748,7 +6748,7 @@ fn test_share_discovery_enter_accepts_offer_through_the_canonical_store() {
             "an unclaimed owner must never become a real account id"
         );
         // Accepting is a local store write; no network command is queued.
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -6769,7 +6769,7 @@ fn test_share_discovery_enter_without_offer_does_not_accept_any_share() {
             session.state.lock().await.popup.as_deref(),
             Some("No discovered share selected")
         );
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
         assert_eq!(
             p2p_app::shares::list_shares().expect("list shares"),
             Vec::new()
@@ -7019,7 +7019,7 @@ fn test_share_binding_keeps_captured_target_after_reload_and_rejects_bad_root() 
                 "the committed share is re-highlighted after the reload"
             );
         }
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
 }
@@ -7041,7 +7041,7 @@ fn test_share_bind_snapshot_and_publish_keys_are_inert_while_a_prompt_is_open() 
         assert!(!session.press_char('b').await);
         assert!(!session.press_char('s').await);
         assert!(!session.press_char('u').await);
-        assert!(session.drain_commands().is_empty());
+        assert_eq!(session.drain_commands().len(), 0);
         let stored = p2p_app::shares::get_share(&share_id)
             .expect("get share")
             .expect("present");

@@ -35,9 +35,9 @@ fn msg(
 #[test]
 fn test_format_messages_from_db_empty() {
     let (msgs, ids, db_ids) = format_messages_from_db(&[], &HashMap::new(), &HashMap::new(), "Me");
-    assert!(msgs.is_empty());
-    assert!(ids.is_empty());
-    assert!(db_ids.is_empty());
+    assert_eq!(msgs.len(), 0);
+    assert_eq!(ids.len(), 0);
+    assert_eq!(db_ids.len(), 0);
 }
 
 #[test]
@@ -473,8 +473,8 @@ fn test_delete_prompt_removal_is_scoped_to_dm_and_group() {
         tab_content: TabContent::Direct("p1".into()),
     };
     assert!(state.remove_deleted_message(&dm_prompt));
-    assert!(state.dm_messages["p1"].is_empty());
-    assert!(state.dm_message_db_ids["p1"].is_empty());
+    assert_eq!(state.dm_messages["p1"].len(), 0);
+    assert_eq!(state.dm_message_db_ids["p1"].len(), 0);
 }
 
 #[test]
@@ -663,7 +663,7 @@ fn toggle_expand_contact_adds_and_removes_device_rows() {
 
     // Toggling again collapses back to the contact row.
     state.toggle_expand_selected_contact();
-    assert!(state.expanded_contact_ids.is_empty());
+    assert_eq!(state.expanded_contact_ids.len(), 0);
     assert_eq!(
         p2p_app::tui_helpers::contact_table_plan_len(&state.contacts, &state.expanded_contact_ids,),
         1
@@ -722,7 +722,7 @@ fn test_apply_contact_search_keeps_selection_when_it_survives() {
 
     // Filtering to nothing clamps the selection to an empty table.
     state.set_contact_search("zzz");
-    assert!(state.contacts.is_empty());
+    assert_eq!(state.contacts.len(), 0);
     assert_eq!(state.peer_selection, 0);
 }
 
@@ -927,9 +927,9 @@ fn test_load_and_format_messages_db_failure_returns_empty() {
 
     let (msgs, ids, db_ids) =
         load_and_format_messages("test", 10, &HashMap::new(), &HashMap::new(), "Me");
-    assert!(msgs.is_empty());
-    assert!(ids.is_empty());
-    assert!(db_ids.is_empty());
+    assert_eq!(msgs.len(), 0);
+    assert_eq!(ids.len(), 0);
+    assert_eq!(db_ids.len(), 0);
 
     p2p_app::db::release_db_lock();
     p2p_app::db::reset_db_url();
@@ -1013,7 +1013,7 @@ fn test_receive_and_expire_typing() {
     use std::time::{Duration, Instant};
 
     let mut state = test_app_state();
-    assert!(state.typing_peers.is_empty());
+    assert_eq!(state.typing_peers.len(), 0);
 
     assert!(state.receive_typing("peer-a", true));
     assert!(state.typing_peers.contains_key("peer-a"));
@@ -1027,13 +1027,13 @@ fn test_receive_and_expire_typing() {
             .expect("current time is after one second"),
     );
     assert!(state.expire_typing());
-    assert!(state.typing_peers.is_empty());
+    assert_eq!(state.typing_peers.len(), 0);
     assert!(!state.expire_typing());
 
     assert!(!state.receive_typing("peer-a", false), "already absent");
     assert!(state.receive_typing("peer-a", true));
     assert!(state.receive_typing("peer-a", false));
-    assert!(state.typing_peers.is_empty());
+    assert_eq!(state.typing_peers.len(), 0);
 }
 
 #[test]
@@ -1063,8 +1063,8 @@ fn test_clear_typing_forgets_both_directions() {
     state.note_typing_sent("peer-a", true);
 
     assert!(state.clear_typing("peer-a"));
-    assert!(state.typing_peers.is_empty());
-    assert!(state.typing_sent_at.is_empty());
+    assert_eq!(state.typing_peers.len(), 0);
+    assert_eq!(state.typing_sent_at.len(), 0);
     assert!(!state.clear_typing("peer-a"));
 }
 

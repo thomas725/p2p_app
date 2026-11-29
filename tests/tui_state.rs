@@ -15,7 +15,7 @@
 fn test_tui_test_state_new() {
     let state = p2p_app::tui_test_state::TuiTestState::new();
 
-    assert!(!state.messages.is_empty());
+    assert_ne!(state.messages.len(), 0);
     assert_eq!(state.active_tab, 0);
 }
 

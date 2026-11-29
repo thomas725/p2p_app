@@ -78,7 +78,8 @@ fn sorted_connected_peer_ids_is_deterministic_and_tracks_disconnects() {
     t.on_peer_disconnected("peer-a", 1.0);
     assert_eq!(t.sorted_connected_peer_ids(), vec!["peer-b", "peer-c"]);
     assert!(
-        !t.sorted_connected_peer_ids()
-            .contains(&"peer-a".to_string())
+        t.sorted_connected_peer_ids()
+            .iter()
+            .all(|id| id != "peer-a")
     );
 }

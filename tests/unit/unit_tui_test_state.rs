@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 #[test]
 fn constructors_and_defaults() {
     let state = TuiTestState::new();
-    assert!(!state.messages.is_empty());
+    assert_ne!(state.messages.len(), 0);
     assert_eq!(state.active_tab, 0);
     assert_eq!(state.chat_list_state_offset, 0);
     assert_eq!(state.terminal_width, 80);

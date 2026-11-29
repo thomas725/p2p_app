@@ -815,7 +815,7 @@ fn store_send_attachment(
 }
 
 /// Save an outgoing broadcast message, persist to DB, and send via swarm.
-/// Returns the saved ChatMessage.
+/// Returns the saved `ChatMessage`.
 #[flutter_rust_bridge::frb(ignore)]
 pub fn save_outgoing_broadcast(
     content: String,
@@ -880,7 +880,7 @@ pub(crate) fn save_outgoing_broadcast_attached(
 }
 
 /// Save an outgoing DM, persist to DB, and send via swarm.
-/// Returns the saved ChatMessage.
+/// Returns the saved `ChatMessage`.
 #[flutter_rust_bridge::frb(ignore)]
 pub fn save_outgoing_dm(
     peer_id: String,

@@ -22,9 +22,9 @@ fn dt(s: &str) -> NaiveDateTime {
 #[test]
 fn test_extract_nickname_maps_empty() {
     let (l, r, s) = extract_nickname_maps(&[]);
-    assert!(l.is_empty());
-    assert!(r.is_empty());
-    assert!(s.is_empty());
+    assert_eq!(l.len(), 0);
+    assert_eq!(r.len(), 0);
+    assert_eq!(s.len(), 0);
 }
 
 #[test]
@@ -89,7 +89,7 @@ fn test_extract_nickname_maps_partial_fields() {
 #[test]
 fn test_deduplicate_peers_empty() {
     let result = deduplicate_peers(&[]);
-    assert!(result.is_empty());
+    assert_eq!(result.len(), 0);
 }
 
 #[test]
@@ -145,8 +145,8 @@ fn test_deduplicate_peers_skips_duplicates() {
 #[test]
 fn test_organize_receipts_empty() {
     let (b, d) = organize_receipts(&[]);
-    assert!(b.is_empty());
-    assert!(d.is_empty());
+    assert_eq!(b.len(), 0);
+    assert_eq!(d.len(), 0);
 }
 
 #[test]
@@ -162,7 +162,7 @@ fn test_organize_receipts_broadcast_kind_0() {
     let (b, d) = organize_receipts(&receipts);
     assert_eq!(b.len(), 1);
     assert_eq!(b.get("msg-1").unwrap().get("peer-a"), Some(&100.0));
-    assert!(d.is_empty());
+    assert_eq!(d.len(), 0);
 }
 
 #[test]
@@ -176,7 +176,7 @@ fn test_organize_receipts_dm_kind_1() {
         created_at: dt("2024-01-01 12:00:00"),
     }];
     let (b, d) = organize_receipts(&receipts);
-    assert!(b.is_empty());
+    assert_eq!(b.len(), 0);
     assert_eq!(d.len(), 1);
     assert_eq!(d.get("dm-1"), Some(&("peer-b".to_string(), 200.0)));
 }
@@ -229,5 +229,5 @@ fn test_organize_receipts_multiple_peers_same_msg() {
     let (b, d) = organize_receipts(&receipts);
     assert_eq!(b.len(), 1);
     assert_eq!(b.get("b-1").unwrap().len(), 2);
-    assert!(d.is_empty());
+    assert_eq!(d.len(), 0);
 }

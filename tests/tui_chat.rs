@@ -215,7 +215,7 @@ mod tests {
         let empty: std::collections::VecDeque<String> = std::collections::VecDeque::new();
         let state = TuiTestState::with_messages(empty);
 
-        assert!(state.messages.is_empty());
+        assert_eq!(state.messages.len(), 0);
         assert_eq!(state.chat_message_peers.len(), 0);
     }
 

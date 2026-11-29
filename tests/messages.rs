@@ -394,9 +394,9 @@ fn test_load_messages_preserves_order() {
         let msgs = p2p_app::load_messages("t", 100).unwrap();
         assert_eq!(msgs.len(), 3);
         let contents: Vec<_> = msgs.iter().map(|m| m.content.clone()).collect();
-        assert!(contents.contains(&"first".to_string()));
-        assert!(contents.contains(&"second".to_string()));
-        assert!(contents.contains(&"third".to_string()));
+        assert!(contents.iter().any(|i: &String| i == "first"));
+        assert!(contents.iter().any(|i: &String| i == "second"));
+        assert!(contents.iter().any(|i: &String| i == "third"));
     });
 }
 

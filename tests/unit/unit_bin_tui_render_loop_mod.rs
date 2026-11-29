@@ -22,7 +22,7 @@ fn test_app_state_to_render_state_defaults() {
     let rs = app_state_to_render_state(&state);
     assert_eq!(rs.tab_titles.len(), 6); // Chat, Peers, Groups, Log, Settings, Shares
     assert_eq!(rs.active_tab, 0);
-    assert!(rs.messages.is_empty());
+    assert_eq!(rs.messages.len(), 0);
     assert_eq!(rs.peers.len(), 0);
     assert_eq!(rs.input_text, "");
     assert!(!rs.is_editing_nickname());
@@ -98,7 +98,7 @@ fn test_app_state_to_render_state_last_disconnection() {
 
     let rs = app_state_to_render_state(&state);
     assert_eq!(rs.peer_count, 0);
-    assert!(rs.connected_peer_ids.is_empty());
+    assert_eq!(rs.connected_peer_ids.len(), 0);
     assert_eq!(rs.last_connection_peer.as_deref(), Some("p1"));
     assert_eq!(rs.last_connection_lost, Some(1234.0));
 }
@@ -200,7 +200,7 @@ fn test_app_state_to_render_state_carries_unfiltered_contacts() {
     let rs = app_state_to_render_state(&state);
     assert_eq!(rs.contacts_all.len(), 1);
     assert_eq!(rs.contacts_all[0].contact_id, "p1");
-    assert!(rs.contacts.is_empty());
+    assert_eq!(rs.contacts.len(), 0);
     assert_eq!(rs.contact_search_total, Some(1));
 }
 

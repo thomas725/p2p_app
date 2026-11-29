@@ -319,8 +319,8 @@ async fn test_bidirectional_messages() -> Result<(), Box<dyn std::error::Error>>
     })
     .await;
 
-    assert!(messages.contains(&"Message from A".to_string()));
-    assert!(messages.contains(&"Message from B".to_string()));
+    assert!(messages.iter().any(|i: &String| i == "Message from A"));
+    assert!(messages.iter().any(|i: &String| i == "Message from B"));
 
     Ok(())
 }

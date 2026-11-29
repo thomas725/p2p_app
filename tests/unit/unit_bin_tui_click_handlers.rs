@@ -696,8 +696,8 @@ fn dm_msg(
 fn test_format_dm_messages_from_db_empty() {
     let (result, _, db_ids) =
         super::format_dm_messages_from_db(&[], "Me", &HashMap::new(), &HashMap::new());
-    assert!(result.is_empty());
-    assert!(db_ids.is_empty());
+    assert_eq!(result.len(), 0);
+    assert_eq!(db_ids.len(), 0);
 }
 
 #[test]

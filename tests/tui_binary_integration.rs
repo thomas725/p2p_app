@@ -260,7 +260,7 @@ fn test_tui_test_state() {
 
     let state = TuiTestState::new();
     assert_eq!(state.active_tab, 0);
-    assert!(!state.messages.is_empty());
+    assert_ne!(state.messages.len(), 0);
 
     // Test with custom messages
     let custom_msgs =

@@ -26,7 +26,7 @@ use tokio::sync::{Mutex, mpsc};
 fn test_sort_peers_empty() {
     let mut state = test_app_state();
     sort_peers_by_last_seen(&mut state);
-    assert!(state.peers.is_empty());
+    assert_eq!(state.peers.len(), 0);
 }
 
 #[test]
@@ -334,7 +334,7 @@ fn test_group_message_ignored_for_closed_group() {
     let mut state = test_app_state();
     apply_group_message_to_state(&mut state, "g1", "hello", "peer", None, None);
     assert!(!state.group_messages.contains_key("g1"));
-    assert!(state.group_unread_count.is_empty());
+    assert_eq!(state.group_unread_count.len(), 0);
 }
 
 // ── is_dm_receipt ────────────────────────────────────────────────────────
@@ -384,7 +384,7 @@ fn test_apply_receipt_to_state_dm() {
 fn test_apply_receipt_to_state_broadcast() {
     let mut state = test_app_state();
     apply_receipt_to_state(&mut state, "b-1", "peer-b", 200.0, false);
-    assert!(state.dm_receipts.is_empty());
+    assert_eq!(state.dm_receipts.len(), 0);
     assert_eq!(
         state.broadcast_receipts.get("b-1").unwrap().get("peer-b"),
         Some(&200.0)
@@ -686,7 +686,7 @@ fn test_handle_incoming_empty_content_with_nickname_returns_early() {
             false,
         );
         // Should NOT add a message (empty content + nickname is just a nick update)
-        assert!(state.messages.is_empty());
+        assert_eq!(state.messages.len(), 0);
         // But should update received_nicknames
         assert_eq!(
             state.received_nicknames.get("peer-2"),
