@@ -414,12 +414,10 @@ Shipped after the core:
   [`archive/2026-11-29_tui_share_add_files.md`](archive/2026-11-29_tui_share_add_files.md)
   (current arbitrary-path, multi-file helper).
 
-Still open (UI/integration, not protocol work):
-
-- Flutter's share detail route still needs a native picker for adding one or
-  more explicit files. The TUI's typed-path `A` action and both frontends' folder
-  binding/snapshot/publish flows already ship; the browser remains a display
-  client and cannot supply a server-local path.
+- Native Flutter explicit-file add shipped: the share detail route exposes an
+  "Add files" action on in-process transports, backed by an injected file picker
+  seam and canonical Rust `addFilesToShare` validation/manifest bumping. The web
+  transport rejects server-local paths; the browser remains a display client.
 
 The two-node blob-pull → apply test shipped with separate per-thread databases
 and blob stores; see
