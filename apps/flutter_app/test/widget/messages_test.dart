@@ -1568,7 +1568,7 @@ void main() {
     expect(find.text('🎉 3'), findsOneWidget);
   });
 
-  test('toggleReactionAt applies canonical summaries to the row', () async {
+  test('toggleReaction applies canonical summaries to the row', () async {
     final fake = FakeNodeApi(isRemoteTransport: true)
       ..toggleReactionOverride = (msgId, emoji) async => const [
         ReactionSummary(emoji: '❤️', count: 1, mine: true),
@@ -1576,13 +1576,117 @@ void main() {
     nodeApi = fake;
     final messages = [chatMessage(msgId: 'm-tgl')];
 
-    await toggleReactionAt(messages, 0, '❤️');
+    await toggleReaction(messages, 'm-tgl', '❤️');
 
     expect(fake.reactionToggles, [(msgId: 'm-tgl', emoji: '❤️')]);
     expect(messages[0].reactions, [
       const ReactionSummary(emoji: '❤️', count: 1, mine: true),
     ]);
     expect(messages[0].content, 'hello', reason: 'only chips change');
+  });
+
+  test('toggleReaction follows the wire id through a reorder', () async {
+    final gate = Completer<List<ReactionSummary>>();
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..toggleReactionOverride = (_, _) => gate.future;
+    nodeApi = fake;
+    final first = chatMessage(id: 1, msgId: 'stable-1');
+    final second = chatMessage(id: 2, msgId: 'stable-2');
+    final messages = [first, second];
+
+    final pending = toggleReaction(messages, 'stable-1', '👍');
+    // An arrival moves the original row before Rust answers.
+    messages.insert(0, chatMessage(id: 3, msgId: 'new-3'));
+    gate.complete(const [ReactionSummary(emoji: '👍', count: 1, mine: true)]);
+    await pending;
+
+    expect(fake.reactionToggles.single.msgId, 'stable-1');
+    expect(messages[0].msgId, 'new-3');
+    expect(messages[0].reactions, isEmpty, reason: 'the new row is untouched');
+    expect(messages[1].msgId, 'stable-1');
+    expect(messages[1].reactions.single.emoji, '👍');
+    expect(messages[2].msgId, 'stable-2');
+    expect(messages[2].reactions, isEmpty);
+  });
+
+  test('toggleReaction ignores a row deleted while Rust was working', () async {
+    final gate = Completer<List<ReactionSummary>>();
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..toggleReactionOverride = (_, _) => gate.future;
+    nodeApi = fake;
+    final messages = [chatMessage(msgId: 'gone'), chatMessage(msgId: 'keep')];
+
+    final pending = toggleReaction(messages, 'gone', '👍');
+    messages.removeAt(0);
+    gate.complete(const [ReactionSummary(emoji: '👍', count: 1, mine: true)]);
+    await pending;
+
+    expect(messages, hasLength(1));
+    expect(messages.single.reactions, isEmpty, reason: 'no stale index write');
+  });
+
+  testWidgets('a canceled custom reaction does not toggle', (tester) async {
+    final fake = FakeNodeApi(isRemoteTransport: true);
+    nodeApi = fake;
+    String? toggled;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MessageBubble(
+            message: chatMessage(),
+            isOwn: true,
+            onReact: (emoji) => toggled = emoji,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('add-reaction')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Custom…'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '🚀');
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(toggled, isNull);
+    expect(fake.calls.where((c) => c.method == 'toggleReaction'), isEmpty);
+  });
+
+  testWidgets('a second custom submit is ignored during validation', (
+    tester,
+  ) async {
+    final gate = Completer<bool>();
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..validateEmojiOverride = (_) => gate.future;
+    nodeApi = fake;
+    final toggled = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MessageBubble(
+            message: chatMessage(),
+            isOwn: true,
+            onReact: toggled.add,
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('add-reaction')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Custom…'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '🚀');
+    await tester.tap(find.text('Add'));
+    await tester.pump();
+    // A disabled button cannot be tapped, but Enter still calls onSubmitted;
+    // the in-flight guard must ignore it too.
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pump();
+    expect(fake.calls.where((c) => c.method == 'validateEmoji'), hasLength(1));
+
+    gate.complete(true);
+    await tester.pumpAndSettle();
+    expect(toggled, ['🚀']);
   });
 
   testWidgets('tapping a DM sender name opens that sender\'s Peer Info', (

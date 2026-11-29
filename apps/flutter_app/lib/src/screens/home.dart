@@ -831,8 +831,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   /// Toggle a reaction from a chip tap, applying the canonical returned chips.
-  Future<void> _onReact(int index, String emoji) async {
-    await toggleReactionAt(_messages, index, emoji);
+  /// The wire id is the stable target: an arrival or delete between the tap and
+  /// Rust's answer can move or remove the original row.
+  Future<void> _onReact(String msgId, String emoji) async {
+    await toggleReaction(_messages, msgId, emoji);
     if (mounted) setState(() {});
   }
 

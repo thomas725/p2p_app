@@ -372,9 +372,10 @@ class _DmChatScreenState extends State<DmChatScreen>
   }
 
   /// Toggle a reaction from a chip tap, applying the canonical returned chips
-  /// to just that row (US-008).
-  Future<void> _onReact(int index, String emoji) async {
-    await toggleReactionAt(_messages, index, emoji);
+  /// to just that row (US-008). The wire id survives a reload/reorder during the
+  /// async Rust call; the row is resolved again before the result is applied.
+  Future<void> _onReact(String msgId, String emoji) async {
+    await toggleReaction(_messages, msgId, emoji);
     if (mounted) setState(() {});
   }
 

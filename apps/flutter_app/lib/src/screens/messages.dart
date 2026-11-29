@@ -344,19 +344,20 @@ Future<int> _copyMessages(
 int confirmedMessageIndex(List<ChatMessage> messages, String msgId) =>
     messages.indexWhere((m) => m.sent && m.msgId == msgId);
 
-/// Toggle [emoji] on the message at [index] through Rust and replace just that
-/// row with the returned canonical chips. The owning [messages] list is mutated
-/// in place so the caller can `setState`; a reply that arrives after the row was
-/// removed is ignored.
-Future<void> toggleReactionAt(
+/// Toggle [emoji] on the row with [msgId] through Rust and replace it with the
+/// returned canonical chips. The owning [messages] list is mutated in place so
+/// the caller can `setState`. The wire id is the stable target: an in-flight
+/// arrival, reorder or deletion can move/remove the original row, so the index
+/// is resolved again after Rust answers (and a removed message is a no-op).
+Future<void> toggleReaction(
   List<ChatMessage> messages,
-  int index,
+  String? msgId,
   String emoji,
 ) async {
-  final msgId = messages[index].msgId;
   if (msgId == null || msgId.isEmpty) return;
   final summaries = await nodeApi.toggleReaction(msgId: msgId, emoji: emoji);
-  if (index >= 0 && index < messages.length && messages[index].msgId == msgId) {
+  final index = messages.indexWhere((message) => message.msgId == msgId);
+  if (index >= 0) {
     messages[index] = messages[index].withReactions(summaries);
   }
 }
@@ -435,9 +436,10 @@ class MessageChatBody extends StatelessWidget {
   final void Function(ChatMessage)? onBubbleBodyTap;
   final void Function(ChatMessage)? onOpenAttachment;
 
-  /// Called with `(message index, emoji)` when a reaction chip is tapped. The
-  /// owning screen applies the change through Rust and replaces just that row.
-  final void Function(int, String)? onReact;
+  /// Called with `(message wire id, emoji)` when a reaction chip is tapped. The
+  /// owning screen applies the change through Rust and replaces just that row;
+  /// rows without a wire id supply no callback (there is nothing to persist).
+  final void Function(String, String)? onReact;
 
   /// Optional destination for a map-link launch failure (browser refused).
   final void Function(String)? onLocationLinkError;
@@ -496,9 +498,11 @@ class MessageChatBody extends StatelessWidget {
                         onOpenAttachment: onOpenAttachment == null
                             ? null
                             : () => onOpenAttachment!(messages[i]),
-                        onReact: onReact == null
+                        onReact:
+                            onReact == null ||
+                                messages[i].msgId?.isEmpty != false
                             ? null
-                            : (emoji) => onReact!(i, emoji),
+                            : (emoji) => onReact!(messages[i].msgId!, emoji),
                         onLocationLinkError: onLocationLinkError,
                       ),
                   ],
@@ -794,7 +798,7 @@ class BroadcastChat extends StatefulWidget {
   /// Opens the sender's Peer Info on a single bubble-body tap. The host owns
   /// peer resolution; the shared body supplies only the message row.
   final void Function(ChatMessage)? onBubbleBodyTap;
-  final void Function(int, String)? onReact;
+  final void Function(String, String)? onReact;
   final void Function(String)? onLocationLinkError;
 
   @override
@@ -883,6 +887,78 @@ class _BroadcastChatState extends State<BroadcastChat> {
   }
 }
 
+/// Owns the custom-reaction dialog's controller and in-flight flag.
+///
+/// The controller must live until the dialog route is gone: disposing it as
+/// soon as `showDialog` completes is too early, because the text field still
+/// rebuilds during the route's exit transition. A second submit (Enter while
+/// validation is pending) must never fire the Rust-bound toggle twice.
+class _CustomReactionDialog extends StatefulWidget {
+  const _CustomReactionDialog();
+
+  @override
+  State<_CustomReactionDialog> createState() => _CustomReactionDialogState();
+}
+
+class _CustomReactionDialogState extends State<_CustomReactionDialog> {
+  final _controller = TextEditingController();
+  String? _error;
+  bool _submitting = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final raw = _controller.text.trim();
+    if (raw.isEmpty || _submitting) return;
+    // Ignore further Add taps / Enter submissions while validation is in flight.
+    setState(() => _submitting = true);
+    try {
+      final valid = await nodeApi.validateEmoji(emoji: raw);
+      if (!mounted) return;
+      if (valid) {
+        Navigator.pop(context, raw);
+        return;
+      }
+      setState(() {
+        _error = 'Enter 1–32 characters';
+        _submitting = false;
+      });
+    } catch (_) {
+      if (mounted) setState(() => _submitting = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Custom reaction'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        decoration: InputDecoration(
+          hintText: 'Emoji or short token',
+          errorText: _error,
+        ),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: _submitting ? null : _submit,
+          child: const Text('Add'),
+        ),
+      ],
+    );
+  }
+}
+
 /// A single message bubble: peer name (tappable to open peer info), content,
 /// a live round-trip latency (incoming messages only), and a timestamp.
 /// Double-tap enters selection mode; tapping toggles the bubble's selection,
@@ -962,46 +1038,11 @@ class MessageBubble extends StatelessWidget {
     BuildContext context,
     void Function(String) react,
   ) async {
-    final controller = TextEditingController();
-    String? error;
     final token = await showDialog<String>(
       context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) {
-          Future<void> submit() async {
-            final raw = controller.text.trim();
-            final valid = await nodeApi.validateEmoji(emoji: raw);
-            if (!ctx.mounted) return;
-            if (valid) {
-              Navigator.pop(ctx, raw);
-            } else {
-              setDialogState(() => error = 'Enter 1–32 characters');
-            }
-          }
-
-          return AlertDialog(
-            title: const Text('Custom reaction'),
-            content: TextField(
-              controller: controller,
-              autofocus: true,
-              decoration: InputDecoration(
-                hintText: 'Emoji or short token',
-                errorText: error,
-              ),
-              onSubmitted: (_) => submit(),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: const Text('Cancel'),
-              ),
-              FilledButton(onPressed: submit, child: const Text('Add')),
-            ],
-          );
-        },
-      ),
+      builder: (_) => const _CustomReactionDialog(),
     );
-    if (token != null) react(token);
+    if (token != null && context.mounted) react(token);
   }
 
   @override

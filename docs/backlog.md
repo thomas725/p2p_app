@@ -371,6 +371,10 @@ Shipped after the core:
   ignores late saves after Cancel and blocks repeat submissions while one write
   is in flight. Record:
   [`archive/2026-11-29_flutter_nickname_dialog_lifecycle.md`](archive/2026-11-29_flutter_nickname_dialog_lifecycle.md).
+- Reaction chips target the message's stable wire id, so an in-flight reorder or
+  delete cannot misapply Rust's canonical chips; the custom-reaction dialog owns
+  its controller and ignores repeat submits. Record:
+  [`archive/2026-11-29_flutter_reaction_lifecycle.md`](archive/2026-11-29_flutter_reaction_lifecycle.md).
 
 Still open (UI/integration, not protocol work):
 
