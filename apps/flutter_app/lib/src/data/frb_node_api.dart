@@ -225,6 +225,21 @@ class FrbNodeApi implements NodeApi {
   Future<void> lookupPeer({required String peerId}) =>
       bridge.lookupPeer(peerId: peerId);
 
+  @override
+  Future<void> sendFriendRequest({required String peerId}) =>
+      bridge.sendFriendRequest(peerId: peerId);
+
+  @override
+  Future<void> respondFriendRequest({
+    required String requestId,
+    required String responder,
+    required bool accepted,
+  }) => bridge.respondFriendRequest(
+    requestId: requestId,
+    responder: responder,
+    accepted: accepted,
+  );
+
   // ── Persisted network configuration ──────────────────────────────────────
 
   @override

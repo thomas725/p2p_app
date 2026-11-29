@@ -352,6 +352,15 @@ pub struct AppState {
     /// 'd'/Esc declines.
     pub device_binding_prompt: Option<DeviceBindingPrompt>,
 
+    /// Signed friend invite awaiting an explicit accept/decline (phase 3).
+    /// Single-slot like the device-binding prompt: 'a' accepts, 'd'/Esc
+    /// declines. No contact is persisted until the accept command is queued.
+    pub friend_request_prompt: Option<FriendRequestPrompt>,
+
+    /// Last peer whose DHT lookup produced a dial candidate. Used by the Info
+    /// tab's `Ctrl+F` to send a signed invite without re-parsing user text.
+    pub last_peer_lookup: Option<String>,
+
     /// Group the user asked to leave, awaiting confirmation ('y'/Enter
     /// confirms, any other key or Esc cancels). Single-slot like the
     /// device-binding prompt; leaving is local-only (the group row, its
@@ -426,6 +435,14 @@ pub struct AppState {
 pub struct DeviceBindingPrompt {
     pub peer_id: String,
     pub device_pubkey: Vec<u8>,
+}
+
+/// A signed friend invite awaiting an explicit accept/decline (phase 3).
+#[derive(Clone)]
+pub struct FriendRequestPrompt {
+    pub request_id: String,
+    pub peer_id: String,
+    pub display_label: Option<String>,
 }
 
 /// A group the user asked to leave, pending a `y`/Enter confirmation.
@@ -552,6 +569,7 @@ impl AppState {
     #[must_use]
     pub fn has_prompt_or_call_overlay(&self) -> bool {
         self.device_binding_prompt.is_some()
+            || self.friend_request_prompt.is_some()
             || self.group_leave_prompt.is_some()
             || self.delete_message_prompt.is_some()
             || self.share_delete_prompt.is_some()
@@ -1106,6 +1124,33 @@ impl AppState {
             crossterm::event::KeyCode::End | crossterm::event::KeyCode::PageDown => last,
             _ => self.network_peer_selection,
         };
+    }
+
+    /// Arm a signed friend-request decision prompt (single slot). Rust has
+    /// already verified the signature and stored the invite; this only shows
+    /// the user an explicit choice before any contact is persisted.
+    pub fn begin_friend_request(
+        &mut self,
+        request_id: String,
+        peer_id: String,
+        display_label: Option<String>,
+    ) {
+        self.friend_request_prompt = Some(FriendRequestPrompt {
+            request_id,
+            peer_id,
+            display_label,
+        });
+    }
+
+    /// Clear the friend-request prompt; true when one was armed.
+    pub fn cancel_friend_request(&mut self) -> bool {
+        self.friend_request_prompt.take().is_some()
+    }
+
+    /// Remember the last `PeerId` that yielded a dial candidate, so an explicit
+    /// friend request can be sent without re-entering the ID.
+    pub fn set_last_peer_lookup(&mut self, peer_id: String) {
+        self.last_peer_lookup = Some(peer_id);
     }
 
     /// Arm the leave-group confirmation for `group_id` (single slot: an
@@ -2447,6 +2492,8 @@ impl AppState {
             reply_drafts: HashMap::new(),
             message_selection: HashMap::new(),
             device_binding_prompt: None,
+            friend_request_prompt: None,
+            last_peer_lookup: None,
             group_leave_prompt: None,
             delete_message_prompt: None,
             share_delete_prompt: None,

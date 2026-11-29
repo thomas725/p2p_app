@@ -385,6 +385,34 @@ pub enum SwarmEvent {
         /// Human-readable failure, if the lookup did not yield a usable address.
         error: Option<String>,
     },
+    /// A signed friend invite arrived. No contact is persisted until the local
+    /// user explicitly accepts it (public-DHT discovery, phase 3).
+    FriendRequestIncoming {
+        /// Inviter-minted id echoed by the later decision.
+        request_id: String,
+        /// Install peer id of the inviter (signature verified in Rust).
+        peer_id: String,
+        /// Inviter's signed display label.
+        display_label: Option<String>,
+        /// Unverified account hint; display only until phase 4.
+        user_id: Option<String>,
+        /// Rust-rendered prompt notice, shown verbatim by frontends.
+        notice: String,
+    },
+    /// The remote answered our signed friend invite. Contact persistence
+    /// already happened in Rust on an accept; this is the UI notification.
+    FriendRequestResolved {
+        /// Request id this decision answers.
+        request_id: String,
+        /// Install peer id of the responder.
+        peer_id: String,
+        /// Responder's signed display label.
+        display_label: Option<String>,
+        /// Whether the request was accepted.
+        accepted: bool,
+        /// Rust-rendered result notice, shown verbatim by frontends.
+        notice: String,
+    },
 }
 
 /// Commands sent to the swarm task
@@ -465,6 +493,24 @@ pub enum SwarmCommand {
         /// The device-binding payload to transmit (boxed: keeps this variant
         /// near the others so the command channel stays small)
         request: Box<crate::behavior::DeviceBindingRequest>,
+    },
+    /// Send a signed friend invite over the friend-request lane (phase 3).
+    /// The request is already signed and tracked by Rust before it reaches the
+    /// swarm; no contact is written by the sender.
+    SendFriendRequest {
+        /// Peer the invite is addressed to
+        peer_id: String,
+        /// Signed invite payload (boxed for the command channel)
+        request: Box<crate::behavior::FriendRequest>,
+    },
+    /// Send a signed accept/decline for a stored incoming friend invite.
+    RespondFriendRequest {
+        /// Id of the stored invite this decision answers
+        request_id: String,
+        /// Peer whose invite is being answered (the local install's responder)
+        responder: String,
+        /// Whether the local user accepted (Rust persists on `true` only)
+        accepted: bool,
     },
     /// Send a call-signaling request to a peer over the dedicated
     /// request-response lane (calls lane: invite/accept/reject/end).

@@ -816,8 +816,8 @@ async fn handle_call_overlay_key(
 /// Handles Esc one level at a time: dismiss popup / cancel edit / clear
 /// Contacts search / return to broadcast chat.
 ///
-/// Device-binding, group-leave and delete prompts own Esc upstream in
-/// `prompt_key_action`, so they must not be cancelled again here.
+/// Device-binding, friend-request, group-leave and delete prompts own Esc
+/// upstream in `prompt_key_action`, so they must not be cancelled again here.
 async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender<RenderEvent>) {
     let mut s = state.lock().await;
     if dismiss_popup(&mut s) {
@@ -888,6 +888,60 @@ pub fn decline_device_binding_prompt(state: &mut super::state::AppState) {
     if state.device_binding_prompt.take().is_some() {
         p2plog_debug("Declined device-binding intro".to_string());
     }
+}
+
+/// Answer the active friend-request prompt through Rust's canonical queueing
+/// path. A decline writes no contact; an accept persists the peer only after the
+/// user pressed `a`. The incoming invite stays stored until the swarm handler
+/// takes it, so a queue failure leaves the prompt open for a retry.
+async fn respond_friend_request_prompt(
+    state: &SharedState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+    accepted: bool,
+) {
+    let prompt = {
+        let s = state.lock().await;
+        s.friend_request_prompt.clone()
+    };
+    let Some(prompt) = prompt else {
+        return;
+    };
+    let responder = {
+        let s = state.lock().await;
+        s.local_peer_id.clone()
+    };
+    if let Err(e) = p2p_app::friend_request::queue_decision(
+        &prompt.request_id,
+        &responder,
+        accepted,
+        swarm_cmd_tx,
+    ) {
+        let mut s = state.lock().await;
+        s.popup = Some(format!("Could not queue friend response: {e}"));
+        return;
+    }
+    let mut s = state.lock().await;
+    s.cancel_friend_request();
+    if accepted {
+        // The responder half is persisted here for immediate roster feedback;
+        // the swarm handler applies the same idempotent operation before it
+        // sends the signed decision, so a dropped ack cannot desync the two.
+        if let Err(e) = p2p_app::friend_request::accept_contact(
+            &prompt.peer_id,
+            prompt.display_label.as_deref(),
+        ) {
+            s.popup = Some(format!("Could not save accepted friend: {e}"));
+        } else if !s.peers.iter().any(|p| p.peer_id == prompt.peer_id) {
+            let now = p2p_app::now_timestamp();
+            super::command_processor::add_peer_to_state_list(&mut s, &prompt.peer_id, &now, &now);
+            s.resort_peers();
+        }
+    }
+    p2plog_debug(format!(
+        "{} friend request from {}",
+        if accepted { "Accepted" } else { "Declined" },
+        p2p_app::fmt::peer_id_suffix(&prompt.peer_id)
+    ));
 }
 
 /// Accept the active device-binding prompt: mint a signed claim binding the
@@ -1299,6 +1353,8 @@ fn remove_selected_network_peer(s: &mut super::state::AppState) {
 enum PromptAction {
     AcceptDeviceBinding,
     DeclineDeviceBinding,
+    AcceptFriendRequest,
+    DeclineFriendRequest,
     ConfirmGroupLeave,
     CancelGroupLeave,
     ConfirmDelete,
@@ -1308,8 +1364,8 @@ enum PromptAction {
     NoPrompt,
 }
 
-/// Resolve prompt precedence once: device binding > group leave > message
-/// deletion > share deletion.
+/// Resolve prompt precedence once: device binding > friend request > group
+/// leave > message deletion > share deletion.
 /// Every prompt owns its keys (including Esc), so nothing below sees them.
 const fn prompt_key_action(
     state: &super::state::AppState,
@@ -1323,6 +1379,13 @@ const fn prompt_key_action(
             PromptAction::AcceptDeviceBinding
         } else {
             PromptAction::DeclineDeviceBinding
+        };
+    }
+    if state.friend_request_prompt.is_some() {
+        return if matches!(key_event.code, KeyCode::Char('a' | 'A')) {
+            PromptAction::AcceptFriendRequest
+        } else {
+            PromptAction::DeclineFriendRequest
         };
     }
     if state.group_leave_prompt.is_some() {
@@ -1365,6 +1428,12 @@ async fn handle_prompt_action(
         PromptAction::DeclineDeviceBinding => {
             let mut s = state.lock().await;
             decline_device_binding_prompt(&mut s);
+        }
+        PromptAction::AcceptFriendRequest => {
+            respond_friend_request_prompt(state, swarm_cmd_tx, true).await;
+        }
+        PromptAction::DeclineFriendRequest => {
+            respond_friend_request_prompt(state, swarm_cmd_tx, false).await;
         }
         PromptAction::ConfirmGroupLeave => {
             confirm_group_leave(state, swarm_cmd_tx).await;
@@ -1414,8 +1483,8 @@ async fn process_key_event(
         return true;
     }
 
-    // Prompt precedence: device-binding > group leave > message deletion >
-    // share deletion > live call overlay > plain popup/Esc handling.
+    // Prompt precedence: device-binding > friend request > group leave >
+    // message deletion > share deletion > live call overlay > popup/Esc.
     let prompt_action = {
         let s = state.lock().await;
         prompt_key_action(&s, &key_event)
@@ -1543,25 +1612,66 @@ fn sync_contact_search(s: &mut super::state::AppState) {
     s.set_contact_search(&query);
 }
 
-/// `Ctrl+D` opens the public-ID lookup prompt on the Info tab. Bare `d` stays
-/// the multiaddr dial binding; keeping the chord in its own helper preserves
-/// the main dispatcher's line budget.
-fn handle_info_tab_control_chord(
+/// `Ctrl+D` opens the public-ID lookup prompt on the Info tab; `Ctrl+F` sends a
+/// signed friend request to the last successfully looked-up peer. Bare `d` stays
+/// the multiaddr dial binding; keeping the chords in one helper preserves the
+/// main dispatcher's line budget.
+async fn handle_info_tab_control_chord(
     key_event: crossterm::event::KeyEvent,
     is_ctrl: bool,
     tab: &p2p_app::tui_tabs::TabContent,
     s: &mut super::state::AppState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) -> bool {
-    if !is_ctrl
-        || s.is_modal_editor()
-        || !matches!(tab, p2p_app::tui_tabs::TabContent::Settings)
-        || !matches!(key_event.code, crossterm::event::KeyCode::Char('d' | 'D'))
-    {
+    if !is_ctrl || s.is_modal_editor() || !matches!(tab, p2p_app::tui_tabs::TabContent::Settings) {
         return false;
     }
-    s.begin_peer_lookup("");
-    p2plog_debug("Started public peer ID lookup".to_string());
-    true
+    match key_event.code {
+        crossterm::event::KeyCode::Char('d' | 'D') => {
+            s.begin_peer_lookup("");
+            p2plog_debug("Started public peer ID lookup".to_string());
+            true
+        }
+        crossterm::event::KeyCode::Char('f' | 'F') => {
+            friend_request_last_lookup(s, swarm_cmd_tx).await;
+            true
+        }
+        _ => false,
+    }
+}
+
+/// Send an invite to the last peer whose DHT lookup produced a dial candidate.
+/// The request is signed and tracked in Rust before it reaches the swarm, and
+/// no contact is written until the remote explicitly accepts.
+async fn friend_request_last_lookup(
+    s: &mut super::state::AppState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+) {
+    let Some(peer_id) = s.last_peer_lookup.clone() else {
+        s.popup = Some("Look up a peer ID with Ctrl+D before sending a friend request".to_string());
+        return;
+    };
+    let request = match p2p_app::friend_request::invite(&peer_id) {
+        Ok(request) => request,
+        Err(e) => {
+            s.popup = Some(format!("Could not build friend request: {e}"));
+            return;
+        }
+    };
+    if let Err(e) = p2p_app::friend_request::track_outgoing(&request) {
+        s.popup = Some(format!("Could not track friend request: {e}"));
+        return;
+    }
+    let _ = swarm_cmd_tx
+        .send(SwarmCommand::SendFriendRequest {
+            peer_id: peer_id.clone(),
+            request: Box::new(request),
+        })
+        .await;
+    s.popup = Some(format!(
+        "Sent friend request to {} — waiting for their answer",
+        p2p_app::fmt::peer_id_suffix(&peer_id)
+    ));
 }
 
 /// Dispatch a fully-unlocked key event against the active tab.
@@ -1592,7 +1702,7 @@ async fn handle_key_dispatch(
     };
     let input_enabled = tab.is_input_enabled();
 
-    if handle_info_tab_control_chord(key_event, is_ctrl, &tab, s) {
+    if handle_info_tab_control_chord(key_event, is_ctrl, &tab, s, swarm_cmd_tx).await {
         return;
     }
 

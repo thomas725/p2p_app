@@ -79,6 +79,48 @@ Future<void> promptDeviceBinding(
   }
 }
 
+/// Prompt for an explicit decision on a signed friend request (phase 3). The
+/// invite was already signature-checked and stored by Rust; declining writes no
+/// contact and accepting is the only path that may persist one.
+///
+/// Test-only seam: [respond] replaces the FFI-backed `respondFriendRequest`
+/// call so widget tests can exercise the dialog without a loaded Rust library.
+@visibleForTesting
+Future<bool?> promptFriendRequest(
+  BuildContext context, {
+  required String requestId,
+  required String peerId,
+  String? displayLabel,
+  required String notice,
+  required Future<void> Function(String requestId, bool accepted) respond,
+}) async {
+  final label = displayLabel ?? peerId;
+  final accepted = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      key: const Key('friend-request-dialog'),
+      title: const Text('Friend request'),
+      content: Text('$notice\n\nAdd $label to your contacts?'),
+      actions: [
+        TextButton(
+          key: const Key('friend-request-decline'),
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Decline'),
+        ),
+        FilledButton(
+          key: const Key('friend-request-accept'),
+          onPressed: () => Navigator.pop(ctx, true),
+          child: const Text('Accept'),
+        ),
+      ],
+    ),
+  );
+  if (accepted != null) {
+    await respond(requestId, accepted);
+  }
+  return accepted;
+}
+
 /// Root tabbed screen: Broadcast chat, Contacts, Groups, Log, and Settings.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -212,6 +254,15 @@ class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<NetworkDetails?> _networkNotifier =
       ValueNotifier<NetworkDetails?>(null);
 
+  /// Last peer whose DHT lookup produced a dial candidate. Settings uses it to
+  /// offer an explicit signed friend request; a failed lookup leaves it null so
+  /// no stale peer can be invited.
+  final ValueNotifier<String?> _lastPeerLookup = ValueNotifier<String?>(null);
+
+  /// Request ids with an open decision dialog; retransmits are idempotent and
+  /// must not stack a second prompt on top of the first.
+  final Set<String> _activeFriendRequests = {};
+
   /// Periodic refresh while the Settings tab is visible.
   Timer? _networkRefreshTimer;
 
@@ -308,6 +359,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _liveStatus.dispose();
     _statusNotifier.dispose();
     _networkNotifier.dispose();
+    _lastPeerLookup.dispose();
     _peerRows.dispose();
     _contactRows.dispose();
     _groupRows.dispose();
@@ -764,6 +816,39 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  /// Send the local decision for a verified friend request. The responder id is
+  /// this install's peer id so a stale/foreign event cannot decide another
+  /// invite; Rust re-checks it before queueing the signed response.
+  Future<void> _respondFriendRequest(String requestId, bool accepted) async {
+    final responder = _status?.localPeerId;
+    if (responder == null) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Node is not ready to answer friend requests')),
+        );
+      }
+      return;
+    }
+    try {
+      await nodeApi.respondFriendRequest(
+        requestId: requestId,
+        responder: responder,
+        accepted: accepted,
+      );
+      if (accepted) {
+        // Rust persists on the accept path before the response is sent; the
+        // roster refresh is only display-side and never creates the contact.
+        _refreshRoster();
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Could not answer friend request: $e')),
+        );
+      }
+    }
+  }
+
   void _handleSwarmEvent(SwarmEventJson event) {
     if (!mounted) return;
     switch (event.eventType) {
@@ -860,12 +945,49 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'peer_lookup_result':
         // Rust owns the wording and the canonical dial decision. The query is
         // ephemeral: no roster write happens until an explicit friend request.
+        // Rust fills `address` only when it found a dial candidate, so a failed
+        // lookup can never leave a stale friend-request target behind.
+        if (event.address != null && event.peerId != null) {
+          _lastPeerLookup.value = event.peerId;
+        } else {
+          _lastPeerLookup.value = null;
+        }
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(event.content ?? 'Peer lookup finished'),
             duration: const Duration(seconds: 3),
           ),
         );
+        break;
+      case 'friend_request_incoming':
+        // Rust already verified the signature and stored the invite. The dialog
+        // is the explicit consent step; no contact is persisted before it.
+        if (event.requestId != null &&
+            event.peerId != null &&
+            _activeFriendRequests.add(event.requestId!)) {
+          unawaited(
+            promptFriendRequest(
+              context,
+              requestId: event.requestId!,
+              peerId: event.peerId!,
+              displayLabel: event.nickname,
+              notice:
+                  event.notice ?? event.content ?? 'Friend request received',
+              respond: _respondFriendRequest,
+            ).whenComplete(() => _activeFriendRequests.remove(event.requestId)),
+          );
+        }
+        break;
+      case 'friend_request_resolved':
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(event.notice ?? event.content ?? 'Friend request resolved'),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+        if (event.content == 'accept') {
+          _refreshRoster();
+        }
         break;
       case 'receipt':
         // A recipient acknowledged one of our messages: light up its delivery
@@ -1688,6 +1810,7 @@ class _HomeScreenState extends State<HomeScreen> {
         networkDetails: _networkNotifier,
         onOpenShares: _openShares,
         shareCount: _shares.length,
+        lastPeerLookup: _lastPeerLookup,
       ),
     ];
 

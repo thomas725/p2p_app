@@ -1083,6 +1083,35 @@ pub fn accept_device_binding(peer_id: String, device_pubkey: Vec<u8>) -> Result<
     Ok(())
 }
 
+/// Send a signed friend request to a discovered peer (public-DHT phase 3).
+///
+/// The invite is signed and tracked in Rust; it never writes a contact row on
+/// this device until the remote sends back a matching signed accept.
+///
+/// # Errors
+/// Returns an error if the invite cannot be built or queued.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn send_friend_request(peer_id: String) -> Result<(), String> {
+    let tx = command_sender()?;
+    crate::friend_request::queue_invite(&peer_id, &tx)
+}
+
+/// Answer a signed incoming friend request. `responder` must be this install's
+/// peer id, as supplied by the event, so a stale/foreign id cannot decide for a
+/// different invite.
+///
+/// # Errors
+/// Returns an error if the request is unknown or the decision cannot be queued.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn respond_friend_request(
+    request_id: String,
+    responder: String,
+    accepted: bool,
+) -> Result<(), String> {
+    let tx = command_sender()?;
+    crate::friend_request::queue_decision(&request_id, &responder, accepted, &tx)
+}
+
 /// Place an outgoing call to `peer_id`: mint a fresh session id and queue its
 /// `invite` over the calls lane. Returns the new `call_id` so the caller can
 /// track the session end-to-end (a session ends via `send_call_signal` with
@@ -1480,6 +1509,10 @@ pub struct SwarmEventJson {
     pub nickname: Option<String>,
     /// Message ID of a receipt or delivered message, when applicable.
     pub msg_id: Option<String>,
+    /// Id of a signed friend request / lookup result, when applicable.
+    pub request_id: Option<String>,
+    /// Unverified account hint on a friend-request event (display only).
+    pub user_id: Option<String>,
     /// Immutable reply snapshot on a live chat event (US-006).
     pub reply_to: Option<crate::ReplyRef>,
     /// File descriptor carried by a live broadcast/DM (files lane §12), Rust-built
@@ -1567,6 +1600,34 @@ fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
                 error.as_deref(),
             )),
             ..event_with_type("peer_lookup_result")
+        },
+        SwarmEvent::FriendRequestIncoming {
+            request_id,
+            peer_id,
+            display_label,
+            user_id,
+            notice,
+        } => SwarmEventJson {
+            peer_id: Some(peer_id),
+            request_id: Some(request_id),
+            nickname: display_label,
+            user_id,
+            notice: Some(notice),
+            ..event_with_type("friend_request_incoming")
+        },
+        SwarmEvent::FriendRequestResolved {
+            request_id,
+            peer_id,
+            display_label,
+            accepted,
+            notice,
+        } => SwarmEventJson {
+            peer_id: Some(peer_id),
+            request_id: Some(request_id),
+            nickname: display_label,
+            notice: Some(notice),
+            content: Some(if accepted { "accept" } else { "decline" }.to_string()),
+            ..event_with_type("friend_request_resolved")
         },
         SwarmEvent::ListenAddrEstablished(addr) => SwarmEventJson {
             address: Some(addr),
@@ -1760,6 +1821,8 @@ const fn default_event() -> SwarmEventJson {
         latency: None,
         nickname: None,
         msg_id: None,
+        request_id: None,
+        user_id: None,
         reply_to: None,
         attachment: None,
         encrypted: false,
@@ -1791,6 +1854,8 @@ fn message_event_json(event_type: &str, m: crate::MessageEvent) -> SwarmEventJso
         latency: m.latency,
         nickname: m.nickname,
         msg_id: m.msg_id,
+        request_id: None,
+        user_id: None,
         reply_to: m.reply_to,
         attachment: m.attachment.map(mobile_attachment),
         encrypted: m.encrypted,
@@ -1819,6 +1884,8 @@ fn group_message_event_json(m: crate::GroupMessageEvent) -> SwarmEventJson {
         content: Some(m.content),
         nickname: m.nickname,
         msg_id: m.msg_id,
+        request_id: None,
+        user_id: None,
         reply_to: m.reply_to,
         group_id: Some(m.group_id),
         notification,

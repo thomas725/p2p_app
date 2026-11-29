@@ -275,6 +275,58 @@ pub struct DeviceBindingAck {
 pub type DeviceBindingCodec =
     libp2p::request_response::json::codec::Codec<DeviceBindingRequest, DeviceBindingAck>;
 
+/// Signed friend-request protocol name (public-DHT discovery, phase 3).
+///
+/// Separate from device binding: a friend request is a social contact between
+/// two installs, not a claim that one device belongs to the other's account.
+/// `invite` carries a signed self-introduction; `decision` echoes the id with a
+/// signed accept/decline so neither side persists a contact before consent.
+pub const FRIEND_REQUEST_PROTOCOL_NAME: &str = "/p2p-chat/friend-request/1.0.0";
+
+/// One wire type for the friend-request lane's `invite` and `decision` steps.
+///
+/// `public_key` is the install key (protobuf) that derives `sender_peer_id`;
+/// `signature` covers every field via [`crate::friend_request::signing_bytes`].
+/// `user_id` is an unverified account hint until phase 4; Rust never writes an
+/// account-level contact from it.
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct FriendRequest {
+    /// `"invite"` or `"decision"`
+    pub kind: String,
+    /// Inviter-minted id echoed by the decision (idempotency key)
+    pub request_id: String,
+    /// Install peer id of this message's sender
+    pub sender_peer_id: String,
+    /// Install peer id of the other party
+    pub target_peer_id: String,
+    /// Sender's signed display label (a validated nickname)
+    pub display_label: Option<String>,
+    /// Unverified account id hint; never used as an account binding here
+    pub user_id: Option<String>,
+    /// `"accept"` or `"decline"` on a decision
+    pub decision: Option<String>,
+    /// Protobuf-encoded install public key that verifies `signature`
+    pub public_key: Vec<u8>,
+    /// Install-key signature over the canonical request bytes
+    pub signature: Vec<u8>,
+}
+
+/// Ack for a friend-request message. A received invite is acknowledged as
+/// "pending" until the user explicitly accepts or declines it.
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(default)]
+pub struct FriendRequestAck {
+    /// Whether the message was understood and accepted for processing
+    pub ok: bool,
+    /// Human-readable reason on failure
+    pub reason: Option<String>,
+}
+
+/// JSON codec for the signed friend-request protocol.
+pub type FriendRequestCodec =
+    libp2p::request_response::json::codec::Codec<FriendRequest, FriendRequestAck>;
+
 /// Call-signaling exchange payload (calls lane; signaling first, media later).
 ///
 /// One wire type, four `kind`s — the caller mints the end-to-end `call_id`
@@ -456,6 +508,9 @@ pub struct AppBehaviour {
     /// Request-response protocol handler for signed device-binding exchanges
     /// (identity lane §11: intro + account-signed claims)
     pub device_binding: request_response::Behaviour<DeviceBindingCodec>,
+    /// Request-response protocol handler for signed friend requests
+    /// (public-DHT discovery phase 3: invite + explicit accept/decline)
+    pub friend_request: request_response::Behaviour<FriendRequestCodec>,
     /// Request-response protocol handler for call signaling (calls lane:
     /// invite/accept/reject/end).
     pub call_signaling: request_response::Behaviour<CallSignalCodec>,
@@ -529,10 +584,11 @@ fn build_gossipsub(
         .map_err(|e| format!("Failed to create gossipsub behavior: {e}"))
 }
 
-/// The eight `request_response` behaviours, one per protocol lane.
+/// The nine `request_response` behaviours, one per protocol lane.
 type RequestResponseLanes = (
     request_response::Behaviour<ChatCodec>,
     request_response::Behaviour<DeviceBindingCodec>,
+    request_response::Behaviour<FriendRequestCodec>,
     request_response::Behaviour<CallSignalCodec>,
     request_response::Behaviour<crate::call_media::MediaCodec>,
     request_response::Behaviour<TypingCodec>,
@@ -541,7 +597,7 @@ type RequestResponseLanes = (
     request_response::Behaviour<ShareCodec>,
 );
 
-/// Build the eight `request_response` lanes.
+/// Build the nine `request_response` lanes.
 ///
 /// Each lane has its own protocol name so a burst of transient traffic (typing,
 /// reactions, calls, device binding, file chunks) can never occupy a DM request
@@ -567,6 +623,7 @@ fn build_request_response_lanes() -> RequestResponseLanes {
     (
         lane(DM_PROTOCOL_NAME),
         lane(DEVICE_BINDING_PROTOCOL_NAME),
+        lane(FRIEND_REQUEST_PROTOCOL_NAME),
         lane(CALL_PROTOCOL_NAME),
         lane(CALL_MEDIA_PROTOCOL_NAME),
         lane(TYPING_PROTOCOL_NAME),
@@ -600,6 +657,7 @@ pub fn build_behaviour(
     let (
         request_response,
         device_binding,
+        friend_request,
         call_signaling,
         call_media,
         typing,
@@ -671,6 +729,7 @@ pub fn build_behaviour(
         gossipsub,
         request_response,
         device_binding,
+        friend_request,
         call_signaling,
         call_media,
         typing,

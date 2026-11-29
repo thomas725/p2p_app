@@ -120,6 +120,7 @@ class Settings extends StatefulWidget {
     this.networkDetails,
     this.onOpenShares,
     this.shareCount = 0,
+    this.lastPeerLookup,
   });
 
   final ValueNotifier<LiveStatus> liveStatus;
@@ -145,6 +146,10 @@ class Settings extends StatefulWidget {
 
   /// Count shown on the share entry, refreshed by Home on share events.
   final int shareCount;
+
+  /// Last peer whose lookup produced a dial candidate. When present, Settings
+  /// offers an explicit signed friend request instead of silently adding it.
+  final ValueNotifier<String?>? lastPeerLookup;
 
   @override
   State<Settings> createState() => _SettingsState();
@@ -661,6 +666,31 @@ class _SettingsState extends State<Settings> {
                     child: const Text('Look up peer'),
                   ),
                 ),
+                if (widget.lastPeerLookup != null)
+                  ValueListenableBuilder<String?>(
+                    valueListenable: widget.lastPeerLookup!,
+                    builder: (context, peerId, _) => Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: Tooltip(
+                          message:
+                              peerId == null
+                                  ? 'Look up a peer ID first'
+                                  : 'Send a signed friend request to $peerId',
+                          child: OutlinedButton.icon(
+                            key: const Key('friend-request-button'),
+                            icon: const Icon(Icons.person_add_alt_1),
+                            label: const Text('Send friend request'),
+                            onPressed:
+                                peerId == null
+                                    ? null
+                                    : () => _sendFriendRequest(peerId),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -1278,6 +1308,25 @@ class _SettingsState extends State<Settings> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Peer lookup failed: $e')),
+      );
+    }
+  }
+
+  /// Send an explicit signed friend request to the last peer that yielded a
+  /// dial candidate. Rust owns signing and tracking; this only submits and
+  /// clears the target so an accidental double-tap cannot mint two invites.
+  Future<void> _sendFriendRequest(String peerId) async {
+    try {
+      await nodeApi.sendFriendRequest(peerId: peerId);
+      widget.lastPeerLookup?.value = null;
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Friend request sent to $peerId')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Friend request failed: $e')),
       );
     }
   }

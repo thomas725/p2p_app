@@ -15,7 +15,7 @@ import 'shares.dart';
 // These functions are ignored because they have generic arguments: `serialize_offer`, `serialize_offer`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `IncomingMessageData`, `MobileNode`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`
-// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `accept_device_binding`, `accept_group_invite`, `command_sender`, `create_group`, `delete_group`, `dial_peer`, `disconnect_peer`, `get_known_peers`, `get_reactions`, `last_disconnection`, `list_groups`, `load_broadcast_messages`, `load_dm_messages`, `load_group_messages`, `lookup_peer`, `poll_event`, `save_incoming_message`, `save_outgoing_broadcast`, `save_outgoing_dm`, `save_outgoing_group`, `send_call_media`, `send_call_signal`, `send_device_binding_intro`, `send_typing`, `set_call_media_mute`, `start_call_media`, `start_call`, `start_node_auto`, `start_node`, `stop_call_media`, `stop_node`, `subscribe_events`, `toggle_reaction`
+// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `accept_device_binding`, `accept_group_invite`, `command_sender`, `create_group`, `delete_group`, `dial_peer`, `disconnect_peer`, `get_known_peers`, `get_reactions`, `last_disconnection`, `list_groups`, `load_broadcast_messages`, `load_dm_messages`, `load_group_messages`, `lookup_peer`, `poll_event`, `respond_friend_request`, `save_incoming_message`, `save_outgoing_broadcast`, `save_outgoing_dm`, `save_outgoing_group`, `send_call_media`, `send_call_signal`, `send_device_binding_intro`, `send_friend_request`, `send_typing`, `set_call_media_mute`, `start_call_media`, `start_call`, `start_node_auto`, `start_node`, `stop_call_media`, `stop_node`, `subscribe_events`, `toggle_reaction`
 
 /// Absolute on-disk path for a received attachment's blob (files lane §12).
 ///
@@ -440,6 +440,12 @@ class SwarmEventJson {
   /// Message ID of a receipt or delivered message, when applicable.
   final String? msgId;
 
+  /// Id of a signed friend request / lookup result, when applicable.
+  final String? requestId;
+
+  /// Unverified account hint on a friend-request event (display only).
+  final String? userId;
+
   /// Immutable reply snapshot on a live chat event (US-006).
   final ReplyRef? replyTo;
 
@@ -483,6 +489,8 @@ class SwarmEventJson {
     this.latency,
     this.nickname,
     this.msgId,
+    this.requestId,
+    this.userId,
     this.replyTo,
     this.attachment,
     required this.encrypted,
@@ -504,6 +512,8 @@ class SwarmEventJson {
       latency.hashCode ^
       nickname.hashCode ^
       msgId.hashCode ^
+      requestId.hashCode ^
+      userId.hashCode ^
       replyTo.hashCode ^
       attachment.hashCode ^
       encrypted.hashCode ^
@@ -527,6 +537,8 @@ class SwarmEventJson {
           latency == other.latency &&
           nickname == other.nickname &&
           msgId == other.msgId &&
+          requestId == other.requestId &&
+          userId == other.userId &&
           replyTo == other.replyTo &&
           attachment == other.attachment &&
           encrypted == other.encrypted &&

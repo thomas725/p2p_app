@@ -85,6 +85,8 @@ fn test_swarm_command_variants() {
         | SwarmCommand::SendCallSignal { .. }
         | SwarmCommand::Dial { .. }
         | SwarmCommand::LookupPeer { .. }
+        | SwarmCommand::SendFriendRequest { .. }
+        | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }

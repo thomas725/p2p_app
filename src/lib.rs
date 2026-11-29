@@ -71,6 +71,7 @@ pub mod e2e;
 pub mod file_transfer;
 pub mod files;
 pub mod fmt;
+pub mod friend_request;
 pub mod groups;
 pub mod identity;
 pub mod location;

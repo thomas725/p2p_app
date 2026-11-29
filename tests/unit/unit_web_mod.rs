@@ -254,6 +254,8 @@ fn documented_params_methods_are_routed() {
         "sendDeviceBindingIntro",
         "acceptDeviceBinding",
         "getUserDevices",
+        "sendFriendRequest",
+        "respondFriendRequest",
         "sortContacts",
         "startCall",
         "sendCallSignal",

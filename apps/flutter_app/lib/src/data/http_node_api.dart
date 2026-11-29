@@ -754,6 +754,24 @@ class HttpNodeApi implements NodeApi {
     await _call('lookupPeer', {'peerId': peerId});
   }
 
+  @override
+  Future<void> sendFriendRequest({required String peerId}) async {
+    await _call('sendFriendRequest', {'peerId': peerId});
+  }
+
+  @override
+  Future<void> respondFriendRequest({
+    required String requestId,
+    required String responder,
+    required bool accepted,
+  }) async {
+    await _call('respondFriendRequest', {
+      'requestId': requestId,
+      'responder': responder,
+      'accepted': accepted,
+    });
+  }
+
   // ── Persisted network configuration ──────────────────────────────────────
 
   @override

@@ -316,6 +316,7 @@ status and network details.
 | `Click` a connected-peer or bound-device row | Open that peer's Peer Info |
 | `d` | Open the "Dial peer" prompt — type a multiaddr (`/ip4/1.2.3.4/tcp/4001/p2p/<peer-id>`) and press `Enter` to dial it |
 | `Ctrl+D` | Open "Look up peer ID" — type a public `PeerId`, press `Enter` to query the DHT and dial its first usable address |
+| `Ctrl+F` | Send a signed friend request to the last successfully looked-up peer; the remote must explicitly accept before either side adds a contact |
 | `b` | Add a bootstrap multiaddr to the persisted network-peer list |
 | `r` | Add a relay multiaddr (must end in `/p2p/<peer-id>`) |
 | `x` | Remove the highlighted network peer |
@@ -507,8 +508,8 @@ uses the ordinary popup slot: press any key or click to dismiss it, which is
 why typing `?` inside a prompt still inserts a question mark.
 
 `Esc` unwinds one level at a time. The single-slot prompts own it first —
-decline a device-binding request, cancel a group leave, or cancel a local
-message deletion — followed by a live call overlay. Otherwise it cancels the
+decline a device-binding request or friend request, cancel a group leave, or
+cancel a local message deletion — followed by a live call overlay. Otherwise it cancels the
 innermost active layer: dismiss the popup → cancel a local message edit →
 cancel a reaction → cancel a share-grant edit → clear the Contacts search →
 cancel a nickname edit (own install or selected user contact) → cancel the group create/join
@@ -529,6 +530,18 @@ appears. It takes priority over every other input.
 
 One prompt at a time: a second request arriving while one is active is
 dropped (and logged).
+
+### Friend-request prompt
+
+A signed friend request arriving from a discovered peer opens a prompt after a
+successful DHT lookup and dial. No contact row is written before the answer.
+
+| Key | Action |
+|-----|--------|
+| `a` / `A` | Accept — persist the peer and send a signed accept |
+| `d` / `D` / `Esc` | Decline — send a signed decline and write nothing |
+
+One prompt at a time; it yields to an active device-binding prompt.
 
 ### Sending a device intro
 

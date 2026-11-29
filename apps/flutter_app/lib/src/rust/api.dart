@@ -676,6 +676,27 @@ Future<void> acceptDeviceBinding({
   devicePubkey: devicePubkey,
 );
 
+/// Send a signed friend request to a peer (public-DHT discovery, phase 3).
+///
+/// # Errors
+/// Returns an error if the invite cannot be signed or queued.
+Future<void> sendFriendRequest({required String peerId}) =>
+    RustLib.instance.api.crateApiSendFriendRequest(peerId: peerId);
+
+/// Accept or decline a signed incoming friend request.
+///
+/// # Errors
+/// Returns an error if the request is unknown or the decision cannot be queued.
+Future<void> respondFriendRequest({
+  required String requestId,
+  required String responder,
+  required bool accepted,
+}) => RustLib.instance.api.crateApiRespondFriendRequest(
+  requestId: requestId,
+  responder: responder,
+  accepted: accepted,
+);
+
 /// Place an outgoing call: mint a session id, queue its `invite`.
 ///
 /// Returns the fresh `call_id` so the caller can track the session end-to-end

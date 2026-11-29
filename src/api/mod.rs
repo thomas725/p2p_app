@@ -790,6 +790,26 @@ pub fn accept_device_binding(peer_id: String, device_pubkey: Vec<u8>) -> Result<
     crate::mobile_node::accept_device_binding(peer_id, device_pubkey)
 }
 
+/// Send a signed friend request to a peer (public-DHT discovery, phase 3).
+///
+/// # Errors
+/// Returns an error if the invite cannot be signed or queued.
+pub fn send_friend_request(peer_id: String) -> Result<(), String> {
+    crate::mobile_node::send_friend_request(peer_id)
+}
+
+/// Accept or decline a signed incoming friend request.
+///
+/// # Errors
+/// Returns an error if the request is unknown or the decision cannot be queued.
+pub fn respond_friend_request(
+    request_id: String,
+    responder: String,
+    accepted: bool,
+) -> Result<(), String> {
+    crate::mobile_node::respond_friend_request(request_id, responder, accepted)
+}
+
 /// Place an outgoing call: mint a session id, queue its `invite`.
 ///
 /// Returns the fresh `call_id` so the caller can track the session end-to-end

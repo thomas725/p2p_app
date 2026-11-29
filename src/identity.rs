@@ -541,6 +541,38 @@ pub fn set_contact_nickname(
     Ok(())
 }
 
+/// Add a verified user contact idempotently.
+///
+/// Used only after a signed friend request was explicitly accepted and the
+/// peer's device→user mapping was resolved locally. Callers must not pass an
+/// unverified claimed account id, and an install cannot contact itself.
+///
+/// # Errors
+/// Returns an error if the target user is unknown or the insert fails.
+pub fn add_contact(owner_user_id: &str, contact_user_id: &str) -> color_eyre::Result<()> {
+    ensure!(
+        owner_user_id != contact_user_id,
+        "an install cannot contact itself"
+    );
+    ensure!(
+        find_user(contact_user_id)?.is_some(),
+        "contact user {contact_user_id} is unknown"
+    );
+    let conn = &mut crate::sqlite_connect()?;
+    let new_contact = NewContact {
+        owner_user_id: owner_user_id.to_string(),
+        contact_user_id: contact_user_id.to_string(),
+        nickname_override: None,
+    };
+    diesel::insert_into(contacts::table)
+        .values(&new_contact)
+        .on_conflict((contacts::owner_user_id, contacts::contact_user_id))
+        .do_nothing()
+        .execute(conn)
+        .wrap_err("failed to add contact")?;
+    Ok(())
+}
+
 /// List a user's contacts.
 ///
 /// # Errors

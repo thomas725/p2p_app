@@ -43,7 +43,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1489916102;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -555250872;
 
 // Section: executor
 
@@ -2327,6 +2327,45 @@ fn wire__crate__api__request_share_manifest_impl(
         },
     )
 }
+fn wire__crate__api__respond_friend_request_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "respond_friend_request",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_request_id = <String>::sse_decode(&mut deserializer);
+            let api_responder = <String>::sse_decode(&mut deserializer);
+            let api_accepted = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::respond_friend_request(
+                        api_request_id,
+                        api_responder,
+                        api_accepted,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__revise_share_manifest_for_deletion_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2646,6 +2685,39 @@ fn wire__crate__api__send_device_binding_intro_impl(
             move |context| {
                 transform_result_sse::<_, String>((move || {
                     let output_ok = crate::api::send_device_binding_intro(api_peer_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__send_friend_request_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "send_friend_request",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_peer_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::send_friend_request(api_peer_id)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -4749,6 +4821,8 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
         let mut var_latency = <Option<String>>::sse_decode(deserializer);
         let mut var_nickname = <Option<String>>::sse_decode(deserializer);
         let mut var_msgId = <Option<String>>::sse_decode(deserializer);
+        let mut var_requestId = <Option<String>>::sse_decode(deserializer);
+        let mut var_userId = <Option<String>>::sse_decode(deserializer);
         let mut var_replyTo = <Option<crate::reply::ReplyRef>>::sse_decode(deserializer);
         let mut var_attachment =
             <Option<crate::mobile_node::MobileAttachment>>::sse_decode(deserializer);
@@ -4769,6 +4843,8 @@ impl SseDecode for crate::mobile_node::SwarmEventJson {
             latency: var_latency,
             nickname: var_nickname,
             msg_id: var_msgId,
+            request_id: var_requestId,
+            user_id: var_userId,
             reply_to: var_replyTo,
             attachment: var_attachment,
             encrypted: var_encrypted,
@@ -4890,45 +4966,47 @@ fn pde_ffi_dispatcher_primary_impl(
         65 => wire__crate__api__remove_share_grant_impl(port, ptr, rust_vec_len, data_len),
         67 => wire__crate__api__request_peer_shares_impl(port, ptr, rust_vec_len, data_len),
         68 => wire__crate__api__request_share_manifest_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__crate__api__revise_share_manifest_for_deletion_impl(
+        69 => wire__crate__api__respond_friend_request_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__crate__api__revise_share_manifest_for_deletion_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        70 => wire__crate__api__save_incoming_message_impl(port, ptr, rust_vec_len, data_len),
-        71 => wire__crate__api__save_outgoing_broadcast_impl(port, ptr, rust_vec_len, data_len),
-        72 => wire__crate__api__save_outgoing_dm_impl(port, ptr, rust_vec_len, data_len),
-        73 => wire__crate__api__save_outgoing_group_impl(port, ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__save_share_manifest_impl(port, ptr, rust_vec_len, data_len),
-        75 => wire__crate__api__send_call_media_impl(port, ptr, rust_vec_len, data_len),
-        76 => wire__crate__api__send_call_signal_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__send_device_binding_intro_impl(port, ptr, rust_vec_len, data_len),
-        78 => wire__crate__api__send_location_to_devices_impl(port, ptr, rust_vec_len, data_len),
-        79 => wire__crate__api__send_typing_impl(port, ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__set_call_media_mute_impl(port, ptr, rust_vec_len, data_len),
-        81 => wire__crate__api__set_contact_nickname_impl(port, ptr, rust_vec_len, data_len),
-        82 => wire__crate__api__set_lan_only_impl(port, ptr, rust_vec_len, data_len),
-        83 => wire__crate__api__set_location_defaults_impl(port, ptr, rust_vec_len, data_len),
-        84 => wire__crate__api__set_notification_settings_impl(port, ptr, rust_vec_len, data_len),
-        85 => wire__crate__api__set_peer_local_nickname_impl(port, ptr, rust_vec_len, data_len),
-        86 => wire__crate__api__set_public_dht_addresses_impl(port, ptr, rust_vec_len, data_len),
-        87 => wire__crate__api__set_public_dht_enabled_impl(port, ptr, rust_vec_len, data_len),
-        88 => wire__crate__api__set_self_nickname_impl(port, ptr, rust_vec_len, data_len),
-        89 => wire__crate__api__set_share_grant_impl(port, ptr, rust_vec_len, data_len),
-        90 => wire__crate__api__set_share_visibility_impl(port, ptr, rust_vec_len, data_len),
-        91 => wire__crate__api__set_theme_impl(port, ptr, rust_vec_len, data_len),
-        92 => wire__crate__api__snapshot_share_impl(port, ptr, rust_vec_len, data_len),
-        94 => wire__crate__api__start_call_impl(port, ptr, rust_vec_len, data_len),
-        95 => wire__crate__api__start_call_media_impl(port, ptr, rust_vec_len, data_len),
-        96 => wire__crate__api__start_node_impl(port, ptr, rust_vec_len, data_len),
-        97 => wire__crate__api__start_node_auto_impl(port, ptr, rust_vec_len, data_len),
-        98 => wire__crate__api__stop_call_media_impl(port, ptr, rust_vec_len, data_len),
-        99 => wire__crate__api__stop_node_impl(port, ptr, rust_vec_len, data_len),
-        100 => wire__crate__api__toggle_reaction_impl(port, ptr, rust_vec_len, data_len),
-        101 => wire__crate__api__unblock_peer_impl(port, ptr, rust_vec_len, data_len),
-        102 => wire__crate__api__validate_emoji_impl(port, ptr, rust_vec_len, data_len),
-        103 => wire__crate__api__validate_nickname_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__crate__api__save_incoming_message_impl(port, ptr, rust_vec_len, data_len),
+        72 => wire__crate__api__save_outgoing_broadcast_impl(port, ptr, rust_vec_len, data_len),
+        73 => wire__crate__api__save_outgoing_dm_impl(port, ptr, rust_vec_len, data_len),
+        74 => wire__crate__api__save_outgoing_group_impl(port, ptr, rust_vec_len, data_len),
+        75 => wire__crate__api__save_share_manifest_impl(port, ptr, rust_vec_len, data_len),
+        76 => wire__crate__api__send_call_media_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__send_call_signal_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__send_device_binding_intro_impl(port, ptr, rust_vec_len, data_len),
+        79 => wire__crate__api__send_friend_request_impl(port, ptr, rust_vec_len, data_len),
+        80 => wire__crate__api__send_location_to_devices_impl(port, ptr, rust_vec_len, data_len),
+        81 => wire__crate__api__send_typing_impl(port, ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__set_call_media_mute_impl(port, ptr, rust_vec_len, data_len),
+        83 => wire__crate__api__set_contact_nickname_impl(port, ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__set_lan_only_impl(port, ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__set_location_defaults_impl(port, ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__set_notification_settings_impl(port, ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__set_peer_local_nickname_impl(port, ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__set_public_dht_addresses_impl(port, ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__set_public_dht_enabled_impl(port, ptr, rust_vec_len, data_len),
+        90 => wire__crate__api__set_self_nickname_impl(port, ptr, rust_vec_len, data_len),
+        91 => wire__crate__api__set_share_grant_impl(port, ptr, rust_vec_len, data_len),
+        92 => wire__crate__api__set_share_visibility_impl(port, ptr, rust_vec_len, data_len),
+        93 => wire__crate__api__set_theme_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__snapshot_share_impl(port, ptr, rust_vec_len, data_len),
+        96 => wire__crate__api__start_call_impl(port, ptr, rust_vec_len, data_len),
+        97 => wire__crate__api__start_call_media_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__start_node_impl(port, ptr, rust_vec_len, data_len),
+        99 => wire__crate__api__start_node_auto_impl(port, ptr, rust_vec_len, data_len),
+        100 => wire__crate__api__stop_call_media_impl(port, ptr, rust_vec_len, data_len),
+        101 => wire__crate__api__stop_node_impl(port, ptr, rust_vec_len, data_len),
+        102 => wire__crate__api__toggle_reaction_impl(port, ptr, rust_vec_len, data_len),
+        103 => wire__crate__api__unblock_peer_impl(port, ptr, rust_vec_len, data_len),
+        104 => wire__crate__api__validate_emoji_impl(port, ptr, rust_vec_len, data_len),
+        105 => wire__crate__api__validate_nickname_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4944,7 +5022,7 @@ fn pde_ffi_dispatcher_sync_impl(
         17 => wire__crate__mobile_api__format_time_hhmm_impl(ptr, rust_vec_len, data_len),
         38 => wire__crate__mobile_api__is_at_bottom_impl(ptr, rust_vec_len, data_len),
         66 => wire__crate__mobile_api__reply_draft_impl(ptr, rust_vec_len, data_len),
-        93 => wire__crate__mobile_api__sort_contacts_impl(ptr, rust_vec_len, data_len),
+        95 => wire__crate__mobile_api__sort_contacts_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -5846,6 +5924,8 @@ impl flutter_rust_bridge::IntoDart for crate::mobile_node::SwarmEventJson {
             self.latency.into_into_dart().into_dart(),
             self.nickname.into_into_dart().into_dart(),
             self.msg_id.into_into_dart().into_dart(),
+            self.request_id.into_into_dart().into_dart(),
+            self.user_id.into_into_dart().into_dart(),
             self.reply_to.into_into_dart().into_dart(),
             self.attachment.into_into_dart().into_dart(),
             self.encrypted.into_into_dart().into_dart(),
@@ -6712,6 +6792,8 @@ impl SseEncode for crate::mobile_node::SwarmEventJson {
         <Option<String>>::sse_encode(self.latency, serializer);
         <Option<String>>::sse_encode(self.nickname, serializer);
         <Option<String>>::sse_encode(self.msg_id, serializer);
+        <Option<String>>::sse_encode(self.request_id, serializer);
+        <Option<String>>::sse_encode(self.user_id, serializer);
         <Option<crate::reply::ReplyRef>>::sse_encode(self.reply_to, serializer);
         <Option<crate::mobile_node::MobileAttachment>>::sse_encode(self.attachment, serializer);
         <bool>::sse_encode(self.encrypted, serializer);

@@ -15,9 +15,9 @@ use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::io::{Stdout, Write};
 use tokio::sync::mpsc;
 
-/// The popup to render, highest precedence first: device-binding intro, group
-/// leave, message deletion, share deletion, live call overlay, then ad-hoc
-/// `state.popup` text.
+/// The popup to render, highest precedence first: device-binding intro, friend
+/// request, group leave, message deletion, share deletion, live call overlay,
+/// then ad-hoc `state.popup` text.
 fn render_popup_text(state: &AppState) -> Option<String> {
     state
         .device_binding_prompt
@@ -29,6 +29,20 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                 p2p_app::fmt::peer_id_suffix(&p.peer_id),
                 p.device_pubkey.len()
             )
+        })
+        .or_else(|| {
+            state.friend_request_prompt.as_ref().map(|p| {
+                let label = p
+                    .display_label
+                    .as_deref()
+                    .unwrap_or_else(|| p.peer_id.as_str());
+                format!(
+                    "Friend request from {label} ({})\n\
+                     \nAccept with 'a' \u{b7} decline with 'd' or Esc. \
+                     Nothing is added to Contacts until you accept.",
+                    p2p_app::fmt::peer_id_suffix(&p.peer_id)
+                )
+            })
         })
         .or_else(|| {
             state.group_leave_prompt.as_ref().map(|p| {

@@ -352,6 +352,15 @@ pub struct DeviceBindingParams {
     pub device_pubkey: Vec<u8>,
 }
 
+/// Answer a signed friend request; `responder` must match the event's peer id.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FriendRequestDecisionParams {
+    pub request_id: String,
+    pub responder: String,
+    pub accepted: bool,
+}
+
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CallSignalParams {

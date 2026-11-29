@@ -462,6 +462,33 @@ class FakeNodeApi implements NodeApi {
     await lookupPeerOverride?.call(peerId);
   }
 
+  /// Overrides the signed friend-request submission.
+  Future<void> Function(String peerId)? sendFriendRequestOverride;
+
+  @override
+  Future<void> sendFriendRequest({required String peerId}) async {
+    _record('sendFriendRequest', peerId);
+    await sendFriendRequestOverride?.call(peerId);
+  }
+
+  /// Overrides the accept/decline submission; the recorded value is
+  /// `"accepted:<requestId>"` or `"declined:<requestId>"`.
+  Future<void> Function(String requestId, bool accepted)?
+  respondFriendRequestOverride;
+
+  @override
+  Future<void> respondFriendRequest({
+    required String requestId,
+    required String responder,
+    required bool accepted,
+  }) async {
+    _record(
+      'respondFriendRequest',
+      '${accepted ? 'accepted' : 'declined'}:$requestId',
+    );
+    await respondFriendRequestOverride?.call(requestId, accepted);
+  }
+
   // --- persisted network configuration ---
 
   /// Persisted network peers returned by [listNetworkPeers]; [addNetworkPeer]

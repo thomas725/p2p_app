@@ -269,7 +269,12 @@ fn apply_peer_connected_state(state: &mut AppState, peer_id: &str) {
 ///
 /// This install's own device is never a row: its `peers` record exists only for
 /// the device-binding foreign key.
-fn add_peer_to_state_list(state: &mut AppState, peer_id: &str, first_seen: &str, last_seen: &str) {
+pub(super) fn add_peer_to_state_list(
+    state: &mut AppState,
+    peer_id: &str,
+    first_seen: &str,
+    last_seen: &str,
+) {
     if peer_id == state.local_peer_id {
         return;
     }
@@ -512,6 +517,24 @@ async fn process_swarm_event(
             addresses,
             error,
         } => handle_peer_lookup_result(state, &peer_id, &addresses, error.as_deref()).await,
+        SwarmEvent::FriendRequestIncoming {
+            request_id,
+            peer_id,
+            display_label,
+            user_id: _,
+            notice: _,
+        } => {
+            handle_friend_request_incoming(state, request_id, peer_id, display_label).await;
+        }
+        SwarmEvent::FriendRequestResolved {
+            request_id: _,
+            peer_id,
+            display_label: _,
+            accepted,
+            notice,
+        } => {
+            handle_friend_request_resolved(state, &peer_id, accepted, notice).await;
+        }
         SwarmEvent::FileReceived { .. } => log_file_received_event(swarm_event),
         SwarmEvent::ShareOffered { .. }
         | SwarmEvent::ShareUpdated { .. }
@@ -535,8 +558,47 @@ async fn handle_peer_lookup_result(
         && let Some(query) = pending
     {
         s.begin_peer_lookup(&query);
+    } else if error.is_none() && !addresses.is_empty() {
+        s.set_last_peer_lookup(peer_id.to_string());
     }
     s.popup = Some(notice);
+}
+
+/// Surface a verified invite as an explicit single-slot prompt. The swarm
+/// handler already checked the signature and stored the invite; no contact row
+/// exists until the user answers.
+async fn handle_friend_request_incoming(
+    state: &SharedState,
+    request_id: String,
+    peer_id: String,
+    display_label: Option<String>,
+) {
+    let mut s = state.lock().await;
+    if s.friend_request_prompt.is_none() && s.device_binding_prompt.is_none() {
+        s.begin_friend_request(request_id, peer_id, display_label);
+    } else {
+        p2plog_debug("Friend request dropped: another prompt is active".to_string());
+    }
+}
+
+/// Show the Rust-built decision notice; an accept already persisted the contact
+/// in the swarm handler, so the roster can be rebuilt from the canonical store.
+async fn handle_friend_request_resolved(
+    state: &SharedState,
+    peer_id: &str,
+    accepted: bool,
+    notice: String,
+) {
+    let mut s = state.lock().await;
+    s.popup = Some(notice);
+    if accepted {
+        s.refresh_my_user();
+        if !s.peers.iter().any(|p| p.peer_id == peer_id) {
+            let now = p2p_app::now_timestamp();
+            add_peer_to_state_list(&mut s, peer_id, &now, &now);
+        }
+        s.resort_peers();
+    }
 }
 
 fn log_file_received_event(ev: SwarmEvent) {

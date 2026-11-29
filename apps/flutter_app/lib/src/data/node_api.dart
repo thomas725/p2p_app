@@ -191,6 +191,18 @@ abstract class NodeApi {
   /// as a `peer_lookup_result` event; no contact is persisted here.
   Future<void> lookupPeer({required String peerId});
 
+  /// Send a signed friend request to a peer found by ID/dial. No contact is
+  /// persisted until the remote explicitly accepts.
+  Future<void> sendFriendRequest({required String peerId});
+
+  /// Accept or decline a verified incoming friend request. `responder` must be
+  /// this install's peer id from the event.
+  Future<void> respondFriendRequest({
+    required String requestId,
+    required String responder,
+    required bool accepted,
+  });
+
   // --- Persisted network configuration (bootstrap + relay multiaddrs) ---
 
   /// Every persisted network peer, oldest first. The node reads this list once

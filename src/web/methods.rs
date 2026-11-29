@@ -18,17 +18,17 @@ use serde_json::Value;
 use super::params::{
     AcceptShareOfferParams, BuildLocationMessageParams, CallMediaMuteParams, CallSignalParams,
     ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams, EditMessageParams,
-    EmojiParams, FormatTimeParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    IsLocationMessageParams, LanOnlyParams, LimitParams, LoadLocationTrackParams,
-    LocationGpxParams, LocationQueryDueParams, LocationSendDueParams, LocationSessionParams,
-    LocationTrackUrlParams, MsgIdParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
-    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PublicDhtAddressesParams,
-    PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams, ReplyDraftParams,
-    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
-    SendDmParams, SendGroupParams, SendLocationParams, SendParams, ShareGrantParams, ShareIdParams,
-    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
-    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
-    WebReviseShareManifestForDeletionParams, parse,
+    EmojiParams, FormatTimeParams, FriendRequestDecisionParams, GroupIdParams, GroupLimitParams,
+    IdParams, IsAtBottomParams, IsLocationMessageParams, LanOnlyParams, LimitParams,
+    LoadLocationTrackParams, LocationGpxParams, LocationQueryDueParams, LocationSendDueParams,
+    LocationSessionParams, LocationTrackUrlParams, MsgIdParams, NameParams, NetworkPeerParams,
+    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams,
+    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
+    SendCallMediaParams, SendDmParams, SendGroupParams, SendLocationParams, SendParams,
+    ShareGrantParams, ShareIdParams, ShareVisibilityParams, SnapshotShareParams,
+    SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams,
+    UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
 /// Run one method. `params` is the frame's `params` payload (`Null` when
@@ -76,7 +76,9 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "getMyUserId"
         | "sendDeviceBindingIntro"
         | "acceptDeviceBinding"
-        | "getUserDevices") => identity(m, params),
+        | "getUserDevices"
+        | "sendFriendRequest"
+        | "respondFriendRequest") => identity(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "startCall"
@@ -499,6 +501,18 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
         "getUserDevices" => {
             let p: UserIdParams = parse(params)?;
             json(api::get_user_devices(p.user_id))
+        }
+        "sendFriendRequest" => {
+            let p: PeerIdParams = parse(params)?;
+            json(api::send_friend_request(p.peer_id))
+        }
+        "respondFriendRequest" => {
+            let p: FriendRequestDecisionParams = parse(params)?;
+            json(api::respond_friend_request(
+                p.request_id,
+                p.responder,
+                p.accepted,
+            ))
         }
         other => Err(format!("method not routed to identity: {other}")),
     }
