@@ -2728,6 +2728,72 @@ void main() {
     expect(find.text('once'), findsOneWidget);
   });
 
+  testWidgets('a live broadcast survives a history load started before it', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    final fake = FakeNodeApi(isRemoteTransport: true);
+    fake.mobilePeerStatus = const MobilePeerStatus(
+      databaseUrl: ':memory:',
+      localPeerId: 'me',
+    );
+    fake.loadBroadcastMessagesGate = gate.future;
+    fake.loadBroadcastMessagesOverride = (_) => [
+      broadcastMessage(
+        id: 1,
+        content: 'history row',
+        peerId: 'peer-history',
+        msgId: 'bc-history',
+      ),
+    ];
+    fake.saveIncomingMessageOverride =
+        (
+          content,
+          peerId,
+          isDirect,
+          nickname,
+          latency,
+          msgId,
+          replyTo,
+          encrypted,
+          attachment,
+        ) => chatMessage(
+          id: 2,
+          content: content,
+          peerId: peerId,
+          msgId: msgId,
+          senderNickname: nickname,
+          encrypted: encrypted,
+        );
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('live row'), findsNothing);
+
+    // The snapshot is still in flight. A live event is persisted and appended
+    // before it resolves, so the older DB result must not wipe that row.
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'broadcast',
+        peerId: 'peer-live',
+        content: 'live row',
+        msgId: 'bc-live',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.text('live row'), findsOneWidget);
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.text('history row'), findsOneWidget);
+    expect(find.text('live row'), findsOneWidget);
+  });
+
   testWidgets('text typed during a broadcast save survives completion', (
     tester,
   ) async {

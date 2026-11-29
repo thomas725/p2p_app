@@ -108,6 +108,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<ChatMessage> _messages = [];
 
+  /// Invalidates history loads that started before a newer one. Combined with
+  /// the id merge below, a late DB snapshot can neither drop a live row nor
+  /// overwrite a fresher snapshot.
+  int _historyGeneration = 0;
+
   /// One broadcast save at a time, shared by the text composer and the file
   /// picker. Set before the first `await` so a double tap cannot queue a second
   /// send; the composer stays editable while this is true.
@@ -526,12 +531,22 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _loadHistory() async {
+    final generation = ++_historyGeneration;
     try {
       final messages = await nodeApi.loadBroadcastMessages(limit: 200);
+      if (!mounted || generation != _historyGeneration) return;
       setState(() {
+        // A live broadcast can append while this fetch is in flight, and a
+        // newer load can supersede it entirely. Keep rows the snapshot does not
+        // know about instead of clearing them with an older DB snapshot.
+        final historyIds = messages.map((m) => m.id).toSet();
+        final live = _messages
+            .where((m) => !historyIds.contains(m.id))
+            .toList();
         _messages
           ..clear()
-          ..addAll(messages);
+          ..addAll(messages)
+          ..addAll(live);
       });
     } catch (_) {}
   }

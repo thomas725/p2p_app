@@ -216,10 +216,16 @@ class FakeNodeApi implements NodeApi {
   @override
   Future<List<ChatMessage>> loadBroadcastMessages({required int limit}) async {
     _record('loadBroadcastMessages', limit);
+    final gate = loadBroadcastMessagesGate;
+    if (gate != null) await gate;
     // Every DM screen loads this feed for its broadcast-context pane, so an
     // empty default is the sensible baseline; tests that need rows override it.
     return loadBroadcastMessagesOverride?.call(limit) ?? const [];
   }
+
+  /// Optional gate held before [loadBroadcastMessages] returns its rows, so a
+  /// test can append a live message while the DB snapshot is still in flight.
+  Future<void>? loadBroadcastMessagesGate;
 
   /// Returned by [loadBroadcastMessages] when set; otherwise it yields [].
   List<ChatMessage> Function(int limit)? loadBroadcastMessagesOverride;
