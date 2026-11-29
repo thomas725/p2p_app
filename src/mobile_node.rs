@@ -1096,9 +1096,9 @@ pub fn send_friend_request(peer_id: String) -> Result<(), String> {
     crate::friend_request::queue_invite(&peer_id, &tx)
 }
 
-/// Answer a signed incoming friend request. `responder` must be this install's
-/// peer id, as supplied by the event, so a stale/foreign id cannot decide for a
-/// different invite.
+/// Answer a signed incoming friend request. `responder` must be the inviter's
+/// peer id, as supplied by the event: Rust matches it against the stored invite
+/// sender before signing, so a stale/foreign id cannot decide another invite.
 ///
 /// # Errors
 /// Returns an error if the request is unknown or the decision cannot be queued.

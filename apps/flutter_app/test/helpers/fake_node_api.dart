@@ -472,8 +472,8 @@ class FakeNodeApi implements NodeApi {
   }
 
   /// Overrides the accept/decline submission; the recorded value is
-  /// `"accepted:<requestId>"` or `"declined:<requestId>"`.
-  Future<void> Function(String requestId, bool accepted)?
+  /// `"<accepted>:<requestId>@<responder>"`.
+  Future<void> Function(String requestId, String responder, bool accepted)?
   respondFriendRequestOverride;
 
   @override
@@ -484,9 +484,9 @@ class FakeNodeApi implements NodeApi {
   }) async {
     _record(
       'respondFriendRequest',
-      '${accepted ? 'accepted' : 'declined'}:$requestId',
+      '${accepted ? 'accepted' : 'declined'}:$requestId@$responder',
     );
-    await respondFriendRequestOverride?.call(requestId, accepted);
+    await respondFriendRequestOverride?.call(requestId, responder, accepted);
   }
 
   // --- persisted network configuration ---

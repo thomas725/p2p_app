@@ -83,14 +83,24 @@ Future<void> promptDeviceBinding(
 /// invite was already signature-checked and stored by Rust; declining writes no
 /// contact and accepting is the only path that may persist one.
 ///
+/// [responder] is the inviter's install peer id from the incoming event: Rust
+/// matches it against the stored invite's sender before signing the decision.
+/// It is deliberately not this install's own peer id.
+///
 /// Test-only seam: [respond] replaces the FFI-backed `respondFriendRequest`
 /// call so widget tests can exercise the dialog without a loaded Rust library.
 @visibleForTesting
 Future<bool?> promptFriendRequest(
   BuildContext context, {
   required String requestId,
+  required String responder,
   required String notice,
-  required Future<void> Function(String requestId, bool accepted) respond,
+  required Future<void> Function(
+    String requestId,
+    String responder,
+    bool accepted,
+  )
+  respond,
 }) async {
   final accepted = await showDialog<bool>(
     context: context,
@@ -113,7 +123,7 @@ Future<bool?> promptFriendRequest(
     ),
   );
   if (accepted != null) {
-    await respond(requestId, accepted);
+    await respond(requestId, responder, accepted);
   }
   return accepted;
 }
@@ -813,21 +823,15 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  /// Send the local decision for a verified friend request. The responder id is
-  /// this install's peer id so a stale/foreign event cannot decide another
-  /// invite; Rust re-checks it before queueing the signed response.
-  Future<void> _respondFriendRequest(String requestId, bool accepted) async {
-    final responder = _status?.localPeerId;
-    if (responder == null) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Node is not ready to answer friend requests'),
-          ),
-        );
-      }
-      return;
-    }
+  /// Send the local decision for a verified friend request. [responder] is the
+  /// inviter's peer id carried by the incoming event: Rust checks it against the
+  /// stored invite before signing, so a stale/foreign id cannot decide another
+  /// invite. This install's own peer id would never match that stored sender.
+  Future<void> _respondFriendRequest(
+    String requestId,
+    String responder,
+    bool accepted,
+  ) async {
     try {
       await nodeApi.respondFriendRequest(
         requestId: requestId,
@@ -968,6 +972,7 @@ class _HomeScreenState extends State<HomeScreen> {
             promptFriendRequest(
               context,
               requestId: event.requestId!,
+              responder: event.peerId!,
               notice:
                   event.notice ?? event.content ?? 'Friend request received',
               respond: _respondFriendRequest,

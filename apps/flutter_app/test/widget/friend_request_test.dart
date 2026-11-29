@@ -7,7 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' show MobilePeerStatus;
-import 'package:p2p_app_flutter/src/screens/home.dart' show promptFriendRequest;
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show SwarmEventJson;
+import 'package:p2p_app_flutter/src/screens/home.dart'
+    show HomeScreen, promptFriendRequest;
 import 'package:p2p_app_flutter/src/screens/settings.dart';
 
 import '../helpers/fake_node_api.dart';
@@ -137,7 +139,7 @@ void main() {
   testWidgets('friend-request dialog forwards an explicit accept', (
     tester,
   ) async {
-    final decisions = <({String requestId, bool accepted})>[];
+    final decisions = <({String requestId, String responder, bool accepted})>[];
     final context = await _pumpDialogHost(tester);
     const notice =
         'Friend request from Alice (eer) — claimed account 12D3KooWaccount (unverified)\n\n'
@@ -145,9 +147,14 @@ void main() {
     final future = promptFriendRequest(
       context,
       requestId: 'req-1',
+      responder: '12D3KooWAlice',
       notice: notice,
-      respond: (id, accepted) async {
-        decisions.add((requestId: id, accepted: accepted));
+      respond: (id, responder, accepted) async {
+        decisions.add((
+          requestId: id,
+          responder: responder,
+          accepted: accepted,
+        ));
       },
     );
     await tester.pumpAndSettle();
@@ -161,20 +168,27 @@ void main() {
     await tester.pumpAndSettle();
     await future;
 
-    expect(decisions, [(requestId: 'req-1', accepted: true)]);
+    expect(decisions, [
+      (requestId: 'req-1', responder: '12D3KooWAlice', accepted: true),
+    ]);
   });
 
   testWidgets('friend-request dialog can decline without adding a contact', (
     tester,
   ) async {
-    final decisions = <({String requestId, bool accepted})>[];
+    final decisions = <({String requestId, String responder, bool accepted})>[];
     final context = await _pumpDialogHost(tester);
     final future = promptFriendRequest(
       context,
       requestId: 'req-2',
+      responder: '12D3KooWBob',
       notice: 'Signed request from Alice\n\nAdd Alice to your contacts?',
-      respond: (id, accepted) async {
-        decisions.add((requestId: id, accepted: accepted));
+      respond: (id, responder, accepted) async {
+        decisions.add((
+          requestId: id,
+          responder: responder,
+          accepted: accepted,
+        ));
       },
     );
     await tester.pumpAndSettle();
@@ -183,6 +197,57 @@ void main() {
     await tester.pumpAndSettle();
     await future;
 
-    expect(decisions, [(requestId: 'req-2', accepted: false)]);
+    expect(decisions, [
+      (requestId: 'req-2', responder: '12D3KooWBob', accepted: false),
+    ]);
+  });
+
+  testWidgets('incoming friend-request event answers with the inviter peer id', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: '12D3KooWLocalInstallShouldNotBeResponder',
+      )
+      ..networkSizeLabelOverride = (_) async => 'Small';
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'friend_request_incoming',
+        peerId: '12D3KooWInviterPeer',
+        requestId: 'req-incoming',
+        notice: 'Friend request from Inviter\n\nAdd Inviter to your contacts?',
+        encrypted: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('friend-request-dialog')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('friend-request-accept')));
+    await tester.pumpAndSettle();
+
+    expect(
+      fake.calls.any(
+        (call) =>
+            call.method == 'respondFriendRequest' &&
+            call.argument == 'accepted:req-incoming@12D3KooWInviterPeer',
+      ),
+      isTrue,
+      reason:
+          'Rust matches the responder against the invite sender, not the local install',
+    );
   });
 }

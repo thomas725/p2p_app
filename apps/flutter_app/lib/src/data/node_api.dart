@@ -195,8 +195,9 @@ abstract class NodeApi {
   /// persisted until the remote explicitly accepts.
   Future<void> sendFriendRequest({required String peerId});
 
-  /// Accept or decline a verified incoming friend request. `responder` must be
-  /// this install's peer id from the event.
+  /// Accept or decline a verified incoming friend request. [responder] is the
+  /// inviter's install peer id from the incoming event; Rust matches it against
+  /// the stored invite sender before signing the decision.
   Future<void> respondFriendRequest({
     required String requestId,
     required String responder,

@@ -511,7 +511,8 @@ pub enum SwarmCommand {
     RespondFriendRequest {
         /// Id of the stored invite this decision answers
         request_id: String,
-        /// Peer whose invite is being answered (the local install's responder)
+        /// Inviter peer id carried by the incoming event; Rust matches it against
+        /// the stored invite sender before signing the decision
         responder: String,
         /// Whether the local user accepted (Rust persists on `true` only)
         accepted: bool,
