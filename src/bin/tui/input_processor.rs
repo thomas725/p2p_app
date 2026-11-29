@@ -1630,6 +1630,14 @@ async fn handle_info_tab_control_chord(
     }
     match key_event.code {
         crossterm::event::KeyCode::Char('d' | 'D') => {
+            // A query already in flight owns this chord. Reopening the prompt
+            // would clear `pending_peer_lookup` (see `begin_peer_lookup`) and
+            // strand the first result, defeating the one-at-a-time guard at
+            // submission. `Ctrl+F` stays available: it targets the last
+            // successful lookup, not the query currently running.
+            if s.pending_peer_lookup.is_some() {
+                return true;
+            }
             s.begin_peer_lookup("");
             p2plog_debug("Started public peer ID lookup".to_string());
             true

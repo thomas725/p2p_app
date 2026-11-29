@@ -977,6 +977,116 @@ async fn test_process_swarm_event_peer_disconnected_decrements() {
     );
 }
 
+#[tokio::test]
+async fn test_peer_lookup_failure_reopens_prompt_with_submitted_id() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.arm_peer_lookup("12D3KooWsubmitted".to_string());
+    }
+
+    process_swarm_event(
+        SwarmEvent::PeerLookupResult {
+            peer_id: "12D3KooWsubmitted".to_string(),
+            addresses: Vec::new(),
+            error: Some("timed out".to_string()),
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(s.is_looking_up_peer());
+    assert_eq!(s.chat_input.lines().join("\n"), "12D3KooWsubmitted");
+    assert!(s.pending_peer_lookup.is_none());
+    assert_eq!(
+        s.popup.as_deref(),
+        Some("Peer lookup failed for 12D3KooWsubmitted: timed out")
+    );
+}
+
+#[tokio::test]
+async fn test_peer_lookup_success_closes_prompt_with_canonical_notice() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.arm_peer_lookup("12D3KooWpeer".to_string());
+    }
+    let address = "/ip4/1.2.3.4/tcp/4001/p2p/12D3KooWpeer".to_string();
+
+    process_swarm_event(
+        SwarmEvent::PeerLookupResult {
+            peer_id: "12D3KooWpeer".to_string(),
+            addresses: vec![address.clone()],
+            error: None,
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(!s.is_looking_up_peer());
+    assert!(s.pending_peer_lookup.is_none());
+    let expected = format!("Found 12D3KooWpeer at 1 address(es); dialing {address}");
+    assert_eq!(s.popup.as_deref(), Some(expected.as_str()));
+}
+
+#[tokio::test]
+async fn test_stale_peer_lookup_result_does_not_reopen_prompt_or_clobber_popup() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.popup = Some("unrelated notice".to_string());
+    }
+
+    process_swarm_event(
+        SwarmEvent::PeerLookupResult {
+            peer_id: "12D3KooWlate".to_string(),
+            addresses: Vec::new(),
+            error: Some("timed out".to_string()),
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(!s.is_looking_up_peer());
+    assert!(s.pending_peer_lookup.is_none());
+    assert_eq!(s.popup.as_deref(), Some("unrelated notice"));
+}
+
+#[tokio::test]
+async fn test_foreign_peer_lookup_result_leaves_pending_query_armed() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.arm_peer_lookup("12D3KooWcurrent".to_string());
+    }
+
+    process_swarm_event(
+        SwarmEvent::PeerLookupResult {
+            peer_id: "12D3KooWother".to_string(),
+            addresses: Vec::new(),
+            error: Some("timed out".to_string()),
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(!s.is_looking_up_peer());
+    assert_eq!(s.pending_peer_lookup.as_deref(), Some("12D3KooWcurrent"));
+    assert!(s.popup.is_none());
+}
+
 #[test]
 fn test_process_swarm_event_share_peer_selection_clamps() {
     let _guard = p2p_app::db::shared_db_test_lock()

@@ -138,6 +138,11 @@ Flutter Settings has a "Find a peer by ID" field. Both go through the shared
 FRB/web `lookupPeer` binding. The canonical dial path still owns blocklist
 checks on the actual connection.
 
+A TUI query owns the prompt until its result arrives: `Ctrl+D` is a no-op while
+one is in flight, and only the result matching the armed ID may close the prompt
+or write the popup. Late or cancelled results are ignored, so a stale lookup
+cannot overwrite an unrelated notice.
+
 ## Friend request and consent (phase 3 — shipped)
 
 Discovery is not consent. The `/p2p-chat/friend-request/1.0.0` lane carries

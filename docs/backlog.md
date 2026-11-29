@@ -493,6 +493,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Public-ID lookup lifecycle hardened | 2026-11-29 | [`archive/2026-11-29_peer_lookup_lifecycle.md`](archive/2026-11-29_peer_lookup_lifecycle.md) |
 | Dependency features tightened; docs corrected | 2026-11-29 | [`archive/2026-11-29_dependency_feature_audit.md`](archive/2026-11-29_dependency_feature_audit.md) |
 | Home share refreshes keep the newest read | 2026-11-29 | [`archive/2026-11-29_share_refresh_sequence.md`](archive/2026-11-29_share_refresh_sequence.md) |
 | Broadcast history reloads keep live rows | 2026-11-29 | [`archive/2026-11-29_broadcast_history_reload.md`](archive/2026-11-29_broadcast_history_reload.md) |

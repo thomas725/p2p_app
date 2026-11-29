@@ -55,6 +55,19 @@ fn lookup_addresses_are_capped() {
 }
 
 #[test]
+fn lookup_result_matches_only_its_own_query() {
+    let target = peer();
+    let canonical = target.to_string();
+    assert!(result_matches_query(&canonical, &canonical));
+    assert!(result_matches_query("12D3KooWraw", "12D3KooWraw"));
+    assert!(!result_matches_query("first", "second"));
+    assert!(!result_matches_query(&canonical, &peer().to_string()));
+    // Unparseable IDs (the "invalid peer ID" failure) compare as plain text.
+    assert!(!result_matches_query("not a peer id", &canonical));
+    assert!(result_matches_query("not a peer id", "not a peer id"));
+}
+
+#[test]
 fn lookup_notice_distinguishes_success_and_failure() {
     let peer_id = "12D3KooWtest".to_string();
     assert_eq!(

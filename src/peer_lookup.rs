@@ -50,6 +50,22 @@ where
     addresses
 }
 
+/// True when a result belongs to the query that armed it.
+///
+/// A pasted ID may be echoed back in canonical form, so parse both sides when
+/// possible and compare the `PeerId`s; fall back to exact text for inputs that
+/// cannot be parsed (e.g. the "invalid peer ID" failure result).
+#[must_use]
+pub fn result_matches_query(query: &str, result_peer_id: &str) -> bool {
+    if query == result_peer_id {
+        return true;
+    }
+    match (query.parse::<PeerId>(), result_peer_id.parse::<PeerId>()) {
+        (Ok(submitted), Ok(result)) => submitted == result,
+        _ => false,
+    }
+}
+
 /// Human-readable result line shared by the TUI popup and Flutter snackbar.
 #[must_use]
 pub fn result_notice(peer_id: &str, addresses: &[String], error: Option<&str>) -> String {

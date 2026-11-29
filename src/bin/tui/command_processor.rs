@@ -584,17 +584,24 @@ async fn handle_peer_lookup_result(
     addresses: &[String],
     error: Option<&str>,
 ) {
-    let notice = p2p_app::peer_lookup::result_notice(peer_id, addresses, error);
     let mut s = state.lock().await;
-    let pending = s.pending_peer_lookup.take();
-    if error.is_some()
-        && let Some(query) = pending
-    {
+    // A result belongs to exactly one armed query. A cancelled or late result
+    // must not reopen an unrelated prompt or overwrite the active popup.
+    let Some(query) = s.pending_peer_lookup.clone() else {
+        return;
+    };
+    if !p2p_app::peer_lookup::result_matches_query(&query, peer_id) {
+        return;
+    }
+    s.pending_peer_lookup = None;
+    if error.is_some() {
         s.begin_peer_lookup(&query);
     } else if error.is_none() && !addresses.is_empty() {
         s.set_last_peer_lookup(peer_id.to_string());
     }
-    s.popup = Some(notice);
+    s.popup = Some(p2p_app::peer_lookup::result_notice(
+        peer_id, addresses, error,
+    ));
 }
 
 /// Surface a verified invite as an explicit single-slot prompt. The swarm

@@ -741,6 +741,34 @@ async fn test_ctrl_d_looks_up_a_peer_id_on_the_info_tab() {
 }
 
 #[tokio::test]
+async fn test_ctrl_d_while_lookup_is_pending_does_not_start_a_second_one() {
+    let mut initial = test_app_state();
+    initial.active_tab = (0..initial.dynamic_tabs.total_tab_count())
+        .find(|i| {
+            matches!(
+                initial.dynamic_tabs.tab_index_to_content(*i),
+                TabContent::Settings
+            )
+        })
+        .expect("Info tab exists");
+    let mut session = KeySession::new(initial);
+
+    session.press_ctrl_char('d').await;
+    session.type_text("12D3KooWfirst").await;
+    session.press_code(KeyCode::Enter).await;
+    assert_eq!(session.drain_commands().len(), 1);
+
+    // While the query runs the prompt is closed, so a second Ctrl+D reaches
+    // the chord handler. It must be consumed without arming another lookup.
+    session.press_ctrl_char('d').await;
+    let s = session.state.lock().await;
+    assert!(!s.is_looking_up_peer());
+    assert_eq!(s.pending_peer_lookup.as_deref(), Some("12D3KooWfirst"));
+    drop(s);
+    assert!(session.drain_commands().is_empty());
+}
+
+#[tokio::test]
 async fn test_esc_dismisses_popup() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
