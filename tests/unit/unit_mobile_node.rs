@@ -588,6 +588,52 @@ fn test_process_event_broadcast_with_nickname() {
 }
 
 #[test]
+#[serial(db)]
+fn test_process_event_persists_valid_and_ignores_invalid_received_nickname() {
+    let guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("tempdir");
+    let db_path = dir.path().join("mobile_nick.sqlite");
+    crate::reset_db_url();
+    crate::db::set_db_url(&db_path.to_string_lossy());
+    let _ = crate::init_database();
+    drop(guard);
+
+    let _ = process_event_for_mobile(&SwarmEvent::DirectMessage(MessageEvent {
+        content: "hi".into(),
+        peer_id: "peer-mobile-nick".into(),
+        latency: None,
+        nickname: Some("Alice".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+        encrypted: false,
+    }));
+    assert_eq!(
+        crate::get_peer_received_nickname("peer-mobile-nick").unwrap(),
+        Some("Alice".to_string())
+    );
+
+    let _ = process_event_for_mobile(&SwarmEvent::BroadcastMessage(MessageEvent {
+        content: "hi".into(),
+        peer_id: "peer-mobile-nick".into(),
+        latency: None,
+        nickname: Some("bad name!".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+        encrypted: false,
+    }));
+    assert_eq!(
+        crate::get_peer_received_nickname("peer-mobile-nick").unwrap(),
+        Some("Alice".to_string())
+    );
+
+    crate::reset_db_url();
+}
+
+#[test]
 fn test_process_event_logs_file_received() {
     // Unique markers avoid clashing with other tests writing to the shared
     // in-memory log buffer in parallel.
