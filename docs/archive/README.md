@@ -147,6 +147,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_gate_const_regression.md](2026-11-29_gate_const_regression.md) | Restored the non-const `seed_broadcast_unread` signature after a gate-cleanup regression | 2026-11-29 |
 | [2026-11-29_public_dht_account_proof.md](2026-11-29_public_dht_account_proof.md) | Public-DHT friend requests resolve account IDs with self-contained signed device proofs (phase 4) | 2026-11-29 |
 | [2026-11-29_rust_owned_friend_request_consent.md](2026-11-29_rust_owned_friend_request_consent.md) | One Rust notice carries the friend-request consent question; Flutter renders it verbatim | 2026-11-29 |
+| [2026-11-29_nickname_only_group_message_guard.md](2026-11-29_nickname_only_group_message_guard.md) | Nickname-only group messages are treated as name updates, not persisted chat rows | 2026-11-29 |
 | [2026-11-29_verified_friend_request_notice.md](2026-11-29_verified_friend_request_notice.md) | A verified account proof is labelled verified in Rust's canonical friend-request notice | 2026-11-29 |
 | [2026-11-29_tui_share_add_file.md](2026-11-29_tui_share_add_file.md) | Original bound-folder single-file TUI add; superseded by the arbitrary-path multi-file helper below | 2026-11-29 |
 | [2026-11-29_tui_share_add_files.md](2026-11-29_tui_share_add_files.md) | TUI Shares adds explicit local files through a shared captured-target prompt and the canonical Rust helper | 2026-11-29 |

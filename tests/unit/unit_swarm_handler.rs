@@ -514,3 +514,51 @@ fn test_bootstrap_addrs_honor_persisted_public_dht_choice_and_lan_only() {
         );
     });
 }
+
+#[test]
+fn test_is_nickname_only_group_msg_detects_name_update() {
+    let msg = crate::GroupMessage {
+        group_id: "g1".into(),
+        content: String::new(),
+        sent_at: None,
+        nickname: Some("Alice".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+    };
+    assert!(is_nickname_only_group_msg(&msg));
+}
+
+#[test]
+fn test_is_nickname_only_group_msg_rejects_real_messages() {
+    let base = crate::GroupMessage {
+        group_id: "g1".into(),
+        content: String::new(),
+        sent_at: None,
+        nickname: Some("Alice".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+    };
+    assert!(!is_nickname_only_group_msg(&crate::GroupMessage {
+        content: "hello".into(),
+        ..base.clone()
+    }));
+    assert!(!is_nickname_only_group_msg(&crate::GroupMessage {
+        nickname: None,
+        ..base.clone()
+    }));
+    assert!(!is_nickname_only_group_msg(&crate::GroupMessage {
+        attachment: Some(crate::files::MessageAttachment {
+            file_id: "f".into(),
+            name: "n".into(),
+            size: 1,
+            mime: None,
+        }),
+        ..base.clone()
+    }));
+    assert!(!is_nickname_only_group_msg(&crate::GroupMessage {
+        reply_to: Some(crate::ReplyRef::new("r1".into(), "p1".into(), "hi",)),
+        ..base
+    }));
+}

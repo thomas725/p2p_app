@@ -298,9 +298,9 @@ pub fn poll_event() -> Result<Option<SwarmEventJson>, String> {
         };
 
         // Side effects already ran in the forwarder task.
-        // A nickname-only DM is the name-exchange side channel, not a
-        // message: skip it so it never reaches Dart.
-        if is_nickname_only_dm(&ev) {
+        // Nickname-only messages are name-exchange side channels, not chat
+        // messages: skip them so they never reach Dart/web.
+        if is_nickname_only_dm(&ev) || is_nickname_only_group(&ev) {
             continue;
         }
         return Ok(Some(event_to_json(ev)));
@@ -341,6 +341,20 @@ const fn is_nickname_only_dm(ev: &SwarmEvent) -> bool {
         ev,
         SwarmEvent::DirectMessage(m)
             if m.content.is_empty()
+                && m.nickname.is_some()
+                && m.attachment.is_none()
+                && m.reply_to.is_none()
+    )
+}
+
+/// True for `GroupMessage` events whose empty content carries only a nickname.
+/// These are name updates, not chat messages: persist no empty row and do not
+/// surface them to Flutter/web clients.
+fn is_nickname_only_group(ev: &SwarmEvent) -> bool {
+    matches!(
+        ev,
+        SwarmEvent::GroupMessage(m)
+            if m.content.trim().is_empty()
                 && m.nickname.is_some()
                 && m.attachment.is_none()
                 && m.reply_to.is_none()

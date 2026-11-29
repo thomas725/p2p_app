@@ -948,6 +948,13 @@ fn retry_transient<T, E>(mut attempts: usize, mut f: impl FnMut() -> Result<T, E
 /// Number of attempts for a transient receive-path DB write.
 const INCOMING_SAVE_ATTEMPTS: usize = 3;
 
+fn is_nickname_only_group_msg(group_msg: &crate::GroupMessage) -> bool {
+    group_msg.content.trim().is_empty()
+        && group_msg.nickname.is_some()
+        && group_msg.attachment.is_none()
+        && group_msg.reply_to.is_none()
+}
+
 async fn handle_group_message(
     message: gossipsub::Message,
     author: libp2p::PeerId,
@@ -972,6 +979,25 @@ async fn handle_group_message(
             // idempotent per (group_id, peer_id).
             if let Err(e) = crate::groups::record_group_member(group_id, &peer_id_str) {
                 p2plog_debug(format!("Failed to record group member: {e:?}"));
+            }
+            // A nickname-only group message is a name update, not chat content.
+            // Record it and notify frontends, but never persist an empty chat row.
+            if is_nickname_only_group_msg(&group_msg) {
+                if let Some(nick) = group_msg.nickname.as_deref() {
+                    let _ = crate::nickname::record_peer_received_name_change(&peer_id_str, nick);
+                }
+                let _ = event_tx
+                    .send(SwarmEvent::GroupMessage(crate::GroupMessageEvent {
+                        group_id: group_id.to_string(),
+                        content: String::new(),
+                        peer_id: peer_id_str,
+                        nickname: group_msg.nickname,
+                        msg_id: None,
+                        attachment: None,
+                        reply_to: None,
+                    }))
+                    .await;
+                return;
             }
             // The persisted row and the live event must expose the same id, so a
             // reply captured from a transient event stays replyable after a

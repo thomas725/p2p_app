@@ -486,6 +486,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Nickname-only group message guard | 2026-11-29 | [`archive/2026-11-29_nickname_only_group_message_guard.md`](archive/2026-11-29_nickname_only_group_message_guard.md) |
 | Verified friend-request proof notice | 2026-11-29 | [`archive/2026-11-29_verified_friend_request_notice.md`](archive/2026-11-29_verified_friend_request_notice.md) |
 | Duplicate legacy TUI test module removed | 2026-11-29 | [`archive/2026-11-29_duplicate_tui_test_module_removed.md`](archive/2026-11-29_duplicate_tui_test_module_removed.md) |
 | Android location-update cleanup fixed | 2026-11-29 | [`archive/2026-11-29_android_location_cleanup_fix.md`](archive/2026-11-29_android_location_cleanup_fix.md) |

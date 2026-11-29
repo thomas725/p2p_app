@@ -820,6 +820,65 @@ fn test_is_nickname_only_dm_ignores_empty_broadcasts() {
     assert!(!is_nickname_only_dm(&ev));
 }
 
+// ── is_nickname_only_group ─────────────────────────────────────────
+
+#[test]
+fn test_is_nickname_only_group_empty_content_with_nickname() {
+    let ev = SwarmEvent::GroupMessage(crate::GroupMessageEvent {
+        group_id: "g1".into(),
+        content: String::new(),
+        peer_id: "p1".into(),
+        nickname: Some("Alice".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+    });
+    assert!(is_nickname_only_group(&ev));
+}
+
+#[test]
+fn test_is_nickname_only_group_empty_without_nickname_is_regular() {
+    let ev = SwarmEvent::GroupMessage(crate::GroupMessageEvent {
+        group_id: "g1".into(),
+        content: String::new(),
+        peer_id: "p1".into(),
+        nickname: None,
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+    });
+    assert!(!is_nickname_only_group(&ev));
+}
+
+#[test]
+fn test_is_nickname_only_group_real_content_with_nickname_is_regular() {
+    let ev = SwarmEvent::GroupMessage(crate::GroupMessageEvent {
+        group_id: "g1".into(),
+        content: "hello".into(),
+        peer_id: "p1".into(),
+        nickname: Some("Alice".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+    });
+    assert!(!is_nickname_only_group(&ev));
+}
+
+#[test]
+fn test_is_nickname_only_group_ignores_dm() {
+    let ev = SwarmEvent::DirectMessage(MessageEvent {
+        content: String::new(),
+        peer_id: "p1".into(),
+        latency: None,
+        nickname: Some("Alice".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+        encrypted: false,
+    });
+    assert!(!is_nickname_only_group(&ev));
+}
+
 // ── SwarmEventJson / ChatMessage / MobilePeerRecord ────────────────
 
 #[test]
