@@ -1356,8 +1356,7 @@ impl AppState {
             if id.trim().is_empty() {
                 return None;
             }
-            let json = p2p_app::messages::attachment_json_for_msg_id(id)
-                .or_else(|| p2p_app::groups::attachment_json_for_msg_id(id))?;
+            let json = p2p_app::files::attachment_json_for_msg_id(id)?;
             let att = p2p_app::files::attachment_from_json(&json)?;
             p2p_app::files::file_path(&att.file_id)
         }

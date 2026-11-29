@@ -244,6 +244,36 @@ pub fn attachment_from_json(json: &str) -> Option<MessageAttachment> {
     serde_json::from_str(json).ok()
 }
 
+/// Stored attachment descriptor JSON for a wire message id.
+///
+/// Broadcast/DM rows are checked before group rows so a shared id resolves to
+/// the same descriptor the transcript rendered. Returns `None` for a missing
+/// row, a row with no attachment, or a database error — an attachment that
+/// cannot be resolved simply cannot be opened.
+#[must_use]
+pub fn attachment_json_for_msg_id(msg_id: &str) -> Option<String> {
+    use crate::generated::schema::{
+        group_messages as group_messages_table, messages as messages_table,
+    };
+    use diesel::{ExpressionMethods as _, QueryDsl as _, RunQueryDsl as _};
+
+    let conn = &mut crate::sqlite_connect().ok()?;
+    messages_table::table
+        .filter(messages_table::msg_id.eq(msg_id))
+        .select(messages_table::attachment_json)
+        .first::<Option<String>>(conn)
+        .ok()
+        .flatten()
+        .or_else(|| {
+            group_messages_table::table
+                .filter(group_messages_table::msg_id.eq(msg_id))
+                .select(group_messages_table::attachment_json)
+                .first::<Option<String>>(conn)
+                .ok()
+                .flatten()
+        })
+}
+
 /// Prepare a local file for sending: copy (and hash) its bytes into the store
 /// and record the `files` row. Returns the delivery descriptor the frontend
 /// attaches to the outgoing message.

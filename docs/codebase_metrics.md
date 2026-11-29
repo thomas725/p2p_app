@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        76 |
-| Total Rust Lines      |    44,584 |
-| Total Rust Chars      | 1,712,213 |
+| Total Rust Lines      |    44,580 |
+| Total Rust Chars      | 1,711,967 |
 | Avg Lines/Rust File   |       586 |
-| Avg Chars/Rust File   |    22,529 |
+| Avg Chars/Rust File   |    22,525 |
 | Total Dart Files      |        65 |
 | Total Dart Lines      |    28,183 |
 | Total Dart Chars      |   917,762 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 146 files, 73,827 lines, 2,669,555 characters
+**Grand Total:** 146 files, 73,823 lines, 2,669,309 characters
 
 ## Rust Source Files
 
@@ -38,15 +38,15 @@
 | src                     | dm_outbox.rs         |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs               |     4 | 16995 |   421 |        - |       - | Source file                                        |
 | src                     | file_transfer.rs     |     5 | 20140 |   507 |        - |       - | Source file                                        |
-| src                     | files.rs             |     6 | 30295 |   791 |        - |       - | Content-addressed attachment store                 |
+| src                     | files.rs             |     6 | 31465 |   821 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs               |     4 |  6807 |   205 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs     |     6 | 281522 |  6773 |        - |       - | flutter_rust_bridge codegen                        |
-| src                     | groups.rs            |     3 | 24841 |   664 |        - |       - | Group management & persistence                     |
+| src                     | groups.rs            |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs          |     4 | 30488 |   797 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs               |     1 |  7598 |   205 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs          |     5 | 29879 |   810 |        - |       - | Source file                                        |
 | src                     | logging.rs           |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
-| src                     | messages.rs          |     5 | 25758 |   649 |        - |       - | Message persistence & retrieval                    |
+| src                     | messages.rs          |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs        |     4 | 16992 |   449 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs       |     5 | 71388 |  1804 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | mod.rs               |     3 | 43867 |  1226 |        - |       - | FRB API surface                                    |
@@ -83,7 +83,7 @@
 | src/bin/tui             | message_handlers.rs  |     4 | 18202 |   544 |        - |       - | Message sending logic                              |
 | src/bin/tui             | scroll_handlers.rs   |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | share_actions.rs     |     5 | 29288 |   799 |        - |       - | Source file                                        |
-| src/bin/tui             | state.rs             |     8 | 111012 |  2614 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs             |     8 | 110932 |  2613 |        - |       - | Shared application state                           |
 | src/bin/tui/render_loop | layout.rs            |     5 |  4857 |   122 |        - |       - | UI layout component rendering                      |
 | src/bin/tui/render_loop | mod.rs               |     6 | 17860 |   445 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/generated           | columns.rs           |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
@@ -103,7 +103,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 12908 |   492 |        - |       - | Source file                                        |
 
-**Total:** 76 files, 44,584 lines, 1,712,213 characters
+**Total:** 76 files, 44,580 lines, 1,711,967 characters
 
 ## Rust Test Files
 
@@ -155,7 +155,7 @@
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
 | unit   | unit_e2e.rs                        |   339 | 12694 |     3 | Test file                             |
 | unit   | unit_file_transfer.rs              |   276 |  9628 |     4 | Test file                             |
-| unit   | unit_files.rs                      |   538 | 20323 |     4 | files module tests                    |
+| unit   | unit_files.rs                      |   603 | 22666 |     4 | files module tests                    |
 | unit   | unit_groups.rs                     |   649 | 23459 |     5 | Unit tests for groups module          |
 | unit   | unit_identity.rs                   |   747 | 29217 |     4 | identity module tests                 |
 | unit   | unit_lib.rs                        |   298 |  8790 |     3 | Unit tests for library re-exports/api |
@@ -182,7 +182,7 @@
 | unit   | unit_types.rs                      |   433 | 13136 |     3 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1294 | 44914 |     9 | Test file                             |
 
-**Total:** 72 test files, 40,590 lines, 1,381,121 characters
+**Total:** 72 test files, 40,655 lines, 1,383,464 characters
 
 ## Dart Source Files
 

@@ -44,8 +44,9 @@ the authority.
   `send_message(state, tx, text, attachment, tab_content)`; DB-reload chips via
   `render_stored_body` in `click_handlers.rs` and `state.rs`; `FileReceived` event
   already logged the landed path. Opening a received file is `Ctrl+O` in any chat
-  tab: `AppState::target_attachment_path` resolves `attachment_json` through
-  `messages::`/`groups::attachment_json_for_msg_id` and `files::file_path`, then
+  tab: `AppState::target_attachment_path` resolves `attachment_json` through the
+  canonical `files::attachment_json_for_msg_id` (broadcast/DM rows first, then
+  group rows) and `files::file_path`, then
   launches the OS default handler — the TUI equivalent of Flutter's tappable
   `_AttachmentChip`. It acts on the selected row (newest if none selected): with
   a message cursor armed only that row can open a file, while without one the

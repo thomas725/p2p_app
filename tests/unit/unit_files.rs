@@ -137,6 +137,71 @@ fn attachment_json_roundtrips() {
 }
 
 #[test]
+#[serial(db)]
+fn attachment_json_lookup_prefers_messages_then_groups() {
+    with_test_db(|| {
+        let message_att = MessageAttachment {
+            file_id: hash_bytes(b"message attachment"),
+            name: "broadcast.txt".to_string(),
+            size: 11,
+            mime: None,
+        };
+        let group_att = MessageAttachment {
+            file_id: hash_bytes(b"group attachment"),
+            name: "group.txt".to_string(),
+            size: 10,
+            mime: None,
+        };
+
+        // A shared wire id must resolve to the broadcast/DM row first, matching
+        // the transcript the TUI is displaying.
+        let msg_meta = crate::messages::MessageMeta {
+            msg_id: Some("shared-attachment".to_string()),
+            attachment: Some(message_att.clone()),
+            ..Default::default()
+        };
+        crate::messages::save_message_with_meta(
+            "see file",
+            None,
+            crate::CHAT_TOPIC,
+            false,
+            None,
+            msg_meta,
+        )
+        .expect("save broadcast message");
+
+        let group_meta = crate::groups::GroupMessageMeta {
+            msg_id: Some("shared-attachment".to_string()),
+            attachment: Some(group_att.clone()),
+            ..Default::default()
+        };
+        crate::groups::save_incoming_group_message("group-att", "peer-1", "group file", group_meta)
+            .expect("save group message");
+
+        let found = attachment_json_for_msg_id("shared-attachment").expect("stored json");
+        assert_eq!(attachment_from_json(&found), Some(message_att));
+
+        // A group-only id still falls through to the group messages table.
+        let group_only = crate::groups::GroupMessageMeta {
+            msg_id: Some("group-only-attachment".to_string()),
+            attachment: Some(group_att.clone()),
+            ..Default::default()
+        };
+        crate::groups::save_incoming_group_message(
+            "group-att",
+            "peer-1",
+            "group-only file",
+            group_only,
+        )
+        .expect("save group-only message");
+        let found = attachment_json_for_msg_id("group-only-attachment").expect("stored json");
+        assert_eq!(attachment_from_json(&found), Some(group_att));
+
+        assert_eq!(attachment_json_for_msg_id("never-persisted"), None);
+    });
+}
+
+#[test]
 fn file_chip_renders_name_and_size() {
     let att = MessageAttachment {
         file_id: "aabb".into(),
