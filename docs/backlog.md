@@ -295,6 +295,12 @@ Shipped after the core:
   still owns ACLs and stale-base rejection, and the browser can publish (but
   not create) a snapshot. Record:
   [`archive/2026-11-29_flutter_share_snapshot_publish.md`](archive/2026-11-29_flutter_share_snapshot_publish.md).
+- Rust-owned file-size labels for share manifests: `ShareEntry` derives
+  `size_label` from the same `files::format_file_size` that renders attachment
+  chips, skips it on the p2p/stored wire and recomputes it on deserialize, and
+  Flutter's share detail/publish routes display the label instead of raw bytes.
+  Record:
+  [`archive/2026-11-29_rust_owned_share_size_labels.md`](archive/2026-11-29_rust_owned_share_size_labels.md).
 
 Still open (UI/integration, not protocol work):
 

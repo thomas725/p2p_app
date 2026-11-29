@@ -515,7 +515,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
                                 leading: const Icon(Icons.insert_drive_file),
                                 title: Text(entry.path),
                                 subtitle: Text(
-                                  '${entry.size.toInt()} B · '
+                                  '${entry.sizeLabel} · '
                                   '${_shortId(entry.fileId)}',
                                 ),
                               ),

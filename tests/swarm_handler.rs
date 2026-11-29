@@ -907,12 +907,12 @@ fn owner_share_offer(payload: &[u8]) -> Result<p2p_app::shares::ShareOffer, Stri
         share_id: share.share_id.clone(),
         name: share.name.clone(),
         revision: 1,
-        entries: vec![ShareEntry {
-            path: "shared.txt".to_string(),
-            file_id: attachment.file_id,
-            size: attachment.size,
-            mime: attachment.mime,
-        }],
+        entries: vec![ShareEntry::new(
+            "shared.txt".to_string(),
+            attachment.file_id,
+            attachment.size,
+            attachment.mime,
+        )],
     };
     shares::save_manifest(&share.share_id, &manifest).map_err(|e| format!("save manifest: {e}"))?;
     shares::offer_for_share(&share.share_id)

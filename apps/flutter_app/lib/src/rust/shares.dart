@@ -21,16 +21,29 @@ class ShareEntry {
   /// Best-effort MIME type hint.
   final String? mime;
 
+  /// Rust-rendered byte size, derived from `size` by [`ShareEntry::new`].
+  ///
+  /// Both frontends display this label; neither formats bytes itself. It is
+  /// skipped on the p2p/stored wire (where `size` is authoritative) and
+  /// recomputed on every deserialize boundary, so an older peer's manifest
+  /// still renders correctly.
+  final String sizeLabel;
+
   const ShareEntry({
     required this.path,
     required this.fileId,
     required this.size,
     this.mime,
+    required this.sizeLabel,
   });
 
   @override
   int get hashCode =>
-      path.hashCode ^ fileId.hashCode ^ size.hashCode ^ mime.hashCode;
+      path.hashCode ^
+      fileId.hashCode ^
+      size.hashCode ^
+      mime.hashCode ^
+      sizeLabel.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -40,7 +53,8 @@ class ShareEntry {
           path == other.path &&
           fileId == other.fileId &&
           size == other.size &&
-          mime == other.mime;
+          mime == other.mime &&
+          sizeLabel == other.sizeLabel;
 }
 
 /// Visibility of a share.

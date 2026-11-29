@@ -292,7 +292,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     key: Key('share-publish-delete-${entry.path}'),
     value: _removed.contains(entry.path),
     title: Text(entry.path),
-    subtitle: Text('${entry.size.toInt()} B'),
+    subtitle: Text(entry.sizeLabel),
     enabled: !_busy,
     onChanged: (selected) => _toggle(entry.path, selected),
   );

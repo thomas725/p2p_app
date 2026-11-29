@@ -68,6 +68,7 @@ void main() {
               path: 'readme.md',
               fileId: 'abcdef0123456789',
               size: BigInt.from(12),
+              sizeLabel: '12 B',
             ),
           ],
         );

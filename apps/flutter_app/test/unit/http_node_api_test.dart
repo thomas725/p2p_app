@@ -845,7 +845,13 @@ void main() {
       'name': 'Photos',
       'revision': 4,
       'entries': [
-        {'path': 'a.txt', 'fileId': 'sha-a', 'size': 3, 'mime': 'text/plain'},
+        {
+          'path': 'a.txt',
+          'fileId': 'sha-a',
+          'size': 3,
+          'mime': 'text/plain',
+          'sizeLabel': '3 B',
+        },
       ],
     };
 
@@ -998,6 +1004,7 @@ void main() {
             fileId: 'sha-a',
             size: BigInt.from(3),
             mime: 'text/plain',
+            sizeLabel: '3 B',
           ),
           manifest.entries.single,
         );

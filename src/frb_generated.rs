@@ -4446,11 +4446,13 @@ impl SseDecode for crate::shares::ShareEntry {
         let mut var_fileId = <String>::sse_decode(deserializer);
         let mut var_size = <u64>::sse_decode(deserializer);
         let mut var_mime = <Option<String>>::sse_decode(deserializer);
+        let mut var_sizeLabel = <String>::sse_decode(deserializer);
         return crate::shares::ShareEntry {
             path: var_path,
             file_id: var_fileId,
             size: var_size,
             mime: var_mime,
+            size_label: var_sizeLabel,
         };
     }
 }
@@ -5497,6 +5499,7 @@ impl flutter_rust_bridge::IntoDart for crate::shares::ShareEntry {
             self.file_id.into_into_dart().into_dart(),
             self.size.into_into_dart().into_dart(),
             self.mime.into_into_dart().into_dart(),
+            self.size_label.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -6355,6 +6358,7 @@ impl SseEncode for crate::shares::ShareEntry {
         <String>::sse_encode(self.file_id, serializer);
         <u64>::sse_encode(self.size, serializer);
         <Option<String>>::sse_encode(self.mime, serializer);
+        <String>::sse_encode(self.size_label, serializer);
     }
 }
 

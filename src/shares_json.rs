@@ -22,6 +22,9 @@ pub struct ShareEntryJson {
     /// Best-effort MIME type hint.
     #[serde(default)]
     pub mime: Option<String>,
+    /// Rust-rendered byte size (recomputed from `size` on the reverse conversion).
+    #[serde(default)]
+    pub size_label: String,
 }
 
 impl From<&ShareEntry> for ShareEntryJson {
@@ -31,18 +34,14 @@ impl From<&ShareEntry> for ShareEntryJson {
             file_id: entry.file_id.clone(),
             size: entry.size,
             mime: entry.mime.clone(),
+            size_label: entry.size_label.clone(),
         }
     }
 }
 
 impl From<ShareEntryJson> for ShareEntry {
     fn from(entry: ShareEntryJson) -> Self {
-        Self {
-            path: entry.path,
-            file_id: entry.file_id,
-            size: entry.size,
-            mime: entry.mime,
-        }
+        Self::new(entry.path, entry.file_id, entry.size, entry.mime)
     }
 }
 
@@ -137,12 +136,12 @@ mod tests {
             share_id: "share-1".to_string(),
             name: "Docs".to_string(),
             revision: 4,
-            entries: vec![ShareEntry {
-                path: "docs/readme.md".to_string(),
-                file_id: "a".repeat(64),
-                size: 12,
-                mime: Some("text/markdown".to_string()),
-            }],
+            entries: vec![ShareEntry::new(
+                "docs/readme.md".to_string(),
+                "a".repeat(64),
+                12,
+                Some("text/markdown".to_string()),
+            )],
         }
     }
 
@@ -154,6 +153,7 @@ mod tests {
         assert_eq!(raw["revision"], 4);
         assert_eq!(raw["entries"][0]["fileId"], "a".repeat(64));
         assert_eq!(raw["entries"][0]["mime"], "text/markdown");
+        assert_eq!(raw["entries"][0]["sizeLabel"], "12 B");
 
         let parsed: ShareManifestJson = serde_json::from_value(raw).expect("decode manifest");
         assert_eq!(ShareManifest::from(parsed), sample_manifest());

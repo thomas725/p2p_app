@@ -1671,18 +1671,18 @@ mod render_tests {
             name: "Docs".to_string(),
             revision: 2,
             entries: vec![
-                p2p_app::shares::ShareEntry {
-                    path: "docs/a.md".to_string(),
-                    file_id: p2p_app::files::hash_bytes(b"a"),
-                    size: 12,
-                    mime: Some("text/plain".to_string()),
-                },
-                p2p_app::shares::ShareEntry {
-                    path: "docs/b.md".to_string(),
-                    file_id: p2p_app::files::hash_bytes(b"b"),
-                    size: 12,
-                    mime: Some("text/plain".to_string()),
-                },
+                p2p_app::shares::ShareEntry::new(
+                    "docs/a.md".to_string(),
+                    p2p_app::files::hash_bytes(b"a"),
+                    12,
+                    Some("text/plain".to_string()),
+                ),
+                p2p_app::shares::ShareEntry::new(
+                    "docs/b.md".to_string(),
+                    p2p_app::files::hash_bytes(b"b"),
+                    12,
+                    Some("text/plain".to_string()),
+                ),
             ],
         };
         state.shares = vec![p2p_app::shares::Share {

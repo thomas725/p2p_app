@@ -294,6 +294,7 @@ void main() {
           fileId: 'abcdef0123456789',
           size: BigInt.from(12),
           mime: 'text/plain',
+          sizeLabel: '12 B',
         ),
       ],
     );
@@ -695,11 +696,13 @@ void main() {
           path: 'docs/readme.md',
           fileId: 'abcdef0123456789',
           size: BigInt.from(12),
+          sizeLabel: '12 B',
         ),
         ShareEntry(
           path: 'docs/old.md',
           fileId: 'abcdef0123456788',
           size: BigInt.from(3),
+          sizeLabel: '3 B',
         ),
       ],
     );
@@ -728,6 +731,7 @@ void main() {
                   path: 'docs/readme.md',
                   fileId: 'abcdef0123456789',
                   size: BigInt.from(12),
+                  sizeLabel: '12 B',
                 ),
               ],
             );
@@ -769,6 +773,7 @@ void main() {
           path: 'docs/readme.md',
           fileId: 'abcdef0123456789',
           size: BigInt.from(12),
+          sizeLabel: '12 B',
         ),
       ],
     );

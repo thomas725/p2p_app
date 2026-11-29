@@ -31,6 +31,7 @@ ShareEntry shareEntryFromJson(Map<String, dynamic> m) => ShareEntry(
   fileId: m['fileId'] as String,
   size: BigInt.from(m['size'] as int),
   mime: m['mime'] as String?,
+  sizeLabel: m['sizeLabel'] as String? ?? '',
 );
 
 ShareManifest shareManifestFromJson(Map<String, dynamic> m) => ShareManifest(
@@ -72,6 +73,7 @@ Map<String, dynamic> shareManifestToJson(ShareManifest manifest) => {
           'fileId': e.fileId,
           'size': e.size.toInt(),
           'mime': ?e.mime,
+          'sizeLabel': e.sizeLabel,
         },
       )
       .toList(),

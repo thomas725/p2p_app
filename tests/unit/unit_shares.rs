@@ -83,12 +83,7 @@ fn bind_peer(peer_id: &str, user_id: &str) {
 }
 
 fn entry(path: &str, file_id: String) -> ShareEntry {
-    ShareEntry {
-        path: path.to_string(),
-        file_id,
-        size: 3,
-        mime: None,
-    }
+    ShareEntry::new(path.to_string(), file_id, 3, None)
 }
 
 #[test]
@@ -175,6 +170,22 @@ fn manifest_json_roundtrip() {
     };
     let json = manifest_to_json(&manifest).expect("serialize");
     assert_eq!(manifest_from_json(&json), Some(manifest));
+}
+
+#[test]
+fn share_entry_size_label_uses_the_canonical_formatter() {
+    let entry = ShareEntry::new("a.txt".to_string(), "id".to_string(), 1_048_576, None);
+    assert_eq!(entry.size_label, "1 MiB");
+    assert_eq!(entry.size_label, crate::files::format_file_size(entry.size));
+}
+
+#[test]
+fn share_entry_size_label_is_recomputed_on_deserialize() {
+    let raw = r#"{"path":"a.txt","file_id":"id","size":1048576,"size_label":"stale"}"#;
+    let entry: ShareEntry = serde_json::from_str(raw).expect("decode entry");
+    assert_eq!(entry.size_label, "1 MiB");
+    let json = serde_json::to_value(&entry).expect("encode entry");
+    assert!(json.get("size_label").is_none());
 }
 
 #[test]

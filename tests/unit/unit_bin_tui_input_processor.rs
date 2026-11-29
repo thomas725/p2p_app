@@ -5448,18 +5448,18 @@ fn share_manifest_db_state() -> (TempDir, AppState, String) {
         name: "Docs".to_string(),
         revision: 1,
         entries: vec![
-            p2p_app::shares::ShareEntry {
-                path: "docs/a.md".to_string(),
-                file_id: p2p_app::files::hash_bytes(b"a"),
-                size: 1,
-                mime: Some("text/plain".to_string()),
-            },
-            p2p_app::shares::ShareEntry {
-                path: "docs/b.md".to_string(),
-                file_id: p2p_app::files::hash_bytes(b"b"),
-                size: 1,
-                mime: Some("text/plain".to_string()),
-            },
+            p2p_app::shares::ShareEntry::new(
+                "docs/a.md".to_string(),
+                p2p_app::files::hash_bytes(b"a"),
+                1,
+                Some("text/plain".to_string()),
+            ),
+            p2p_app::shares::ShareEntry::new(
+                "docs/b.md".to_string(),
+                p2p_app::files::hash_bytes(b"b"),
+                1,
+                Some("text/plain".to_string()),
+            ),
         ],
     };
     p2p_app::shares::save_manifest(&share_id, &manifest).expect("seed manifest");

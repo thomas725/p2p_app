@@ -37,6 +37,7 @@ ShareManifest makeManifest({
         fileId: 'abcdef0123456789',
         size: BigInt.from(12),
         mime: 'text/plain',
+        sizeLabel: '12 B',
       ),
   ],
 );

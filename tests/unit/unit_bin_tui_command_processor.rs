@@ -1608,12 +1608,12 @@ fn test_shares_tab_refresh_and_event_session() {
         share_id: share.share_id.clone(),
         name: share.name.clone(),
         revision: 4,
-        entries: vec![p2p_app::shares::ShareEntry {
-            path: "notes/session.md".to_string(),
-            file_id: p2p_app::files::hash_bytes(b"shared notes"),
-            size: 12,
-            mime: Some("text/markdown".to_string()),
-        }],
+        entries: vec![p2p_app::shares::ShareEntry::new(
+            "notes/session.md".to_string(),
+            p2p_app::files::hash_bytes(b"shared notes"),
+            12,
+            Some("text/markdown".to_string()),
+        )],
     };
     p2p_app::shares::save_manifest(&share.share_id, &manifest).expect("save manifest");
 

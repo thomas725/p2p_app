@@ -135,7 +135,7 @@ pub const fn mode_label(mode: ShareMode) -> &'static str {
 /// One file in a share manifest: a validated relative path plus its content
 /// address. The bytes live in the shared blob store, never in the manifest.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(default)]
+#[serde(from = "ShareEntryFields")]
 pub struct ShareEntry {
     /// Relative path with forward slashes, e.g. `docs/readme.md`.
     pub path: String,
@@ -145,6 +145,47 @@ pub struct ShareEntry {
     pub size: u64,
     /// Best-effort MIME type hint.
     pub mime: Option<String>,
+    /// Rust-rendered byte size, derived from `size` by [`ShareEntry::new`].
+    ///
+    /// Both frontends display this label; neither formats bytes itself. It is
+    /// skipped on the p2p/stored wire (where `size` is authoritative) and
+    /// recomputed on every deserialize boundary, so an older peer's manifest
+    /// still renders correctly.
+    #[serde(skip)]
+    pub size_label: String,
+}
+
+impl ShareEntry {
+    /// Build an entry, deriving its frontend label from the byte length.
+    #[must_use]
+    pub fn new(path: String, file_id: String, size: u64, mime: Option<String>) -> Self {
+        Self {
+            path,
+            file_id,
+            size,
+            mime,
+            size_label: crate::files::format_file_size(size),
+        }
+    }
+}
+
+/// Serde view used to rebuild the derived label on every deserialize boundary.
+#[derive(Deserialize)]
+struct ShareEntryFields {
+    #[serde(default)]
+    path: String,
+    #[serde(default)]
+    file_id: String,
+    #[serde(default)]
+    size: u64,
+    #[serde(default)]
+    mime: Option<String>,
+}
+
+impl From<ShareEntryFields> for ShareEntry {
+    fn from(fields: ShareEntryFields) -> Self {
+        Self::new(fields.path, fields.file_id, fields.size, fields.mime)
+    }
 }
 
 /// A versioned snapshot of a shared tree.
@@ -1153,12 +1194,12 @@ pub fn snapshot_tree(root: &Path) -> color_eyre::Result<Vec<ShareEntry>> {
                     |part| part.to_string_lossy().into_owned(),
                 );
                 let attachment = crate::files::store_outgoing_bytes(&name, &bytes)?;
-                entries.push(ShareEntry {
-                    path: relative,
-                    file_id: attachment.file_id,
-                    size: attachment.size,
-                    mime: attachment.mime,
-                });
+                entries.push(ShareEntry::new(
+                    relative,
+                    attachment.file_id,
+                    attachment.size,
+                    attachment.mime,
+                ));
             }
         }
         stack.extend(children);
