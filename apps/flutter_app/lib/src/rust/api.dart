@@ -98,6 +98,39 @@ Future<bool> getLanOnly() => RustLib.instance.api.crateApiGetLanOnly();
 Future<void> setLanOnly({required bool enabled}) =>
     RustLib.instance.api.crateApiSetLanOnly(enabled: enabled);
 
+/// Public-DHT discovery choice as a stable frontend label.
+///
+/// Returns `"unset"`, `"enabled"`, or `"disabled"`; `unset` means the first-run
+/// consent prompt is still pending. The value is read at node start only.
+Future<String> getPublicDhtChoice() =>
+    RustLib.instance.api.crateApiGetPublicDhtChoice();
+
+/// Persist the public-DHT discovery choice.
+///
+/// The change applies on the **next node start** — the swarm's bootstrap and
+/// address wiring is fixed when the node is built.
+///
+/// # Errors
+/// Returns an error if the database write fails.
+Future<void> setPublicDhtEnabled({required bool enabled}) =>
+    RustLib.instance.api.crateApiSetPublicDhtEnabled(enabled: enabled);
+
+/// Explicit IP allow-list for public-DHT announcements.
+///
+/// An empty list means "any available" and is the default.
+Future<List<String>> getPublicDhtAddresses() =>
+    RustLib.instance.api.crateApiGetPublicDhtAddresses();
+
+/// Validate and persist the public-DHT address allow-list.
+///
+/// An empty list restores "any available". Applies on the **next node start**.
+///
+/// # Errors
+/// Returns an error if an entry is not an IP address or the database write
+/// fails.
+Future<void> setPublicDhtAddresses({required List<String> addresses}) =>
+    RustLib.instance.api.crateApiSetPublicDhtAddresses(addresses: addresses);
+
 /// Resolved theme snapshot for the active palette (US-025/US-026).
 ///
 /// Carries the accent swatch list so a frontend renders exactly the options

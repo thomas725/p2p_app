@@ -22,13 +22,13 @@ use super::params::{
     IsLocationMessageParams, LanOnlyParams, LimitParams, LoadLocationTrackParams,
     LocationGpxParams, LocationQueryDueParams, LocationSendDueParams, LocationSessionParams,
     LocationTrackUrlParams, MsgIdParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
-    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PublishShareSnapshotParams,
-    ReactionParams, ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams,
-    SaveShareManifestParams, SendCallMediaParams, SendDmParams, SendGroupParams,
-    SendLocationParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
-    SnapshotShareParams, SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
-    TypingParams, UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams,
-    parse,
+    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PublicDhtAddressesParams,
+    PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams, ReplyDraftParams,
+    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
+    SendDmParams, SendGroupParams, SendLocationParams, SendParams, ShareGrantParams, ShareIdParams,
+    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
+    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
+    WebReviseShareManifestForDeletionParams, parse,
 };
 
 /// Run one method. `params` is the frame's `params` payload (`Null` when
@@ -83,9 +83,12 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "stopCallMedia"
         | "sendCallMedia"
         | "setCallMediaMute") => contacts_calls(m, params),
-        m @ ("listNetworkPeers" | "addNetworkPeer" | "removeNetworkPeer" | "setLanOnly") => {
-            network_config(m, params)
-        }
+        m @ ("listNetworkPeers"
+        | "addNetworkPeer"
+        | "removeNetworkPeer"
+        | "setLanOnly"
+        | "setPublicDhtEnabled"
+        | "setPublicDhtAddresses") => network_config(m, params),
         m @ ("isPeerBlocked" | "blockPeer" | "unblockPeer" | "listBlockedPeers") => {
             blocklist(m, params)
         }
@@ -130,6 +133,8 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
 fn no_param_helpers(method: &str) -> Option<Result<Value, String>> {
     let result = match method {
         "getLanOnly" => ok(api::get_lan_only()),
+        "getPublicDhtChoice" => ok(api::get_public_dht_choice()),
+        "getPublicDhtAddresses" => json(Ok(api::get_public_dht_addresses())),
         "quickReactions" => ok(api::quick_reactions()),
         "getBroadcastUnreadCount" => ok(api::get_broadcast_unread_count()),
         "markBroadcastViewed" => json(api::mark_broadcast_viewed()),
@@ -191,6 +196,14 @@ fn network_config(method: &str, params: Value) -> Result<Value, String> {
         "setLanOnly" => {
             let p: LanOnlyParams = parse(params)?;
             json(api::set_lan_only(p.enabled))
+        }
+        "setPublicDhtEnabled" => {
+            let p: PublicDhtEnabledParams = parse(params)?;
+            json(api::set_public_dht_enabled(p.enabled))
+        }
+        "setPublicDhtAddresses" => {
+            let p: PublicDhtAddressesParams = parse(params)?;
+            json(api::set_public_dht_addresses(p.addresses))
         }
         other => Err(format!("method not routed to network_config: {other}")),
     }

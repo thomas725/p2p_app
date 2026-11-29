@@ -96,6 +96,45 @@ pub fn set_lan_only(enabled: bool) -> Result<(), String> {
     crate::settings::set_lan_only(enabled)
 }
 
+/// Public-DHT discovery choice as a stable frontend label.
+///
+/// Returns `"unset"`, `"enabled"`, or `"disabled"`; `unset` means the first-run
+/// consent prompt is still pending. The value is read at node start only.
+#[must_use]
+pub fn get_public_dht_choice() -> String {
+    crate::settings::public_dht_choice().as_str().to_owned()
+}
+
+/// Persist the public-DHT discovery choice.
+///
+/// The change applies on the **next node start** — the swarm's bootstrap and
+/// address wiring is fixed when the node is built.
+///
+/// # Errors
+/// Returns an error if the database write fails.
+pub fn set_public_dht_enabled(enabled: bool) -> Result<(), String> {
+    crate::settings::set_public_dht_enabled(enabled)
+}
+
+/// Explicit IP allow-list for public-DHT announcements.
+///
+/// An empty list means "any available" and is the default.
+#[must_use]
+pub fn get_public_dht_addresses() -> Vec<String> {
+    crate::settings::public_dht_addresses()
+}
+
+/// Validate and persist the public-DHT address allow-list.
+///
+/// An empty list restores "any available". Applies on the **next node start**.
+///
+/// # Errors
+/// Returns an error if an entry is not an IP address or the database write
+/// fails.
+pub fn set_public_dht_addresses(addresses: Vec<String>) -> Result<(), String> {
+    crate::settings::set_public_dht_addresses(addresses)
+}
+
 /// Resolved theme snapshot for the active palette (US-025/US-026).
 ///
 /// Carries the accent swatch list so a frontend renders exactly the options

@@ -224,6 +224,18 @@ pub struct LanOnlyParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct PublicDhtEnabledParams {
+    pub enabled: bool,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PublicDhtAddressesParams {
+    pub addresses: Vec<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ThemeParams {
     pub dark: bool,
     pub accent_name: String,
