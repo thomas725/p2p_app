@@ -413,8 +413,7 @@ Shipped after the core:
   (original bound-folder scope) and
   [`archive/2026-11-29_tui_share_add_files.md`](archive/2026-11-29_tui_share_add_files.md)
   (current arbitrary-path, multi-file helper).
-
-- Native Flutter explicit-file add shipped: the share detail route exposes an
+- Native Flutter explicit-file add: the share detail route exposes an
   "Add files" action on in-process transports, backed by an injected file picker
   seam and canonical Rust `addFilesToShare` validation/manifest bumping. The web
   transport rejects server-local paths; the browser remains a display client.
