@@ -2486,6 +2486,7 @@ impl AppState {
 
     /// Field-by-field construction, kept separate from [`Self::new`] so the DB-
     /// backed derived views are initialized in one short, reviewable caller.
+    #[rustfmt::skip]
     fn with_initial_fields(
         topic_str: String,
         own_nickname: String,
