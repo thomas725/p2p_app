@@ -410,9 +410,7 @@ pub fn accept_contact(
         "cannot accept a friend request from an invalid peer id"
     );
     crate::peers::save_peer(peer_id, &[])?;
-    if let Some(label) = display_label
-        && crate::nickname::validate_nickname(label)
-    {
+    if let Some(label) = display_label {
         crate::nickname::record_peer_received_name_change(peer_id, label)?;
     }
 
