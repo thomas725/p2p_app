@@ -272,6 +272,9 @@ class MobileDeviceInfo {
   /// Peer ID of the bound device
   final String peerId;
 
+  /// Canonical display name of the bound device (Rust-owned, like the TUI)
+  final String displayName;
+
   /// Device pubkey (install key) being bound
   final Uint8List devicePubkey;
 
@@ -282,6 +285,7 @@ class MobileDeviceInfo {
     required this.claimId,
     required this.userId,
     required this.peerId,
+    required this.displayName,
     required this.devicePubkey,
     required this.boundAt,
   });
@@ -291,6 +295,7 @@ class MobileDeviceInfo {
       claimId.hashCode ^
       userId.hashCode ^
       peerId.hashCode ^
+      displayName.hashCode ^
       devicePubkey.hashCode ^
       boundAt.hashCode;
 
@@ -302,6 +307,7 @@ class MobileDeviceInfo {
           claimId == other.claimId &&
           userId == other.userId &&
           peerId == other.peerId &&
+          displayName == other.displayName &&
           devicePubkey == other.devicePubkey &&
           boundAt == other.boundAt;
 }

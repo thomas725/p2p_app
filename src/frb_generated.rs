@@ -4119,12 +4119,14 @@ impl SseDecode for crate::mobile_api::MobileDeviceInfo {
         let mut var_claimId = <String>::sse_decode(deserializer);
         let mut var_userId = <String>::sse_decode(deserializer);
         let mut var_peerId = <String>::sse_decode(deserializer);
+        let mut var_displayName = <String>::sse_decode(deserializer);
         let mut var_devicePubkey = <Vec<u8>>::sse_decode(deserializer);
         let mut var_boundAt = <String>::sse_decode(deserializer);
         return crate::mobile_api::MobileDeviceInfo {
             claim_id: var_claimId,
             user_id: var_userId,
             peer_id: var_peerId,
+            display_name: var_displayName,
             device_pubkey: var_devicePubkey,
             bound_at: var_boundAt,
         };
@@ -5259,6 +5261,7 @@ impl flutter_rust_bridge::IntoDart for crate::mobile_api::MobileDeviceInfo {
             self.claim_id.into_into_dart().into_dart(),
             self.user_id.into_into_dart().into_dart(),
             self.peer_id.into_into_dart().into_dart(),
+            self.display_name.into_into_dart().into_dart(),
             self.device_pubkey.into_into_dart().into_dart(),
             self.bound_at.into_into_dart().into_dart(),
         ]
@@ -6249,6 +6252,7 @@ impl SseEncode for crate::mobile_api::MobileDeviceInfo {
         <String>::sse_encode(self.claim_id, serializer);
         <String>::sse_encode(self.user_id, serializer);
         <String>::sse_encode(self.peer_id, serializer);
+        <String>::sse_encode(self.display_name, serializer);
         <Vec<u8>>::sse_encode(self.device_pubkey, serializer);
         <String>::sse_encode(self.bound_at, serializer);
     }

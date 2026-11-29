@@ -428,6 +428,7 @@ class HttpNodeApi implements NodeApi {
       claimId: m['claimId'] as String,
       userId: m['userId'] as String,
       peerId: m['peerId'] as String,
+      displayName: m['displayName'] as String,
       devicePubkey: Uint8List.fromList(
         (m['devicePubkey'] as List<dynamic>).cast<int>(),
       ),

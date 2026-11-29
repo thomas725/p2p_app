@@ -4113,14 +4113,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   MobileDeviceInfo dco_decode_mobile_device_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return MobileDeviceInfo(
       claimId: dco_decode_String(arr[0]),
       userId: dco_decode_String(arr[1]),
       peerId: dco_decode_String(arr[2]),
-      devicePubkey: dco_decode_list_prim_u_8_strict(arr[3]),
-      boundAt: dco_decode_String(arr[4]),
+      displayName: dco_decode_String(arr[3]),
+      devicePubkey: dco_decode_list_prim_u_8_strict(arr[4]),
+      boundAt: dco_decode_String(arr[5]),
     );
   }
 
@@ -5318,12 +5319,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_claimId = sse_decode_String(deserializer);
     var var_userId = sse_decode_String(deserializer);
     var var_peerId = sse_decode_String(deserializer);
+    var var_displayName = sse_decode_String(deserializer);
     var var_devicePubkey = sse_decode_list_prim_u_8_strict(deserializer);
     var var_boundAt = sse_decode_String(deserializer);
     return MobileDeviceInfo(
       claimId: var_claimId,
       userId: var_userId,
       peerId: var_peerId,
+      displayName: var_displayName,
       devicePubkey: var_devicePubkey,
       boundAt: var_boundAt,
     );
@@ -6593,6 +6596,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.claimId, serializer);
     sse_encode_String(self.userId, serializer);
     sse_encode_String(self.peerId, serializer);
+    sse_encode_String(self.displayName, serializer);
     sse_encode_list_prim_u_8_strict(self.devicePubkey, serializer);
     sse_encode_String(self.boundAt, serializer);
   }

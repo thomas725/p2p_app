@@ -614,7 +614,7 @@ class _SettingsState extends State<Settings> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                '${device.peerId} · bound ${device.boundAt}',
+                                '${device.displayName} · bound ${device.boundAt}',
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
                             ),

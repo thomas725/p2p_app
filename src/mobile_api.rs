@@ -289,6 +289,8 @@ pub struct MobileDeviceInfo {
     pub user_id: String,
     /// Peer ID of the bound device
     pub peer_id: String,
+    /// Canonical display name of the bound device (Rust-owned, like the TUI)
+    pub display_name: String,
     /// Device pubkey (install key) being bound
     pub device_pubkey: Vec<u8>,
     /// Timestamp when the claim was bound, formatted for display
@@ -298,10 +300,15 @@ pub struct MobileDeviceInfo {
 fn device_info_from(
     binding: crate::generated::models_queryable::DeviceBinding,
 ) -> MobileDeviceInfo {
+    // Resolve before moving `peer_id` into the DTO. The canonical lookup covers
+    // the local device too, which never appears in the contact roster Dart
+    // could otherwise search.
+    let display_name = crate::nickname::get_peer_display_name_or_short(&binding.peer_id);
     MobileDeviceInfo {
         claim_id: binding.claim_id,
         user_id: binding.user_id,
         peer_id: binding.peer_id,
+        display_name,
         device_pubkey: binding.device_pubkey,
         bound_at: chrono::Utc
             .from_utc_datetime(&binding.bound_at)
@@ -520,6 +527,39 @@ mod tests {
     fn reply_draft_requires_a_stable_wire_id() {
         assert!(reply_draft(None, None, None, "hello".to_string(), None).is_none());
         assert!(reply_draft(Some(String::new()), None, None, "hello".to_string(), None,).is_none());
+    }
+
+    #[test]
+    #[serial(db)]
+    fn device_info_from_uses_canonical_display_name() {
+        let _guard = crate::db::shared_db_test_lock().lock().unwrap();
+        let dir = tempfile::tempdir().expect("tempdir");
+        let db_path = dir.path().join("device_info.sqlite");
+        crate::reset_db_url();
+        crate::db::set_db_url(&db_path.to_string_lossy());
+        crate::init_database().expect("init db");
+
+        let peer_id = "peer-bound-device";
+        crate::save_peer(peer_id, &[]).expect("save peer");
+        crate::set_peer_local_nickname(peer_id, "Laptop").expect("set local nickname");
+
+        let info = device_info_from(crate::generated::models_queryable::DeviceBinding {
+            claim_id: "claim-1".to_string(),
+            user_id: "user-1".to_string(),
+            peer_id: peer_id.to_string(),
+            device_pubkey: vec![1, 2, 3],
+            claim: Vec::new(),
+            bound_at: chrono::NaiveDate::from_ymd_opt(2026, 9, 25)
+                .and_then(|date| date.and_hms_opt(10, 0, 0))
+                .expect("valid bound_at"),
+            revoked_at: None,
+        });
+
+        assert_eq!(info.peer_id, peer_id);
+        assert_eq!(
+            info.display_name,
+            format!("Laptop ({})", crate::fmt::peer_id_suffix(peer_id))
+        );
     }
 
     #[test]

@@ -113,12 +113,14 @@ NetworkDetails _networkWithListenAddrs(List<String> listenAddrs) {
 
 MobileDeviceInfo _device({
   String peerId = '12D3KooWpeer-1',
+  String? displayName,
   String boundAt = '2026-09-25 10:00:00',
 }) {
   return MobileDeviceInfo(
     claimId: 'c1',
     userId: 'user-abc',
     peerId: peerId,
+    displayName: displayName ?? peerId,
     devicePubkey: Uint8List.fromList([1, 2, 3]),
     boundAt: boundAt,
   );
@@ -231,17 +233,27 @@ void main() {
     expect(_inNetworkDetails('—'), findsOneWidget);
   });
 
-  testWidgets('Bound devices listed and open PeerInfo on tap', (tester) async {
+  // Rust supplies the canonical display name; Dart never resolves it from a
+  // roster (the local bound device is deliberately not a roster row).
+  testWidgets('Bound devices show Rust display name and open PeerInfo on tap', (
+    tester,
+  ) async {
     final opened = <String>[];
     await tester.pumpWidget(
-      _app(userId: 'user-abc', devices: [_device()], peerInfoOpened: opened),
+      _app(
+        userId: 'user-abc',
+        devices: [_device(displayName: 'Laptop (pee-1)')],
+        peerInfoOpened: opened,
+      ),
     );
     await tester.pump();
     expect(find.text('Bound devices (1)'), findsOneWidget);
-    expect(find.textContaining('12D3KooWpeer-1'), findsOneWidget);
-    expect(find.textContaining('bound 2026-09-25 10:00:00'), findsOneWidget);
+    expect(
+      find.text('Laptop (pee-1) · bound 2026-09-25 10:00:00'),
+      findsOneWidget,
+    );
 
-    await tester.tap(find.textContaining('12D3KooWpeer-1'));
+    await tester.tap(find.text('Laptop (pee-1) · bound 2026-09-25 10:00:00'));
     expect(opened, ['12D3KooWpeer-1']);
   });
 

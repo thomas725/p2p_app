@@ -313,6 +313,9 @@ Shipped after the core:
   after a restart instead of "Never", with label and timestamp resolved in
   Rust on both transports. Record:
   [`archive/2026-11-29_last_connection_restart_fallback.md`](archive/2026-11-29_last_connection_restart_fallback.md).
+- Bound-device display names: Flutter Settings renders the same canonical
+  Rust-resolved name as the TUI while taps still target the peer ID. Record:
+  [`archive/2026-11-29_bound_devices_display_name_parity.md`](archive/2026-11-29_bound_devices_display_name_parity.md).
 
 Still open (UI/integration, not protocol work):
 
