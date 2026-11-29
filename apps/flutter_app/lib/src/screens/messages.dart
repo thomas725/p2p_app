@@ -769,6 +769,7 @@ class BroadcastChat extends StatefulWidget {
     this.replyTo,
     this.onCancelReply,
     this.onPickFile,
+    this.sending = false,
     this.onOpenAttachment,
     this.onReact,
     this.onLocationLinkError,
@@ -777,7 +778,7 @@ class BroadcastChat extends StatefulWidget {
   final List<ChatMessage> messages;
   final ScrollController scrollController;
   final bool serviceRunning;
-  final Future<void> Function(String) onSend;
+  final Future<bool> Function(String) onSend;
   final int unreadCount;
   final VoidCallback onJumpToBottom;
   final bool selectionMode;
@@ -793,6 +794,10 @@ class BroadcastChat extends StatefulWidget {
   final ReplyRef? replyTo;
   final VoidCallback? onCancelReply;
   final VoidCallback? onPickFile;
+
+  /// True while Home has a broadcast save in flight. The field stays editable,
+  /// but neither send affordance may start a second save.
+  final bool sending;
   final void Function(ChatMessage)? onOpenAttachment;
 
   /// Opens the sender's Peer Info on a single bubble-body tap. The host owns
@@ -814,11 +819,18 @@ class _BroadcastChatState extends State<BroadcastChat> {
     super.dispose();
   }
 
-  void _send() {
-    final text = _controller.text.trim();
+  Future<void> _send() async {
+    if (widget.sending) return;
+    final rawText = _controller.text;
+    final text = rawText.trim();
     if (text.isEmpty) return;
-    widget.onSend(text);
-    _controller.clear();
+    final sent = await widget.onSend(text);
+    // The save reports success so a failed send never loses the draft. Compare
+    // the exact text again: the field stays editable while the save is pending,
+    // and a follow-up typed in that window must survive completion.
+    if (sent && mounted && _controller.text == rawText) {
+      _controller.clear();
+    }
   }
 
   @override
@@ -879,6 +891,7 @@ class _BroadcastChatState extends State<BroadcastChat> {
           hintText: widget.serviceRunning ? 'Broadcast...' : 'Offline',
           onSend: _send,
           onPickFile: widget.onPickFile,
+          sending: widget.sending,
           replyTo: widget.replyTo,
           onCancelReply: widget.onCancelReply,
         ),

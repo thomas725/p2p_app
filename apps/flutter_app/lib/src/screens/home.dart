@@ -108,6 +108,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<ChatMessage> _messages = [];
 
+  /// One broadcast save at a time, shared by the text composer and the file
+  /// picker. Set before the first `await` so a double tap cannot queue a second
+  /// send; the composer stays editable while this is true.
+  bool _broadcastSending = false;
+
   /// Canonical roster/groups snapshots. Notifiers let routes pushed from Home
   /// follow refreshes while they stay open instead of rendering the constructor
   /// snapshot; the private getters/setters keep the rest of this screen reading
@@ -1062,32 +1067,39 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<void> _sendBroadcast(String text) async {
-    if (text.isEmpty) return;
+  Future<bool> _sendBroadcast(String text) async {
+    if (_broadcastSending || text.isEmpty) return false;
     final reply = _replyTo;
+    setState(() => _broadcastSending = true);
     try {
       final msg = await nodeApi.saveOutgoingBroadcast(
         content: text,
         replyTo: reply,
       );
-      if (!mounted) return;
+      if (!mounted) return false;
       setState(() {
         _messages.add(msg);
         if (identical(_replyTo, reply)) _replyTo = null;
       });
       _forceScrollToBottom();
+      return true;
     } catch (e) {
-      _showError(e);
+      if (mounted) _showError(e);
+      return false;
+    } finally {
+      if (mounted) setState(() => _broadcastSending = false);
     }
   }
 
   /// Pick a file and send it as an attachment-only broadcast (files lane §12).
   /// Native picks send by path; web picks upload the picked bytes.
   Future<void> _pickAndSendBroadcast() async {
-    final picked = await pickFileOverride();
-    if (!mounted || picked == null) return;
-    final reply = _replyTo;
+    if (_broadcastSending) return;
+    setState(() => _broadcastSending = true);
     try {
+      final picked = await pickFileOverride();
+      if (!mounted || picked == null) return;
+      final reply = _replyTo;
       final msg = await nodeApi.saveOutgoingBroadcast(
         content: '',
         attachmentPath: picked.path,
@@ -1102,7 +1114,9 @@ class _HomeScreenState extends State<HomeScreen> {
       });
       _forceScrollToBottom();
     } catch (e) {
-      _showError(e);
+      if (mounted) _showError(e);
+    } finally {
+      if (mounted) setState(() => _broadcastSending = false);
     }
   }
 
@@ -1586,6 +1600,7 @@ class _HomeScreenState extends State<HomeScreen> {
         scrollController: _scrollController,
         serviceRunning: _serviceRunning,
         onSend: _sendBroadcast,
+        sending: _broadcastSending,
         unreadCount: _unreadCount,
         onJumpToBottom: _forceScrollToBottom,
         selectionMode: _selectionMode,

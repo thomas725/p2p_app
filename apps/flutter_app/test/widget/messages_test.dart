@@ -2670,4 +2670,94 @@ void main() {
     expect(find.byKey(const Key('reply-draft')), findsOneWidget);
     expect(find.text('↳ Bob: B'), findsOneWidget);
   });
+
+  testWidgets('a failed broadcast send keeps the composer draft', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi(isRemoteTransport: true);
+    fake.mobilePeerStatus = const MobilePeerStatus(
+      databaseUrl: ':memory:',
+      localPeerId: 'me',
+    );
+    fake.loadBroadcastMessagesOverride = (_) => [];
+    fake.saveOutgoingBroadcastOverride = (content, replyTo) =>
+        throw StateError('save failed');
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'keep me');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(fake.broadcastSends, hasLength(1));
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      'keep me',
+    );
+  });
+
+  testWidgets('a double tap cannot start a second broadcast save', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    final fake = FakeNodeApi(isRemoteTransport: true);
+    fake.mobilePeerStatus = const MobilePeerStatus(
+      databaseUrl: ':memory:',
+      localPeerId: 'me',
+    );
+    fake.loadBroadcastMessagesOverride = (_) => [];
+    fake.saveOutgoingBroadcastGate = gate.future;
+    fake.saveOutgoingBroadcastOverride = (content, replyTo) =>
+        chatMessage(id: 40, content: content);
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'once');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(fake.broadcastSends, hasLength(1));
+    expect(find.text('once'), findsOneWidget);
+  });
+
+  testWidgets('text typed during a broadcast save survives completion', (
+    tester,
+  ) async {
+    final gate = Completer<void>();
+    final fake = FakeNodeApi(isRemoteTransport: true);
+    fake.mobilePeerStatus = const MobilePeerStatus(
+      databaseUrl: ':memory:',
+      localPeerId: 'me',
+    );
+    fake.loadBroadcastMessagesOverride = (_) => [];
+    fake.saveOutgoingBroadcastGate = gate.future;
+    fake.saveOutgoingBroadcastOverride = (content, replyTo) =>
+        chatMessage(id: 41, content: content);
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'first');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'second');
+
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(fake.broadcastSends.single.content, 'first');
+    expect(find.text('first'), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      'second',
+    );
+  });
 }

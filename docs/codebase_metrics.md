@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       586 |
 | Avg Chars/Rust File   |    22,525 |
 | Total Dart Files      |        65 |
-| Total Dart Lines      |    28,183 |
-| Total Dart Chars      |   917,762 |
-| Avg Lines/Dart File   |       433 |
-| Avg Chars/Dart File   |    14,119 |
+| Total Dart Lines      |    28,211 |
+| Total Dart Chars      |   919,051 |
+| Avg Lines/Dart File   |       434 |
+| Avg Chars/Dart File   |    14,139 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,060 |
 | Total Kotlin Chars    |    39,580 |
 | Avg Lines/Kotlin File |       212 |
 | Avg Chars/Kotlin File |     7,916 |
 
-**Grand Total:** 146 files, 73,823 lines, 2,669,309 characters
+**Grand Total:** 146 files, 73,851 lines, 2,670,598 characters
 
 ## Rust Source Files
 
@@ -218,11 +218,11 @@
 | lib          | dm_chat.dart                     |    12 | 30274 |   836 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 15433 |   441 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |    17 |  7931 |   235 |        - |       - | Group list screen                |
-| lib          | home.dart                        |    10 | 59150 |  1668 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                        |    10 | 59826 |  1683 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    13 | 14465 |   409 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7843 |   242 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    16 | 51129 |  1497 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    16 | 51742 |  1510 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |    11 | 20794 |   600 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    16 | 51340 |  1474 |        - |       - | Settings screen                  |
@@ -254,7 +254,7 @@
 | lib          | ui_utils.dart                    |     2 |   902 |    21 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 65 files, 28,183 lines, 917,762 characters
+**Total:** 65 files, 28,211 lines, 919,051 characters
 
 ## Dart Test Files
 
@@ -282,7 +282,7 @@
 | widget  | home_share_folder_test.dart      |   121 |  4466 |     7 | Dart test file                        |
 | widget  | location_share_test.dart         |   188 |  5999 |     4 | Dart test file                        |
 | widget  | location_track_test.dart         |   149 |  4523 |     4 | Dart test file                        |
-| widget  | messages_test.dart               |  2673 | 80914 |    10 | Chat widget tests                     |
+| widget  | messages_test.dart               |  2763 | 83916 |    10 | Chat widget tests                     |
 | widget  | peer_info_test.dart              |   474 | 14165 |     6 | Peer Info widget tests                |
 | widget  | public_dht_test.dart             |   153 |  4388 |     6 | Dart test file                        |
 | widget  | settings_network_peers_test.dart |   130 |  4021 |     3 | Dart test file                        |
@@ -293,7 +293,7 @@
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 32 test files, 12,987 lines, 405,926 characters
+**Total:** 32 test files, 13,077 lines, 408,928 characters
 
 ## Kotlin Source Files
 
