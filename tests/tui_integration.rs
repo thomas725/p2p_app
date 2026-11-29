@@ -518,3 +518,47 @@ fn test_tui_peer_deduplication_with_limit() {
         );
     }
 }
+
+#[test]
+fn test_tui_peer_info_tab_usage_simulation() {
+    // Story: user opens Peer Info for two peers, reopens one (dedup),
+    // closes one, and tab navigation/content remains consistent.
+    let mut tabs = p2p_app::tui_tabs::DynamicTabs::new();
+    let base = tabs.total_tab_count();
+    let prefix = p2p_app::tui_tabs::FIXED_TAB_COUNT;
+
+    let idx_a = tabs.add_peer_info_tab("peer-a".to_string());
+    let idx_b = tabs.add_peer_info_tab("peer-b".to_string());
+    assert_eq!(idx_a, prefix);
+    assert_eq!(idx_b, prefix + 1);
+    assert_eq!(tabs.peer_info_tab_count(), 2);
+    assert_eq!(tabs.total_tab_count(), base + 2);
+
+    // Reopen peer-a: dedup, same index, no extra tab.
+    let idx_a_again = tabs.add_peer_info_tab("peer-a".to_string());
+    assert_eq!(idx_a_again, idx_a);
+    assert_eq!(tabs.peer_info_tab_count(), 2);
+
+    assert_eq!(
+        tabs.tab_index_to_content(idx_a),
+        p2p_app::tui_tabs::TabContent::PeerInfo("peer-a".to_string())
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(idx_b),
+        p2p_app::tui_tabs::TabContent::PeerInfo("peer-b".to_string())
+    );
+
+    // Close peer-a: peer-b shifts left into peer-a's old slot.
+    let removed = tabs.remove_peer_info_tab("peer-a");
+    assert_eq!(removed, Some(idx_a));
+    assert_eq!(tabs.peer_info_tab_count(), 1);
+    assert_eq!(tabs.total_tab_count(), base + 1);
+    assert_eq!(
+        tabs.tab_index_to_content(idx_a),
+        p2p_app::tui_tabs::TabContent::PeerInfo("peer-b".to_string())
+    );
+
+    // Closing unknown peer is a no-op.
+    assert_eq!(tabs.remove_peer_info_tab("missing"), None);
+    assert_eq!(tabs.peer_info_tab_count(), 1);
+}
