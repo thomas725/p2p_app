@@ -336,11 +336,11 @@ pub fn command_sender() -> Result<mpsc::Sender<SwarmCommand>, String> {
 /// a peer-record update (handled by [`process_event_for_mobile`]), never a
 /// chat message to persist or surface in the UI. A reply snapshot makes the
 /// message real user traffic (US-006) even with an empty body.
-const fn is_nickname_only_dm(ev: &SwarmEvent) -> bool {
+fn is_nickname_only_dm(ev: &SwarmEvent) -> bool {
     matches!(
         ev,
         SwarmEvent::DirectMessage(m)
-            if m.content.is_empty()
+            if m.content.trim().is_empty()
                 && m.nickname.is_some()
                 && m.attachment.is_none()
                 && m.reply_to.is_none()

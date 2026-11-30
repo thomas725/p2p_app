@@ -776,6 +776,21 @@ fn test_is_nickname_only_dm_empty_content_with_nickname() {
 }
 
 #[test]
+fn test_is_nickname_only_dm_whitespace_content_with_nickname() {
+    let ev = SwarmEvent::DirectMessage(MessageEvent {
+        content: "  \n\t  ".into(),
+        peer_id: "p1".into(),
+        latency: None,
+        nickname: Some("Alice".into()),
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+        encrypted: false,
+    });
+    assert!(is_nickname_only_dm(&ev));
+}
+
+#[test]
 fn test_is_nickname_only_dm_empty_without_nickname_is_regular_dm() {
     let ev = SwarmEvent::DirectMessage(MessageEvent {
         content: String::new(),
