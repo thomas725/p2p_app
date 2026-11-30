@@ -994,6 +994,18 @@ pub fn save_incoming_message(data: IncomingMessageData) -> Result<ChatMessage, S
         attachment,
         encrypted,
     } = data;
+    // Nickname-only payloads are the connect-time name-exchange side channel
+    // (`types::is_nickname_only`), not chat. `next_event` already drops them
+    // before any frontend sees them; refusing here keeps a caller that bypasses
+    // that filter from ever writing an empty chat row.
+    if crate::types::is_nickname_only(
+        &content,
+        nickname.as_deref(),
+        attachment.is_some(),
+        reply_to.is_some(),
+    ) {
+        return Err("nickname-only messages are name updates, not chat rows".to_string());
+    }
     let target = is_direct.then_some(peer_id.as_str());
     // Ensure the peer row exists (and gets a generated petname if it's a
     // silent peer seen for the first time / before this feature) so the

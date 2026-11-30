@@ -517,3 +517,56 @@ fn test_incoming_message_persists_attachment_descriptor() {
         assert_eq!(loaded.latency, None);
     });
 }
+
+/// An empty body that carries only a nickname is the connect-time name exchange
+/// (`types::is_nickname_only`), never a chat row. The event filter normally
+/// drops it before any frontend sees it; the persistence choke point refuses it
+/// too so a caller that bypasses the filter cannot write an empty row.
+#[cfg(feature = "mobile")]
+#[serial]
+#[test]
+fn test_incoming_nickname_only_message_is_rejected() {
+    with_test_db(|| {
+        let err = p2p_app::mobile_node::save_incoming_message(
+            p2p_app::mobile_node::IncomingMessageData {
+                content: "  \n\t ".to_string(),
+                peer_id: "name-peer".to_string(),
+                is_direct: false,
+                nickname: Some("Alice".to_string()),
+                latency: None,
+                msg_id: None,
+                reply_to: None,
+                attachment: None,
+                encrypted: false,
+            },
+        )
+        .expect_err("nickname-only payload must not become a chat row");
+        assert!(
+            err.contains("nickname-only"),
+            "error should name the rule, got: {err}"
+        );
+        assert!(
+            p2p_app::mobile_node::load_broadcast_messages(10)
+                .unwrap()
+                .is_empty(),
+            "no broadcast row may be persisted for a name update"
+        );
+
+        // The same payload with a real body is ordinary chat and still saves.
+        let chat = p2p_app::mobile_node::save_incoming_message(
+            p2p_app::mobile_node::IncomingMessageData {
+                content: "hi".to_string(),
+                peer_id: "name-peer".to_string(),
+                is_direct: false,
+                nickname: Some("Alice".to_string()),
+                latency: None,
+                msg_id: None,
+                reply_to: None,
+                attachment: None,
+                encrypted: false,
+            },
+        )
+        .expect("a real body saves");
+        assert_eq!(chat.content, "hi");
+    });
+}

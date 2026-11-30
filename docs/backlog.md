@@ -487,6 +487,7 @@ here so they are not mistaken for unfinished work.
 | Item | When | Where |
 |---|---|---|
 | One shared nickname-only rule | 2026-11-30 | [`archive/2026-11-30_nickname_only_rule_shared.md`](archive/2026-11-30_nickname_only_rule_shared.md) |
+| Nickname-only persistence guard | 2026-11-30 | [`archive/2026-11-30_nickname_only_persist_guard.md`](archive/2026-11-30_nickname_only_persist_guard.md) |
 | Nickname-only group message guard | 2026-11-29 | [`archive/2026-11-29_nickname_only_group_message_guard.md`](archive/2026-11-29_nickname_only_group_message_guard.md) |
 | Verified friend-request proof notice | 2026-11-29 | [`archive/2026-11-29_verified_friend_request_notice.md`](archive/2026-11-29_verified_friend_request_notice.md) |
 | Duplicate legacy TUI test module removed | 2026-11-29 | [`archive/2026-11-29_duplicate_tui_test_module_removed.md`](archive/2026-11-29_duplicate_tui_test_module_removed.md) |
