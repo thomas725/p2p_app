@@ -949,10 +949,12 @@ fn retry_transient<T, E>(mut attempts: usize, mut f: impl FnMut() -> Result<T, E
 const INCOMING_SAVE_ATTEMPTS: usize = 3;
 
 fn is_nickname_only_group_msg(group_msg: &crate::GroupMessage) -> bool {
-    group_msg.content.trim().is_empty()
-        && group_msg.nickname.is_some()
-        && group_msg.attachment.is_none()
-        && group_msg.reply_to.is_none()
+    crate::types::is_nickname_only(
+        &group_msg.content,
+        group_msg.nickname.as_deref(),
+        group_msg.attachment.is_some(),
+        group_msg.reply_to.is_some(),
+    )
 }
 
 async fn handle_group_message(

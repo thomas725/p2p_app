@@ -201,6 +201,50 @@ pub struct GroupMessageEvent {
     pub reply_to: Option<ReplyRef>,
 }
 
+/// Canonical "nickname-only" predicate shared by the swarm handler and every
+/// frontend.
+///
+/// A nickname-only message has no body (ignoring surrounding whitespace), no
+/// attachment and no reply, but carries an announced nickname. These are the
+/// name-exchange side channel we send on connect (and that peers echo), not
+/// chat: they update the peer's nickname and last-seen, but are never
+/// persisted or rendered as message rows.
+#[must_use]
+pub fn is_nickname_only(
+    content: &str,
+    nickname: Option<&str>,
+    has_attachment: bool,
+    has_reply: bool,
+) -> bool {
+    content.trim().is_empty() && nickname.is_some() && !has_attachment && !has_reply
+}
+
+impl MessageEvent {
+    /// True when this broadcast/DM is a nickname-only name update.
+    #[must_use]
+    pub fn is_nickname_only(&self) -> bool {
+        is_nickname_only(
+            &self.content,
+            self.nickname.as_deref(),
+            self.attachment.is_some(),
+            self.reply_to.is_some(),
+        )
+    }
+}
+
+impl GroupMessageEvent {
+    /// True when this group message is a nickname-only name update.
+    #[must_use]
+    pub fn is_nickname_only(&self) -> bool {
+        is_nickname_only(
+            &self.content,
+            self.nickname.as_deref(),
+            self.attachment.is_some(),
+            self.reply_to.is_some(),
+        )
+    }
+}
+
 /// High-level application events from the swarm
 #[derive(Debug, Clone)]
 pub enum SwarmEvent {
@@ -419,6 +463,20 @@ pub enum SwarmEvent {
         /// Rust-rendered result notice, shown verbatim by frontends.
         notice: String,
     },
+}
+
+impl SwarmEvent {
+    /// True for a broadcast, DM or group event that is a nickname-only name
+    /// update (see [`is_nickname_only`]). Such events must never become chat
+    /// rows on any frontend.
+    #[must_use]
+    pub fn is_nickname_only(&self) -> bool {
+        match self {
+            Self::BroadcastMessage(m) | Self::DirectMessage(m) => m.is_nickname_only(),
+            Self::GroupMessage(m) => m.is_nickname_only(),
+            _ => false,
+        }
+    }
 }
 
 /// Commands sent to the swarm task

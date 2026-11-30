@@ -335,6 +335,7 @@ fn note_received_nickname(s: &mut AppState, peer_id: &str, nickname: &str) {
 /// selects a DM vs a broadcast; an empty-content message that only carries a
 /// nickname is treated as a pure nickname update.
 fn handle_incoming_message(s: &mut AppState, msg: p2p_app::MessageEvent, is_direct: bool) {
+    let nickname_only = msg.is_nickname_only();
     let p2p_app::MessageEvent {
         content,
         peer_id,
@@ -348,8 +349,7 @@ fn handle_incoming_message(s: &mut AppState, msg: p2p_app::MessageEvent, is_dire
     if let Some(n) = nickname.as_deref() {
         note_received_nickname(s, &peer_id, n);
     }
-    if content.trim().is_empty() && nickname.is_some() && attachment.is_none() && reply_to.is_none()
-    {
+    if nickname_only {
         upsert_peer_last_seen(s, &peer_id, chrono::Utc::now().naive_utc());
         s.resort_peers();
         return;
@@ -786,11 +786,7 @@ async fn handle_group_message(state: &SharedState, msg: p2p_app::GroupMessageEve
     if let Some(n) = msg.nickname.as_deref() {
         note_received_nickname(&mut s, &msg.peer_id, n);
     }
-    if msg.content.trim().is_empty()
-        && msg.nickname.is_some()
-        && msg.attachment.is_none()
-        && msg.reply_to.is_none()
-    {
+    if msg.is_nickname_only() {
         upsert_peer_last_seen(&mut s, &msg.peer_id, chrono::Utc::now().naive_utc());
         s.resort_peers();
         return;

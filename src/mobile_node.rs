@@ -298,9 +298,9 @@ pub fn poll_event() -> Result<Option<SwarmEventJson>, String> {
         };
 
         // Side effects already ran in the forwarder task.
-        // Nickname-only messages are name-exchange side channels, not chat
-        // messages: skip them so they never reach Dart/web.
-        if is_nickname_only_dm(&ev) || is_nickname_only_group(&ev) {
+        // Nickname-only broadcast/DM/group messages are name-exchange side
+        // channels, not chat: skip them so they never reach Dart/web.
+        if ev.is_nickname_only() {
             continue;
         }
         return Ok(Some(event_to_json(ev)));
@@ -328,37 +328,6 @@ pub fn command_sender() -> Result<mpsc::Sender<SwarmCommand>, String> {
     node.cmd_tx
         .clone()
         .ok_or_else(|| "Node stopped".to_string())
-}
-
-/// True for `DirectMessage` events whose empty content carries only a
-/// nickname. These are the outgoing nickname-exchange DM we send on connect
-/// (echoed back by the peer) and similar name-only messages: the nickname is
-/// a peer-record update (handled by [`process_event_for_mobile`]), never a
-/// chat message to persist or surface in the UI. A reply snapshot makes the
-/// message real user traffic (US-006) even with an empty body.
-fn is_nickname_only_dm(ev: &SwarmEvent) -> bool {
-    matches!(
-        ev,
-        SwarmEvent::DirectMessage(m)
-            if m.content.trim().is_empty()
-                && m.nickname.is_some()
-                && m.attachment.is_none()
-                && m.reply_to.is_none()
-    )
-}
-
-/// True for `GroupMessage` events whose empty content carries only a nickname.
-/// These are name updates, not chat messages: persist no empty row and do not
-/// surface them to Flutter/web clients.
-fn is_nickname_only_group(ev: &SwarmEvent) -> bool {
-    matches!(
-        ev,
-        SwarmEvent::GroupMessage(m)
-            if m.content.trim().is_empty()
-                && m.nickname.is_some()
-                && m.attachment.is_none()
-                && m.reply_to.is_none()
-    )
 }
 
 /// Fan out swarm events to consumers, running each event's synchronous side
