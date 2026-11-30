@@ -135,13 +135,13 @@ fn test_ensure_self_nickname_regenerates_invalid_stored_name() {
         // Plant an invalid legacy value directly in DB; set_self_nickname now
         // rejects invalid names to keep the invariant unrepresentable.
         use diesel::ExpressionMethods as _;
-        let conn = &mut p2p_app::sqlite_connect().unwrap();
+        let mut conn = p2p_app::sqlite_connect().unwrap();
         diesel::update(p2p_app::generated::schema::identities::table)
             .set(
                 p2p_app::generated::schema::identities::self_nickname
                     .eq("this-name-is-way-too-long"),
             )
-            .execute(conn)
+            .execute(&mut conn)
             .unwrap();
         drop(conn);
 
