@@ -24,6 +24,7 @@ import 'package:p2p_app_flutter/src/util/notifications.dart'
     show ConversationFocusGuard, pushFocusedConversation;
 import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 /// How long an incoming "is typing" indicator stays visible without a refresh.
 const _typingTtl = Duration(seconds: 3);
@@ -134,8 +135,7 @@ class _DmChatScreenState extends State<DmChatScreen>
   }
 
   String get _peerId => widget.peer.peerId;
-  String get _label =>
-      _peerId.length >= 16 ? _peerId.substring(0, 16) : _peerId;
+  String get _label => shortIdTail(_peerId, max: 16);
 
   /// Resolve the conversation partner from Home's live roster by stable peer
   /// id. A refresh while the chat is open updates its header and context pane;
@@ -748,7 +748,7 @@ class _DmChatScreenState extends State<DmChatScreen>
             padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: Text(
-                (_peerId.length >= 8 ? _peerId.substring(0, 8) : _peerId),
+                shortIdTail(_peerId),
                 style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
               ),
             ),

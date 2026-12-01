@@ -11,6 +11,17 @@ const serviceChannel = MethodChannel('com.example.p2p_app_flutter/service');
 /// web build to `false` before `Platform` is ever evaluated).
 final bool isAndroid = kIsWeb ? false : Platform.isAndroid;
 
+/// Short display form of a stable id (peer id, group id, file id): the **last**
+/// [max] characters, unchanged when the id already fits.
+///
+/// The tail rule mirrors Rust's `fmt::short_peer_id` (which the TUI uses for
+/// every short-id label), so a truncated id reads as the same distinctive end
+/// marker in both frontends instead of a prefix here and a suffix there. Ids in
+/// this codebase are ASCII (base58/multibase, hex, UUID), so UTF-16 indexing is
+/// safe.
+String shortIdTail(String id, {int max = 8}) =>
+    id.length <= max ? id : id.substring(id.length - max);
+
 /// Network/topic name the node joins. Mirrors CHAT_TOPIC in the Rust core.
 const String kNetworkName = 'test-net';
 

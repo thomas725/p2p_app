@@ -10,6 +10,7 @@ import 'package:p2p_app_flutter/src/screens/messages.dart';
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show ConversationFocusGuard, pushFocusedConversation;
@@ -381,7 +382,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: Text(
-                (_groupId.length >= 8 ? _groupId.substring(0, 8) : _groupId),
+                shortIdTail(_groupId),
                 style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
               ),
             ),

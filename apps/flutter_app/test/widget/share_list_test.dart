@@ -488,7 +488,9 @@ void main() {
     expect(find.text('readonly'), findsOneWidget);
     expect(find.text('Manifest files'), findsOneWidget);
     expect(find.text('docs/readme.md'), findsOneWidget);
-    expect(find.text('12 B · abcdef01…'), findsOneWidget);
+    // The short file id is the *tail* (`shortIdTail`), matching Rust's
+    // `fmt::short_peer_id` rule the TUI uses.
+    expect(find.text('12 B · 23456789…'), findsOneWidget);
   });
 
   testWidgets('bind uses the picked directory and shows Rust-returned root', (

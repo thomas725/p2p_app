@@ -11,6 +11,7 @@ import 'package:p2p_app_flutter/src/screens/share_network.dart';
 import 'package:p2p_app_flutter/src/screens/share_publish.dart';
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride, PickFilesOverride;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 class ShareDetailScreen extends StatefulWidget {
   const ShareDetailScreen({
@@ -659,7 +660,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   }
 
   /// Content addresses are 64 hex characters; keep the subtitle readable.
-  String _shortId(String id) => id.length > 8 ? '${id.substring(0, 8)}…' : id;
+  String _shortId(String id) => id.length <= 8 ? id : '${shortIdTail(id)}…';
 }
 
 /// Creates an empty private share. Rust validates the name and resolves the
