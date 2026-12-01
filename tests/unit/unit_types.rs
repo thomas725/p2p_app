@@ -440,3 +440,77 @@ fn test_message_event_empty_content() {
         _ => panic!("expected BroadcastMessage"),
     }
 }
+
+#[test]
+fn test_is_nickname_only_predicate() {
+    assert!(is_nickname_only("", Some("Alice"), false, false));
+    assert!(is_nickname_only(" \t\n ", Some("Alice"), false, false));
+
+    // No announced name means this is an empty body, not a name exchange.
+    assert!(!is_nickname_only("", None, false, false));
+    // Any real content or payload makes it a chat row on every lane.
+    assert!(!is_nickname_only("hello", Some("Alice"), false, false));
+    assert!(!is_nickname_only("", Some("Alice"), true, false));
+    assert!(!is_nickname_only("", Some("Alice"), false, true));
+}
+
+#[test]
+fn test_nickname_only_event_methods_agree_on_every_lane() {
+    let attachment = crate::files::MessageAttachment {
+        file_id: "file-1".to_string(),
+        name: "notes.txt".to_string(),
+        size: 4,
+        mime: None,
+    };
+    let reply = crate::reply::ReplyRef::new("m0".to_string(), "Alice".to_string(), "hello");
+    let message = |content: &str, nickname: Option<&str>, with_payload: bool| MessageEvent {
+        content: content.to_string(),
+        peer_id: "peer1".to_string(),
+        latency: None,
+        nickname: nickname.map(str::to_string),
+        msg_id: None,
+        attachment: with_payload.then(|| attachment.clone()),
+        reply_to: with_payload.then(|| reply.clone()),
+        encrypted: false,
+    };
+    let group = |content: &str, nickname: Option<&str>, with_payload: bool| GroupMessageEvent {
+        group_id: "group-1".to_string(),
+        content: content.to_string(),
+        peer_id: "peer1".to_string(),
+        nickname: nickname.map(str::to_string),
+        msg_id: None,
+        attachment: with_payload.then(|| attachment.clone()),
+        reply_to: with_payload.then(|| reply.clone()),
+    };
+
+    assert!(message("", Some("Alice"), false).is_nickname_only());
+    assert!(group(" \n ", Some("Alice"), false).is_nickname_only());
+    assert!(SwarmEvent::BroadcastMessage(message("", Some("Alice"), false)).is_nickname_only());
+    assert!(SwarmEvent::DirectMessage(message("", Some("Alice"), false)).is_nickname_only());
+    assert!(SwarmEvent::GroupMessage(group("", Some("Alice"), false)).is_nickname_only());
+
+    for with_payload in [false, true] {
+        assert!(!message("hello", None, with_payload).is_nickname_only());
+        assert!(!message("hello", Some("Alice"), with_payload).is_nickname_only());
+        assert!(!message("", None, with_payload).is_nickname_only());
+        assert!(!group("", None, with_payload).is_nickname_only());
+        assert!(
+            !SwarmEvent::Receipt {
+                peer_id: "peer1".to_string(),
+                ack_for: "m1".to_string(),
+                received_at: None,
+            }
+            .is_nickname_only()
+        );
+    }
+}
+
+#[test]
+fn test_usize_limit_to_i64_clamps_to_diesel_limit_domain() {
+    assert_eq!(usize_limit_to_i64(0), 0);
+    assert_eq!(usize_limit_to_i64(42), 42);
+    if let Ok(max_usize) = usize::try_from(i64::MAX) {
+        assert_eq!(usize_limit_to_i64(max_usize), i64::MAX);
+    }
+    assert_eq!(usize_limit_to_i64(usize::MAX), i64::MAX);
+}
