@@ -3,7 +3,10 @@ use super::input_processor::process_input_event;
 use super::main_loop::RenderEvent;
 use super::state::{AppState, CallMediaStatus, SharedState};
 use super::state::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY, trim_history};
-use p2p_app::{DisplayMessage, PeerRecord, SwarmCommand, SwarmEvent, p2plog_debug, p2plog_error};
+use p2p_app::{
+    CallSignalKind, DisplayMessage, PeerRecord, SwarmCommand, SwarmEvent, p2plog_debug,
+    p2plog_error,
+};
 use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::mpsc;
@@ -539,10 +542,10 @@ async fn handle_call_signal_event(
     ev: SwarmEvent,
 ) {
     let (kind, call_id, peer_id) = match ev {
-        SwarmEvent::CallInvite { call_id, peer_id } => ("invite", call_id, peer_id),
-        SwarmEvent::CallAccepted { call_id, peer_id } => ("accept", call_id, peer_id),
-        SwarmEvent::CallRejected { call_id, peer_id } => ("reject", call_id, peer_id),
-        SwarmEvent::CallEnded { call_id, peer_id } => ("end", call_id, peer_id),
+        SwarmEvent::CallInvite { call_id, peer_id } => (CallSignalKind::Invite, call_id, peer_id),
+        SwarmEvent::CallAccepted { call_id, peer_id } => (CallSignalKind::Accept, call_id, peer_id),
+        SwarmEvent::CallRejected { call_id, peer_id } => (CallSignalKind::Reject, call_id, peer_id),
+        SwarmEvent::CallEnded { call_id, peer_id } => (CallSignalKind::End, call_id, peer_id),
         other => {
             p2plog_error(format!("unexpected call event: {other:?}"));
             return;
@@ -705,7 +708,7 @@ async fn handle_reaction_event(state: &SharedState, msg_id: String) {
 async fn handle_call_event(
     state: &SharedState,
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
-    kind: &str,
+    kind: CallSignalKind,
     call_id: &str,
     peer_id: &str,
 ) {
@@ -716,7 +719,7 @@ async fn handle_call_event(
     let mut s = state.lock().await;
     let mut settled = false;
     match kind {
-        "invite" => {
+        CallSignalKind::Invite => {
             let active = s
                 .call_session
                 .as_ref()
@@ -735,7 +738,7 @@ async fn handle_call_event(
                 let matched =
                     session.on_signal(&p2p_app::CallSignal::new(kind, call_id.to_string()));
                 accepted_now = matched
-                    && kind == "accept"
+                    && kind == CallSignalKind::Accept
                     && !was_in_call
                     && session.state == p2p_app::CallState::InCall;
                 settled = !session.is_active();
@@ -767,16 +770,19 @@ async fn handle_call_event(
         let _ = swarm_cmd_tx
             .send(SwarmCommand::SendCallSignal {
                 peer_id: peer_id.to_string(),
-                signal: Box::new(p2p_app::CallSignal::new("reject", call_id.to_string())),
+                signal: Box::new(p2p_app::CallSignal::new(
+                    CallSignalKind::Reject,
+                    call_id.to_string(),
+                )),
             })
             .await;
     }
 
     p2plog_debug(match kind {
-        "invite" => format!("Incoming call {call_id} from {peer_id}"),
-        "accept" => format!("Call {call_id} accepted by {peer_id}"),
-        "reject" => format!("Call {call_id} declined by {peer_id}"),
-        _ => format!("Call {call_id} ended with {peer_id}"),
+        CallSignalKind::Invite => format!("Incoming call {call_id} from {peer_id}"),
+        CallSignalKind::Accept => format!("Call {call_id} accepted by {peer_id}"),
+        CallSignalKind::Reject => format!("Call {call_id} declined by {peer_id}"),
+        CallSignalKind::End => format!("Call {call_id} ended with {peer_id}"),
     });
 }
 

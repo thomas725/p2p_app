@@ -36,15 +36,55 @@ fn typing_signal_builder_and_json_roundtrip() {
 
 #[test]
 fn call_signal_builder_and_json_roundtrip() {
-    let sig = CallSignal::new("invite", "c1".into());
-    assert_eq!(sig.kind, "invite");
+    let sig = CallSignal::new(CallSignalKind::Invite, "c1".into());
+    assert_eq!(sig.kind, CallSignalKind::Invite);
     assert_eq!(sig.call_id, "c1");
     assert!(sig.descriptor.is_none());
     let json = serde_json::to_string(&sig).expect("serialize");
     let parsed: CallSignal = serde_json::from_str(&json).expect("deserialize");
-    assert_eq!(parsed.kind, "invite");
+    assert_eq!(parsed.kind, CallSignalKind::Invite);
     assert_eq!(parsed.call_id, "c1");
     assert!(parsed.descriptor.is_none());
+}
+
+/// The wire tokens are part of the protocol: every kind serializes to its
+/// lowercase name, parses back, and the text boundary used by the Dart/web
+/// callers round-trips through `FromStr`/`Display`.
+#[test]
+fn call_signal_kind_tokens_are_stable() {
+    for (kind, token) in [
+        (CallSignalKind::Invite, "invite"),
+        (CallSignalKind::Accept, "accept"),
+        (CallSignalKind::Reject, "reject"),
+        (CallSignalKind::End, "end"),
+    ] {
+        assert_eq!(kind.as_str(), token);
+        assert_eq!(kind.to_string(), token);
+        assert_eq!(token.parse::<CallSignalKind>(), Ok(kind));
+        let encoded = serde_json::to_string(&kind).expect("serialize kind");
+        assert_eq!(encoded, format!("\"{token}\""));
+        assert_eq!(
+            serde_json::from_str::<CallSignalKind>(&encoded).expect("deserialize kind"),
+            kind
+        );
+    }
+    assert!(
+        "ring".parse::<CallSignalKind>().is_err(),
+        "an unknown kind must not parse"
+    );
+}
+
+/// An unknown `kind` token now fails at decode time instead of reaching the
+/// handler as an unchecked string.
+#[test]
+fn call_signal_rejects_unknown_kind_on_decode() {
+    let decoded = serde_json::from_str::<CallSignal>(
+        r#"{"kind":"ring","call_id":"c1","timestamp":0.0,"descriptor":null}"#,
+    );
+    assert!(decoded.is_err(), "unknown kind must not deserialize");
+    // A missing `kind` is likewise rejected — the field has no default.
+    let missing = serde_json::from_str::<CallSignal>(r#"{"call_id":"c1"}"#);
+    assert!(missing.is_err(), "kind is required");
 }
 
 #[test]

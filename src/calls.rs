@@ -1,16 +1,16 @@
-//! Call session model (calls lane; signaling slice).
+//! Call session model (calls lane).
 //!
-//! The wire protocol ([`CallSignal`]/[`crate::behavior::CallSignalAck`], plus the transport
-//! lane) lives in [`crate::behavior`]; this module holds the canonical
+//! The wire protocol ([`CallSignal`]/[`crate::behavior::CallSignalAck`], plus the
+//! transport lane) lives in [`crate::behavior`]; this module holds the canonical
 //! per-session state machine both frontends evolve. Signals only *carry* the
 //! wire intent — a local session is updated here when a matching signal lands
 //! (an inbound request, or the peer's answer to one of our own signals).
 //!
-//! Media transport (audio/video) is explicitly out of scope for this module
-//! and lands on a later `calls`-gated slice; [`CallSignal::descriptor`] is the
-//! reserved seam for its offer/answer payload.
+//! The media transport itself is un-gated and lives in [`crate::call_media`];
+//! [`CallSignal::descriptor`] remains the reserved seam for an offer/answer
+//! payload if one is ever needed.
 
-use crate::behavior::CallSignal;
+use crate::behavior::{CallSignal, CallSignalKind};
 
 /// The stage a call session is in, as seen by the local side.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -76,10 +76,10 @@ impl CallSession {
         if signal.call_id != self.call_id {
             return false;
         }
-        match signal.kind.as_str() {
-            "accept" => self.state = CallState::InCall,
-            "reject" | "end" => self.state = CallState::Ended,
-            _ => return false,
+        match signal.kind {
+            CallSignalKind::Accept => self.state = CallState::InCall,
+            CallSignalKind::Reject | CallSignalKind::End => self.state = CallState::Ended,
+            CallSignalKind::Invite => return false,
         }
         true
     }

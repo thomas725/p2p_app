@@ -1664,29 +1664,34 @@ async fn handle_friend_request(
 #[must_use]
 fn media_ends_for_signal(
     media: Option<&MediaSession>,
-    kind: &str,
+    kind: crate::behavior::CallSignalKind,
     call_id: &str,
     peer_id: &str,
 ) -> bool {
-    matches!(kind, "reject" | "end")
-        && media.is_some_and(|session| session.is_for(call_id, peer_id))
+    matches!(
+        kind,
+        crate::behavior::CallSignalKind::Reject | crate::behavior::CallSignalKind::End
+    ) && media.is_some_and(|session| session.is_for(call_id, peer_id))
 }
 
 /// Map an inbound call-signal kind onto the frontend event it produces.
 ///
-/// The four known kinds map one-to-one onto a [`SwarmEvent`]; an unknown kind
-/// yields no event. Kept pure so the wire-to-event mapping is directly testable
-/// and the request handler does not repeat the same struct literal four times.
+/// The four kinds map one-to-one onto a [`SwarmEvent`]. Kept pure so the
+/// wire-to-event mapping is directly testable and the request handler does not
+/// repeat the same struct literal four times.
 #[must_use]
-fn call_event_for_signal(kind: &str, call_id: &str, peer_id: &str) -> Option<SwarmEvent> {
+fn call_event_for_signal(
+    kind: crate::behavior::CallSignalKind,
+    call_id: &str,
+    peer_id: &str,
+) -> SwarmEvent {
     let call_id = call_id.to_owned();
     let peer_id = peer_id.to_owned();
     match kind {
-        "invite" => Some(SwarmEvent::CallInvite { call_id, peer_id }),
-        "accept" => Some(SwarmEvent::CallAccepted { call_id, peer_id }),
-        "reject" => Some(SwarmEvent::CallRejected { call_id, peer_id }),
-        "end" => Some(SwarmEvent::CallEnded { call_id, peer_id }),
-        _ => None,
+        crate::behavior::CallSignalKind::Invite => SwarmEvent::CallInvite { call_id, peer_id },
+        crate::behavior::CallSignalKind::Accept => SwarmEvent::CallAccepted { call_id, peer_id },
+        crate::behavior::CallSignalKind::Reject => SwarmEvent::CallRejected { call_id, peer_id },
+        crate::behavior::CallSignalKind::End => SwarmEvent::CallEnded { call_id, peer_id },
     }
 }
 
@@ -1713,37 +1718,23 @@ async fn handle_call_signal(
             request, channel, ..
         } => {
             // Decide before the match consumes `peer_id_str` into the event.
-            let ends_media = media_ends_for_signal(
-                media.as_ref(),
-                request.kind.as_str(),
-                &request.call_id,
-                &peer_id_str,
-            );
-            let event = call_event_for_signal(&request.kind, &request.call_id, &peer_id_str);
-            let ack = if event.is_some() {
-                crate::behavior::CallSignalAck {
-                    ok: true,
-                    reason: None,
-                }
-            } else {
-                crate::behavior::CallSignalAck {
-                    ok: false,
-                    reason: Some(format!("unknown call-signal kind: {}", request.kind)),
-                }
-            };
-            if let Some(ev) = event {
-                let _ = event_tx.send(ev).await;
-            }
+            let ends_media =
+                media_ends_for_signal(media.as_ref(), request.kind, &request.call_id, &peer_id_str);
+            let event = call_event_for_signal(request.kind, &request.call_id, &peer_id_str);
+            let _ = event_tx.send(event).await;
             // A rejected or ended call has no audio left to carry. Drop the
             // session only when the signal belongs to it; a foreign/stale
             // reject or end must not silently kill a healthy call's audio.
             if ends_media {
                 *media = None;
             }
-            let _ = swarm
-                .behaviour_mut()
-                .call_signaling
-                .send_response(channel, ack);
+            let _ = swarm.behaviour_mut().call_signaling.send_response(
+                channel,
+                crate::behavior::CallSignalAck {
+                    ok: true,
+                    reason: None,
+                },
+            );
         }
         libp2p::request_response::Message::Response { response, .. } => {
             if let Some(reason) = response.reason {

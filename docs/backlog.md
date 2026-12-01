@@ -486,6 +486,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Call-signal kind is a typed enum | 2026-12-01 | [`archive/2026-12-01_call_signal_kind_enum.md`](archive/2026-12-01_call_signal_kind_enum.md) |
 | One shared nickname-only rule | 2026-11-30 | [`archive/2026-11-30_nickname_only_rule_shared.md`](archive/2026-11-30_nickname_only_rule_shared.md) |
 | Nickname-only persistence guard | 2026-11-30 | [`archive/2026-11-30_nickname_only_persist_guard.md`](archive/2026-11-30_nickname_only_persist_guard.md) |
 | Nickname-only group message guard | 2026-11-29 | [`archive/2026-11-29_nickname_only_group_message_guard.md`](archive/2026-11-29_nickname_only_group_message_guard.md) |

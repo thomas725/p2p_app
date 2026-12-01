@@ -150,6 +150,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_nickname_only_group_message_guard.md](2026-11-29_nickname_only_group_message_guard.md) | Nickname-only group messages are treated as name updates, not persisted chat rows | 2026-11-29 |
 | [2026-11-30_nickname_only_rule_shared.md](2026-11-30_nickname_only_rule_shared.md) | One Rust predicate decides nickname-only name updates; broadcasts now match too | 2026-11-30 |
 | [2026-11-30_nickname_only_persist_guard.md](2026-11-30_nickname_only_persist_guard.md) | `save_incoming_message` refuses nickname-only payloads as a second line of defense | 2026-11-30 |
+| [2026-12-01_call_signal_kind_enum.md](2026-12-01_call_signal_kind_enum.md) | `CallSignal.kind` is a typed enum; unknown intents cannot exist in Rust and text parses at the boundary | 2026-12-01 |
 | [2026-11-29_verified_friend_request_notice.md](2026-11-29_verified_friend_request_notice.md) | A verified account proof is labelled verified in Rust's canonical friend-request notice | 2026-11-29 |
 | [2026-11-29_tui_share_add_file.md](2026-11-29_tui_share_add_file.md) | Original bound-folder single-file TUI add; superseded by the arbitrary-path multi-file helper below | 2026-11-29 |
 | [2026-11-29_tui_share_add_files.md](2026-11-29_tui_share_add_files.md) | TUI Shares adds explicit local files through a shared captured-target prompt and the canonical Rust helper | 2026-11-29 |

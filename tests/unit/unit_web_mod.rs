@@ -309,6 +309,24 @@ fn documented_params_methods_are_routed() {
     );
 }
 
+#[tokio::test]
+async fn send_call_signal_rejects_unknown_kind_at_the_web_boundary() {
+    // Dart/web callers still speak text for the signal kind, but Rust parses it
+    // before queueing: an unknown token must fail here rather than reach the
+    // wire as an unchecked string (which the typed `CallSignal` would refuse to
+    // encode anyway). The parse happens before any node or DB work.
+    let response = frame(
+        r#"{"id": 21, "method": "sendCallSignal", "params": {"peerId": "p", "callId": "c", "kind": "ring"}}"#,
+    )
+    .await;
+    assert_eq!(response.get("id"), Some(&json!(21)));
+    let err = response
+        .get("err")
+        .and_then(Value::as_str)
+        .expect("unknown kind must be an error frame");
+    assert!(err.contains("unknown call-signal kind"), "got: {err}");
+}
+
 #[test]
 fn friend_request_decision_params_match_the_web_json_shape() {
     // Both bindings are camelCase on the wire; Rust must not require the Dart

@@ -312,7 +312,11 @@ proposal above are bolded):
 - **Call signaling, slices A–C (2026-10-02/03):** landed three slices ahead of the media lane.
   - **Transport (slice A):** a `request_response` lane (`/p2p-chat/call/1.0.0`, `CallSignal`,
     `CallSignalAck`) mirrored after device-binding; caller minted `call_id` (`gen_msg_id`);
-    `CallSignal::new(kind, call_id)` echoes the id on every kind (`invite`/`accept`/`reject`/`end`).
+    `CallSignal::new(kind: CallSignalKind, call_id)` echoes the id on every kind. The kind is a
+    typed enum whose wire form is the lowercase variant name (`invite`/`accept`/`reject`/`end`),
+    so an unknown token fails to decode instead of flowing through as an unchecked string; Dart
+    and web callers still submit text, which `mobile_node::send_call_signal` parses at the
+    boundary.
     The shared `calls::CallSession`/`CallState` machine is the canonical session model both
     frontends use: `outgoing(peer)` mints, `incoming(call_id, peer)` adopts an invite,
     `on_signal` mutates only when the echoed `call_id` matches (stale/foreign ids are no-ops),

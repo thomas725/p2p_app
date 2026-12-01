@@ -2919,7 +2919,7 @@ fn call_state(peer: &str, state: p2p_app::CallState) -> AppState {
 fn assert_send_call_signal(
     rx: &mut mpsc::Receiver<SwarmCommand>,
     expected_peer: &str,
-    expected_kind: &str,
+    expected_kind: p2p_app::CallSignalKind,
 ) {
     match rx.try_recv().expect("call signal queued") {
         SwarmCommand::SendCallSignal { peer_id, signal } => {
@@ -2996,7 +2996,7 @@ async fn test_c_key_on_contacts_starts_outgoing_call() {
         p2p_app::CallState::Calling
     );
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "invite");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::Invite);
 }
 
 #[tokio::test]
@@ -3021,7 +3021,7 @@ async fn test_c_key_on_peer_info_starts_outgoing_call() {
     assert!(s.call_session.is_some());
     assert_eq!(s.call_session.as_ref().unwrap().peer_id, "bob-d1");
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "invite");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::Invite);
 }
 
 #[tokio::test]
@@ -3050,7 +3050,7 @@ async fn test_call_overlay_a_accepts_ringing() {
         p2p_app::CallState::InCall
     );
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "accept");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::Accept);
     assert_start_call_media(&mut swarm_cmd_rx, "bob-d1");
 }
 
@@ -3074,7 +3074,7 @@ async fn test_call_overlay_any_key_declines_ringing() {
     let s = state.lock().await;
     assert!(s.call_session.is_none(), "session cleared after decline");
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "reject");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::Reject);
 }
 
 #[tokio::test]
@@ -3097,7 +3097,7 @@ async fn test_call_overlay_esc_declines_ringing() {
     let s = state.lock().await;
     assert!(s.call_session.is_none());
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "reject");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::Reject);
 }
 
 #[tokio::test]
@@ -3119,7 +3119,7 @@ async fn test_call_overlay_c_cancels_calling() {
     let s = state.lock().await;
     assert!(s.call_session.is_none());
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "end");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::End);
     assert_stop_call_media(&mut swarm_cmd_rx);
 }
 
@@ -3142,7 +3142,7 @@ async fn test_call_overlay_esc_cancels_calling() {
     let s = state.lock().await;
     assert!(s.call_session.is_none());
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "end");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::End);
     assert_stop_call_media(&mut swarm_cmd_rx);
 }
 
@@ -3188,7 +3188,7 @@ async fn test_call_overlay_esc_hangs_up_incall() {
     let s = state.lock().await;
     assert!(s.call_session.is_none());
     drop(s);
-    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", "end");
+    assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::End);
     assert_stop_call_media(&mut swarm_cmd_rx);
 }
 

@@ -1850,24 +1850,14 @@ async fn assert_call_session(
     )
 }
 
-fn call_event(kind: &str, call_id: &str, peer_id: &str) -> SwarmEvent {
+fn call_event(kind: CallSignalKind, call_id: &str, peer_id: &str) -> SwarmEvent {
+    let call_id = call_id.to_string();
+    let peer_id = peer_id.to_string();
     match kind {
-        "invite" => SwarmEvent::CallInvite {
-            call_id: call_id.to_string(),
-            peer_id: peer_id.to_string(),
-        },
-        "accept" => SwarmEvent::CallAccepted {
-            call_id: call_id.to_string(),
-            peer_id: peer_id.to_string(),
-        },
-        "reject" => SwarmEvent::CallRejected {
-            call_id: call_id.to_string(),
-            peer_id: peer_id.to_string(),
-        },
-        _ => SwarmEvent::CallEnded {
-            call_id: call_id.to_string(),
-            peer_id: peer_id.to_string(),
-        },
+        CallSignalKind::Invite => SwarmEvent::CallInvite { call_id, peer_id },
+        CallSignalKind::Accept => SwarmEvent::CallAccepted { call_id, peer_id },
+        CallSignalKind::Reject => SwarmEvent::CallRejected { call_id, peer_id },
+        CallSignalKind::End => SwarmEvent::CallEnded { call_id, peer_id },
     }
 }
 
@@ -1876,7 +1866,7 @@ async fn test_call_invite_adopts_ringing_session() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
     process_swarm_event(
-        call_event("invite", "call-1", "bob-d1"),
+        call_event(CallSignalKind::Invite, "call-1", "bob-d1"),
         &state,
         &swarm_cmd_tx,
     )
@@ -1893,7 +1883,7 @@ async fn test_call_invite_while_on_live_call_sends_reject_and_keeps_first() {
     let state = Arc::new(Mutex::new(app));
     let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(1);
     process_swarm_event(
-        call_event("invite", "other-call", "bob-d1"),
+        call_event(CallSignalKind::Invite, "other-call", "bob-d1"),
         &state,
         &swarm_cmd_tx,
     )
@@ -1903,7 +1893,7 @@ async fn test_call_invite_while_on_live_call_sends_reject_and_keeps_first() {
     match swarm_cmd_rx.try_recv() {
         Ok(SwarmCommand::SendCallSignal { peer_id, signal }) => {
             assert_eq!(peer_id, "bob-d1");
-            assert_eq!(signal.kind, "reject");
+            assert_eq!(signal.kind, CallSignalKind::Reject);
             assert_eq!(signal.call_id, "other-call");
         }
         other => panic!("expected a reject signal, got {other:?}"),
@@ -1919,7 +1909,7 @@ async fn test_call_invite_retransmit_of_active_call_is_not_rejected() {
     let state = Arc::new(Mutex::new(app));
     let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(1);
     process_swarm_event(
-        call_event("invite", "live-call", "alice-d1"),
+        call_event(CallSignalKind::Invite, "live-call", "alice-d1"),
         &state,
         &swarm_cmd_tx,
     )
@@ -1946,7 +1936,7 @@ async fn test_call_invite_adopted_after_settled_session() {
     let state = Arc::new(Mutex::new(app));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
     process_swarm_event(
-        call_event("invite", "fresh-call", "bob-d1"),
+        call_event(CallSignalKind::Invite, "fresh-call", "bob-d1"),
         &state,
         &swarm_cmd_tx,
     )
@@ -1963,7 +1953,7 @@ async fn test_call_accept_upgrades_outgoing_to_incall() {
     let state = Arc::new(Mutex::new(app));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
     process_swarm_event(
-        call_event("accept", &call_id, "bob-d1"),
+        call_event(CallSignalKind::Accept, &call_id, "bob-d1"),
         &state,
         &swarm_cmd_tx,
     )
@@ -1978,7 +1968,7 @@ async fn test_call_accept_ignores_foreign_call_id() {
     let state = Arc::new(Mutex::new(app));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
     process_swarm_event(
-        call_event("accept", "wrong-call", "bob-d1"),
+        call_event(CallSignalKind::Accept, "wrong-call", "bob-d1"),
         &state,
         &swarm_cmd_tx,
     )
@@ -1994,7 +1984,7 @@ async fn test_call_reject_clears_session() {
     let state = Arc::new(Mutex::new(app));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
     process_swarm_event(
-        call_event("reject", &call_id, "bob-d1"),
+        call_event(CallSignalKind::Reject, &call_id, "bob-d1"),
         &state,
         &swarm_cmd_tx,
     )
@@ -2009,7 +1999,7 @@ async fn test_call_end_clears_session() {
     let state = Arc::new(Mutex::new(app));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
     process_swarm_event(
-        call_event("end", "in-call", "alice-d1"),
+        call_event(CallSignalKind::End, "in-call", "alice-d1"),
         &state,
         &swarm_cmd_tx,
     )

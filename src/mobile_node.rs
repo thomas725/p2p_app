@@ -1113,7 +1113,11 @@ pub fn respond_friend_request(
 #[flutter_rust_bridge::frb(ignore)]
 pub fn start_call(peer_id: String) -> Result<String, String> {
     let call_id = crate::gen_msg_id();
-    send_call_signal(peer_id, call_id.clone(), "invite".to_string())?;
+    send_call_signal(
+        peer_id,
+        call_id.clone(),
+        crate::behavior::CallSignalKind::Invite.to_string(),
+    )?;
     Ok(call_id)
 }
 
@@ -1121,13 +1125,18 @@ pub fn start_call(peer_id: String) -> Result<String, String> {
 /// is echoed by every kind and pins the session (mint a fresh one with
 /// [`Self::start_call`]).
 ///
+/// `kind` is text from the Dart/web caller, parsed here so an unknown token is
+/// rejected before it reaches the wire.
+///
 /// # Errors
-/// Returns an error if the request is refused by the running node.
+/// Returns an error if the kind is unknown or the request is refused by the
+/// running node.
 #[flutter_rust_bridge::frb(ignore)]
 pub fn send_call_signal(peer_id: String, call_id: String, kind: String) -> Result<(), String> {
+    let kind: crate::behavior::CallSignalKind = kind.parse()?;
     if !blocking_send_cmd(SwarmCommand::SendCallSignal {
         peer_id,
-        signal: Box::new(crate::behavior::CallSignal::new(&kind, call_id)),
+        signal: Box::new(crate::behavior::CallSignal::new(kind, call_id)),
     }) {
         return Err("Failed to queue call signal: node not running".into());
     }

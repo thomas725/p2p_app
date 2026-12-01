@@ -352,21 +352,74 @@ pub struct FriendRequestAck {
 pub type FriendRequestCodec =
     libp2p::request_response::json::codec::Codec<FriendRequest, FriendRequestAck>;
 
+/// Which intent a [`CallSignal`] carries.
+///
+/// The wire form is the lowercase variant name (`"invite"`, `"accept"`,
+/// `"reject"`, `"end"`), and this enum is the only place that mapping lives: an
+/// unknown kind fails to decode instead of flowing through as an unchecked
+/// string, and Rust code matches the type instead of repeating string literals.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum CallSignalKind {
+    /// Caller → callee: start a session.
+    Invite,
+    /// Callee → caller: the session is live.
+    Accept,
+    /// Either side: decline a ringing invite.
+    Reject,
+    /// Either side: hang up a pending or live session.
+    End,
+}
+
+impl CallSignalKind {
+    /// Canonical wire token for this kind.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Invite => "invite",
+            Self::Accept => "accept",
+            Self::Reject => "reject",
+            Self::End => "end",
+        }
+    }
+}
+
+impl std::fmt::Display for CallSignalKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl std::str::FromStr for CallSignalKind {
+    type Err = String;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "invite" => Ok(Self::Invite),
+            "accept" => Ok(Self::Accept),
+            "reject" => Ok(Self::Reject),
+            "end" => Ok(Self::End),
+            other => Err(format!("unknown call-signal kind: {other}")),
+        }
+    }
+}
+
 /// Call-signaling exchange payload (calls lane; signaling first, media later).
 ///
-/// One wire type, four `kind`s — the caller mints the end-to-end `call_id`
-/// (via `gen_msg_id`) and every side echoes it back, so each side can match
-/// signals to its live session.
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
-#[serde(default)]
+/// One wire type, four [`CallSignalKind`]s — the caller mints the end-to-end
+/// `call_id` (via `gen_msg_id`) and every side echoes it back, so each side can
+/// match signals to its live session.
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CallSignal {
-    /// `"invite"` | `"accept"` | `"reject"` | `"end"`
-    pub kind: String,
+    /// Which intent this signal carries.
+    pub kind: CallSignalKind,
     /// Session id minted by the caller; echoed by every later signal.
     pub call_id: String,
     /// Unix seconds when the signal was sent.
+    #[serde(default)]
     pub timestamp: f64,
     /// Reserved: media offer/answer descriptor (SDP/ICE) when media lands.
+    #[serde(default)]
     pub descriptor: Option<String>,
 }
 
@@ -374,9 +427,9 @@ impl CallSignal {
     /// Build a signal of the given kind for a session, stamping the current
     /// time and leaving the reserved media descriptor empty.
     #[must_use]
-    pub fn new(kind: &str, call_id: String) -> Self {
+    pub fn new(kind: CallSignalKind, call_id: String) -> Self {
         Self {
-            kind: kind.to_string(),
+            kind,
             call_id,
             timestamp: crate::current_timestamp(),
             descriptor: None,

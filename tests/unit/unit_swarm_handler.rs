@@ -1,4 +1,5 @@
 use super::*;
+use crate::behavior::CallSignalKind;
 use serial_test::serial;
 use std::sync::{Mutex, OnceLock};
 use tempfile::TempDir;
@@ -23,19 +24,27 @@ fn with_test_db(f: impl FnOnce()) {
 
 #[test]
 fn call_signal_kinds_map_to_exactly_one_event() {
-    // The four known kinds map one-to-one onto a frontend event carrying the
-    // caller-minted id and the signing peer; a foreign kind maps to nothing so
-    // the handler rejects it with an explanatory ack.
+    // The four kinds map one-to-one onto a frontend event carrying the
+    // caller-minted id and the signing peer. The type system now makes an
+    // unknown kind unrepresentable, so there is no "foreign kind" branch left
+    // to test.
     type EventCheck = fn(&SwarmEvent) -> bool;
-    let cases: &[(&str, EventCheck)] = &[
-        ("invite", |ev| matches!(ev, SwarmEvent::CallInvite { .. })),
-        ("accept", |ev| matches!(ev, SwarmEvent::CallAccepted { .. })),
-        ("reject", |ev| matches!(ev, SwarmEvent::CallRejected { .. })),
-        ("end", |ev| matches!(ev, SwarmEvent::CallEnded { .. })),
+    let cases: &[(CallSignalKind, EventCheck)] = &[
+        (CallSignalKind::Invite, |ev| {
+            matches!(ev, SwarmEvent::CallInvite { .. })
+        }),
+        (CallSignalKind::Accept, |ev| {
+            matches!(ev, SwarmEvent::CallAccepted { .. })
+        }),
+        (CallSignalKind::Reject, |ev| {
+            matches!(ev, SwarmEvent::CallRejected { .. })
+        }),
+        (CallSignalKind::End, |ev| {
+            matches!(ev, SwarmEvent::CallEnded { .. })
+        }),
     ];
     for &(kind, is_expected) in cases {
-        let event = call_event_for_signal(kind, "call-7", "peer-x")
-            .unwrap_or_else(|| panic!("no event for {kind}"));
+        let event = call_event_for_signal(kind, "call-7", "peer-x");
         assert!(is_expected(&event), "wrong event for {kind}: {event:?}");
         match event {
             SwarmEvent::CallInvite { call_id, peer_id }
@@ -48,8 +57,6 @@ fn call_signal_kinds_map_to_exactly_one_event() {
             other => panic!("unexpected event for {kind}: {other:?}"),
         }
     }
-    assert!(call_event_for_signal("ring", "call-7", "peer-x").is_none());
-    assert!(call_event_for_signal("", "call-7", "peer-x").is_none());
 }
 
 #[test]
@@ -60,13 +67,13 @@ fn only_the_active_calls_own_reject_or_end_ends_media() {
     let media = Some(MediaSession::new("call-1".into(), "peer-a".into()));
     assert!(media_ends_for_signal(
         media.as_ref(),
-        "reject",
+        CallSignalKind::Reject,
         "call-1",
         "peer-a"
     ));
     assert!(media_ends_for_signal(
         media.as_ref(),
-        "end",
+        CallSignalKind::End,
         "call-1",
         "peer-a"
     ));
@@ -74,31 +81,36 @@ fn only_the_active_calls_own_reject_or_end_ends_media() {
     // Foreign peer echoing the live id, or the right peer with a stale id.
     assert!(!media_ends_for_signal(
         media.as_ref(),
-        "end",
+        CallSignalKind::End,
         "call-1",
         "peer-b"
     ));
     assert!(!media_ends_for_signal(
         media.as_ref(),
-        "reject",
+        CallSignalKind::Reject,
         "call-2",
         "peer-a"
     ));
     // Non-terminal signal kinds never tear down media.
     assert!(!media_ends_for_signal(
         media.as_ref(),
-        "accept",
+        CallSignalKind::Accept,
         "call-1",
         "peer-a"
     ));
     assert!(!media_ends_for_signal(
         media.as_ref(),
-        "invite",
+        CallSignalKind::Invite,
         "call-1",
         "peer-a"
     ));
     // No live session: nothing to tear down.
-    assert!(!media_ends_for_signal(None, "end", "call-1", "peer-a"));
+    assert!(!media_ends_for_signal(
+        None,
+        CallSignalKind::End,
+        "call-1",
+        "peer-a"
+    ));
 }
 
 #[test]
