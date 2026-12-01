@@ -55,15 +55,12 @@ pub fn reply_draft(
 }
 
 /// Sender tag frozen into a draft: the resolved nickname first, then the short
-/// peer ID, with `Me` only as a last resort for rows we sent ourselves.
+/// peer ID (the last 8 characters, matching [`crate::fmt::short_peer_id`] and
+/// the TUI transcript tag), with `Me` only as a last resort for rows we sent
+/// ourselves.
 fn reply_sender_label(sender_nickname: Option<&str>, peer_id: Option<&str>) -> String {
     sender_nickname.map_or_else(
-        || {
-            peer_id.map_or_else(
-                || "Me".to_string(),
-                |peer_id| peer_id.chars().take(12).collect(),
-            )
-        },
+        || peer_id.map_or_else(|| "Me".to_string(), crate::fmt::short_peer_id),
         str::to_string,
     )
 }

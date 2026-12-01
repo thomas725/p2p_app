@@ -9,12 +9,15 @@
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 /// Canonical sender label for a message row: the Rust-resolved nickname (our
 /// own rows carry the installed self nickname; others the announced/petname
-/// label) or the short peer id, with `Me` only as a last-resort own-row label.
-/// Shared by the bubble header and the copy-to-clipboard transcript, and
-/// mirrored by `mobile_api::reply_sender_label` for the frozen quote.
+/// label) or the short peer id tail (`shortIdTail`, the same last-8 rule as
+/// Rust's `fmt::short_peer_id` and the TUI transcript tag), with `Me` only as
+/// a last-resort own-row label. Shared by the bubble header and the
+/// copy-to-clipboard transcript, and mirrored by `mobile_api::reply_sender_label`
+/// for the frozen quote.
 ///
 /// [isOwn] defaults to the wire rule (`peerId == null`) but can be supplied by
 /// widgets that track ownership separately (e.g. `MessageBubble`).
@@ -25,7 +28,7 @@ String messageSenderLabel(ChatMessage message, {bool? isOwn}) {
   if (own) return 'Me';
   final peerId = message.peerId;
   if (peerId == null) return 'Unknown';
-  return peerId.length >= 12 ? peerId.substring(0, 12) : peerId;
+  return shortIdTail(peerId);
 }
 
 /// The canonical quoted header Rust prepends to a transcript line.
@@ -36,9 +39,9 @@ String quotedHeader(ReplyRef reply) => '↳ ${reply.sender}: ${reply.preview}';
 /// drift from the TUI's quote capture. Returns null when the row has no stable
 /// wire id (the Reply action is disabled for those rows in every chat surface).
 Future<ReplyRef?> replyDraftFor(ChatMessage message) => nodeApi.replyDraft(
-      msgId: message.msgId,
-      senderNickname: message.senderNickname,
-      peerId: message.peerId,
-      content: message.content,
-      attachment: message.attachment,
-    );
+  msgId: message.msgId,
+  senderNickname: message.senderNickname,
+  peerId: message.peerId,
+  content: message.content,
+  attachment: message.attachment,
+);

@@ -68,6 +68,8 @@ fn reply_draft_resolves_sender_and_bounds_preview() {
     .expect("fallback draft");
     assert_eq!(fallback.sender, "Me");
 
+    // An unnamed peer freezes the same short-id tail the TUI transcript tag
+    // uses, so a quote captured in either frontend reads the same.
     let peer = reply_draft(
         Some("peer-1".to_string()),
         None,
@@ -76,7 +78,7 @@ fn reply_draft_resolves_sender_and_bounds_preview() {
         None,
     )
     .expect("peer draft");
-    assert_eq!(peer.sender, "abcdefghijkl");
+    assert_eq!(peer.sender, "ghijklmn");
     assert_eq!(peer.preview, "many words here");
 
     let long = reply_draft(Some("long-1".to_string()), None, None, "x".repeat(81), None)
