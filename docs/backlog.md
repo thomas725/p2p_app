@@ -65,6 +65,30 @@ render Rust-owned strings. Location rides sealed DMs, and a track always keys
 on one exact sending device. Full record:
 [`archive/2026-11-27_device_location_sharing.md`](archive/2026-11-27_device_location_sharing.md).
 
+### Direct address invite (no DHT) — **open**
+
+Allow a peer with a publicly reachable port to generate a shareable invite
+string for friends, without DHT lookup.
+
+- **Generate**: Rust builds an invite containing the local install peer ID, one
+  or more reachable IP+port addresses (normalized to dialable multiaddrs
+  carrying `/p2p/<peer-id>`), `issued_at`, and a user-chosen validity duration /
+  `expires_at`. The invite is signed by the local install identity so receivers
+  can verify that peer generated it for that address+time window and intended to
+  be contacted there during that window.
+- **Accept**: Rust parses and verifies the invite (signature, peer/address
+  binding, expiry, blocklist, malformed input) before any dial. A verified
+  invite dials the address; it does not persist a contact or bypass
+  friend-request consent. After connect, the user may send the normal signed
+  friend request.
+- **UX**: all frontends expose generate/copy and accept/paste where sensible.
+  Generated addresses should come from Rust-owned reachable/listen candidates,
+  with the user able to pick/enter the public IP+port when NAT/manual port
+  forwarding is involved.
+- **Security**: signature covers format version, peer id, address(es),
+  issued/expiry, and intent metadata; expired or tampered invites are rejected.
+  Invites are time-limited bootstrap data, not account authority.
+
 ### Database-level at-rest encryption
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
@@ -417,6 +441,20 @@ Shipped after the core:
   "Add files" action on in-process transports, backed by an injected file picker
   seam and canonical Rust `addFilesToShare` validation/manifest bumping. The web
   transport rejects server-local paths; the browser remains a display client.
+- Optional symlink override for explicit share file adds — **open follow-up**:
+  `shares::add_files_to_share`/`addFilesToShare` currently reject symlinked
+  components and final symlink nodes by default. Add an explicit opt-in
+  (default off) with a "share/send anyway" warning that the selected path may
+  read bytes from outside the apparent folder. Both symlinked files and
+  symlinked directory components are blocked by default, and both may be allowed
+  after an explicit user confirmation. When enabled, bypass only the
+  symlink-specific checks; still require a readable regular final target and
+  keep manifest-path validation, stale/missing manifest checks, entry cap,
+  hashing/storage, and revision bump unchanged. Expose it consistently across
+  TUI, native Flutter, FRB and web API shape where sensible (the web transport
+  still cannot name server-local paths; browser UIs also cannot reliably detect
+  symlinks before upload, so native/frontends with local paths must enforce the
+  warning/confirmation).
 
 The two-node blob-pull → apply test shipped with separate per-thread databases
 and blob stores; see
