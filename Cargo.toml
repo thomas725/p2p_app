@@ -104,6 +104,11 @@ diesel = { version = "^2.3", features = ["sqlite", "returning_clauses_for_sqlite
 # builds that disable `default`/`mobile` link the system SQLite instead.
 libsqlite3-sys = { version = "0.39", features = ["bundled"], optional = true }
 
+[package.metadata.cargo-machete]
+# Feature-only dependency: pulled in by the `sqlite_bundled` feature mapping
+# (`dep:libsqlite3-sys`) to force a bundled SQLite, not referenced from Rust.
+ignored = ["libsqlite3-sys"]
+
 # for embedding the migration sql scripts and update the database found during runtime to reflect the expected structure
 diesel_migrations = { version = "^2.3" }
 
