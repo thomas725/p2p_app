@@ -4,10 +4,11 @@ use super::share_actions::{
     confirm_add_share_files, confirm_create_share, confirm_share_binding, confirm_share_delete,
     confirm_share_grant, handle_shares_tab_keys, handle_shares_tab_shortcut,
 };
-use super::state::{CallMediaStatus, SharedState};
-use p2p_app::{CallSignalKind, SwarmCommand, p2plog_debug};
+use super::state::SharedState;
+use p2p_app::{SwarmCommand, p2plog_debug};
 use tokio::sync::mpsc;
 
+use super::call_actions::{handle_call_overlay_key, start_call_for_tab};
 use super::click_handlers::{handle_mouse_left_click, load_dm_messages};
 use super::scroll_handlers::{handle_mouse_scroll, handle_navigation_key, handle_scroll_key};
 
@@ -654,167 +655,6 @@ fn handle_close_dm_tab(
     tab_content: &p2p_app::tui_tabs::TabContent,
 ) {
     state.close_dynamic_tab(tab_content);
-}
-
-/// Queue a call signal to `peer_id` on the calls lane (invite/accept/reject/
-/// end; the session id is echoed by every kind).
-async fn send_call_signal(
-    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
-    peer_id: &str,
-    call_id: &str,
-    kind: CallSignalKind,
-) {
-    let _ = swarm_cmd_tx
-        .send(SwarmCommand::SendCallSignal {
-            peer_id: peer_id.to_string(),
-            signal: Box::new(p2p_app::CallSignal::new(kind, call_id.to_string())),
-        })
-        .await;
-}
-
-/// Place an outgoing call to `peer_id`: mint a fresh session and send its
-/// invite. A no-op while a call is already active (one session at a time).
-async fn start_call_to_peer(
-    state: &mut super::state::AppState,
-    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
-    peer_id: &str,
-) {
-    if state
-        .call_session
-        .as_ref()
-        .is_some_and(p2p_app::CallSession::is_active)
-    {
-        p2plog_debug("Call already active; ignoring new ring".to_string());
-        return;
-    }
-    let session = p2p_app::CallSession::outgoing(peer_id);
-    let call_id = session.call_id.clone();
-    send_call_signal(swarm_cmd_tx, peer_id, &call_id, CallSignalKind::Invite).await;
-    state.call_session = Some(session);
-    state.call_media = CallMediaStatus::default();
-    p2plog_debug(format!("Placing call to {peer_id} ({call_id})"));
-}
-
-/// `c` starts a call to the peer targeted by `tab`: the selected
-/// contact/device on the Contacts tab, or the Peer Info owner.
-async fn start_call_for_tab(
-    tab: &p2p_app::tui_tabs::TabContent,
-    s: &mut super::state::AppState,
-    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
-) {
-    if let Some(peer_id) = match tab {
-        p2p_app::tui_tabs::TabContent::Contacts => s.selected_contact_peer_id(),
-        p2p_app::tui_tabs::TabContent::PeerInfo(pid) => Some(pid.clone()),
-        _ => None,
-    } {
-        start_call_to_peer(s, swarm_cmd_tx, &peer_id).await;
-    }
-}
-
-/// Route a key to the active call overlay. A live session swallows all input
-/// until it resolves (mirrors the device-binding prompt):
-///   * `Ringing` — `a`/`A` accepts; any other key (Esc included) declines.
-///   * `Calling` — `c`/`C`/Esc cancels the outgoing ring; other keys ignored.
-///   * `InCall`  — `m`/`M` toggles the mic mute, Esc hangs up; other keys ignored.
-///
-/// Always consumes the key (the caller short-circuits before generic dispatch).
-async fn handle_call_overlay_key(
-    key_event: &crossterm::event::KeyEvent,
-    state: &SharedState,
-    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
-    render_tx: &mpsc::Sender<RenderEvent>,
-) {
-    let s = state.lock().await;
-    let Some(session) = s.call_session.as_ref() else {
-        return;
-    };
-    let (call_id, peer_id, call_state) = (
-        session.call_id.clone(),
-        session.peer_id.clone(),
-        session.state,
-    );
-    drop(s);
-
-    match call_state {
-        p2p_app::CallState::Ringing => {
-            let accept = matches!(key_event.code, crossterm::event::KeyCode::Char('a' | 'A'));
-            let kind = if accept {
-                CallSignalKind::Accept
-            } else {
-                CallSignalKind::Reject
-            };
-            let mut s = state.lock().await;
-            if accept {
-                if let Some(session) = s.call_session.as_mut() {
-                    session.on_signal(&p2p_app::CallSignal::new(kind, call_id.clone()));
-                }
-            } else {
-                s.call_session = None;
-            }
-            drop(s);
-            send_call_signal(swarm_cmd_tx, &peer_id, &call_id, kind).await;
-            if accept {
-                // Opening the media session on accept (rather than on invite)
-                // pins sender/receiver call ids before any frame can arrive.
-                let _ = swarm_cmd_tx
-                    .send(SwarmCommand::StartCallMedia {
-                        call_id: call_id.clone(),
-                        peer_id: peer_id.clone(),
-                    })
-                    .await;
-                // Start the device adapter only after the session command is
-                // queued, so an early capture frame cannot be dropped.
-                let s = state.lock().await;
-                s.call_audio.start(&call_id, &peer_id, swarm_cmd_tx);
-                drop(s);
-            }
-            p2plog_debug(if accept {
-                format!("Accepted call {call_id}")
-            } else {
-                format!("Declined call {call_id} (ringing)")
-            });
-        }
-        p2p_app::CallState::Calling => {
-            let is_esc = key_event.code == crossterm::event::KeyCode::Esc;
-            let cancel =
-                is_esc || matches!(key_event.code, crossterm::event::KeyCode::Char('c' | 'C'));
-            if cancel {
-                let mut s = state.lock().await;
-                s.call_session = None;
-                s.call_audio.stop();
-                drop(s);
-                send_call_signal(swarm_cmd_tx, &peer_id, &call_id, CallSignalKind::End).await;
-                let _ = swarm_cmd_tx.send(SwarmCommand::StopCallMedia).await;
-                p2plog_debug(format!("Cancelled outgoing call {call_id}"));
-            }
-        }
-        p2p_app::CallState::InCall => {
-            if matches!(key_event.code, crossterm::event::KeyCode::Char('m' | 'M')) {
-                let mut s = state.lock().await;
-                let muted = !s.call_media.muted;
-                s.call_media.muted = muted;
-                drop(s);
-                let _ = swarm_cmd_tx
-                    .send(SwarmCommand::SetCallMediaMute { muted })
-                    .await;
-                p2plog_debug(format!(
-                    "Call {call_id} mic {}",
-                    if muted { "muted" } else { "unmuted" }
-                ));
-            } else if key_event.code == crossterm::event::KeyCode::Esc {
-                let mut s = state.lock().await;
-                s.call_session = None;
-                s.call_media = CallMediaStatus::default();
-                s.call_audio.stop();
-                drop(s);
-                send_call_signal(swarm_cmd_tx, &peer_id, &call_id, CallSignalKind::End).await;
-                let _ = swarm_cmd_tx.send(SwarmCommand::StopCallMedia).await;
-                p2plog_debug(format!("Hanging up call {call_id}"));
-            }
-        }
-        p2p_app::CallState::Ended => {}
-    }
-    let _ = render_tx.send(RenderEvent).await;
 }
 
 /// Handles Esc one level at a time: dismiss popup / cancel edit / clear
