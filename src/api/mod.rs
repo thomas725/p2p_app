@@ -431,6 +431,42 @@ pub fn lookup_peer(peer_id: String) -> Result<(), String> {
     crate::mobile_node::lookup_peer(peer_id)
 }
 
+/// Candidate dialable addresses for a direct-address invite, normalized to
+/// carry `/p2p/<local-peer-id>`.
+#[must_use]
+pub fn direct_invite_candidates() -> Vec<String> {
+    crate::direct_invite::candidate_addresses()
+}
+
+/// Generate a signed, time-limited direct-address invite (no DHT).
+///
+/// `addresses` are user-selected candidates; they are normalized and must name
+/// this install's peer. `validity_secs` is clamped to the allowed window.
+///
+/// # Errors
+/// Returns an error if the local identity cannot be loaded, addresses are
+/// invalid, or signing fails.
+pub fn generate_direct_invite(
+    addresses: Vec<String>,
+    validity_secs: u64,
+) -> Result<crate::direct_invite::DirectInviteSummary, String> {
+    crate::direct_invite::generate(&addresses, validity_secs).map_err(|e| e.to_string())
+}
+
+/// Verify a direct-address invite and dial its addresses.
+///
+/// This never persists a contact and never sends a friend request. After
+/// connecting, the user may send the normal signed friend request.
+///
+/// # Errors
+/// Returns an error for malformed/tampered/expired/blocked invites, or if the
+/// node is not running.
+pub fn accept_direct_invite(
+    invite: String,
+) -> Result<crate::direct_invite::DirectInviteAcceptResult, String> {
+    crate::direct_invite::accept(&invite)
+}
+
 // --- Peer blocklist / mute (US-054) ---
 
 /// Whether a peer is muted. A blocked peer is ignored at the swarm boundary:

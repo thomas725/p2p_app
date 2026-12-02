@@ -270,6 +270,8 @@ fn documented_params_methods_are_routed() {
         "setTheme",
         "setNotificationSettings",
         "dialPeer",
+        "generateDirectInvite",
+        "acceptDirectInvite",
         "isPeerBlocked",
         "blockPeer",
         "unblockPeer",
@@ -340,6 +342,38 @@ fn friend_request_decision_params_match_the_web_json_shape() {
     assert_eq!(p.request_id, "req-1");
     assert_eq!(p.responder, "12D3KooWresponder");
     assert!(p.accepted);
+}
+
+#[test]
+fn direct_invite_params_match_the_web_json_shape() {
+    let gen: params::GenerateDirectInviteParams = serde_json::from_value(json!({
+        "addresses": ["/ip4/203.0.113.9/tcp/4001"],
+        "validitySecs": 3600,
+    }))
+    .expect("generate params");
+    assert_eq!(gen.addresses.len(), 1);
+    assert_eq!(gen.validity_secs, 3600);
+
+    let accept: params::AcceptDirectInviteParams =
+        serde_json::from_value(json!({"invite": "{\"v\":1}"})).expect("accept params");
+    assert_eq!(accept.invite, "{\"v\":1}");
+}
+
+#[tokio::test]
+async fn direct_invite_candidates_is_routed_as_no_param_helper() {
+    // The arm is live before DB/node work; without a DB the helper returns an
+    // empty candidate list or an error depending on DB availability. Either way
+    // it must not be "unknown method" or "not routed".
+    let err_or_ok = methods::dispatch("directInviteCandidates", Value::Null);
+    match err_or_ok {
+        Ok(value) => assert!(value.is_array(), "expected array, got {value}"),
+        Err(err) => {
+            assert!(
+                !err.starts_with("unknown method") && !err.contains("not routed"),
+                "unexpected routing error: {err}"
+            );
+        }
+    }
 }
 
 #[test]

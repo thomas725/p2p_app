@@ -66,6 +66,7 @@ pub mod clipboard;
 pub mod connected;
 pub mod contacts;
 pub mod db;
+pub mod direct_invite;
 pub mod dm_outbox;
 pub mod e2e;
 pub mod file_transfer;

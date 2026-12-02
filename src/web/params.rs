@@ -205,6 +205,19 @@ pub struct DialParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct GenerateDirectInviteParams {
+    pub addresses: Vec<String>,
+    pub validity_secs: u64,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AcceptDirectInviteParams {
+    pub invite: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct NetworkPeerParams {
     pub kind: String,
     pub multiaddr: String,

@@ -55,7 +55,10 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "getPeerQuality"
         | "getLastConnection"
         | "dialPeer"
-        | "lookupPeer") => node_state(m, params),
+        | "lookupPeer"
+        | "directInviteCandidates"
+        | "generateDirectInvite"
+        | "acceptDirectInvite") => node_state(m, params),
         m @ ("loadBroadcastMessages"
         | "loadDmMessages"
         | "deleteMessage"
@@ -187,6 +190,15 @@ fn node_state(method: &str, params: Value) -> Result<Value, String> {
         "lookupPeer" => {
             let p: PeerIdParams = parse(params)?;
             ok(api::lookup_peer(p.peer_id))
+        }
+        "directInviteCandidates" => ok(api::direct_invite_candidates()),
+        "generateDirectInvite" => {
+            let p: GenerateDirectInviteParams = parse(params)?;
+            json(api::generate_direct_invite(p.addresses, p.validity_secs))
+        }
+        "acceptDirectInvite" => {
+            let p: AcceptDirectInviteParams = parse(params)?;
+            json(api::accept_direct_invite(p.invite))
         }
         other => Err(format!("method not routed to node_state: {other}")),
     }
