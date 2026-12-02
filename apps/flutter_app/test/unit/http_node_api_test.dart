@@ -1051,6 +1051,7 @@ void main() {
         expect(fake.frame(2)['params'], {
           'shareId': 'share-1',
           'paths': ['/tmp/a.txt'],
+          'allowSymlinks': false,
         });
         expect(added.revision, BigInt.from(4));
 

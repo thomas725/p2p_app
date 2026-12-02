@@ -114,10 +114,15 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
   `can_read`/`can_write` fail closed on DB errors and unbound peers.
 - **Snapshots and writes**: `shares::snapshot_tree` stores every regular file
   content-addressed and skips symlinks. `shares::add_files_to_share` is the
-  explicit single-file counterpart: it validates each source as a regular file
-  with a safe basename, copies it through `files::store_outgoing_file`, replaces
-  duplicates by basename, sorts entries, bumps the cached revision and commits
-  through `save_manifest`. `accept_submitted_manifest` resolves the
+  explicit single-file counterpart: it validates each selected source as a
+  readable regular file, preserves paths inside a bound folder and otherwise
+  flattens to a validated basename, stores bytes through
+  `files::store_outgoing_file`, replaces duplicates by manifest path, sorts
+  entries, bumps the cached revision and commits through `save_manifest`.
+  Symlinked files/components are rejected by default; an explicit, user-confirmed
+  `allow_symlinks` override allows them after warning that bytes may come from
+  outside the apparent folder, while Rust still requires a readable regular
+  final target and the normal manifest checks. `accept_submitted_manifest` resolves the
   requester's ACL on the write transaction's connection and checks `base_revision`
   there too, so a grant revoked or a revision advanced between the check and the
   write is observed and denied; a writer whose base is stale refreshes and
@@ -175,7 +180,8 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
   `src/web/methods.rs` mirrors all of them: `createShare`/`snapshotShare` reject
   client-supplied server paths, `bindShare` is rejected outright (a browser has
   no folder to bind, and a null root could clear a native binding), and
-  `addFilesToShare` is rejected because browsers cannot name server-local paths.
+  `addFilesToShare` accepts the same `allowSymlinks` field for API parity but is
+  rejected because browsers cannot name server-local paths.
   `saveShareManifest` is native-only because it skips ACLs and `base_revision`
   checks — web clients use `publishShareSnapshot` instead.
   The domain types keep snake_case for the wire protocol and stored JSON; the

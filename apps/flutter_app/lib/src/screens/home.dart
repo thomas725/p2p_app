@@ -1611,11 +1611,13 @@ class _HomeScreenState extends State<HomeScreen> {
   /// manifest store. The picker is native-only; web rejects server-local paths.
   Future<ShareManifest> _addFilesToShare(
     String shareId,
-    List<String> paths,
-  ) async {
+    List<String> paths, {
+    bool allowSymlinks = false,
+  }) async {
     final manifest = await nodeApi.addFilesToShare(
       shareId: shareId,
       paths: paths,
+      allowSymlinks: allowSymlinks,
     );
     await _refreshShares();
     return manifest;

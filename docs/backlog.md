@@ -441,20 +441,18 @@ Shipped after the core:
   "Add files" action on in-process transports, backed by an injected file picker
   seam and canonical Rust `addFilesToShare` validation/manifest bumping. The web
   transport rejects server-local paths; the browser remains a display client.
-- Optional symlink override for explicit share file adds — **open follow-up**:
-  `shares::add_files_to_share`/`addFilesToShare` currently reject symlinked
-  components and final symlink nodes by default. Add an explicit opt-in
-  (default off) with a "share/send anyway" warning that the selected path may
-  read bytes from outside the apparent folder. Both symlinked files and
-  symlinked directory components are blocked by default, and both may be allowed
-  after an explicit user confirmation. When enabled, bypass only the
-  symlink-specific checks; still require a readable regular final target and
-  keep manifest-path validation, stale/missing manifest checks, entry cap,
-  hashing/storage, and revision bump unchanged. Expose it consistently across
-  TUI, native Flutter, FRB and web API shape where sensible (the web transport
-  still cannot name server-local paths; browser UIs also cannot reliably detect
-  symlinks before upload, so native/frontends with local paths must enforce the
-  warning/confirmation).
+- Optional symlink override for explicit share file adds — **done 2026-12-02**:
+  `shares::add_files_to_share`/`addFilesToShare` reject symlinked components and
+  final symlink nodes by default, but frontends can pass an explicit
+  user-confirmed `allow_symlinks` override after warning that bytes may come from
+  outside the apparent folder. The override bypasses only symlink-specific
+  checks; Rust still requires a readable regular final target and keeps
+  manifest-path validation, stale/missing manifest checks, entry cap,
+  hashing/storage and revision bump unchanged. TUI shows a confirmation prompt
+  and retries on `y`/Enter; Flutter shows a native warning dialog and retries;
+  web exposes the same API field for parity but still rejects server-local paths
+  because browsers cannot name them and cannot reliably detect symlinks before
+  upload.
 
 The two-node blob-pull → apply test shipped with separate per-thread databases
 and blob stores; see

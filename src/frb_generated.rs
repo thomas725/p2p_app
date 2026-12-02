@@ -176,10 +176,15 @@ fn wire__crate__api__add_files_to_share_impl(
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_share_id = <String>::sse_decode(&mut deserializer);
             let api_paths = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_allow_symlinks = <bool>::sse_decode(&mut deserializer);
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::add_files_to_share(&api_share_id, &api_paths)?;
+                    let output_ok = crate::api::add_files_to_share(
+                        &api_share_id,
+                        &api_paths,
+                        api_allow_symlinks,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }

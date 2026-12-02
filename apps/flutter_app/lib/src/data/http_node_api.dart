@@ -1300,8 +1300,13 @@ class HttpNodeApi implements NodeApi {
   Future<ShareManifest> addFilesToShare({
     required String shareId,
     required List<String> paths,
+    bool allowSymlinks = false,
   }) async => shareManifestFromJson(
-    (await _call('addFilesToShare', {'shareId': shareId, 'paths': paths})
+    (await _call('addFilesToShare', {
+          'shareId': shareId,
+          'paths': paths,
+          'allowSymlinks': allowSymlinks,
+        })
         as Map<String, dynamic>),
   );
 

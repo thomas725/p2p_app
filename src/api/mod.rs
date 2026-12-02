@@ -1197,6 +1197,8 @@ pub fn snapshot_share(share_id: &str, root: &str) -> Result<crate::shares::Share
 ///
 /// Only native installs can call this with server-local paths; the web
 /// transport rejects it because browsers cannot name server paths.
+/// `allow_symlinks` is an explicit, user-confirmed override for symlinked files
+/// or directory components; symlinks are rejected by default.
 ///
 /// # Errors
 /// Returns an error if the share is unknown, the manifest is stale/missing,
@@ -1204,8 +1206,10 @@ pub fn snapshot_share(share_id: &str, root: &str) -> Result<crate::shares::Share
 pub fn add_files_to_share(
     share_id: &str,
     paths: &[String],
+    allow_symlinks: bool,
 ) -> Result<crate::shares::ShareManifest, String> {
-    crate::shares::add_files_to_share(share_id, paths).map_err(|error| error.to_string())
+    crate::shares::add_files_to_share(share_id, paths, allow_symlinks)
+        .map_err(|error| error.to_string())
 }
 
 /// Ask a peer for every share we are allowed to read.

@@ -1032,6 +1032,24 @@ pub fn manifest_with_deletions(
     Ok(manifest)
 }
 
+/// Stable marker in symlink-rejection errors so frontends can offer an
+/// explicit "share anyway" confirmation without string-parsing heuristics.
+pub const SYMLINK_REJECTION_MARKER: &str = "share source contains a symlink";
+
+/// Whether an `add_files_to_share` error was caused by the default symlink
+/// safety check. Frontends use this to show a warning and retry with the
+/// explicit override.
+#[must_use]
+pub fn is_symlink_rejection(error: &str) -> bool {
+    error.contains(SYMLINK_REJECTION_MARKER)
+}
+
+fn symlink_rejection(path: impl std::fmt::Display) -> color_eyre::eyre::Report {
+    eyre!(
+        "{SYMLINK_REJECTION_MARKER}: {path}. Sharing this path may read bytes from outside the apparent folder. Retry only with explicit symlink override after confirmation."
+    )
+}
+
 /// Reject a source path whose traversed components include a symlink.
 ///
 /// The final node is checked again by the caller for the regular-file rule, but
@@ -1050,10 +1068,7 @@ fn reject_symlink_components(path: &Path) -> color_eyre::Result<()> {
                 checked.push(part);
                 match std::fs::symlink_metadata(&checked) {
                     Ok(metadata) if metadata.file_type().is_symlink() => {
-                        return Err(eyre!(
-                            "share source traverses a symlink: {}",
-                            checked.display()
-                        ));
+                        return Err(symlink_rejection(checked.display()));
                     }
                     Ok(_) => {}
                     Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
@@ -1074,11 +1089,15 @@ fn reject_symlink_components(path: &Path) -> color_eyre::Result<()> {
 /// Paths inside a share's bound folder keep their relative layout, matching a
 /// folder snapshot. Everything else is flattened to its validated basename so
 /// an arbitrary file can still be added without binding a folder first. OS file
-/// ownership is irrelevant: the process only needs read access, and the symlink
-/// walk above stops a path from smuggling bytes in through a link.
+/// ownership is irrelevant: the process only needs read access. Symlinked
+/// components and final symlink nodes are rejected by default; an explicit
+/// override permits them after a frontend warning, but the final resolved target
+/// must still be a readable regular file and the manifest path must still pass
+/// validation.
 fn resolve_explicit_share_source(
     share: &Share,
     source: &str,
+    allow_symlinks: bool,
 ) -> color_eyre::Result<(String, PathBuf)> {
     let root = share
         .local_root
@@ -1094,19 +1113,41 @@ fn resolve_explicit_share_source(
         };
         base.join(selected)
     };
-    reject_symlink_components(&candidate)?;
+    if !allow_symlinks {
+        reject_symlink_components(&candidate)?;
+    }
     let metadata = std::fs::symlink_metadata(&candidate)
         .wrap_err_with(|| format!("share file does not exist: {source}"))?;
-    if metadata.file_type().is_symlink() || !metadata.is_file() {
+    if metadata.file_type().is_symlink() {
+        if !allow_symlinks {
+            return Err(symlink_rejection(candidate.display().to_string()));
+        }
+    } else if !metadata.is_file() {
         return Err(eyre!("share file is not a regular file: {source}"));
     }
+
+    let (relative_source, final_target) = if metadata.file_type().is_symlink() {
+        let resolved = std::fs::canonicalize(&candidate)
+            .wrap_err_with(|| format!("failed to resolve share symlink: {source}"))?;
+        let target_meta = std::fs::metadata(&resolved)
+            .wrap_err_with(|| format!("share symlink target is not readable: {source}"))?;
+        if !target_meta.is_file() {
+            return Err(eyre!(
+                "share symlink target is not a regular file: {source}"
+            ));
+        }
+        (candidate.as_path(), resolved)
+    } else {
+        (candidate.as_path(), candidate.clone())
+    };
+
     let relative = root
         .as_ref()
-        .and_then(|root| candidate.strip_prefix(root).ok())
+        .and_then(|root| relative_source.strip_prefix(root).ok())
         .filter(|relative| !relative.as_os_str().is_empty())
         .map(|relative| relative.to_string_lossy().into_owned())
         .or_else(|| {
-            candidate
+            relative_source
                 .file_name()
                 .and_then(|name| name.to_str())
                 .map(str::to_string)
@@ -1114,7 +1155,7 @@ fn resolve_explicit_share_source(
         .ok_or_else(|| eyre!("share file has no usable name: {source}"))?;
     let relative = validate_share_path(&relative)
         .map_err(|error| eyre!("invalid share file path: {error}"))?;
-    Ok((relative, candidate))
+    Ok((relative, final_target))
 }
 
 /// Add explicit local files to the next revision of a share's manifest.
@@ -1131,7 +1172,10 @@ fn resolve_explicit_share_source(
 /// here: staging bytes locally is harmless, and the receiving peer still owns
 /// the ACL and stale-write decision when the revision is published. OS file
 /// ownership is likewise irrelevant — only read access to the chosen bytes
-/// matters, with symlinked components rejected before any read.
+/// matters. Symlinked components and final symlink nodes are rejected by
+/// default; `allow_symlinks` is an explicit, user-confirmed override that reads
+/// the resolved regular target while still validating the manifest path, entry
+/// cap, hash/store and revision bump.
 ///
 /// # Errors
 /// Returns an error for an empty selection, an unknown share, a missing or
@@ -1140,6 +1184,7 @@ fn resolve_explicit_share_source(
 pub fn add_files_to_share(
     share_id: &str,
     source_paths: &[String],
+    allow_symlinks: bool,
 ) -> color_eyre::Result<ShareManifest> {
     if source_paths.is_empty() {
         return Err(eyre!("no files selected to add"));
@@ -1170,7 +1215,7 @@ pub fn add_files_to_share(
 
     let mut sources = BTreeMap::new();
     for source in source_paths {
-        let (relative, candidate) = resolve_explicit_share_source(&share, source)?;
+        let (relative, candidate) = resolve_explicit_share_source(&share, source, allow_symlinks)?;
         sources.insert(relative, candidate);
     }
 

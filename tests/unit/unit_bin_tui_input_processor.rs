@@ -7583,6 +7583,107 @@ fn test_share_add_files_through_real_keys_keeps_target_and_error_text() {
 
 #[test]
 #[serial]
+fn test_share_add_files_symlink_requires_explicit_confirmation() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_db_dir, mut state, share_id) =
+            share_db_state("owner", p2p_app::shares::ShareKind::Private, false, &[]);
+        state.reload_shares();
+        let share_index = state
+            .shares
+            .iter()
+            .position(|share| share.share_id == share_id)
+            .expect("share");
+        state.select_share(share_index);
+        let mut session = KeySession::new(state);
+
+        let dir = TempDir::new().expect("dir");
+        let target = dir.path().join("secret.txt");
+        std::fs::write(&target, b"secret").expect("write target");
+        let link = dir.path().join("link.txt");
+        std::os::unix::fs::symlink(&target, &link).expect("symlink");
+        let source = link.to_string_lossy().into_owned();
+
+        assert!(!session.press_char('A').await);
+        assert!(!session.type_text(&source).await);
+        assert!(!session.press_code(KeyCode::Enter).await);
+
+        {
+            let s = session.state.lock().await;
+            assert!(s.is_adding_share_files(), "add prompt should stay open");
+            assert!(
+                s.share_symlink_override_prompt.is_some(),
+                "symlink rejection should arm confirmation"
+            );
+            assert!(
+                s.popup
+                    .as_ref()
+                    .is_none_or(|p| !p.contains("Could not add share file")),
+                "symlink rejection should show confirmation, not generic error"
+            );
+        }
+        assert_eq!(
+            p2p_app::shares::get_share(&share_id)
+                .expect("get")
+                .expect("present")
+                .revision,
+            0,
+            "default symlink rejection must not stage bytes"
+        );
+
+        // Cancel leaves manifest unchanged and clears only the override prompt.
+        assert!(!session.press_char('n').await);
+        {
+            let s = session.state.lock().await;
+            assert!(s.share_symlink_override_prompt.is_none());
+            assert!(s.is_adding_share_files());
+        }
+        assert_eq!(
+            p2p_app::shares::get_share(&share_id)
+                .expect("get")
+                .expect("present")
+                .revision,
+            0
+        );
+
+        // Retry and confirm the explicit override.
+        assert!(!session.press_code(KeyCode::Enter).await);
+        assert!(
+            session
+                .state
+                .lock()
+                .await
+                .share_symlink_override_prompt
+                .is_some()
+        );
+        assert!(!session.press_char('y').await);
+
+        let stored = p2p_app::shares::get_share(&share_id)
+            .expect("get")
+            .expect("present");
+        assert_eq!(stored.revision, 1);
+        let manifest = stored.manifest.expect("manifest");
+        assert_eq!(manifest.entries.len(), 1);
+        assert_eq!(manifest.entries[0].path, "link.txt");
+        assert_eq!(
+            manifest.entries[0].file_id,
+            p2p_app::files::hash_bytes(b"secret")
+        );
+        {
+            let s = session.state.lock().await;
+            assert!(!s.is_adding_share_files());
+            assert!(s.share_symlink_override_prompt.is_none());
+        }
+        assert_eq!(session.drain_commands().len(), 0);
+    });
+    close_share_grant_db();
+}
+
+#[test]
+#[serial]
 fn test_share_bind_snapshot_and_publish_keys_are_inert_while_a_prompt_is_open() {
     let _guard = p2p_app::db::shared_db_test_lock()
         .lock()

@@ -579,13 +579,34 @@ pub(super) fn confirm_add_share_files(s: &mut super::state::AppState) {
         s.popup = Some("Enter a local file path to add".to_string());
         return;
     }
-    match p2p_app::shares::add_files_to_share(&prompt.share_id, &[source]) {
+    confirm_add_share_files_source(s, &prompt.share_id, source, false);
+}
+
+pub(super) fn confirm_add_share_files_with_override(
+    s: &mut super::state::AppState,
+    share_id: &str,
+    source: &str,
+) {
+    confirm_add_share_files_source(s, share_id, source.to_string(), true);
+}
+
+fn confirm_add_share_files_source(
+    s: &mut super::state::AppState,
+    share_id: &str,
+    source: String,
+    allow_symlinks: bool,
+) {
+    match p2p_app::shares::add_files_to_share(
+        share_id,
+        std::slice::from_ref(&source),
+        allow_symlinks,
+    ) {
         Ok(manifest) => {
             let label = s
                 .shares
                 .iter()
-                .find(|share| share.share_id == prompt.share_id)
-                .map_or(prompt.share_id.as_str(), |share| share.name.as_str());
+                .find(|share| share.share_id == share_id)
+                .map_or(share_id, |share| share.name.as_str());
             let notice = format!(
                 "Added {} file(s) to {} (revision {})",
                 manifest.entries.len(),
@@ -595,11 +616,16 @@ pub(super) fn confirm_add_share_files(s: &mut super::state::AppState) {
             s.cancel_add_share_files();
             s.share_event_notice = Some(notice.clone());
             s.reload_shares();
-            select_share_by_id(s, &prompt.share_id);
+            select_share_by_id(s, share_id);
             p2plog_debug(format!("Share file added: {notice}"));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not add share file: {error}"));
+            let text = error.to_string();
+            if !allow_symlinks && p2p_app::shares::is_symlink_rejection(&text) {
+                s.begin_share_symlink_override(share_id.to_string(), source);
+            } else {
+                s.popup = Some(format!("Could not add share file: {text}"));
+            }
         }
     }
 }

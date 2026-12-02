@@ -385,6 +385,10 @@ pub struct AppState {
     /// removes only the share metadata while keeping files and blobs.
     pub share_delete_prompt: Option<ShareDeletePrompt>,
 
+    /// A symlinked share-file add awaiting explicit confirmation. Default
+    /// symlink rejection stays in Rust; this prompt only arms the opt-in retry.
+    pub share_symlink_override_prompt: Option<ShareSymlinkOverridePrompt>,
+
     /// A sent message being edited locally, pending text submission. The editor
     /// owns the shared `chat_input`, pre-filled with the original body; Enter
     /// applies the edit, Esc cancels. Device-only, like deletion (US-005).
@@ -480,6 +484,13 @@ pub struct DeleteMessagePrompt {
 pub struct ShareDeletePrompt {
     pub share_id: String,
     pub name: String,
+}
+
+/// A symlinked explicit share-file add awaiting the user's confirmation.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ShareSymlinkOverridePrompt {
+    pub share_id: String,
+    pub source: String,
 }
 
 /// The sent message whose body the shared editor is replacing (US-005).
@@ -582,6 +593,7 @@ impl AppState {
             || self.group_leave_prompt.is_some()
             || self.delete_message_prompt.is_some()
             || self.share_delete_prompt.is_some()
+            || self.share_symlink_override_prompt.is_some()
             || self
                 .call_session
                 .as_ref()
@@ -1244,6 +1256,16 @@ impl AppState {
         self.share_delete_prompt.take().is_some()
     }
 
+    /// Arm the symlink override confirmation for the active add-files prompt.
+    pub fn begin_share_symlink_override(&mut self, share_id: String, source: String) {
+        self.share_symlink_override_prompt = Some(ShareSymlinkOverridePrompt { share_id, source });
+    }
+
+    /// Clear the symlink override confirmation; true when one was armed.
+    pub fn cancel_share_symlink_override(&mut self) -> bool {
+        self.share_symlink_override_prompt.take().is_some()
+    }
+
     /// True while the shared text input is capturing a reaction emoji (US-008).
     #[must_use]
     pub const fn is_adding_reaction(&self) -> bool {
@@ -1444,6 +1466,7 @@ impl AppState {
     pub fn begin_add_share_files(&mut self, share_id: String) {
         self.input_mode = p2p_app::InputMode::AddingShareFiles;
         self.share_prompt_target = Some(SharePromptTarget { share_id });
+        self.share_symlink_override_prompt = None;
         self.chat_input = TextArea::default();
     }
 
@@ -1455,6 +1478,7 @@ impl AppState {
             self.share_prompt_target = None;
             self.chat_input = TextArea::default();
         }
+        self.cancel_share_symlink_override();
         was_adding
     }
 

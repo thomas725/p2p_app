@@ -143,7 +143,7 @@ void main() {
       ..loadShareManifestOverride = ((_) async => null)
       ..listShareGrantsOverride = ((_) async => const [])
       ..getShareOverride = ((id) async => id == share.shareId ? share : null)
-      ..addFilesToShareOverride = ((id, paths) async {
+      ..addFilesToShareOverride = ((id, paths, allowSymlinks) async {
         share = _share(root: share.localRoot, revision: share.revision + 1);
         return ShareManifest(
           shareId: id,
@@ -178,11 +178,15 @@ void main() {
 
     final addCalls = fake.calls
         .where((call) => call.method == 'addFilesToShare')
-        .map((call) => call.argument as ({String shareId, List<String> paths}))
+        .map(
+          (call) => call.argument
+              as ({String shareId, List<String> paths, bool allowSymlinks}),
+        )
         .toList();
     expect(addCalls, hasLength(1));
     expect(addCalls.single.shareId, 'share-a');
     expect(addCalls.single.paths, ['/tmp/notes.txt']);
+    expect(addCalls.single.allowSymlinks, isFalse);
   });
 
   testWidgets('remote share detail hides native file actions', (tester) async {

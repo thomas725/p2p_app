@@ -491,6 +491,8 @@ pub struct SnapshotShareParams {
 pub struct AddFilesToShareParams {
     pub share_id: String,
     pub paths: Vec<String>,
+    #[serde(default)]
+    pub allow_symlinks: bool,
 }
 
 #[derive(serde::Deserialize)]

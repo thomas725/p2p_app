@@ -58,7 +58,7 @@ Widget detailApp({
   Future<void> Function(String)? onDeleteShare,
   Future<MobileShare> Function(String, String?)? onBindShare,
   Future<MobileShare> Function(String, String)? onSnapshotShare,
-  Future<ShareManifest> Function(String, List<String>)? onAddFiles,
+  Future<ShareManifest> Function(String, List<String>, {bool allowSymlinks})? onAddFiles,
   Future<String?> Function()? pickDirectory,
   Future<List<String>?> Function()? pickFiles,
   String? localRoot,
@@ -597,7 +597,7 @@ void main() {
       detailApp(
         loadGrants: (_) async => const [],
         pickFiles: () async => ['/tmp/notes.txt'],
-        onAddFiles: (shareId, paths) async {
+        onAddFiles: (shareId, paths, {allowSymlinks = false}) async {
           calls.add((shareId: shareId, paths: paths));
           return ShareManifest(
             shareId: 'share-a',
@@ -628,6 +628,45 @@ void main() {
     expect(calls.single.paths, ['/tmp/notes.txt']);
   });
 
+  testWidgets('symlink rejection shows warning and retries with override', (
+    tester,
+  ) async {
+    final calls = <({String shareId, List<String> paths, bool allowSymlinks})>[];
+    var first = true;
+    await tester.pumpWidget(
+      detailApp(
+        loadGrants: (_) async => const [],
+        pickFiles: () async => ['/tmp/link.txt'],
+        onAddFiles: (shareId, paths, {allowSymlinks = false}) async {
+          calls.add((shareId: shareId, paths: paths, allowSymlinks: allowSymlinks));
+          if (first) {
+            first = false;
+            throw Exception('share source contains a symlink: /tmp/link.txt');
+          }
+          return ShareManifest(
+            shareId: 'share-a',
+            name: 'Docs',
+            revision: BigInt.from(2),
+            entries: const [],
+          );
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('share-add-files')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-symlink-override-dialog')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('share-symlink-override-confirm')));
+    await tester.pumpAndSettle();
+
+    expect(calls, hasLength(2));
+    expect(calls[0].allowSymlinks, isFalse);
+    expect(calls[1].allowSymlinks, isTrue);
+    expect(calls[1].paths, ['/tmp/link.txt']);
+  });
+
   testWidgets('local file actions are disabled while one is in flight', (
     tester,
   ) async {
@@ -647,7 +686,7 @@ void main() {
           localRoot: root,
           revision: 2,
         ),
-        onAddFiles: (_, _) => addCompleter.future,
+        onAddFiles: (_, _, {allowSymlinks = false}) => addCompleter.future,
       ),
     );
     await tester.pumpAndSettle();

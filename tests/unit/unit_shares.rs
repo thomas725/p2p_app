@@ -321,7 +321,7 @@ fn add_files_to_share_stores_blobs_bumps_revision_and_replaces_paths() {
                 .to_string_lossy()
                 .into_owned(),
         ];
-        let manifest = add_files_to_share(&share.share_id, &sources).expect("add files");
+        let manifest = add_files_to_share(&share.share_id, &sources, false).expect("add files");
 
         assert_eq!(manifest.share_id, share.share_id);
         assert_eq!(manifest.name, "Docs");
@@ -367,7 +367,7 @@ fn add_files_to_share_rejects_bad_sources_without_changing_the_manifest() {
         let good_path = good.to_string_lossy().into_owned();
 
         assert!(
-            add_files_to_share(&share.share_id, &[]).is_err(),
+            add_files_to_share(&share.share_id, &[], false).is_err(),
             "an empty selection must not create a revision"
         );
         for source in [
@@ -376,12 +376,12 @@ fn add_files_to_share_rejects_bad_sources_without_changing_the_manifest() {
             unsafe_name.to_string_lossy().into_owned(),
         ] {
             assert!(
-                add_files_to_share(&share.share_id, &[source.clone()]).is_err(),
+                add_files_to_share(&share.share_id, &[source.clone()], false).is_err(),
                 "unsafe source should have been rejected: {source}"
             );
         }
         assert!(
-            add_files_to_share("unknown", &[good_path.clone()]).is_err(),
+            add_files_to_share("unknown", &[good_path.clone()], false).is_err(),
             "an unknown share must not get a manifest"
         );
 
@@ -391,7 +391,7 @@ fn add_files_to_share_rejects_bad_sources_without_changing_the_manifest() {
         assert_eq!(stored.revision, 0);
         assert_eq!(stored.manifest, None);
         assert!(
-            add_files_to_share(&share.share_id, &[good_path]).is_ok(),
+            add_files_to_share(&share.share_id, &[good_path], false).is_ok(),
             "a valid source still works after rejected attempts"
         );
     });
@@ -423,8 +423,12 @@ fn add_files_to_share_refuses_a_stale_cached_manifest() {
         let dir = TempDir::new().expect("source dir");
         let source = dir.path().join("a.txt");
         std::fs::write(&source, b"alpha").expect("write source");
-        let error = add_files_to_share(&share.share_id, &[source.to_string_lossy().into_owned()])
-            .expect_err("a stale cached manifest must not be a write base");
+        let error = add_files_to_share(
+            &share.share_id,
+            &[source.to_string_lossy().into_owned()],
+            false,
+        )
+        .expect_err("a stale cached manifest must not be a write base");
         assert!(
             format!("{error:?}").contains("does not match share revision"),
             "unexpected error: {error:?}"
@@ -874,7 +878,7 @@ fn add_files_to_share_preserves_bound_folder_layout_and_replaces_edited_file() {
         let file = dir.path().join("nested/note.txt");
         std::fs::write(&file, b"alpha").expect("write file");
 
-        let first = add_files_to_share(&share.share_id, &["nested/note.txt".to_string()])
+        let first = add_files_to_share(&share.share_id, &["nested/note.txt".to_string()], false)
             .expect("add relative file");
         assert_eq!(first.share_id, share.share_id);
         assert_eq!(first.name, "Docs");
@@ -895,7 +899,7 @@ fn add_files_to_share_preserves_bound_folder_layout_and_replaces_edited_file() {
         // revision, so an edited file has the ordinary publish path.
         std::fs::write(&file, b"beta").expect("edit file");
         let absolute = file.to_string_lossy().into_owned();
-        let second = add_files_to_share(&share.share_id, &[absolute]).expect("replace file");
+        let second = add_files_to_share(&share.share_id, &[absolute], false).expect("replace file");
         assert_eq!(second.revision, 2);
         assert_eq!(second.entries.len(), 1);
         assert_eq!(second.entries[0].path, "nested/note.txt");
@@ -917,7 +921,8 @@ fn add_files_to_share_allows_arbitrary_paths_but_rejects_symlinks() {
         std::fs::write(&outside, b"secret").expect("write source");
         let source = outside.to_string_lossy().into_owned();
 
-        let manifest = add_files_to_share(&share.share_id, &[source.clone()]).expect("add file");
+        let manifest =
+            add_files_to_share(&share.share_id, &[source.clone()], false).expect("add file");
         assert_eq!(manifest.revision, 1);
         assert_eq!(manifest.entries.len(), 1);
         assert_eq!(manifest.entries[0].path, "secret.txt");
@@ -932,7 +937,7 @@ fn add_files_to_share_allows_arbitrary_paths_but_rejects_symlinks() {
             .to_string_lossy()
             .into_owned();
         assert!(
-            add_files_to_share(&share.share_id, &[missing]).is_err(),
+            add_files_to_share(&share.share_id, &[missing], false).is_err(),
             "a missing source must be refused"
         );
         assert_eq!(
@@ -948,22 +953,29 @@ fn add_files_to_share_allows_arbitrary_paths_but_rejects_symlinks() {
         {
             let link = dir.path().join("link.txt");
             std::os::unix::fs::symlink(&outside, &link).expect("symlink file");
+            let link_err = add_files_to_share(
+                &share.share_id,
+                &[link.to_string_lossy().into_owned()],
+                false,
+            )
+            .expect_err("a symlinked final node must be refused");
             assert!(
-                add_files_to_share(&share.share_id, &[link.to_string_lossy().into_owned()])
-                    .is_err(),
-                "a symlinked final node must be refused"
+                crate::shares::is_symlink_rejection(&link_err.to_string()),
+                "symlink rejection should be machine-detectable: {link_err}"
             );
 
             let link_dir = dir.path().join("linkdir");
             std::os::unix::fs::symlink(dir.path(), &link_dir).expect("symlink dir");
             let through_link = link_dir.join("secret.txt");
+            let comp_err = add_files_to_share(
+                &share.share_id,
+                &[through_link.to_string_lossy().into_owned()],
+                false,
+            )
+            .expect_err("a symlinked parent component must be refused");
             assert!(
-                add_files_to_share(
-                    &share.share_id,
-                    &[through_link.to_string_lossy().into_owned()]
-                )
-                .is_err(),
-                "a symlinked parent component must be refused"
+                crate::shares::is_symlink_rejection(&comp_err.to_string()),
+                "symlink component rejection should be machine-detectable: {comp_err}"
             );
             assert_eq!(
                 get_share(&share.share_id)
@@ -973,6 +985,44 @@ fn add_files_to_share_allows_arbitrary_paths_but_rejects_symlinks() {
                 1,
                 "symlink rejections must not change the manifest"
             );
+
+            let allowed = add_files_to_share(
+                &share.share_id,
+                &[link.to_string_lossy().into_owned()],
+                true,
+            )
+            .expect("explicit symlink override should be allowed after confirmation");
+            assert_eq!(allowed.revision, 2);
+            let entry = allowed
+                .entries
+                .iter()
+                .find(|e| e.path == "link.txt")
+                .expect("symlinked file entry");
+            assert_eq!(entry.file_id, crate::files::hash_bytes(b"secret"));
+        }
+    });
+}
+
+#[test]
+#[serial(db)]
+fn add_files_to_share_symlink_override_rejects_non_regular_target() {
+    with_test_db(|| {
+        let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)
+            .expect("create share");
+        let dir = TempDir::new().expect("temp");
+        let target_dir = dir.path().join("target-dir");
+        std::fs::create_dir(&target_dir).expect("mkdir");
+        #[cfg(unix)]
+        {
+            let link = dir.path().join("dir-link");
+            std::os::unix::fs::symlink(&target_dir, &link).expect("symlink dir target");
+            let err = add_files_to_share(
+                &share.share_id,
+                &[link.to_string_lossy().into_owned()],
+                true,
+            )
+            .expect_err("symlink target must still be regular file");
+            assert!(err.to_string().contains("regular file"), "{err}");
         }
     });
 }

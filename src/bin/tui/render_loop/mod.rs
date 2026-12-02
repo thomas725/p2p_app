@@ -73,6 +73,18 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                 )
             })
         })
+        .or_else(|| {
+            state.share_symlink_override_prompt.as_ref().map(|p| {
+                format!(
+                    "Allow symlinks for this file?\n\
+                     \n{}\n\
+                     \nThe selected path may read bytes from outside the apparent folder. \
+                     Only continue if you trust this path.\n\
+                     \nConfirm with 'y' or Enter \u{b7} cancel with Esc",
+                    p.source
+                )
+            })
+        })
         .or_else(|| call_overlay_text(state))
         .or_else(|| state.popup.clone())
 }

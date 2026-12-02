@@ -76,7 +76,11 @@ class ShareDetailScreen extends StatefulWidget {
   final Future<MobileShare> Function(String shareId, String? root)? onBindShare;
   final Future<MobileShare> Function(String shareId, String root)?
   onSnapshotShare;
-  final Future<ShareManifest> Function(String shareId, List<String> paths)?
+  final Future<ShareManifest> Function(
+    String shareId,
+    List<String> paths, {
+    bool allowSymlinks,
+  })?
   onAddFiles;
 
   /// Directory picker used by [onBindShare]. Kept separate from the bind
@@ -297,6 +301,40 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     }, failureLabel: 'snapshot folder');
   }
 
+  static bool _looksLikeSymlinkRejection(Object error) {
+    final text = error.toString().toLowerCase();
+    return text.contains('symlink');
+  }
+
+  Future<bool> _confirmSymlinkOverride(List<String> paths) async {
+    final count = paths.length;
+    final label = count == 1 ? 'this file' : 'these $count files';
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        key: const Key('share-symlink-override-dialog'),
+        title: const Text('Allow symlinks?'),
+        content: Text(
+          'The selected path for $label may read bytes from outside the '
+          'apparent folder. Only continue if you trust this path.',
+        ),
+        actions: [
+          TextButton(
+            key: const Key('share-symlink-override-cancel'),
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            key: const Key('share-symlink-override-confirm'),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Share anyway'),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
   Future<void> _addFiles() async {
     final pick = widget.pickFiles;
     final add = widget.onAddFiles;
@@ -310,10 +348,29 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (mounted) setState(() => _folderBusy = false);
       return;
     }
-    await _runFolderAction(
-      () => add(_share.shareId, paths),
-      failureLabel: 'add files',
-    );
+    try {
+      await add(_share.shareId, paths);
+      if (!mounted) return;
+      await _reload();
+    } catch (e) {
+      if (!mounted) return;
+      if (_looksLikeSymlinkRejection(e)) {
+        final allow = await _confirmSymlinkOverride(paths);
+        if (!mounted) return;
+        if (allow) {
+          await _runFolderAction(
+            () => add(_share.shareId, paths, allowSymlinks: true),
+            failureLabel: 'add files',
+          );
+          return;
+        }
+        setState(() => _folderError = null);
+      } else {
+        setState(() => _folderError = 'Failed to add files: $e');
+      }
+    } finally {
+      if (mounted) setState(() => _folderBusy = false);
+    }
   }
 
   @override

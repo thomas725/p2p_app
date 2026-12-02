@@ -933,6 +933,8 @@ Future<ShareManifest> snapshotShare({
 ///
 /// Only native installs can call this with server-local paths; the web
 /// transport rejects it because browsers cannot name server paths.
+/// `allow_symlinks` is an explicit, user-confirmed override for symlinked files
+/// or directory components; symlinks are rejected by default.
 ///
 /// # Errors
 /// Returns an error if the share is unknown, the manifest is stale/missing,
@@ -940,9 +942,11 @@ Future<ShareManifest> snapshotShare({
 Future<ShareManifest> addFilesToShare({
   required String shareId,
   required List<String> paths,
+  required bool allowSymlinks,
 }) => RustLib.instance.api.crateApiAddFilesToShare(
   shareId: shareId,
   paths: paths,
+  allowSymlinks: allowSymlinks,
 );
 
 /// Ask a peer for every share we are allowed to read.

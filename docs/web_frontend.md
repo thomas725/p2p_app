@@ -135,7 +135,7 @@ Implemented and verified end to end:
   manifest revision. Web calls cannot pass a server-local path:
   `createShare`/`snapshotShare` reject such parameters before touching the DB,
   `bindShare` is rejected outright (a browser has no folder to bind), and
-  `addFilesToShare` is rejected because browsers cannot name server-local paths. Share
+  `addFilesToShare` takes the same `allowSymlinks` field as native for API consistency but is rejected because browsers cannot name server-local paths. Share
   objects use camelCase at the browser/event boundary — `src/shares_json.rs`
   converts explicitly so a name mismatch cannot silently default every field;
   the domain types stay snake_case for the wire protocol and stored JSON.

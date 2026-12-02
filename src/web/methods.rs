@@ -318,8 +318,12 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
             Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
         }
         "addFilesToShare" => {
-            let AddFilesToShareParams { share_id, paths } = parse(params)?;
-            let _ = (share_id, paths);
+            let AddFilesToShareParams {
+                share_id,
+                paths,
+                allow_symlinks,
+            } = parse(params)?;
+            let _ = (share_id, paths, allow_symlinks);
             Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
         }
         "requestPeerShares" => {

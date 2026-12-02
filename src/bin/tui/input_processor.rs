@@ -1229,6 +1229,8 @@ enum PromptAction {
     CancelDelete,
     ConfirmShareDelete,
     CancelShareDelete,
+    ConfirmShareSymlinkOverride,
+    CancelShareSymlinkOverride,
     NoPrompt,
 }
 
@@ -1275,6 +1277,13 @@ const fn prompt_key_action(
             PromptAction::ConfirmShareDelete
         } else {
             PromptAction::CancelShareDelete
+        };
+    }
+    if state.share_symlink_override_prompt.is_some() {
+        return if is_confirm {
+            PromptAction::ConfirmShareSymlinkOverride
+        } else {
+            PromptAction::CancelShareSymlinkOverride
         };
     }
     PromptAction::NoPrompt
@@ -1330,6 +1339,22 @@ async fn handle_prompt_action(
                 p2plog_debug("Cancelled share deletion".to_string());
             }
         }
+        PromptAction::ConfirmShareSymlinkOverride => {
+            let mut s = state.lock().await;
+            if let Some(prompt) = s.share_symlink_override_prompt.take() {
+                super::share_actions::confirm_add_share_files_with_override(
+                    &mut s,
+                    &prompt.share_id,
+                    &prompt.source,
+                );
+            }
+        }
+        PromptAction::CancelShareSymlinkOverride => {
+            let mut s = state.lock().await;
+            if s.cancel_share_symlink_override() {
+                p2plog_debug("Cancelled share symlink override".to_string());
+            }
+        }
         PromptAction::NoPrompt => return false,
     }
     let _ = render_tx.send(RenderEvent).await;
@@ -1352,7 +1377,7 @@ async fn process_key_event(
     }
 
     // Prompt precedence: device-binding > friend request > group leave >
-    // message deletion > share deletion > live call overlay > popup/Esc.
+    // message deletion > share deletion > symlink override > live call overlay > popup/Esc.
     let prompt_action = {
         let s = state.lock().await;
         prompt_key_action(&s, &key_event)

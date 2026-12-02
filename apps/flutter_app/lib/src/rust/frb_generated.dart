@@ -100,6 +100,7 @@ abstract class RustLibApi extends BaseApi {
   Future<ShareManifest> crateApiAddFilesToShare({
     required String shareId,
     required List<String> paths,
+    required bool allowSymlinks,
   });
 
   Future<NetworkPeer> crateApiAddNetworkPeer({
@@ -553,6 +554,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Future<ShareManifest> crateApiAddFilesToShare({
     required String shareId,
     required List<String> paths,
+    required bool allowSymlinks,
   }) {
     return handler.executeNormal(
       NormalTask(
@@ -560,6 +562,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(shareId, serializer);
           sse_encode_list_String(paths, serializer);
+          sse_encode_bool(allowSymlinks, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -572,7 +575,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: sse_decode_String,
         ),
         constMeta: kCrateApiAddFilesToShareConstMeta,
-        argValues: [shareId, paths],
+        argValues: [shareId, paths, allowSymlinks],
         apiImpl: this,
       ),
     );
@@ -580,7 +583,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kCrateApiAddFilesToShareConstMeta => const TaskConstMeta(
     debugName: "add_files_to_share",
-    argNames: ["shareId", "paths"],
+    argNames: ["shareId", "paths", "allowSymlinks"],
   );
 
   @override

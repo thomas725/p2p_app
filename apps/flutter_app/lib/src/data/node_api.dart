@@ -496,6 +496,7 @@ abstract class NodeApi {
   Future<ShareManifest> addFilesToShare({
     required String shareId,
     required List<String> paths,
+    bool allowSymlinks = false,
   });
 
   Future<void> requestPeerShares(String peerId);

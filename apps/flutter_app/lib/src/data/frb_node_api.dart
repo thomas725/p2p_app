@@ -625,7 +625,12 @@ class FrbNodeApi implements NodeApi {
   Future<shares.ShareManifest> addFilesToShare({
     required String shareId,
     required List<String> paths,
-  }) => bridge.addFilesToShare(shareId: shareId, paths: paths);
+    bool allowSymlinks = false,
+  }) => bridge.addFilesToShare(
+    shareId: shareId,
+    paths: paths,
+    allowSymlinks: allowSymlinks,
+  );
 
   @override
   Future<void> requestPeerShares(String peerId) =>

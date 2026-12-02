@@ -1156,7 +1156,11 @@ class FakeNodeApi implements NodeApi {
   Future<void> Function(String shareId, String? root)? bindShareOverride;
   Future<ShareManifest> Function(String shareId, String root)?
   snapshotShareOverride;
-  Future<ShareManifest> Function(String shareId, List<String> paths)?
+  Future<ShareManifest> Function(
+    String shareId,
+    List<String> paths,
+    bool allowSymlinks,
+  )?
   addFilesToShareOverride;
 
   @override
@@ -1260,11 +1264,19 @@ class FakeNodeApi implements NodeApi {
   Future<ShareManifest> addFilesToShare({
     required String shareId,
     required List<String> paths,
+    bool allowSymlinks = false,
   }) async {
-    _record('addFilesToShare', (shareId: shareId, paths: paths));
+    _record(
+      'addFilesToShare',
+      (shareId: shareId, paths: paths, allowSymlinks: allowSymlinks),
+    );
     final override = addFilesToShareOverride;
-    if (override != null) return override(shareId, paths);
-    throw UnimplementedError();
+    if (override != null) {
+      return override(shareId, paths, allowSymlinks);
+    }
+    throw UnimplementedError(
+      'addFilesToShare($shareId, $paths, allowSymlinks: $allowSymlinks)',
+    );
   }
 
   @override
