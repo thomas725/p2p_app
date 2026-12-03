@@ -9,18 +9,18 @@
 | Total Rust Chars      | 1,846,077 |
 | Avg Lines/Rust File   |       601 |
 | Avg Chars/Rust File   |    23,075 |
-| Total Dart Files      |        67 |
-| Total Dart Lines      |    29,702 |
-| Total Dart Chars      |   968,970 |
-| Avg Lines/Dart File   |       443 |
-| Avg Chars/Dart File   |    14,462 |
+| Total Dart Files      |        66 |
+| Total Dart Lines      |    29,670 |
+| Total Dart Chars      |   967,903 |
+| Avg Lines/Dart File   |       449 |
+| Avg Chars/Dart File   |    14,665 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 152 files, 78,854 lines, 2,854,803 characters
+**Grand Total:** 151 files, 78,822 lines, 2,853,736 characters
 
 ## Rust Source Files
 
@@ -210,7 +210,6 @@
 | lib/src/rust | frb_generated.io.dart            |     3 | 31357 |  1305 |        - |       - | FRB IO bindings (generated)      |
 | lib/src/rust | frb_generated.web.dart           |     2 | 31277 |  1305 |        - |       - | FRB web bindings (generated)     |
 | lib/src/rust | location.dart                    |     5 |  5400 |   173 |        - |       - | Dart source file                 |
-| lib/src/rust | messages.dart                    |     5 |  1067 |    32 |        - |       - | Rust bindings (hand-maintained)  |
 | lib/src/rust | mobile_api.dart                  |     5 | 14217 |   436 |        - |       - | Mobile API bindings (generated)  |
 | lib/src/rust | mobile_node.dart                 |     5 | 18816 |   552 |        - |       - | Mobile node bindings (generated) |
 | lib/src/rust | net_diag.dart                    |     5 |  7968 |   256 |        - |       - | Dart source file                 |
@@ -263,14 +262,14 @@
 | lib          | ui_utils.dart                    |     2 |  1482 |    32 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 29,702 lines, 968,970 characters
+**Total:** 66 files, 29,670 lines, 967,903 characters
 
 ## Dart Test Files
 
 | Folder  | File                             | Lines | Chars | Depth | Description                           |
 |:--------|:---------------------------------|------:|------:|------:|--------------------------------------:|
 | helpers | fake_node_api.dart               |  1351 | 42752 |     4 | In-memory node fake                   |
-| unit    | api_test.dart                    |    61 |  2389 |     4 | Dart API layer unit tests             |
+| unit    | api_test.dart                    |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart            |   132 |  4053 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart              |    47 |  1429 |     4 | Dart test file                        |
 | unit    | call_audio_android_test.dart     |   167 |  5393 |     5 | Dart test file                        |
@@ -307,7 +306,7 @@
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 37 test files, 14,309 lines, 449,015 characters
+**Total:** 37 test files, 14,280 lines, 447,521 characters
 
 ## Kotlin Source Files
 
