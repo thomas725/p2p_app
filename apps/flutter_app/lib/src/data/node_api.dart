@@ -30,6 +30,8 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         MobileShare,
         MobileShareGrant,
         ReviseShareManifestForDeletionParams;
+import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
+    show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart'
     show LocationRecipient, LocationShareInput, LocationTrackPoint;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
@@ -190,6 +192,19 @@ abstract class NodeApi {
   /// Look up a public `PeerId` through Kademlia peer routing. The result arrives
   /// as a `peer_lookup_result` event; no contact is persisted here.
   Future<void> lookupPeer({required String peerId});
+
+  /// Candidate dialable addresses for a direct-address invite.
+  Future<List<String>> directInviteCandidates();
+
+  /// Generate a signed, time-limited direct-address invite (no DHT).
+  Future<DirectInviteSummary> generateDirectInvite({
+    required List<String> addresses,
+    required int validitySecs,
+  });
+
+  /// Verify a direct-address invite and dial its addresses. No contact is
+  /// persisted and no friend request is sent.
+  Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite});
 
   /// Send a signed friend request to a peer found by ID/dial. No contact is
   /// persisted until the remote explicitly accepts.

@@ -65,29 +65,15 @@ render Rust-owned strings. Location rides sealed DMs, and a track always keys
 on one exact sending device. Full record:
 [`archive/2026-11-27_device_location_sharing.md`](archive/2026-11-27_device_location_sharing.md).
 
-### Direct address invite (no DHT) — **open**
+### Direct address invite (no DHT) — **shipped**
 
-Allow a peer with a publicly reachable port to generate a shareable invite
-string for friends, without DHT lookup.
-
-- **Generate**: Rust builds an invite containing the local install peer ID, one
-  or more reachable IP+port addresses (normalized to dialable multiaddrs
-  carrying `/p2p/<peer-id>`), `issued_at`, and a user-chosen validity duration /
-  `expires_at`. The invite is signed by the local install identity so receivers
-  can verify that peer generated it for that address+time window and intended to
-  be contacted there during that window.
-- **Accept**: Rust parses and verifies the invite (signature, peer/address
-  binding, expiry, blocklist, malformed input) before any dial. A verified
-  invite dials the address; it does not persist a contact or bypass
-  friend-request consent. After connect, the user may send the normal signed
-  friend request.
-- **UX**: all frontends expose generate/copy and accept/paste where sensible.
-  Generated addresses should come from Rust-owned reachable/listen candidates,
-  with the user able to pick/enter the public IP+port when NAT/manual port
-  forwarding is involved.
-- **Security**: signature covers format version, peer id, address(es),
-  issued/expiry, and intent metadata; expired or tampered invites are rejected.
-  Invites are time-limited bootstrap data, not account authority.
+Signed, time-limited direct-address invites let a peer with a reachable
+IP:port bootstrap a dial without DHT lookup. Rust owns candidate selection,
+canonical address normalization, signing, verification, expiry/blocklist
+checks and dial queueing; frontends only collect addresses/text and render
+Rust-owned results. Accepting an invite only dials — it never persists a
+contact and never sends a friend request. Full record:
+[`archive/2026-12-03_direct_address_invite.md`](archive/2026-12-03_direct_address_invite.md).
 
 ### Database-level at-rest encryption
 

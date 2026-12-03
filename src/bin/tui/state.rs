@@ -696,6 +696,7 @@ impl AppState {
         self.cancel_create_share();
         self.cancel_export_location_track();
         self.cancel_public_dht_addresses();
+        self.cancel_accept_direct_invite();
         self.end_contact_search(true);
     }
 
@@ -837,6 +838,29 @@ impl AppState {
         self.input_mode = p2p_app::InputMode::Chat;
         self.chat_input = TextArea::default();
         self.pending_peer_lookup = None;
+    }
+
+    /// True while the shared input captures a signed direct-address invite.
+    #[must_use]
+    pub const fn is_accepting_direct_invite(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::AcceptingDirectInvite)
+    }
+
+    /// Open the direct-invite accept prompt, optionally pre-filled.
+    pub fn begin_accept_direct_invite(&mut self, prefill: &str) {
+        self.input_mode = p2p_app::InputMode::AcceptingDirectInvite;
+        let mut input = TextArea::default();
+        input.insert_str(prefill);
+        self.chat_input = input;
+    }
+
+    /// Cancel the direct-invite accept prompt.
+    pub fn cancel_accept_direct_invite(&mut self) {
+        if !self.is_accepting_direct_invite() {
+            return;
+        }
+        self.input_mode = p2p_app::InputMode::Chat;
+        self.chat_input = TextArea::default();
     }
 
     /// True while the shared input captures a bootstrap/relay multiaddr.

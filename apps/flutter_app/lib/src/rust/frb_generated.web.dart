@@ -10,6 +10,7 @@ import 'api.dart';
 import 'connected.dart';
 import 'dart:async';
 import 'dart:convert';
+import 'direct_invite.dart';
 import 'frb_generated.dart';
 import 'location.dart';
 import 'mobile_api.dart';
@@ -112,6 +113,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CreateShareParams dco_decode_create_share_params(dynamic raw);
+
+  @protected
+  DirectInviteAcceptResult dco_decode_direct_invite_accept_result(dynamic raw);
+
+  @protected
+  DirectInviteSummary dco_decode_direct_invite_summary(dynamic raw);
 
   @protected
   double dco_decode_f_64(dynamic raw);
@@ -451,6 +458,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   CreateShareParams sse_decode_create_share_params(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DirectInviteAcceptResult sse_decode_direct_invite_accept_result(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DirectInviteSummary sse_decode_direct_invite_summary(
     SseDeserializer deserializer,
   );
 
@@ -871,6 +888,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_create_share_params(
     CreateShareParams self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_direct_invite_accept_result(
+    DirectInviteAcceptResult self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_direct_invite_summary(
+    DirectInviteSummary self,
     SseSerializer serializer,
   );
 

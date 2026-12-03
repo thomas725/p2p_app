@@ -12,6 +12,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/api.dart' as bridge;
+import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
+    show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
 import 'package:p2p_app_flutter/src/rust/location.dart'
     show LocationRecipient, LocationTrackPoint;
@@ -224,6 +226,23 @@ class FrbNodeApi implements NodeApi {
   @override
   Future<void> lookupPeer({required String peerId}) =>
       bridge.lookupPeer(peerId: peerId);
+
+  @override
+  Future<List<String>> directInviteCandidates() =>
+      bridge.directInviteCandidates();
+
+  @override
+  Future<DirectInviteSummary> generateDirectInvite({
+    required List<String> addresses,
+    required int validitySecs,
+  }) => bridge.generateDirectInvite(
+    addresses: addresses,
+    validitySecs: BigInt.from(validitySecs),
+  );
+
+  @override
+  Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite}) =>
+      bridge.acceptDirectInvite(invite: invite);
 
   @override
   Future<void> sendFriendRequest({required String peerId}) =>

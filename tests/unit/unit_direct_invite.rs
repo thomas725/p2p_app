@@ -26,8 +26,16 @@ fn local_peer() -> PeerId {
     crate::get_local_peer_id().expect("local peer")
 }
 
-fn signed_invite(addresses: Vec<String>, issued_at: u64, expires_at: u64) -> DirectInvite {
-    let key = crate::get_libp2p_identity().expect("identity");
+fn foreign_key() -> Keypair {
+    Keypair::generate_ed25519()
+}
+
+fn signed_invite_from(
+    key: &Keypair,
+    addresses: Vec<String>,
+    issued_at: u64,
+    expires_at: u64,
+) -> DirectInvite {
     let peer_id = key.public().to_peer_id().to_string();
     let mut invite = DirectInvite {
         version: INVITE_VERSION,
@@ -43,17 +51,39 @@ fn signed_invite(addresses: Vec<String>, issued_at: u64, expires_at: u64) -> Dir
     invite
 }
 
+fn signed_foreign_invite(addresses: Vec<String>, issued_at: u64, expires_at: u64) -> DirectInvite {
+    let key = foreign_key();
+    signed_invite_from(&key, addresses, issued_at, expires_at)
+}
+
 #[test]
 #[serial]
-fn generate_and_verify_round_trip() {
+fn generate_produces_signed_canonical_invite() {
     with_test_db(|| {
         let addr = "/ip4/203.0.113.9/tcp/4001".to_string();
-        let summary = generate(&[addr.clone()], DEFAULT_VALIDITY_SECS).expect("generate");
-        let verified = verify(&summary.invite).expect("verify");
-        assert_eq!(verified.peer_id, local_peer().to_string());
-        assert_eq!(verified.addresses.len(), 1);
-        assert!(verified.addresses[0].ends_with(&format!("/p2p/{}", verified.peer_id)));
-        assert!(summary.invite.contains(&verified.peer_id));
+        let summary = generate(std::slice::from_ref(&addr), DEFAULT_VALIDITY_SECS).expect("generate");
+        assert_eq!(summary.peer_id, local_peer().to_string());
+        assert_eq!(summary.addresses.len(), 1);
+        assert!(summary.addresses[0].ends_with(&format!("/p2p/{}", summary.peer_id)));
+        let invite: DirectInvite = serde_json::from_str(&summary.invite).expect("json");
+        assert_eq!(invite.version, INVITE_VERSION);
+        assert_eq!(invite.intent, INVITE_INTENT);
+        assert!(!invite.signature.is_empty(), "signature should be present");
+    });
+}
+
+#[test]
+#[serial]
+fn verify_accepts_foreign_signed_invite() {
+    with_test_db(|| {
+        let key = foreign_key();
+        let peer = key.public().to_peer_id().to_string();
+        let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{peer}");
+        let invite = signed_invite_from(&key, vec![addr.clone()], 100, 200);
+        let verified =
+            verify_at(&serde_json::to_string(&invite).expect("json"), 150).expect("verify");
+        assert_eq!(verified.peer_id, peer);
+        assert_eq!(verified.addresses, vec![addr]);
     });
 }
 
@@ -61,9 +91,11 @@ fn generate_and_verify_round_trip() {
 #[serial]
 fn verify_rejects_tampered_address() {
     with_test_db(|| {
-        let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{}", local_peer());
-        let mut invite = signed_invite(vec![addr], 100, 200);
-        invite.addresses[0] = format!("/ip4/203.0.113.10/tcp/4001/p2p/{}", local_peer());
+        let key = foreign_key();
+        let peer = key.public().to_peer_id().to_string();
+        let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{peer}");
+        let mut invite = signed_invite_from(&key, vec![addr], 100, 200);
+        invite.addresses[0] = format!("/ip4/203.0.113.10/tcp/4001/p2p/{peer}");
         let err = verify_at(&serde_json::to_string(&invite).expect("json"), 150)
             .expect_err("tampered should fail");
         let msg = err.to_string();
@@ -78,8 +110,14 @@ fn verify_rejects_tampered_address() {
 #[serial]
 fn verify_rejects_expired_invite() {
     with_test_db(|| {
-        let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{}", local_peer());
-        let invite = signed_invite(vec![addr], 100, 200);
+        let key = foreign_key();
+        let peer = key.public().to_peer_id().to_string();
+        let invite = signed_invite_from(
+            &key,
+            vec![format!("/ip4/203.0.113.9/tcp/4001/p2p/{peer}")],
+            100,
+            200,
+        );
         let err = verify_at(&serde_json::to_string(&invite).expect("json"), 201)
             .expect_err("expired should fail");
         assert!(err.to_string().contains("expired"), "{err}");
@@ -90,8 +128,14 @@ fn verify_rejects_expired_invite() {
 #[serial]
 fn verify_rejects_not_yet_valid_invite() {
     with_test_db(|| {
-        let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{}", local_peer());
-        let invite = signed_invite(vec![addr], 100, 200);
+        let key = foreign_key();
+        let peer = key.public().to_peer_id().to_string();
+        let invite = signed_invite_from(
+            &key,
+            vec![format!("/ip4/203.0.113.9/tcp/4001/p2p/{peer}")],
+            100,
+            200,
+        );
         let err = verify_at(&serde_json::to_string(&invite).expect("json"), 99)
             .expect_err("future should fail");
         assert!(err.to_string().contains("not valid yet"), "{err}");
@@ -104,7 +148,7 @@ fn verify_rejects_wrong_peer_binding() {
     with_test_db(|| {
         let other = PeerId::from_public_key(&Keypair::generate_ed25519().public());
         let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{other}");
-        let mut invite = signed_invite(vec![addr.clone()], 100, 200);
+        let mut invite = signed_foreign_invite(vec![addr.clone()], 100, 200);
         // Keep signature over original peer_id but change addresses to other peer.
         invite.addresses = vec![addr];
         let err = verify_at(&serde_json::to_string(&invite).expect("json"), 150)
@@ -121,29 +165,18 @@ fn verify_rejects_wrong_peer_binding() {
 #[serial]
 fn verify_rejects_blocked_peer() {
     with_test_db(|| {
-        let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{}", local_peer());
-        let invite = signed_invite(vec![addr], 100, 200);
-        crate::blocklist::block_peer(&local_peer().to_string()).expect("block");
-        // Blocked local peer path is unusual, but blocklist check is by invite peer.
-        // Use a different peer: create invite signed by a fresh key.
         let foreign = Keypair::generate_ed25519();
         let foreign_peer = foreign.public().to_peer_id().to_string();
-        let mut foreign_invite = DirectInvite {
-            version: INVITE_VERSION,
-            peer_id: foreign_peer.clone(),
-            addresses: vec![format!("/ip4/203.0.113.9/tcp/4001/p2p/{foreign_peer}")],
-            issued_at: 100,
-            expires_at: 200,
-            intent: INVITE_INTENT.to_string(),
-            public_key: foreign.public().encode_protobuf(),
-            signature: Vec::new(),
-        };
-        foreign_invite.signature = foreign.sign(&signing_bytes(&foreign_invite)).expect("sign");
+        let invite = signed_invite_from(
+            &foreign,
+            vec![format!("/ip4/203.0.113.9/tcp/4001/p2p/{foreign_peer}")],
+            100,
+            200,
+        );
         crate::blocklist::block_peer(&foreign_peer).expect("block foreign");
-        let err = verify_at(&serde_json::to_string(&foreign_invite).expect("json"), 150)
+        let err = verify_at(&serde_json::to_string(&invite).expect("json"), 150)
             .expect_err("blocked should fail");
         assert!(err.to_string().contains("blocked"), "{err}");
-        let _ = invite;
     });
 }
 
@@ -151,8 +184,14 @@ fn verify_rejects_blocked_peer() {
 #[serial]
 fn verify_rejects_own_invite() {
     with_test_db(|| {
-        let addr = format!("/ip4/203.0.113.9/tcp/4001/p2p/{}", local_peer());
-        let invite = signed_invite(vec![addr], 100, 200);
+        let key = crate::get_libp2p_identity().expect("identity");
+        let peer = local_peer().to_string();
+        let invite = signed_invite_from(
+            &key,
+            vec![format!("/ip4/203.0.113.9/tcp/4001/p2p/{peer}")],
+            100,
+            200,
+        );
         let err = verify_at(&serde_json::to_string(&invite).expect("json"), 150)
             .expect_err("self should fail");
         assert!(err.to_string().contains("own invite"), "{err}");

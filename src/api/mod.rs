@@ -447,10 +447,10 @@ pub fn direct_invite_candidates() -> Vec<String> {
 /// Returns an error if the local identity cannot be loaded, addresses are
 /// invalid, or signing fails.
 pub fn generate_direct_invite(
-    addresses: Vec<String>,
+    addresses: &[String],
     validity_secs: u64,
 ) -> Result<crate::direct_invite::DirectInviteSummary, String> {
-    crate::direct_invite::generate(&addresses, validity_secs).map_err(|e| e.to_string())
+    crate::direct_invite::generate(addresses, validity_secs).map_err(|e| e.to_string())
 }
 
 /// Verify a direct-address invite and dial its addresses.
@@ -462,9 +462,9 @@ pub fn generate_direct_invite(
 /// Returns an error for malformed/tampered/expired/blocked invites, or if the
 /// node is not running.
 pub fn accept_direct_invite(
-    invite: String,
+    invite: &str,
 ) -> Result<crate::direct_invite::DirectInviteAcceptResult, String> {
-    crate::direct_invite::accept(&invite)
+    crate::direct_invite::accept(invite)
 }
 
 // --- Peer blocklist / mute (US-054) ---

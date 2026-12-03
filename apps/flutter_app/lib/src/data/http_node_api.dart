@@ -21,6 +21,8 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         MobileShare,
         MobileShareGrant,
         ReviseShareManifestForDeletionParams;
+import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
+    show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart'
     show LocationRecipient, LocationShareInput, LocationTrackPoint;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
@@ -405,6 +407,26 @@ class HttpNodeApi implements NodeApi {
     );
   }
 
+  static DirectInviteSummary directInviteSummaryFromJson(dynamic raw) {
+    final m = raw as Map<String, dynamic>;
+    return DirectInviteSummary(
+      invite: m['invite'] as String,
+      peerId: m['peerId'] as String,
+      addresses: (m['addresses'] as List<dynamic>).cast<String>(),
+      issuedAt: BigInt.from(m['issuedAt'] as num),
+      expiresAt: BigInt.from(m['expiresAt'] as num),
+    );
+  }
+
+  static DirectInviteAcceptResult directInviteAcceptResultFromJson(dynamic raw) {
+    final m = raw as Map<String, dynamic>;
+    return DirectInviteAcceptResult(
+      peerId: m['peerId'] as String,
+      addresses: (m['addresses'] as List<dynamic>).cast<String>(),
+      notice: m['notice'] as String,
+    );
+  }
+
   static AppTheme appThemeFromJson(dynamic raw) {
     final m = raw as Map<String, dynamic>;
     return AppTheme(
@@ -753,6 +775,29 @@ class HttpNodeApi implements NodeApi {
   Future<void> lookupPeer({required String peerId}) async {
     await _call('lookupPeer', {'peerId': peerId});
   }
+
+  @override
+  Future<List<String>> directInviteCandidates() async {
+    final raw = await _call('directInviteCandidates') as List<dynamic>;
+    return raw.map((e) => e as String).toList();
+  }
+
+  @override
+  Future<DirectInviteSummary> generateDirectInvite({
+    required List<String> addresses,
+    required int validitySecs,
+  }) async => HttpNodeApi.directInviteSummaryFromJson(
+    await _call('generateDirectInvite', {
+      'addresses': addresses,
+      'validitySecs': validitySecs,
+    }),
+  );
+
+  @override
+  Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite}) async =>
+      HttpNodeApi.directInviteAcceptResultFromJson(
+        await _call('acceptDirectInvite', {'invite': invite}),
+      );
 
   @override
   Future<void> sendFriendRequest({required String peerId}) async {

@@ -4117,6 +4117,96 @@ async fn test_ctrl_o_is_inert_on_non_chat_tabs() {
     assert!(s.popup.is_none());
 }
 
+// ── Direct-address invite (Ctrl+G generate, Ctrl+V accept) ───────────────
+
+#[tokio::test]
+#[serial]
+async fn test_ctrl_g_on_settings_generates_direct_invite_notice() {
+    p2p_app::db::reset_db_url();
+    let mut session = KeySession::new(test_app_state());
+    {
+        let mut s = session.state.lock().await;
+        s.active_tab = settings_tab_index(&s);
+    }
+    assert!(
+        !session
+            .press_key(KeyEvent::new(KeyCode::Char('g'), KeyModifiers::CONTROL))
+            .await
+    );
+    let s = session.state.lock().await;
+    let popup = s.popup.as_deref().unwrap_or("");
+    assert!(
+        popup.contains("invite") || popup.contains("Could not generate invite"),
+        "Ctrl+G should report invite generation result, got: {popup:?}"
+    );
+}
+
+#[tokio::test]
+#[serial]
+async fn test_ctrl_v_on_settings_opens_direct_invite_prompt() {
+    p2p_app::db::reset_db_url();
+    let mut session = KeySession::new(test_app_state());
+    {
+        let mut s = session.state.lock().await;
+        s.active_tab = settings_tab_index(&s);
+    }
+    assert!(
+        !session
+            .press_key(KeyEvent::new(KeyCode::Char('v'), KeyModifiers::CONTROL))
+            .await
+    );
+    let s = session.state.lock().await;
+    assert!(s.is_accepting_direct_invite());
+}
+
+#[tokio::test]
+#[serial]
+async fn test_direct_invite_accept_reject_keeps_prompt_text() {
+    p2p_app::db::reset_db_url();
+    let mut session = KeySession::new(test_app_state());
+    {
+        let mut s = session.state.lock().await;
+        s.begin_accept_direct_invite("not-a-valid-invite");
+    }
+    assert!(
+        !session
+            .press_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE))
+            .await
+    );
+    let s = session.state.lock().await;
+    assert!(
+        s.is_accepting_direct_invite(),
+        "invalid invite should keep the accept prompt open for correction"
+    );
+    assert_eq!(s.chat_input.lines().join("\n"), "not-a-valid-invite");
+    assert!(
+        s.popup
+            .as_deref()
+            .unwrap_or("")
+            .contains("Invite not accepted"),
+        "invalid invite should surface rejection"
+    );
+}
+
+#[tokio::test]
+#[serial]
+async fn test_direct_invite_accept_esc_cancels_prompt() {
+    p2p_app::db::reset_db_url();
+    let mut session = KeySession::new(test_app_state());
+    {
+        let mut s = session.state.lock().await;
+        s.begin_accept_direct_invite("garbage");
+    }
+    assert!(
+        !session
+            .press_key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE))
+            .await
+    );
+    let s = session.state.lock().await;
+    assert!(!s.is_accepting_direct_invite());
+    assert_eq!(s.chat_input.lines().join("\n"), "");
+}
+
 // ── Ctrl+G open a location's map (Flutter parity) ────────────────────────
 
 fn location_line() -> (String, String) {

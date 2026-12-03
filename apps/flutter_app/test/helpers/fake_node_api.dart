@@ -19,6 +19,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         MobileShare,
         MobileShareGrant,
         ReviseShareManifestForDeletionParams;
+import 'package:p2p_app_flutter/src/rust/direct_invite.dart';
 import 'package:p2p_app_flutter/src/rust/location.dart'
     show LocationRecipient, LocationShareInput, LocationTrackPoint;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
@@ -460,6 +461,43 @@ class FakeNodeApi implements NodeApi {
   Future<void> lookupPeer({required String peerId}) async {
     _record('lookupPeer', peerId);
     await lookupPeerOverride?.call(peerId);
+  }
+
+  List<String> directInviteCandidatesValue = const [];
+  DirectInviteSummary Function(List<String> addresses, int validitySecs)?
+  generateDirectInviteOverride;
+  DirectInviteAcceptResult Function(String invite)? acceptDirectInviteOverride;
+
+  @override
+  Future<List<String>> directInviteCandidates() async => directInviteCandidatesValue;
+
+  @override
+  Future<DirectInviteSummary> generateDirectInvite({
+    required List<String> addresses,
+    required int validitySecs,
+  }) async {
+    _record('generateDirectInvite', '$validitySecs:${addresses.join(',')}');
+    final override = generateDirectInviteOverride;
+    if (override != null) return override(addresses, validitySecs);
+    return DirectInviteSummary(
+      invite: '{"invite":"test"}',
+      peerId: '12D3KooWpeer',
+      addresses: addresses,
+      issuedAt: BigInt.zero,
+      expiresAt: BigInt.from(3600),
+    );
+  }
+
+  @override
+  Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite}) async {
+    _record('acceptDirectInvite', invite);
+    final override = acceptDirectInviteOverride;
+    if (override != null) return override(invite);
+    return DirectInviteAcceptResult(
+      peerId: '12D3KooWpeer',
+      addresses: const ['/ip4/203.0.113.9/tcp/4001/p2p/12D3KooWpeer'],
+      notice: 'Verified invite',
+    );
   }
 
   /// Overrides the signed friend-request submission.

@@ -12,10 +12,9 @@
 //! addresses, issued/expiry timestamps and intent metadata so a receiver can
 //! verify the peer/address/time-window binding before any dial.
 
-use color_eyre::eyre::{WrapErr, bail, ensure};
+use color_eyre::eyre::{WrapErr, ensure};
 use libp2p::{Multiaddr, PeerId, multiaddr::Protocol};
 use serde::{Deserialize, Serialize};
-use std::fmt::Write as _;
 
 /// Wire/format version. Included in the signed payload and the serialized form
 /// so a parser can reject unknown formats before trusting fields.
@@ -128,10 +127,7 @@ pub fn signing_bytes(invite: &DirectInvite) -> Vec<u8> {
 }
 
 fn now_secs() -> u64 {
-    crate::current_timestamp()
-        .max(0.0)
-        .trunc()
-        .to_u64()
+    num_traits::ToPrimitive::to_u64(&crate::current_timestamp().max(0.0).floor())
         .unwrap_or(u64::MAX)
 }
 
@@ -147,9 +143,7 @@ fn canonicalize_address(peer_id: &PeerId, raw: &str) -> Result<String, String> {
         .map_err(|e| format!("invalid invite address {trimmed:?}: {e}"))?;
     let canonical = match addr.iter().last() {
         Some(Protocol::P2p(other)) if other != *peer_id => {
-            return Err(format!(
-                "invite address names a different peer: {trimmed}"
-            ));
+            return Err(format!("invite address names a different peer: {trimmed}"));
         }
         Some(Protocol::P2p(_)) => addr,
         _ => addr
@@ -159,10 +153,7 @@ fn canonicalize_address(peer_id: &PeerId, raw: &str) -> Result<String, String> {
     Ok(canonical.to_string())
 }
 
-fn canonicalize_addresses(
-    peer_id: &PeerId,
-    addresses: &[String],
-) -> Result<Vec<String>, String> {
+fn canonicalize_addresses(peer_id: &PeerId, addresses: &[String]) -> Result<Vec<String>, String> {
     if addresses.is_empty() {
         return Err("invite needs at least one address".to_string());
     }
@@ -236,8 +227,8 @@ pub fn generate(
     let validity_secs = validity_secs.clamp(MIN_VALIDITY_SECS, MAX_VALIDITY_SECS);
     let local_peer = crate::get_local_peer_id()?;
     let peer_id_str = local_peer.to_string();
-    let canonical = canonicalize_addresses(&local_peer, addresses)
-        .map_err(|e| color_eyre::eyre::eyre!(e))?;
+    let canonical =
+        canonicalize_addresses(&local_peer, addresses).map_err(|e| color_eyre::eyre::eyre!(e))?;
     let issued_at = now_secs();
     let expires_at = issued_at.saturating_add(validity_secs);
     let key = crate::get_libp2p_identity()?;
@@ -305,9 +296,7 @@ fn verify_at(text: &str, now: u64) -> color_eyre::Result<VerifiedDirectInvite> {
 
     let peer_id_str = peer_id.to_string();
     ensure!(
-        crate::get_local_peer_id()
-            .map(|local| local != peer_id)
-            .unwrap_or(true),
+        crate::get_local_peer_id().map_or(true, |local| local != peer_id),
         "cannot accept your own invite"
     );
     ensure!(
@@ -377,6 +366,33 @@ pub fn accept(text: &str) -> Result<DirectInviteAcceptResult, String> {
         addresses: queued,
         notice,
     })
+}
+
+/// Generate an invite using the node's current reachable-address candidates.
+///
+/// Frontends that need manual address selection should call
+/// [`candidate_addresses`] and [`generate`] instead.
+///
+/// # Errors
+/// Returns an error if no usable candidates are available or signing fails.
+pub fn generate_default() -> color_eyre::Result<DirectInviteSummary> {
+    let candidates = candidate_addresses();
+    ensure!(
+        !candidates.is_empty(),
+        "no reachable address candidates available; add a public IP:port or multiaddr"
+    );
+    generate(&candidates, DEFAULT_VALIDITY_SECS)
+}
+
+/// Rust-rendered popup/snackbar text for a generated invite.
+#[must_use]
+pub fn generated_notice(summary: &DirectInviteSummary) -> String {
+    format!(
+        "Direct invite (valid until {} unix seconds, {} address(es)):\n{}",
+        summary.expires_at,
+        summary.addresses.len(),
+        summary.invite
+    )
 }
 
 #[cfg(test)]

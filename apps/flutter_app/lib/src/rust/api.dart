@@ -4,6 +4,7 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'connected.dart';
+import 'direct_invite.dart';
 import 'frb_generated.dart';
 import 'location.dart';
 import 'mobile_api.dart';
@@ -347,6 +348,38 @@ Future<void> dialPeer({required String address}) =>
 /// Returns an error if the ID is invalid/blocklisted or the node is not running.
 Future<void> lookupPeer({required String peerId}) =>
     RustLib.instance.api.crateApiLookupPeer(peerId: peerId);
+
+/// Candidate dialable addresses for a direct-address invite, normalized to
+/// carry `/p2p/<local-peer-id>`.
+Future<List<String>> directInviteCandidates() =>
+    RustLib.instance.api.crateApiDirectInviteCandidates();
+
+/// Generate a signed, time-limited direct-address invite (no DHT).
+///
+/// `addresses` are user-selected candidates; they are normalized and must name
+/// this install's peer. `validity_secs` is clamped to the allowed window.
+///
+/// # Errors
+/// Returns an error if the local identity cannot be loaded, addresses are
+/// invalid, or signing fails.
+Future<DirectInviteSummary> generateDirectInvite({
+  required List<String> addresses,
+  required BigInt validitySecs,
+}) => RustLib.instance.api.crateApiGenerateDirectInvite(
+  addresses: addresses,
+  validitySecs: validitySecs,
+);
+
+/// Verify a direct-address invite and dial its addresses.
+///
+/// This never persists a contact and never sends a friend request. After
+/// connecting, the user may send the normal signed friend request.
+///
+/// # Errors
+/// Returns an error for malformed/tampered/expired/blocked invites, or if the
+/// node is not running.
+Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite}) =>
+    RustLib.instance.api.crateApiAcceptDirectInvite(invite: invite);
 
 /// Whether a peer is muted. A blocked peer is ignored at the swarm boundary:
 /// its traffic is dropped, it is never dialed, and an incoming connection is

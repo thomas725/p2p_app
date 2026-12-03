@@ -16,9 +16,10 @@ use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    AcceptShareOfferParams, AddFilesToShareParams, BuildLocationMessageParams, CallMediaMuteParams,
-    CallSignalParams, ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams,
-    EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams, GroupIdParams,
+    AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
+    BuildLocationMessageParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
+    DeleteMessageParams, DeviceBindingParams, DialParams, EditMessageParams, EmojiParams,
+    FormatTimeParams, FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams,
     GroupLimitParams, IdParams, IsAtBottomParams, IsLocationMessageParams, LanOnlyParams,
     LimitParams, LoadLocationTrackParams, LocationGpxParams, LocationQueryDueParams,
     LocationSendDueParams, LocationSessionParams, LocationTrackUrlParams, MsgIdParams, NameParams,
@@ -194,11 +195,11 @@ fn node_state(method: &str, params: Value) -> Result<Value, String> {
         "directInviteCandidates" => ok(api::direct_invite_candidates()),
         "generateDirectInvite" => {
             let p: GenerateDirectInviteParams = parse(params)?;
-            json(api::generate_direct_invite(p.addresses, p.validity_secs))
+            json(api::generate_direct_invite(&p.addresses, p.validity_secs))
         }
         "acceptDirectInvite" => {
             let p: AcceptDirectInviteParams = parse(params)?;
-            json(api::accept_direct_invite(p.invite))
+            json(api::accept_direct_invite(&p.invite))
         }
         other => Err(format!("method not routed to node_state: {other}")),
     }

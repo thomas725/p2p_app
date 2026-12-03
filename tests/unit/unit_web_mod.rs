@@ -346,13 +346,13 @@ fn friend_request_decision_params_match_the_web_json_shape() {
 
 #[test]
 fn direct_invite_params_match_the_web_json_shape() {
-    let gen: params::GenerateDirectInviteParams = serde_json::from_value(json!({
+    let generated: params::GenerateDirectInviteParams = serde_json::from_value(json!({
         "addresses": ["/ip4/203.0.113.9/tcp/4001"],
         "validitySecs": 3600,
     }))
     .expect("generate params");
-    assert_eq!(gen.addresses.len(), 1);
-    assert_eq!(gen.validity_secs, 3600);
+    assert_eq!(generated.addresses.len(), 1);
+    assert_eq!(generated.validity_secs, 3600);
 
     let accept: params::AcceptDirectInviteParams =
         serde_json::from_value(json!({"invite": "{\"v\":1}"})).expect("accept params");
@@ -732,6 +732,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getLastConnection",
         "getMyUserId",
         "listNetworkPeers",
+        "directInviteCandidates",
         "getLanOnly",
         "getPublicDhtChoice",
         "getPublicDhtAddresses",

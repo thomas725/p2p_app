@@ -703,6 +703,9 @@ async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender<RenderEven
     } else if s.is_looking_up_peer() || s.pending_peer_lookup.is_some() {
         s.cancel_peer_lookup();
         p2plog_debug("Cancelled peer lookup".to_string());
+    } else if s.is_accepting_direct_invite() {
+        s.cancel_accept_direct_invite();
+        p2plog_debug("Cancelled direct invite accept".to_string());
     } else if s.is_adding_network_peer() {
         s.cancel_add_network_peer();
         p2plog_debug("Cancelled network peer entry".to_string());
@@ -1030,6 +1033,35 @@ async fn handle_peer_lookup_submission(
     let _ = swarm_cmd_tx
         .send(SwarmCommand::LookupPeer { peer_id })
         .await;
+}
+
+/// Verify a pasted direct-address invite and queue its dials.
+///
+/// This never persists a contact and never sends a friend request. A rejected
+/// invite keeps the prompt text so the user can correct it.
+fn handle_accept_direct_invite_submission(state: &mut super::state::AppState) {
+    let invite = state
+        .chat_input
+        .lines()
+        .join(
+            "
+",
+        )
+        .trim()
+        .to_string();
+    if invite.is_empty() {
+        state.cancel_accept_direct_invite();
+        return;
+    }
+    match p2p_app::direct_invite::accept(&invite) {
+        Ok(result) => {
+            state.cancel_accept_direct_invite();
+            state.popup = Some(result.notice);
+        }
+        Err(err) => {
+            state.popup = Some(format!("Invite not accepted: {err}"));
+        }
+    }
 }
 
 /// Settings-tab single-key shortcuts: `n` edits this install's nickname,
@@ -1537,6 +1569,21 @@ async fn handle_info_tab_control_chord(
             friend_request_last_lookup(s, swarm_cmd_tx).await;
             true
         }
+        crossterm::event::KeyCode::Char('g' | 'G') => {
+            match p2p_app::direct_invite::generate_default() {
+                Ok(summary) => {
+                    s.popup = Some(p2p_app::direct_invite::generated_notice(&summary));
+                    p2plog_debug("Generated direct-address invite".to_string());
+                }
+                Err(err) => s.popup = Some(format!("Could not generate invite: {err}")),
+            }
+            true
+        }
+        crossterm::event::KeyCode::Char('v' | 'V') => {
+            s.begin_accept_direct_invite("");
+            p2plog_debug("Started direct-invite accept prompt".to_string());
+            true
+        }
         _ => false,
     }
 }
@@ -1947,6 +1994,8 @@ async fn handle_enter_dispatch(
         handle_dial_peer_submission(s, swarm_cmd_tx).await;
     } else if s.is_looking_up_peer() {
         handle_peer_lookup_submission(s, swarm_cmd_tx).await;
+    } else if s.is_accepting_direct_invite() {
+        handle_accept_direct_invite_submission(s);
     } else if s.is_adding_network_peer() {
         handle_add_network_peer_submission(s);
     } else if s.is_editing_public_dht_addresses() {

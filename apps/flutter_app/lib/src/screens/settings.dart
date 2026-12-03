@@ -2,6 +2,7 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
@@ -634,6 +635,32 @@ class _SettingsState extends State<Settings> {
             title: const Text('Connect to address'),
             subtitle: const Text('Dial a peer by multiaddr'),
             onTap: _dialPeer,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Card(
+          child: Column(
+            children: [
+              ListTile(
+                key: const Key('direct-invite-generate'),
+                leading: const Icon(Icons.qr_code_2),
+                title: const Text('Generate direct invite'),
+                subtitle: const Text(
+                  'Signed, time-limited dial bootstrap. No contact or friend request is created.',
+                ),
+                onTap: _generateDirectInvite,
+              ),
+              const Divider(height: 1),
+              ListTile(
+                key: const Key('direct-invite-accept'),
+                leading: const Icon(Icons.input),
+                title: const Text('Accept direct invite'),
+                subtitle: const Text(
+                  'Verify and dial a pasted invite. Send a friend request after connecting.',
+                ),
+                onTap: _acceptDirectInvite,
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 8),
@@ -1308,6 +1335,175 @@ class _SettingsState extends State<Settings> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Peer lookup failed: $e')),
+      );
+    }
+  }
+
+  Future<void> _generateDirectInvite() async {
+    try {
+      final candidates = await nodeApi.directInviteCandidates();
+      if (!mounted) return;
+      final selected = await _pickDirectInviteCandidates(candidates);
+      if (selected == null || selected.isEmpty) return;
+      final summary = await nodeApi.generateDirectInvite(
+        addresses: selected,
+        validitySecs: 24 * 60 * 60,
+      );
+      if (!mounted) return;
+      await Clipboard.setData(ClipboardData(text: summary.invite));
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Direct invite'),
+          content: SelectableText(
+            summary.invite,
+            key: const Key('direct-invite-text'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Direct invite copied to clipboard')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Could not generate invite: $e')),
+      );
+    }
+  }
+
+  Future<List<String>?> _pickDirectInviteCandidates(List<String> candidates) async {
+    final manual = TextEditingController();
+    final selected = {for (final c in candidates) c};
+    final result = await showDialog<List<String>>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Generate direct invite'),
+          content: SizedBox(
+            width: 480,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Select reachable addresses. The invite is signed, time-limited, and dials only; it does not add a contact or send a friend request.',
+                  ),
+                  const SizedBox(height: 12),
+                  if (candidates.isEmpty)
+                    const Text('No reachable candidates detected. Add a public IP:port or multiaddr.'),
+                  for (final candidate in candidates)
+                    CheckboxListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      value: selected.contains(candidate),
+                      title: Text(candidate, style: const TextStyle(fontSize: 12)),
+                      onChanged: (checked) => setDialogState(() {
+                        if (checked ?? false) {
+                          selected.add(candidate);
+                        } else {
+                          selected.remove(candidate);
+                        }
+                      }),
+                    ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    key: const Key('direct-invite-manual-address'),
+                    controller: manual,
+                    decoration: const InputDecoration(
+                      labelText: 'Add public IP:port or multiaddr',
+                      hintText: '203.0.113.9:4001',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton(
+                      key: const Key('direct-invite-add-manual'),
+                      onPressed: () {
+                        final value = manual.text.trim();
+                        if (value.isEmpty) return;
+                        setDialogState(() {
+                          selected.add(value);
+                          manual.clear();
+                        });
+                      },
+                      child: const Text('Add address'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              key: const Key('direct-invite-generate-confirm'),
+              onPressed: () => Navigator.pop(ctx, selected.toList()),
+              child: const Text('Generate'),
+            ),
+          ],
+        ),
+      ),
+    );
+    manual.dispose();
+    return result;
+  }
+
+  Future<void> _acceptDirectInvite() async {
+    final ctrl = TextEditingController();
+    final invite = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Accept direct invite'),
+        content: TextField(
+          key: const Key('direct-invite-input'),
+          controller: ctrl,
+          autofocus: true,
+          maxLines: 6,
+          decoration: const InputDecoration(
+            hintText: 'Paste the signed invite JSON',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            key: const Key('direct-invite-accept-confirm'),
+            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
+            child: const Text('Accept'),
+          ),
+        ],
+      ),
+    );
+    ctrl.dispose();
+    if (invite == null || invite.isEmpty) return;
+    try {
+      final result = await nodeApi.acceptDirectInvite(invite: invite);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(result.notice)),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Invite not accepted: $e')),
       );
     }
   }

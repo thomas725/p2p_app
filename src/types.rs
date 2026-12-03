@@ -77,6 +77,8 @@ pub enum InputMode {
     /// Capturing a `from;to` time filter for a device location-track GPX export
     /// (Direct/DM tab; the source device is held in `AppState::location_export_peer_id`).
     ExportingLocationTrack,
+    /// Capturing a signed direct-address invite to verify and dial (Settings/Info tab).
+    AcceptingDirectInvite,
 }
 
 impl InputMode {
@@ -105,6 +107,7 @@ impl InputMode {
                 | Self::BindingShare
                 | Self::AddingShareFiles
                 | Self::ExportingLocationTrack
+                | Self::AcceptingDirectInvite
         )
     }
 }
