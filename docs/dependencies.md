@@ -39,14 +39,14 @@ version; `Cargo.toml` is the authority on the *requirement*.
 |---|---|---|---|
 | `serde` | `1.0` | 1.0.229 | Derives for every wire and row type. Feature `derive`. |
 | `serde_json` | `1.0` | 1.0.154 | The JSON codec for the direct-message lane and the web server's request bodies. |
-| `sha2` | `0.11` | 0.11.2 | SHA-256 for content-addressed attachments: an attachment's `file_id` is the hex digest of its bytes. The lock also keeps `sha2 0.10.9` for `snow → libp2p-noise`, whose requirement has not moved. |
+| `sha2` | `0.11` | 0.11.3 | SHA-256 for content-addressed attachments: an attachment's `file_id` is the hex digest of its bytes. The lock also keeps `sha2 0.10.9` for `snow → libp2p-noise`, whose requirement has not moved. |
 
 ## Frontends
 
 | Crate | Requirement | Resolved | Why it is here |
 |---|---|---|---|
 | `ratatui` | `=0.30.2` | 0.30.2 | The TUI's rendering library. Optional — behind `tui`. |
-| `ratatui-textarea` | `0.9` | 0.9.4 | The multi-line text input widget. Optional — behind `tui`. `default-features = false` with `crossterm` only, so no unused backend is compiled. |
+| `ratatui-textarea` | `0.9` | 0.9.5 | The multi-line text input widget. Optional — behind `tui`. `default-features = false` with `crossterm` only, so no unused backend is compiled. |
 | `crossterm` | `=0.29` | 0.29.0 | Terminal raw mode, key events, mouse capture, and OSC 52 clipboard output (`src/clipboard.rs`). Optional — behind `tui`; feature `osc52` enables the clipboard command. |
 | `cpal` | `0.18` | 0.18.2 | The opt-in TUI microphone/speaker adapter (`src/bin/tui/call_audio.rs`). Behind `tui-audio`, which is **not** in `default` or `tui`: the headless server, the Android library and normal TUI builds compile no `cpal` code. On Linux the `tui-audio` build needs ALSA headers (`libasound2-dev`); CI installs them because its canonical gates use `--all-features`. |
 | `flutter_rust_bridge` | `=2.13.0` | 2.13.0 | The FFI bridge for the Flutter app. Pinned exactly: FRB's codegen and the Rust crate must agree on the version. Optional — behind `mobile`. |
@@ -154,9 +154,10 @@ exits 0 by default (`--exit-code N` changes that), which is another reason the
 daily job keeps it informational. The 2026-11-22 round took the compatible
 patches `clap 4.6.7 → 4.6.9` (with `clap_derive` and `syn`),
 `ratatui-textarea 0.9.3 → 0.9.4`, `unicode-width 0.2.2 → 0.2.3`; the 2026-11-27
-sweep took the remaining compatible rows, `clap 4.6.9 → 4.6.10` and
-`sha2 0.11.1 → 0.11.2`. All were lockfile-only bumps with no source change.
-`cargo outdated --depth 1` now reports six direct rows (none is a security
+sweep took `clap 4.6.9 → 4.6.10` and `sha2 0.11.1 → 0.11.2`; the 2026-12-03
+sweep took the last compatible patches, `ratatui-textarea 0.9.4 → 0.9.5` and
+`sha2 0.11.2 → 0.11.3`. All were lockfile-only bumps with no source change.
+`cargo outdated --depth 1` now reports five direct rows (none is a security
 advisory):
 
 | Crate | Locked | Newer | Status |
@@ -165,7 +166,6 @@ advisory):
 | `chacha20poly1305` | 0.10.1 | 0.11.0 | DM end-to-end envelope dep (US-042); semver-incompatible bump, no advisory. |
 | `libp2p-identity` | 0.3.0 | 0.3.1 | Conservative exact pin matching libp2p 0.57.1's identity line; 0.3.1 is semver-compatible but not an urgent move. |
 | `libsqlite3-sys` | 0.39.1 | 0.40.0 | Semver-incompatible; the security-fixed 0.39 line is in use. |
-| `ratatui-textarea` | 0.9.4 | 0.9.5 | Compatible patch, not yet taken. No source change expected; revisit in a routine bump round. |
 | `tokio-tungstenite` | 0.29.0 | 0.30.0 | Test-only client, held in lockstep with axum's `ws` feature — 0.30 adds a second `tungstenite` tree for no behavioural gain. Revisit when axum moves. |
 
 The full `cargo outdated` output also lists transitive rows. Those are not

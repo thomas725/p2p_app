@@ -81,12 +81,13 @@ indexes. This file keeps only instruction-type guidance for future tasks.
   2.4.0 (which widened `libsqlite3-sys` to `<0.41.0`), so the old resolution
   error is gone. The 2026-11-22 round took the compatible patches (`clap`,
   `ratatui-textarea`, `unicode-width`); the 2026-11-27 sweep added `clap` 4.6.10
-  and `sha2` 0.11.2. `cargo outdated --depth 1` reports 6 direct rows, none a
-  security advisory: two deliberate pins
+  and `sha2` 0.11.2; the 2026-12-03 sweep took the last compatible patches
+  (`ratatui-textarea` 0.9.5, `sha2` 0.11.3). `cargo outdated --depth 1` reports
+  5 direct rows, none a security advisory: two deliberate pins
   (`libp2p-identity` =0.3.0 to stay on libp2p 0.57.1's identity line; dev-only
   `tokio-tungstenite` 0.29 in lockstep with axum's `ws` feature), `base64` held
-  on libp2p's line, two semver-incompatible majors, and one compatible
-  `ratatui-textarea` patch. **No urgent rows**; details in
+  on libp2p's line, and two semver-incompatible majors (`chacha20poly1305`,
+  `libsqlite3-sys`). **No urgent rows**; details in
   `docs/dependencies.md`.
 - Frontend parity is **complete** as of 2026-10-21 (per-message latency, Peer
   Info stats rows, and the Contacts search affordance all in both frontends —

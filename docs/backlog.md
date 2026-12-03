@@ -472,13 +472,13 @@ The same day's compatibility sweep took the remaining compatible patches,
 `clap 4.6.9 → 4.6.10` and `sha2 0.11.1 → 0.11.2`.
 
 `cargo outdated --depth 1` now prints a table again (diesel no longer blocks
-the probe) with six direct rows after the 2026-11-22 and 2026-11-27 rounds
-took the compatible patches (`clap`, `unicode-width`, `sha2`). None is a
-security advisory: two are deliberate pins (`libp2p-identity` 0.3.0, dev-only
-`tokio-tungstenite` 0.29), `base64` is held on libp2p's line, two are
-semver-incompatible majors, and one is a compatible `ratatui-textarea` 0.9.5
-patch not yet taken. Re-run `cargo outdated --depth 1` before assuming this
-lane is empty.
+the probe) with five direct rows after the 2026-11-22, 2026-11-27 and
+2026-12-03 rounds took every compatible patch (`clap`, `unicode-width`,
+`sha2`, `ratatui-textarea`). None is a security advisory: two are deliberate
+pins (`libp2p-identity` 0.3.0, dev-only `tokio-tungstenite` 0.29), `base64` is
+held on libp2p's line, and `chacha20poly1305` / `libsqlite3-sys` are
+semver-incompatible majors. Re-run `cargo outdated --depth 1` before assuming
+this lane is empty.
 
 Details: [`dependencies.md`](dependencies.md).
 
