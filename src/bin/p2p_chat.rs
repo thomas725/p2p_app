@@ -50,7 +50,7 @@ fn format_message_event(
 ) -> String {
     let author = p2p_app::gossipsub_author(message.source, *propagation_source);
     let sender = author.to_string();
-    let sender_short = sender.get(..8.min(sender.len())).unwrap_or(&sender);
+    let sender_short = p2p_app::fmt::short_peer_id(&sender);
     let msg_str = String::from_utf8_lossy(&message.data);
     if let Ok(bcast) = serde_json::from_str::<BroadcastMessage>(&msg_str) {
         format!("[{sender_short}] {}", bcast.content)
@@ -159,8 +159,7 @@ mod tests {
     }
 
     fn short_id(peer: libp2p::PeerId) -> String {
-        let full = peer.to_string();
-        full.get(..8.min(full.len())).unwrap_or(&full).to_string()
+        p2p_app::fmt::short_peer_id(&peer.to_string())
     }
 
     #[test]
