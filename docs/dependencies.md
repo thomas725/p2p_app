@@ -139,7 +139,7 @@ That `sha2` bump needed **no source change**: `hash_bytes` in `src/files.rs`
 still compiles and the hex digest is byte-identical, which the existing
 `files::tests::hash_bytes_is_lowercase_hex_sha256` test pins down.
 
-The tree carries two `sha2` lines — our direct `0.11.2`, and `0.10.9` under
+The tree carries two `sha2` lines — our direct `0.11.3`, and `0.10.9` under
 `snow 0.10 → libp2p-noise`. That duplicate cannot be removed from this repo:
 `snow` 0.10 (still the newest release) requires `sha2 ^0.10`, while
 `libp2p-identity`/`ed25519-dalek` already require `^0.11`, and Cargo never

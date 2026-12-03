@@ -505,7 +505,7 @@ here so they are not mistaken for unfinished work.
 | Native Flutter desktop builds deliver no notification sound/system alert | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The `flutter build linux` artifact is currently a display shell without a native notification plugin; TUI users get bell/OSC 777. |
 | DMs are readable by a store-and-forward holder | US-042 seals DM bodies per recipient; a holder sees only the envelope (see `e2e_encryption.md`). |
 | The web frontend's HTTP Basic credentials are not encrypted on the wire | The server has no TLS of its own (it is a LAN display client). Put a TLS-terminating reverse proxy in front for any exposure beyond a trusted LAN; the browser-native credential dialog and the session cookie already keep the secret out of URLs, history and logs. |
-| `cargo outdated` reports six direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, two semver-incompatible majors, and one compatible `ratatui-textarea` patch — see the dependency lane above. |
+| `cargo outdated` reports five direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, and two semver-incompatible majors — see the dependency lane above. |
 
 ---
 
@@ -513,6 +513,9 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Flutter direct-invite/dial dialog lifecycle + surfaced dial errors | 2026-12-03 | [`archive/2026-12-03_flutter_direct_invite_dialogs.md`](archive/2026-12-03_flutter_direct_invite_dialogs.md) |
+| Signed direct-address invites (no DHT) | 2026-12-03 | [`archive/2026-12-03_direct_address_invite.md`](archive/2026-12-03_direct_address_invite.md) |
+| `ratatui-textarea` 0.9.5 + `sha2` 0.11.3 (compatible patches, no source change) | 2026-12-03 | `8f1e542` |
 | Call-signal kind is a typed enum | 2026-12-01 | [`archive/2026-12-01_call_signal_kind_enum.md`](archive/2026-12-01_call_signal_kind_enum.md) |
 | Flutter short ids use the tail rule | 2026-12-01 | [`archive/2026-12-01_flutter_short_id_tail.md`](archive/2026-12-01_flutter_short_id_tail.md) |
 | Sender labels use the short-id tail rule | 2026-12-01 | [`archive/2026-12-01_reply_sender_label_tail.md`](archive/2026-12-01_reply_sender_label_tail.md) |
