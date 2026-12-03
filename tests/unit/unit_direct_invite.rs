@@ -61,7 +61,8 @@ fn signed_foreign_invite(addresses: Vec<String>, issued_at: u64, expires_at: u64
 fn generate_produces_signed_canonical_invite() {
     with_test_db(|| {
         let addr = "/ip4/203.0.113.9/tcp/4001".to_string();
-        let summary = generate(std::slice::from_ref(&addr), DEFAULT_VALIDITY_SECS).expect("generate");
+        let summary =
+            generate(std::slice::from_ref(&addr), DEFAULT_VALIDITY_SECS).expect("generate");
         assert_eq!(summary.peer_id, local_peer().to_string());
         assert_eq!(summary.addresses.len(), 1);
         assert!(summary.addresses[0].ends_with(&format!("/p2p/{}", summary.peer_id)));

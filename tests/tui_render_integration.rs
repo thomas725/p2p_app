@@ -768,8 +768,10 @@ mod render_tests {
             TabContent::PeerInfo("peer-1".to_string()),
             TabContent::Shares,
         ] {
+            // Settings legitimately documents `Ctrl+G: generate invite`, so
+            // assert on the map binding itself rather than the chord.
             assert!(
-                !shortcuts_text(&tab, false).contains("Ctrl+G"),
+                !shortcuts_text(&tab, false).contains("Ctrl+G: open map"),
                 "open-map hint must stay off {tab:?}"
             );
         }

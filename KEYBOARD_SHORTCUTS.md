@@ -318,6 +318,8 @@ status and network details.
 | `d` | Open the "Dial peer" prompt — type a multiaddr (`/ip4/1.2.3.4/tcp/4001/p2p/<peer-id>`) and press `Enter` to dial it |
 | `Ctrl+D` | Open "Look up peer ID" — type a public `PeerId`, press `Enter` to query the DHT and dial its first usable address |
 | `Ctrl+F` | Send a signed friend request to the last successfully looked-up peer; the remote must explicitly accept before either side adds a contact |
+| `Ctrl+G` | Generate a signed, time-limited direct-address invite from the reachable/listen candidates (copy it and share it out of band) |
+| `Ctrl+V` | Paste a direct-address invite, verify it in Rust and dial its addresses; it never adds a contact or sends a friend request |
 | `b` | Add a bootstrap multiaddr to the persisted network-peer list |
 | `r` | Add a relay multiaddr (must end in `/p2p/<peer-id>`) |
 | `x` | Remove the highlighted network peer |

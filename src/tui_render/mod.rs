@@ -238,8 +238,8 @@ pub fn render_input_section(
 /// Direct, Chat, Group, Info), Ctrl+I (kitty) on a Direct/DM tab, `i` on
 /// Contacts, `Ctrl+N` (owner-side contact name) on Contacts, `n` (local
 /// nickname) on a Peer Info tab, `Ctrl+G` (canonical map link) on the three
-/// chat tabs, `Ctrl+L` (GPX export) on a Direct tab, `Del` on the three chat
-/// tabs.
+/// chat tabs, `Ctrl+G`/`Ctrl+V` (generate/accept direct invite) on Settings,
+/// `Ctrl+L` (GPX export) on a Direct tab, `Del` on the three chat tabs.
 #[must_use]
 pub const fn shortcuts_text(tab_content: &TabContent, kitty: bool) -> &'static str {
     match tab_content {

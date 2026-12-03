@@ -353,7 +353,7 @@ pub fn accept(text: &str) -> Result<DirectInviteAcceptResult, String> {
     let verified = verify(text).map_err(|e| e.to_string())?;
     let mut queued = Vec::new();
     for address in &verified.addresses {
-        crate::mobile_node::dial_peer(address.clone())?;
+        queue_dial(address)?;
         queued.push(address.clone());
     }
     let notice = format!(
@@ -366,6 +366,25 @@ pub fn accept(text: &str) -> Result<DirectInviteAcceptResult, String> {
         addresses: queued,
         notice,
     })
+}
+
+/// Queue one verified address on the shared node's dial lane.
+///
+/// The command lane lives on `mobile_node`, which every interactive frontend
+/// (TUI, Flutter, web) drives. The reduced headless build has no such backend,
+/// so it compiles a never-called fallback that reports the missing lane instead
+/// of failing to build.
+#[cfg(feature = "mobile")]
+fn queue_dial(address: &str) -> Result<(), String> {
+    crate::mobile_node::dial_peer(address.to_string())
+}
+
+/// Reduced-build fallback: no shared node command lane exists to dial from.
+#[cfg(not(feature = "mobile"))]
+fn queue_dial(address: &str) -> Result<(), String> {
+    Err(format!(
+        "cannot dial {address}: this build has no shared node command lane"
+    ))
 }
 
 /// Generate an invite using the node's current reachable-address candidates.

@@ -11,9 +11,9 @@ the user can send the normal signed friend request through the existing flow.
 
 ## What shipped
 
-- `src/direct_invite.rs` defines the versioned invite
-  (`p2p-chat-direct-invite-v1`), length-prefixed signing bytes
-  (`p2p-chat-direct-invite-signature-v1`), canonical address normalization,
+- `src/direct_invite.rs` defines the versioned invite (`version: 1` JSON),
+  length-framed signing bytes opened by the signing-domain label
+  `p2p-chat-direct-invite-v1`, canonical address normalization,
   generation, verification and accept. Addresses are normalized to dialable
   multiaddrs carrying `/p2p/<local-peer-id>`; IP:port and multiaddr inputs are
   accepted. Verification checks JSON shape, version/intent, peer id, peer-bound
