@@ -156,6 +156,8 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_verified_friend_request_notice.md](2026-11-29_verified_friend_request_notice.md) | A verified account proof is labelled verified in Rust's canonical friend-request notice | 2026-11-29 |
 | [2026-11-29_tui_share_add_file.md](2026-11-29_tui_share_add_file.md) | Original bound-folder single-file TUI add; superseded by the arbitrary-path multi-file helper below | 2026-11-29 |
 | [2026-11-29_tui_share_add_files.md](2026-11-29_tui_share_add_files.md) | TUI Shares adds explicit local files through a shared captured-target prompt and the canonical Rust helper | 2026-11-29 |
+| [2026-12-03_flutter_direct_invite_dialogs.md](2026-12-03_flutter_direct_invite_dialogs.md) | Direct-invite and dial dialogs own their controllers for the route's lifetime | 2026-12-03 |
+| [2026-12-03_direct_address_invite.md](2026-12-03_direct_address_invite.md) | Signed, time-limited direct-address invites bootstrap a dial without DHT lookup | 2026-12-03 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |

@@ -681,7 +681,8 @@ class _SettingsState extends State<Settings> {
                   decoration: const InputDecoration(
                     labelText: 'Peer ID',
                     hintText: '12D3Koo…',
-                    helperText: 'Queries the public DHT when discovery is enabled.',
+                    helperText:
+                        'Queries the public DHT when discovery is enabled.',
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -701,18 +702,16 @@ class _SettingsState extends State<Settings> {
                       child: Align(
                         alignment: Alignment.centerLeft,
                         child: Tooltip(
-                          message:
-                              peerId == null
-                                  ? 'Look up a peer ID first'
-                                  : 'Send a signed friend request to $peerId',
+                          message: peerId == null
+                              ? 'Look up a peer ID first'
+                              : 'Send a signed friend request to $peerId',
                           child: OutlinedButton.icon(
                             key: const Key('friend-request-button'),
                             icon: const Icon(Icons.person_add_alt_1),
                             label: const Text('Send friend request'),
-                            onPressed:
-                                peerId == null
-                                    ? null
-                                    : () => _sendFriendRequest(peerId),
+                            onPressed: peerId == null
+                                ? null
+                                : () => _sendFriendRequest(peerId),
                           ),
                         ),
                       ),
@@ -1283,29 +1282,12 @@ class _SettingsState extends State<Settings> {
   String? _nicknameError;
 
   Future<void> _dialPeer() async {
-    final ctrl = TextEditingController();
     final address = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Connect to peer'),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          decoration: const InputDecoration(
-            hintText: '/ip4/1.2.3.4/tcp/4001',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: const Text('Dial'),
-          ),
-        ],
+      builder: (_) => const _TextPromptDialog(
+        title: 'Connect to peer',
+        hintText: '/ip4/1.2.3.4/tcp/4001',
+        actionLabel: 'Dial',
       ),
     );
     if (address == null || address.isEmpty) return;
@@ -1328,14 +1310,14 @@ class _SettingsState extends State<Settings> {
       await nodeApi.lookupPeer(peerId: peerId);
       _peerLookupController.clear();
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Looking up $peerId…')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Looking up $peerId…')));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Peer lookup failed: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Peer lookup failed: $e')));
     }
   }
 
@@ -1374,137 +1356,42 @@ class _SettingsState extends State<Settings> {
       );
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not generate invite: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not generate invite: $e')));
     }
   }
 
-  Future<List<String>?> _pickDirectInviteCandidates(List<String> candidates) async {
-    final manual = TextEditingController();
-    final selected = {for (final c in candidates) c};
-    final result = await showDialog<List<String>>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setDialogState) => AlertDialog(
-          title: const Text('Generate direct invite'),
-          content: SizedBox(
-            width: 480,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Select reachable addresses. The invite is signed, time-limited, and dials only; it does not add a contact or send a friend request.',
-                  ),
-                  const SizedBox(height: 12),
-                  if (candidates.isEmpty)
-                    const Text('No reachable candidates detected. Add a public IP:port or multiaddr.'),
-                  for (final candidate in candidates)
-                    CheckboxListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      value: selected.contains(candidate),
-                      title: Text(candidate, style: const TextStyle(fontSize: 12)),
-                      onChanged: (checked) => setDialogState(() {
-                        if (checked ?? false) {
-                          selected.add(candidate);
-                        } else {
-                          selected.remove(candidate);
-                        }
-                      }),
-                    ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    key: const Key('direct-invite-manual-address'),
-                    controller: manual,
-                    decoration: const InputDecoration(
-                      labelText: 'Add public IP:port or multiaddr',
-                      hintText: '203.0.113.9:4001',
-                      border: OutlineInputBorder(),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: OutlinedButton(
-                      key: const Key('direct-invite-add-manual'),
-                      onPressed: () {
-                        final value = manual.text.trim();
-                        if (value.isEmpty) return;
-                        setDialogState(() {
-                          selected.add(value);
-                          manual.clear();
-                        });
-                      },
-                      child: const Text('Add address'),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel'),
-            ),
-            FilledButton(
-              key: const Key('direct-invite-generate-confirm'),
-              onPressed: () => Navigator.pop(ctx, selected.toList()),
-              child: const Text('Generate'),
-            ),
-          ],
-        ),
-      ),
-    );
-    manual.dispose();
-    return result;
-  }
+  Future<List<String>?> _pickDirectInviteCandidates(List<String> candidates) =>
+      showDialog<List<String>>(
+        context: context,
+        builder: (_) => _DirectInviteCandidatesDialog(candidates: candidates),
+      );
 
   Future<void> _acceptDirectInvite() async {
-    final ctrl = TextEditingController();
     final invite = await showDialog<String>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Accept direct invite'),
-        content: TextField(
-          key: const Key('direct-invite-input'),
-          controller: ctrl,
-          autofocus: true,
-          maxLines: 6,
-          decoration: const InputDecoration(
-            hintText: 'Paste the signed invite JSON',
-            border: OutlineInputBorder(),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            key: const Key('direct-invite-accept-confirm'),
-            onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
-            child: const Text('Accept'),
-          ),
-        ],
+      builder: (_) => const _TextPromptDialog(
+        title: 'Accept direct invite',
+        hintText: 'Paste the signed invite JSON',
+        actionLabel: 'Accept',
+        fieldKey: Key('direct-invite-input'),
+        confirmKey: Key('direct-invite-accept-confirm'),
+        maxLines: 6,
       ),
     );
-    ctrl.dispose();
     if (invite == null || invite.isEmpty) return;
     try {
       final result = await nodeApi.acceptDirectInvite(invite: invite);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(result.notice)),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(result.notice)));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Invite not accepted: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Invite not accepted: $e')));
     }
   }
 
@@ -1516,14 +1403,14 @@ class _SettingsState extends State<Settings> {
       await nodeApi.sendFriendRequest(peerId: peerId);
       widget.lastPeerLookup?.value = null;
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Friend request sent to $peerId')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Friend request sent to $peerId')));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Friend request failed: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Friend request failed: $e')));
     }
   }
 
@@ -1651,6 +1538,188 @@ class _NicknameDialogState extends State<_NicknameDialog> {
           ],
         );
       },
+    );
+  }
+}
+
+/// Single-field text prompt that owns its controller for the route's lifetime.
+///
+/// The controller must live until the dialog route is gone: disposing it as
+/// soon as the `showDialog` future completes is too early, because the text
+/// field is still rebuilding during the route's exit transition.
+class _TextPromptDialog extends StatefulWidget {
+  const _TextPromptDialog({
+    required this.title,
+    required this.hintText,
+    required this.actionLabel,
+    this.fieldKey,
+    this.confirmKey,
+    this.maxLines = 1,
+  });
+
+  final String title;
+  final String hintText;
+  final String actionLabel;
+  final Key? fieldKey;
+  final Key? confirmKey;
+  final int maxLines;
+
+  @override
+  State<_TextPromptDialog> createState() => _TextPromptDialogState();
+}
+
+class _TextPromptDialogState extends State<_TextPromptDialog> {
+  final TextEditingController _ctrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final value = _ctrl.text.trim();
+    if (value.isEmpty) return;
+    Navigator.pop(context, value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        key: widget.fieldKey,
+        controller: _ctrl,
+        autofocus: true,
+        maxLines: widget.maxLines,
+        onSubmitted: (_) => _submit(),
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          border: const OutlineInputBorder(),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          key: widget.confirmKey,
+          onPressed: _submit,
+          child: Text(widget.actionLabel),
+        ),
+      ],
+    );
+  }
+}
+
+/// Direct-invite address picker: one checkbox per Rust-proposed candidate plus
+/// a free-text field for an address the user knows about.
+///
+/// It owns the manual-address controller and the selected set for the route's
+/// lifetime. Rust still validates every address; this dialog only collects
+/// the raw strings the user picked or typed.
+class _DirectInviteCandidatesDialog extends StatefulWidget {
+  const _DirectInviteCandidatesDialog({required this.candidates});
+
+  final List<String> candidates;
+
+  @override
+  State<_DirectInviteCandidatesDialog> createState() =>
+      _DirectInviteCandidatesDialogState();
+}
+
+class _DirectInviteCandidatesDialogState
+    extends State<_DirectInviteCandidatesDialog> {
+  late final Set<String> _selected = {...widget.candidates};
+  final TextEditingController _manual = TextEditingController();
+
+  @override
+  void dispose() {
+    _manual.dispose();
+    super.dispose();
+  }
+
+  void _addManual() {
+    final value = _manual.text.trim();
+    if (value.isEmpty) return;
+    setState(() {
+      _selected.add(value);
+      _manual.clear();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Generate direct invite'),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Select reachable addresses. The invite is signed, '
+                'time-limited, and dials only; it does not add a contact or '
+                'send a friend request.',
+              ),
+              const SizedBox(height: 12),
+              if (widget.candidates.isEmpty)
+                const Text(
+                  'No reachable candidates detected. Add a public IP:port or '
+                  'multiaddr.',
+                ),
+              for (final candidate in widget.candidates)
+                CheckboxListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  value: _selected.contains(candidate),
+                  title: Text(candidate, style: const TextStyle(fontSize: 12)),
+                  onChanged: (checked) => setState(() {
+                    if (checked ?? false) {
+                      _selected.add(candidate);
+                    } else {
+                      _selected.remove(candidate);
+                    }
+                  }),
+                ),
+              const SizedBox(height: 8),
+              TextField(
+                key: const Key('direct-invite-manual-address'),
+                controller: _manual,
+                onSubmitted: (_) => _addManual(),
+                decoration: const InputDecoration(
+                  labelText: 'Add public IP:port or multiaddr',
+                  hintText: '203.0.113.9:4001',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton(
+                  key: const Key('direct-invite-add-manual'),
+                  onPressed: _addManual,
+                  child: const Text('Add address'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          key: const Key('direct-invite-generate-confirm'),
+          onPressed: () => Navigator.pop(context, _selected.toList()),
+          child: const Text('Generate'),
+        ),
+      ],
     );
   }
 }
