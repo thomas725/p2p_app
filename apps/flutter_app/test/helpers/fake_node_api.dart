@@ -451,8 +451,14 @@ class FakeNodeApi implements NodeApi {
   )?
   saveIncomingMessageOverride;
 
+  /// Overrides the manual dial (e.g. to simulate a rejected multiaddr).
+  Future<void> Function(String address)? dialPeerOverride;
+
   @override
-  Future<void> dialPeer({required String address}) async {}
+  Future<void> dialPeer({required String address}) async {
+    _record('dialPeer', address);
+    await dialPeerOverride?.call(address);
+  }
 
   /// Overrides the lookup submission (e.g. to simulate a validation error).
   Future<void> Function(String peerId)? lookupPeerOverride;
@@ -469,7 +475,8 @@ class FakeNodeApi implements NodeApi {
   DirectInviteAcceptResult Function(String invite)? acceptDirectInviteOverride;
 
   @override
-  Future<List<String>> directInviteCandidates() async => directInviteCandidatesValue;
+  Future<List<String>> directInviteCandidates() async =>
+      directInviteCandidatesValue;
 
   @override
   Future<DirectInviteSummary> generateDirectInvite({
@@ -489,7 +496,9 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
-  Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite}) async {
+  Future<DirectInviteAcceptResult> acceptDirectInvite({
+    required String invite,
+  }) async {
     _record('acceptDirectInvite', invite);
     final override = acceptDirectInviteOverride;
     if (override != null) return override(invite);
@@ -1304,10 +1313,11 @@ class FakeNodeApi implements NodeApi {
     required List<String> paths,
     bool allowSymlinks = false,
   }) async {
-    _record(
-      'addFilesToShare',
-      (shareId: shareId, paths: paths, allowSymlinks: allowSymlinks),
-    );
+    _record('addFilesToShare', (
+      shareId: shareId,
+      paths: paths,
+      allowSymlinks: allowSymlinks,
+    ));
     final override = addFilesToShareOverride;
     if (override != null) {
       return override(shareId, paths, allowSymlinks);

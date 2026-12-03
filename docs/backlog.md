@@ -383,7 +383,8 @@ Shipped after the core:
   [`archive/2026-11-29_flutter_nickname_dialog_lifecycle.md`](archive/2026-11-29_flutter_nickname_dialog_lifecycle.md).
 - The Settings direct-invite and dial dialogs own their controllers for the
   route's lifetime, so an exit transition cannot rebuild a disposed field, and
-  the dial prompt no longer leaks its controller. Record:
+  the dial prompt no longer leaks its controller or swallows a rejected
+  multiaddr. Record:
   [`archive/2026-12-03_flutter_direct_invite_dialogs.md`](archive/2026-12-03_flutter_direct_invite_dialogs.md).
 - Reaction chips target the message's stable wire id, so an in-flight reorder or
   delete cannot misapply Rust's canonical chips; the custom-reaction dialog owns

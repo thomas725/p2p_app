@@ -25,6 +25,10 @@ dialog had the mirror-image bug: it never disposed its controller at all.
   `generateDirectInvite` call, the signed string is copied to the clipboard and
   shown, an accepted invite surfaces Rust's notice, and a rejected invite shows
   the error without pretending it was dialed.
+- The manual-dial card no longer swallows failures in a `debugPrint`: it
+  confirms the queued dial and shows a rejected multiaddr in a SnackBar, the
+  same way peer lookup reports errors. `settings_dial_peer_test.dart` covers the
+  forwarded address, the empty-field no-op and the rejection path.
 
 Rust still owns address validation, signing, expiry and dialing; the dialogs
 only collect strings and render Rust-owned results.

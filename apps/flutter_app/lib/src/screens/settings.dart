@@ -1288,13 +1288,22 @@ class _SettingsState extends State<Settings> {
         title: 'Connect to peer',
         hintText: '/ip4/1.2.3.4/tcp/4001',
         actionLabel: 'Dial',
+        fieldKey: Key('dial-peer-address'),
+        confirmKey: Key('dial-peer-confirm'),
       ),
     );
     if (address == null || address.isEmpty) return;
     try {
       await nodeApi.dialPeer(address: address);
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Dialing $address…')));
     } catch (e) {
-      debugPrint('Failed to dial $address: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Could not dial $address: $e')));
     }
   }
 
