@@ -35,9 +35,18 @@ Before this, passing both DHT flags silently let `no_public_dht` win; now clap
 rejects the contradictory pair so the invalid state is unrepresentable at the
 CLI boundary.
 
+## Headless CLI sender
+
+`src/bin/p2p_chat.rs` (7/63) grew the same treatment for its pure helpers:
+`extract_tcp_port` / `extract_udp_port` (one protocol each, `None` otherwise),
+a JSON `BroadcastMessage` payload rendering as just its content, and a non-JSON
+payload being shown verbatim. `handle_listen_addr_event` still needs a test DB,
+so it stays out of the unit layer.
+
 ## Results
 
 - `cargo test --bin p2p_chat_tui --features test-utils` — 569 passed
   (9 new).
 - `cargo test --bin p2p_chat_server` — 10 passed.
+- `cargo test --bin p2p_chat` — 6 passed (4 new).
 - `cargo clippy --all-targets --features test-utils` — clean.

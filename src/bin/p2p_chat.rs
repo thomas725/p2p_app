@@ -147,6 +147,8 @@ async fn main() -> color_eyre::Result<()> {
 
 #[cfg(test)]
 mod tests {
+    #![allow(clippy::unwrap_used)]
+
     use super::*;
 
     fn test_message(source: Option<libp2p::PeerId>) -> gossipsub::Message {
@@ -186,6 +188,56 @@ mod tests {
         assert!(
             line.starts_with(&format!("[{}]", short_id(relay))),
             "an unsigned local message has no publisher, so the relay is the best label"
+        );
+    }
+
+    #[test]
+    fn tcp_port_is_extracted_from_a_multiaddr() {
+        let addr: libp2p::Multiaddr = "/ip4/127.0.0.1/tcp/4321".parse().unwrap();
+        assert_eq!(extract_tcp_port(&addr), Some(4321));
+        let addr: libp2p::Multiaddr = "/ip4/127.0.0.1/udp/4321/quic-v1".parse().unwrap();
+        assert_eq!(extract_tcp_port(&addr), None);
+    }
+
+    #[cfg(feature = "quic")]
+    #[test]
+    fn udp_port_is_extracted_from_a_multiaddr() {
+        let addr: libp2p::Multiaddr = "/ip4/127.0.0.1/udp/4321/quic-v1".parse().unwrap();
+        assert_eq!(extract_udp_port(&addr), Some(4321));
+        let addr: libp2p::Multiaddr = "/ip4/127.0.0.1/tcp/4321".parse().unwrap();
+        assert_eq!(extract_udp_port(&addr), None);
+    }
+
+    #[test]
+    fn a_broadcast_payload_is_rendered_as_just_its_content() {
+        let relay = libp2p::identity::Keypair::generate_ed25519()
+            .public()
+            .to_peer_id();
+        let payload = serde_json::to_vec(&BroadcastMessage {
+            content: "hello world".to_owned(),
+            sent_at: Some(1.0),
+            nickname: None,
+            msg_id: None,
+            attachment: None,
+            reply_to: None,
+        })
+        .unwrap();
+        let mut message = test_message(None);
+        message.data = payload;
+        assert_eq!(
+            format_message_event(&relay, &message),
+            format!("[{}] hello world", short_id(relay))
+        );
+    }
+
+    #[test]
+    fn non_json_payloads_are_shown_verbatim() {
+        let relay = libp2p::identity::Keypair::generate_ed25519()
+            .public()
+            .to_peer_id();
+        assert_eq!(
+            format_message_event(&relay, &test_message(None)),
+            format!("[{}] hello", short_id(relay))
         );
     }
 }
