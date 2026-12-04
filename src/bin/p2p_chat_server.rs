@@ -40,7 +40,9 @@ struct Cli {
     db: Option<String>,
     #[arg(long, action = clap::ArgAction::SetTrue)]
     public_dht: bool,
-    #[arg(long, action = clap::ArgAction::SetTrue)]
+    // The two overrides contradict each other; letting clap reject the pair
+    // keeps `run_server` from silently preferring one.
+    #[arg(long, action = clap::ArgAction::SetTrue, conflicts_with = "public_dht")]
     no_public_dht: bool,
 }
 
@@ -137,3 +139,7 @@ pub fn run_server() -> color_eyre::Result<()> {
         })
         .map_err(|e| color_eyre::eyre::eyre!(e))
 }
+
+#[cfg(test)]
+#[path = "../../tests/unit/unit_bin_p2p_chat_server.rs"]
+mod tests;

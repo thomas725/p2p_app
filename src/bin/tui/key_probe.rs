@@ -25,7 +25,7 @@ use crossterm::{
 };
 use std::io::{Read, Write};
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq, Eq)]
 enum ProbeMode {
     Legacy,
     Kitty,
@@ -51,6 +51,67 @@ fn byte_label(b: u8) -> String {
         0x7F => "DEL".to_string(),
         b if b.is_ascii_graphic() || b == b' ' => format!("[{}]", char::from(b)),
         b => format!("\\x{b:02x}"),
+    }
+}
+
+/// What one raw byte means to the probe.
+#[derive(Debug, PartialEq, Eq)]
+enum Decode {
+    /// The user pressed `q`; restore the terminal and stop.
+    Quit,
+    /// The user selected a keyboard-encoding mode.
+    Mode(ProbeMode),
+    /// Text to write to the terminal verbatim (already line-terminated when the
+    /// byte ended a key or an escape sequence).
+    Text(String),
+}
+
+/// Pure byte interpreter behind the probe.
+///
+/// Terminal I/O and this state machine are separate so the escape-sequence
+/// rules can be exercised without a tty. A sequence ends on the first byte in
+/// `0x40..=0x7E`, but that byte is never the introducer that follows `ESC`
+/// (`[` for CSI, `]` for OSC, ...), and an over-long sequence is forced closed
+/// so a garbled terminal cannot swallow input forever.
+#[derive(Debug, Default)]
+struct KeyProbeDecoder {
+    in_escape: bool,
+    expect_intro: bool,
+    seq_len: usize,
+}
+
+impl KeyProbeDecoder {
+    fn feed(&mut self, b: u8) -> Decode {
+        if !self.in_escape {
+            return match b {
+                b'1' => Decode::Mode(ProbeMode::Legacy),
+                b'2' => Decode::Mode(ProbeMode::Kitty),
+                b'3' => Decode::Mode(ProbeMode::ModifyOtherKeys),
+                b'q' => Decode::Quit,
+                0x1B => {
+                    self.in_escape = true;
+                    self.expect_intro = true;
+                    self.seq_len = 1;
+                    Decode::Text("ESC".to_owned())
+                }
+                b => Decode::Text(format!(" {}\r\n", byte_label(b))),
+            };
+        }
+        if b == 0x1B {
+            // New escape inside an unfinished one: close the line first.
+            self.expect_intro = true;
+            self.seq_len = 1;
+            return Decode::Text("\r\nESC".to_owned());
+        }
+        self.seq_len = self.seq_len.saturating_add(1);
+        let final_byte = !self.expect_intro && (0x40..=0x7E).contains(&b);
+        self.expect_intro = false;
+        if final_byte || self.seq_len > 32 {
+            self.in_escape = false;
+            self.seq_len = 0;
+            return Decode::Text(format!(" {}\r\n", byte_label(b)));
+        }
+        Decode::Text(format!(" {}", byte_label(b)))
     }
 }
 
@@ -99,13 +160,7 @@ pub fn run() -> color_eyre::Result<()> {
 
     let mut stdin = std::io::stdin();
     let mut buf = [0u8; 128];
-    let mut in_escape = false;
-    // True while we are still expecting the single-byte introducer that must
-    // follow ESC (`[` for CSI, `]` for OSC, ...). The introducer itself is
-    // never a final byte, so without this a CSI sequence would wrongly
-    // terminate on its own `[` (0x5B is inside 0x40..=0x7E).
-    let mut expect_intro = false;
-    let mut seq_len = 0usize;
+    let mut decoder = KeyProbeDecoder::default();
 
     let mut quit = false;
     while !quit {
@@ -114,50 +169,16 @@ pub fn run() -> color_eyre::Result<()> {
             break;
         }
         for &b in buf.iter().take(n) {
-            if !in_escape {
-                match b {
-                    b'1' => {
-                        mode = ProbeMode::Legacy;
-                        switch_mode(&mut stdout, &mode)?;
-                    }
-                    b'2' => {
-                        mode = ProbeMode::Kitty;
-                        switch_mode(&mut stdout, &mode)?;
-                    }
-                    b'3' => {
-                        mode = ProbeMode::ModifyOtherKeys;
-                        switch_mode(&mut stdout, &mode)?;
-                    }
-                    b'q' => {
-                        quit = true;
-                        break;
-                    }
-                    0x1B => {
-                        write!(stdout, "ESC")?;
-                        in_escape = true;
-                        expect_intro = true;
-                        seq_len = 1;
-                    }
-                    b => {
-                        write!(stdout, " {}\r\n", byte_label(b))?;
-                    }
+            match decoder.feed(b) {
+                Decode::Quit => {
+                    quit = true;
+                    break;
                 }
-            } else if b == 0x1B {
-                // New escape inside an unfinished one: close the line first.
-                write!(stdout, "\r\n")?;
-                write!(stdout, "ESC")?;
-                expect_intro = true;
-                seq_len = 1;
-            } else {
-                write!(stdout, " {}", byte_label(b))?;
-                seq_len = seq_len.saturating_add(1);
-                let final_byte = !expect_intro && (0x40..=0x7E).contains(&b);
-                expect_intro = false;
-                if final_byte || seq_len > 32 {
-                    in_escape = false;
-                    write!(stdout, "\r\n")?;
-                    seq_len = 0;
+                Decode::Mode(next) => {
+                    mode = next;
+                    switch_mode(&mut stdout, &mode)?;
                 }
+                Decode::Text(text) => write!(stdout, "{text}")?,
             }
         }
         stdout.flush()?;
@@ -170,3 +191,7 @@ pub fn run() -> color_eyre::Result<()> {
     println!("Key probe finished. Terminal restored.");
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "../../../tests/unit/unit_bin_tui_key_probe.rs"]
+mod tests;
