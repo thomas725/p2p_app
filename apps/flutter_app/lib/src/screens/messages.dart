@@ -11,6 +11,7 @@ import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart'
     show openRemoteUrlOverride;
 import 'package:p2p_app_flutter/src/util/reply.dart';
+import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 
 // ────────────────────────────────────────────────────────────────────────────
 // Shared chat-list behavior (at-bottom tracking, unread counting, selection)
@@ -239,49 +240,24 @@ Future<ChatMessage?> editSelectedMessage(
   if (!original.sent) return null;
 
   final messenger = ScaffoldMessenger.of(context);
-  final controller = TextEditingController(text: original.content);
-  final saved = await showDialog<bool>(
+  final content = await showDialog<String>(
     context: context,
-    builder: (dialogContext) {
-      return AlertDialog(
-        title: const Text('Edit sent message?'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'This changes the message only on this device. Other people '
-              'keep the original; no edit is sent.',
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('edit-message-field'),
-              controller: controller,
-              autofocus: true,
-              maxLines: 4,
-              minLines: 1,
-              decoration: const InputDecoration(
-                labelText: 'Message',
-                border: OutlineInputBorder(),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Save'),
-          ),
-        ],
-      );
-    },
+    builder: (_) => OwnedTextPromptDialog(
+      title: 'Edit sent message?',
+      description:
+          'This changes the message only on this device. Other people '
+          'keep the original; no edit is sent.',
+      labelText: 'Message',
+      hintText: '',
+      initialText: original.content,
+      fieldKey: const Key('edit-message-field'),
+      maxLines: 4,
+      minLines: 1,
+      actionLabel: 'Save',
+      allowEmptySubmit: true,
+    ),
   );
-  if (saved != true) return null;
-  final content = controller.text.trim();
+  if (content == null) return null;
   if (content.isEmpty) {
     messenger.showSnackBar(
       const SnackBar(content: Text('Message body cannot be empty')),

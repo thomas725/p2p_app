@@ -386,6 +386,10 @@ Shipped after the core:
   the dial prompt no longer leaks its controller or swallows a rejected
   multiaddr. Record:
   [`archive/2026-12-03_flutter_direct_invite_dialogs.md`](archive/2026-12-03_flutter_direct_invite_dialogs.md).
+- The dial, direct-invite and chat edit prompts share one
+  `OwnedTextPromptDialog`; the edit dialog no longer leaks a controller and an
+  empty edit still shows its notice. Record:
+  [`archive/2026-12-04_flutter_prompt_dialog_controller.md`](archive/2026-12-04_flutter_prompt_dialog_controller.md).
 - Reaction chips target the message's stable wire id, so an in-flight reorder or
   delete cannot misapply Rust's canonical chips; the custom-reaction dialog owns
   its controller and ignores repeat submits. Record:
@@ -513,6 +517,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Shared Flutter text prompt owns its controller; edit dialog no longer leaks one | 2026-12-04 | [`archive/2026-12-04_flutter_prompt_dialog_controller.md`](archive/2026-12-04_flutter_prompt_dialog_controller.md) |
 | Dead Dart `PeerMessageStats` mirror removed; `PeerWithStats` is the only stats surface | 2026-12-03 | [`archive/2026-12-03_dead_dart_peer_stats_orphan.md`](archive/2026-12-03_dead_dart_peer_stats_orphan.md) |
 | Flutter direct-invite/dial dialog lifecycle + surfaced dial errors | 2026-12-03 | [`archive/2026-12-03_flutter_direct_invite_dialogs.md`](archive/2026-12-03_flutter_direct_invite_dialogs.md) |
 | Signed direct-address invites (no DHT) | 2026-12-03 | [`archive/2026-12-03_direct_address_invite.md`](archive/2026-12-03_direct_address_invite.md) |

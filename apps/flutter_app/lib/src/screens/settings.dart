@@ -14,6 +14,7 @@ import 'package:p2p_app_flutter/src/rust/notifications.dart';
 import 'package:p2p_app_flutter/src/rust/theme.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show requestNotificationPermission;
+import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 import 'package:p2p_app_flutter/src/util/theme.dart';
 
 /// Immutable snapshot of the live connection state shown on the Settings page.
@@ -1284,7 +1285,7 @@ class _SettingsState extends State<Settings> {
   Future<void> _dialPeer() async {
     final address = await showDialog<String>(
       context: context,
-      builder: (_) => const _TextPromptDialog(
+      builder: (_) => const OwnedTextPromptDialog(
         title: 'Connect to peer',
         hintText: '/ip4/1.2.3.4/tcp/4001',
         actionLabel: 'Dial',
@@ -1380,7 +1381,7 @@ class _SettingsState extends State<Settings> {
   Future<void> _acceptDirectInvite() async {
     final invite = await showDialog<String>(
       context: context,
-      builder: (_) => const _TextPromptDialog(
+      builder: (_) => const OwnedTextPromptDialog(
         title: 'Accept direct invite',
         hintText: 'Paste the signed invite JSON',
         actionLabel: 'Accept',
@@ -1547,77 +1548,6 @@ class _NicknameDialogState extends State<_NicknameDialog> {
           ],
         );
       },
-    );
-  }
-}
-
-/// Single-field text prompt that owns its controller for the route's lifetime.
-///
-/// The controller must live until the dialog route is gone: disposing it as
-/// soon as the `showDialog` future completes is too early, because the text
-/// field is still rebuilding during the route's exit transition.
-class _TextPromptDialog extends StatefulWidget {
-  const _TextPromptDialog({
-    required this.title,
-    required this.hintText,
-    required this.actionLabel,
-    this.fieldKey,
-    this.confirmKey,
-    this.maxLines = 1,
-  });
-
-  final String title;
-  final String hintText;
-  final String actionLabel;
-  final Key? fieldKey;
-  final Key? confirmKey;
-  final int maxLines;
-
-  @override
-  State<_TextPromptDialog> createState() => _TextPromptDialogState();
-}
-
-class _TextPromptDialogState extends State<_TextPromptDialog> {
-  final TextEditingController _ctrl = TextEditingController();
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final value = _ctrl.text.trim();
-    if (value.isEmpty) return;
-    Navigator.pop(context, value);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: Text(widget.title),
-      content: TextField(
-        key: widget.fieldKey,
-        controller: _ctrl,
-        autofocus: true,
-        maxLines: widget.maxLines,
-        onSubmitted: (_) => _submit(),
-        decoration: InputDecoration(
-          hintText: widget.hintText,
-          border: const OutlineInputBorder(),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
-        ),
-        FilledButton(
-          key: widget.confirmKey,
-          onPressed: _submit,
-          child: Text(widget.actionLabel),
-        ),
-      ],
     );
   }
 }

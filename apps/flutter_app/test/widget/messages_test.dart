@@ -250,13 +250,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('edit-message-field')), findsOneWidget);
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('edit-message-field')))
-          .controller
-          ?.text,
-      'original',
-    );
+    final controller = tester
+        .widget<TextField>(find.byKey(const Key('edit-message-field')))
+        .controller!;
+    expect(controller.text, 'original');
+    expect(find.text('Message'), findsOneWidget);
     await tester.enterText(
       find.byKey(const Key('edit-message-field')),
       'fixed',
@@ -267,6 +265,44 @@ void main() {
     expect(fake.calls.where((c) => c.method == 'editMessage'), hasLength(1));
     expect(find.text('fixed'), findsOneWidget);
     expect(find.byKey(const Key('edited-marker')), findsOneWidget);
+    // The prompt owns the controller for the route's lifetime: touching it
+    // after the dialog closes must fail rather than silently leak. (`.text`
+    // still reads the last value after dispose; `addListener` checks state.)
+    expect(
+      () => controller.addListener(() {}),
+      throwsA(
+        isA<FlutterError>().having(
+          (error) => error.toString(),
+          'message',
+          contains('was used after being disposed'),
+        ),
+      ),
+    );
+  });
+
+  testWidgets('an empty local edit is rejected with a notice', (tester) async {
+    final fake = FakeNodeApi()
+      ..loadDmMessagesOverride = (_, _) => [
+        chatMessage(id: 7, content: 'original', msgId: 'dm-1'),
+      ];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    _selectMessage(tester, DmChatScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('edit-action')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('edit-message-field')), '');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('edit-message-field')), findsNothing);
+    expect(find.text('Message body cannot be empty'), findsOneWidget);
+    expect(fake.calls.where((c) => c.method == 'editMessage'), isEmpty);
   });
 
   testWidgets('Edit is hidden for incoming messages', (tester) async {
