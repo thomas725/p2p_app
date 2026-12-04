@@ -2,23 +2,25 @@
 
 ## Summary
 
-| Metric                |     Value |
-|:----------------------|:----------|
-| Total Rust Files      |        80 |
-| Total Rust Lines      |    48,086 |
-| Total Rust Chars      | 1,846,077 |
-| Avg Lines/Rust File   |       601 |
-| Avg Chars/Rust File   |    23,075 |
-| Total Dart Files      |        66 |
-| Total Dart Lines      |    29,670 |
-| Total Dart Chars      |   967,903 |
-| Avg Lines/Dart File   |       449 |
-| Avg Chars/Dart File   |    14,665 |
-| Total Kotlin Files    |         5 |
-| Total Kotlin Lines    |     1,066 |
-| Total Kotlin Chars    |    39,756 |
-| Avg Lines/Kotlin File |       213 |
-| Avg Chars/Kotlin File |     7,951 |
+| Metric                |                 Value |
+|:----------------------|:----------------------|
+| Total Rust Files      |                    80 |
+| Total Rust Lines      |                48,086 |
+| Total Rust Chars      |             1,846,077 |
+| Avg Lines/Rust File   |                   601 |
+| Avg Chars/Rust File   |                23,075 |
+| Covered Rust Lines    | 11,436 / 18,046 (63%) |
+| Total Dart Files      |                    66 |
+| Total Dart Lines      |                29,670 |
+| Total Dart Chars      |               967,903 |
+| Avg Lines/Dart File   |                   449 |
+| Avg Chars/Dart File   |                14,665 |
+| Covered Dart Lines    |   4,585 / 9,928 (46%) |
+| Total Kotlin Files    |                     5 |
+| Total Kotlin Lines    |                 1,066 |
+| Total Kotlin Chars    |                39,756 |
+| Avg Lines/Kotlin File |                   213 |
+| Avg Chars/Kotlin File |                 7,951 |
 
 **Grand Total:** 151 files, 78,822 lines, 2,853,736 characters
 
@@ -26,88 +28,88 @@
 
 | Folder                  | File                 | Depth | Chars | Lines | Testable | Covered | Purpose                                            |
 |:------------------------|:---------------------|------:|------:|------:|---------:|--------:|---------------------------------------------------:|
-| /                       | build.rs             |     5 |  4068 |   117 |        - |       - | Build script                                       |
-| src                     | behavior.rs          |     6 | 36256 |   895 |        - |       - | Network behavior definitions                       |
-| src                     | blocklist.rs         |     2 |  4185 |   110 |        - |       - | Source file                                        |
-| src                     | call_media.rs        |     3 |  8134 |   227 |        - |       - | Source file                                        |
-| src                     | calls.rs             |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
-| src                     | clipboard.rs         |     3 |  3617 |    98 |        - |       - | Source file                                        |
-| src                     | connected.rs         |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
-| src                     | contacts.rs          |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
-| src                     | db.rs                |     5 | 27253 |   686 |        - |       - | Database connection & identity mgmt                |
-| src                     | direct_invite.rs     |     4 | 15732 |   419 |        - |       - | Source file                                        |
-| src                     | dm_outbox.rs         |     3 |  5265 |   142 |        - |       - | Source file                                        |
-| src                     | e2e.rs               |     4 | 16740 |   410 |        - |       - | Source file                                        |
-| src                     | file_transfer.rs     |     5 | 20140 |   507 |        - |       - | Source file                                        |
-| src                     | files.rs             |     6 | 31264 |   813 |        - |       - | Content-addressed attachment store                 |
-| src                     | fmt.rs               |     4 |  7104 |   216 |        - |       - | Formatting & display utilities                     |
-| src                     | frb_generated.rs     |     6 | 296569 |  7130 |        - |       - | flutter_rust_bridge codegen                        |
-| src                     | friend_request.rs    |     6 | 25580 |   704 |        - |       - | Source file                                        |
-| src                     | groups.rs            |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
-| src                     | identity.rs          |     4 | 32740 |   859 |        - |       - | Users, account keys & device bindings              |
-| src                     | lib.rs               |     1 |  7682 |   208 |        - |       - | Module declarations & re-exports                   |
-| src                     | location.rs          |     5 | 29704 |   804 |        - |       - | Source file                                        |
-| src                     | logging.rs           |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
-| src                     | messages.rs          |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
-| src                     | mobile_api.rs        |     4 | 17001 |   446 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs       |     5 | 76047 |  1929 |        - |       - | Mobile node lifecycle & swarm                      |
-| src                     | mod.rs               |     3 | 46998 |  1312 |        - |       - | FRB API surface                                    |
-| src                     | net_diag.rs          |     4 | 22750 |   632 |        - |       - | Source file                                        |
-| src                     | network.rs           |     3 |  2655 |    84 |        - |       - | Network size classification                        |
-| src                     | network_config.rs    |     3 |  7751 |   216 |        - |       - | Source file                                        |
-| src                     | nickname.rs          |     5 | 14267 |   369 |        - |       - | Nickname management                                |
-| src                     | notifications.rs     |     4 | 10791 |   303 |        - |       - | Source file                                        |
-| src                     | peer_lookup.rs       |     5 |  3246 |    88 |        - |       - | Source file                                        |
-| src                     | peers.rs             |     4 | 10590 |   294 |        - |       - | Peer management & tracking                         |
-| src                     | reactions.rs         |     5 | 17802 |   474 |        - |       - | Source file                                        |
-| src                     | relay.rs             |     5 |  3764 |    95 |        - |       - | Source file                                        |
-| src                     | reply.rs             |     4 |  7747 |   206 |        - |       - | Source file                                        |
-| src                     | settings.rs          |     4 | 14515 |   376 |        - |       - | Source file                                        |
-| src                     | shares.rs            |     7 | 70909 |  1865 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src                     | shares.rs            |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src                     | shares_json.rs       |     4 |  6475 |   195 |        - |       - | Source file                                        |
-| src                     | sort.rs              |     3 |  2787 |    74 |        - |       - | Source file                                        |
-| src                     | swarm_handler.rs     |     6 | 101353 |  2634 |        - |       - | Network event translation                          |
-| src                     | theme.rs             |     4 |  7021 |   231 |        - |       - | Source file                                        |
-| src                     | tui_helpers.rs       |     5 | 16596 |   509 |        - |       - | TUI helper functions & utilities                   |
-| src                     | tui_render_state.rs  |     4 | 32261 |   831 |        - |       - | TUI render state & tab content                     |
-| src                     | tui_tabs.rs          |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
-| src                     | types.rs             |     4 | 26266 |   672 |        - |       - | Event & command type defs                          |
-| src/bin                 | p2p_chat.rs          |     7 |  6917 |   192 |        - |       - | CLI chat application                               |
-| src/bin                 | p2p_chat_server.rs   |     4 |  4891 |   139 |        - |       - | Headless node + web server entry point             |
-| src/bin                 | p2p_chat_tui.rs      |     6 | 13891 |   385 |        - |       - | Main TUI application entry point                   |
-| src/bin/tui             | call_actions.rs      |     6 |  7011 |   173 |        - |       - | Source file                                        |
-| src/bin/tui             | call_audio.rs        |     6 | 19279 |   540 |        - |       - | Source file                                        |
-| src/bin/tui             | click_handlers.rs    |     7 | 26895 |   641 |        - |       - | Click handlers & index mapping                     |
-| src/bin/tui             | command_processor.rs |     6 | 37359 |  1013 |        - |       - | Event routing & state updates                      |
-| src/bin/tui             | event_source.rs      |     4 |  1227 |    40 |        - |       - | Terminal event polling (60 FPS)                    |
-| src/bin/tui             | input_processor.rs   |     7 | 91588 |  2332 |        - |       - | Input event routing & processing                   |
-| src/bin/tui             | key_probe.rs         |     6 |  6272 |   172 |        - |       - | Keyboard enhancement probe                         |
-| src/bin/tui             | location_export.rs   |     5 | 18948 |   499 |        - |       - | Source file                                        |
-| src/bin/tui             | main_loop.rs         |     6 | 15979 |   400 |        - |       - | Task orchestration & async                         |
-| src/bin/tui             | message_handlers.rs  |     4 | 18202 |   544 |        - |       - | Message sending logic                              |
-| src/bin/tui             | scroll_handlers.rs   |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
-| src/bin/tui             | share_actions.rs     |     5 | 32179 |   879 |        - |       - | Source file                                        |
-| src/bin/tui             | state.rs             |     8 | 117173 |  2764 |        - |       - | Shared application state                           |
-| src/bin/tui/render_loop | layout.rs            |     5 |  5260 |   132 |        - |       - | UI layout component rendering                      |
-| src/bin/tui/render_loop | mod.rs               |     6 | 18653 |   466 |        - |       - | Render loop orchestration (60 FPS)                 |
-| src/generated           | columns.rs           |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
-| src/generated           | mod.rs               |     0 |   488 |    11 |        - |       - | Module declarations                                |
-| src/generated           | models_insertable.rs |     1 | 11215 |   317 |        - |       - | Insertable data models                             |
-| src/generated           | models_queryable.rs  |     1 | 14539 |   397 |        - |       - | Queryable data models                              |
-| src/generated           | schema.rs            |     2 |  9786 |   330 |        - |       - | Database schema (Diesel)                           |
-| src/tui_render          | chat.rs              |     4 |  7347 |   206 |        - |       - | TUI chat & DM pane renderer                        |
-| src/tui_render          | groups.rs            |     5 |  5201 |   139 |        - |       - | TUI groups renderer                                |
-| src/tui_render          | mod.rs               |     4 | 16655 |   376 |        - |       - | TUI render chrome & dispatch                       |
-| src/tui_render          | peer_info.rs         |     3 |  3108 |    88 |        - |       - | TUI peer-info renderer                             |
-| src/tui_render          | peers.rs             |     5 |  5890 |   136 |        - |       - | TUI peers-table renderer                           |
-| src/tui_render          | settings.rs          |     5 | 21345 |   610 |        - |       - | TUI settings renderer                              |
-| src/tui_render          | shares.rs            |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
-| src/web                 | methods.rs           |     5 | 34976 |   918 |        - |       - | Web JSON method dispatch                           |
-| src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
-| src/web                 | params.rs            |     3 | 13764 |   524 |        - |       - | Source file                                        |
+| /                       | build.rs             |     5 |  4068 |   117 |        0 |       - | Build script                                       |
+| src                     | behavior.rs          |     6 | 36256 |   895 |      111 |  97.30% | Network behavior definitions                       |
+| src                     | blocklist.rs         |     2 |  4185 |   110 |       37 |  97.30% | Source file                                        |
+| src                     | call_media.rs        |     3 |  8134 |   227 |       63 | 100.00% | Source file                                        |
+| src                     | calls.rs             |     3 |  3262 |    90 |       16 | 100.00% | Call session state machine (signaling)             |
+| src                     | clipboard.rs         |     3 |  3617 |    98 |        7 | 100.00% | Source file                                        |
+| src                     | connected.rs         |     3 |  4305 |   125 |       29 | 100.00% | Connected peers tracking & monitoring              |
+| src                     | contacts.rs          |     4 | 14254 |   399 |      118 |  98.31% | Canonical contacts-roster model                    |
+| src                     | db.rs                |     5 | 27253 |   686 |      109 |  93.58% | Database connection & identity mgmt                |
+| src                     | direct_invite.rs     |     4 | 15732 |   419 |      131 |  77.86% | Source file                                        |
+| src                     | dm_outbox.rs         |     3 |  5265 |   142 |       54 | 100.00% | Source file                                        |
+| src                     | e2e.rs               |     4 | 16740 |   410 |      120 |  94.17% | Source file                                        |
+| src                     | file_transfer.rs     |     5 | 20140 |   507 |      204 |  77.45% | Source file                                        |
+| src                     | files.rs             |     6 | 31264 |   813 |      293 |  94.20% | Content-addressed attachment store                 |
+| src                     | fmt.rs               |     4 |  7104 |   216 |       77 |  98.70% | Formatting & display utilities                     |
+| src                     | frb_generated.rs     |     6 | 296569 |  7130 |     3361 |   0.00% | flutter_rust_bridge codegen                        |
+| src                     | friend_request.rs    |     6 | 25580 |   704 |      285 |  77.54% | Source file                                        |
+| src                     | groups.rs            |     3 | 24300 |   650 |      224 |  96.88% | Group management & persistence                     |
+| src                     | identity.rs          |     4 | 32740 |   859 |      304 |  95.07% | Users, account keys & device bindings              |
+| src                     | lib.rs               |     1 |  7682 |   208 |        1 | 100.00% | Module declarations & re-exports                   |
+| src                     | location.rs          |     5 | 29704 |   804 |      261 |  90.04% | Source file                                        |
+| src                     | logging.rs           |     5 | 15092 |   448 |      132 |  91.67% | Logging utilities & setup                          |
+| src                     | messages.rs          |     5 | 24963 |   630 |      215 |  99.07% | Message persistence & retrieval                    |
+| src                     | mobile_api.rs        |     4 | 17001 |   446 |       66 |  89.39% | Mobile FRB API surface                             |
+| src                     | mobile_node.rs       |     5 | 76047 |  1929 |      546 |  49.08% | Mobile node lifecycle & swarm                      |
+| src                     | mod.rs               |     3 | 46998 |  1312 |      310 |  45.16% | FRB API surface                                    |
+| src                     | net_diag.rs          |     4 | 22750 |   632 |      220 |  98.64% | Source file                                        |
+| src                     | network.rs           |     3 |  2655 |    84 |       18 | 100.00% | Network size classification                        |
+| src                     | network_config.rs    |     3 |  7751 |   216 |       68 |  98.53% | Source file                                        |
+| src                     | nickname.rs          |     5 | 14267 |   369 |      141 |  98.58% | Nickname management                                |
+| src                     | notifications.rs     |     4 | 10791 |   303 |       57 |  98.25% | Source file                                        |
+| src                     | peer_lookup.rs       |     5 |  3246 |    88 |       33 |  93.94% | Source file                                        |
+| src                     | peers.rs             |     4 | 10590 |   294 |      101 | 100.00% | Peer management & tracking                         |
+| src                     | reactions.rs         |     5 | 17802 |   474 |      120 |  95.83% | Source file                                        |
+| src                     | relay.rs             |     5 |  3764 |    95 |       27 |  96.30% | Source file                                        |
+| src                     | reply.rs             |     4 |  7747 |   206 |       57 | 100.00% | Source file                                        |
+| src                     | settings.rs          |     4 | 14515 |   376 |      107 |  98.13% | Source file                                        |
+| src                     | shares.rs            |     7 | 70909 |  1865 |      686 |  94.61% | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs            |     7 | 13241 |   371 |      160 |  77.50% | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares_json.rs       |     4 |  6475 |   195 |       32 | 100.00% | Source file                                        |
+| src                     | sort.rs              |     3 |  2787 |    74 |       15 | 100.00% | Source file                                        |
+| src                     | swarm_handler.rs     |     6 | 101353 |  2634 |     1002 |  44.51% | Network event translation                          |
+| src                     | theme.rs             |     4 |  7021 |   231 |       46 |  89.13% | Source file                                        |
+| src                     | tui_helpers.rs       |     5 | 16596 |   509 |      180 |  97.78% | TUI helper functions & utilities                   |
+| src                     | tui_render_state.rs  |     4 | 32261 |   831 |      265 |  97.74% | TUI render state & tab content                     |
+| src                     | tui_tabs.rs          |     6 | 12036 |   346 |      132 | 100.00% | Tab management & navigation                        |
+| src                     | types.rs             |     4 | 26266 |   672 |       46 |  56.52% | Event & command type defs                          |
+| src/bin                 | p2p_chat.rs          |     7 |  6917 |   192 |       63 |  11.11% | CLI chat application                               |
+| src/bin                 | p2p_chat_server.rs   |     4 |  4891 |   139 |       46 |   0.00% | Headless node + web server entry point             |
+| src/bin                 | p2p_chat_tui.rs      |     6 | 13891 |   385 |       78 |  19.23% | Main TUI application entry point                   |
+| src/bin/tui             | call_actions.rs      |     6 |  7011 |   173 |       84 |  86.90% | Source file                                        |
+| src/bin/tui             | call_audio.rs        |     6 | 19279 |   540 |      178 |  33.15% | Source file                                        |
+| src/bin/tui             | click_handlers.rs    |     7 | 26895 |   641 |      326 |  84.05% | Click handlers & index mapping                     |
+| src/bin/tui             | command_processor.rs |     6 | 37359 |  1013 |      465 |  85.81% | Event routing & state updates                      |
+| src/bin/tui             | event_source.rs      |     4 |  1227 |    40 |       12 |  41.67% | Terminal event polling (60 FPS)                    |
+| src/bin/tui             | input_processor.rs   |     7 | 91588 |  2332 |     1053 |  83.10% | Input event routing & processing                   |
+| src/bin/tui             | key_probe.rs         |     6 |  6272 |   172 |       77 |   0.00% | Keyboard enhancement probe                         |
+| src/bin/tui             | location_export.rs   |     5 | 18948 |   499 |       77 |  87.01% | Source file                                        |
+| src/bin/tui             | main_loop.rs         |     6 | 15979 |   400 |      163 |  22.70% | Task orchestration & async                         |
+| src/bin/tui             | message_handlers.rs  |     4 | 18202 |   544 |      264 |  90.53% | Message sending logic                              |
+| src/bin/tui             | scroll_handlers.rs   |     4 | 23166 |   625 |      268 |  91.42% | Scroll & hover-aware navigation                    |
+| src/bin/tui             | share_actions.rs     |     5 | 32179 |   879 |      402 |  84.33% | Source file                                        |
+| src/bin/tui             | state.rs             |     8 | 117173 |  2764 |     1033 |  91.19% | Shared application state                           |
+| src/bin/tui/render_loop | layout.rs            |     5 |  5260 |   132 |       73 |  82.19% | UI layout component rendering                      |
+| src/bin/tui/render_loop | mod.rs               |     6 | 18653 |   466 |      203 |  82.27% | Render loop orchestration (60 FPS)                 |
+| src/generated           | columns.rs           |     1 |  4561 |   108 |        0 |       - | Auto-generated column definitions                  |
+| src/generated           | mod.rs               |     0 |   488 |    11 |        0 |       - | Module declarations                                |
+| src/generated           | models_insertable.rs |     1 | 11215 |   317 |        0 |       - | Insertable data models                             |
+| src/generated           | models_queryable.rs  |     1 | 14539 |   397 |        0 |       - | Queryable data models                              |
+| src/generated           | schema.rs            |     2 |  9786 |   330 |      161 |  93.17% | Database schema (Diesel)                           |
+| src/tui_render          | chat.rs              |     4 |  7347 |   206 |      100 |  98.00% | TUI chat & DM pane renderer                        |
+| src/tui_render          | groups.rs            |     5 |  5201 |   139 |       73 |  94.52% | TUI groups renderer                                |
+| src/tui_render          | mod.rs               |     4 | 16655 |   376 |      157 |  82.80% | TUI render chrome & dispatch                       |
+| src/tui_render          | peer_info.rs         |     3 |  3108 |    88 |       39 |  97.44% | TUI peer-info renderer                             |
+| src/tui_render          | peers.rs             |     5 |  5890 |   136 |       63 | 100.00% | TUI peers-table renderer                           |
+| src/tui_render          | settings.rs          |     5 | 21345 |   610 |      267 |  97.75% | TUI settings renderer                              |
+| src/tui_render          | shares.rs            |     4 |  8589 |   230 |      119 | 100.00% | TUI shares renderer                                |
+| src/web                 | methods.rs           |     5 | 34976 |   918 |      391 |  68.29% | Web JSON method dispatch                           |
+| src/web                 | mod.rs               |     7 | 20645 |   521 |      184 |  79.35% | Web server (axum HTTP+WS)                          |
+| src/web                 | params.rs            |     3 | 13764 |   524 |       14 | 100.00% | Source file                                        |
 
-**Total:** 80 files, 48,086 lines, 1,846,077 characters
+**Total:** 80 files, 48,086 lines, 1,846,077 characters (11436/18046 testable lines covered, 63%)
 
 ## Rust Test Files
 
@@ -195,74 +197,74 @@
 
 | Folder       | File                             | Depth | Chars | Lines | Testable | Covered | Purpose                          |
 |:-------------|:---------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
-| lib          | main.dart                        |     5 |  3163 |   108 |        - |       - | Flutter app entry point          |
-| lib          | chat_message_ext.dart            |     3 |  2342 |    60 |        - |       - | Hand-written message helpers     |
-| lib          | frb_node_api.dart                |     5 | 21323 |   733 |        - |       - | In-process FRB transport         |
-| lib          | http_node_api.dart               |     8 | 46323 |  1446 |        - |       - | WebSocket/HTTP transport         |
-| lib          | location_json.dart               |     5 |  2051 |    53 |        - |       - | Dart source file                 |
-| lib          | node_api.dart                    |     4 | 20723 |   574 |        - |       - | Transport-agnostic node API      |
-| lib          | node_transport.dart              |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
-| lib          | shares_json.dart                 |     5 |  3471 |    95 |        - |       - | Dart source file                 |
-| lib/src/rust | api.dart                         |     5 | 45553 |  1273 |        - |       - | FRB API bindings (generated)     |
-| lib/src/rust | connected.dart                   |     5 |  1431 |    43 |        - |       - | Dart source file                 |
-| lib/src/rust | direct_invite.dart               |     5 |  2420 |    83 |        - |       - | Dart source file                 |
-| lib/src/rust | frb_generated.dart               |     6 | 233244 |  7458 |        - |       - | flutter_rust_bridge codegen      |
-| lib/src/rust | frb_generated.io.dart            |     3 | 31357 |  1305 |        - |       - | FRB IO bindings (generated)      |
+| lib          | main.dart                        |     5 |  3163 |   108 |       40 |  50.00% | Flutter app entry point          |
+| lib          | chat_message_ext.dart            |     3 |  2342 |    60 |       25 | 100.00% | Hand-written message helpers     |
+| lib          | frb_node_api.dart                |     5 | 21323 |   733 |      235 |   5.53% | In-process FRB transport         |
+| lib          | http_node_api.dart               |     8 | 46323 |  1446 |      626 |  48.88% | WebSocket/HTTP transport         |
+| lib          | location_json.dart               |     5 |  2051 |    53 |       33 |   0.00% | Dart source file                 |
+| lib          | node_api.dart                    |     4 | 20723 |   574 |        1 | 100.00% | Transport-agnostic node API      |
+| lib          | node_transport.dart              |     4 |  3390 |   105 |       27 |   0.00% | Duplex transport abstraction     |
+| lib          | shares_json.dart                 |     5 |  3471 |    95 |       59 |  81.36% | Dart source file                 |
+| lib/src/rust | api.dart                         |     5 | 45553 |  1273 |      273 |   9.52% | FRB API bindings (generated)     |
+| lib/src/rust | connected.dart                   |     5 |  1431 |    43 |        9 |   0.00% | Dart source file                 |
+| lib/src/rust | direct_invite.dart               |     5 |  2420 |    83 |       24 |   8.33% | Dart source file                 |
+| lib/src/rust | frb_generated.dart               |     6 | 233244 |  7458 |     3042 |   0.07% | flutter_rust_bridge codegen      |
+| lib/src/rust | frb_generated.io.dart            |     3 | 31357 |  1305 |        5 |   0.00% | FRB IO bindings (generated)      |
 | lib/src/rust | frb_generated.web.dart           |     2 | 31277 |  1305 |        - |       - | FRB web bindings (generated)     |
-| lib/src/rust | location.dart                    |     5 |  5400 |   173 |        - |       - | Dart source file                 |
-| lib/src/rust | mobile_api.dart                  |     5 | 14217 |   436 |        - |       - | Mobile API bindings (generated)  |
-| lib/src/rust | mobile_node.dart                 |     5 | 18816 |   552 |        - |       - | Mobile node bindings (generated) |
-| lib/src/rust | net_diag.dart                    |     5 |  7968 |   256 |        - |       - | Dart source file                 |
-| lib/src/rust | network_config.dart              |     5 |  1182 |    43 |        - |       - | Dart source file                 |
-| lib/src/rust | notifications.dart               |     5 |  2232 |    76 |        - |       - | Dart source file                 |
-| lib/src/rust | reactions.dart                   |     5 |  1113 |    37 |        - |       - | Dart source file                 |
-| lib/src/rust | reply.dart                       |     5 |  1697 |    47 |        - |       - | Dart source file                 |
-| lib/src/rust | settings.dart                    |     5 |  1838 |    56 |        - |       - | Settings screen                  |
-| lib/src/rust | shares.dart                      |     5 |  4405 |   159 |        - |       - | Dart source file                 |
-| lib/src/rust | theme.dart                       |     5 |  1851 |    68 |        - |       - | Dart source file                 |
-| lib          | call_screen.dart                 |    17 | 16747 |   509 |        - |       - | Call overlay screen              |
-| lib          | contact_list.dart                |    15 | 20086 |   584 |        - |       - | Contacts roster screen           |
-| lib          | dm_chat.dart                     |    12 | 30277 |   836 |        - |       - | Direct-message chat screen       |
-| lib          | group_chat.dart                  |     8 | 15468 |   442 |        - |       - | Group chat screen                |
-| lib          | group_list.dart                  |    17 |  7931 |   235 |        - |       - | Group list screen                |
-| lib          | home.dart                        |    10 | 67595 |  1887 |        - |       - | App shell & broadcast chat       |
-| lib          | location_share.dart              |    13 | 14465 |   409 |        - |       - | Dart source file                 |
-| lib          | location_track.dart              |    13 |  7843 |   242 |        - |       - | Dart source file                 |
-| lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    16 | 51742 |  1510 |        - |       - | Shared chat widgets              |
-| lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
-| lib          | peer_info.dart                   |    11 | 20794 |   600 |        - |       - | Peer Info screen                 |
-| lib          | settings.dart                    |    16 | 64416 |  1857 |        - |       - | Settings screen                  |
-| lib          | share_detail.dart                |    17 | 30678 |   917 |        - |       - | Dart source file                 |
-| lib          | share_discovery.dart             |    15 |  8544 |   242 |        - |       - | Dart source file                 |
-| lib          | share_list.dart                  |    12 | 10828 |   321 |        - |       - | Dart source file                 |
-| lib          | share_network.dart               |    13 |  4750 |   139 |        - |       - | Dart source file                 |
-| lib          | share_publish.dart               |    14 | 10136 |   289 |        - |       - | Dart source file                 |
-| lib          | attachments.dart                 |     4 |  3656 |    92 |        - |       - | File picker & opener seams       |
-| lib          | blocklist.dart                   |     2 |   755 |    19 |        - |       - | Dart source file                 |
-| lib          | call_audio.dart                  |     4 |  4139 |   104 |        - |       - | Dart source file                 |
-| lib          | call_audio_device.dart           |     2 |   436 |    11 |        - |       - | Dart source file                 |
-| lib          | call_audio_platform.dart         |     2 |   850 |    26 |        - |       - | Dart source file                 |
-| lib          | call_audio_platform_android.dart |     4 |  3895 |   102 |        - |       - | Dart source file                 |
+| lib/src/rust | location.dart                    |     5 |  5400 |   173 |       52 |   1.92% | Dart source file                 |
+| lib/src/rust | mobile_api.dart                  |     5 | 14217 |   436 |      122 |   6.56% | Mobile API bindings (generated)  |
+| lib/src/rust | mobile_node.dart                 |     5 | 18816 |   552 |      166 |   4.22% | Mobile node bindings (generated) |
+| lib/src/rust | net_diag.dart                    |     5 |  7968 |   256 |       81 |   2.47% | Dart source file                 |
+| lib/src/rust | network_config.dart              |     5 |  1182 |    43 |       10 |  10.00% | Dart source file                 |
+| lib/src/rust | notifications.dart               |     5 |  2232 |    76 |       23 |   8.70% | Dart source file                 |
+| lib/src/rust | reactions.dart                   |     5 |  1113 |    37 |        9 |  11.11% | Dart source file                 |
+| lib/src/rust | reply.dart                       |     5 |  1697 |    47 |        9 |  77.78% | Dart source file                 |
+| lib/src/rust | settings.dart                    |     5 |  1838 |    56 |       15 |   6.67% | Settings screen                  |
+| lib/src/rust | shares.dart                      |     5 |  4405 |   159 |       42 |  45.24% | Dart source file                 |
+| lib/src/rust | theme.dart                       |     5 |  1851 |    68 |       21 |   0.00% | Dart source file                 |
+| lib          | call_screen.dart                 |    17 | 16747 |   509 |      185 |  91.89% | Call overlay screen              |
+| lib          | contact_list.dart                |    15 | 20086 |   584 |      234 |  99.15% | Contacts roster screen           |
+| lib          | dm_chat.dart                     |    12 | 30277 |   836 |      384 |  69.27% | Direct-message chat screen       |
+| lib          | group_chat.dart                  |     8 | 15468 |   442 |      212 |  70.28% | Group chat screen                |
+| lib          | group_list.dart                  |    17 |  7931 |   235 |       99 |  98.99% | Group list screen                |
+| lib          | home.dart                        |    10 | 67595 |  1887 |      830 |  60.72% | App shell & broadcast chat       |
+| lib          | location_share.dart              |    13 | 14465 |   409 |      180 |  77.78% | Dart source file                 |
+| lib          | location_track.dart              |    13 |  7843 |   242 |      101 |  98.02% | Dart source file                 |
+| lib          | log_tab.dart                     |    10 |  3493 |   123 |       51 |  43.14% | Log tab screen                   |
+| lib          | messages.dart                    |    16 | 51742 |  1510 |      553 |  90.96% | Shared chat widgets              |
+| lib          | nav_bar.dart                     |     3 |  1252 |    34 |        5 | 100.00% | Tab navigation bar               |
+| lib          | peer_info.dart                   |    11 | 20794 |   600 |      226 |  92.04% | Peer Info screen                 |
+| lib          | settings.dart                    |    16 | 64416 |  1857 |      761 |  86.99% | Settings screen                  |
+| lib          | share_detail.dart                |    17 | 30678 |   917 |      395 |  92.41% | Dart source file                 |
+| lib          | share_discovery.dart             |    15 |  8544 |   242 |       92 |  80.43% | Dart source file                 |
+| lib          | share_list.dart                  |    12 | 10828 |   321 |      113 |  96.46% | Dart source file                 |
+| lib          | share_network.dart               |    13 |  4750 |   139 |       47 | 100.00% | Dart source file                 |
+| lib          | share_publish.dart               |    14 | 10136 |   289 |      114 |  98.25% | Dart source file                 |
+| lib          | attachments.dart                 |     4 |  3656 |    92 |       25 |  48.00% | File picker & opener seams       |
+| lib          | blocklist.dart                   |     2 |   755 |    19 |        6 | 100.00% | Dart source file                 |
+| lib          | call_audio.dart                  |     4 |  4139 |   104 |       27 |  96.30% | Dart source file                 |
+| lib          | call_audio_device.dart           |     2 |   436 |    11 |        1 | 100.00% | Dart source file                 |
+| lib          | call_audio_platform.dart         |     2 |   850 |    26 |        6 | 100.00% | Dart source file                 |
+| lib          | call_audio_platform_android.dart |     4 |  3895 |   102 |       40 | 100.00% | Dart source file                 |
 | lib          | call_audio_platform_web.dart     |     5 |  7096 |   192 |        - |       - | Dart source file                 |
-| lib          | event_bus.dart                   |     2 |  1813 |    45 |        - |       - | Node event fan-out               |
-| lib          | location.dart                    |     3 |  4274 |   117 |        - |       - | Dart source file                 |
-| lib          | location_device.dart             |     2 |   795 |    17 |        - |       - | Dart source file                 |
-| lib          | location_device_io.dart          |     5 |  4064 |   119 |        - |       - | Dart source file                 |
+| lib          | event_bus.dart                   |     2 |  1813 |    45 |        8 |  75.00% | Node event fan-out               |
+| lib          | location.dart                    |     3 |  4274 |   117 |       18 |  66.67% | Dart source file                 |
+| lib          | location_device.dart             |     2 |   795 |    17 |        1 | 100.00% | Dart source file                 |
+| lib          | location_device_io.dart          |     5 |  4064 |   119 |       40 |  85.00% | Dart source file                 |
 | lib          | location_device_web.dart         |     6 |  6872 |   208 |        - |       - | Dart source file                 |
-| lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
-| lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
-| lib          | notifications.dart               |     3 |  5765 |   158 |        - |       - | Dart source file                 |
-| lib          | notifications_platform.dart      |     0 |   931 |    18 |        - |       - | Dart source file                 |
+| lib          | location_export.dart             |     2 |  1230 |    35 |        5 |  60.00% | Dart source file                 |
+| lib          | location_session.dart            |     7 | 12925 |   388 |      143 |  91.61% | Dart source file                 |
+| lib          | notifications.dart               |     3 |  5765 |   158 |       36 |  72.22% | Dart source file                 |
+| lib          | notifications_platform.dart      |     0 |   931 |    18 |        3 |   0.00% | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
-| lib          | reply.dart                       |     1 |  2362 |    47 |        - |       - | Dart source file                 |
-| lib          | share_folders.dart               |     1 |  1171 |    29 |        - |       - | Dart source file                 |
-| lib          | share_peers.dart                 |     1 |  1203 |    24 |        - |       - | Dart source file                 |
-| lib          | theme.dart                       |     2 |  1821 |    49 |        - |       - | Dart source file                 |
-| lib          | ui_utils.dart                    |     2 |  1482 |    32 |        - |       - | Shared formatting & env helpers  |
+| lib          | reply.dart                       |     1 |  2362 |    47 |       12 | 100.00% | Dart source file                 |
+| lib          | share_folders.dart               |     1 |  1171 |    29 |        8 |  25.00% | Dart source file                 |
+| lib          | share_peers.dart                 |     1 |  1203 |    24 |        6 | 100.00% | Dart source file                 |
+| lib          | theme.dart                       |     2 |  1821 |    49 |        8 |  12.50% | Dart source file                 |
+| lib          | ui_utils.dart                    |     2 |  1482 |    32 |        4 |  75.00% | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 66 files, 29,670 lines, 967,903 characters
+**Total:** 66 files, 29,670 lines, 967,903 characters (4585/9928 testable lines covered, 46%)
 
 ## Dart Test Files
 
