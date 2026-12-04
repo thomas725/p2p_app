@@ -517,7 +517,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
-| Testable key-probe decoder + server CLI validation; contradictory DHT flags rejected | 2026-12-04 | [`archive/2026-12-04_testable_key_probe_and_server_cli.md`](archive/2026-12-04_testable_key_probe_and_server_cli.md) |
+| Testable key-probe decoder + server CLI validation; contradictory DHT flags rejected | 2026-12-04 | [`archive/2026-12-04_untested_surface_coverage.md`](archive/2026-12-04_untested_surface_coverage.md) |
 | Shared Flutter text prompt owns its controller; edit dialog no longer leaks one | 2026-12-04 | [`archive/2026-12-04_flutter_prompt_dialog_controller.md`](archive/2026-12-04_flutter_prompt_dialog_controller.md) |
 | Dead Dart `PeerMessageStats` mirror removed; `PeerWithStats` is the only stats surface | 2026-12-03 | [`archive/2026-12-03_dead_dart_peer_stats_orphan.md`](archive/2026-12-03_dead_dart_peer_stats_orphan.md) |
 | Flutter direct-invite/dial dialog lifecycle + surfaced dial errors | 2026-12-03 | [`archive/2026-12-03_flutter_direct_invite_dialogs.md`](archive/2026-12-03_flutter_direct_invite_dialogs.md) |

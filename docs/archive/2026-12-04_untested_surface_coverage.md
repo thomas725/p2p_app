@@ -1,6 +1,6 @@
 > **ARCHIVED** — historical record, not current behaviour.
 
-# Testable key probe and server CLI (2026-12-04)
+# Coverage for previously untested surfaces (2026-12-04)
 
 Coverage showed two binary entry points at 0%: `src/bin/tui/key_probe.rs`
 (0/77) and `src/bin/p2p_chat_server.rs` (0/46). Both were untested because
@@ -35,6 +35,18 @@ Before this, passing both DHT flags silently let `no_public_dht` win; now clap
 rejects the contradictory pair so the invalid state is unrepresentable at the
 CLI boundary.
 
+## Mobile event envelope
+
+`mobile_node::event_to_json` is the one event contract both Flutter and web
+consume, and several arms had no test: external addresses, NAT status, hole
+punch, both device-binding directions, `file_received`, group message/invite,
+peer-lookup results and both friend-request directions.
+
+`tests/unit/unit_mobile_node.rs` now asserts the event type and every field a
+frontend keys on (peer/content/nickname/msg_id/group_id/request_id/user_id/
+device_pubkey/address), including the canonical Rust notices and the
+`accept`/`decline` decision token.
+
 ## Headless CLI sender
 
 `src/bin/p2p_chat.rs` (7/63) grew the same treatment for its pure helpers:
@@ -49,4 +61,6 @@ so it stays out of the unit layer.
   (9 new).
 - `cargo test --bin p2p_chat_server` — 10 passed.
 - `cargo test --bin p2p_chat` — 6 passed (4 new).
+- `cargo test --lib --features test-utils mobile_node` — 59 passed
+  (7 new).
 - `cargo clippy --all-targets --features test-utils` — clean.

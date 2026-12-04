@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |        80 |
-| Total Rust Lines      |    48,119 |
-| Total Rust Chars      | 1,847,156 |
-| Avg Lines/Rust File   |       601 |
-| Avg Chars/Rust File   |    23,089 |
+| Total Rust Lines      |    48,171 |
+| Total Rust Chars      | 1,848,943 |
+| Avg Lines/Rust File   |       602 |
+| Avg Chars/Rust File   |    23,111 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    29,677 |
 | Total Dart Chars      |   968,297 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 152 files, 78,862 lines, 2,855,209 characters
+**Grand Total:** 152 files, 78,914 lines, 2,856,996 characters
 
 ## Rust Source Files
 
@@ -73,7 +73,7 @@
 | src                     | tui_render_state.rs  |     4 | 32261 |   831 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs          |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs             |     4 | 26266 |   672 |        - |       - | Event & command type defs                          |
-| src/bin                 | p2p_chat.rs          |     7 |  6852 |   191 |        - |       - | CLI chat application                               |
+| src/bin                 | p2p_chat.rs          |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs   |     4 |  5137 |   145 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs      |     6 | 13891 |   385 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs      |     6 |  7011 |   173 |        - |       - | Source file                                        |
@@ -107,7 +107,7 @@
 | src/web                 | mod.rs               |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs            |     3 | 13764 |   524 |        - |       - | Source file                                        |
 
-**Total:** 80 files, 48,119 lines, 1,847,156 characters
+**Total:** 80 files, 48,171 lines, 1,848,943 characters
 
 ## Rust Test Files
 
@@ -171,7 +171,7 @@
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
 | unit   | unit_mobile_api.rs                 |   439 | 13618 |     3 | Test file                             |
-| unit   | unit_mobile_node.rs                |  1058 | 32877 |     4 | Test file                             |
+| unit   | unit_mobile_node.rs                |  1204 | 38058 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    51 |  1650 |     2 | Unit tests for network module         |
 | unit   | unit_network_config.rs             |   167 |  5564 |     4 | Test file                             |
@@ -191,7 +191,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
 
-**Total:** 77 test files, 43,589 lines, 1,488,946 characters
+**Total:** 77 test files, 43,735 lines, 1,494,127 characters
 
 ## Dart Source Files
 

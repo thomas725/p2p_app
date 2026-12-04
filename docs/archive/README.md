@@ -156,7 +156,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-11-29_verified_friend_request_notice.md](2026-11-29_verified_friend_request_notice.md) | A verified account proof is labelled verified in Rust's canonical friend-request notice | 2026-11-29 |
 | [2026-11-29_tui_share_add_file.md](2026-11-29_tui_share_add_file.md) | Original bound-folder single-file TUI add; superseded by the arbitrary-path multi-file helper below | 2026-11-29 |
 | [2026-11-29_tui_share_add_files.md](2026-11-29_tui_share_add_files.md) | TUI Shares adds explicit local files through a shared captured-target prompt and the canonical Rust helper | 2026-11-29 |
-| [2026-12-04_testable_key_probe_and_server_cli.md](2026-12-04_testable_key_probe_and_server_cli.md) | Pure key-probe decoder + server CLI validation tests; contradictory DHT flags now rejected | 2026-12-04 |
+| [2026-12-04_untested_surface_coverage.md](2026-12-04_untested_surface_coverage.md) | Pure key-probe decoder + server CLI validation tests; contradictory DHT flags now rejected | 2026-12-04 |
 | [2026-12-04_flutter_prompt_dialog_controller.md](2026-12-04_flutter_prompt_dialog_controller.md) | One shared Flutter text prompt owns its controller; the edit dialog stops leaking one | 2026-12-04 |
 | [2026-12-03_dead_dart_peer_stats_orphan.md](2026-12-03_dead_dart_peer_stats_orphan.md) | Deleted the hand-maintained Dart `PeerMessageStats` mirror now that `PeerWithStats` is the only stats surface | 2026-12-03 |
 | [2026-12-03_flutter_direct_invite_dialogs.md](2026-12-03_flutter_direct_invite_dialogs.md) | Direct-invite and dial dialogs own their controllers for the route's lifetime | 2026-12-03 |

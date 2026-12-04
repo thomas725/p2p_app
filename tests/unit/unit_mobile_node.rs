@@ -9,7 +9,7 @@
 
 use super::*;
 use crate::generated::models_queryable::{GroupMessage, Message};
-use crate::types::MessageEvent;
+use crate::types::{GroupMessageEvent, MessageEvent};
 use chrono::NaiveDateTime;
 use serial_test::serial;
 
@@ -306,6 +306,152 @@ fn test_event_to_json_call_ended() {
     assert_eq!(j.event_type, "call_ended");
     assert_eq!(j.peer_id.as_deref(), Some("p1"));
     assert_eq!(j.content.as_deref(), Some("c1"));
+}
+
+#[test]
+fn test_event_to_json_external_address() {
+    let j = event_to_json(SwarmEvent::ExternalAddressAdded(
+        "/ip4/1.2.3.4/tcp/9".into(),
+    ));
+    assert_eq!(j.event_type, "external_address");
+    assert_eq!(j.address.as_deref(), Some("/ip4/1.2.3.4/tcp/9"));
+}
+
+#[cfg(feature = "nat")]
+#[test]
+fn test_event_to_json_nat_and_hole_punch() {
+    let j = event_to_json(SwarmEvent::NatStatusChanged("public".into()));
+    assert_eq!(j.event_type, "nat_status");
+    assert_eq!(j.content.as_deref(), Some("public"));
+
+    let j = event_to_json(SwarmEvent::HolePunchResult {
+        peer_id: "p1".into(),
+        success: true,
+    });
+    assert_eq!(j.event_type, "hole_punch");
+    assert_eq!(j.peer_id.as_deref(), Some("p1"));
+    assert_eq!(j.content.as_deref(), Some("ok"));
+
+    let j = event_to_json(SwarmEvent::HolePunchResult {
+        peer_id: "p1".into(),
+        success: false,
+    });
+    assert_eq!(j.content.as_deref(), Some("failed"));
+}
+
+#[test]
+fn test_event_to_json_device_binding_both_directions() {
+    let intro = event_to_json(SwarmEvent::DeviceBindingIntro {
+        peer_id: "p1".into(),
+        device_pubkey: vec![1, 2, 3],
+    });
+    assert_eq!(intro.event_type, "device_binding_intro");
+    assert_eq!(intro.peer_id.as_deref(), Some("p1"));
+    assert_eq!(intro.device_pubkey.as_deref(), Some(&[1u8, 2, 3][..]));
+
+    let received = event_to_json(SwarmEvent::DeviceBindingReceived {
+        user_id: "user-1".into(),
+    });
+    assert_eq!(received.event_type, "device_binding_received");
+    assert_eq!(received.content.as_deref(), Some("user-1"));
+    assert!(received.peer_id.is_none());
+}
+
+#[test]
+fn test_event_to_json_file_received_names_the_stored_blob() {
+    let j = event_to_json(SwarmEvent::FileReceived {
+        peer_id: "p1".into(),
+        file_id: "abc123".into(),
+        name: "photo.jpg".into(),
+        path: "/tmp/does-not-matter".into(),
+    });
+    assert_eq!(j.event_type, "file_received");
+    assert_eq!(j.peer_id.as_deref(), Some("p1"));
+    // `content` is the content address; `nickname` is the original filename.
+    assert_eq!(j.content.as_deref(), Some("abc123"));
+    assert_eq!(j.nickname.as_deref(), Some("photo.jpg"));
+}
+
+#[test]
+fn test_event_to_json_group_message_and_invite() {
+    let message = GroupMessageEvent {
+        group_id: "g1".into(),
+        content: "hello group".into(),
+        peer_id: "p2".into(),
+        nickname: Some("Bob".into()),
+        msg_id: Some("m1".into()),
+        attachment: None,
+        reply_to: None,
+    };
+    let j = event_to_json(SwarmEvent::GroupMessage(message));
+    assert_eq!(j.event_type, "group_message");
+    assert_eq!(j.peer_id.as_deref(), Some("p2"));
+    assert_eq!(j.content.as_deref(), Some("hello group"));
+    assert_eq!(j.nickname.as_deref(), Some("Bob"));
+    assert_eq!(j.msg_id.as_deref(), Some("m1"));
+    assert_eq!(j.group_id.as_deref(), Some("g1"));
+
+    let j = event_to_json(SwarmEvent::GroupInvite {
+        group_id: "g1".into(),
+        inviter_peer: "p2".into(),
+    });
+    assert_eq!(j.event_type, "group_invite");
+    assert_eq!(j.peer_id.as_deref(), Some("p2"));
+    assert_eq!(j.group_id.as_deref(), Some("g1"));
+    assert!(j.content.is_none());
+}
+
+#[test]
+fn test_event_to_json_peer_lookup_uses_the_canonical_notice() {
+    let addresses = vec!["/ip4/1.2.3.4/tcp/9".to_owned()];
+    let j = event_to_json(SwarmEvent::PeerLookupResult {
+        peer_id: "p1".into(),
+        addresses: addresses.clone(),
+        error: None,
+    });
+    assert_eq!(j.event_type, "peer_lookup_result");
+    assert_eq!(j.peer_id.as_deref(), Some("p1"));
+    assert_eq!(j.address.as_deref(), Some("/ip4/1.2.3.4/tcp/9"));
+    assert_eq!(
+        j.content.as_deref(),
+        Some(crate::peer_lookup::result_notice("p1", &addresses, None).as_str())
+    );
+}
+
+#[test]
+fn test_event_to_json_friend_request_both_directions() {
+    let incoming = event_to_json(SwarmEvent::FriendRequestIncoming {
+        request_id: "r1".into(),
+        peer_id: "p1".into(),
+        display_label: Some("Alice".into()),
+        user_id: Some("user-1".into()),
+        notice: "Alice wants to connect".into(),
+    });
+    assert_eq!(incoming.event_type, "friend_request_incoming");
+    assert_eq!(incoming.request_id.as_deref(), Some("r1"));
+    assert_eq!(incoming.peer_id.as_deref(), Some("p1"));
+    assert_eq!(incoming.nickname.as_deref(), Some("Alice"));
+    assert_eq!(incoming.user_id.as_deref(), Some("user-1"));
+    assert_eq!(incoming.notice.as_deref(), Some("Alice wants to connect"));
+
+    let accepted = event_to_json(SwarmEvent::FriendRequestResolved {
+        request_id: "r1".into(),
+        peer_id: "p2".into(),
+        display_label: None,
+        accepted: true,
+        notice: "accepted".into(),
+    });
+    assert_eq!(accepted.event_type, "friend_request_resolved");
+    assert_eq!(accepted.content.as_deref(), Some("accept"));
+
+    let declined = event_to_json(SwarmEvent::FriendRequestResolved {
+        request_id: "r1".into(),
+        peer_id: "p2".into(),
+        display_label: None,
+        accepted: false,
+        notice: "declined".into(),
+    });
+    assert_eq!(declined.content.as_deref(), Some("decline"));
 }
 
 // ── default_event ──────────────────────────────────────────────────
