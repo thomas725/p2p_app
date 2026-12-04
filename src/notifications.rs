@@ -95,10 +95,7 @@ pub fn for_message(
     );
     let title = match group_id {
         Some(id) if !id.is_empty() => {
-            format!(
-                "Group {} · {sender}",
-                id.chars().take(8).collect::<String>()
-            )
+            format!("Group {} · {sender}", crate::fmt::short_id_tail(id, 8))
         }
         _ => sender,
     };

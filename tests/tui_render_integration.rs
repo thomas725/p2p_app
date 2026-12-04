@@ -1399,8 +1399,9 @@ mod render_tests {
             .iter()
             .map(ratatui::buffer::Cell::symbol)
             .collect();
+        // Group ids use the same tail rule as peer ids in Flutter's header.
         assert!(
-            text.contains("Group: Rust Devs (3 members) [abcdef12]"),
+            text.contains("Group: Rust Devs (3 members) [456-7890]"),
             "got: {text:?}"
         );
     }

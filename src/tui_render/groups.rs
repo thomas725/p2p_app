@@ -80,7 +80,7 @@ pub fn render_group_chat_content(
         || (group_id.to_string(), 0),
         |g| (g.group.display_name.clone(), g.member_count),
     );
-    let short_id: String = group_id.chars().take(8).collect();
+    let short_id = crate::fmt::short_id_tail(group_id, 8);
     let title = format!(
         "Group: {display_name} ({member_count} {}) [{short_id}]",
         if member_count == 1 {

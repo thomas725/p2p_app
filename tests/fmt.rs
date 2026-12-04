@@ -50,6 +50,19 @@ fn test_gen_msg_id() {
 }
 
 #[test]
+fn test_short_id_tail_is_the_shared_compact_id_rule() {
+    let id = "abcdef12-3456-7890";
+    assert_eq!(p2p_app::fmt::short_id_tail(id, 8), "456-7890");
+    assert_eq!(p2p_app::fmt::short_id_tail(id, 3), "890");
+    assert_eq!(p2p_app::fmt::short_peer_id(id), "456-7890");
+    assert_eq!(p2p_app::fmt::peer_id_suffix(id), "890");
+    // Ids shorter than the requested tail are returned whole, and UTF-8
+    // characters are never split in half.
+    assert_eq!(p2p_app::fmt::short_id_tail("abc", 8), "abc");
+    assert_eq!(p2p_app::fmt::short_id_tail("äbc", 2), "bc");
+}
+
+#[test]
 fn test_short_peer_id_empty() {
     let short = p2p_app::fmt::short_peer_id("");
     assert_eq!(short, "");

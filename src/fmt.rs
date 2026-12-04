@@ -105,10 +105,28 @@ pub fn gen_msg_id() -> String {
     format!("{now_ns:x}{c:x}")
 }
 
+/// Take the last `len` characters of any identifier.
+///
+/// This is the single tail rule behind [`short_peer_id`], [`peer_id_suffix`]
+/// and every other compact id label (group ids included), so a long id always
+/// reads as the same distinctive end marker in the TUI, Flutter and the
+/// headless CLI. A reverse-collect-reverse preserves character order
+/// regardless of UTF-8 width, and ids shorter than `len` are returned whole.
+#[must_use]
+pub fn short_id_tail(id: &str, len: usize) -> String {
+    id.chars()
+        .rev()
+        .take(len)
+        .collect::<String>()
+        .chars()
+        .rev()
+        .collect()
+}
+
 /// Get the last 8 characters of a peer ID string
 #[must_use]
 pub fn short_peer_id(id: &str) -> String {
-    peer_id_tail(id, 8)
+    short_id_tail(id, 8)
 }
 
 /// The last 3 characters of a peer ID, used as a human-friendly `(suffix)` hint beside a nickname.
@@ -117,19 +135,7 @@ pub fn short_peer_id(id: &str) -> String {
 /// instead of a truncation prefix.
 #[must_use]
 pub fn peer_id_suffix(id: &str) -> String {
-    peer_id_tail(id, 3)
-}
-
-/// Take the last `len` characters of a string (a reverse-collect-reverse
-/// preserves the character order regardless of UTF-8 width).
-fn peer_id_tail(id: &str, len: usize) -> String {
-    id.chars()
-        .rev()
-        .take(len)
-        .collect::<String>()
-        .chars()
-        .rev()
-        .collect()
+    short_id_tail(id, 3)
 }
 
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
