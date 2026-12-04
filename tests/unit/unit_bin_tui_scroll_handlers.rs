@@ -322,7 +322,7 @@ async fn test_log_scroll_all() {
     p2p_app::push_log("b".to_string());
     p2p_app::push_log("c".to_string());
     let log_len = p2p_app::get_tui_logs().len();
-    assert!(log_len >= pre_len + 3);
+    assert!(log_len >= pre_len.saturating_add(3));
     state.auto_scroll.log = false;
     scroll_log_tab(KeyCode::Down, &mut state);
     assert_eq!(state.log_scroll_offset, 1);
