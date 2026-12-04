@@ -4,6 +4,7 @@ use crate::tui::test_helpers::{
     app_state_with_chat_messages, app_state_with_dm_messages, app_state_with_peers, test_app_state,
 };
 use crossterm::event::KeyCode;
+use serial_test::serial;
 
 // ── handle_navigation_key ──────────────────────────────────────────────────
 
@@ -308,6 +309,7 @@ fn test_scroll_chat_up_disables_auto_scroll() {
 // ── scroll_log_tab ──────────────────────────────────────────────────────
 
 #[tokio::test]
+#[serial]
 async fn test_log_scroll_all() {
     // All log tests in one function because get_tui_logs() is global state shared across tests
     p2p_app::init_logging(); // ensure TUI_LOGS OnceLock is initialized
