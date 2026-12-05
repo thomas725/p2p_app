@@ -75,6 +75,7 @@ mod tui {
     pub mod key_probe;
     pub mod location_export;
     pub mod main_loop;
+    pub mod message_actions;
     pub mod message_handlers;
     pub mod render_loop;
     pub mod scroll_handlers;
