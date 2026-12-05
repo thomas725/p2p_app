@@ -177,11 +177,17 @@ class _CreateGroupDialog extends StatefulWidget {
 class _CreateGroupDialogState extends State<_CreateGroupDialog> {
   final _controller = TextEditingController();
   bool _submitting = false;
+  String? _error;
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _clearError(String _) {
+    if (_error == null) return;
+    setState(() => _error = null);
   }
 
   Future<void> _submit() async {
@@ -193,10 +199,10 @@ class _CreateGroupDialogState extends State<_CreateGroupDialog> {
       if (mounted) Navigator.of(context).pop(name);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _submitting = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Failed to create group: $e')));
+      setState(() {
+        _submitting = false;
+        _error = 'Failed to create group: $e';
+      });
     }
   }
 
@@ -207,9 +213,11 @@ class _CreateGroupDialogState extends State<_CreateGroupDialog> {
       content: TextField(
         controller: _controller,
         autofocus: true,
-        decoration: const InputDecoration(
+        onChanged: _clearError,
+        decoration: InputDecoration(
           labelText: 'Group name',
           hintText: 'e.g. rust-lang',
+          errorText: _error,
         ),
         onSubmitted: (_) => _submitting ? null : _submit(),
         enabled: !_submitting,

@@ -519,6 +519,7 @@ here so they are not mistaken for unfinished work.
 |---|---|---|
 | Flutter direct-invite reject keeps the pasted text in place | 2026-12-05 | [`archive/2026-12-05_flutter_direct_invite_retry.md`](archive/2026-12-05_flutter_direct_invite_retry.md) |
 | Flutter network-peer reject keeps the address in place | 2026-12-05 | [`archive/2026-12-05_flutter_network_peer_retry.md`](archive/2026-12-05_flutter_network_peer_retry.md) |
+| Flutter group-create failure shows inline and keeps the name | 2026-12-05 | [`archive/2026-12-05_flutter_group_create_inline_error.md`](archive/2026-12-05_flutter_group_create_inline_error.md) |
 | Testable key-probe decoder + server CLI validation; contradictory DHT flags rejected | 2026-12-04 | [`archive/2026-12-04_untested_surface_coverage.md`](archive/2026-12-04_untested_surface_coverage.md) |
 | Shared Flutter text prompt owns its controller; edit dialog no longer leaks one | 2026-12-04 | [`archive/2026-12-04_flutter_prompt_dialog_controller.md`](archive/2026-12-04_flutter_prompt_dialog_controller.md) |
 | Dead Dart `PeerMessageStats` mirror removed; `PeerWithStats` is the only stats surface | 2026-12-03 | [`archive/2026-12-03_dead_dart_peer_stats_orphan.md`](archive/2026-12-03_dead_dart_peer_stats_orphan.md) |

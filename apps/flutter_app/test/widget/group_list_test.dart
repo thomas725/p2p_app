@@ -112,12 +112,15 @@ void main() {
     await tester.tap(find.text('Create'));
     await tester.pumpAndSettle();
 
-    // The error snackbar is shown and the dialog remains for a retry.
+    // The error is inline (a SnackBar would sit behind the dialog barrier) and
+    // the dialog stays open with the rejected name for a retry.
     expect(
       find.text('Failed to create group: Exception: boom'),
       findsOneWidget,
     );
     expect(find.text('Create or join a group'), findsOneWidget);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller?.text, 'rust');
   });
 
   testWidgets('create dialog ignores empty names', (tester) async {
@@ -225,9 +228,6 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Failed to leave group: Exception: boom'),
-      findsOneWidget,
-    );
+    expect(find.text('Failed to leave group: Exception: boom'), findsOneWidget);
   });
 }
