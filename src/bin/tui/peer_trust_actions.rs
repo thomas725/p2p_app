@@ -81,7 +81,7 @@ pub(super) async fn respond_friend_request_prompt(
             s.popup = Some(format!("Could not save accepted friend: {e}"));
         } else if !s.peers.iter().any(|p| p.peer_id == prompt.peer_id) {
             let now = p2p_app::now_timestamp();
-            super::command_processor::add_peer_to_state_list(&mut s, &prompt.peer_id, &now, &now);
+            super::event_appliers::add_peer_to_state_list(&mut s, &prompt.peer_id, &now, &now);
             s.resort_peers();
         }
     }

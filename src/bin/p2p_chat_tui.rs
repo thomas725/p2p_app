@@ -69,9 +69,11 @@ mod tui {
     pub mod call_actions;
     pub mod call_audio;
     pub mod click_handlers;
+    mod command_events;
     mod command_processor;
     pub mod contact_actions;
     pub mod early_out;
+    pub mod event_appliers;
     pub mod event_source;
     pub mod group_actions;
     pub mod input_processor;

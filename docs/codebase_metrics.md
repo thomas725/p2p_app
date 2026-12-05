@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |        94 |
-| Total Rust Lines      |    48,378 |
-| Total Rust Chars      | 1,857,438 |
-| Avg Lines/Rust File   |       514 |
-| Avg Chars/Rust File   |    19,759 |
+| Total Rust Files      |        96 |
+| Total Rust Lines      |    48,418 |
+| Total Rust Chars      | 1,859,332 |
+| Avg Lines/Rust File   |       504 |
+| Avg Chars/Rust File   |    19,368 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    29,677 |
 | Total Dart Chars      |   968,297 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 166 files, 79,121 lines, 2,865,491 characters
+**Grand Total:** 168 files, 79,161 lines, 2,867,385 characters
 
 ## Rust Source Files
 
@@ -75,14 +75,16 @@
 | src                     | types.rs               |     4 | 26266 |   672 |        - |       - | Event & command type defs                          |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5137 |   145 |        - |       - | Headless node + web server entry point             |
-| src/bin                 | p2p_chat_tui.rs        |     6 | 14184 |   395 |        - |       - | Main TUI application entry point                   |
+| src/bin                 | p2p_chat_tui.rs        |     6 | 14236 |   397 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs        |     6 |  7011 |   173 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs      |     7 | 26895 |   641 |        - |       - | Click handlers & index mapping                     |
-| src/bin/tui             | command_processor.rs   |     6 | 37359 |  1013 |        - |       - | Event routing & state updates                      |
+| src/bin/tui             | command_events.rs      |     5 | 21366 |   542 |        - |       - | Source file                                        |
+| src/bin/tui             | command_processor.rs   |     6 |  2957 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     6 |  7833 |   209 |        - |       - | Source file                                        |
 | src/bin/tui             | contacts.rs            |     8 | 12382 |   296 |        - |       - | Canonical contacts-roster model                    |
 | src/bin/tui             | early_out.rs           |     3 |  6226 |   155 |        - |       - | Source file                                        |
+| src/bin/tui             | event_appliers.rs      |     3 | 14881 |   427 |        - |       - | Source file                                        |
 | src/bin/tui             | event_source.rs        |     4 |  1227 |    40 |        - |       - | Terminal event polling (60 FPS)                    |
 | src/bin/tui             | group_actions.rs       |     5 |  2759 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | input_processor.rs     |     7 | 20467 |   513 |        - |       - | Input event routing & processing                   |
@@ -94,7 +96,7 @@
 | src/bin/tui             | navigation_actions.rs  |     5 | 12615 |   307 |        - |       - | Source file                                        |
 | src/bin/tui             | nickname_actions.rs    |     5 |  9085 |   236 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5076 |   136 |        - |       - | Source file                                        |
-| src/bin/tui             | peer_trust_actions.rs  |     5 |  6809 |   173 |        - |       - | Source file                                        |
+| src/bin/tui             | peer_trust_actions.rs  |     5 |  6806 |   173 |        - |       - | Source file                                        |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7337 |   207 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 13775 |   360 |        - |       - | Source file                                        |
 | src/bin/tui             | scroll_handlers.rs     |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
@@ -121,7 +123,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13764 |   524 |        - |       - | Source file                                        |
 
-**Total:** 94 files, 48,378 lines, 1,857,438 characters
+**Total:** 96 files, 48,418 lines, 1,859,332 characters
 
 ## Rust Test Files
 
@@ -155,7 +157,7 @@
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   125 |  3701 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1083 | 39860 |     4 | Unit tests for TUI click handlers     |
-| unit   | unit_bin_tui_command_processor.rs  |  2339 | 79788 |     5 | Unit tests for TUI command processor  |
+| unit   | unit_bin_tui_command_processor.rs  |  2351 | 80442 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
 | unit   | unit_bin_tui_input_processor.rs    |  8249 | 294397 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
@@ -205,7 +207,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
 
-**Total:** 77 test files, 43,743 lines, 1,494,539 characters
+**Total:** 77 test files, 43,755 lines, 1,495,193 characters
 
 ## Dart Source Files
 

@@ -11,10 +11,22 @@
 #![allow(clippy::used_underscore_binding, clippy::significant_drop_tightening)]
 
 use super::*;
+use crate::tui::command_events::{
+    handle_group_invite, handle_group_message, handle_receipt, process_swarm_event,
+};
+#[cfg(feature = "mdns")]
+use crate::tui::event_appliers::apply_peer_discovered_state;
+use crate::tui::event_appliers::{
+    add_peer_to_state_list, apply_broadcast_to_state, apply_dm_to_state,
+    apply_group_message_to_state, apply_peer_connected_count, apply_peer_disconnected_count,
+    apply_receipt_to_state, handle_incoming_message, is_dm_receipt, queue_notification,
+    sort_peers_by_last_seen, upsert_peer_last_seen,
+};
+use crate::tui::state::{AppState, MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
 use crate::tui::test_helpers::{KeySession, test_app_state};
 use crossterm::event::KeyCode;
 use diesel::{ExpressionMethods, QueryDsl, RunQueryDsl as _};
-use p2p_app::{MessageEvent, PeerRecord, SwarmEvent};
+use p2p_app::{CallSignalKind, DisplayMessage, MessageEvent, PeerRecord, SwarmEvent};
 use serial_test::serial;
 use std::collections::VecDeque;
 use std::sync::Arc;
