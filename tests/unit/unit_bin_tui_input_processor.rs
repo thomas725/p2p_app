@@ -11,6 +11,9 @@
 #![allow(clippy::used_underscore_binding, clippy::significant_drop_tightening)]
 
 use super::*;
+use crate::tui::nickname_actions::{
+    handle_nickname_key, prepare_nickname_update, update_dm_transcript_labels,
+};
 use crate::tui::settings_actions::remove_selected_network_peer;
 use crate::tui::state::AppState;
 use crate::tui::test_helpers::KeySession;

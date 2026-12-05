@@ -3,7 +3,7 @@
 //! notification switches. Persistence still goes through the canonical
 //! `p2p_app` setters; this is a file boundary only.
 
-use super::input_processor::handle_nickname_key;
+use super::nickname_actions::handle_nickname_key;
 use p2p_app::p2plog_debug;
 
 /// Settings-tab single-key shortcuts: `n` edits this install's nickname,
