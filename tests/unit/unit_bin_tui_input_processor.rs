@@ -11,6 +11,7 @@
 #![allow(clippy::used_underscore_binding, clippy::significant_drop_tightening)]
 
 use super::*;
+use crate::tui::settings_actions::remove_selected_network_peer;
 use crate::tui::state::AppState;
 use crate::tui::test_helpers::KeySession;
 use crate::tui::test_helpers::app_state_with_peers;

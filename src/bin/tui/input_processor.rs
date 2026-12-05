@@ -11,6 +11,9 @@ use tokio::sync::mpsc;
 use super::call_actions::{handle_call_overlay_key, start_call_for_tab};
 use super::click_handlers::{handle_mouse_left_click, load_dm_messages};
 use super::scroll_handlers::{handle_mouse_scroll, handle_navigation_key, handle_scroll_key};
+use super::settings_actions::{
+    handle_add_network_peer_submission, handle_settings_shortcut, submit_public_dht_addresses,
+};
 
 fn update_dm_transcript_labels(
     state: &mut super::state::AppState,
@@ -121,7 +124,10 @@ fn toggle_mouse_capture(state: &mut super::state::AppState) {
 /// `n` opens the shared nickname editor: this install's own nickname on the
 /// Settings tab, or the local display name of the Peer Info tab's peer (the
 /// name only this install shows). A no-op on every other tab.
-fn handle_nickname_key(s: &mut super::state::AppState, tab: &p2p_app::tui_tabs::TabContent) {
+pub(super) fn handle_nickname_key(
+    s: &mut super::state::AppState,
+    tab: &p2p_app::tui_tabs::TabContent,
+) {
     match tab {
         p2p_app::tui_tabs::TabContent::Settings => {
             s.begin_self_nickname_edit();
@@ -1060,190 +1066,6 @@ fn handle_accept_direct_invite_submission(state: &mut super::state::AppState) {
         }
         Err(err) => {
             state.popup = Some(format!("Invite not accepted: {err}"));
-        }
-    }
-}
-
-/// Settings-tab single-key shortcuts: `n` edits this install's nickname,
-/// `d` begins a peer dial, `b`/`r` open the network-peer add prompt for a
-/// bootstrap/relay multiaddr, `x` removes the highlighted entry, `l` toggles
-/// LAN-only mode, `p` toggles public discovery, `a` publishes any address, and
-/// `e` edits the explicit IP allow-list. Other chars fall through to the input
-/// box.
-fn handle_settings_shortcut(c: char, s: &mut super::state::AppState) {
-    match c {
-        'n' => handle_nickname_key(s, &p2p_app::tui_tabs::TabContent::Settings),
-        'l' => toggle_lan_only(s),
-        'p' => toggle_public_dht(s),
-        'a' => use_any_public_dht_addresses(s),
-        'e' => s.begin_editing_public_dht_addresses(),
-        't' => toggle_theme_dark(s),
-        'c' => cycle_theme_accent(s),
-        's' => toggle_notification_sound(s),
-        'o' => toggle_notification_desktop(s),
-        'd' if !s.is_dialing_peer() => {
-            s.begin_dial_peer();
-            p2plog_debug("Started peer dial".to_string());
-        }
-        'b' => {
-            s.begin_add_network_peer(p2p_app::network_config::NetworkPeerKind::Bootstrap);
-            p2plog_debug("Started bootstrap multiaddr entry".to_string());
-        }
-        'r' => {
-            s.begin_add_network_peer(p2p_app::network_config::NetworkPeerKind::Relay);
-            p2plog_debug("Started relay multiaddr entry".to_string());
-        }
-        'x' => remove_selected_network_peer(s),
-        _ => {}
-    }
-}
-
-/// Submit the Settings add-network-peer prompt: validate + persist via the
-/// canonical [`p2p_app::network_config::add_network_peer`] path, then reload
-/// the list. Validation failures surface in a popup (same as nickname errors).
-fn handle_add_network_peer_submission(s: &mut super::state::AppState) {
-    let kind = s.network_peer_kind;
-    let address = s.chat_input.lines().join("\n").trim().to_string();
-    let Some(kind) = kind else {
-        return;
-    };
-    if address.is_empty() {
-        s.cancel_add_network_peer();
-        return;
-    }
-    match p2p_app::network_config::add_network_peer(kind.as_str(), &address) {
-        Ok(peer) => {
-            // Only a successful submit closes the prompt. A rejected address
-            // keeps the text so the next correction key can edit it, matching
-            // the nickname and group-name prompts.
-            s.cancel_add_network_peer();
-            p2plog_debug(format!(
-                "Saved {} network peer: {}",
-                peer.kind, peer.multiaddr
-            ));
-            s.reload_network_peers();
-            s.network_peer_selection = s
-                .network_peers
-                .iter()
-                .position(|row| row.id == peer.id)
-                .unwrap_or(s.network_peer_selection);
-        }
-        Err(error) => {
-            s.popup = Some(format!("Network peer not saved: {error}"));
-        }
-    }
-}
-
-/// Toggle LAN-only mode (Settings `l`), persisting via the canonical settings
-/// accessor. Applies on next node start; the current run keeps its wiring.
-fn toggle_lan_only(s: &mut super::state::AppState) {
-    let next = !p2p_app::settings::lan_only();
-    match p2p_app::settings::set_lan_only(next) {
-        Ok(()) => p2plog_debug(format!("LAN-only mode set to {next}")),
-        Err(error) => s.popup = Some(format!("LAN-only setting not saved: {error}")),
-    }
-}
-
-/// Toggle public-DHT participation (Settings `p`) through the canonical
-/// setting. Unset counts as disabled so the first use is an explicit opt-in.
-fn toggle_public_dht(s: &mut super::state::AppState) {
-    let next = !p2p_app::settings::public_dht_enabled();
-    match p2p_app::settings::set_public_dht_enabled(next) {
-        Ok(()) => p2plog_debug(format!("Public DHT set to {next}")),
-        Err(error) => s.popup = Some(format!("Public DHT setting not saved: {error}")),
-    }
-}
-
-/// Restore "any available" address publication (Settings `a`).
-fn use_any_public_dht_addresses(s: &mut super::state::AppState) {
-    match p2p_app::settings::set_public_dht_addresses(Vec::new()) {
-        Ok(()) => p2plog_debug("Public DHT addresses set to any available".to_string()),
-        Err(error) => s.popup = Some(format!("DHT addresses not saved: {error}")),
-    }
-}
-
-/// Commit the Settings IP allow-list prompt. Rust validates and canonicalises
-/// the entries; an empty line restores "any available".
-fn submit_public_dht_addresses(s: &mut super::state::AppState) {
-    let text = s.chat_input.lines().join("\n");
-    let addresses: Vec<String> = text
-        .split([',', ' ', '\n', '\t'])
-        .filter(|value| !value.is_empty())
-        .map(str::to_owned)
-        .collect();
-    match p2p_app::settings::set_public_dht_addresses(addresses.clone()) {
-        Ok(()) => {
-            s.cancel_public_dht_addresses();
-            p2plog_debug(format!("Public DHT addresses saved: {addresses:?}"));
-        }
-        Err(error) => {
-            s.popup = Some(format!("DHT addresses not saved: {error}"));
-        }
-    }
-}
-
-/// Toggle the notification sound channel (Settings `s`). Persist via the
-/// canonical notification accessor so TUI and Flutter share one setting.
-fn toggle_notification_sound(s: &mut super::state::AppState) {
-    let next = !p2p_app::settings::notification_sound();
-    match p2p_app::notifications::set_settings(next, p2p_app::settings::notification_desktop()) {
-        Ok(()) => p2plog_debug(format!("Notification sound set to {next}")),
-        Err(error) => s.popup = Some(format!("Notification setting not saved: {error}")),
-    }
-}
-
-/// Toggle the desktop-notification channel (Settings `o`). Same persistence
-/// path as [`toggle_notification_sound`].
-fn toggle_notification_desktop(s: &mut super::state::AppState) {
-    let next = !p2p_app::settings::notification_desktop();
-    match p2p_app::notifications::set_settings(p2p_app::settings::notification_sound(), next) {
-        Ok(()) => p2plog_debug(format!("Desktop notifications set to {next}")),
-        Err(error) => s.popup = Some(format!("Notification setting not saved: {error}")),
-    }
-}
-
-/// Toggle dark/light (Settings `t`). Persist via the canonical theme accessor
-/// and update the in-memory palette immediately so the next frame reflects it.
-fn toggle_theme_dark(s: &mut super::state::AppState) {
-    let next = !s.palette.dark;
-    match p2p_app::theme::set(next, s.palette.accent.as_str()) {
-        Ok(()) => {
-            s.palette.dark = next;
-            p2plog_debug(format!("Theme set to dark={next}"));
-        }
-        Err(error) => s.popup = Some(format!("Theme not saved: {error}")),
-    }
-}
-
-/// Cycle the accent colour (Settings `c`), same persistence + immediate update
-/// as [`toggle_theme_dark`].
-fn cycle_theme_accent(s: &mut super::state::AppState) {
-    let next = s.palette.accent.next();
-    match p2p_app::theme::set(s.palette.dark, next.as_str()) {
-        Ok(()) => {
-            s.palette.accent = next;
-            p2plog_debug(format!("Accent set to {}", next.as_str()));
-        }
-        Err(error) => s.popup = Some(format!("Theme not saved: {error}")),
-    }
-}
-
-/// Remove the highlighted persisted network peer (Settings `x`).
-fn remove_selected_network_peer(s: &mut super::state::AppState) {
-    let Some(peer) = s.network_peers.get(s.network_peer_selection).cloned() else {
-        return;
-    };
-    match p2p_app::network_config::remove_network_peer(peer.id) {
-        Ok(true) => {
-            p2plog_debug(format!(
-                "Removed {} network peer: {}",
-                peer.kind, peer.multiaddr
-            ));
-            s.reload_network_peers();
-        }
-        Ok(false) => {}
-        Err(error) => {
-            s.popup = Some(format!("Network peer not removed: {error}"));
         }
     }
 }

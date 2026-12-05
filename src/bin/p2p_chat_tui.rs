@@ -78,6 +78,7 @@ mod tui {
     pub mod message_handlers;
     pub mod render_loop;
     pub mod scroll_handlers;
+    pub mod settings_actions;
     pub mod share_actions;
     pub mod state;
     #[cfg(test)]
