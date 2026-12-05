@@ -556,6 +556,44 @@ pub fn parse_location_message(content: &str) -> Option<LocationTrackPoint> {
     })
 }
 
+/// One rendered display row for a received track point.
+///
+/// Flat, primitive-only strings so both frontends can print the same text
+/// without owning any coordinate or accuracy formatting of their own.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LocationTrackPointRow {
+    /// `latitude, longitude` at display precision.
+    pub coordinate: String,
+    /// Accuracy plus the sequence/final marker, e.g. `±12 m · #2 · final`.
+    pub detail: String,
+}
+
+/// Render every track point as the canonical display row.
+///
+/// Five decimal places is roughly one metre, matching the accuracy these
+/// samples carry. The sequence and final markers are appended here so the TUI
+/// and Flutter cannot drift in what a sample looks like.
+#[must_use]
+pub fn location_track_point_rows(
+    points: impl AsRef<[LocationTrackPoint]>,
+) -> Vec<LocationTrackPointRow> {
+    points
+        .as_ref()
+        .iter()
+        .map(|point| {
+            let mut detail = format!("±{:.0} m · #{}", point.accuracy, point.sequence);
+            if point.is_final {
+                detail.push_str(" · final");
+            }
+            LocationTrackPointRow {
+                coordinate: format!("{:.5}, {:.5}", point.latitude, point.longitude),
+                detail,
+            }
+        })
+        .collect()
+}
+
 /// Parse a user-facing time filter into Unix seconds.
 ///
 /// Supported forms: `now`, `<n> <unit> ago` (seconds/minutes/hours/days/weeks),

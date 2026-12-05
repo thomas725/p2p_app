@@ -21,7 +21,11 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         ReviseShareManifestForDeletionParams;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart';
 import 'package:p2p_app_flutter/src/rust/location.dart'
-    show LocationRecipient, LocationShareInput, LocationTrackPoint;
+    show
+        LocationRecipient,
+        LocationShareInput,
+        LocationTrackPoint,
+        LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -951,6 +955,8 @@ class FakeNodeApi implements NodeApi {
   String Function(List<LocationTrackPoint> points, String deviceLabel)?
   locationGpxOverride;
   String? Function(List<LocationTrackPoint> points)? locationTrackUrlOverride;
+  List<LocationTrackPointRow> Function(List<LocationTrackPoint> points)?
+  locationTrackPointRowsOverride;
   List<LocationRecipient> Function()? listLocationRecipientsOverride;
   List<String> Function(
     List<String> selectedPeerIds,
@@ -1041,6 +1047,16 @@ class FakeNodeApi implements NodeApi {
     final override = locationTrackUrlOverride;
     if (override != null) return Future.value(override(points));
     throw StateError('set locationTrackUrlOverride in this test');
+  }
+
+  @override
+  Future<List<LocationTrackPointRow>> locationTrackPointRows({
+    required List<LocationTrackPoint> points,
+  }) {
+    _record('locationTrackPointRows', points.length);
+    final override = locationTrackPointRowsOverride;
+    if (override != null) return Future.value(override(points));
+    throw StateError('set locationTrackPointRowsOverride in this test');
   }
 
   @override

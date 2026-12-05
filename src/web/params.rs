@@ -317,6 +317,12 @@ pub struct LocationTrackUrlParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct LocationTrackPointRowsParams {
+    pub points: Vec<crate::location::LocationTrackPoint>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SendLocationParams {
     pub selected_peer_ids: Vec<String>,
     pub all_devices: bool,

@@ -145,13 +145,45 @@ where
                 || "Map URL unavailable".to_string(),
                 |url| format!("Map: {url}"),
             );
+            let preview = track_preview(&points);
             state.cancel_export_location_track();
             state.popup = Some(format!(
-                "Exported {count} location {unit} from {peer_id} to {}\n{map_note}",
+                "Exported {count} location {unit} from {peer_id} to {}\n{preview}{map_note}",
                 path.display()
             ));
         }
         Err(error) => state.popup = Some(error),
+    }
+}
+
+/// Newest points rendered with the canonical Rust display rows, for the notice.
+///
+/// The TUI has no scrollable track view (Flutter does), so the export notice
+/// shows a short preview of the newest samples and how many older points the
+/// file also contains.
+fn track_preview(points: &[LocationTrackPoint]) -> String {
+    const PREVIEW_POINTS: usize = 3;
+    let rows = p2p_app::location::location_track_point_rows(points);
+    let start = rows.len().saturating_sub(PREVIEW_POINTS);
+    let mut text = rows
+        .iter()
+        .skip(start)
+        .map(|row| format!("{}  {}", row.coordinate, row.detail))
+        .collect::<Vec<_>>()
+        .join("\n");
+    if start > 0 {
+        let _ = std::fmt::Write::write_fmt(
+            &mut text,
+            format_args!(
+                "\n… {start} older point{}",
+                if start == 1 { "" } else { "s" }
+            ),
+        );
+    }
+    if text.is_empty() {
+        text
+    } else {
+        format!("{text}\n")
     }
 }
 
@@ -268,6 +300,32 @@ mod tests {
         assert_eq!(waypoints.first().copied(), Some("10.000000,0.000000"));
         assert_eq!(waypoints.last().copied(), Some("59.000000,0.000000"));
         assert!(!waypoints.contains(&"9.000000,0.000000"), "route: {route}");
+    }
+
+    #[test]
+    fn test_track_preview_caps_and_uses_canonical_rows() {
+        let points: Vec<LocationTrackPoint> = (0..5)
+            .map(|index| LocationTrackPoint {
+                latitude: f64::from(index) + 1.0,
+                longitude: 2.0,
+                accuracy: 8.0,
+                timestamp_secs: f64::from(index),
+                sequence: index + 1,
+                is_final: index == 4,
+            })
+            .collect();
+        let preview = track_preview(&points);
+        assert!(
+            preview.contains("5.00000, 2.00000  ±8 m · #5 · final"),
+            "{preview}"
+        );
+        assert!(preview.contains("… 2 older points"), "{preview}");
+        assert!(!preview.contains("1.00000"), "{preview}");
+        assert_eq!(track_preview(&[]), "");
+        assert_eq!(
+            track_preview(&points[4..]),
+            "5.00000, 2.00000  ±8 m · #5 · final\n"
+        );
     }
 
     #[test]

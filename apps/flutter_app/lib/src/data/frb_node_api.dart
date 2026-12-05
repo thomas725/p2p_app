@@ -16,7 +16,7 @@ import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
 import 'package:p2p_app_flutter/src/rust/location.dart'
-    show LocationRecipient, LocationTrackPoint;
+    show LocationRecipient, LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' as mobile;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' as node;
@@ -241,8 +241,9 @@ class FrbNodeApi implements NodeApi {
   );
 
   @override
-  Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite}) =>
-      bridge.acceptDirectInvite(invite: invite);
+  Future<DirectInviteAcceptResult> acceptDirectInvite({
+    required String invite,
+  }) => bridge.acceptDirectInvite(invite: invite);
 
   @override
   Future<void> sendFriendRequest({required String peerId}) =>
@@ -476,6 +477,11 @@ class FrbNodeApi implements NodeApi {
   Future<String?> locationTrackUrl({
     required List<LocationTrackPoint> points,
   }) => bridge.locationTrackUrl(points: points);
+
+  @override
+  Future<List<LocationTrackPointRow>> locationTrackPointRows({
+    required List<LocationTrackPoint> points,
+  }) => bridge.locationTrackPointRows(points: points);
 
   @override
   Future<List<LocationRecipient>> listLocationRecipients() =>

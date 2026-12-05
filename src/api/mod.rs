@@ -757,6 +757,17 @@ pub fn location_track_url(points: Vec<crate::location::LocationTrackPoint>) -> O
     crate::location::location_track_url(points)
 }
 
+/// Render the canonical display rows for a received location track.
+///
+/// Rust owns coordinate precision and the sequence/final markers, so the TUI
+/// and Flutter print identical text and no frontend formats lat/lon itself.
+#[must_use]
+pub fn location_track_point_rows(
+    points: Vec<crate::location::LocationTrackPoint>,
+) -> Vec<crate::location::LocationTrackPointRow> {
+    crate::location::location_track_point_rows(points)
+}
+
 /// List other devices bound into this install's user as location targets.
 ///
 /// # Errors

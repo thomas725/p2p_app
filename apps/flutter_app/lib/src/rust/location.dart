@@ -171,3 +171,28 @@ class LocationTrackPoint {
           sequence == other.sequence &&
           isFinal == other.isFinal;
 }
+
+/// One rendered display row for a received track point.
+///
+/// Flat, primitive-only strings so both frontends can print the same text
+/// without owning any coordinate or accuracy formatting of their own.
+class LocationTrackPointRow {
+  /// `latitude, longitude` at display precision.
+  final String coordinate;
+
+  /// Accuracy plus the sequence/final marker, e.g. `±12 m · #2 · final`.
+  final String detail;
+
+  const LocationTrackPointRow({required this.coordinate, required this.detail});
+
+  @override
+  int get hashCode => coordinate.hashCode ^ detail.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LocationTrackPointRow &&
+          runtimeType == other.runtimeType &&
+          coordinate == other.coordinate &&
+          detail == other.detail;
+}

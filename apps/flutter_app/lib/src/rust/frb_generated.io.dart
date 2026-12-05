@@ -152,6 +152,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<LocationTrackPoint> dco_decode_list_location_track_point(dynamic raw);
 
   @protected
+  List<LocationTrackPointRow> dco_decode_list_location_track_point_row(
+    dynamic raw,
+  );
+
+  @protected
   List<MobileContactDevice> dco_decode_list_mobile_contact_device(dynamic raw);
 
   @protected
@@ -215,6 +220,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LocationTrackPoint dco_decode_location_track_point(dynamic raw);
+
+  @protected
+  LocationTrackPointRow dco_decode_location_track_point_row(dynamic raw);
 
   @protected
   MobileAttachment dco_decode_mobile_attachment(dynamic raw);
@@ -511,6 +519,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<LocationTrackPointRow> sse_decode_list_location_track_point_row(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<MobileContactDevice> sse_decode_list_mobile_contact_device(
     SseDeserializer deserializer,
   );
@@ -592,6 +605,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   LocationTrackPoint sse_decode_location_track_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LocationTrackPointRow sse_decode_location_track_point_row(
     SseDeserializer deserializer,
   );
 
@@ -953,6 +971,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_location_track_point_row(
+    List<LocationTrackPointRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_mobile_contact_device(
     List<MobileContactDevice> self,
     SseSerializer serializer,
@@ -1072,6 +1096,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_location_track_point(
     LocationTrackPoint self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_location_track_point_row(
+    LocationTrackPointRow self,
     SseSerializer serializer,
   );
 

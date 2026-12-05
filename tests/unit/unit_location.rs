@@ -315,3 +315,35 @@ fn track_url_caps_waypoints_and_single_point_uses_marker() {
     assert!(route.starts_with("10.000000,0.000000"), "{route}");
     assert!(route.ends_with("59.000000,0.000000"), "{route}");
 }
+
+#[test]
+fn track_point_rows_render_coordinates_and_markers() {
+    let points = vec![
+        LocationTrackPoint {
+            latitude: 48.137,
+            longitude: 11.575,
+            accuracy: 15.0,
+            timestamp_secs: 1.0,
+            sequence: 1,
+            is_final: false,
+        },
+        LocationTrackPoint {
+            latitude: -1.234_56,
+            longitude: 2.345_67,
+            accuracy: 3.4,
+            timestamp_secs: 2.0,
+            sequence: 9,
+            is_final: true,
+        },
+    ];
+    let rows = location_track_point_rows(&points);
+    assert_eq!(rows.len(), 2);
+    assert_eq!(rows[0].coordinate, "48.13700, 11.57500");
+    assert_eq!(rows[0].detail, "±15 m · #1");
+    assert_eq!(rows[1].coordinate, "-1.23456, 2.34567");
+    assert_eq!(rows[1].detail, "±3 m · #9 · final");
+    assert_eq!(
+        location_track_point_rows(Vec::new()),
+        Vec::<LocationTrackPointRow>::new()
+    );
+}

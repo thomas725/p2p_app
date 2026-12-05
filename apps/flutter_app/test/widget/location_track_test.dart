@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
-import 'package:p2p_app_flutter/src/rust/location.dart' show LocationTrackPoint;
+import 'package:p2p_app_flutter/src/rust/location.dart'
+    show LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/screens/location_track.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart'
     show OpenRemoteUrlOverride, openRemoteUrlOverride;
@@ -61,6 +62,18 @@ void main() {
       return points;
     };
     api.locationTrackUrlOverride = (_) => 'https://maps.example/route?from=1';
+    // Deliberately not what Dart's `toStringAsFixed(5)` would produce: the
+    // screen must render the Rust-owned row text verbatim.
+    api.locationTrackPointRowsOverride = (_) => const [
+      LocationTrackPointRow(
+        coordinate: '48.137000, 11.575000',
+        detail: '±15 m · #1',
+      ),
+      LocationTrackPointRow(
+        coordinate: '48.138000, 11.576000',
+        detail: '±12 m · #2 · final',
+      ),
+    ];
     api.locationGpxOverride = (_, label) => '<gpx label="$label" />';
     openRemoteUrlOverride = (url) async {
       openedUrl = url;
@@ -93,7 +106,8 @@ void main() {
     expect(loadedPeer, 'sender-device');
     expect(find.byKey(const Key('location-track-count')), findsOneWidget);
     expect(find.text('2 points from Phone A'), findsOneWidget);
-    expect(find.textContaining('48.13700'), findsOneWidget);
+    expect(find.text('48.137000, 11.575000'), findsOneWidget);
+    expect(find.text('±12 m · #2 · final'), findsOneWidget);
   });
 
   testWidgets('opens the capped Rust map URL through the browser seam', (

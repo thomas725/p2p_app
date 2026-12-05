@@ -24,7 +24,11 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart'
-    show LocationRecipient, LocationShareInput, LocationTrackPoint;
+    show
+        LocationRecipient,
+        LocationShareInput,
+        LocationTrackPoint,
+        LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -418,7 +422,9 @@ class HttpNodeApi implements NodeApi {
     );
   }
 
-  static DirectInviteAcceptResult directInviteAcceptResultFromJson(dynamic raw) {
+  static DirectInviteAcceptResult directInviteAcceptResultFromJson(
+    dynamic raw,
+  ) {
     final m = raw as Map<String, dynamic>;
     return DirectInviteAcceptResult(
       peerId: m['peerId'] as String,
@@ -794,10 +800,11 @@ class HttpNodeApi implements NodeApi {
   );
 
   @override
-  Future<DirectInviteAcceptResult> acceptDirectInvite({required String invite}) async =>
-      HttpNodeApi.directInviteAcceptResultFromJson(
-        await _call('acceptDirectInvite', {'invite': invite}),
-      );
+  Future<DirectInviteAcceptResult> acceptDirectInvite({
+    required String invite,
+  }) async => HttpNodeApi.directInviteAcceptResultFromJson(
+    await _call('acceptDirectInvite', {'invite': invite}),
+  );
 
   @override
   Future<void> sendFriendRequest({required String peerId}) async {
@@ -1106,6 +1113,16 @@ class HttpNodeApi implements NodeApi {
             ],
           })
           as String?;
+
+  @override
+  Future<List<LocationTrackPointRow>> locationTrackPointRows({
+    required List<LocationTrackPoint> points,
+  }) async => _list(
+    await _call('locationTrackPointRows', {
+      'points': [for (final point in points) locationTrackPointToJson(point)],
+    }),
+    (raw) => locationTrackPointRowFromJson(raw as Map<String, dynamic>),
+  );
 
   @override
   Future<List<LocationRecipient>> listLocationRecipients() async => _list(

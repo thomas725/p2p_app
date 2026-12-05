@@ -650,6 +650,14 @@ Future<String> locationGpx({
 Future<String?> locationTrackUrl({required List<LocationTrackPoint> points}) =>
     RustLib.instance.api.crateApiLocationTrackUrl(points: points);
 
+/// Render the canonical display rows for a received location track.
+///
+/// Rust owns coordinate precision and the sequence/final markers, so the TUI
+/// and Flutter print identical text and no frontend formats lat/lon itself.
+Future<List<LocationTrackPointRow>> locationTrackPointRows({
+  required List<LocationTrackPoint> points,
+}) => RustLib.instance.api.crateApiLocationTrackPointRows(points: points);
+
 /// List other devices bound into this install's user as location targets.
 ///
 /// # Errors

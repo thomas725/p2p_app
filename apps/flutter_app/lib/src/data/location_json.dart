@@ -5,7 +5,7 @@
 // wire shape exactly; numbers cross as JSON numbers on both platforms.
 
 import 'package:p2p_app_flutter/src/rust/location.dart'
-    show LocationRecipient, LocationTrackPoint;
+    show LocationRecipient, LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/settings.dart' show LocationDefaults;
 
 LocationDefaults locationDefaultsFromJson(Map<String, dynamic> m) =>
@@ -45,6 +45,12 @@ Map<String, dynamic> locationTrackPointToJson(LocationTrackPoint point) => {
   'sequence': point.sequence,
   'isFinal': point.isFinal,
 };
+
+LocationTrackPointRow locationTrackPointRowFromJson(Map<String, dynamic> m) =>
+    LocationTrackPointRow(
+      coordinate: m['coordinate'] as String,
+      detail: m['detail'] as String,
+    );
 
 LocationRecipient locationRecipientFromJson(Map<String, dynamic> m) =>
     LocationRecipient(

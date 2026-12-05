@@ -10,7 +10,8 @@ import 'dart:async' show unawaited;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
-import 'package:p2p_app_flutter/src/rust/location.dart' show LocationTrackPoint;
+import 'package:p2p_app_flutter/src/rust/location.dart'
+    show LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/util/attachments.dart'
     show openRemoteUrlOverride;
 import 'package:p2p_app_flutter/src/util/location_export.dart' show saveGpxText;
@@ -37,6 +38,7 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
   final _from = TextEditingController();
   final _to = TextEditingController();
   List<LocationTrackPoint> _points = const [];
+  List<LocationTrackPointRow> _rows = const [];
   String? _url;
   String? _error;
   bool _loading = false;
@@ -69,6 +71,8 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
         fromText: _from.text.trim().isEmpty ? null : _from.text.trim(),
         toText: _to.text.trim().isEmpty ? null : _to.text.trim(),
       );
+      // Rust owns the coordinate/accuracy text; the screen only lays it out.
+      final rows = await nodeApi.locationTrackPointRows(points: points);
       String? url;
       if (points.isNotEmpty) {
         try {
@@ -81,6 +85,7 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
       if (!mounted) return;
       setState(() {
         _points = points;
+        _rows = rows;
         _url = url;
         _loading = false;
       });
@@ -216,19 +221,13 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
               const SizedBox(height: 8),
               Expanded(
                 child: ListView.builder(
-                  itemCount: _points.length,
+                  itemCount: _rows.length,
                   itemBuilder: (context, i) {
-                    final point = _points[i];
+                    final row = _rows[i];
                     return ListTile(
                       dense: true,
-                      title: Text(
-                        '${point.latitude.toStringAsFixed(5)}, '
-                        '${point.longitude.toStringAsFixed(5)}',
-                      ),
-                      subtitle: Text(
-                        '±${point.accuracy.toStringAsFixed(0)} m · '
-                        '#${point.sequence}${point.isFinal ? ' · final' : ''}',
-                      ),
+                      title: Text(row.coordinate),
+                      subtitle: Text(row.detail),
                     );
                   },
                 ),

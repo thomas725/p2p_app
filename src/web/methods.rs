@@ -22,15 +22,15 @@ use super::params::{
     FormatTimeParams, FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams,
     GroupLimitParams, IdParams, IsAtBottomParams, IsLocationMessageParams, LanOnlyParams,
     LimitParams, LoadLocationTrackParams, LocationGpxParams, LocationQueryDueParams,
-    LocationSendDueParams, LocationSessionParams, LocationTrackUrlParams, MsgIdParams, NameParams,
-    NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams,
-    PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
-    ReactionParams, ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams,
-    SaveShareManifestParams, SendCallMediaParams, SendDmParams, SendGroupParams,
-    SendLocationParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
-    SnapshotShareParams, SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
-    TypingParams, UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams,
-    parse,
+    LocationSendDueParams, LocationSessionParams, LocationTrackPointRowsParams,
+    LocationTrackUrlParams, MsgIdParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
+    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PublicDhtAddressesParams,
+    PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams, ReplyDraftParams,
+    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
+    SendDmParams, SendGroupParams, SendLocationParams, SendParams, ShareGrantParams, ShareIdParams,
+    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
+    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
+    WebReviseShareManifestForDeletionParams, parse,
 };
 
 /// Run one method. `params` is the frame's `params` payload (`Null` when
@@ -128,6 +128,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "loadLocationTrack"
         | "locationGpx"
         | "locationTrackUrl"
+        | "locationTrackPointRows"
         | "sendLocationToDevices"
         | "setLocationDefaults") => location(m, params),
         m @ ("formatTimeHhmm"
@@ -670,6 +671,10 @@ fn location(method: &str, params: Value) -> Result<Value, String> {
             let p: LocationTrackUrlParams = parse(params)?;
             ok(api::location_track_url(p.points))
         }
+        "locationTrackPointRows" => {
+            let p: LocationTrackPointRowsParams = parse(params)?;
+            ok(api::location_track_point_rows(p.points))
+        }
         "sendLocationToDevices" => {
             let p: SendLocationParams = parse(params)?;
             json(api::send_location_to_devices(
@@ -731,6 +736,7 @@ mod tests {
             "loadLocationTrack",
             "locationGpx",
             "locationTrackUrl",
+            "locationTrackPointRows",
             "sendLocationToDevices",
             "setLocationDefaults",
         ] {
@@ -754,6 +760,24 @@ mod tests {
             body.as_str().is_some_and(|b| b.starts_with("[Location]")),
             "{body}"
         );
+
+        let rows = dispatch(
+            "locationTrackPointRows",
+            json!({
+                "points": [{
+                    "latitude": 48.137, "longitude": 11.575, "accuracy": 15.0,
+                    "timestampSecs": 1.0, "sequence": 2, "isFinal": true
+                }]
+            }),
+        )
+        .expect("rows");
+        assert_eq!(
+            rows,
+            json!([{
+                "coordinate": "48.13700, 11.57500",
+                "detail": "±15 m · #2 · final"
+            }])
+        );
     }
 
     #[test]
@@ -770,6 +794,7 @@ mod tests {
             "loadLocationTrack",
             "locationGpx",
             "locationTrackUrl",
+            "locationTrackPointRows",
             "sendLocationToDevices",
             "setLocationDefaults",
         ] {

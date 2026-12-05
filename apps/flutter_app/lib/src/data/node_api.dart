@@ -33,7 +33,11 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart'
-    show LocationRecipient, LocationShareInput, LocationTrackPoint;
+    show
+        LocationRecipient,
+        LocationShareInput,
+        LocationTrackPoint,
+        LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -390,6 +394,14 @@ abstract class NodeApi {
 
   /// Build the capped directions URL for the newest points of a track.
   Future<String?> locationTrackUrl({required List<LocationTrackPoint> points});
+
+  /// Canonical display rows for a received track.
+  ///
+  /// Rust owns coordinate precision and the sequence/final markers; the screen
+  /// renders these strings instead of formatting numbers itself.
+  Future<List<LocationTrackPointRow>> locationTrackPointRows({
+    required List<LocationTrackPoint> points,
+  });
 
   /// Other devices bound into this install's user, as share destinations.
   Future<List<LocationRecipient>> listLocationRecipients();

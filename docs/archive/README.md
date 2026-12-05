@@ -161,6 +161,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-12-03_dead_dart_peer_stats_orphan.md](2026-12-03_dead_dart_peer_stats_orphan.md) | Deleted the hand-maintained Dart `PeerMessageStats` mirror now that `PeerWithStats` is the only stats surface | 2026-12-03 |
 | [2026-12-03_flutter_direct_invite_dialogs.md](2026-12-03_flutter_direct_invite_dialogs.md) | Direct-invite and dial dialogs own their controllers for the route's lifetime | 2026-12-03 |
 | [2026-12-03_direct_address_invite.md](2026-12-03_direct_address_invite.md) | Signed, time-limited direct-address invites bootstrap a dial without DHT lookup | 2026-12-03 |
+| [2026-12-05_rust_owned_track_point_rows.md](2026-12-05_rust_owned_track_point_rows.md) | Location track display rows are rendered in Rust; Flutter no longer formats coordinates/accuracy | 2026-12-05 |
 | [2026-11-27_device_location_sharing.md](2026-11-27_device_location_sharing.md) | Device-centric location sharing: Rust-owned policy, sealed DMs, GPX tracks, TUI/Flutter/web/Android | 2026-11-27 |
 | [2026-11-27_frb_web_drift_guard.md](2026-11-27_frb_web_drift_guard.md) | Generated-source guard that every FRB wire has a web arm or a documented native-only reason | 2026-11-27 |
 | [2026-11-27_canonical_sort_comparator.md](2026-11-27_canonical_sort_comparator.md) | One canonical five-column comparator shared by the TUI and both Flutter transports | 2026-11-27 |
