@@ -394,11 +394,6 @@ fn handle_peer_info_control_chord(
     }
 }
 
-/// Processes keyboard input events, returns the exit signal (true = quit).
-///
-/// Early-out handling (Esc, Ctrl+Q, the device-binding prompt, popup
-/// dismissal) happens here before the key is dispatched; the actual dispatch
-/// against the active tab lives in [`handle_key_dispatch`].
 /// Submit a peer multiaddr entered in the dial prompt (Settings tab).
 async fn handle_dial_peer_submission(
     state: &mut super::state::AppState,
@@ -442,15 +437,7 @@ async fn handle_peer_lookup_submission(
 /// This never persists a contact and never sends a friend request. A rejected
 /// invite keeps the prompt text so the user can correct it.
 fn handle_accept_direct_invite_submission(state: &mut super::state::AppState) {
-    let invite = state
-        .chat_input
-        .lines()
-        .join(
-            "
-",
-        )
-        .trim()
-        .to_string();
+    let invite = state.chat_input.lines().join("\n").trim().to_string();
     if invite.is_empty() {
         state.cancel_accept_direct_invite();
         return;
@@ -611,6 +598,11 @@ async fn handle_prompt_action(
     true
 }
 
+/// Processes keyboard input events, returns the exit signal (true = quit).
+///
+/// Early-out handling (Esc, Ctrl+Q, the device-binding prompt, popup
+/// dismissal) happens here before the key is dispatched; the actual dispatch
+/// against the active tab lives in [`handle_key_dispatch`].
 async fn process_key_event(
     key_event: crossterm::event::KeyEvent,
     state: &SharedState,
