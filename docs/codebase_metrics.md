@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |        96 |
-| Total Rust Lines      |    48,418 |
-| Total Rust Chars      | 1,859,332 |
-| Avg Lines/Rust File   |       504 |
-| Avg Chars/Rust File   |    19,368 |
+| Total Rust Files      |        97 |
+| Total Rust Lines      |    48,433 |
+| Total Rust Chars      | 1,859,928 |
+| Avg Lines/Rust File   |       499 |
+| Avg Chars/Rust File   |    19,174 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    29,677 |
 | Total Dart Chars      |   968,297 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 168 files, 79,161 lines, 2,867,385 characters
+**Grand Total:** 169 files, 79,176 lines, 2,867,981 characters
 
 ## Rust Source Files
 
@@ -38,6 +38,7 @@
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
+| src                     | event_json.rs          |     4 | 13260 |   366 |        - |       - | Source file                                        |
 | src                     | file_transfer.rs       |     5 | 20140 |   507 |        - |       - | Source file                                        |
 | src                     | files.rs               |     6 | 31264 |   813 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                 |     4 |  7423 |   222 |        - |       - | Formatting & display utilities                     |
@@ -50,7 +51,7 @@
 | src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs          |     4 | 17001 |   446 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs         |     5 | 76047 |  1929 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | mobile_node.rs         |     5 | 63383 |  1578 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | mod.rs                 |     3 | 46998 |  1312 |        - |       - | FRB API surface                                    |
 | src                     | net_diag.rs            |     4 | 22750 |   632 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
@@ -123,7 +124,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13764 |   524 |        - |       - | Source file                                        |
 
-**Total:** 96 files, 48,418 lines, 1,859,332 characters
+**Total:** 97 files, 48,433 lines, 1,859,928 characters
 
 ## Rust Test Files
 
