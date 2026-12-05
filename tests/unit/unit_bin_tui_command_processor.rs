@@ -1428,7 +1428,7 @@ async fn test_friend_request_incoming_queues_behind_active_prompts() {
 
     {
         let mut s = state.lock().await;
-        crate::tui::input_processor::decline_device_binding_prompt(&mut s);
+        crate::tui::peer_trust_actions::decline_device_binding_prompt(&mut s);
     }
 
     let s = state.lock().await;
