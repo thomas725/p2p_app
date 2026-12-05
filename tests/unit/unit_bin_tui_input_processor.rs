@@ -16,7 +16,7 @@ use crate::tui::early_out::{flip_mouse_capture_state, handle_close_dm_tab, toggl
 use crate::tui::nickname_actions::{
     handle_nickname_key, prepare_nickname_update, update_dm_transcript_labels,
 };
-use crate::tui::settings_actions::remove_selected_network_peer;
+use crate::tui::settings_actions::{handle_settings_shortcut, remove_selected_network_peer};
 use crate::tui::state::AppState;
 use crate::tui::test_helpers::KeySession;
 use crate::tui::test_helpers::app_state_with_peers;

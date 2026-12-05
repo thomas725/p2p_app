@@ -73,12 +73,14 @@ mod tui {
     pub mod contact_actions;
     pub mod early_out;
     pub mod event_source;
+    pub mod group_actions;
     pub mod input_processor;
     pub mod key_probe;
     pub mod location_export;
     pub mod main_loop;
     pub mod message_actions;
     pub mod message_handlers;
+    pub mod navigation_actions;
     pub mod nickname_actions;
     pub mod peer_lookup_actions;
     pub mod peer_trust_actions;
