@@ -534,153 +534,89 @@ class _SettingsState extends State<Settings> {
 
   @override
   Widget build(BuildContext context) {
-    final platformLabel = widget.isAndroid ? 'Android' : 'Desktop';
-    final status = _statusData;
-    final devices = _sortedDevices(widget.devices);
-
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
         Text('Settings', style: Theme.of(context).textTheme.headlineMedium),
         const SizedBox(height: 16),
-        // Nickname
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Nickname', style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        _nickname ?? 'Not set',
-                        style: const TextStyle(fontSize: 16),
-                      ),
-                    ),
-                    IconButton(
-                      onPressed: _editNickname,
-                      icon: const Icon(Icons.edit),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        // Peer ID
-        Card(
-          child: ListTile(
-            title: const Text('Peer ID'),
-            subtitle: SelectableText(status?.localPeerId ?? ''),
-          ),
-        ),
-        // Database
-        Card(
-          child: ListTile(
-            title: const Text('Database'),
-            subtitle: SelectableText(status?.databaseUrl ?? ''),
-          ),
-        ),
-        // Platform
-        Card(
-          child: ListTile(
-            leading: Icon(
-              widget.isAndroid ? Icons.phone_android : Icons.computer,
-            ),
-            title: const Text('Platform'),
-            subtitle: Text(platformLabel),
-          ),
-        ),
-        // User ID (this install's account user, resolved via Rust bindings)
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.badge),
-            title: const Text('User ID'),
-            subtitle: SelectableText(widget.userId ?? 'Not provisioned'),
-          ),
-        ),
-        if (widget.userId != null && devices.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Bound devices (${devices.length})',
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 8),
-                  for (final device in devices)
-                    InkWell(
-                      onTap: () => widget.onOpenPeerInfo(device.peerId),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 4),
-                        child: Row(
-                          children: [
-                            const Icon(Icons.devices, size: 16),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                '${device.displayName} · bound ${device.boundAt}',
-                                style: Theme.of(context).textTheme.bodyMedium,
-                              ),
-                            ),
-                            const Icon(
-                              Icons.chevron_right,
-                              size: 16,
-                              color: Colors.grey,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ],
-        const SizedBox(height: 8),
-        // Manual peer address entry (US-053)
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.add_link),
-            title: const Text('Connect to address'),
-            subtitle: const Text('Dial a peer by multiaddr'),
-            onTap: _dialPeer,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Card(
+        ..._identitySection(context),
+        ..._connectionSection(context),
+        ..._discoverySection(context),
+        ..._appearanceSection(context),
+        ..._networkPeersSection(context),
+        ..._serviceSection(context),
+        ..._statusSection(context),
+        ..._footerSection(context),
+      ],
+    );
+  }
+
+  List<Widget> _identitySection(BuildContext context) {
+    final status = _statusData;
+    final devices = _sortedDevices(widget.devices);
+    final platformLabel = widget.isAndroid ? 'Android' : 'Desktop';
+    return [
+      // Nickname
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ListTile(
-                key: const Key('direct-invite-generate'),
-                leading: const Icon(Icons.qr_code_2),
-                title: const Text('Generate direct invite'),
-                subtitle: const Text(
-                  'Signed, time-limited dial bootstrap. No contact or friend request is created.',
-                ),
-                onTap: _generateDirectInvite,
-              ),
-              const Divider(height: 1),
-              ListTile(
-                key: const Key('direct-invite-accept'),
-                leading: const Icon(Icons.input),
-                title: const Text('Accept direct invite'),
-                subtitle: const Text(
-                  'Verify and dial a pasted invite. Send a friend request after connecting.',
-                ),
-                onTap: _acceptDirectInvite,
+              Text('Nickname', style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _nickname ?? 'Not set',
+                      style: const TextStyle(fontSize: 16),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: _editNickname,
+                    icon: const Icon(Icons.edit),
+                  ),
+                ],
               ),
             ],
           ),
         ),
+      ),
+      const SizedBox(height: 8),
+      // Peer ID
+      Card(
+        child: ListTile(
+          title: const Text('Peer ID'),
+          subtitle: SelectableText(status?.localPeerId ?? ''),
+        ),
+      ),
+      // Database
+      Card(
+        child: ListTile(
+          title: const Text('Database'),
+          subtitle: SelectableText(status?.databaseUrl ?? ''),
+        ),
+      ),
+      // Platform
+      Card(
+        child: ListTile(
+          leading: Icon(
+            widget.isAndroid ? Icons.phone_android : Icons.computer,
+          ),
+          title: const Text('Platform'),
+          subtitle: Text(platformLabel),
+        ),
+      ),
+      // User ID (this install's account user, resolved via Rust bindings)
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.badge),
+          title: const Text('User ID'),
+          subtitle: SelectableText(widget.userId ?? 'Not provisioned'),
+        ),
+      ),
+      if (widget.userId != null && devices.isNotEmpty) ...[
         const SizedBox(height: 8),
         Card(
           child: Padding(
@@ -689,426 +625,533 @@ class _SettingsState extends State<Settings> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Find a peer by ID',
+                  'Bound devices (${devices.length})',
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 8),
-                TextField(
-                  key: const Key('peer-lookup-field'),
-                  controller: _peerLookupController,
-                  decoration: const InputDecoration(
-                    labelText: 'Peer ID',
-                    hintText: '12D3Koo…',
-                    helperText:
-                        'Queries the public DHT when discovery is enabled.',
+                for (final device in devices)
+                  InkWell(
+                    onTap: () => widget.onOpenPeerInfo(device.peerId),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Row(
+                        children: [
+                          const Icon(Icons.devices, size: 16),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '${device.displayName} · bound ${device.boundAt}',
+                              style: Theme.of(context).textTheme.bodyMedium,
+                            ),
+                          ),
+                          const Icon(
+                            Icons.chevron_right,
+                            size: 16,
+                            color: Colors.grey,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _connectionSection(BuildContext context) {
+    return [
+      const SizedBox(height: 8),
+      // Manual peer address entry (US-053)
+      Card(
+        child: ListTile(
+          leading: const Icon(Icons.add_link),
+          title: const Text('Connect to address'),
+          subtitle: const Text('Dial a peer by multiaddr'),
+          onTap: _dialPeer,
+        ),
+      ),
+      const SizedBox(height: 8),
+      Card(
+        child: Column(
+          children: [
+            ListTile(
+              key: const Key('direct-invite-generate'),
+              leading: const Icon(Icons.qr_code_2),
+              title: const Text('Generate direct invite'),
+              subtitle: const Text(
+                'Signed, time-limited dial bootstrap. No contact or friend request is created.',
+              ),
+              onTap: _generateDirectInvite,
+            ),
+            const Divider(height: 1),
+            ListTile(
+              key: const Key('direct-invite-accept'),
+              leading: const Icon(Icons.input),
+              title: const Text('Accept direct invite'),
+              subtitle: const Text(
+                'Verify and dial a pasted invite. Send a friend request after connecting.',
+              ),
+              onTap: _acceptDirectInvite,
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 8),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Find a peer by ID',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                key: const Key('peer-lookup-field'),
+                controller: _peerLookupController,
+                decoration: const InputDecoration(
+                  labelText: 'Peer ID',
+                  hintText: '12D3Koo…',
+                  helperText:
+                      'Queries the public DHT when discovery is enabled.',
+                ),
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: FilledButton(
+                  key: const Key('peer-lookup-button'),
+                  onPressed: _lookupPeer,
+                  child: const Text('Look up peer'),
+                ),
+              ),
+              if (widget.lastPeerLookup != null)
+                ValueListenableBuilder<String?>(
+                  valueListenable: widget.lastPeerLookup!,
+                  builder: (context, peerId, _) => Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Tooltip(
+                        message: peerId == null
+                            ? 'Look up a peer ID first'
+                            : 'Send a signed friend request to $peerId',
+                        child: OutlinedButton.icon(
+                          key: const Key('friend-request-button'),
+                          icon: const Icon(Icons.person_add_alt_1),
+                          label: const Text('Send friend request'),
+                          onPressed: peerId == null
+                              ? null
+                              : () => _sendFriendRequest(peerId),
+                        ),
+                      ),
+                    ),
                   ),
                 ),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _discoverySection(BuildContext context) {
+    return [
+      const SizedBox(height: 8),
+      // LAN-only mode (US-051): toggles DHT/relay/internet bootstrap.
+      Card(
+        child: SwitchListTile(
+          key: const Key('lan-only-toggle'),
+          title: const Text('LAN only'),
+          subtitle: const Text(
+            'Disable DHT, relays and internet bootstrap. mDNS and direct '
+            'dials still work. Applies on the next node start.',
+          ),
+          value: _lanOnly,
+          onChanged: _setLanOnly,
+        ),
+      ),
+      const SizedBox(height: 8),
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SwitchListTile(
+                key: const Key('public-dht-toggle'),
+                title: const Text('Public peer discovery'),
+                subtitle: Text(
+                  _publicDhtChoice == 'unset'
+                      ? 'Not answered yet. Joining the public IPFS DHT '
+                            'connects to third-party bootstrap nodes and '
+                            'shares your reachable addresses.'
+                      : 'Join the public IPFS DHT so friends can find this '
+                            'peer by ID. Applies on the next node start.',
+                ),
+                value: _publicDhtChoice == 'enabled',
+                onChanged: _setPublicDht,
+              ),
+              SwitchListTile(
+                key: const Key('public-dht-any-address-toggle'),
+                title: const Text('Publish any available address'),
+                subtitle: const Text(
+                  'Let Rust choose from live listen/external addresses. '
+                  'Turn off to publish only the IPs listed below.',
+                ),
+                value: _publicDhtAnyAddress,
+                onChanged: (value) =>
+                    _savePublicDhtAddresses(anyAvailable: value),
+              ),
+              if (!_publicDhtAnyAddress) ...[
+                TextField(
+                  key: const Key('public-dht-addresses-field'),
+                  controller: _publicDhtAddressController,
+                  decoration: const InputDecoration(
+                    labelText: 'Published IP addresses',
+                    hintText: '203.0.113.7, 2001:db8::1',
+                    helperText:
+                        'Comma-separated IP addresses; empty means '
+                        'any available. Applies on the next node start.',
+                  ),
+                ),
+                const SizedBox(height: 8),
+                if (_candidatePublicDhtIps().isNotEmpty)
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final ip in _candidatePublicDhtIps())
+                        ActionChip(
+                          key: Key('public-dht-address-$ip'),
+                          label: Text(ip),
+                          onPressed: () => _addPublicDhtIp(ip),
+                        ),
+                    ],
+                  ),
                 const SizedBox(height: 8),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: FilledButton(
-                    key: const Key('peer-lookup-button'),
-                    onPressed: _lookupPeer,
-                    child: const Text('Look up peer'),
+                    key: const Key('public-dht-addresses-save'),
+                    onPressed: () =>
+                        _savePublicDhtAddresses(anyAvailable: false),
+                    child: const Text('Save address selection'),
                   ),
-                ),
-                if (widget.lastPeerLookup != null)
-                  ValueListenableBuilder<String?>(
-                    valueListenable: widget.lastPeerLookup!,
-                    builder: (context, peerId, _) => Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Tooltip(
-                          message: peerId == null
-                              ? 'Look up a peer ID first'
-                              : 'Send a signed friend request to $peerId',
-                          child: OutlinedButton.icon(
-                            key: const Key('friend-request-button'),
-                            icon: const Icon(Icons.person_add_alt_1),
-                            label: const Text('Send friend request'),
-                            onPressed: peerId == null
-                                ? null
-                                : () => _sendFriendRequest(peerId),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        // LAN-only mode (US-051): toggles DHT/relay/internet bootstrap.
-        Card(
-          child: SwitchListTile(
-            key: const Key('lan-only-toggle'),
-            title: const Text('LAN only'),
-            subtitle: const Text(
-              'Disable DHT, relays and internet bootstrap. mDNS and direct '
-              'dials still work. Applies on the next node start.',
-            ),
-            value: _lanOnly,
-            onChanged: _setLanOnly,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SwitchListTile(
-                  key: const Key('public-dht-toggle'),
-                  title: const Text('Public peer discovery'),
-                  subtitle: Text(
-                    _publicDhtChoice == 'unset'
-                        ? 'Not answered yet. Joining the public IPFS DHT '
-                              'connects to third-party bootstrap nodes and '
-                              'shares your reachable addresses.'
-                        : 'Join the public IPFS DHT so friends can find this '
-                              'peer by ID. Applies on the next node start.',
-                  ),
-                  value: _publicDhtChoice == 'enabled',
-                  onChanged: _setPublicDht,
-                ),
-                SwitchListTile(
-                  key: const Key('public-dht-any-address-toggle'),
-                  title: const Text('Publish any available address'),
-                  subtitle: const Text(
-                    'Let Rust choose from live listen/external addresses. '
-                    'Turn off to publish only the IPs listed below.',
-                  ),
-                  value: _publicDhtAnyAddress,
-                  onChanged: (value) =>
-                      _savePublicDhtAddresses(anyAvailable: value),
-                ),
-                if (!_publicDhtAnyAddress) ...[
-                  TextField(
-                    key: const Key('public-dht-addresses-field'),
-                    controller: _publicDhtAddressController,
-                    decoration: const InputDecoration(
-                      labelText: 'Published IP addresses',
-                      hintText: '203.0.113.7, 2001:db8::1',
-                      helperText:
-                          'Comma-separated IP addresses; empty means '
-                          'any available. Applies on the next node start.',
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  if (_candidatePublicDhtIps().isNotEmpty)
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        for (final ip in _candidatePublicDhtIps())
-                          ActionChip(
-                            key: Key('public-dht-address-$ip'),
-                            label: Text(ip),
-                            onPressed: () => _addPublicDhtIp(ip),
-                          ),
-                      ],
-                    ),
-                  const SizedBox(height: 8),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: FilledButton(
-                      key: const Key('public-dht-addresses-save'),
-                      onPressed: () =>
-                          _savePublicDhtAddresses(anyAvailable: false),
-                      child: const Text('Save address selection'),
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        // Theme: dark/light + accent (US-025/US-026). Palette lives in Rust.
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Theme', style: Theme.of(context).textTheme.titleSmall),
-                SwitchListTile(
-                  key: const Key('theme-dark-toggle'),
-                  title: const Text('Dark theme'),
-                  value: _theme.dark,
-                  onChanged: (v) =>
-                      _applyTheme(dark: v, accentName: _theme.accentName),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Accent color',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final swatch in _theme.accents)
-                      _AccentSwatch(
-                        swatch: swatch,
-                        selected: swatch.name == _theme.accentName,
-                        onTap: () => _applyTheme(
-                          dark: _theme.dark,
-                          accentName: swatch.name,
-                        ),
-                      ),
-                  ],
                 ),
               ],
-            ),
+            ],
           ),
         ),
-        const SizedBox(height: 16),
-        // Notification channels (US-027/US-028). Policy + text are Rust-owned;
-        // these switches only persist the two delivery flags.
-        Card(
+      ),
+    ];
+  }
+
+  List<Widget> _appearanceSection(BuildContext context) {
+    return [
+      const SizedBox(height: 16),
+      // Theme: dark/light + accent (US-025/US-026). Palette lives in Rust.
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text('Theme', style: Theme.of(context).textTheme.titleSmall),
               SwitchListTile(
-                key: const Key('notification-sound-toggle'),
-                title: const Text('Notification sound'),
-                subtitle: const Text('Play a short sound for new messages.'),
-                value: _notifications.sound,
-                onChanged: (v) => _setNotifications(
-                  sound: v,
-                  desktop: _notifications.desktop,
-                ),
-              ),
-              SwitchListTile(
-                key: const Key('notification-desktop-toggle'),
-                title: const Text('System notifications'),
-                subtitle: const Text(
-                  'Show a system notification for messages in other chats. '
-                  'Needs a one-time permission on web/Android.',
-                ),
-                value: _notifications.desktop,
+                key: const Key('theme-dark-toggle'),
+                title: const Text('Dark theme'),
+                value: _theme.dark,
                 onChanged: (v) =>
-                    _setNotifications(sound: _notifications.sound, desktop: v),
+                    _applyTheme(dark: v, accentName: _theme.accentName),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Accent color',
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final swatch in _theme.accents)
+                    _AccentSwatch(
+                      swatch: swatch,
+                      selected: swatch.name == _theme.accentName,
+                      onTap: () => _applyTheme(
+                        dark: _theme.dark,
+                        accentName: swatch.name,
+                      ),
+                    ),
+                ],
               ),
             ],
           ),
         ),
-        const SizedBox(height: 16),
-        // Persisted bootstrap/relay configuration (US-050 follow-up 1)
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      'Network peers',
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      key: const Key('network-peers-add'),
-                      tooltip: 'Add a bootstrap or relay multiaddr',
-                      onPressed: _addNetworkPeer,
-                      icon: const Icon(Icons.add),
-                    ),
-                  ],
-                ),
-                const Text(
-                  'Bootstrap and relay multiaddrs. Changes apply on the next '
-                  'node start.',
-                  style: TextStyle(color: Colors.grey),
-                ),
-                const SizedBox(height: 8),
-                if (_networkPeersError != null)
-                  Text(
-                    _networkPeersError!,
-                    key: const Key('network-peers-error'),
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  )
-                else if (_networkPeers == null)
-                  const Text('Loading…', style: TextStyle(color: Colors.grey))
-                else if (_networkPeers!.isEmpty)
-                  const Text(
-                    'None configured (LAN discovery only)',
-                    key: Key('network-peers-empty'),
-                    style: TextStyle(color: Colors.grey),
-                  )
-                else
-                  for (final peer in _networkPeers!)
-                    Row(
-                      key: ValueKey('network-peer-${peer.id}'),
-                      children: [
-                        Chip(label: Text(peer.kind)),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            peer.multiaddr,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ),
-                        IconButton(
-                          key: Key('network-peer-remove-${peer.id}'),
-                          tooltip: 'Remove',
-                          onPressed: () => _removeNetworkPeer(peer),
-                          icon: const Icon(Icons.delete_outline, size: 18),
-                        ),
-                      ],
-                    ),
-              ],
+      ),
+      const SizedBox(height: 16),
+      // Notification channels (US-027/US-028). Policy + text are Rust-owned;
+      // these switches only persist the two delivery flags.
+      Card(
+        child: Column(
+          children: [
+            SwitchListTile(
+              key: const Key('notification-sound-toggle'),
+              title: const Text('Notification sound'),
+              subtitle: const Text('Play a short sound for new messages.'),
+              value: _notifications.sound,
+              onChanged: (v) =>
+                  _setNotifications(sound: v, desktop: _notifications.desktop),
             ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        // Service control
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(
-                      widget.serviceRunning ? Icons.wifi : Icons.wifi_off,
-                      color: widget.serviceRunning ? Colors.green : Colors.grey,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      widget.serviceRunning ? 'Node Running' : 'Node Stopped',
-                      style: Theme.of(context).textTheme.titleSmall,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    FilledButton(
-                      onPressed: widget.serviceRunning
-                          ? null
-                          : widget.onToggleService,
-                      child: const Text('Start'),
-                    ),
-                    const SizedBox(width: 8),
-                    OutlinedButton(
-                      onPressed: widget.serviceRunning
-                          ? widget.onToggleService
-                          : null,
-                      child: const Text('Stop'),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 16),
-        // Node & network status
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Node & Network',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 12),
-                _statusRow(
-                  Icons.link,
-                  'Connected peers',
-                  _live.connectedCount.toString(),
-                ),
-                if (_live.connectedPeerIds.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 4),
-                    child: Text('—', style: TextStyle(color: Colors.grey)),
-                  )
-                else
-                  ..._connectedPeerRows(),
-                if (_live.connectedCount == 0)
-                  _statusRow(
-                    Icons.history,
-                    'Last connection lost',
-                    _lastConnectionLabel(),
-                  ),
-                _statusRow(
-                  Icons.network_cell,
-                  'Network name',
-                  widget.networkName,
-                ),
-                _statusRow(Icons.hub, 'Network size', _networkSize),
-                const SizedBox(height: 8),
-                Text(
-                  'Listen addresses',
-                  style: Theme.of(context).textTheme.labelSmall,
-                ),
-                if (_live.listenAddresses.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 4),
-                    child: Text('—', style: TextStyle(color: Colors.grey)),
-                  )
-                else
-                  ..._live.listenAddresses.map(
-                    (a) => Padding(
-                      padding: const EdgeInsets.only(top: 4),
-                      child: SelectableText(a),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-        if (_network != null) ...[
-          const SizedBox(height: 8),
-          _networkDetailsCard(_network!),
-        ],
-        if (widget.onOpenShares != null) ...[
-          const SizedBox(height: 8),
-          Card(
-            child: ListTile(
-              key: const Key('settings-shares'),
-              leading: const Icon(Icons.folder_shared),
-              title: const Text('File shares'),
-              subtitle: Text(
-                widget.shareCount == 1
-                    ? '1 share'
-                    : '${widget.shareCount} shares',
+            SwitchListTile(
+              key: const Key('notification-desktop-toggle'),
+              title: const Text('System notifications'),
+              subtitle: const Text(
+                'Show a system notification for messages in other chats. '
+                'Needs a one-time permission on web/Android.',
               ),
-              onTap: widget.onOpenShares,
+              value: _notifications.desktop,
+              onChanged: (v) =>
+                  _setNotifications(sound: _notifications.sound, desktop: v),
             ),
+          ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _networkPeersSection(BuildContext context) {
+    return [
+      const SizedBox(height: 16),
+      // Persisted bootstrap/relay configuration (US-050 follow-up 1)
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Text(
+                    'Network peers',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    key: const Key('network-peers-add'),
+                    tooltip: 'Add a bootstrap or relay multiaddr',
+                    onPressed: _addNetworkPeer,
+                    icon: const Icon(Icons.add),
+                  ),
+                ],
+              ),
+              const Text(
+                'Bootstrap and relay multiaddrs. Changes apply on the next '
+                'node start.',
+                style: TextStyle(color: Colors.grey),
+              ),
+              const SizedBox(height: 8),
+              if (_networkPeersError != null)
+                Text(
+                  _networkPeersError!,
+                  key: const Key('network-peers-error'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                )
+              else if (_networkPeers == null)
+                const Text('Loading…', style: TextStyle(color: Colors.grey))
+              else if (_networkPeers!.isEmpty)
+                const Text(
+                  'None configured (LAN discovery only)',
+                  key: Key('network-peers-empty'),
+                  style: TextStyle(color: Colors.grey),
+                )
+              else
+                for (final peer in _networkPeers!)
+                  Row(
+                    key: ValueKey('network-peer-${peer.id}'),
+                    children: [
+                      Chip(label: Text(peer.kind)),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          peer.multiaddr,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                      IconButton(
+                        key: Key('network-peer-remove-${peer.id}'),
+                        tooltip: 'Remove',
+                        onPressed: () => _removeNetworkPeer(peer),
+                        icon: const Icon(Icons.delete_outline, size: 18),
+                      ),
+                    ],
+                  ),
+            ],
           ),
-        ],
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _serviceSection(BuildContext context) {
+    return [
+      const SizedBox(height: 16),
+      // Service control
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    widget.serviceRunning ? Icons.wifi : Icons.wifi_off,
+                    color: widget.serviceRunning ? Colors.green : Colors.grey,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    widget.serviceRunning ? 'Node Running' : 'Node Stopped',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  FilledButton(
+                    onPressed: widget.serviceRunning
+                        ? null
+                        : widget.onToggleService,
+                    child: const Text('Start'),
+                  ),
+                  const SizedBox(width: 8),
+                  OutlinedButton(
+                    onPressed: widget.serviceRunning
+                        ? widget.onToggleService
+                        : null,
+                    child: const Text('Stop'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _statusSection(BuildContext context) {
+    return [
+      const SizedBox(height: 16),
+      // Node & network status
+      Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Node & Network',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              const SizedBox(height: 12),
+              _statusRow(
+                Icons.link,
+                'Connected peers',
+                _live.connectedCount.toString(),
+              ),
+              if (_live.connectedPeerIds.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.only(top: 4),
+                  child: Text('—', style: TextStyle(color: Colors.grey)),
+                )
+              else
+                ..._connectedPeerRows(),
+              if (_live.connectedCount == 0)
+                _statusRow(
+                  Icons.history,
+                  'Last connection lost',
+                  _lastConnectionLabel(),
+                ),
+              _statusRow(
+                Icons.network_cell,
+                'Network name',
+                widget.networkName,
+              ),
+              _statusRow(Icons.hub, 'Network size', _networkSize),
+              const SizedBox(height: 8),
+              Text(
+                'Listen addresses',
+                style: Theme.of(context).textTheme.labelSmall,
+              ),
+              if (_live.listenAddresses.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.only(top: 4),
+                  child: Text('—', style: TextStyle(color: Colors.grey)),
+                )
+              else
+                ..._live.listenAddresses.map(
+                  (a) => Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: SelectableText(a),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+      if (_network != null) ...[
+        const SizedBox(height: 8),
+        _networkDetailsCard(_network!),
+      ],
+    ];
+  }
+
+  List<Widget> _footerSection(BuildContext context) {
+    return [
+      if (widget.onOpenShares != null) ...[
         const SizedBox(height: 8),
         Card(
           child: ListTile(
-            key: const Key('settings-help'),
-            leading: const Icon(Icons.help_outline),
-            title: const Text('Help / controls'),
-            subtitle: const Text('Gestures, buttons, and keyboard notes'),
-            onTap: _showHelp,
+            key: const Key('settings-shares'),
+            leading: const Icon(Icons.folder_shared),
+            title: const Text('File shares'),
+            subtitle: Text(
+              widget.shareCount == 1
+                  ? '1 share'
+                  : '${widget.shareCount} shares',
+            ),
+            onTap: widget.onOpenShares,
           ),
         ),
-        if (widget.isAndroid) ...[
-          const SizedBox(height: 8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.share),
-              title: const Text('Share App'),
-              subtitle: const Text('Send this APK to another device'),
-              onTap: widget.onShareApk,
-            ),
-          ),
-        ],
       ],
-    );
+      const SizedBox(height: 8),
+      Card(
+        child: ListTile(
+          key: const Key('settings-help'),
+          leading: const Icon(Icons.help_outline),
+          title: const Text('Help / controls'),
+          subtitle: const Text('Gestures, buttons, and keyboard notes'),
+          onTap: _showHelp,
+        ),
+      ),
+      if (widget.isAndroid) ...[
+        const SizedBox(height: 8),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.share),
+            title: const Text('Share App'),
+            subtitle: const Text('Send this APK to another device'),
+            onTap: widget.onShareApk,
+          ),
+        ),
+      ],
+    ];
   }
 
   Widget _networkDetailsCard(NetworkDetails net) {
