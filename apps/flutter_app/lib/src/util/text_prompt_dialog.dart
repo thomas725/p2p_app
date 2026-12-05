@@ -20,6 +20,7 @@ class OwnedTextPromptDialog extends StatefulWidget {
     this.maxLines = 1,
     this.minLines,
     this.allowEmptySubmit = false,
+    this.errorText,
   });
 
   final String title;
@@ -37,6 +38,10 @@ class OwnedTextPromptDialog extends StatefulWidget {
   /// Callers that do this own the empty-input feedback (e.g. a SnackBar).
   final bool allowEmptySubmit;
 
+  /// Error to show under the field when the dialog is re-opened after a
+  /// rejected submission. Editing the text clears it.
+  final String? errorText;
+
   @override
   State<OwnedTextPromptDialog> createState() => _OwnedTextPromptDialogState();
 }
@@ -45,11 +50,23 @@ class _OwnedTextPromptDialogState extends State<OwnedTextPromptDialog> {
   late final TextEditingController _controller = TextEditingController(
     text: widget.initialText,
   );
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _error = widget.errorText;
+  }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _clearError(String _) {
+    if (_error == null) return;
+    setState(() => _error = null);
   }
 
   void _submit() {
@@ -76,10 +93,12 @@ class _OwnedTextPromptDialogState extends State<OwnedTextPromptDialog> {
             autofocus: true,
             maxLines: widget.maxLines,
             minLines: widget.minLines,
+            onChanged: _clearError,
             onSubmitted: (_) => _submit(),
             decoration: InputDecoration(
               labelText: widget.labelText,
               hintText: widget.hintText,
+              errorText: _error,
               border: const OutlineInputBorder(),
             ),
           ),

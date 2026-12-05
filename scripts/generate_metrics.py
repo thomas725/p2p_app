@@ -290,7 +290,9 @@ def normalize_path_for_display(filepath: str) -> Tuple[str, str]:
     elif parts[:2] == ('src', 'web'):
         return ('src/web', path.name)
     elif parts[:1] == ('src',):
-        return ('src', path.name)
+        # Keep nested module folders visible (e.g. src/shares, src/mobile_node)
+        # so two files that share a basename cannot collapse into one row.
+        return (str(path.parent), path.name)
     else:
         return (str(path.parent), path.name)
 

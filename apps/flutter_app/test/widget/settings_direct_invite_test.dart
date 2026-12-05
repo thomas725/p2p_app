@@ -158,5 +158,11 @@ void main() {
 
     expect(find.textContaining('Invite not accepted'), findsOneWidget);
     expect(find.textContaining('expired invite'), findsOneWidget);
+    // The editor stays open with the rejected text, mirroring the TUI prompt,
+    // so the user can correct a paste instead of losing it.
+    final field = tester.widget<TextField>(
+      find.byKey(const Key('direct-invite-input')),
+    );
+    expect(field.controller?.text, '{"signed":"expired"}');
   });
 }

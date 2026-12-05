@@ -1379,29 +1379,38 @@ class _SettingsState extends State<Settings> {
       );
 
   Future<void> _acceptDirectInvite() async {
-    final invite = await showDialog<String>(
-      context: context,
-      builder: (_) => const OwnedTextPromptDialog(
-        title: 'Accept direct invite',
-        hintText: 'Paste the signed invite JSON',
-        actionLabel: 'Accept',
-        fieldKey: Key('direct-invite-input'),
-        confirmKey: Key('direct-invite-accept-confirm'),
-        maxLines: 6,
-      ),
-    );
-    if (invite == null || invite.isEmpty) return;
-    try {
-      final result = await nodeApi.acceptDirectInvite(invite: invite);
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(result.notice)));
-    } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Invite not accepted: $e')));
+    // Rust verifies before dialing, so a rejected invite has no side effects.
+    // Keep the text on screen and retry from the same editor (the TUI prompt
+    // does the same), instead of closing the dialog and dropping the paste.
+    var prefill = '';
+    String? error;
+    while (true) {
+      final invite = await showDialog<String>(
+        context: context,
+        builder: (_) => OwnedTextPromptDialog(
+          title: 'Accept direct invite',
+          hintText: 'Paste the signed invite JSON',
+          actionLabel: 'Accept',
+          fieldKey: Key('direct-invite-input'),
+          confirmKey: Key('direct-invite-accept-confirm'),
+          maxLines: 6,
+          initialText: prefill,
+          errorText: error,
+        ),
+      );
+      if (!mounted || invite == null || invite.isEmpty) return;
+      try {
+        final result = await nodeApi.acceptDirectInvite(invite: invite);
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(result.notice)));
+        return;
+      } catch (e) {
+        if (!mounted) return;
+        prefill = invite;
+        error = 'Invite not accepted: $e';
+      }
     }
   }
 
