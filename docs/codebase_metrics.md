@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |        99 |
-| Total Rust Lines      |    48,476 |
-| Total Rust Chars      | 1,862,038 |
-| Avg Lines/Rust File   |       489 |
-| Avg Chars/Rust File   |    18,808 |
+| Total Rust Files      |       100 |
+| Total Rust Lines      |    48,508 |
+| Total Rust Chars      | 1,863,190 |
+| Avg Lines/Rust File   |       485 |
+| Avg Chars/Rust File   |    18,631 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    29,677 |
 | Total Dart Chars      |   968,297 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 171 files, 79,219 lines, 2,870,091 characters
+**Grand Total:** 172 files, 79,251 lines, 2,871,243 characters
 
 ## Rust Source Files
 
@@ -36,6 +36,7 @@
 | src                     | contacts.rs            |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db.rs                  |     5 | 27253 |   686 |        - |       - | Database connection & identity mgmt                |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
+| src                     | dm.rs                  |     5 | 16419 |   393 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
 | src                     | event_json.rs          |     4 | 13260 |   366 |        - |       - | Source file                                        |
@@ -70,7 +71,7 @@
 | src                     | shares_json.rs         |     4 |  6475 |   195 |        - |       - | Source file                                        |
 | src                     | signaling.rs           |     6 | 13421 |   354 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
-| src                     | swarm_handler.rs       |     6 | 88886 |  2299 |        - |       - | Network event translation                          |
+| src                     | swarm_handler.rs       |     6 | 73619 |  1938 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs         |     5 | 16596 |   509 |        - |       - | TUI helper functions & utilities                   |
 | src                     | tui_render_state.rs    |     4 | 32261 |   831 |        - |       - | TUI render state & tab content                     |
@@ -126,7 +127,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13764 |   524 |        - |       - | Source file                                        |
 
-**Total:** 99 files, 48,476 lines, 1,862,038 characters
+**Total:** 100 files, 48,508 lines, 1,863,190 characters
 
 ## Rust Test Files
 
@@ -202,7 +203,7 @@
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
 | unit   | unit_shares.rs                     |  1974 | 71656 |     6 | shares module tests                   |
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
-| unit   | unit_swarm_handler.rs              |   577 | 19189 |     4 | Unit tests for swarm_handler module   |
+| unit   | unit_swarm_handler.rs              |   579 | 19255 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_tui_helpers.rs                |   437 | 14146 |     5 | Unit tests for TUI helpers            |
 | unit   | unit_tui_render_state.rs           |   416 | 13159 |     2 | Unit tests for TUI render state       |
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
@@ -210,7 +211,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
 
-**Total:** 77 test files, 43,756 lines, 1,495,287 characters
+**Total:** 77 test files, 43,758 lines, 1,495,353 characters
 
 ## Dart Source Files
 
