@@ -1120,109 +1120,113 @@ class MessageBubble extends StatelessWidget {
               if ((message.reactions.isNotEmpty || onReact != null) &&
                   !selectionMode &&
                   message.msgId != null)
-                Padding(
-                  key: const Key('reaction-chips'),
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Wrap(
-                    spacing: 4,
-                    runSpacing: 2,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      for (final reaction in message.reactions)
-                        _ReactionChip(
-                          reaction: reaction,
-                          foreground: fg,
-                          onTap: onReact == null
-                              ? null
-                              : () => onReact!(reaction.emoji),
-                        ),
-                      if (onReact != null)
-                        InkWell(
-                          key: const Key('add-reaction'),
-                          onTap: () => _pickReaction(context, onReact!),
-                          borderRadius: BorderRadius.circular(10),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: fg.withAlpha(18),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: fg.withAlpha(70)),
-                            ),
-                            child: Icon(
-                              Icons.add_reaction_outlined,
-                              size: 14,
-                              color: fg.withAlpha(160),
-                              semanticLabel: 'Add reaction',
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Lock marker for a DM that arrived sealed end to end
-                    // (US-042). It is in the metadata row so the body stays
-                    // identical to the TUI's `[e2e] `-prefixed line.
-                    if (message.encrypted) ...[
-                      Icon(
-                        Icons.lock,
-                        size: 12,
-                        color: cs.primary,
-                        semanticLabel: 'End-to-end encrypted',
-                      ),
-                      const SizedBox(width: 6),
-                    ],
-                    // Local-edit marker (US-005). The TUI appends the same
-                    // canonical text to the transcript line.
-                    if (message.edited) ...[
-                      const Text(
-                        '(edited)',
-                        key: Key('edited-marker'),
-                        style: TextStyle(fontSize: 11),
-                      ),
-                      const SizedBox(width: 6),
-                    ],
-                    // Round-trip latency of a live incoming message, printed
-                    // before the time just as the TUI prefixes it onto the line.
-                    if (message.latency != null) ...[
-                      Text(
-                        message.latency!,
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: fg.withAlpha(130),
-                        ),
-                      ),
-                      const SizedBox(width: 6),
-                    ],
-                    _MessageTime(
-                      sentAt: message.sentAt,
-                      createdAt: message.createdAt,
-                      color: fg.withAlpha(130),
-                    ),
-                    // Delivery tick: a recipient acknowledged this outgoing
-                    // message (mirrors the TUI's confirmed prefix).
-                    if (isOwn && message.confirmed) ...[
-                      const SizedBox(width: 4),
-                      Icon(
-                        Icons.done_all,
-                        size: 12,
-                        color: fg.withAlpha(150),
-                        semanticLabel: 'Delivered',
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+                _reactionStrip(context, fg),
+              _metaRow(cs, fg),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _reactionStrip(BuildContext context, Color fg) {
+    final react = onReact;
+    return Padding(
+      key: const Key('reaction-chips'),
+      padding: const EdgeInsets.only(top: 4),
+      child: Wrap(
+        spacing: 4,
+        runSpacing: 2,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final reaction in message.reactions)
+            _ReactionChip(
+              reaction: reaction,
+              foreground: fg,
+              onTap: react == null ? null : () => react(reaction.emoji),
+            ),
+          if (react != null) _addReactionButton(context, fg),
+        ],
+      ),
+    );
+  }
+
+  Widget _addReactionButton(BuildContext context, Color fg) {
+    return InkWell(
+      key: const Key('add-reaction'),
+      onTap: () => _pickReaction(context, onReact!),
+      borderRadius: BorderRadius.circular(10),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        decoration: BoxDecoration(
+          color: fg.withAlpha(18),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: fg.withAlpha(70)),
+        ),
+        child: Icon(
+          Icons.add_reaction_outlined,
+          size: 14,
+          color: fg.withAlpha(160),
+          semanticLabel: 'Add reaction',
+        ),
+      ),
+    );
+  }
+
+  Widget _metaRow(ColorScheme cs, Color fg) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 2),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Lock marker for a DM that arrived sealed end to end (US-042). It
+          // is in the metadata row so the body stays identical to the TUI's
+          // `[e2e] `-prefixed line.
+          if (message.encrypted) ...[
+            Icon(
+              Icons.lock,
+              size: 12,
+              color: cs.primary,
+              semanticLabel: 'End-to-end encrypted',
+            ),
+            const SizedBox(width: 6),
+          ],
+          // Local-edit marker (US-005). The TUI appends the same canonical text
+          // to the transcript line.
+          if (message.edited) ...[
+            const Text(
+              '(edited)',
+              key: Key('edited-marker'),
+              style: TextStyle(fontSize: 11),
+            ),
+            const SizedBox(width: 6),
+          ],
+          // Round-trip latency of a live incoming message, printed before the
+          // time just as the TUI prefixes it onto the line.
+          if (message.latency != null) ...[
+            Text(
+              message.latency!,
+              style: TextStyle(fontSize: 11, color: fg.withAlpha(130)),
+            ),
+            const SizedBox(width: 6),
+          ],
+          _MessageTime(
+            sentAt: message.sentAt,
+            createdAt: message.createdAt,
+            color: fg.withAlpha(130),
+          ),
+          // Delivery tick: a recipient acknowledged this outgoing message
+          // (mirrors the TUI's confirmed prefix).
+          if (isOwn && message.confirmed) ...[
+            const SizedBox(width: 4),
+            Icon(
+              Icons.done_all,
+              size: 12,
+              color: fg.withAlpha(150),
+              semanticLabel: 'Delivered',
+            ),
+          ],
+        ],
       ),
     );
   }
