@@ -1,8 +1,8 @@
 use super::event_source::InputEvent;
 use super::main_loop::RenderEvent;
 use super::message_actions::{
-    arm_delete_prompt, arm_edit_prompt, confirm_delete_message, confirm_edit_message,
-    confirm_reaction, handle_quick_reaction_key, open_target_attachment, open_target_location,
+    arm_delete_prompt, arm_edit_prompt, confirm_edit_message, confirm_reaction,
+    handle_quick_reaction_key, open_target_attachment, open_target_location,
 };
 use super::nickname_actions::{
     arm_contact_nickname_edit, confirm_contact_nickname_edit, handle_nickname_key,
@@ -13,13 +13,11 @@ use super::peer_lookup_actions::{
     handle_peer_info_control_chord, handle_peer_lookup_submission, handle_peer_sort_key,
     open_peer_info_for_active_tab,
 };
-use super::peer_trust_actions::{
-    accept_device_binding_prompt, decline_device_binding_prompt, friend_request_last_lookup,
-    respond_friend_request_prompt,
-};
+use super::peer_trust_actions::friend_request_last_lookup;
+use super::prompt_actions::handle_current_prompt;
 use super::share_actions::{
-    confirm_add_share_files, confirm_create_share, confirm_share_binding, confirm_share_delete,
-    confirm_share_grant, handle_shares_tab_keys, handle_shares_tab_shortcut,
+    confirm_add_share_files, confirm_create_share, confirm_share_binding, confirm_share_grant,
+    handle_shares_tab_keys, handle_shares_tab_shortcut,
 };
 use super::state::SharedState;
 use p2p_app::{SwarmCommand, p2plog_debug};
@@ -152,36 +150,6 @@ fn handle_groups_key(c: char, s: &mut super::state::AppState) {
     }
 }
 
-/// Leaves a group after the user confirms: delete the local rows (messages +
-/// membership + the group itself) and unsubscribe from its gossipsub topic,
-/// close the group's chat tab, and refresh the list. Local-only by design —
-/// public groups have no server-side membership to notify, so other members
-/// keep their copy of the history (mirrors Flutter's "Leave group").
-async fn confirm_group_leave(state: &SharedState, swarm_cmd_tx: &mpsc::Sender<SwarmCommand>) {
-    let prompt = {
-        let mut s = state.lock().await;
-        s.group_leave_prompt.take()
-    };
-    let Some(prompt) = prompt else {
-        return;
-    };
-    match p2p_app::groups::delete_group(&prompt.group_id) {
-        Ok(()) => {
-            let _ = swarm_cmd_tx
-                .send(SwarmCommand::UnsubscribeGroup {
-                    group_id: prompt.group_id.clone(),
-                })
-                .await;
-            state.lock().await.apply_group_leave(&prompt.group_id);
-            p2plog_debug(format!(
-                "Left group: {} ({})",
-                prompt.display_name, prompt.group_id
-            ));
-        }
-        Err(e) => p2plog_debug(format!("Failed to leave group: {e}")),
-    }
-}
-
 /// Handles Ctrl+W (close DM or Peer Info tab).
 ///
 /// Cleanup lives on `AppState` so the mouse close button cannot skip it.
@@ -196,7 +164,8 @@ fn handle_close_dm_tab(
 /// Contacts search / return to broadcast chat.
 ///
 /// Device-binding, friend-request, group-leave and delete prompts own Esc
-/// upstream in `prompt_key_action`, so they must not be cancelled again here.
+/// upstream in [`super::prompt_actions`], so they must not be cancelled again
+/// here.
 async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender<RenderEvent>) {
     let mut s = state.lock().await;
     if dismiss_popup(&mut s) {
@@ -331,151 +300,6 @@ fn parse_file_command(input: &str) -> Option<String> {
         .map(str::to_owned)
 }
 
-/// Which single-slot prompt (if any) owns the current key.
-#[derive(Clone, Copy)]
-enum PromptAction {
-    AcceptDeviceBinding,
-    DeclineDeviceBinding,
-    AcceptFriendRequest,
-    DeclineFriendRequest,
-    ConfirmGroupLeave,
-    CancelGroupLeave,
-    ConfirmDelete,
-    CancelDelete,
-    ConfirmShareDelete,
-    CancelShareDelete,
-    ConfirmShareSymlinkOverride,
-    CancelShareSymlinkOverride,
-    NoPrompt,
-}
-
-/// Resolve prompt precedence once: device binding > friend request > group
-/// leave > message deletion > share deletion.
-/// Every prompt owns its keys (including Esc), so nothing below sees them.
-const fn prompt_key_action(
-    state: &super::state::AppState,
-    key_event: &crossterm::event::KeyEvent,
-) -> PromptAction {
-    use crossterm::event::KeyCode;
-
-    let is_confirm = matches!(key_event.code, KeyCode::Char('y' | 'Y') | KeyCode::Enter);
-    if state.device_binding_prompt.is_some() {
-        return if matches!(key_event.code, KeyCode::Char('a' | 'A')) {
-            PromptAction::AcceptDeviceBinding
-        } else {
-            PromptAction::DeclineDeviceBinding
-        };
-    }
-    if state.friend_request_prompt.is_some() {
-        return if matches!(key_event.code, KeyCode::Char('a' | 'A')) {
-            PromptAction::AcceptFriendRequest
-        } else {
-            PromptAction::DeclineFriendRequest
-        };
-    }
-    if state.group_leave_prompt.is_some() {
-        return if is_confirm {
-            PromptAction::ConfirmGroupLeave
-        } else {
-            PromptAction::CancelGroupLeave
-        };
-    }
-    if state.delete_message_prompt.is_some() {
-        return if is_confirm {
-            PromptAction::ConfirmDelete
-        } else {
-            PromptAction::CancelDelete
-        };
-    }
-    if state.share_delete_prompt.is_some() {
-        return if is_confirm {
-            PromptAction::ConfirmShareDelete
-        } else {
-            PromptAction::CancelShareDelete
-        };
-    }
-    if state.share_symlink_override_prompt.is_some() {
-        return if is_confirm {
-            PromptAction::ConfirmShareSymlinkOverride
-        } else {
-            PromptAction::CancelShareSymlinkOverride
-        };
-    }
-    PromptAction::NoPrompt
-}
-
-/// Give an armed single-slot prompt the current key, returning whether it was
-/// consumed. Keeping the whole prompt match here leaves `process_key_event`
-/// below the strict line limit without weakening its precedence documentation.
-async fn handle_prompt_action(
-    action: PromptAction,
-    state: &SharedState,
-    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
-    render_tx: &mpsc::Sender<RenderEvent>,
-) -> bool {
-    match action {
-        PromptAction::AcceptDeviceBinding => {
-            accept_device_binding_prompt(state, swarm_cmd_tx).await;
-        }
-        PromptAction::DeclineDeviceBinding => {
-            let mut s = state.lock().await;
-            decline_device_binding_prompt(&mut s);
-        }
-        PromptAction::AcceptFriendRequest => {
-            respond_friend_request_prompt(state, swarm_cmd_tx, true).await;
-        }
-        PromptAction::DeclineFriendRequest => {
-            respond_friend_request_prompt(state, swarm_cmd_tx, false).await;
-        }
-        PromptAction::ConfirmGroupLeave => {
-            confirm_group_leave(state, swarm_cmd_tx).await;
-        }
-        PromptAction::CancelGroupLeave => {
-            let mut s = state.lock().await;
-            if s.cancel_group_leave() {
-                p2plog_debug("Cancelled group leave".to_string());
-            }
-        }
-        PromptAction::ConfirmDelete => {
-            confirm_delete_message(state).await;
-        }
-        PromptAction::CancelDelete => {
-            let mut s = state.lock().await;
-            if s.cancel_delete_message() {
-                p2plog_debug("Cancelled message deletion".to_string());
-            }
-        }
-        PromptAction::ConfirmShareDelete => {
-            confirm_share_delete(state).await;
-        }
-        PromptAction::CancelShareDelete => {
-            let mut s = state.lock().await;
-            if s.cancel_share_delete() {
-                p2plog_debug("Cancelled share deletion".to_string());
-            }
-        }
-        PromptAction::ConfirmShareSymlinkOverride => {
-            let mut s = state.lock().await;
-            if let Some(prompt) = s.share_symlink_override_prompt.take() {
-                super::share_actions::confirm_add_share_files_with_override(
-                    &mut s,
-                    &prompt.share_id,
-                    &prompt.source,
-                );
-            }
-        }
-        PromptAction::CancelShareSymlinkOverride => {
-            let mut s = state.lock().await;
-            if s.cancel_share_symlink_override() {
-                p2plog_debug("Cancelled share symlink override".to_string());
-            }
-        }
-        PromptAction::NoPrompt => return false,
-    }
-    let _ = render_tx.send(RenderEvent).await;
-    true
-}
-
 /// Processes keyboard input events, returns the exit signal (true = quit).
 ///
 /// Early-out handling (Esc, Ctrl+Q, the device-binding prompt, popup
@@ -498,11 +322,7 @@ async fn process_key_event(
 
     // Prompt precedence: device-binding > friend request > group leave >
     // message deletion > share deletion > symlink override > live call overlay > popup/Esc.
-    let prompt_action = {
-        let s = state.lock().await;
-        prompt_key_action(&s, &key_event)
-    };
-    if handle_prompt_action(prompt_action, state, swarm_cmd_tx, render_tx).await {
+    if handle_current_prompt(state, &key_event, swarm_cmd_tx, render_tx).await {
         return false;
     }
 
