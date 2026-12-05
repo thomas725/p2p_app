@@ -12,6 +12,7 @@
 
 use super::*;
 use crate::tui::contact_actions::toggle_peer_block;
+use crate::tui::early_out::{flip_mouse_capture_state, handle_close_dm_tab, toggle_mouse_capture};
 use crate::tui::nickname_actions::{
     handle_nickname_key, prepare_nickname_update, update_dm_transcript_labels,
 };

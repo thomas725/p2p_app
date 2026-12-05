@@ -71,6 +71,7 @@ mod tui {
     pub mod click_handlers;
     mod command_processor;
     pub mod contact_actions;
+    pub mod early_out;
     pub mod event_source;
     pub mod input_processor;
     pub mod key_probe;
