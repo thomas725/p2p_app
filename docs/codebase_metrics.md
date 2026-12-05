@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |        98 |
-| Total Rust Lines      |    48,452 |
-| Total Rust Chars      | 1,860,882 |
-| Avg Lines/Rust File   |       494 |
-| Avg Chars/Rust File   |    18,988 |
+| Total Rust Files      |        99 |
+| Total Rust Lines      |    48,476 |
+| Total Rust Chars      | 1,862,038 |
+| Avg Lines/Rust File   |       489 |
+| Avg Chars/Rust File   |    18,808 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    29,677 |
 | Total Dart Chars      |   968,297 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 170 files, 79,195 lines, 2,868,935 characters
+**Grand Total:** 171 files, 79,219 lines, 2,870,091 characters
 
 ## Rust Source Files
 
@@ -47,6 +47,7 @@
 | src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 32740 |   859 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs                 |     1 |  7682 |   208 |        - |       - | Module declarations & re-exports                   |
+| src                     | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
 | src                     | location.rs            |     5 | 29704 |   804 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
@@ -64,7 +65,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 14515 |   376 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     7 | 70909 |  1865 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     6 | 56322 |  1513 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares.rs              |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  6475 |   195 |        - |       - | Source file                                        |
 | src                     | signaling.rs           |     6 | 13421 |   354 |        - |       - | Source file                                        |
@@ -125,7 +126,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13764 |   524 |        - |       - | Source file                                        |
 
-**Total:** 98 files, 48,452 lines, 1,860,882 characters
+**Total:** 99 files, 48,476 lines, 1,862,038 characters
 
 ## Rust Test Files
 
