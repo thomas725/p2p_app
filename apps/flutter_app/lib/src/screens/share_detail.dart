@@ -404,90 +404,96 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
                 widget.onNavigate!(i);
               },
             ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(_error!, textAlign: TextAlign.center),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: _reload,
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          : ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _section('Overview', [
-                  _row('Share ID', _share.shareId),
-                  _row('Kind', _share.kind),
-                  _row('Owner', _share.ownerUserId),
-                  _row('Revision', '${_share.revision.toInt()}'),
-                  _row('Public write', _share.publicWrite ? 'yes' : 'no'),
-                  _row(
-                    'Local root',
-                    _share.localRoot ?? 'Not bound on this device',
-                  ),
-                  if (_notice != null)
-                    KeyedSubtree(
-                      key: const Key('share-detail-last-event'),
-                      child: _row('Last event', _notice!),
-                    ),
-                ]),
-                if (widget.onBindShare != null ||
-                    widget.onSnapshotShare != null ||
-                    widget.onAddFiles != null)
-                  _localFilesSection(),
-                if (_canEditVisibility) _visibilitySection(),
-                if (_share.kind == 'private') _grantsSection(),
-                if (widget.onRequestManifest != null &&
-                    widget.onReadvertise != null)
-                  ShareNetworkSection(
-                    share: _share,
-                    peerIds: widget.peerIds,
-                    onRequestManifest: widget.onRequestManifest!,
-                    onReadvertise: widget.onReadvertise!,
-                    onCompleted: _reload,
-                  ),
-                if (widget.onReviseManifest != null && widget.onPublish != null)
-                  SharePublishSection(
-                    share: _share,
-                    manifest: _manifest,
-                    peerIds: widget.peerIds,
-                    onReviseManifest: widget.onReviseManifest!,
-                    onPublish: widget.onPublish!,
-                    onCompleted: _reload,
-                  ),
-                _section(
-                  'Manifest files',
-                  _manifest == null
-                      ? const [Text('No manifest received yet.')]
-                      : _manifest!.entries.isEmpty
-                      ? const [Text('The manifest is empty.')]
-                      : _manifest!.entries
-                            .map(
-                              (entry) => ListTile(
-                                leading: const Icon(Icons.insert_drive_file),
-                                title: Text(entry.path),
-                                subtitle: Text(
-                                  '${entry.sizeLabel} · '
-                                  '${_shortId(entry.fileId)}',
-                                ),
-                              ),
-                            )
-                            .toList(),
-                ),
-              ],
-            ),
+      body: _body(),
     );
+  }
+
+  Widget _body() {
+    if (_loading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    if (_error != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(_error!, textAlign: TextAlign.center),
+              const SizedBox(height: 12),
+              FilledButton(onPressed: _reload, child: const Text('Retry')),
+            ],
+          ),
+        ),
+      );
+    }
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        _overviewSection(),
+        if (widget.onBindShare != null ||
+            widget.onSnapshotShare != null ||
+            widget.onAddFiles != null)
+          _localFilesSection(),
+        if (_canEditVisibility) _visibilitySection(),
+        if (_share.kind == 'private') _grantsSection(),
+        if (widget.onRequestManifest != null && widget.onReadvertise != null)
+          ShareNetworkSection(
+            share: _share,
+            peerIds: widget.peerIds,
+            onRequestManifest: widget.onRequestManifest!,
+            onReadvertise: widget.onReadvertise!,
+            onCompleted: _reload,
+          ),
+        if (widget.onReviseManifest != null && widget.onPublish != null)
+          SharePublishSection(
+            share: _share,
+            manifest: _manifest,
+            peerIds: widget.peerIds,
+            onReviseManifest: widget.onReviseManifest!,
+            onPublish: widget.onPublish!,
+            onCompleted: _reload,
+          ),
+        _manifestSection(),
+      ],
+    );
+  }
+
+  Widget _overviewSection() {
+    return _section('Overview', [
+      _row('Share ID', _share.shareId),
+      _row('Kind', _share.kind),
+      _row('Owner', _share.ownerUserId),
+      _row('Revision', '${_share.revision.toInt()}'),
+      _row('Public write', _share.publicWrite ? 'yes' : 'no'),
+      _row('Local root', _share.localRoot ?? 'Not bound on this device'),
+      if (_notice != null)
+        KeyedSubtree(
+          key: const Key('share-detail-last-event'),
+          child: _row('Last event', _notice!),
+        ),
+    ]);
+  }
+
+  Widget _manifestSection() {
+    final manifest = _manifest;
+    final children = <Widget>[];
+    if (manifest == null) {
+      children.add(const Text('No manifest received yet.'));
+    } else if (manifest.entries.isEmpty) {
+      children.add(const Text('The manifest is empty.'));
+    } else {
+      for (final entry in manifest.entries) {
+        children.add(
+          ListTile(
+            leading: const Icon(Icons.insert_drive_file),
+            title: Text(entry.path),
+            subtitle: Text('${entry.sizeLabel} · ${_shortId(entry.fileId)}'),
+          ),
+        );
+      }
+    }
+    return _section('Manifest files', children);
   }
 
   /// Native-only file controls. The pickers are injected so the widget never
