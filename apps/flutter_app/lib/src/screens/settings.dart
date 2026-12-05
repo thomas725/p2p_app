@@ -428,27 +428,44 @@ class _SettingsState extends State<Settings> {
   }
 
   Future<void> _addNetworkPeer() async {
-    final result = await showDialog<_NewNetworkPeer>(
-      context: context,
-      builder: (_) => const _NetworkPeerDialog(),
-    );
-    if (result == null || !mounted) {
-      return;
-    }
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await nodeApi.addNetworkPeer(
-        kind: result.kind,
-        multiaddr: result.multiaddr,
-      );
-      await _refreshNetworkPeers();
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('Network peer saved — applies on the next node start'),
+    // Rust validates the multiaddr; a rejected row has no side effect. Reopen
+    // the same editor with the text and error instead of dropping an invalid
+    // paste, matching the TUI's keep-open rule.
+    var kind = 'bootstrap';
+    var prefill = '';
+    String? error;
+    while (true) {
+      final result = await showDialog<_NewNetworkPeer>(
+        context: context,
+        builder: (_) => _NetworkPeerDialog(
+          initialKind: kind,
+          initialAddress: prefill,
+          errorText: error,
         ),
       );
-    } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(_errorText(e))));
+      if (!mounted || result == null) {
+        return;
+      }
+      try {
+        await nodeApi.addNetworkPeer(
+          kind: result.kind,
+          multiaddr: result.multiaddr,
+        );
+        await _refreshNetworkPeers();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Network peer saved — applies on the next node start',
+            ),
+          ),
+        );
+        return;
+      } catch (e) {
+        kind = result.kind;
+        prefill = result.multiaddr;
+        error = _errorText(e);
+      }
     }
   }
 
@@ -1686,20 +1703,42 @@ class _NewNetworkPeer {
 /// path, so the dialog only checks that the field is non-empty; a validation
 /// error comes back to the Settings page as a SnackBar.
 class _NetworkPeerDialog extends StatefulWidget {
-  const _NetworkPeerDialog();
+  const _NetworkPeerDialog({
+    this.initialKind = 'bootstrap',
+    this.initialAddress = '',
+    this.errorText,
+  });
+
+  final String initialKind;
+  final String initialAddress;
+  final String? errorText;
 
   @override
   State<_NetworkPeerDialog> createState() => _NetworkPeerDialogState();
 }
 
 class _NetworkPeerDialogState extends State<_NetworkPeerDialog> {
-  String _kind = 'bootstrap';
-  final TextEditingController _addr = TextEditingController();
+  late String _kind = widget.initialKind;
+  late final TextEditingController _addr = TextEditingController(
+    text: widget.initialAddress,
+  );
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _error = widget.errorText;
+  }
 
   @override
   void dispose() {
     _addr.dispose();
     super.dispose();
+  }
+
+  void _clearError(String _) {
+    if (_error == null) return;
+    setState(() => _error = null);
   }
 
   @override
@@ -1726,8 +1765,10 @@ class _NetworkPeerDialogState extends State<_NetworkPeerDialog> {
             key: const Key('network-peer-multiaddr'),
             controller: _addr,
             autofocus: true,
+            onChanged: _clearError,
             decoration: InputDecoration(
               labelText: 'Multiaddr',
+              errorText: _error,
               hintText: _kind == 'relay'
                   ? '/ip4/…/tcp/4001/p2p/<peer-id>'
                   : '/ip4/…/tcp/4001',

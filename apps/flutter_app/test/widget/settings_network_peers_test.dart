@@ -126,5 +126,10 @@ void main() {
       find.text('relay address needs a /p2p/<peer-id> suffix'),
       findsOneWidget,
     );
+    // The editor stays open with the rejected address so it can be corrected.
+    final field = tester.widget<TextField>(
+      find.byKey(const Key('network-peer-multiaddr')),
+    );
+    expect(field.controller?.text, '/ip4/1.2.3.4/tcp/4001');
   });
 }
