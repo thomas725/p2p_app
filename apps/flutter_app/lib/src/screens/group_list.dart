@@ -82,82 +82,86 @@ class _GroupListState extends State<GroupList> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          color: cs.primaryContainer,
-          child: Row(
-            children: [
-              const Icon(Icons.groups, size: 20),
-              const SizedBox(width: 8),
-              Text(
-                'Groups (${widget.groups.length})',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
-              ),
-              const Spacer(),
-              IconButton(
-                icon: const Icon(Icons.add),
-                tooltip: 'Create or join a group',
-                onPressed: _openCreateDialog,
-              ),
-            ],
-          ),
-        ),
+        _header(context),
         Expanded(
           child: widget.groups.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.groups_outlined,
-                        size: 48,
-                        color: Colors.grey[400],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'No groups yet. Create or join one!',
-                        style: TextStyle(color: Colors.grey[500]),
-                      ),
-                    ],
-                  ),
-                )
+              ? _emptyState()
               : ListView.separated(
                   itemCount: widget.groups.length,
                   separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, i) {
-                    final g = widget.groups[i];
-                    final members = g.memberCount.toInt();
-                    return ListTile(
-                      leading: const CircleAvatar(child: Icon(Icons.groups)),
-                      title: Text(g.displayName),
-                      subtitle: Text(
-                        members == 1 ? '1 member' : '$members members',
-                      ),
-                      trailing: widget.onDeleteGroup == null
-                          ? const Icon(Icons.chevron_right)
-                          : PopupMenuButton<String>(
-                              tooltip: 'Group actions',
-                              onSelected: (value) {
-                                if (value == 'leave') _confirmLeave(g);
-                              },
-                              itemBuilder: (_) => const [
-                                PopupMenuItem(
-                                  value: 'leave',
-                                  child: Text('Leave group…'),
-                                ),
-                              ],
-                            ),
-                      onTap: () => widget.onOpenGroup(g),
-                    );
-                  },
+                  itemBuilder: (context, i) => _groupRow(widget.groups[i]),
                 ),
         ),
+      ],
+    );
+  }
+
+  Widget _header(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      color: cs.primaryContainer,
+      child: Row(
+        children: [
+          const Icon(Icons.groups, size: 20),
+          const SizedBox(width: 8),
+          Text(
+            'Groups (${widget.groups.length})',
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
+          ),
+          const Spacer(),
+          IconButton(
+            icon: const Icon(Icons.add),
+            tooltip: 'Create or join a group',
+            onPressed: _openCreateDialog,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _emptyState() {
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.groups_outlined, size: 48, color: Colors.grey[400]),
+          const SizedBox(height: 8),
+          Text(
+            'No groups yet. Create or join one!',
+            style: TextStyle(color: Colors.grey[500]),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _groupRow(MobileGroup group) {
+    final members = group.memberCount.toInt();
+    return ListTile(
+      leading: const CircleAvatar(child: Icon(Icons.groups)),
+      title: Text(group.displayName),
+      subtitle: Text(members == 1 ? '1 member' : '$members members'),
+      trailing: widget.onDeleteGroup == null
+          ? const Icon(Icons.chevron_right)
+          : _groupMenu(group),
+      onTap: () => widget.onOpenGroup(group),
+    );
+  }
+
+  Widget _groupMenu(MobileGroup group) {
+    return PopupMenuButton<String>(
+      tooltip: 'Group actions',
+      onSelected: (value) {
+        if (value == 'leave') _confirmLeave(group);
+      },
+      itemBuilder: (_) => const [
+        PopupMenuItem(value: 'leave', child: Text('Leave group…')),
       ],
     );
   }
