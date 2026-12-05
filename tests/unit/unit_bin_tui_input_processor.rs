@@ -11,6 +11,7 @@
 #![allow(clippy::used_underscore_binding, clippy::significant_drop_tightening)]
 
 use super::*;
+use crate::tui::contact_actions::toggle_peer_block;
 use crate::tui::nickname_actions::{
     handle_nickname_key, prepare_nickname_update, update_dm_transcript_labels,
 };

@@ -70,6 +70,7 @@ mod tui {
     pub mod call_audio;
     pub mod click_handlers;
     mod command_processor;
+    pub mod contact_actions;
     pub mod event_source;
     pub mod input_processor;
     pub mod key_probe;
