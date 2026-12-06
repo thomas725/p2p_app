@@ -193,9 +193,20 @@ pub(super) fn toggle_peer_block(
             if now_blocked {
                 // Close the live connection too: the boundary refuses new
                 // ones, but the existing one predates the block.
-                let _ = swarm_cmd_tx.try_send(SwarmCommand::DisconnectPeer {
-                    peer_id: peer_id.clone(),
-                });
+                if swarm_cmd_tx
+                    .try_send(SwarmCommand::DisconnectPeer {
+                        peer_id: peer_id.clone(),
+                    })
+                    .is_err()
+                {
+                    s.popup = Some(format!(
+                        "Blocked {peer_id}, but failed to queue disconnect (node not running)"
+                    ));
+                    p2plog_debug(format!(
+                        "Blocked peer {peer_id} but failed to queue disconnect"
+                    ));
+                    return;
+                }
             }
             let action = if now_blocked { "Blocked" } else { "Unblocked" };
             s.popup = Some(format!("{action} {peer_id}"));
