@@ -1,6 +1,32 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
+
+ChatMessage _msg({
+  required String? peerId,
+  required bool sent,
+  String? senderNickname,
+}) {
+  return ChatMessage(
+    id: 1,
+    content: 'hi',
+    peerId: peerId,
+    origin: ChatMessageOrigin(isBroadcast: false, sent: sent),
+    targetPeer: null,
+    msgId: 'm1',
+    replyTo: null,
+    sentAt: null,
+    createdAt: 'now',
+    senderNickname: senderNickname,
+    attachment: null,
+    encrypted: false,
+    confirmed: false,
+    edited: false,
+    latency: null,
+    reactions: const [],
+  );
+}
 
 void main() {
   group('quotedHeader', () {
@@ -24,6 +50,35 @@ void main() {
       final header = quotedHeader(reply);
       expect(header, startsWith('↳ ${'x' * 80}…: ${'x' * 80}…'));
       expect(header.contains('\n'), isFalse);
+    });
+  });
+
+  group('messageSenderLabel', () {
+    test('prefers sender nickname', () {
+      expect(
+        messageSenderLabel(
+          _msg(peerId: 'peer-12345678', sent: false, senderNickname: 'Alice'),
+        ),
+        'Alice',
+      );
+    });
+
+    test('falls back to short peer id tail for unknown peer', () {
+      expect(
+        messageSenderLabel(
+          _msg(peerId: '1234567890abcdef', sent: false, senderNickname: null),
+        ),
+        '90abcdef',
+      );
+    });
+
+    test('falls back to Me for own message without nickname', () {
+      expect(
+        messageSenderLabel(
+          _msg(peerId: null, sent: true, senderNickname: null),
+        ),
+        'Me',
+      );
     });
   });
 }
