@@ -987,27 +987,39 @@ class _SettingsState extends State<Settings> {
                 style: TextStyle(color: Colors.grey),
               ),
               const SizedBox(height: 8),
-              if (_networkPeersError != null)
-                Text(
-                  _networkPeersError!,
-                  key: const Key('network-peers-error'),
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                )
-              else if (_networkPeers == null)
-                const Text('Loading…', style: TextStyle(color: Colors.grey))
-              else if (_networkPeers!.isEmpty)
-                const Text(
-                  'None configured (LAN discovery only)',
-                  key: Key('network-peers-empty'),
-                  style: TextStyle(color: Colors.grey),
-                )
-              else
-                for (final peer in _networkPeers!) _networkPeerRow(peer),
+              ..._networkPeersContent(context),
             ],
           ),
         ),
       ),
     ];
+  }
+
+  List<Widget> _networkPeersContent(BuildContext context) {
+    final error = _networkPeersError;
+    if (error != null) {
+      return [
+        Text(
+          error,
+          key: const Key('network-peers-error'),
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+      ];
+    }
+    final peers = _networkPeers;
+    if (peers == null) {
+      return const [Text('Loading…', style: TextStyle(color: Colors.grey))];
+    }
+    if (peers.isEmpty) {
+      return const [
+        Text(
+          'None configured (LAN discovery only)',
+          key: Key('network-peers-empty'),
+          style: TextStyle(color: Colors.grey),
+        ),
+      ];
+    }
+    return [for (final peer in peers) _networkPeerRow(peer)];
   }
 
   List<Widget> _serviceSection(BuildContext context) {
