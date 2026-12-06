@@ -764,32 +764,7 @@ class _DmChatScreenState extends State<DmChatScreen>
       ),
       body: Column(
         children: [
-          if (_locationError != null)
-            Container(
-              width: double.infinity,
-              color: Theme.of(context).colorScheme.errorContainer,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      _locationError!,
-                      key: const Key('location-session-error'),
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onErrorContainer,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: () => setState(() => _locationError = null),
-                    icon: const Icon(Icons.close, size: 16),
-                    tooltip: 'Dismiss',
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ],
-              ),
-            ),
+          if (_locationError != null) _locationErrorBanner(),
           if (_broadcasts.isNotEmpty)
             Expanded(flex: 1, child: _buildBroadcastPane()),
           MessageChatBody(
@@ -828,6 +803,32 @@ class _DmChatScreenState extends State<DmChatScreen>
             replyTo: _replyTo,
             onCancelReply: _cancelReply,
             sending: _sending,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _locationErrorBanner() {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      color: cs.errorContainer,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              _locationError!,
+              key: const Key('location-session-error'),
+              style: TextStyle(color: cs.onErrorContainer, fontSize: 12),
+            ),
+          ),
+          IconButton(
+            onPressed: () => setState(() => _locationError = null),
+            icon: const Icon(Icons.close, size: 16),
+            tooltip: 'Dismiss',
+            visualDensity: VisualDensity.compact,
           ),
         ],
       ),
