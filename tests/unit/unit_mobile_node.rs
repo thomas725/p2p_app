@@ -1206,3 +1206,55 @@ fn test_load_dm_messages_marks_confirmed_receipts() {
         .expect("dm present");
     assert!(dm.confirmed, "acknowledged DM shows a tick");
 }
+
+#[test]
+#[serial(db)]
+fn test_save_outgoing_dm_errors_when_node_not_running() {
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("tempdir");
+    let db_path = dir.path().join("dm_queue_fail.sqlite");
+    crate::reset_db_url();
+    crate::db::set_db_url(&db_path.to_string_lossy());
+    crate::init_database().expect("init db");
+
+    let err = save_outgoing_dm("peer-z".to_string(), "hello".to_string(), None, None)
+        .expect_err("should fail when node is not running");
+    assert!(err.contains("Failed to queue DM"), "{err}");
+    assert!(err.contains("not sent"), "{err}");
+
+    let msgs = load_dm_messages("peer-z".into(), 100).expect("load dm");
+    assert_eq!(
+        msgs.len(),
+        1,
+        "message was saved locally before queue attempt"
+    );
+    assert!(!msgs[0].origin.sent, "unsent row must not be marked sent");
+}
+
+#[test]
+#[serial(db)]
+fn test_save_outgoing_broadcast_errors_when_node_not_running() {
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("tempdir");
+    let db_path = dir.path().join("broadcast_queue_fail.sqlite");
+    crate::reset_db_url();
+    crate::db::set_db_url(&db_path.to_string_lossy());
+    crate::init_database().expect("init db");
+
+    let err = save_outgoing_broadcast("hello".to_string(), None, None)
+        .expect_err("should fail when node is not running");
+    assert!(err.contains("Failed to queue broadcast"), "{err}");
+    assert!(err.contains("not sent"), "{err}");
+
+    let msgs = load_broadcast_messages(100).expect("load broadcast");
+    assert_eq!(
+        msgs.len(),
+        1,
+        "message was saved locally before queue attempt"
+    );
+    assert!(!msgs[0].origin.sent, "unsent row must not be marked sent");
+}
