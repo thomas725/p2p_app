@@ -810,44 +810,49 @@ class _SettingsState extends State<Settings> {
                 onChanged: (value) =>
                     _savePublicDhtAddresses(anyAvailable: value),
               ),
-              if (!_publicDhtAnyAddress) ...[
-                TextField(
-                  key: const Key('public-dht-addresses-field'),
-                  controller: _publicDhtAddressController,
-                  decoration: const InputDecoration(
-                    labelText: 'Published IP addresses',
-                    hintText: '203.0.113.7, 2001:db8::1',
-                    helperText:
-                        'Comma-separated IP addresses; empty means '
-                        'any available. Applies on the next node start.',
-                  ),
-                ),
-                const SizedBox(height: 8),
-                if (_candidatePublicDhtIps().isNotEmpty)
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final ip in _candidatePublicDhtIps())
-                        ActionChip(
-                          key: Key('public-dht-address-$ip'),
-                          label: Text(ip),
-                          onPressed: () => _addPublicDhtIp(ip),
-                        ),
-                    ],
-                  ),
-                const SizedBox(height: 8),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: FilledButton(
-                    key: const Key('public-dht-addresses-save'),
-                    onPressed: () =>
-                        _savePublicDhtAddresses(anyAvailable: false),
-                    child: const Text('Save address selection'),
-                  ),
-                ),
-              ],
+              if (!_publicDhtAnyAddress) ..._publicDhtAddressFields(),
             ],
           ),
+        ),
+      ),
+    ];
+  }
+
+  List<Widget> _publicDhtAddressFields() {
+    final candidates = _candidatePublicDhtIps();
+    return [
+      TextField(
+        key: const Key('public-dht-addresses-field'),
+        controller: _publicDhtAddressController,
+        decoration: const InputDecoration(
+          labelText: 'Published IP addresses',
+          hintText: '203.0.113.7, 2001:db8::1',
+          helperText:
+              'Comma-separated IP addresses; empty means '
+              'any available. Applies on the next node start.',
+        ),
+      ),
+      if (candidates.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final ip in candidates)
+              ActionChip(
+                key: Key('public-dht-address-$ip'),
+                label: Text(ip),
+                onPressed: () => _addPublicDhtIp(ip),
+              ),
+          ],
+        ),
+      ],
+      const SizedBox(height: 8),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: FilledButton(
+          key: const Key('public-dht-addresses-save'),
+          onPressed: () => _savePublicDhtAddresses(anyAvailable: false),
+          child: const Text('Save address selection'),
         ),
       ),
     ];
