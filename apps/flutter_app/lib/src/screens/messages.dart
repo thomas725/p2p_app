@@ -1068,21 +1068,7 @@ class MessageBubble extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (!isOwn)
-                GestureDetector(
-                  onTap: onOpenPeerInfo,
-                  child: Padding(
-                    padding: const EdgeInsets.only(bottom: 2),
-                    child: Text(
-                      senderName,
-                      style: _senderNameStyle(
-                        cs,
-                        fg,
-                        clickable: onOpenPeerInfo != null,
-                      ),
-                    ),
-                  ),
-                ),
+              if (!isOwn) _senderHeader(senderName, cs, fg, onOpenPeerInfo),
               if (message.replyTo != null) _replyHeader(message.replyTo!, fg),
               if (message.content.isNotEmpty)
                 Text(
@@ -1155,6 +1141,24 @@ class MessageBubble extends StatelessWidget {
           size: 14,
           color: fg.withAlpha(160),
           semanticLabel: 'Add reaction',
+        ),
+      ),
+    );
+  }
+
+  Widget _senderHeader(
+    String senderName,
+    ColorScheme cs,
+    Color fg,
+    VoidCallback? onOpen,
+  ) {
+    return GestureDetector(
+      onTap: onOpen,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 2),
+        child: Text(
+          senderName,
+          style: _senderNameStyle(cs, fg, clickable: onOpen != null),
         ),
       ),
     );
