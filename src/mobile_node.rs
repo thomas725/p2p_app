@@ -351,8 +351,11 @@ async fn forward_swarm_events(
     broadcast_tx: tokio::sync::broadcast::Sender<SwarmEvent>,
 ) {
     while let Some(ev) = rx.recv().await {
-        if let Some(greeting) = process_event_for_mobile(&ev) {
-            let _ = cmd_tx.send(greeting).await;
+        if let Some(greeting) = process_event_for_mobile(&ev)
+            && cmd_tx.send(greeting).await.is_err()
+        {
+            p2plog_debug("Failed to queue nickname greeting (node stopping)".to_string());
+            break;
         }
         let _ = broadcast_tx.send(ev);
     }
@@ -561,9 +564,13 @@ pub fn lookup_peer(peer_id: String) -> Result<(), String> {
 /// `try_send` keeps this callable from the sync FRB surface.
 #[flutter_rust_bridge::frb(ignore)]
 pub fn disconnect_peer(peer_id: &str) {
-    let _ = try_send_cmd(SwarmCommand::DisconnectPeer {
+    if !try_send_cmd(SwarmCommand::DisconnectPeer {
         peer_id: peer_id.to_string(),
-    });
+    }) {
+        p2plog_debug(format!(
+            "Failed to queue DisconnectPeer for {peer_id} (node not running)"
+        ));
+    }
 }
 
 /// Load broadcast messages (newest-first from DB, reversed to chronological).
@@ -644,6 +651,11 @@ pub(crate) fn save_outgoing_broadcast_attached(
     // showing a false "sent" checkmark.
     if queued {
         let _ = mark_message_sent(chat.id);
+    } else {
+        return Err(
+            "Failed to queue broadcast (node not running); message was saved locally but not sent"
+                .to_string(),
+        );
     }
 
     // Attribute this broadcast to every peer that was online to receive it.
@@ -707,6 +719,11 @@ pub(crate) fn save_outgoing_dm_attached(
     let chat = message_to_chat(msg);
     if queued {
         let _ = mark_message_sent(chat.id);
+    } else {
+        return Err(
+            "Failed to queue DM (node not running); message was saved locally but not sent"
+                .to_string(),
+        );
     }
     Ok(chat)
 }

@@ -222,7 +222,7 @@ pub fn save_outgoing_group_attached(
     };
     let msg = crate::groups::save_outgoing_group_message(&group_id, &content, meta)
         .map_err(|e| e.to_string())?;
-    let _ = blocking_send_cmd(crate::types::SwarmCommand::PublishGroup {
+    let queued = blocking_send_cmd(crate::types::SwarmCommand::PublishGroup {
         group_id,
         content,
         nickname,
@@ -230,5 +230,11 @@ pub fn save_outgoing_group_attached(
         attachment,
         reply_to,
     });
+    if !queued {
+        return Err(
+            "Failed to queue group message (node not running); message was saved locally but not sent"
+                .to_string(),
+        );
+    }
     Ok(group_message_to_mobile(msg))
 }
