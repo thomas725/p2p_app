@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       475 |
 | Avg Chars/Rust File   |    18,223 |
 | Total Dart Files      |        67 |
-| Total Dart Lines      |    30,191 |
-| Total Dart Chars      |   973,406 |
+| Total Dart Lines      |    30,210 |
+| Total Dart Chars      |   973,323 |
 | Avg Lines/Dart File   |       450 |
-| Avg Chars/Dart File   |    14,528 |
+| Avg Chars/Dart File   |    14,527 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 175 files, 80,206 lines, 2,890,153 characters
+**Grand Total:** 175 files, 80,225 lines, 2,890,070 characters
 
 ## Rust Source Files
 
@@ -202,7 +202,7 @@
 | unit   | unit_peer_lookup.rs                |    85 |  2710 |     5 | Test file                             |
 | unit   | unit_peers.rs                      |   113 |  3428 |     3 | Unit tests for peers module           |
 | unit   | unit_relay.rs                      |    51 |  1450 |     2 | Test file                             |
-| unit   | unit_reply.rs                      |   230 |  8182 |     3 | Test file                             |
+| unit   | unit_reply.rs                      |   230 |  8222 |     3 | Test file                             |
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
 | unit   | unit_shares.rs                     |  1974 | 71656 |     6 | shares module tests                   |
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
@@ -214,7 +214,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
 
-**Total:** 77 test files, 44,354 lines, 1,517,145 characters
+**Total:** 77 test files, 44,354 lines, 1,517,185 characters
 
 ## Dart Source Files
 
@@ -247,8 +247,8 @@
 | lib/src/rust | theme.dart                       |     5 |  1851 |    68 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                 |     9 | 16568 |   513 |        - |       - | Call overlay screen              |
 | lib          | contact_list.dart                |    10 | 19677 |   602 |        - |       - | Contacts roster screen           |
-| lib          | dm_chat.dart                     |     8 | 30299 |   847 |        - |       - | Direct-message chat screen       |
-| lib          | group_chat.dart                  |     8 | 15686 |   448 |        - |       - | Group chat screen                |
+| lib          | dm_chat.dart                     |     7 | 30190 |   848 |        - |       - | Direct-message chat screen       |
+| lib          | group_chat.dart                  |     8 | 15709 |   453 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |     9 |  7448 |   247 |        - |       - | Group list screen                |
 | lib          | home.dart                        |    10 | 67595 |  1887 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    10 | 13598 |   422 |        - |       - | Dart source file                 |
@@ -256,8 +256,8 @@
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
 | lib          | messages.dart                    |    13 | 49468 |  1500 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
-| lib          | peer_info.dart                   |    11 | 20944 |   611 |        - |       - | Peer Info screen                 |
-| lib          | settings.dart                    |    13 | 62964 |  1893 |        - |       - | Settings screen                  |
+| lib          | peer_info.dart                   |    11 | 20884 |   612 |        - |       - | Peer Info screen                 |
+| lib          | settings.dart                    |    13 | 63027 |  1905 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 30635 |   950 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    15 |  8544 |   242 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    12 | 10967 |   327 |        - |       - | Dart source file                 |
@@ -288,7 +288,7 @@
 | lib          | ui_utils.dart                    |     2 |  1482 |    32 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 30,191 lines, 973,406 characters
+**Total:** 67 files, 30,210 lines, 973,323 characters
 
 ## Dart Test Files
 
