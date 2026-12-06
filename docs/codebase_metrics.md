@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       103 |
-| Total Rust Lines      |    48,865 |
-| Total Rust Chars      | 1,874,928 |
-| Avg Lines/Rust File   |       474 |
-| Avg Chars/Rust File   |    18,203 |
+| Total Rust Lines      |    48,926 |
+| Total Rust Chars      | 1,876,216 |
+| Avg Lines/Rust File   |       475 |
+| Avg Chars/Rust File   |    18,215 |
 | Total Dart Files      |        67 |
-| Total Dart Lines      |    30,173 |
-| Total Dart Chars      |   973,585 |
+| Total Dart Lines      |    30,191 |
+| Total Dart Chars      |   973,406 |
 | Avg Lines/Dart File   |       450 |
-| Avg Chars/Dart File   |    14,531 |
+| Avg Chars/Dart File   |    14,528 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 175 files, 80,104 lines, 2,888,269 characters
+**Grand Total:** 175 files, 80,183 lines, 2,889,378 characters
 
 ## Rust Source Files
 
@@ -75,12 +75,12 @@
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5137 |   145 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14236 |   397 |        - |       - | Main TUI application entry point                   |
-| src/bin/tui             | call_actions.rs        |     6 |  7359 |   183 |        - |       - | Source file                                        |
+| src/bin/tui             | call_actions.rs        |     4 |  8221 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs      |     7 | 26895 |   641 |        - |       - | Click handlers & index mapping                     |
 | src/bin/tui             | command_events.rs      |     5 | 21366 |   542 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2957 |    82 |        - |       - | Event routing & state updates                      |
-| src/bin/tui             | contact_actions.rs     |     6 |  7833 |   209 |        - |       - | Source file                                        |
+| src/bin/tui             | contact_actions.rs     |     6 |  8259 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | contacts.rs            |     8 | 12382 |   296 |        - |       - | Canonical contacts-roster model                    |
 | src/bin/tui             | early_out.rs           |     3 |  6226 |   155 |        - |       - | Source file                                        |
 | src/bin/tui             | event_appliers.rs      |     3 | 14881 |   427 |        - |       - | Source file                                        |
@@ -130,7 +130,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13932 |   530 |        - |       - | Source file                                        |
 
-**Total:** 103 files, 48,865 lines, 1,874,928 characters
+**Total:** 103 files, 48,926 lines, 1,876,216 characters
 
 ## Rust Test Files
 
@@ -166,7 +166,7 @@
 | unit   | unit_bin_tui_click_handlers.rs     |  1083 | 39860 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2351 | 80442 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
-| unit   | unit_bin_tui_input_processor.rs    |  8463 | 302054 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    |  8495 | 303253 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   600 | 19637 |     5 | Unit tests for TUI message handlers   |
@@ -214,7 +214,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
 
-**Total:** 77 test files, 44,229 lines, 1,512,470 characters
+**Total:** 77 test files, 44,261 lines, 1,513,669 characters
 
 ## Dart Source Files
 
@@ -247,17 +247,17 @@
 | lib/src/rust | theme.dart                       |     5 |  1851 |    68 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                 |     9 | 16568 |   513 |        - |       - | Call overlay screen              |
 | lib          | contact_list.dart                |    10 | 19677 |   602 |        - |       - | Contacts roster screen           |
-| lib          | dm_chat.dart                     |     8 | 30300 |   843 |        - |       - | Direct-message chat screen       |
+| lib          | dm_chat.dart                     |     8 | 30299 |   847 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 15686 |   448 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |     9 |  7448 |   247 |        - |       - | Group list screen                |
 | lib          | home.dart                        |    10 | 67595 |  1887 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    10 | 13598 |   422 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7784 |   241 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    14 | 49420 |  1492 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    13 | 49468 |  1500 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |    11 | 20944 |   611 |        - |       - | Peer Info screen                 |
-| lib          | settings.dart                    |    14 | 63190 |  1887 |        - |       - | Settings screen                  |
+| lib          | settings.dart                    |    13 | 62964 |  1893 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 30635 |   950 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    15 |  8544 |   242 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    12 | 10967 |   327 |        - |       - | Dart source file                 |
@@ -288,7 +288,7 @@
 | lib          | ui_utils.dart                    |     2 |  1482 |    32 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 30,173 lines, 973,585 characters
+**Total:** 67 files, 30,191 lines, 973,406 characters
 
 ## Dart Test Files
 
@@ -306,7 +306,7 @@
 | unit    | notifications_test.dart          |   120 |  4374 |     3 | Dart test file                        |
 | unit    | reply_test.dart                  |    67 |  2304 |     4 | Dart test file                        |
 | unit    | ui_utils_test.dart               |    40 |  1442 |     4 | Dart test file                        |
-| util    | reply_test.dart                  |    29 |   999 |     4 | Dart test file                        |
+| util    | reply_test.dart                  |    84 |  2266 |     5 | Dart test file                        |
 | widget  | attachment_chip_test.dart        |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | call_screen_test.dart            |   737 | 22466 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart           |   938 | 30854 |     7 | Contacts roster widget tests          |
@@ -333,7 +333,7 @@
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 38 test files, 14,636 lines, 458,989 characters
+**Total:** 38 test files, 14,691 lines, 460,256 characters
 
 ## Kotlin Source Files
 
