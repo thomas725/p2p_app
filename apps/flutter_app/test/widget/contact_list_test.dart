@@ -730,6 +730,11 @@ void main() {
         find.text('Invalid nickname: Exception: bad nickname'),
         findsOneWidget,
       );
+      // The rejected text stays in the field for correction.
+      final field = tester.widget<TextField>(
+        find.byKey(const Key('contact-nickname-field')),
+      );
+      expect(field.controller?.text, 'Bob');
     },
   );
 

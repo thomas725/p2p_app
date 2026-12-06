@@ -181,8 +181,11 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
 
+    // The error is inline (dialog stays open) so the user can correct it.
     expect(find.text('Invalid nickname: Exception: bad!'), findsOneWidget);
     expect(find.text('Set local nickname'), findsOneWidget);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller?.text, 'bad!');
     // Nothing was applied to the page title.
     expect(find.text('Alice'), findsWidgets);
   });

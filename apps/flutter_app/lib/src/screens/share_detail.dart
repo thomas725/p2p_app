@@ -836,6 +836,11 @@ class _AddGrantDialogState extends State<_AddGrantDialog> {
     super.dispose();
   }
 
+  void _clearError(String _) {
+    if (_error == null) return;
+    setState(() => _error = null);
+  }
+
   Future<void> _submit() async {
     final userId = _controller.text.trim();
     if (userId.isEmpty || _submitting) return;
@@ -867,6 +872,7 @@ class _AddGrantDialogState extends State<_AddGrantDialog> {
             key: const Key('share-grant-user-id'),
             controller: _controller,
             autofocus: true,
+            onChanged: _clearError,
             decoration: const InputDecoration(
               labelText: 'Verified user ID',
               hintText: 'user-…',

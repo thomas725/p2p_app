@@ -245,6 +245,11 @@ class _CreateShareDialogState extends State<_CreateShareDialog> {
     super.dispose();
   }
 
+  void _clearError(String _) {
+    if (_error == null) return;
+    setState(() => _error = null);
+  }
+
   Future<void> _submit() async {
     final name = _controller.text.trim();
     if (name.isEmpty || _submitting) return;
@@ -276,6 +281,7 @@ class _CreateShareDialogState extends State<_CreateShareDialog> {
             key: const Key('share-create-name'),
             controller: _controller,
             autofocus: true,
+            onChanged: _clearError,
             decoration: const InputDecoration(
               labelText: 'Share name',
               hintText: 'Holiday photos',

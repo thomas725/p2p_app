@@ -539,11 +539,17 @@ class _NicknameDialogState extends State<_NicknameDialog> {
     text: widget.initial,
   );
   bool _submitting = false;
+  String? _error;
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+  }
+
+  void _clearError(String _) {
+    if (_error == null) return;
+    setState(() => _error = null);
   }
 
   Future<void> _submit() async {
@@ -552,16 +558,19 @@ class _NicknameDialogState extends State<_NicknameDialog> {
       Navigator.of(context).pop();
       return;
     }
-    setState(() => _submitting = true);
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
     try {
       final refreshed = await widget.onSave(name);
       if (mounted) Navigator.of(context).pop((name, refreshed));
     } catch (e) {
       if (!mounted) return;
-      setState(() => _submitting = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Invalid nickname: $e')));
+      setState(() {
+        _submitting = false;
+        _error = 'Invalid nickname: $e';
+      });
     }
   }
 
@@ -572,9 +581,11 @@ class _NicknameDialogState extends State<_NicknameDialog> {
       content: TextField(
         controller: _controller,
         autofocus: true,
-        decoration: const InputDecoration(
+        onChanged: _clearError,
+        decoration: InputDecoration(
           labelText: 'Nickname',
           hintText: 'letters, digits and dashes',
+          errorText: _error,
         ),
         onSubmitted: (_) => _submitting ? null : _submit(),
         enabled: !_submitting,

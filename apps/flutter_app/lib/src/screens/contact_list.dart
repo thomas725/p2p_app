@@ -484,7 +484,7 @@ class ContactListState extends State<ContactList> {
 ///
 /// Validation and display-name resolution stay in Rust: this dialog only
 /// collects trimmed text (empty means clear), calls [onSave], and surfaces a
-/// rejection in a SnackBar without closing the dialog.
+/// rejection inline without closing the dialog so the text can be corrected.
 class _ContactNicknameDialog extends StatefulWidget {
   const _ContactNicknameDialog({required this.onSave});
 
@@ -499,6 +499,7 @@ class _ContactNicknameDialog extends StatefulWidget {
 class _ContactNicknameDialogState extends State<_ContactNicknameDialog> {
   final TextEditingController _controller = TextEditingController();
   bool _submitting = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -506,18 +507,26 @@ class _ContactNicknameDialogState extends State<_ContactNicknameDialog> {
     super.dispose();
   }
 
+  void _clearError(String _) {
+    if (_error == null) return;
+    setState(() => _error = null);
+  }
+
   Future<void> _submit(String? nickname) async {
     if (_submitting) return;
-    setState(() => _submitting = true);
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
     try {
       await widget.onSave(nickname);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _submitting = false);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Invalid nickname: $e')));
+      setState(() {
+        _submitting = false;
+        _error = 'Invalid nickname: $e';
+      });
     }
   }
 
@@ -544,9 +553,11 @@ class _ContactNicknameDialogState extends State<_ContactNicknameDialog> {
             controller: _controller,
             autofocus: true,
             enabled: !_submitting,
-            decoration: const InputDecoration(
+            onChanged: _clearError,
+            decoration: InputDecoration(
               labelText: 'Nickname',
               hintText: 'letters, digits and dashes',
+              errorText: _error,
             ),
             onSubmitted: (_) {
               if (!_submitting) _submitFromField();
