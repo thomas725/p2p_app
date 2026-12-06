@@ -73,6 +73,37 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
     if (value != null) setState(() => _preferredPeerId = value);
   }
 
+  Widget _actionRow() {
+    return Row(
+      children: [
+        FilledButton.tonalIcon(
+          key: const Key('share-network-refresh'),
+          icon: const Icon(Icons.refresh),
+          label: const Text('Refresh manifest'),
+          onPressed: _busy ? null : _refreshManifest,
+        ),
+        const SizedBox(width: 8),
+        FilledButton.tonalIcon(
+          key: const Key('share-network-readvertise'),
+          icon: const Icon(Icons.send),
+          label: const Text('Re-advertise'),
+          onPressed: _busy ? null : _readvertise,
+        ),
+      ],
+    );
+  }
+
+  Widget _errorText(ColorScheme cs) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Text(
+        _error!,
+        key: const Key('share-network-error'),
+        style: TextStyle(color: cs.error),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -102,33 +133,9 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
                 onChanged: _busy ? null : _selectPeer,
               ),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  FilledButton.tonalIcon(
-                    key: const Key('share-network-refresh'),
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Refresh manifest'),
-                    onPressed: _busy ? null : _refreshManifest,
-                  ),
-                  const SizedBox(width: 8),
-                  FilledButton.tonalIcon(
-                    key: const Key('share-network-readvertise'),
-                    icon: const Icon(Icons.send),
-                    label: const Text('Re-advertise'),
-                    onPressed: _busy ? null : _readvertise,
-                  ),
-                ],
-              ),
+              _actionRow(),
             ],
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(
-                  _error!,
-                  key: const Key('share-network-error'),
-                  style: TextStyle(color: cs.error),
-                ),
-              ),
+            if (_error != null) _errorText(cs),
           ],
         ),
       ),
