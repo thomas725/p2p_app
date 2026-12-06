@@ -505,4 +505,11 @@ void main() {
     expect(find.text('no'), findsOneWidget);
     expect(find.text('Blocklist error: Exception: bad id'), findsOneWidget);
   });
+
+  testWidgets('shows open direct message action', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(home: PeerInfoScreen(peer: peer(), serviceRunning: true)),
+    );
+    expect(find.text('Open direct message'), findsOneWidget);
+  });
 }
