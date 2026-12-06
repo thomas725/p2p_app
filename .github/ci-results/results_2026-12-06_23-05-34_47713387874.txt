@@ -2,10 +2,10 @@
 CI/CD Pipeline Results
 ============================================================
 
-Timestamp: 2026-12-06 23:03:15 UTC
-Commit: a368fef944e96266d15dfbb1cc9751b7e7288c9e
+Timestamp: 2026-12-06 23:05:34 UTC
+Commit: 4ad227f3fec74d11dc1aa0b7010b4d913a86df6a
 Branch: refs/heads/main
-Run ID: 47713260053
+Run ID: 47713387874
 
 ============================================================
 SUMMARY
@@ -40,7 +40,7 @@ Exit code: 0
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m    Checking[0m libp2p-noise v0.47.0
 [1m[92m    Checking[0m libp2p v0.57.1
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 19.04s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 20.26s
 Exit code: 0
 
 
@@ -53,7 +53,7 @@ Phase 2 - Test & Build
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m   Compiling[0m libp2p-noise v0.47.0
 [1m[92m   Compiling[0m libp2p v0.57.1
-[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 16s
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 10s
 [1m[92m     Running[0m unittests src/lib.rs (target/debug/build/p2p_app/9419764edd105faa/out/p2p_app-9419764edd105faa)
 
 running 735 tests
@@ -115,8 +115,8 @@ test connected::tests::starts_empty ... ok
 test contacts::tests::build_contact_rows_is_pure_and_groups_live_inputs ... ok
 test connected::tests::last_connection_out_of_range_epoch_is_blank ... ok
 test blocklist::tests::invalid_peer_ids_are_rejected ... ok
-test contacts::tests::contact_nickname_writer_requires_a_local_user ... ok
 test api::tests::set_self_nickname_validates_and_persists ... ok
+test contacts::tests::contact_nickname_writer_requires_a_local_user ... ok
 test contacts::tests::contact_nickname_writer_validates_and_updates_in_place ... ok
 test contacts::tests::contact_row_aggregates_stats_across_devices ... ok
 test contacts::tests::display_name_falls_back_to_user_self_nickname ... ok
@@ -240,9 +240,9 @@ test groups::tests::load_group_messages_orders_newest_first_and_respects_limit .
 test groups::tests::stable_group_id_is_deterministic_hex ... ok
 test identity::tests::claim_about_another_device_is_rejected_without_writing_rows ... ok
 test groups::tests::mark_group_message_deleted_hides_only_sent_rows ... ok
-test groups::tests::outgoing_group_message_has_no_peer_and_is_sent ... ok
 test identity::tests::forged_claim_cannot_hijack_existing_user_display_seams ... ok
 test groups::tests::record_group_member_is_idempotent_and_counts ... ok
+test groups::tests::outgoing_group_message_has_no_peer_and_is_sent ... ok
 test identity::tests::hostiles_cannot_mint_a_binding_into_a_foreign_user ... ok
 test identity::tests::intro_request_advertises_device_and_account ... ok
 test identity::tests::mint_device_binding_signs_claim_for_foreign_device ... ok
@@ -287,10 +287,10 @@ test logging::tests::test_tracing_filter_has_default_warn ... ok
 test logging::tests::test_tracing_filter_not_empty ... ok
 test logging::tests::test_tracing_filter_returns_targets ... ok
 test logging::tests::test_tracing_layer_keeps_max_capacity ... ok
-test identity::tests::user_roundtrip_and_hostile_device_invariant ... ok
 test messages::tests::broadcast_unread_counts_only_newer_visible_chat_rows ... ok
-test messages::tests::broadcast_unread_is_zero_without_a_marker ... ok
 test identity::tests::sibling_device_can_mint_claim_without_account_key ... ok
+test messages::tests::broadcast_unread_is_zero_without_a_marker ... ok
+test identity::tests::user_roundtrip_and_hostile_device_invariant ... ok
 test messages::tests::confirmed_message_ids_matches_receipts ... ok
 test identity::tests::valid_received_claim_binds_and_persists_display_seams ... ok
 test messages::tests::deleted_dms_leave_peer_stats_but_not_broadcast_recipients ... ok
@@ -424,8 +424,8 @@ test network_config::tests::multiaddr_peer_id_reads_the_embedded_peer ... ok
 test network_config::tests::add_rejects_unknown_kind_and_invalid_address ... ok
 test network_config::tests::relay_validation_requires_an_embedded_peer_id ... ok
 test mobile_node::tests::test_save_outgoing_group_errors_when_node_not_running ... ok
-test network_config::tests::relay_union_keeps_every_persisted_entry ... ok
 test network::tests::get_network_size_defaults_small_when_no_sessions ... ok
+test network_config::tests::relay_union_keeps_every_persisted_entry ... ok
 test nickname::tests::name_origin_prefers_local_then_received_then_generated ... ok
 test nickname::tests::ensure_self_nickname_returns_existing ... ok
 test network_config::tests::stored_addrs_are_kind_filtered_and_parsed ... ok
@@ -463,33 +463,33 @@ test peers::tests::save_peer_without_addresses_preserves_stored_addresses ... ok
 test reactions::tests::quick_reaction_palette_is_indexable_and_valid ... ok
 test reactions::tests::group_reaction_fanout_excludes_local_peer ... ok
 test reactions::tests::summarize_counts_and_marks_mine ... ok
-test reactions::tests::long_emoji_is_rejected_by_apply ... ok
+test peers::tests::save_peer_without_addresses_updates_last_seen ... ok
 test reactions::tests::validate_emoji_trims_and_rejects_bad_input ... ok
 test relay::tests::parse_relay_addrs_keeps_valid_entries_and_dedupes ... ok
-test peers::tests::save_peer_without_addresses_updates_last_seen ... ok
 test relay::tests::parse_relay_addrs_skips_entries_without_a_peer_id ... ok
+test relay::tests::relayed_listen_addr_appends_the_circuit_protocol_once ... ok
 test relay::tests::relayed_listen_addr_requires_a_relay_peer_id ... ok
 test reply::tests::display_line_body_can_be_replaced_without_losing_the_prefix ... ok
-test relay::tests::relayed_listen_addr_appends_the_circuit_protocol_once ... ok
-test reply::tests::multiline_body_keeps_its_sender_and_every_line ... ok
 test reply::tests::flutter_delegates_reply_drafts_to_rust ... ok
+test reply::tests::multiline_body_keeps_its_sender_and_every_line ... ok
 test reply::tests::multiline_reply_capture_skips_the_quote_header ... ok
 test reply::tests::optional_canonicalization_handles_none_and_some ... ok
 test reply::tests::preview_line_collapses_and_bounds_text ... ok
 test reply::tests::quoted_header_canonicalizes_a_bypassed_snapshot ... ok
-test reply::tests::quoted_header_uses_stored_snapshot ... ok
 test reply::tests::quoted_header_collapses_whitespace_and_truncates_like_flutter ... ok
+test reply::tests::quoted_header_uses_stored_snapshot ... ok
 test reply::tests::replacing_a_multiline_body_drops_every_old_line ... ok
 test reply::tests::replacing_a_quoted_line_keeps_the_quote_header ... ok
 test reply::tests::serde_ingress_canonicalizes_both_display_strings ... ok
 test reply::tests::snapshot_round_trips_through_storage_json ... ok
 test reply::tests::storage_encode_canonicalizes_a_non_serde_snapshot ... ok
 test reply::tests::tui_display_line_capture_keeps_sender_and_body ... ok
+test reply::tests::tui_display_line_capture_skips_an_existing_quote_header ... ok
 test reply::tests::undecodable_storage_json_is_ignored ... ok
 test reply::tests::wire_payload_deserialize_canonicalizes_nested_reply ... ok
 test reply::tests::without_a_wire_id_there_is_no_reply_capture ... ok
 test settings::tests::accent_cycles_wraps_around ... ok
-test reply::tests::tui_display_line_capture_skips_an_existing_quote_header ... ok
+test reactions::tests::long_emoji_is_rejected_by_apply ... ok
 test reactions::tests::summaries_for_many_batches_and_hydrate_skips_empty ... ok
 test reactions::tests::unknown_message_reaction_fanout_is_empty ... ok
 test settings::tests::broadcast_last_viewed_id_is_none_until_written_and_roundtrips ... ok
@@ -682,29 +682,28 @@ test tui_render_state::tests::test_selected_visible_index_relative_to_window ...
 test tui_render_state::tests::test_tui_render_state_add_dm_message ... ok
 test tui_render_state::tests::test_tui_render_state_add_message ... ok
 test tui_render_state::tests::test_tui_render_state_add_peer ... ok
+test swarm_handler::tests::test_bootstrap_addrs_honor_persisted_public_dht_choice_and_lan_only ... ok
 test shares::tests::verified_owner_upgrade_never_rewrites_no_claim_or_locally_owned_rows ... ok
 test tui_render_state::tests::test_tui_render_state_clone ... ok
+test tui_render_state::tests::test_tui_render_state_new ... ok
 test tui_render_state::tests::test_tui_render_state_debug_format ... ok
 test tui_render_state::tests::test_tui_render_state_default ... ok
-test tui_render_state::tests::test_tui_render_state_new ... ok
 test tui_render_state::tests::test_tui_tab_content_clone ... ok
 test tui_render_state::tests::test_tui_tab_content_debug_format ... ok
 test tui_render_state::tests::test_tui_tab_content_is_input_enabled ... ok
 test tui_tabs::tests::test_add_dm_tab_existing_peer ... ok
-test tui_render_state::tests::test_tui_render_state_with_sample_data ... ok
 test tui_tabs::tests::test_all_titles_with_group_chat ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_dm_after_group_tab ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_dm_tab ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_group_tab ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_group_tab_dedup ... ok
-test swarm_handler::tests::test_bootstrap_addrs_honor_persisted_public_dht_choice_and_lan_only ... ok
 test tui_tabs::tests::test_dynamic_tabs_default_is_empty ... ok
+test tui_tabs::tests::test_dynamic_tabs_dm_tab_titles ... ok
 test tui_tabs::tests::test_dynamic_tabs_dm_tabs_are_peer_scoped ... ok
 test tui_tabs::tests::test_dynamic_tabs_get_group_tab ... ok
 test tui_tabs::tests::test_dynamic_tabs_group_tab_titles ... ok
 test tui_tabs::tests::test_dynamic_tabs_new ... ok
-test tui_tabs::tests::test_dynamic_tabs_dm_tab_titles ... ok
-test shares::tests::visibility_changes_refuse_foreign_owners_and_unknown_shares ... ok
+test tui_render_state::tests::test_tui_render_state_with_sample_data ... ok
 test tui_tabs::tests::test_dynamic_tabs_peer_info_tab_after_group_and_dm ... ok
 test tui_tabs::tests::test_dynamic_tabs_peer_info_tab_dedup ... ok
 test tui_tabs::tests::test_dynamic_tabs_remove_dm_tab ... ok
@@ -721,6 +720,7 @@ test tui_tabs::tests::test_tab_content_peer_id ... ok
 test tui_tabs::tests::test_tab_index_to_content_group_chat ... ok
 test tui_tabs::tests::test_tab_index_to_content_multiple_dms ... ok
 test tui_tabs::tests::test_tab_index_to_content_out_of_bounds_dm ... ok
+test shares::tests::visibility_changes_refuse_foreign_owners_and_unknown_shares ... ok
 test tui_test_state::tests::constructors_and_defaults ... ok
 test tui_test_state::tests::formatting_helpers_and_tab_content ... ok
 test tui_test_state::tests::mouse_click_peer_detection ... ok
@@ -728,9 +728,9 @@ test tui_test_state::tests::notification_click_targets ... ok
 test tui_test_state::tests::row_calculations_and_tab_click ... ok
 test tui_test_state::tests::with_messages_extracts_peers ... ok
 test types::tests::test_display_message_from_peer ... ok
-test types::tests::test_display_message_self_sent ... ok
 test types::tests::test_input_mode_modal_editor_boundary ... ok
 test types::tests::test_is_nickname_only_predicate ... ok
+test types::tests::test_display_message_self_sent ... ok
 test types::tests::test_message_event_empty_content ... ok
 test types::tests::test_nickname_only_event_methods_agree_on_every_lane ... ok
 test types::tests::test_peer_record_display ... ok
@@ -741,8 +741,8 @@ test types::tests::test_swarm_command_send_dm ... ok
 test types::tests::test_swarm_event_broadcast_message ... ok
 test types::tests::test_swarm_event_clone ... ok
 test types::tests::test_swarm_event_direct_message ... ok
-test types::tests::test_swarm_event_listen_addr ... ok
 test types::tests::test_swarm_event_group_message ... ok
+test types::tests::test_swarm_event_listen_addr ... ok
 test types::tests::test_swarm_event_peer_connected ... ok
 test types::tests::test_swarm_event_peer_disconnected ... ok
 test types::tests::test_swarm_event_peer_expired ... ok
@@ -752,16 +752,16 @@ test types::tests::test_swarm_group_command_variants ... ok
 test types::tests::test_usize_limit_to_i64_clamps_to_diesel_limit_domain ... ok
 test web::methods::tests::deletion_revision_params_use_the_camel_case_web_shape ... ok
 test web::methods::tests::location_methods_are_not_duplicated_in_ui_helpers ... ok
-test web::methods::tests::share_methods_are_routed_and_validate_params ... ok
 test web::methods::tests::location_methods_are_routed_and_validate_params ... ok
-test web::methods::tests::start_node_params_accept_dart_object_shape ... ok
+test web::methods::tests::share_methods_are_routed_and_validate_params ... ok
 test web::methods::tests::start_node_params_reject_old_bare_string_shape ... ok
+test web::methods::tests::start_node_params_accept_dart_object_shape ... ok
+test web::methods::tests::web_manifest_writes_must_go_through_the_revision_checked_lane ... ok
 test web::methods::tests::validate_emoji_uses_the_canonical_reaction_rule ... ok
 test web::methods::tests::web_share_roots_are_rejected_before_any_db_access ... ok
-test web::methods::tests::web_manifest_writes_must_go_through_the_revision_checked_lane ... ok
-test web::tests::basic_decoding_needs_the_exact_scheme_and_valid_base64 ... ok
 test web::tests::basic_credentials_must_match_the_configured_pair ... ok
 test web::tests::cookie_value_parsing_is_exact ... ok
+test web::tests::basic_decoding_needs_the_exact_scheme_and_valid_base64 ... ok
 test web::tests::direct_invite_candidates_is_routed_as_no_param_helper ... ok
 test web::tests::direct_invite_params_match_the_web_json_shape ... ok
 test web::tests::disposition_filename_strips_header_metacharacters ... ok
@@ -770,11 +770,11 @@ test web::tests::documented_params_methods_are_routed ... ok
 test tui_tabs::tests::test_dynamic_tabs_peer_info_tab ... ok
 test tui_tabs::tests::test_all_titles_with_dms ... ok
 test web::tests::frb_wire_method_parser_handles_modules_and_snake_case ... ok
-test web::tests::every_frb_wire_method_has_a_web_arm_or_a_native_only_reason ... ok
 test web::tests::friend_request_decision_params_match_the_web_json_shape ... ok
-test web::tests::invalid_frame_is_answered_with_an_error_keyed_to_id_zero ... ok
 test web::tests::missing_method_is_an_error_with_echoed_id ... ok
+test web::tests::invalid_frame_is_answered_with_an_error_keyed_to_id_zero ... ok
 test web::tests::params_are_camel_case_and_malformed_ones_are_rejected ... ok
+test web::tests::every_frb_wire_method_has_a_web_arm_or_a_native_only_reason ... ok
 test web::tests::pure_helpers_answer_over_the_frame_protocol ... ok
 test web::tests::delete_message_frame_reaches_the_local_delete_helper ... ok
 test web::tests::send_call_signal_rejects_unknown_kind_at_the_web_boundary ... ok
@@ -782,25 +782,25 @@ test web::tests::session_cookie_attributes_are_browser_safe ... ok
 test web::tests::session_cookie_round_trips_and_rejects_forgeries ... ok
 test web::tests::static_assets_are_gated_too ... ok
 test web::tests::status_is_open_without_credentials_and_gated_with_them ... ok
-test web::tests::oversized_upload_is_rejected_with_bad_request ... ok
+test web::tests::unknown_file_is_not_found ... ok
 test web::tests::unknown_method_is_an_error ... ok
 test web::tests::save_incoming_message_frame_carries_canonical_reply_to_and_attachment ... ok
-test web::tests::save_outgoing_never_reads_a_client_supplied_attachment_path ... ok
+test web::tests::websocket_answers_requests_and_pushes_events ... ok
 test web::tests::websocket_rejects_cross_site_origin_but_allows_same_site ... ok
 test web::tests::websocket_upgrade_requires_credentials ... ok
 test web::tests::ws_origin_matches_host_only_rejects_present_mismatches ... ok
-test web::tests::websocket_answers_requests_and_pushes_events ... ok
-test web::tests::unknown_file_is_not_found ... ok
+test web::tests::save_outgoing_never_reads_a_client_supplied_attachment_path ... ok
+test web::tests::oversized_upload_is_rejected_with_bad_request ... ok
 test web::tests::upload_then_download_round_trips_the_blob ... ok
 
-test result: ok. 735 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.83s
+test result: ok. 735 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.61s
 
 [1m[92m     Running[0m unittests src/bin/p2p_chat.rs (target/debug/build/p2p_app/0c62f0ea642ffa56/out/p2p_chat-0c62f0ea642ffa56)
 
 running 6 tests
 test tests::tcp_port_is_extracted_from_a_multiaddr ... ok
-test tests::non_json_payloads_are_shown_verbatim ... ok
 test tests::a_broadcast_payload_is_rendered_as_just_its_content ... ok
+test tests::non_json_payloads_are_shown_verbatim ... ok
 test tests::relayed_message_is_attributed_to_the_signed_publisher ... ok
 test tests::udp_port_is_extracted_from_a_multiaddr ... ok
 test tests::unsigned_message_falls_back_to_the_relay ... ok
@@ -811,12 +811,12 @@ test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 10 tests
 test tests::a_missing_password_needs_no_other_checks ... ok
-test tests::an_empty_password_is_rejected ... ok
 test tests::a_password_requires_a_username ... ok
 test tests::a_username_with_a_colon_is_rejected ... ok
+test tests::an_empty_password_is_rejected ... ok
 test tests::an_unknown_flag_is_rejected ... ok
-test tests::conservative_defaults_serve_loopback_on_8080 ... ok
 test tests::every_flag_parses_into_the_expected_field ... ok
+test tests::conservative_defaults_serve_loopback_on_8080 ... ok
 test tests::the_two_dht_overrides_are_mutually_exclusive ... ok
 test tests::valid_credentials_pass ... ok
 test tests::version_and_help_exit_cleanly ... ok
@@ -826,40 +826,40 @@ test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 [1m[92m     Running[0m unittests src/bin/p2p_chat_tui.rs (target/debug/build/p2p_app/48fdb1622453e2b0/out/p2p_chat_tui-48fdb1622453e2b0)
 
 running 582 tests
-test public_dht_prompt_tests::an_environment_override_answers_the_prompt ... ok
-test public_dht_prompt_tests::prompt_is_owed_only_once_on_an_interactive_fresh_install ... ok
 test tui::call_audio::enabled::tests::averages_interleaved_channels ... ok
-test tui::click_handlers::tests::focus_after_close_keeps_a_valid_tab ... ok
+test public_dht_prompt_tests::prompt_is_owed_only_once_on_an_interactive_fresh_install ... ok
+test public_dht_prompt_tests::an_environment_override_answers_the_prompt ... ok
 test tui::call_audio::enabled::tests::resamples_down_to_wire_rate ... ok
 test tui::call_audio::enabled::tests::resamples_up_to_device_rate ... ok
-test tui::click_handlers::tests::test_format_dm_messages_from_db_empty ... ok
+test tui::click_handlers::tests::focus_after_close_keeps_a_valid_tab ... ok
 test tui::click_handlers::tests::test_format_dm_messages_from_db_outgoing ... ok
 test tui::click_handlers::tests::test_format_dm_messages_from_db_incoming_uses_display_name ... ok
 test tui::click_handlers::tests::test_format_dm_messages_from_db_keeps_chronological_order ... ok
+test tui::click_handlers::tests::test_format_dm_messages_from_db_empty ... ok
 test tui::click_handlers::tests::test_format_dm_messages_from_db_renders_attachment_chip ... ok
-test tui::click_handlers::tests::test_format_dm_messages_from_db_restores_quote_and_wire_id ... ok
-test tui::click_handlers::tests::test_format_dm_messages_from_db_restores_edit_marker ... ok
 test tui::click_handlers::tests::test_format_dm_messages_from_db_restores_encrypted_marker ... ok
-test tui::click_handlers::tests::test_format_group_messages_from_db_restores_edit_marker ... ok
+test tui::click_handlers::tests::test_format_dm_messages_from_db_restores_edit_marker ... ok
 test tui::click_handlers::tests::test_format_dm_messages_from_db_self_nick_override ... ok
 test tui::click_handlers::tests::test_format_group_messages_from_db_keeps_db_ids_aligned ... ok
+test tui::click_handlers::tests::test_format_dm_messages_from_db_restores_quote_and_wire_id ... ok
+test tui::click_handlers::tests::test_format_group_messages_from_db_restores_edit_marker ... ok
 test tui::click_handlers::tests::test_merge_dm_history_keeps_db_rows_and_appends_only_new_live_rows ... ok
-test tui::click_handlers::tests::test_groups_bottom_border_click_does_not_open_phantom_row ... ok
 test tui::click_handlers::tests::test_load_dm_messages_existing_no_scroll_state_initializes_scroll ... ok
+test tui::click_handlers::tests::test_groups_bottom_border_click_does_not_open_phantom_row ... ok
 test tui::click_handlers::tests::test_message_click_autoscroll_maps_to_first_visible_peer ... ok
 test tui::click_handlers::tests::test_load_dm_messages_merges_persisted_history_with_live_rows ... ok
 test tui::click_handlers::tests::test_message_click_opens_peer_info_tab ... ok
+test tui::click_handlers::tests::test_mouse_left_click_below_max_row_is_noop ... ok
 test tui::click_handlers::tests::test_message_click_each_message_is_one_row ... ok
 test tui::click_handlers::tests::test_message_click_on_own_message_is_noop ... ok
-test tui::click_handlers::tests::test_mouse_left_click_below_max_row_is_noop ... ok
 test tui::click_handlers::tests::test_mouse_left_click_outside_content_area_is_noop ... ok
 test tui::click_handlers::tests::test_mouse_left_click_row_zero_routes_to_tab_click ... ok
 test tui::click_handlers::tests::test_mouse_left_click_peers_header_toggles_sort ... ok
 test tui::click_handlers::tests::test_mouse_left_click_peers_tab_routes_to_peer_row_click ... ok
 test tui::click_handlers::tests::test_peer_row_click_out_of_bounds ... ok
 test tui::click_handlers::tests::test_peer_header_click_maps_each_column ... ok
-test tui::click_handlers::tests::test_peer_row_click_respects_scrolled_viewport ... ok
 test tui::click_handlers::tests::test_peer_row_click_finalizes_contacts_search ... ok
+test tui::click_handlers::tests::test_peer_row_click_respects_scrolled_viewport ... ok
 test tui::click_handlers::tests::test_peers_bottom_border_click_does_not_open_phantom_row ... ok
 test tui::click_handlers::tests::test_peer_row_click_opens_dm_tab ... ok
 test tui::click_handlers::tests::test_peer_row_click_selects_correct_peer ... ok
@@ -868,8 +868,8 @@ test tui::click_handlers::tests::test_share_row_click_empty_list_noop ... ok
 test tui::click_handlers::tests::test_settings_click_on_wrapped_peer_row_opens_peer_info ... ok
 test tui::click_handlers::tests::test_share_row_click_ignores_border_and_out_of_range ... ok
 test tui::click_handlers::tests::test_share_row_click_ignores_detail_pane ... ok
-test tui::click_handlers::tests::test_share_row_click_selects_clicked_share ... ok
 test tui::click_handlers::tests::test_settings_click_opens_bound_device_info ... ok
+test tui::click_handlers::tests::test_share_row_click_selects_clicked_share ... ok
 test tui::click_handlers::tests::test_tab_click_close_active_tab_moves_focus_left ... ok
 test tui::click_handlers::tests::test_tab_click_close_button_clears_dm_typing ... ok
 test tui::click_handlers::tests::test_tab_click_close_button_on_dm_tab ... ok
@@ -877,8 +877,8 @@ test tui::click_handlers::tests::test_tab_click_close_button_on_peer_info_tab ..
 test tui::click_handlers::tests::test_settings_click_opens_connected_peer_info ... ok
 test tui::click_handlers::tests::test_tab_click_divider_between_tabs_does_nothing ... ok
 test tui::click_handlers::tests::test_tab_click_finalizes_contacts_search ... ok
-test tui::click_handlers::tests::test_tab_click_out_of_bounds ... ok
 test tui::click_handlers::tests::test_tab_click_just_past_close_button_switches_instead ... ok
+test tui::click_handlers::tests::test_tab_click_out_of_bounds ... ok
 test tui::click_handlers::tests::test_tab_click_same_tab_noop ... ok
 test tui::click_handlers::tests::test_tab_click_switches_tab ... ok
 test tui::command_processor::tests::test_add_peer_to_state_list_skips_local_peer ... ok
@@ -890,14 +890,14 @@ test tui::command_processor::tests::test_apply_broadcast_to_state_renders_quoted
 test tui::command_processor::tests::test_apply_broadcast_to_state_trims_history ... ok
 test tui::command_processor::tests::test_apply_broadcast_to_state_with_latency ... ok
 test tui::command_processor::tests::test_apply_dm_increments_unread_only_when_scrolled_up ... ok
-test tui::command_processor::tests::test_apply_dm_to_state_adds_message_and_tab ... ok
 test tui::command_processor::tests::test_apply_dm_to_state_multiple_peers ... ok
+test tui::command_processor::tests::test_apply_dm_to_state_adds_message_and_tab ... ok
 test tui::command_processor::tests::test_apply_dm_to_state_trims_history ... ok
 test tui::command_processor::tests::test_apply_peer_connected_count_increments ... ok
 test tui::command_processor::tests::test_apply_peer_disconnected_count_decrements ... ok
 test tui::command_processor::tests::test_apply_peer_disconnected_count_saturates_at_zero ... ok
-test tui::command_processor::tests::test_apply_peer_discovered_state_adds_peer ... ok
 test tui::command_processor::tests::test_apply_peer_discovered_state_skips_duplicate ... ok
+test tui::command_processor::tests::test_apply_peer_discovered_state_adds_peer ... ok
 test tui::command_processor::tests::test_apply_receipt_to_state_broadcast ... ok
 test tui::command_processor::tests::test_apply_receipt_to_state_dm ... ok
 test tui::command_processor::tests::test_apply_receipt_to_state_multiple_peers ... ok
@@ -912,10 +912,10 @@ ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer
 ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
 ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
 test tui::command_processor::tests::test_call_end_clears_session ... ok
-test tui::command_processor::tests::test_call_invite_adopted_after_settled_session ... ok
 test tui::command_processor::tests::test_call_invite_adopts_ringing_session ... ok
-test tui::command_processor::tests::test_call_invite_while_on_live_call_sends_reject_and_keeps_first ... ok
+test tui::command_processor::tests::test_call_invite_adopted_after_settled_session ... ok
 test tui::command_processor::tests::test_call_invite_retransmit_of_active_call_is_not_rejected ... ok
+test tui::command_processor::tests::test_call_invite_while_on_live_call_sends_reject_and_keeps_first ... ok
 test tui::command_processor::tests::test_call_reject_clears_session ... ok
 test tui::command_processor::tests::test_command_processor_breaks_on_channel_close ... ok
 test tui::command_processor::tests::test_command_processor_stops_on_input_exit ... ok
@@ -974,8 +974,8 @@ test tui::event_source::tests::test_key_event_maps_to_input_event ... ok
 test tui::event_source::tests::test_mouse_event_maps_to_input_event ... ok
 test tui::event_source::tests::test_paste_event_returns_none ... ok
 test tui::event_source::tests::test_resize_event_returns_none ... ok
-test tui::command_processor::tests::test_shares_tab_refresh_and_event_session ... ok
 test tui::command_processor::tests::test_upsert_peer_updates_existing ... ok
+test tui::command_processor::tests::test_shares_tab_refresh_and_event_session ... ok
 test tui::command_processor::tests::test_upsert_peer_updates_peer_selection ... ok
 test tui::input_processor::tests::test_any_key_dismisses_shortcut_help ... ok
 test tui::input_processor::tests::test_backtab_in_direct_tab_still_navigates_backward ... ok
@@ -985,11 +985,10 @@ test tui::input_processor::tests::test_back_tab_out_of_contacts_search_finalizes
 test tui::input_processor::tests::test_bare_tab_in_direct_tab_navigates_on_kitty_and_nonkitty ... ok
 test tui::input_processor::tests::test_bare_tab_in_direct_tab_navigates_when_kitty_active ... ok
 test tui::input_processor::tests::test_bare_tab_on_chat_tab_still_navigates ... ok
-test tui::input_processor::tests::test_blocklist_toggle_from_peer_info_tab ... ok
 test tui::input_processor::tests::test_c_key_does_not_open_call_when_invite_cannot_be_queued ... ok
+test tui::input_processor::tests::test_blocklist_toggle_from_peer_info_tab ... ok
 test tui::input_processor::tests::test_c_key_on_contacts_starts_outgoing_call ... ok
 test tui::input_processor::tests::test_c_key_on_log_tab_clears_logs ... ok
-test tui::input_processor::tests::test_blocklist_toggle_reports_disconnect_queue_failure ... ok
 test tui::input_processor::tests::test_c_key_on_peer_info_starts_outgoing_call ... ok
 ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
 ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
@@ -1000,6 +999,7 @@ ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer
 ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
 ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
 test tui::input_processor::tests::test_call_overlay_a_accepts_ringing ... ok
+test tui::input_processor::tests::test_blocklist_toggle_reports_disconnect_queue_failure ... ok
 test tui::input_processor::tests::test_call_overlay_any_key_declines_ringing ... ok
 test tui::input_processor::tests::test_call_overlay_c_cancels_calling ... ok
 test tui::input_processor::tests::test_call_overlay_ctrl_q_quits_during_call ... ok
@@ -1018,13 +1018,13 @@ test tui::input_processor::tests::test_contact_nickname_editor_corrects_invalid_
 test tui::input_processor::tests::test_contacts_search_keeps_click_to_finalize_and_wheel_selection ... ok
 test tui::input_processor::tests::test_contact_nickname_editor_rejects_invalid_name_and_esc_cancels ... ok
 test tui::input_processor::tests::test_ctrl_c_copies_newest_message_in_chat ... ok
-test tui::input_processor::tests::test_contact_nickname_editor_saves_and_clears_through_canonical_writer ... ok
 test tui::input_processor::tests::test_ctrl_c_is_inert_on_settings_tab ... ok
+test tui::input_processor::tests::test_contact_nickname_editor_saves_and_clears_through_canonical_writer ... ok
 test tui::input_processor::tests::test_ctrl_c_without_messages_queues_nothing ... ok
-test tui::input_processor::tests::test_contacts_search_peer_info_local_nickname_session ... ok
 test tui::input_processor::tests::test_ctrl_d_looks_up_a_peer_id_on_the_info_tab ... ok
-test tui::input_processor::tests::test_ctrl_c_copies_all_logs_on_log_tab ... ok
+test tui::input_processor::tests::test_contacts_search_peer_info_local_nickname_session ... ok
 test tui::input_processor::tests::test_ctrl_d_while_lookup_is_pending_does_not_start_a_second_one ... ok
+test tui::input_processor::tests::test_ctrl_c_copies_all_logs_on_log_tab ... ok
 test tui::input_processor::tests::test_ctrl_f_without_a_lookup_queues_nothing ... ok
 test tui::input_processor::tests::test_ctrl_c_with_empty_logs_queues_nothing ... ok
 test tui::input_processor::tests::test_ctrl_g_is_inert_on_non_chat_tabs ... ok
@@ -1034,51 +1034,51 @@ test tui::input_processor::tests::test_ctrl_i_is_noop_on_non_direct_tabs ... ok
 test tui::input_processor::tests::test_ctrl_i_key_in_direct_tab_opens_peer_info ... ok
 test tui::input_processor::tests::test_ctrl_n_does_not_target_device_or_unbound_rows ... ok
 test tui::input_processor::tests::test_ctrl_f_sends_a_signed_request_to_the_last_lookup ... ok
+test tui::input_processor::tests::test_ctrl_n_is_inert_while_another_editor_owns_input ... ok
+test tui::input_processor::tests::test_ctrl_n_opens_contact_nickname_editor_only_on_a_user_row ... ok
 test tui::input_processor::tests::test_ctrl_n_skips_own_user_contact_row ... ok
 test tui::input_processor::tests::test_ctrl_g_on_settings_generates_direct_invite_notice ... ok
-test tui::input_processor::tests::test_ctrl_n_opens_contact_nickname_editor_only_on_a_user_row ... ok
-test tui::input_processor::tests::test_ctrl_n_is_inert_while_another_editor_owns_input ... ok
 test tui::input_processor::tests::test_ctrl_o_is_inert_on_non_chat_tabs ... ok
+test tui::input_processor::tests::test_ctrl_o_without_attachment_shows_popup_and_does_not_type ... ok
 test tui::input_processor::tests::test_ctrl_p_in_direct_tab_opens_peer_info_kitty ... ok
 test tui::input_processor::tests::test_ctrl_p_in_chat_opens_newest_sender_peer_info ... ok
-test tui::input_processor::tests::test_ctrl_o_without_attachment_shows_popup_and_does_not_type ... ok
 test tui::input_processor::tests::test_ctrl_p_in_direct_tab_opens_peer_info_nonkitty ... ok
 test tui::input_processor::tests::test_ctrl_p_in_group_chat_opens_newest_known_sender ... ok
-test tui::input_processor::tests::test_ctrl_p_on_settings_falls_back_to_bound_device ... ok
 test tui::input_processor::tests::test_ctrl_p_is_noop_on_log_tab ... ok
-test tui::input_processor::tests::test_ctrl_question_mark_does_not_open_shortcut_help ... ok
+test tui::input_processor::tests::test_ctrl_p_on_settings_falls_back_to_bound_device ... ok
 test tui::input_processor::tests::test_ctrl_q_returns_exit_signal ... ok
+test tui::input_processor::tests::test_ctrl_question_mark_does_not_open_shortcut_help ... ok
 test tui::input_processor::tests::test_ctrl_p_on_settings_prefers_first_connected_peer ... ok
-test tui::input_processor::tests::test_ctrl_tab_is_noop_on_direct_tab ... ok
-test tui::input_processor::tests::test_ctrl_r_captures_the_newest_replyable_line ... ok
 test tui::input_processor::tests::test_ctrl_tab_is_noop_on_chat_tab ... ok
+test tui::input_processor::tests::test_ctrl_r_captures_the_newest_replyable_line ... ok
+test tui::input_processor::tests::test_ctrl_tab_is_noop_on_direct_tab ... ok
 test tui::input_processor::tests::test_ctrl_p_on_settings_without_targets_is_noop ... ok
-test tui::input_processor::tests::test_ctrl_w_closes_peer_info_tab ... ok
 test tui::input_processor::tests::test_ctrl_v_on_settings_opens_direct_invite_prompt ... ok
-test tui::input_processor::tests::test_ctrl_tab_on_peers_tab_is_noop ... ok
+test tui::input_processor::tests::test_ctrl_w_closes_peer_info_tab ... ok
 test tui::input_processor::tests::test_ctrl_tab_is_noop_on_peers_tab ... ok
+test tui::input_processor::tests::test_ctrl_tab_on_peers_tab_is_noop ... ok
 test tui::input_processor::tests::test_ctrl_y_opens_reaction_editor_on_newest_message ... ok
 test tui::input_processor::tests::test_ctrl_y_without_a_message_shows_a_popup ... ok
-test tui::input_processor::tests::test_d_key_on_peer_info_sends_device_intro ... ok
 test tui::input_processor::tests::test_d_key_on_contacts_sends_device_intro ... ok
+test tui::input_processor::tests::test_d_key_on_peer_info_sends_device_intro ... ok
 test tui::input_processor::tests::test_delete_key_arms_prompt_on_dm_and_group_tabs ... ok
 test tui::input_processor::tests::test_delete_confirmation_failure_surfaces_popup_and_keeps_line ... ok
-test tui::input_processor::tests::test_delete_key_on_chat_arms_confirmation_for_newest_sent ... ok
 test tui::input_processor::tests::test_delete_key_is_noop_outside_chat_tabs ... ok
+test tui::input_processor::tests::test_delete_key_on_chat_arms_confirmation_for_newest_sent ... ok
 test tui::input_processor::tests::test_delete_confirmation_tombstones_db_and_removes_broadcast_line ... ok
-test tui::input_processor::tests::test_delete_prompt_esc_cancels_without_leaving_tab ... ok
 test tui::input_processor::tests::test_delete_key_without_sent_message_shows_noop_popup ... ok
+test tui::input_processor::tests::test_delete_prompt_esc_cancels_without_leaving_tab ... ok
 test tui::input_processor::tests::test_delete_prompt_swallows_wheel_and_tab_click ... ok
 test tui::input_processor::tests::test_delete_confirmation_tombstones_group_row_and_removes_line ... ok
 test tui::input_processor::tests::test_device_binding_any_non_accept_key_declines_prompt ... ok
 test tui::input_processor::tests::test_device_binding_d_key_declines_prompt ... ok
 test tui::input_processor::tests::test_device_binding_esc_declines_prompt ... ok
 test tui::input_processor::tests::test_digit_outside_the_reaction_editor_types_normally ... ok
-test tui::input_processor::tests::test_device_binding_accept_mints_and_queues_claim ... ok
 test tui::input_processor::tests::test_device_binding_prompt_swallows_wheel_and_tab_click ... ok
+test tui::input_processor::tests::test_device_binding_accept_mints_and_queues_claim ... ok
 test tui::input_processor::tests::test_direct_invite_accept_esc_cancels_prompt ... ok
-test tui::input_processor::tests::test_direct_invite_accept_reject_keeps_prompt_text ... ok
 test tui::input_processor::tests::test_e_key_toggles_selected_contact_expansion ... ok
+test tui::input_processor::tests::test_direct_invite_accept_reject_keeps_prompt_text ... ok
 test tui::input_processor::tests::test_dm_send_persistence_failure_is_visible_after_real_enter ... ok
 test tui::input_processor::tests::test_enter_during_nickname_edit_submits_nickname ... ok
 test tui::input_processor::tests::test_enter_key_in_peers_tab_empty_list_is_noop ... ok
@@ -1091,13 +1091,13 @@ test tui::input_processor::tests::test_edit_attachment_message_keeps_one_chip_an
 test tui::input_processor::tests::test_esc_cancels_local_nickname_edit ... ok
 test tui::input_processor::tests::test_esc_cancels_nickname_edit ... ok
 test tui::input_processor::tests::test_esc_cancels_the_reaction_editor ... ok
-test tui::input_processor::tests::test_enter_persists_reaction_and_refreshes_chips ... ok
 test tui::input_processor::tests::test_esc_clears_a_reply_draft_before_returning_to_chat ... ok
+test tui::input_processor::tests::test_enter_persists_reaction_and_refreshes_chips ... ok
 test tui::input_processor::tests::test_esc_dismisses_popup ... ok
 test tui::input_processor::tests::test_esc_returns_to_chat_tab ... ok
 test tui::input_processor::tests::test_esc_unwinds_only_the_active_conversation_one_layer_at_a_time ... ok
-test tui::input_processor::tests::test_enter_rejects_invalid_reaction_and_keeps_editor ... ok
 test tui::input_processor::tests::test_flip_mouse_capture_returns_new_state ... ok
+test tui::input_processor::tests::test_enter_rejects_invalid_reaction_and_keeps_editor ... ok
 test tui::input_processor::tests::test_flip_mouse_capture_toggles_off ... ok
 test tui::input_processor::tests::test_flip_mouse_capture_toggles_on ... ok
 test tui::input_processor::tests::test_friend_request_d_key_declines_and_queues_decision ... ok
@@ -1109,28 +1109,28 @@ test tui::input_processor::tests::test_group_leave_esc_cancels_without_returning
 test tui::input_processor::tests::test_group_create_message_leave_session_through_real_keys ... ok
 test tui::input_processor::tests::test_group_leave_prompt_swallows_wheel_and_tab_click ... ok
 test tui::input_processor::tests::test_group_message_cursor_highlights_row_through_real_keys ... ok
-test tui::input_processor::tests::test_group_leave_confirmation_deletes_and_unsubscribes ... ok
 test tui::input_processor::tests::test_i_key_in_direct_tab_types_into_input ... ok
-test tui::input_processor::tests::test_group_leave_failure_keeps_confirmation_for_retry ... ok
+test tui::input_processor::tests::test_group_leave_confirmation_deletes_and_unsubscribes ... ok
 test tui::input_processor::tests::test_i_key_on_device_row_opens_peer_info_for_exact_device ... ok
-test tui::input_processor::tests::test_i_key_in_peers_tab_opens_peer_info ... ok
 test tui::input_processor::tests::test_legacy_bare_tab_on_chat_tab_still_navigates ... ok
+test tui::input_processor::tests::test_i_key_in_peers_tab_opens_peer_info ... ok
+test tui::input_processor::tests::test_group_leave_failure_keeps_confirmation_for_retry ... ok
 test tui::input_processor::tests::test_legacy_plain_i_on_direct_tab_still_types ... ok
 test tui::input_processor::tests::test_local_nickname_edit_prefills_only_explicit_alias ... ok
 test tui::input_processor::tests::test_local_nickname_submission_empty_cancels ... ok
 test tui::input_processor::tests::test_local_nickname_persistence_failure_keeps_editor_open ... ok
 test tui::input_processor::tests::test_local_nickname_submission_rejects_invalid_and_keeps_open ... ok
 test tui::input_processor::tests::test_message_cursor_moves_clamps_and_highlights_through_real_keys ... ok
-test tui::input_processor::tests::test_local_nickname_submission_persists_and_updates_maps ... ok
 test tui::input_processor::tests::test_modal_editor_swallows_wheel_and_tab_click ... ok
 test tui::input_processor::tests::test_mouse_click_noop_does_not_redraw ... ok
+test tui::input_processor::tests::test_local_nickname_submission_persists_and_updates_maps ... ok
 test tui::input_processor::tests::test_mouse_drag_is_ignored_for_layout_but_tracks_hover_row ... ok
 test tui::input_processor::tests::test_mouse_move_is_ignored_for_layout_but_tracks_hover_row ... ok
 test tui::input_processor::tests::test_mouse_scroll_noop_does_not_redraw ... ok
 test tui::input_processor::tests::test_mouse_wheel_moves_contacts_selection_through_real_dispatch ... ok
 test tui::input_processor::tests::test_mouse_wheel_moves_groups_selection_through_real_dispatch ... ok
-test tui::input_processor::tests::test_mouse_wheel_moves_settings_selection_through_real_dispatch ... ok
 test tui::input_processor::tests::test_mouse_wheel_moves_shares_selection_through_real_dispatch ... ok
+test tui::input_processor::tests::test_mouse_wheel_moves_settings_selection_through_real_dispatch ... ok
 test tui::input_processor::tests::test_mouse_wheel_on_peer_info_is_noop_without_redraw ... ok
 test tui::input_processor::tests::test_n_key_on_peer_info_starts_local_nickname_edit ... ok
 test tui::input_processor::tests::test_n_key_outside_nickname_tabs_stays_plain_input ... ok
@@ -1153,8 +1153,8 @@ test tui::input_processor::tests::test_nickname_submission_trims_valid_input ...
 test tui::input_processor::tests::test_question_mark_opens_shortcut_help_without_typing ... ok
 test tui::input_processor::tests::test_self_nickname_edit_prefills_current_value ... ok
 test tui::input_processor::tests::test_settings_add_prompt_owns_printable_keys ... ok
-test tui::input_processor::tests::test_quick_reaction_digits_apply_the_rust_palette ... ok
 test tui::input_processor::tests::test_settings_shortcut_begins_network_peer_prompts ... ok
+test tui::input_processor::tests::test_quick_reaction_digits_apply_the_rust_palette ... ok
 test tui::input_processor::tests::test_settings_shortcut_x_without_a_selection_is_a_noop ... ok
 test tui::input_processor::tests::test_reapplying_reaction_toggles_off_and_signals_remove ... ok
 test tui::input_processor::tests::test_settings_dial_and_network_peer_session_through_real_keys ... ok
@@ -1193,8 +1193,8 @@ test tui::input_processor::tests::test_share_network_keys_select_peer_and_queue_
 test tui::input_processor::tests::test_share_selection_resets_grant_cursor_through_real_mouse_input ... ok
 test tui::input_processor::tests::test_shift_enter_in_peers_tab_is_noop ... ok
 test tui::input_processor::tests::test_shift_enter_inserts_newline ... ok
-test tui::input_processor::tests::test_stale_rendered_selection_still_consumes_one_esc_layer ... ok
 test tui::input_processor::tests::test_slash_key_on_contacts_starts_a_search_and_filters ... ok
+test tui::input_processor::tests::test_stale_rendered_selection_still_consumes_one_esc_layer ... ok
 test tui::input_processor::tests::test_share_visibility_keys_persist_and_reload ... ok
 test tui::input_processor::tests::test_target_location_url_respects_an_explicit_cursor ... ok
 test tui::input_processor::tests::test_target_location_url_scans_backwards_without_a_cursor ... ok
@@ -1219,10 +1219,10 @@ test tui::input_processor::tests::test_targeted_verbs_use_the_selected_row_throu
 test tui::location_export::tests::test_split_filter_leaves_time_grammar_to_rust ... ok
 test tui::location_export::tests::test_ctrl_l_prompt_owns_keys_and_mouse_on_direct_tab ... ok
 test tui::location_export::tests::test_invalid_filter_reaches_the_canonical_loader_and_keeps_the_prompt ... ok
+test tui::location_export::tests::test_submit_with_no_points_writes_no_file ... ok
 test tui::location_export::tests::test_malformed_filter_keeps_the_prompt_and_never_calls_the_loader ... ok
 test tui::location_export::tests::test_track_preview_caps_and_uses_canonical_rows ... ok
 test tui::location_export::tests::test_track_url_keeps_only_the_newest_max_points ... ok
-test tui::location_export::tests::test_submit_with_no_points_writes_no_file ... ok
 test tui::location_export::tests::test_write_gpx_contains_only_the_supplied_points ... ok
 test tui::main_loop::tests::test_deduplicate_peers_empty ... ok
 test tui::main_loop::tests::test_deduplicate_peers_no_duplicates ... ok
@@ -1241,8 +1241,8 @@ test tui::location_export::tests::test_write_failure_reports_the_path_and_keeps_
 test tui::message_handlers::tests::test_attach_sent_db_id_patches_aligned_slot ... ok
 test tui::message_handlers::tests::test_push_outgoing_broadcast_adds_message ... ok
 test tui::message_handlers::tests::test_push_outgoing_broadcast_peer_id_is_none ... ok
-test tui::message_handlers::tests::test_push_outgoing_broadcast_trims_history ... ok
 test tui::message_handlers::tests::test_group_and_broadcast_send_save_failures_are_visible ... ok
+test tui::message_handlers::tests::test_push_outgoing_broadcast_trims_history ... ok
 test tui::message_handlers::tests::test_push_outgoing_dm_adds_message ... ok
 test tui::message_handlers::tests::test_push_outgoing_dm_separate_peers ... ok
 test tui::message_handlers::tests::test_push_outgoing_dm_trims_history ... ok
@@ -1250,53 +1250,53 @@ test tui::message_handlers::tests::test_send_broadcast_consumes_reply_draft_into
 test tui::message_handlers::tests::test_send_broadcast_saves_to_db ... ok
 test tui::message_handlers::tests::test_send_file_failure_surfaces_popup_and_keeps_composer ... ok
 test tui::message_handlers::tests::test_send_broadcast_updates_state_and_sends_command ... ok
-test tui::message_handlers::tests::test_send_dm_saves_to_db ... ok
+test tui::message_handlers::tests::test_send_message_reports_queue_failure_when_node_channel_closed ... ok
 test tui::message_handlers::tests::test_send_typing_throttles_starts_and_always_sends_stops ... ok
 test tui::message_handlers::tests::test_send_dm_updates_state_and_sends_command ... ok
 test tui::render_loop::layout::tests::test_live_input_section_contacts_without_search_has_plain_title ... ok
 test tui::render_loop::layout::tests::test_live_input_section_shows_armed_reply_preview ... ok
 test tui::message_handlers::tests::test_send_group_saves_sent_row_and_db_id ... ok
+test tui::render_loop::layout::tests::test_live_input_section_shows_contacts_search_title_and_query ... ok
 test tui::render_loop::layout::tests::test_live_input_section_shows_contact_nickname_editor_title ... ok
 test tui::render_loop::layout::tests::test_live_input_section_shows_share_add_files_title_and_path ... ok
-test tui::render_loop::layout::tests::test_live_input_section_shows_contacts_search_title_and_query ... ok
-test tui::message_handlers::tests::test_send_message_reports_queue_failure_when_node_channel_closed ... ok
+test tui::message_handlers::tests::test_send_dm_saves_to_db ... ok
 test tui::render_loop::layout::tests::test_live_input_section_shows_share_creation_title_and_name ... ok
-test tui::render_loop::tests::test_app_state_to_render_state_broadcast_receipts ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_carries_unfiltered_contacts ... ok
+test tui::render_loop::tests::test_app_state_to_render_state_broadcast_receipts ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_connected_peer_ids ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_contact_nickname_editor ... ok
+test tui::render_loop::tests::test_app_state_to_render_state_dm_messages ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_defaults ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_editing_nickname ... ok
-test tui::render_loop::tests::test_app_state_to_render_state_dm_messages ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_input_text ... ok
-test tui::render_loop::tests::test_app_state_to_render_state_last_disconnection ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_log_messages ... ok
+test tui::render_loop::tests::test_app_state_to_render_state_last_disconnection ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_message_selection_index ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_messages ... ok
+test tui::render_loop::tests::test_app_state_to_render_state_network_size_follows_connections ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_network_peers ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_own_user_identity ... ok
-test tui::render_loop::tests::test_app_state_to_render_state_network_size_follows_connections ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_peers ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_popup ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_projected_discovered_shares ... ok
 test tui::render_loop::tests::test_app_state_to_render_state_scroll_and_selection ... ok
 test tui::render_loop::tests::test_delete_prompt_renders_and_ranks_below_group_leave ... ok
-test tui::render_loop::tests::test_call_overlay_renders_each_state ... ok
+test tui::render_loop::tests::test_device_binding_prompt_renders_and_wins_over_popup ... ok
 test tui::render_loop::tests::test_friend_request_prompt_renders_and_ranks_below_device_binding ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_down ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_down_clamps_at_max ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_down_on_empty_list ... ok
-test tui::render_loop::tests::test_device_binding_prompt_renders_and_wins_over_popup ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_home_end ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_other_key_noop ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_page_down ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_page_up ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_up ... ok
 test tui::scroll_handlers::tests::test_compute_peer_selection_up_clamps_at_zero ... ok
+test tui::render_loop::tests::test_call_overlay_renders_each_state ... ok
 test tui::render_loop::tests::test_group_leave_prompt_renders_and_ranks_below_device_binding ... ok
-test tui::render_loop::tests::test_render_popup_text_call_overlay_beats_popup_and_loses_to_device_prompt ... ok
 test tui::scroll_handlers::tests::test_dm_pane_visible_lines_matches_dm_split ... ok
 test tui::scroll_handlers::tests::test_group_page_size_is_one_larger_than_peer_page ... ok
+test tui::render_loop::tests::test_render_popup_text_call_overlay_beats_popup_and_loses_to_device_prompt ... ok
 test tui::scroll_handlers::tests::test_group_page_size_never_zero ... ok
 test tui::scroll_handlers::tests::test_handle_mouse_scroll_chat_tab ... ok
 test tui::scroll_handlers::tests::test_handle_mouse_scroll_dm_bottom_clears_unread ... ok
@@ -1312,8 +1312,8 @@ test tui::scroll_handlers::tests::test_handle_mouse_scroll_shares_moves_selectio
 test tui::scroll_handlers::tests::test_handle_scroll_key_chat_tab ... ok
 test tui::scroll_handlers::tests::test_handle_scroll_key_dm_tab_broadcast_section ... ok
 test tui::scroll_handlers::tests::test_handle_scroll_key_dm_tab_dm_section ... ok
-test tui::scroll_handlers::tests::test_mouse_scroll_chat_down ... ok
 test tui::scroll_handlers::tests::test_handle_scroll_key_peers_tab ... ok
+test tui::scroll_handlers::tests::test_mouse_scroll_chat_down ... ok
 test tui::scroll_handlers::tests::test_mouse_scroll_chat_down_clamps ... ok
 test tui::scroll_handlers::tests::test_log_scroll_all ... ok
 test tui::scroll_handlers::tests::test_mouse_scroll_dm_section_clamps_at_zero ... ok
@@ -1321,87 +1321,87 @@ test tui::scroll_handlers::tests::test_mouse_scroll_dm_section_down_to_bottom_re
 test tui::scroll_handlers::tests::test_mouse_scroll_dm_section_empty_list ... ok
 test tui::scroll_handlers::tests::test_mouse_scroll_dm_section_scrolls_up ... ok
 test tui::scroll_handlers::tests::test_mouse_scroll_dm_section_up_disables_auto_scroll ... ok
+test tui::scroll_handlers::tests::test_mouse_scroll_chat_up_disables_auto_scroll ... ok
 test tui::scroll_handlers::tests::test_mouse_scroll_chat_down_to_bottom_reenables_auto_and_clears_unread ... ok
 test tui::scroll_handlers::tests::test_mouse_scroll_chat_up_from_auto_anchors_at_bottom ... ok
-test tui::scroll_handlers::tests::test_mouse_scroll_chat_up_disables_auto_scroll ... ok
 test tui::scroll_handlers::tests::test_mouse_scroll_dm_tab_heals_missing_state ... ok
+test tui::scroll_handlers::tests::test_nav_back_tab_wraps_to_last ... ok
 test tui::scroll_handlers::tests::test_nav_back_tab_cycles_backward ... ok
 test tui::scroll_handlers::tests::test_nav_cancels_nickname_edit ... ok
-test tui::scroll_handlers::tests::test_nav_back_tab_wraps_to_last ... ok
 test tui::scroll_handlers::tests::test_nav_other_key_is_noop ... ok
 test tui::scroll_handlers::tests::test_nav_tab_cycles_forward ... ok
 test tui::scroll_handlers::tests::test_nav_resets_scroll_offset ... ok
-test tui::scroll_handlers::tests::test_scroll_broadcast_section_down ... ok
 test tui::scroll_handlers::tests::test_nav_tab_wraps_to_first ... ok
-test tui::scroll_handlers::tests::test_scroll_chat_down ... ok
+test tui::scroll_handlers::tests::test_scroll_broadcast_section_down ... ok
 test tui::scroll_handlers::tests::test_scroll_broadcast_section_heals_missing_state ... ok
-test tui::scroll_handlers::tests::test_scroll_broadcast_section_noop_when_empty ... ok
 test tui::scroll_handlers::tests::test_scroll_chat_auto_scroll_stays_at_bottom_on_down ... ok
+test tui::scroll_handlers::tests::test_scroll_broadcast_section_noop_when_empty ... ok
+test tui::scroll_handlers::tests::test_scroll_chat_down ... ok
 test tui::scroll_handlers::tests::test_scroll_chat_end ... ok
 test tui::scroll_handlers::tests::test_scroll_chat_home ... ok
-test tui::scroll_handlers::tests::test_scroll_chat_no_scroll_when_no_messages ... ok
 test tui::scroll_handlers::tests::test_scroll_chat_end_clears_unread ... ok
-test tui::scroll_handlers::tests::test_scroll_chat_up ... ok
+test tui::scroll_handlers::tests::test_scroll_chat_no_scroll_when_no_messages ... ok
 test tui::scroll_handlers::tests::test_scroll_chat_pgdn ... ok
+test tui::scroll_handlers::tests::test_scroll_chat_up ... ok
 test tui::scroll_handlers::tests::test_scroll_chat_up_disables_auto_scroll ... ok
 test tui::scroll_handlers::tests::test_scroll_chat_up_keeps_unread ... ok
-test tui::scroll_handlers::tests::test_scroll_dm_section_end_clamps_at_last_visible_line ... ok
 test tui::scroll_handlers::tests::test_scroll_dm_section_down ... ok
+test tui::scroll_handlers::tests::test_scroll_dm_section_end_clamps_at_last_visible_line ... ok
 test tui::scroll_handlers::tests::test_scroll_dm_section_end_clears_unread ... ok
 test tui::scroll_handlers::tests::test_scroll_dm_section_heals_missing_state ... ok
 test tui::scroll_handlers::tests::test_scroll_group_chat_end_clears_unread ... ok
+test tui::scroll_handlers::tests::test_scroll_dm_section_noop_when_no_state ... ok
 test tui::scroll_handlers::tests::test_scroll_dm_section_up_keeps_unread ... ok
 test tui::scroll_handlers::tests::test_scroll_group_chat_up_keeps_unread ... ok
-test tui::scroll_handlers::tests::test_scroll_dm_section_noop_when_no_state ... ok
 test tui::scroll_handlers::tests::test_scroll_peers_empty_list ... ok
 test tui::scroll_handlers::tests::test_scroll_peers_down ... ok
 test tui::scroll_handlers::tests::test_scroll_peers_no_overflow_above_max ... ok
 test tui::scroll_handlers::tests::test_scroll_peers_home_end ... ok
 test tui::scroll_handlers::tests::test_scroll_peers_no_overflow_below_zero ... ok
-test tui::scroll_handlers::tests::test_scroll_peers_noop_on_other_keys ... ok
 test tui::scroll_handlers::tests::test_scroll_peers_page_down ... ok
-test tui::scroll_handlers::tests::test_scroll_peers_page_up ... ok
-test tui::state::tests::peer_lookup_prompt_reopens_with_the_failed_query ... ok
-test tui::state::tests::discovered_share_selection_follows_rows_across_merge_and_removal ... ok
+test tui::scroll_handlers::tests::test_scroll_peers_noop_on_other_keys ... ok
 test tui::scroll_handlers::tests::test_scroll_peers_up ... ok
+test tui::scroll_handlers::tests::test_scroll_peers_page_up ... ok
+test tui::state::tests::discovered_share_selection_follows_rows_across_merge_and_removal ... ok
+test tui::state::tests::peer_lookup_prompt_reopens_with_the_failed_query ... ok
 test tui::state::tests::selected_contact_helpers_resolve_device_rows ... ok
 test tui::state::tests::share_add_files_prompt_captures_its_target_and_cancels_on_tab_switch ... ok
-test tui::state::tests::share_peer_selection_uses_canonical_order_and_clamps ... ok
 test tui::state::tests::share_creation_prompt_is_modal_and_cancels_on_tab_switch ... ok
+test tui::state::tests::share_peer_selection_uses_canonical_order_and_clamps ... ok
 test tui::state::tests::share_prompt_target_captures_binding_and_prefills_the_root ... ok
+test tui::state::tests::test_active_conversation_key_tracks_the_visible_chat ... ok
 test tui::state::tests::test_app_state_new_defaults ... ok
 test tui::state::tests::test_apply_contact_search_filters_and_restores ... ok
-test tui::state::tests::test_active_conversation_key_tracks_the_visible_chat ... ok
 test tui::state::tests::test_apply_contact_search_keeps_selection_when_it_survives ... ok
 test tui::state::tests::test_blank_wire_id_is_never_replyable_when_selected ... ok
-test tui::state::tests::test_cancel_nickname_edit_when_inactive_is_noop ... ok
 test tui::state::tests::test_cancel_nickname_edit_when_active ... ok
+test tui::state::tests::test_cancel_nickname_edit_when_inactive_is_noop ... ok
 test tui::state::tests::test_contact_matches_name_id_and_device ... ok
 test tui::state::tests::test_clear_typing_forgets_both_directions ... ok
-test tui::state::tests::test_delete_prompt_and_removal_target_newest_sent_broadcast ... ok
-test tui::state::tests::test_contact_search_mode_begin_and_end ... ok
 test tui::state::tests::test_close_dynamic_tab_drops_only_that_conversations_transient_state ... ok
+test tui::state::tests::test_contact_search_mode_begin_and_end ... ok
+test tui::state::tests::test_delete_prompt_and_removal_target_newest_sent_broadcast ... ok
 test tui::state::tests::test_close_dynamic_tab_forgets_typing_and_focuses_left ... ok
 test tui::state::tests::test_delete_prompt_removal_is_scoped_to_dm_and_group ... ok
-test tui::state::tests::test_edit_flow_keeps_multiline_body_through_prefill_and_replacement ... ok
-test tui::state::tests::test_edit_prompt_prefill_cancel_and_in_place_replacement ... ok
 test tui::state::tests::test_format_incoming_with_sender_nickname ... ok
-test tui::state::tests::test_format_messages_from_db_empty ... ok
 test tui::state::tests::test_format_incoming_without_sender_nickname_falls_back_to_display_name ... ok
+test tui::state::tests::test_format_messages_from_db_empty ... ok
 test tui::state::tests::test_format_messages_from_db_restores_edit_marker ... ok
 test tui::state::tests::test_format_messages_outgoing_peer_id_is_none ... ok
-test tui::state::tests::test_format_messages_skipped_when_sent_at_none ... ok
-test tui::state::tests::test_format_messages_peer_id_maps_correctly ... ok
-test tui::state::tests::test_format_outgoing_without_sender_nickname ... ok
-test tui::state::tests::test_format_outgoing_with_sender_nickname ... ok
-test tui::state::tests::test_format_messages_reverses_newest_first_to_oldest_first ... ok
 test tui::state::tests::test_format_messages_records_db_ids_only_for_sent_rows ... ok
-test tui::state::tests::test_message_selection_is_scoped_per_conversation ... ok
+test tui::state::tests::test_format_messages_reverses_newest_first_to_oldest_first ... ok
+test tui::state::tests::test_format_messages_skipped_when_sent_at_none ... ok
+test tui::state::tests::test_format_outgoing_with_sender_nickname ... ok
+test tui::state::tests::test_format_outgoing_without_sender_nickname ... ok
+test tui::state::tests::test_format_messages_peer_id_maps_correctly ... ok
+test tui::state::tests::test_edit_flow_keeps_multiline_body_through_prefill_and_replacement ... ok
+test tui::state::tests::test_edit_prompt_prefill_cancel_and_in_place_replacement ... ok
 test tui::state::tests::test_message_selection_follows_wire_id_when_history_shifts ... ok
 test tui::state::tests::test_group_leave_drops_the_group_selection_and_reply_draft ... ok
-test tui::state::tests::test_message_selection_rendered_anchor_uses_line_occurrence ... ok
-test tui::state::tests::test_message_selection_uses_db_id_when_wire_id_is_absent ... ok
+test tui::state::tests::test_message_selection_is_scoped_per_conversation ... ok
 test tui::state::tests::test_load_and_format_messages_db_failure_returns_empty ... ok
+test tui::state::tests::test_message_selection_uses_db_id_when_wire_id_is_absent ... ok
+test tui::state::tests::test_message_selection_rendered_anchor_uses_line_occurrence ... ok
 test tui::state::tests::test_move_network_peer_selection_clamps ... ok
 test tui::state::tests::test_network_peer_add_prompt_transitions ... ok
 test tui::state::tests::test_open_dm_tab_initializes_both_scroll_panes ... ok
@@ -1413,27 +1413,27 @@ test tui::state::tests::test_reply_draft_capture_clear_and_consume ... ok
 test tui::state::tests::test_reply_drafts_are_scoped_to_a_conversation ... ok
 test tui::state::tests::test_sent_verbs_target_selected_row_without_falling_back ... ok
 test tui::state::tests::test_stale_message_selection_falls_back_to_newest_row ... ok
-test tui::state::tests::test_resort_peers_keeps_all_peers_when_deque_wraps ... ok
 test tui::state::tests::test_target_message_line_returns_last_row_per_chat_tab ... ok
-test tui::state::tests::toggle_expand_contact_adds_and_removes_device_rows ... ok
+test tui::state::tests::test_resort_peers_keeps_all_peers_when_deque_wraps ... ok
+test tui::state::tests::toggle_expand_on_device_row_or_single_device_is_noop ... ok
 test web_options_tests::defaults_are_off_loopback_8080_without_assets ... ok
 test web_options_tests::unknown_args_are_ignored ... ok
 test web_options_tests::web_assets_implies_web_and_keeps_the_path ... ok
 test web_options_tests::web_flag_enables_the_frontend ... ok
 test web_options_tests::web_port_overrides_the_default_and_rejects_garbage ... ok
-test tui::state::tests::toggle_expand_on_device_row_or_single_device_is_noop ... ok
+test tui::state::tests::toggle_expand_contact_adds_and_removes_device_rows ... ok
 test tui::state::tests::test_resort_peers_keeps_selected_contact_across_sort_flip ... ok
 test tui::state::tests::test_target_attachment_path_resolves_broadcast_and_group ... ok
 
-test result: ok. 582 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.91s
+test result: ok. 582 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 24.01s
 
 [1m[92m     Running[0m tests/additional_coverage.rs (target/debug/build/p2p_app/8115ea7eb468648e/out/additional_coverage-8115ea7eb468648e)
 
 running 5 tests
 test test_broadcast_message_debug ... ok
+test test_direct_message_debug ... ok
 test test_network_size_classification ... ok
 test test_swarm_command_debug ... ok
-test test_direct_message_debug ... ok
 test test_swarm_event_debug ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -1443,29 +1443,29 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 15 tests
 test test_behavior_constants ... ok
 test test_broadcast_message_default ... ok
-test test_broadcast_message_fields ... ok
 test test_broadcast_message_clone ... ok
+test test_broadcast_message_fields ... ok
 test test_broadcast_message_serialization ... ok
+test test_build_behaviour_large_network ... ok
 test test_build_behaviour_creates_app_behaviour ... ok
-test test_build_behaviour_medium_network ... ok
 test test_build_behaviour_returns_valid_behaviour ... ok
 test test_direct_message_default ... ok
 test test_direct_message_fields ... ok
 test test_direct_message_serialization ... ok
 test test_direct_message_serialization_roundtrip ... ok
-test test_build_behaviour_large_network ... ok
+test test_build_behaviour_medium_network ... ok
 test test_build_swarm_small_network ... ok
 test test_direct_message_clone ... ok
 
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
 
 [1m[92m     Running[0m tests/db.rs (target/debug/build/p2p_app/c5e5e3e4d54827a8/out/db-c5e5e3e4d54827a8)
 
 running 17 tests
+test test_concurrent_init_uses_isolated_databases ... ok
+test test_db_path_is_stable_and_isolated_per_thread ... ok
 test test_get_database_url_from_set_url ... ok
 test test_get_database_url_set_url ... ok
-test test_db_path_is_stable_and_isolated_per_thread ... ok
-test test_concurrent_init_uses_isolated_databases ... ok
 test test_get_libp2p_identity_creates_keypair ... ok
 test test_get_libp2p_identity_format ... ok
 test test_get_libp2p_identity_is_stable ... ok
@@ -1477,10 +1477,10 @@ test test_release_db_lock ... ok
 test test_release_db_lock_idempotent ... ok
 test test_sqlite_connect_fails_with_bad_path ... ok
 test test_reset_db_url_clears_set_url ... ok
-test test_reset_db_url_then_get_url_without_set_url ... ok
 test test_sqlite_connect_runs_migrations ... ok
+test test_reset_db_url_then_get_url_without_set_url ... ok
 
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
 
 [1m[92m     Running[0m tests/db_selection.rs (target/debug/build/p2p_app/891abb1933037970/out/db_selection-891abb1933037970)
 
@@ -1493,35 +1493,35 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 31 tests
 test test_current_timestamp_returns_positive ... ok
-test test_current_timestamp_within_range ... ok
 test test_format_latency_just_now ... ok
+test test_current_timestamp_within_range ... ok
 test test_format_latency_none ... ok
 test test_format_latency_over_1s ... ok
-test test_format_latency_under_1ms ... ok
-test test_format_peer_datetime ... ok
 test test_format_latency_under_1s ... ok
+test test_format_peer_datetime ... ok
+test test_format_latency_under_1ms ... ok
 test test_format_ping_loss ... ok
 test test_format_rtt_units ... ok
 test test_format_system_time ... ok
+test test_gen_msg_id_multiple_unique ... ok
 test test_format_system_time_now ... ok
 test test_gen_msg_id ... ok
-test test_gen_msg_id_multiple_unique ... ok
-test test_now_timestamp_positive ... ok
+test test_current_timestamp_increases ... ok
 test test_gen_msg_id_not_empty ... ok
-test test_now_timestamp ... ok
-test test_now_timestamp_reasonable ... ok
+test test_now_timestamp_positive ... ok
 test test_peer_display_name_empty ... ok
 test test_peer_display_name_fallback ... ok
-test test_peer_display_name_local_nickname ... ok
+test test_now_timestamp ... ok
+test test_now_timestamp_reasonable ... ok
 test test_peer_display_name_received_nickname ... ok
-test test_peer_display_name_with_nickname ... ok
 test test_short_id_tail_is_the_shared_compact_id_rule ... ok
+test test_peer_display_name_local_nickname ... ok
+test test_peer_display_name_with_nickname ... ok
 test test_peer_id_suffix_last_3_chars ... ok
 test test_short_peer_id_empty ... ok
-test test_current_timestamp_increases ... ok
+test test_short_peer_id_too_short ... ok
 test test_short_peer_id_exact_length ... ok
 test test_short_peer_id_short ... ok
-test test_short_peer_id_too_short ... ok
 test test_with_edited_marker_is_idempotent ... ok
 
 test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -1533,7 +1533,7 @@ test load_location_track_caps_to_the_newest_dms ... ok
 test location_recipients_are_other_devices_of_the_local_user_only ... ok
 test load_location_track_filters_by_device_direction_and_time_window ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.32s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.01s
 
 [1m[92m     Running[0m tests/logging.rs (target/debug/build/p2p_app/b92e8f7b89e06d79/out/logging-b92e8f7b89e06d79)
 
@@ -1548,35 +1548,35 @@ test test_p2plog_info_contains_level ... ok
 test test_p2plog_levels_all ... ok
 test test_strip_ansi_codes ... ok
 test test_strip_ansi_codes_bold ... ok
-test test_push_log_multiple ... ok
 test test_push_log_appears_in_get_tui_logs ... ok
+test test_strip_ansi_codes_empty_string ... ok
 test test_strip_ansi_codes_csi_clear_screen_keeps_following_text ... ok
 test test_strip_ansi_codes_incomplete_csi_dropped ... ok
-test test_register_log_callback_receives_push_log ... ok
 test test_strip_ansi_codes_multiple_sequences ... ok
-test test_strip_ansi_codes_empty_string ... ok
-test test_strip_ansi_codes_mixed ... ok
-test test_strip_ansi_codes_nested ... ok
-test test_strip_ansi_codes_osc_bel_terminated ... ok
-test test_strip_ansi_codes_no_codes ... ok
+test test_push_log_multiple ... ok
+test test_register_log_callback_receives_push_log ... ok
 test test_strip_ansi_codes_only_codes ... ok
+test test_strip_ansi_codes_nested ... ok
+test test_strip_ansi_codes_no_codes ... ok
+test test_strip_ansi_codes_osc_bel_terminated ... ok
+test test_strip_ansi_codes_mixed ... ok
 test test_strip_ansi_codes_osc_st_terminated ... ok
-test test_strip_ansi_codes_plain ... ok
 test test_strip_ansi_codes_preserves_all_non_escape_chars ... ok
+test test_strip_ansi_codes_plain ... ok
 test test_strip_ansi_codes_two_char_sequence ... ok
+test test_tracing_warn_captured_in_logs ... ok
 test test_tracing_error_captured_in_logs ... ok
 test test_tracing_event_with_fields_captured ... ok
-test test_tracing_warn_captured_in_logs ... ok
 
 test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 [1m[92m     Running[0m tests/messages.rs (target/debug/build/p2p_app/dba7bd660837a185/out/messages-dba7bd660837a185)
 
 running 35 tests
-test test_incoming_message_from_silent_peer_shows_generated_name ... ok
-test test_load_direct_messages_empty ... ok
-test test_incoming_nickname_only_message_is_rejected ... ok
 test test_incoming_message_persists_attachment_descriptor ... ok
+test test_incoming_nickname_only_message_is_rejected ... ok
+test test_load_direct_messages_empty ... ok
+test test_incoming_message_from_silent_peer_shows_generated_name ... ok
 test test_load_direct_messages_limit_keeps_newest ... ok
 test test_load_direct_messages_limit_zero ... ok
 test test_load_direct_messages_oldest_first ... ok
@@ -1609,33 +1609,33 @@ test test_save_receipt_different_kinds ... ok
 test test_save_receipt_multiple_peers ... ok
 test test_save_receipt_upsert ... ok
 
-test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.65s
 
 [1m[92m     Running[0m tests/network.rs (target/debug/build/p2p_app/91c31d90581218de/out/network-91c31d90581218de)
 
 running 5 tests
 test test_network_size_boundaries ... ok
-test test_network_size_equality ... ok
 test test_network_size_display ... ok
-test test_network_size_from_peer_count ... ok
 test test_network_size_copy ... ok
+test test_network_size_equality ... ok
+test test_network_size_from_peer_count ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 [1m[92m     Running[0m tests/nickname.rs (target/debug/build/p2p_app/04bb56d35d93c495/out/nickname-04bb56d35d93c495)
 
 running 33 tests
-test test_ensure_self_nickname_generates_if_missing ... ok
-test test_ensure_self_nickname_idempotent ... ok
-test test_ensure_self_nickname_regenerates_invalid_stored_name ... ok
 test test_ensure_self_nickname_returns_existing ... ok
+test test_ensure_self_nickname_generates_if_missing ... ok
+test test_ensure_self_nickname_regenerates_invalid_stored_name ... ok
+test test_ensure_self_nickname_idempotent ... ok
 test test_generate_nickname_deterministic ... ok
 test test_generate_self_nickname_always_valid ... ok
-test test_generate_self_nickname_uniqueness ... ok
-test test_generate_self_nickname_not_empty ... ok
-test test_get_local_nickname_unset ... ok
 test test_generate_self_nickname_contains_hyphen ... ok
+test test_generate_self_nickname_not_empty ... ok
 test test_generate_self_nickname_two_parts ... ok
+test test_generate_self_nickname_uniqueness ... ok
+test test_get_local_nickname_unset ... ok
 test test_get_peer_display_name_all_none ... ok
 test test_get_peer_display_name_assigns_generated_petname_for_silent_peer ... ok
 test test_get_peer_display_name_includes_short_id_suffix ... ok
@@ -1659,111 +1659,111 @@ test test_set_peer_received_nickname_overwrite ... ok
 test test_set_received_nickname_idempotent ... ok
 test test_set_self_nickname_overwrite ... ok
 
-test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.17s
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
 
 [1m[92m     Running[0m tests/p2p_integration.rs (target/debug/build/p2p_app/78e25c322f2b196f/out/p2p_integration-78e25c322f2b196f)
 
 running 10 tests
 test test_auto_discovery_via_mdns ... ignored, requires LAN multicast for mDNS discovery
 test test_connection_with_stale_db_address_and_mdns_recovery ... ignored, requires LAN multicast for mDNS discovery
-[2m2026-12-06T23:00:58.344369Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWPgkbMqXtzBS2XZwNUXNyW5sGxpitGXcBonyToXSZrPNx
-[2m2026-12-06T23:00:58.344369Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWPSs1bayC8VtDPPW8Td94xbRXD8wxeJSeLpPD761zNwf7
-[2m2026-12-06T23:00:58.344369Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWQM6pv2DMjzRnkAhTwhFUGmCHv5pPTPv4JN8HFY5Y4juJ
-[2m2026-12-06T23:00:58.344369Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWSffXdy6Q3WPZ7iY2MuyPsk5whVgZH3c8hEpwDQwCudyo
-[2m2026-12-06T23:00:58.346103Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWQKEvRBS4jjBj1H6rdQiHZ5Z4BA3bXCcD9auNgiZrw9VJ
-[2m2026-12-06T23:00:58.346103Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWPkDJL4g9QmgFQA52XxTaFWbM6V5CoCnGb8oQUY67p79h
-[2m2026-12-06T23:00:58.346117Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWPVAMrLjQTu9KqeQLjrFYzinpjFJxHJg8nrdW4M5oRvhb
-[2m2026-12-06T23:00:58.346117Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWSALXFAwNYJwHC3rxNXJwApVvxxmTWsGK3mxK73NQ38y7
-[2m2026-12-06T23:00:58.346210Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.346211Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.346224Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.346335Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.346335Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.346355Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.346607Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(7) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/46585
-[2m2026-12-06T23:00:58.346605Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(2) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/43993
-[2m2026-12-06T23:00:58.346605Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(3) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/39983
-[2m2026-12-06T23:00:58.346685Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(6) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/39373
-[2m2026-12-06T23:00:58.346702Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(5) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/46281
-[2m2026-12-06T23:00:58.346702Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(4) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/36041
-[2m2026-12-06T23:00:58.346731Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:39983
-[2m2026-12-06T23:00:58.346731Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:43993
-[2m2026-12-06T23:00:58.346748Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:46585
-[2m2026-12-06T23:00:58.347081Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/46281 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/43993
-[2m2026-12-06T23:00:58.347082Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/39373 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/39983
-[2m2026-12-06T23:00:58.347089Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/36041 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/46585
-[2m2026-12-06T23:00:58.347416Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.347498Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:00:58.347583Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(8) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/38871
-[2m2026-12-06T23:00:58.347628Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(1) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/43167
-[2m2026-12-06T23:00:58.347656Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:38871
-[2m2026-12-06T23:00:58.347902Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/43167 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/38871
-[2m2026-12-06T23:00:58.358946Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWPkDJL4g9QmgFQA52XxTaFWbM6V5CoCnGb8oQUY67p79h [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/46585, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:00:58.358946Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWQKEvRBS4jjBj1H6rdQiHZ5Z4BA3bXCcD9auNgiZrw9VJ [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/38871, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:00:58.360910Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWSffXdy6Q3WPZ7iY2MuyPsk5whVgZH3c8hEpwDQwCudyo [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/39983, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:00:58.361502Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWQM6pv2DMjzRnkAhTwhFUGmCHv5pPTPv4JN8HFY5Y4juJ [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/43993, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:00:58.370804Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWPSs1bayC8VtDPPW8Td94xbRXD8wxeJSeLpPD761zNwf7 [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/38871, send_back_addr: /ip4/127.0.0.1/tcp/43167 } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:00:58.370946Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWPgkbMqXtzBS2XZwNUXNyW5sGxpitGXcBonyToXSZrPNx [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/46585, send_back_addr: /ip4/127.0.0.1/tcp/36041 } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:00:58.374578Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWPVAMrLjQTu9KqeQLjrFYzinpjFJxHJg8nrdW4M5oRvhb [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/39983, send_back_addr: /ip4/127.0.0.1/tcp/39373 } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:00:58.375001Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWSALXFAwNYJwHC3rxNXJwApVvxxmTWsGK3mxK73NQ38y7 [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/43993, send_back_addr: /ip4/127.0.0.1/tcp/46281 } [3mtotal_peers[0m[2m=[0m1
-test test_headless_tui_message_format_compatibility ... ok
+[2m2026-12-06T23:02:15.509015Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWDDDkcaWHLnYgkxZo9gfKmEpVkcZJEfSd5Sg1kskqwV42
+[2m2026-12-06T23:02:15.509575Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWHNZMuwAufNcjVpzXfgENCnP3UEeAXoTqKJ6SnqHbs5tA
+[2m2026-12-06T23:02:15.511381Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWQGUgisbDg4ScucTkgLJd35PFhDrGocJLPmtJVYjmSRCP
+[2m2026-12-06T23:02:15.511512Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWCprVhqnkrPRzDJNDQMkQMVFy2vAj3CdyW14uH4geD6JR
+[2m2026-12-06T23:02:15.511570Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.511681Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.511945Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(2) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/42169
+[2m2026-12-06T23:02:15.512072Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(1) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/37069
+[2m2026-12-06T23:02:15.512150Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:42169
+[2m2026-12-06T23:02:15.512712Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/37069 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/42169
+[2m2026-12-06T23:02:15.512785Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWLa5CB6YDad6wTKTGon39Uu1qku58zESyqZT3wCcTrrZR
+[2m2026-12-06T23:02:15.512865Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.512955Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.513140Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(4) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/33313
+[2m2026-12-06T23:02:15.513156Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWNnuBxXU4sq2cXtDtp87NJfANWdBPpye3ehNfG6q3yaNF
+[2m2026-12-06T23:02:15.513269Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(3) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/39755
+[2m2026-12-06T23:02:15.513354Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:33313
+[2m2026-12-06T23:02:15.513828Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/39755 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/33313
+[2m2026-12-06T23:02:15.517179Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWLxE5bdWv4ZaKNCoW4cqE42MJkC6ms7S6YxYAMoW4hamN
+[2m2026-12-06T23:02:15.517266Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.517362Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.519074Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWJyLDYgbE45dR3N5s2obxaa8M6UYV6jX1mtPUYTJATg1g
+[2m2026-12-06T23:02:15.519161Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.519248Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:15.519457Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(8) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/43715
+[2m2026-12-06T23:02:15.519647Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(7) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/41567
+[2m2026-12-06T23:02:15.519762Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:43715
+[2m2026-12-06T23:02:15.520234Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/41567 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/43715
+[2m2026-12-06T23:02:15.520591Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(5) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/34819
+[2m2026-12-06T23:02:15.520753Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(6) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/36811
+[2m2026-12-06T23:02:15.520821Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:34819
+[2m2026-12-06T23:02:15.521231Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/36811 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/34819
+[2m2026-12-06T23:02:15.533047Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWQGUgisbDg4ScucTkgLJd35PFhDrGocJLPmtJVYjmSRCP [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/42169, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:15.534748Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWLa5CB6YDad6wTKTGon39Uu1qku58zESyqZT3wCcTrrZR [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/33313, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:15.542779Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWJyLDYgbE45dR3N5s2obxaa8M6UYV6jX1mtPUYTJATg1g [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/43715, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:15.542887Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWNnuBxXU4sq2cXtDtp87NJfANWdBPpye3ehNfG6q3yaNF [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/34819, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:15.554254Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWHNZMuwAufNcjVpzXfgENCnP3UEeAXoTqKJ6SnqHbs5tA [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/33313, send_back_addr: /ip4/127.0.0.1/tcp/39755 } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:15.554256Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWDDDkcaWHLnYgkxZo9gfKmEpVkcZJEfSd5Sg1kskqwV42 [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/42169, send_back_addr: /ip4/127.0.0.1/tcp/37069 } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:15.569962Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWLxE5bdWv4ZaKNCoW4cqE42MJkC6ms7S6YxYAMoW4hamN [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/34819, send_back_addr: /ip4/127.0.0.1/tcp/36811 } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:15.569966Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWCprVhqnkrPRzDJNDQMkQMVFy2vAj3CdyW14uH4geD6JR [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/43715, send_back_addr: /ip4/127.0.0.1/tcp/41567 } [3mtotal_peers[0m[2m=[0m1
 test test_gossipsub_deduplication ... ok
-[2m2026-12-06T23:01:01.385779Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWDNTqwgUrnLGCqHoTomc6b78yPatT2GyUeaW61tGtUxaE
-[2m2026-12-06T23:01:01.385805Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWBjo7zHaPsieEuDqfVMNZ8pCZ5rS4P3MpHB1RroQmZ9k4
-test test_broadcast_flow_from_sender_to_receiver ... [2m2026-12-06T23:01:01.387353Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWBBgytbLL6boQ2kx6PaBehPkqete7uiZNWhFb5sD8FNK4
-ok
-[2m2026-12-06T23:01:01.387380Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWE1xSCg3YpnNbXy5WLMU7avAPr73guwgCFn5USN1ej5iA
-[2m2026-12-06T23:01:01.387427Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.387440Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.387568Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.387569Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.387699Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(11) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/45049
-[2m2026-12-06T23:01:01.387700Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(10) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/44973
-[2m2026-12-06T23:01:01.387799Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(9) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/42159
-[2m2026-12-06T23:01:01.387823Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(12) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/41133
-[2m2026-12-06T23:01:01.388010Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:45049
-[2m2026-12-06T23:01:01.388035Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:44973
-[2m2026-12-06T23:01:01.388311Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/42159 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/45049
-[2m2026-12-06T23:01:01.388315Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/41133 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/44973
-[2m2026-12-06T23:01:01.389174Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWFPeYUUaj97WM5gD4msht7CxPUsw4WrepYxuQHc7byFu7
-[2m2026-12-06T23:01:01.390743Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWLtmeDGN9X5QYmVXcTxJgwexv3gAbx4HVoyAEMkRdb985
-[2m2026-12-06T23:01:01.390820Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.390881Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.390991Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(14) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/38973
-[2m2026-12-06T23:01:01.391082Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(13) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/45109
-[2m2026-12-06T23:01:01.391145Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:38973
-[2m2026-12-06T23:01:01.391395Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/45109 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/38973
+[2m2026-12-06T23:02:18.576349Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWPnAyVtj8nQboHrwc6YRt92VXVGTGH6bvM2VdHWUFjdVd
+[2m2026-12-06T23:02:18.579122Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWRBdEWPx2xoiRSimZc3KiHE99XHDCPNpXFCGojJ8etZMY
+[2m2026-12-06T23:02:18.579241Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.579354Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.579572Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(9) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/37889
+[2m2026-12-06T23:02:18.579738Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(10) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/38847
+[2m2026-12-06T23:02:18.579839Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:37889
+[2m2026-12-06T23:02:18.580370Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/38847 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/37889
 test test_bidirectional_messages ... ok
-[2m2026-12-06T23:01:01.394895Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWKq5YPgAjZzEfCF1KMe8jAFpTBQ7fkYVusUjgJrTAjCWD
-[2m2026-12-06T23:01:01.396348Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWJUrWEU32LbCxp2GivMKZFUdq3umhCMgx2A3KmU2qQHaN
-[2m2026-12-06T23:01:01.396424Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.396500Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
-[2m2026-12-06T23:01:01.396596Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(15) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/43243
-[2m2026-12-06T23:01:01.396674Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(16) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/34951
-[2m2026-12-06T23:01:01.396716Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:43243
-[2m2026-12-06T23:01:01.396962Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/34951 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/43243
-[2m2026-12-06T23:01:01.399171Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWBjo7zHaPsieEuDqfVMNZ8pCZ5rS4P3MpHB1RroQmZ9k4 [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/44973, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:01:01.399354Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWBBgytbLL6boQ2kx6PaBehPkqete7uiZNWhFb5sD8FNK4 [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/45049, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:01:01.402035Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWLtmeDGN9X5QYmVXcTxJgwexv3gAbx4HVoyAEMkRdb985 [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/38973, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:01:01.407608Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWKq5YPgAjZzEfCF1KMe8jAFpTBQ7fkYVusUjgJrTAjCWD [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/43243, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:01:01.408949Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWE1xSCg3YpnNbXy5WLMU7avAPr73guwgCFn5USN1ej5iA [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/44973, send_back_addr: /ip4/127.0.0.1/tcp/41133 } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:01:01.411943Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWDNTqwgUrnLGCqHoTomc6b78yPatT2GyUeaW61tGtUxaE [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/45049, send_back_addr: /ip4/127.0.0.1/tcp/42159 } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:01:01.415157Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWFPeYUUaj97WM5gD4msht7CxPUsw4WrepYxuQHc7byFu7 [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/38973, send_back_addr: /ip4/127.0.0.1/tcp/45109 } [3mtotal_peers[0m[2m=[0m1
-[2m2026-12-06T23:01:01.427623Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWJUrWEU32LbCxp2GivMKZFUdq3umhCMgx2A3KmU2qQHaN [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/43243, send_back_addr: /ip4/127.0.0.1/tcp/34951 } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.588041Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWE4HVCjPT8prvNQ6n7WSzEWxD27dKWRA79RxKUiELNTdG
+test test_headless_tui_message_format_compatibility ... ok
+[2m2026-12-06T23:02:18.590898Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWCZL3xGEiG37nnfj8dCGeyEVo4TiVko6JSjsitKchpv9y
+[2m2026-12-06T23:02:18.591017Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.591128Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.591310Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(12) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/35627
+[2m2026-12-06T23:02:18.591575Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(11) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/46569
+[2m2026-12-06T23:02:18.591686Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:35627
+[2m2026-12-06T23:02:18.592238Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/46569 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/35627
+[2m2026-12-06T23:02:18.592670Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWPcmm6mCyJL7PaiepVmghu9L354QfpGbrNtKBNYgZy3ar
+test test_broadcast_flow_from_sender_to_receiver ... ok
+[2m2026-12-06T23:02:18.597829Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWPfhvh618gsSusryDGjGsT2HLWAEvfcXnNGqTtBFgc3ek
+[2m2026-12-06T23:02:18.597958Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.598067Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.598239Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(13) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/40363
+[2m2026-12-06T23:02:18.598434Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(14) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/35845
+[2m2026-12-06T23:02:18.598551Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:40363
+[2m2026-12-06T23:02:18.599094Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/35845 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/40363
+[2m2026-12-06T23:02:18.599185Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWGoEEdiccxQAqprFeDLUycBLykt4NfmZib7Y4qoWX5SN7
+[2m2026-12-06T23:02:18.600909Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWPnAyVtj8nQboHrwc6YRt92VXVGTGH6bvM2VdHWUFjdVd [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/37889, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.602429Z[0m [32m INFO[0m [2mlibp2p_swarm[0m[2m:[0m [3mlocal_peer_id[0m[2m=[0m12D3KooWGkC5WaFukpQe2ZQy6N6YGQxn3od58h6z79wP4QYC1S27
+[2m2026-12-06T23:02:18.602697Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.602797Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m listening on 127.0.0.1:0
+[2m2026-12-06T23:02:18.602950Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(15) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/44789
+[2m2026-12-06T23:02:18.603127Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m New listener address [3mlistener[0m[2m=[0mListenerId(16) [3maddress[0m[2m=[0m/ip4/127.0.0.1/tcp/34309
+[2m2026-12-06T23:02:18.603204Z[0m [34mDEBUG[0m [2mlibp2p_tcp[0m[2m:[0m dialing address [3maddress[0m[2m=[0m127.0.0.1:44789
+[2m2026-12-06T23:02:18.603702Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_tcp[0m[2m:[0m Incoming connection from remote at local [3mremote_address[0m[2m=[0m/ip4/127.0.0.1/tcp/34309 [3mlocal_address[0m[2m=[0m/ip4/127.0.0.1/tcp/44789
+[2m2026-12-06T23:02:18.611963Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWCZL3xGEiG37nnfj8dCGeyEVo4TiVko6JSjsitKchpv9y [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/35627, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.616556Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWRBdEWPx2xoiRSimZc3KiHE99XHDCPNpXFCGojJ8etZMY [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/37889, send_back_addr: /ip4/127.0.0.1/tcp/38847 } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.619580Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWPcmm6mCyJL7PaiepVmghu9L354QfpGbrNtKBNYgZy3ar [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/40363, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.628646Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWGoEEdiccxQAqprFeDLUycBLykt4NfmZib7Y4qoWX5SN7 [3mendpoint[0m[2m=[0mDialer { address: /ip4/127.0.0.1/tcp/44789, role_override: Dialer, port_use: Reuse } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.638670Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWE4HVCjPT8prvNQ6n7WSzEWxD27dKWRA79RxKUiELNTdG [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/35627, send_back_addr: /ip4/127.0.0.1/tcp/46569 } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.649581Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWPfhvh618gsSusryDGjGsT2HLWAEvfcXnNGqTtBFgc3ek [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/40363, send_back_addr: /ip4/127.0.0.1/tcp/35845 } [3mtotal_peers[0m[2m=[0m1
+[2m2026-12-06T23:02:18.665225Z[0m [34mDEBUG[0m [1mSwarm::poll[0m: [2mlibp2p_swarm[0m[2m:[0m Connection established [3mpeer[0m[2m=[0m12D3KooWGkC5WaFukpQe2ZQy6N6YGQxn3od58h6z79wP4QYC1S27 [3mendpoint[0m[2m=[0mListener { local_addr: /ip4/127.0.0.1/tcp/44789, send_back_addr: /ip4/127.0.0.1/tcp/34309 } [3mtotal_peers[0m[2m=[0m1
 test test_mdns_peer_discovery ... ok
 test test_nickname_in_message_flow ... ok
 test test_p2p_message_transfer ... ok
 test test_two_peers_exchange_broadcast ... ok
 
-test result: ok. 8 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 6.10s
+test result: ok. 8 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 6.17s
 
 [1m[92m     Running[0m tests/peers.rs (target/debug/build/p2p_app/e980c0a9e4f2cee2/out/peers-e980c0a9e4f2cee2)
 
 running 23 tests
-test test_get_network_size_small_when_empty ... ok
 test test_existing_local_peer_id_does_not_provision ... ok
-test test_get_average_peer_count_with_data ... ok
 test test_get_average_peer_count_zero_when_empty ... ok
+test test_get_average_peer_count_with_data ... ok
+test test_get_network_size_small_when_empty ... ok
 test test_get_network_size_thresholds ... ok
 test test_load_known_peers_deduplicates ... ok
 test test_load_known_peers_empty ... ok
@@ -1784,35 +1784,35 @@ test test_save_peer_multiple_addresses ... ok
 test test_save_peer_update_overwrites ... ok
 test test_save_peer_upserts_on_conflict ... ok
 
-test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.15s
 
 [1m[92m     Running[0m tests/swarm_handler.rs (target/debug/build/p2p_app/b57fdcd416bbe746/out/swarm_handler-b57fdcd416bbe746)
 
 running 22 tests
-test test_build_broadcast_message ... ok
 test test_build_broadcast_message_all_none ... ok
 test test_build_broadcast_message_empty_content ... ok
-test test_build_broadcast_message_long_content ... ok
+test test_build_broadcast_message ... ok
 test test_build_broadcast_message_no_metadata ... ok
 test test_build_broadcast_message_only_msg_id ... ok
 test test_build_broadcast_message_only_nickname ... ok
+test test_build_broadcast_message_long_content ... ok
 test test_build_broadcast_message_special_chars ... ok
 test test_serialize_broadcast_message_none ... ok
 test test_serialize_broadcast_message_some ... ok
 test test_publish_with_no_peers_logs_error_and_continues ... ok
 test test_send_dm_invalid_peer_id_is_ignored ... ok
-test test_share_blob_pull_applies_with_separate_node_databases ... ok
 test test_spawn_handler_broadcast_message ... ok
 test test_spawn_handler_broadcast_receipt ... ok
+test test_share_blob_pull_applies_with_separate_node_databases ... ok
+test test_handler_survives_command_sender_drop ... ok
 test test_spawn_handler_call_media_roundtrip ... ok
 test test_spawn_handler_direct_message ... ok
 test test_spawn_handler_direct_message_receipt ... ok
 test test_spawn_handler_nickname_only_dm_surfaces ... ok
 test test_spawn_handler_dm_store_and_forward_on_reconnect ... ok
-test test_handler_survives_command_sender_drop ... ok
 test test_spawn_handler_share_offer_manifest_and_revision_retry ... ok
 
-test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
 
 [1m[92m     Running[0m tests/test_utils.rs (target/debug/build/p2p_app/46fe2e18ae6d1c66/out/test_utils-46fe2e18ae6d1c66)
 
@@ -1826,14 +1826,14 @@ running 11 tests
 test test_broadcast_message_struct ... ok
 test test_dm_tab_creation ... ok
 test test_dynamic_tabs_operations ... ok
-test test_direct_message_struct ... ok
 test test_message_meta_serialization ... ok
+test test_direct_message_struct ... ok
 test test_network_size_classification ... ok
-test test_swarm_event_variants ... ok
-test test_tab_content_variants ... ok
-test test_swarm_command_variants ... ok
 test test_peer_display_name_precedence ... ok
+test test_swarm_command_variants ... ok
+test test_swarm_event_variants ... ok
 test test_tui_test_state ... ok
+test test_tab_content_variants ... ok
 
 test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -1841,66 +1841,66 @@ test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 running 63 tests
 test test_calculate_content_start_row_equals_first_message_row ... ok
-test test_formatted_dm_messages_unknown_peer ... ok
-test test_formatted_logs_empty ... ok
 test test_first_message_row_equals_header_plus_two ... ok
 test test_formatted_messages_empty ... ok
-test test_formatted_peers_empty ... ok
-test test_handle_mouse_click_before_first_row_returns_none ... ok
-test test_handle_mouse_click_past_last_message_returns_none ... ok
-test test_handle_notification_click_broadcasts_col ... ok
+test test_formatted_dm_messages_unknown_peer ... ok
 test test_formatted_messages_with_content ... ok
-test test_handle_notification_click_dm_col ... ok
+test test_formatted_peers_empty ... ok
+test test_formatted_logs_empty ... ok
 test test_handle_mouse_click_returns_peer_for_message ... ok
-test test_input_text_empty_initially ... ok
-test test_list_header_start_row_no_unread ... ok
+test test_handle_notification_click_broadcasts_col ... ok
+test test_handle_notification_click_dm_col ... ok
+test test_handle_mouse_click_before_first_row_returns_none ... ok
 test test_handle_notification_click_none_when_no_unread ... ok
 test test_handle_tab_click_chat ... ok
+test test_handle_mouse_click_past_last_message_returns_none ... ok
+test test_input_text_empty_initially ... ok
+test test_list_header_start_row_no_unread ... ok
 test test_list_header_start_row_with_unread_broadcasts ... ok
-test test_peer_info_returns_string ... ok
-test test_tab_content_chat ... ok
 test test_list_header_start_row_with_unread_dms ... ok
+test test_peer_info_returns_string ... ok
 test test_status_text ... ok
+test test_tab_content_chat ... ok
 test test_tab_content_log ... ok
 test test_tui_test_state_default_equals_new ... ok
 test test_tab_content_peers ... ok
 test test_tab_titles ... ok
 test test_with_messages_and_width ... ok
-test tests::test_dm_tab_clone ... ok
 test tests::test_calculate_content_start_row ... ok
 test tests::test_dm_notification_tracking ... ok
+test tests::test_dm_tab_clone ... ok
+test tests::test_dm_tab_partial_eq ... ok
 test tests::test_dm_tab_debug_format ... ok
 test tests::test_dm_tab_new ... ok
-test tests::test_dm_tab_short_id_consistency ... ok
-test tests::test_dm_tab_partial_eq ... ok
 test tests::test_dm_tab_short_id ... ok
+test tests::test_dm_tab_short_id_consistency ... ok
 test tests::test_dynamic_tabs_add_remove ... ok
 test tests::test_dynamic_tabs_dm_tabs_are_peer_scoped ... ok
 test tests::test_dynamic_tabs_remove_nonexistent ... ok
-test tests::test_dynamic_tabs_total_tab_count ... ok
 test tests::test_empty_messages_handling ... ok
 test tests::test_dynamic_tabs_all_titles_empty ... ok
+test tests::test_dynamic_tabs_total_tab_count ... ok
 test tests::test_handle_mouse_click_empty_messages ... ok
-test tests::test_handle_mouse_click_outside_bounds ... ok
-test tests::test_handle_mouse_click_first_message ... ok
-test tests::test_handle_mouse_click_second_message ... ok
 test tests::test_handle_mouse_click_multiline_message ... ok
-test tests::test_handle_mouse_click_with_different_terminal_width ... ok
+test tests::test_handle_mouse_click_first_message ... ok
+test tests::test_handle_mouse_click_outside_bounds ... ok
 test tests::test_handle_mouse_click_with_notification_shifts_messages ... ok
+test tests::test_handle_mouse_click_second_message ... ok
+test tests::test_handle_mouse_click_with_different_terminal_width ... ok
 test tests::test_handle_mouse_click_with_scroll_offset ... ok
 test tests::test_handle_notification_click_boundary ... ok
-test tests::test_handle_tab_click ... ok
 test tests::test_handle_notification_click_no_notifications ... ok
+test tests::test_handle_tab_click ... ok
+test tests::test_notification_click_broadcasts ... ok
 test tests::test_layout_rows_no_notification ... ok
 test tests::test_layout_rows_with_notification ... ok
-test tests::test_notification_target_clone ... ok
-test tests::test_notification_click_broadcasts ... ok
 test tests::test_notification_click_dm ... ok
-test tests::test_notification_with_multiple_dms ... ok
+test tests::test_notification_target_clone ... ok
 test tests::test_peer_extraction_no_brackets ... ok
+test tests::test_notification_with_multiple_dms ... ok
 test tests::test_tab_content_is_input_enabled ... ok
-test tests::test_tab_content_mapping ... ok
 test tests::test_tui_test_state_custom_messages ... ok
+test tests::test_tab_content_mapping ... ok
 test tests::test_tab_content_peer_id ... ok
 test tests::test_dynamic_tabs_titles ... ok
 
@@ -1910,35 +1910,35 @@ test result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 running 36 tests
 test test_disable_auto_scroll_to_max ... ok
-test test_format_latency_milliseconds_boundary ... ok
 test test_format_latency_near_one_second ... ok
 test test_handle_scroll_home_clears_auto_scroll ... ok
-test test_handle_scroll_page_down_clamps_at_max ... ok
+test test_handle_scroll_end_sets_auto_scroll ... ok
+test test_format_latency_milliseconds_boundary ... ok
 test test_handle_scroll_key_for_section ... ok
 test test_handle_scroll_key_invalid_action ... ok
-test test_handle_scroll_end_sets_auto_scroll ... ok
-test test_key_code_to_scroll_action_end ... ok
 test test_handle_scroll_up_from_auto_jumps_to_bottom_first ... ok
 test test_key_code_to_scroll_action_down ... ok
-test test_key_code_to_scroll_action_home ... ok
+test test_key_code_to_scroll_action_end ... ok
 test test_key_code_to_scroll_action_invalid ... ok
 test test_key_code_to_scroll_action_page_down ... ok
 test test_key_code_to_scroll_action_page_up ... ok
+test test_handle_scroll_page_down_clamps_at_max ... ok
+test test_key_code_to_scroll_action_home ... ok
 test test_key_code_to_scroll_action_up ... ok
-test test_message_line_count ... ok
 test test_message_line_count_all_newlines ... ok
-test test_message_line_count_empty_string ... ok
-test test_message_line_count_single_short_line ... ok
-test test_message_line_count_wraps_long_line ... ok
-test test_message_line_count_zero_width_returns_one ... ok
 test test_message_line_count_multiline_with_empty_line ... ok
-test test_scroll_down_lines ... ok
-test test_relabel_dm_transcript_empty ... ok
+test test_message_line_count_single_short_line ... ok
+test test_message_line_count ... ok
+test test_message_line_count_empty_string ... ok
+test test_message_line_count_zero_width_returns_one ... ok
 test test_relabel_dm_transcript_no_match ... ok
+test test_message_line_count_wraps_long_line ... ok
+test test_relabel_dm_transcript_empty ... ok
+test test_scroll_up_lines ... ok
 test test_relabel_dm_transcript_replaces_matching_lines ... ok
+test test_scroll_down_lines ... ok
 test test_scroll_down_with_auto_scroll_already_active ... ok
 test test_sort_peers_by_last_seen ... ok
-test test_scroll_up_lines ... ok
 test test_sort_peers_empty ... ok
 test test_sort_peers_preserves_selection ... ok
 test test_sort_peers_with_same_timestamp ... ok
@@ -1952,25 +1952,25 @@ test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 running 18 tests
 test test_nickname_display_consistency ... ok
-test test_tui_dm_tab_creation_on_peer_connection ... ok
 test test_tui_dm_history_per_peer_bounded ... ok
 test test_tui_input_clearing_after_send ... ok
-test test_tui_message_history_bounded ... ok
+test test_tui_dm_tab_creation_on_peer_connection ... ok
 test test_tui_input_enabled_only_on_chat_tabs ... ok
-test test_tui_message_sending_dm ... ok
 test test_tui_message_sending_broadcast ... ok
+test test_tui_message_history_bounded ... ok
+test test_tui_message_sending_dm ... ok
 test test_tui_mixed_tab_session_simulation ... ok
-test test_tui_peer_deduplication_with_limit ... ok
 test test_tui_mouse_capture_toggle ... ok
 test test_tui_no_duplicate_peers_on_reconnect ... ok
-test test_tui_scroll_state_management ... ok
-test test_tui_peer_info_tab_usage_simulation ... ok
-test test_tui_tab_navigation_backward ... ok
+test test_tui_peer_deduplication_with_limit ... ok
 test test_tui_tab_navigation ... ok
+test test_tui_tab_navigation_backward ... ok
 test test_tui_whitespace_message_not_sent ... ok
+test test_tui_peer_info_tab_usage_simulation ... ok
+test test_tui_scroll_state_management ... ok
 test test_tui_peer_display_limit ... ok
 
-test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
 [1m[92m     Running[0m tests/tui_render_integration.rs (target/debug/build/p2p_app/886965516dfd42d7/out/tui_render_integration-886965516dfd42d7)
 
@@ -1988,18 +1988,18 @@ test render_tests::test_render_dm_content_library ... ok
 test render_tests::test_render_dm_broadcast_context_shows_reaction_suffix ... ok
 test render_tests::test_render_dm_no_unread_banner_when_zero ... ok
 test render_tests::test_render_dm_content_shows_typing_indicator ... ok
+test render_tests::test_render_group_chat_header_matches_flutter ... ok
 test render_tests::test_render_dm_shows_unread_banner_for_that_peer_only ... ok
 test render_tests::test_render_dm_shows_canonical_location_message_as_plain_text ... ok
-test render_tests::test_render_group_chat_header_matches_flutter ... ok
 test render_tests::test_render_input_section_library ... ok
+test render_tests::test_render_frame_with_library ... ok
 test render_tests::test_render_input_section_creating_group_shows_prompt_and_text ... ok
 test render_tests::test_render_group_shows_unread_banner ... ok
-test render_tests::test_render_frame_with_library ... ok
 test render_tests::test_render_input_section_titles_contacts_search ... ok
-test render_tests::test_render_input_section_titles_nickname_flavors ... ok
 test render_tests::test_render_log_content_library ... ok
-test render_tests::test_render_peer_info_omits_stats_for_peer_without_a_contact_row ... ok
+test render_tests::test_render_input_section_titles_nickname_flavors ... ok
 test render_tests::test_render_peer_info_shows_contact_message_stats ... ok
+test render_tests::test_render_peer_info_omits_stats_for_peer_without_a_contact_row ... ok
 test render_tests::test_render_peer_info_shows_generated_name_origin ... ok
 test render_tests::test_render_peer_info_shows_name_origin_from_canonical_classifier ... ok
 test render_tests::test_render_peer_info_shows_ping_quality ... ok
@@ -2011,14 +2011,14 @@ test render_tests::test_render_peers_content_library ... ok
 test render_tests::test_render_peer_info_shows_the_blocked_state_and_toggle_hint ... ok
 test render_tests::test_render_popup_library ... ok
 test render_tests::test_render_peers_search_shows_visible_over_total_count ... ok
-test render_tests::test_render_peers_shows_total_count_in_title ... ok
-test render_tests::test_render_settings_content_connected_peers_shown ... ok
 test render_tests::test_render_settings_content_known_but_not_connected_is_not_listed ... ok
+test render_tests::test_render_settings_content_connected_peers_shown ... ok
+test render_tests::test_render_peers_shows_total_count_in_title ... ok
 test render_tests::test_render_settings_content_network_peers ... ok
 test render_tests::test_render_settings_content_network_details ... ok
 test render_tests::test_render_settings_content_network_peers_empty ... ok
-test render_tests::test_render_settings_content_no_connections_shows_last_connected ... ok
 test render_tests::test_render_settings_content_own_user_identity ... ok
+test render_tests::test_render_settings_content_no_connections_shows_last_connected ... ok
 test render_tests::test_render_settings_content_own_user_unprovisioned ... ok
 test render_tests::test_render_shares_marks_manifest_deletion_cursor_and_stale_snapshot ... ok
 test render_tests::test_render_shares_public_share_hides_grants ... ok
@@ -2026,9 +2026,9 @@ test render_tests::test_render_shares_shows_grants_for_private_share ... ok
 test render_tests::test_render_shortcuts_help_popup_library ... ok
 test render_tests::test_render_shortcuts_library ... ok
 test render_tests::test_render_status_bar_library ... ok
-test render_tests::test_render_tabs_library ... ok
-test render_tests::test_render_settings_content_splits_settings_from_info ... ok
 test render_tests::test_render_settings_content_single_fallback_uses_recent_peer ... ok
+test render_tests::test_render_settings_content_splits_settings_from_info ... ok
+test render_tests::test_render_tabs_library ... ok
 test render_tests::test_settings_visual_lines_informational_rows_have_no_target ... ok
 test render_tests::test_shortcuts_copy_hint_only_on_chat_tabs ... ok
 test render_tests::test_shortcuts_ctrl_p_hint_only_on_tabs_with_a_peer_target ... ok
@@ -2049,7 +2049,7 @@ test test_add_message ... ok
 test test_add_message_empty_string ... ok
 test test_add_message_multiple_calls ... ok
 test test_add_peer ... ok
-test render_tests::test_render_peers_scrolls_viewport_but_keeps_selection_visible ... ok
+test render_tests::test_settings_visual_lines_orders_peer_rows_by_peer_id ... ok
 test test_broadcast_receipt_prefix_no_receipts ... ok
 test test_broadcast_receipt_prefix_with_receipt ... ok
 test test_calc_visible_strings ... ok
@@ -2069,7 +2069,7 @@ test test_get_tab_content_different_tabs ... ok
 test test_get_tab_content_dm ... ok
 test test_get_tab_content_log ... ok
 test test_get_tab_content_peers ... ok
-test render_tests::test_settings_visual_lines_orders_peer_rows_by_peer_id ... ok
+test test_render_shares_shows_discovered_offers_even_without_a_local_share ... ok
 test test_row_to_visible_index_exact_last_item ... ok
 test test_row_to_visible_index_in_range ... ok
 test test_row_to_visible_index_multiline_items ... ok
@@ -2082,38 +2082,38 @@ test test_state_input_text ... ok
 test test_state_peer_selection ... ok
 test test_state_popup ... ok
 test test_state_scroll_defaults ... ok
-test test_render_shares_shows_discovered_offers_even_without_a_local_share ... ok
+test test_add_peer_multiple ... ok
 test test_state_with_sample_data_extra ... ok
 test test_tui_tab_content_is_input_enabled ... ok
-test test_add_peer_multiple ... ok
-test test_tui_render_state_with_sample_data ... ok
 test test_with_sample_data_contains_content ... ok
+test test_tui_render_state_with_sample_data ... ok
 test render_tests::test_settings_visual_lines_wrapped_peer_rows_keep_their_target ... ok
+test render_tests::test_render_peers_scrolls_viewport_but_keeps_selection_visible ... ok
 
-test result: ok. 114 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+test result: ok. 114 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.90s
 
 [1m[92m     Running[0m tests/tui_state.rs (target/debug/build/p2p_app/531b5bd7b65e13ae/out/tui_state-531b5bd7b65e13ae)
 
 running 26 tests
 test test_add_dm_tab_returns_index_and_deduplicates ... ok
-test test_dm_tab_count_after_remove ... ok
 test test_dm_tab_count ... ok
-test test_dm_tab_short_id ... ok
+test test_dm_tab_count_after_remove ... ok
 test test_dm_tab_new ... ok
-test test_dynamic_tabs_add_existing_dm_returns_existing_index ... ok
+test test_dm_tab_short_id ... ok
+test test_dynamic_tabs_add_dm_returns_index ... ok
 test test_dm_tab_short_id_long_peer ... ok
 test test_dynamic_tabs_add_dm ... ok
-test test_dynamic_tabs_add_dm_returns_index ... ok
+test test_dynamic_tabs_add_existing_dm_returns_existing_index ... ok
 test test_dynamic_tabs_new ... ok
 test test_dynamic_tabs_remove_dm ... ok
 test test_dynamic_tabs_tab_index_to_content ... ok
-test test_dynamic_tabs_total_tab_count ... ok
 test test_notification_target_broadcasts ... ok
+test test_dynamic_tabs_total_tab_count ... ok
 test test_notification_target_dm ... ok
 test test_remove_dm_tab_by_peer_id ... ok
 test test_remove_dm_tab_nonexistent ... ok
-test test_tab_content_direct ... ok
 test test_tab_content_chat ... ok
+test test_tab_content_direct ... ok
 test test_tab_content_is_input_enabled ... ok
 test test_tab_content_peer_id ... ok
 test test_tui_test_state_new ... ok
@@ -2122,55 +2122,55 @@ test test_tui_test_state_with_width ... ok
 test test_dynamic_tabs_all_titles ... ok
 test test_dynamic_tabs_dm_tab_titles ... ok
 
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
 
 [1m[92m     Running[0m tests/tui_tasks.rs (target/debug/build/p2p_app/f1e94132631ff352/out/tui_tasks-f1e94132631ff352)
 
 running 10 tests
-test tui_architecture_tests::test_appstate_no_duplicate_peers ... ok
 test tui_architecture_tests::test_appstate_message_history_bounded ... ok
+test tui_architecture_tests::test_appstate_no_duplicate_peers ... ok
 test tui_architecture_tests::test_appstate_dm_history_per_peer_bounded ... ok
-test tui_architecture_tests::test_appstate_concurrent_access ... ok
-test tui_architecture_tests::test_message_with_peer_id ... ok
 test tui_architecture_tests::test_appstate_peer_removal ... ok
 test tui_architecture_tests::test_message_without_peer_id ... ok
-test tui_architecture_tests::test_multiple_peers_same_dm_conversation ... ok
+test tui_architecture_tests::test_message_with_peer_id ... ok
+test tui_architecture_tests::test_appstate_concurrent_access ... ok
 test tui_architecture_tests::test_saturating_peer_counter ... ok
+test tui_architecture_tests::test_multiple_peers_same_dm_conversation ... ok
 test tui_architecture_tests::test_appstate_peer_list_bounded ... ok
 
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
 
 [1m[92m     Running[0m tests/types.rs (target/debug/build/p2p_app/c317e910b309810f/out/types-c317e910b309810f)
 
 running 31 tests
 test broadcast_message_default ... ok
-test broadcast_message_fields ... ok
 test build_broadcast_message_sets_sent_at ... ok
+test broadcast_message_fields ... ok
 test build_broadcast_message_with_all_fields ... ok
-test direct_message_fields ... ok
 test current_timestamp_is_positive ... ok
 test direct_message_default ... ok
+test direct_message_fields ... ok
 test format_latency_sub_ms ... ok
 test format_latency_unknown ... ok
-test gen_msg_ids_are_unique ... ok
-test format_system_time_contains_time_separators ... ok
 test gen_msg_id_is_non_empty ... ok
-test network_size_display ... ok
-test network_size_equality ... ok
+test format_system_time_contains_time_separators ... ok
 test network_size_from_peer_count_classifications ... ok
+test network_size_display ... ok
+test gen_msg_ids_are_unique ... ok
+test network_size_equality ... ok
 test now_timestamp_is_19_chars ... ok
-test short_peer_id_last_8_chars ... ok
-test peer_display_name_falls_back_to_short_id ... ok
-test peer_display_name_falls_back_to_received ... ok
-test swarm_command_send_dm ... ok
 test peer_display_name_prefers_local_nickname ... ok
+test peer_display_name_falls_back_to_received ... ok
+test peer_display_name_falls_back_to_short_id ... ok
+test short_peer_id_last_8_chars ... ok
 test short_peer_id_shorter_than_8 ... ok
 test swarm_command_publish ... ok
-test swarm_event_direct_message ... ok
-test swarm_event_peer_connected ... ok
-test swarm_event_peer_disconnected ... ok
 test swarm_event_broadcast_message ... ok
+test swarm_event_direct_message ... ok
+test swarm_command_send_dm ... ok
+test swarm_event_peer_disconnected ... ok
 test swarm_event_listen_addr_established ... ok
+test swarm_event_peer_connected ... ok
 test swarm_event_peer_discovered ... ok
 test swarm_event_peer_expired ... ok
 test swarm_event_receipt ... ok
@@ -2190,7 +2190,7 @@ Exit code: 0
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m   Compiling[0m libp2p-noise v0.47.0
 [1m[92m   Compiling[0m libp2p v0.57.1
-[1m[92m    Finished[0m `release` profile [optimized] target(s) in 1m 42s
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 2m 30s
 Exit code: 0
 
 --- minimal [PASS] ---
@@ -2207,7 +2207,7 @@ Exit code: 0
    [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 [1m[33mwarning[0m: `p2p_app` (lib) generated 1 warning (run `cargo fix --lib -p p2p_app` to apply 1 suggestion)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 13.96s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 20.50s
 Exit code: 0
 
 
@@ -2315,7 +2315,7 @@ Exit code: 0
   [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
 
 [1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" doc) generated 2 warnings
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 6.15s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 9.53s
 [1m[92m   Generated[0m /home/runner/work/p2p_app/p2p_app/target/doc/p2p_app/index.html and 3 other files
 Exit code: 0
 
