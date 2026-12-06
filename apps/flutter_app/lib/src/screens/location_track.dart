@@ -134,6 +134,40 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
       );
   }
 
+  Widget _filterRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            key: const Key('location-track-from'),
+            controller: _from,
+            decoration: const InputDecoration(
+              labelText: 'From (Rust-parsed)',
+              isDense: true,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: TextField(
+            key: const Key('location-track-to'),
+            controller: _to,
+            decoration: const InputDecoration(
+              labelText: 'To (Rust-parsed)',
+              isDense: true,
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        FilledButton(
+          key: const Key('location-track-load'),
+          onPressed: _loading ? null : () => unawaited(_load()),
+          child: const Text('Load'),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -159,37 +193,7 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
                 'Sender: $_label',
                 style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12),
               ),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      key: const Key('location-track-from'),
-                      controller: _from,
-                      decoration: const InputDecoration(
-                        labelText: 'From (Rust-parsed)',
-                        isDense: true,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
-                      key: const Key('location-track-to'),
-                      controller: _to,
-                      decoration: const InputDecoration(
-                        labelText: 'To (Rust-parsed)',
-                        isDense: true,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  FilledButton(
-                    key: const Key('location-track-load'),
-                    onPressed: _loading ? null : () => unawaited(_load()),
-                    child: const Text('Load'),
-                  ),
-                ],
-              ),
+              _filterRow(),
               const SizedBox(height: 10),
               Text(
                 _loading
