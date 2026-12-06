@@ -163,6 +163,10 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   bool _hasPreviousRevision(ShareManifest manifest) =>
       manifest.revision > BigInt.zero;
 
+  void _selectPeer(String? value) {
+    if (value != null) setState(() => _preferredPeerId = value);
+  }
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -214,13 +218,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
                     for (final id in widget.peerIds)
                       DropdownMenuItem(value: id, child: Text(id)),
                   ],
-                  onChanged: _busy
-                      ? null
-                      : (value) {
-                          if (value != null) {
-                            setState(() => _preferredPeerId = value);
-                          }
-                        },
+                  onChanged: _busy ? null : _selectPeer,
                 ),
               const SizedBox(height: 8),
               if (!_hasPreviousRevision(manifest))
