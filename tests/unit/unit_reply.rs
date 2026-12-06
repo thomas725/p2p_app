@@ -92,6 +92,21 @@ fn quoted_header_canonicalizes_a_bypassed_snapshot() {
 }
 
 #[test]
+fn quoted_header_collapses_whitespace_and_truncates_like_flutter() {
+    // Mirrors apps/flutter_app/test/util/reply_test.dart so Dart and Rust stay
+    // on the same quoted-header normalization.
+    let reply = ReplyRef::new("m1", "Ali  ce", "hello\nworld\tthere");
+    assert_eq!(quoted_header(&reply), "↳ Ali ce: hello world there");
+
+    let long = "x".repeat(90);
+    let truncated = ReplyRef::new("m1", &long, &long);
+    assert_eq!(
+        quoted_header(&truncated),
+        format!("↳ {}…: {}…", "x".repeat(80), "x".repeat(80))
+    );
+}
+
+#[test]
 fn optional_canonicalization_handles_none_and_some() {
     assert_eq!(canonicalized_option(None), None);
     let crafted = ReplyRef {
