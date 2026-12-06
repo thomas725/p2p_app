@@ -260,99 +260,8 @@ class _LocationShareDialogState extends State<LocationShareDialog> {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else ...[
-                DropdownButtonFormField<String>(
-                  key: const Key('location-share-mode'),
-                  initialValue: _mode,
-                  decoration: const InputDecoration(labelText: 'Mode'),
-                  items: [
-                    for (final mode in _modes)
-                      DropdownMenuItem(value: mode, child: Text(mode)),
-                  ],
-                  onChanged: widget.active ? null : _setMode,
-                ),
-                if (_mode == 'limited')
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: TextField(
-                      key: const Key('location-share-duration'),
-                      controller: _duration,
-                      keyboardType: TextInputType.number,
-                      enabled: !widget.active,
-                      decoration: const InputDecoration(
-                        labelText: 'Duration (seconds)',
-                        border: OutlineInputBorder(),
-                      ),
-                      onSubmitted: (_) => _commitSettings(),
-                    ),
-                  ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: TextField(
-                    key: const Key('location-share-sensor-interval'),
-                    controller: _sensorInterval,
-                    keyboardType: TextInputType.number,
-                    enabled: !widget.active,
-                    decoration: const InputDecoration(
-                      labelText: 'Sensor interval (seconds)',
-                      border: OutlineInputBorder(),
-                    ),
-                    onSubmitted: (_) => _commitSettings(),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: TextField(
-                    key: const Key('location-share-send-interval'),
-                    controller: _sendInterval,
-                    keyboardType: TextInputType.number,
-                    enabled: !widget.active,
-                    decoration: const InputDecoration(
-                      labelText: 'Send interval (seconds)',
-                      border: OutlineInputBorder(),
-                    ),
-                    onSubmitted: (_) => _commitSettings(),
-                  ),
-                ),
-                SwitchListTile(
-                  key: const Key('location-share-motion-gate'),
-                  value: _motionGate,
-                  title: const Text('Low-power motion gate'),
-                  subtitle: const Text('Query the sensor only while moving'),
-                  onChanged: widget.active
-                      ? null
-                      : (_) => _setMotionGate(!_motionGate),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Destinations are your other bound devices, not this chat partner.',
-                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-                ),
-                SwitchListTile(
-                  key: const Key('location-share-all-devices'),
-                  value: _allDevices,
-                  title: const Text('All bound devices'),
-                  onChanged: widget.active
-                      ? null
-                      : (value) => setState(() {
-                          _allDevices = value;
-                          if (value) _selected.clear();
-                        }),
-                ),
-                for (final recipient in _recipients)
-                  CheckboxListTile(
-                    key: Key('location-share-recipient-${recipient.peerId}'),
-                    value: _allDevices || _selected.contains(recipient.peerId),
-                    title: Text(recipient.displayName),
-                    subtitle: Text(recipient.peerId),
-                    onChanged: widget.active
-                        ? null
-                        : (value) => _select(recipient.peerId, value),
-                  ),
-                if (_recipients.isEmpty)
-                  const Text(
-                    'No other device is bound into your account yet.',
-                    key: Key('location-share-no-recipients'),
-                  ),
+                ..._modeFields(),
+                ..._recipientSection(cs),
               ],
               if (unavailable != null)
                 Padding(
@@ -405,5 +314,109 @@ class _LocationShareDialogState extends State<LocationShareDialog> {
           ),
       ],
     );
+  }
+
+  List<Widget> _modeFields() {
+    return [
+      DropdownButtonFormField<String>(
+        key: const Key('location-share-mode'),
+        initialValue: _mode,
+        decoration: const InputDecoration(labelText: 'Mode'),
+        items: [
+          for (final mode in _modes)
+            DropdownMenuItem(value: mode, child: Text(mode)),
+        ],
+        onChanged: widget.active ? null : _setMode,
+      ),
+      if (_mode == 'limited')
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: TextField(
+            key: const Key('location-share-duration'),
+            controller: _duration,
+            keyboardType: TextInputType.number,
+            enabled: !widget.active,
+            decoration: const InputDecoration(
+              labelText: 'Duration (seconds)',
+              border: OutlineInputBorder(),
+            ),
+            onSubmitted: (_) => _commitSettings(),
+          ),
+        ),
+      _secondsField(
+        key: 'location-share-sensor-interval',
+        label: 'Sensor interval (seconds)',
+        controller: _sensorInterval,
+      ),
+      _secondsField(
+        key: 'location-share-send-interval',
+        label: 'Send interval (seconds)',
+        controller: _sendInterval,
+      ),
+      SwitchListTile(
+        key: const Key('location-share-motion-gate'),
+        value: _motionGate,
+        title: const Text('Low-power motion gate'),
+        subtitle: const Text('Query the sensor only while moving'),
+        onChanged: widget.active ? null : (_) => _setMotionGate(!_motionGate),
+      ),
+    ];
+  }
+
+  Widget _secondsField({
+    required String key,
+    required String label,
+    required TextEditingController controller,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: TextField(
+        key: Key(key),
+        controller: controller,
+        keyboardType: TextInputType.number,
+        enabled: !widget.active,
+        decoration: InputDecoration(
+          labelText: label,
+          border: const OutlineInputBorder(),
+        ),
+        onSubmitted: (_) => _commitSettings(),
+      ),
+    );
+  }
+
+  List<Widget> _recipientSection(ColorScheme cs) {
+    return [
+      const SizedBox(height: 8),
+      Text(
+        'Destinations are your other bound devices, not this chat partner.',
+        style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
+      ),
+      SwitchListTile(
+        key: const Key('location-share-all-devices'),
+        value: _allDevices,
+        title: const Text('All bound devices'),
+        onChanged: widget.active
+            ? null
+            : (value) => setState(() {
+                _allDevices = value;
+                if (value) _selected.clear();
+              }),
+      ),
+      for (final recipient in _recipients)
+        CheckboxListTile(
+          key: Key('location-share-recipient-${recipient.peerId}'),
+          value: _allDevices || _selected.contains(recipient.peerId),
+          title: Text(recipient.displayName),
+          subtitle: Text(recipient.peerId),
+          onChanged: widget.active
+              ? null
+              : (value) => _select(recipient.peerId, value),
+        ),
+      if (_recipients.isEmpty)
+        const Text(
+          'No other device is bound into your account yet.',
+          key: Key('location-share-no-recipients'),
+        ),
+    ];
   }
 }
