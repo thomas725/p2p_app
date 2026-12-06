@@ -499,6 +499,10 @@ fn test_message_to_chat_broadcast() {
     assert_eq!(chat.msg_id.as_deref(), Some("msg-1"));
     assert!(chat.sent_at.is_some());
     assert_eq!(chat.sender_nickname.as_deref(), Some("Alice"));
+    let json = serde_json::to_value(chat).expect("chat DTO serializes");
+    assert_eq!(json["isBroadcast"], true);
+    assert_eq!(json["sent"], true);
+    assert!(json.get("origin").is_none(), "web DTO keys stay flattened");
 }
 
 #[test]

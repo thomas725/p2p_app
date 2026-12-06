@@ -13,13 +13,19 @@ use crate::{
 };
 use chrono::TimeZone;
 use libp2p::gossipsub;
-use num_traits::ToPrimitive;
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use std::sync::Arc;
 use std::sync::{LazyLock, Mutex, MutexGuard, OnceLock};
 use tokio::sync::mpsc;
 
+mod chat;
 mod event_json;
+pub use chat::{ChatMessage, ChatMessageOrigin, MobileAttachment};
+pub(super) use chat::{
+    attachment_from_row, hydrate_group_reactions, hydrate_reactions, mark_confirmed,
+    message_timestamps, message_to_chat, mobile_attachment, sender_nickname_label,
+    store_send_attachment,
+};
 #[cfg(test)]
 use event_json::default_event;
 use event_json::event_to_json;
@@ -514,70 +520,6 @@ pub fn get_known_peers() -> Result<Vec<MobilePeerRecord>, String> {
 
 // --- Message history types ---
 
-/// Channel and direction of a chat row.
-///
-/// Grouped so [`ChatMessage`] stays under clippy's bool limit; `serde(flatten)`
-/// keeps the web JSON keys (`isBroadcast`, `sent`) exactly as before, and Dart
-/// keeps its old property names through a hand-written extension.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ChatMessageOrigin {
-    /// True for a gossipsub broadcast, false for DMs and group messages.
-    pub is_broadcast: bool,
-    /// True for messages we sent, false for incoming ones.
-    pub sent: bool,
-}
-
-/// One chat message row shared by the broadcast, DM and group screens.
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ChatMessage {
-    /// Database row ID (unique per message).
-    pub id: i32,
-    /// Message body, or the canonical file chip for an attachment-only row.
-    pub content: String,
-    /// Peer ID of the sender (incoming) or partner (outgoing DM), if known.
-    pub peer_id: Option<String>,
-    /// Channel and direction of this row (flat in the serialized form).
-    #[serde(flatten)]
-    pub origin: ChatMessageOrigin,
-    /// Intended recipient of an outgoing DM, if any.
-    pub target_peer: Option<String>,
-    /// Stable wire message ID, used for dedup and delivery receipts.
-    pub msg_id: Option<String>,
-    /// Immutable reply snapshot (US-006); `None` for an ordinary message.
-    pub reply_to: Option<crate::ReplyRef>,
-    /// Send time as `HH:MM` (from the Unix-seconds wire value), if recorded.
-    pub sent_at: Option<String>,
-    /// Time the row was stored, formatted for display.
-    pub created_at: String,
-    /// Display label for the sender, when the nickname is known.
-    pub sender_nickname: Option<String>,
-    /// Attachment descriptor, if the message carries a file.
-    pub attachment: Option<MobileAttachment>,
-    /// True when the body arrived sealed end to end (US-042) — surfaced in
-    /// the UI as a lock marker. Always false for outgoing rows and broadcasts.
-    pub encrypted: bool,
-    /// True once a recipient acknowledged this (outgoing) message — a delivery
-    /// tick in the UI. Always false for incoming messages and for the value
-    /// returned right after sending; [`load_broadcast_messages`] /
-    /// [`load_dm_messages`] fill it in from the receipts table.
-    pub confirmed: bool,
-    /// True when the body was edited locally after sending (US-005). The edit
-    /// is device-only; peers keep the original body. Filled from the row's
-    /// `edited_at` marker on history loads.
-    pub edited: bool,
-    /// Round-trip latency of a *live* incoming message (`5ms`, `<1ms`, `1.2s`),
-    /// the value the TUI prefixes onto the message line. `None` for outgoing
-    /// messages, group messages, and every row read back from the database —
-    /// the TUI measures it in memory only and never persists it.
-    pub latency: Option<String>,
-    /// Aggregated reactions on this message (US-008). Empty on a freshly sent
-    /// row; history loaders fill it in one batched query via the internal
-    /// `hydrate_reactions` helper.
-    pub reactions: Vec<crate::reactions::ReactionSummary>,
-}
-
 /// Dial a peer by multiaddr (manual peer address entry, US-053).
 ///
 /// # Errors
@@ -624,179 +566,6 @@ pub fn disconnect_peer(peer_id: &str) {
     });
 }
 
-/// Mobile mirror of [`crate::files::MessageAttachment`] (files lane §12).
-///
-/// `Deserialize` lets pure Rust helpers accept the same projection back from
-/// the web client (FRB hands structs directly, web crosses JSON).
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MobileAttachment {
-    /// SHA-256 hex of the file bytes (content address)
-    pub file_id: String,
-    /// Original filename the sender advertised
-    pub name: String,
-    /// Total byte length
-    pub size: i64,
-    /// Human-readable label for `size` (`2 KiB`, `64 MiB`), produced by the
-    /// canonical `files::format_file_size` so the Flutter chip does no byte
-    /// math of its own.
-    pub size_label: String,
-    /// Canonical `[file] name (size)` chip text, reused verbatim for
-    /// attachment-only reply previews so no frontend assembles it.
-    pub chip: String,
-    /// Best-effort MIME type hint (`None` when unknown)
-    pub mime: Option<String>,
-}
-
-fn mobile_attachment(att: crate::files::MessageAttachment) -> MobileAttachment {
-    let chip = crate::files::file_chip(&att);
-    MobileAttachment {
-        file_id: att.file_id,
-        name: att.name,
-        size: i64::try_from(att.size).unwrap_or(i64::MAX),
-        size_label: crate::files::format_file_size(att.size),
-        chip,
-        mime: att.mime,
-    }
-}
-
-impl From<MobileAttachment> for crate::files::MessageAttachment {
-    fn from(att: MobileAttachment) -> Self {
-        Self {
-            file_id: att.file_id,
-            name: att.name,
-            size: u64::try_from(att.size).unwrap_or(u64::MAX),
-            mime: att.mime,
-        }
-    }
-}
-
-fn attachment_from_row(attachment_json: Option<&str>) -> Option<MobileAttachment> {
-    attachment_json
-        .and_then(crate::files::attachment_from_json)
-        .map(mobile_attachment)
-}
-
-/// Resolve a message's sender label, shared by DMs/broadcasts and group chats.
-///
-/// Always appends a short peer-ID suffix to an announced nickname so the name
-/// stays consistent across messages (announced nickname or generated petname).
-/// Falls back to the resolved display name when no nickname was announced.
-fn sender_nickname_label(
-    sender_nickname: Option<String>,
-    peer_id: Option<String>,
-) -> Option<String> {
-    match (sender_nickname, peer_id) {
-        (Some(nick), Some(pid)) => {
-            let suffix = crate::fmt::peer_id_suffix(&pid);
-            Some(format!("{nick} ({suffix})"))
-        }
-        (Some(nick), None) => Some(nick),
-        (None, Some(pid)) => crate::get_peer_display_name(&pid).ok(),
-        (None, None) => None,
-    }
-}
-
-/// Display timestamps shared by message-like rows: local `HH:MM` for the
-/// Unix-seconds send time and local `%Y-%m-%d %H:%M:%S` for the DB creation
-/// time. DMs/broadcasts and group chats must render both the same way.
-fn message_timestamps(
-    sent_at: Option<f64>,
-    created_at: &chrono::NaiveDateTime,
-) -> (Option<String>, String) {
-    let sent_at = sent_at.map(|t| {
-        // `sent_at` is a Unix timestamp in seconds (well within i64 range);
-        // `to_i64` truncates the fractional part exactly like `as i64` did.
-        let secs = t.to_i64().unwrap_or_default();
-        chrono::DateTime::from_timestamp(secs, 0)
-            .unwrap_or_default()
-            .with_timezone(&chrono::Local)
-            .format("%H:%M")
-            .to_string()
-    });
-    let created_at = chrono::Utc
-        .from_utc_datetime(created_at)
-        .with_timezone(&chrono::Local)
-        .format("%Y-%m-%d %H:%M:%S")
-        .to_string();
-    (sent_at, created_at)
-}
-
-fn message_to_chat(msg: crate::generated::models_queryable::Message) -> ChatMessage {
-    let sender_nickname = sender_nickname_label(msg.sender_nickname.clone(), msg.peer_id.clone());
-    let (sent_at, created_at) = message_timestamps(msg.sent_at, &msg.created_at);
-    ChatMessage {
-        id: msg.id,
-        content: msg.content,
-        peer_id: msg.peer_id,
-        origin: ChatMessageOrigin {
-            is_broadcast: msg.is_direct == 0,
-            sent: msg.sent == 1,
-        },
-        target_peer: msg.target_peer,
-        msg_id: msg.msg_id,
-        reply_to: msg.reply_to_json.as_deref().and_then(crate::reply::decode),
-        sent_at,
-        created_at,
-        sender_nickname,
-        attachment: attachment_from_row(msg.attachment_json.as_deref()),
-        encrypted: msg.encrypted != 0,
-        confirmed: false,
-        edited: msg.edited_at.is_some(),
-        latency: None,
-        reactions: Vec::new(),
-    }
-}
-
-/// Flag which of these outgoing messages a recipient has acknowledged, using a
-/// single batched query over `message_receipts` (see
-/// [`crate::messages::confirmed_message_ids`]). A DB failure leaves every flag
-/// false and logs, so the history view still renders.
-fn mark_confirmed(messages: &mut [ChatMessage]) {
-    let ids: Vec<String> = messages
-        .iter()
-        .filter(|m| m.origin.sent)
-        .filter_map(|m| m.msg_id.clone())
-        .collect();
-    if ids.is_empty() {
-        return;
-    }
-    match crate::messages::confirmed_message_ids(&ids) {
-        Ok(confirmed) => {
-            for m in messages.iter_mut() {
-                // Only our own sent rows can be acknowledged. Incoming rows now
-                // persist `msg_id` too, so an echoed id must never tick an
-                // inbound message.
-                m.confirmed =
-                    m.origin.sent && m.msg_id.as_ref().is_some_and(|id| confirmed.contains(id));
-            }
-        }
-        Err(e) => p2plog_debug(format!("Failed to load message receipts: {e}")),
-    }
-}
-
-/// Fill reaction chips for a batch of messages in one query (US-008).
-fn hydrate_reactions(messages: &mut [ChatMessage]) {
-    let ids: Vec<String> = messages.iter().filter_map(|m| m.msg_id.clone()).collect();
-    let all = crate::reactions::summaries_for_many(&ids);
-    for m in messages.iter_mut() {
-        if let Some(id) = &m.msg_id {
-            m.reactions = all.get(id).cloned().unwrap_or_default();
-        }
-    }
-}
-
-/// Fill reaction chips for a batch of group messages in one query (US-008).
-fn hydrate_group_reactions(messages: &mut [MobileGroupMessage]) {
-    let ids: Vec<String> = messages.iter().filter_map(|m| m.msg_id.clone()).collect();
-    let all = crate::reactions::summaries_for_many(&ids);
-    for m in messages.iter_mut() {
-        if let Some(id) = &m.msg_id {
-            m.reactions = all.get(id).cloned().unwrap_or_default();
-        }
-    }
-}
-
 /// Load broadcast messages (newest-first from DB, reversed to chronological).
 #[flutter_rust_bridge::frb(ignore)]
 pub fn load_broadcast_messages(limit: i64) -> Result<Vec<ChatMessage>, String> {
@@ -821,19 +590,6 @@ pub fn load_dm_messages(peer_id: String, limit: i64) -> Result<Vec<ChatMessage>,
     mark_confirmed(&mut out);
     hydrate_reactions(&mut out);
     Ok(out)
-}
-
-/// Store an outbound file (files lane §12) and return its delivery descriptor,
-/// or `None` when the caller sent no path. Failures are returned as `Err` so the
-/// frontend can surface them instead of silently sending a text-only message.
-fn store_send_attachment(
-    attachment_path: Option<String>,
-) -> Result<Option<crate::files::MessageAttachment>, String> {
-    attachment_path.map_or(Ok(None), |path| {
-        crate::files::store_outgoing_file(&path)
-            .map(Some)
-            .map_err(|e| e.to_string())
-    })
 }
 
 /// Save an outgoing broadcast message, persist to DB, and send via swarm.
