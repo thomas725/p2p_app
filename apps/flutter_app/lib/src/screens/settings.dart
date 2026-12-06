@@ -1257,11 +1257,7 @@ class _SettingsState extends State<Settings> {
                 style: Theme.of(context).textTheme.labelSmall,
               ),
               const SizedBox(height: 4),
-              for (final addr in net.externalAddrs)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: SelectableText(addr),
-                ),
+              ..._addressList(net.externalAddrs),
               const SizedBox(height: 8),
             ],
             Text(
