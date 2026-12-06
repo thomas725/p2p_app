@@ -179,16 +179,11 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
 
   Widget _offerTile(DiscoveredShare discovered) {
     final offer = discovered.offer;
-    final owner = offer.ownerUserId ?? 'unknown';
     final key = '${discovered.peerId}-${offer.shareId}';
     return ListTile(
       key: Key('discovered-share-$key'),
       title: Text(offer.name),
-      subtitle: Text(
-        'id ${offer.shareId} · ${offer.kind} · rev '
-        '${offer.revision} · from ${discovered.peerId}\n'
-        'owner $owner (unverified)',
-      ),
+      subtitle: Text(_offerSubtitle(discovered)),
       isThreeLine: true,
       trailing: FilledButton.tonal(
         key: Key('discovered-accept-$key'),
@@ -196,6 +191,14 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
         child: const Text('Add'),
       ),
     );
+  }
+
+  static String _offerSubtitle(DiscoveredShare discovered) {
+    final offer = discovered.offer;
+    final owner = offer.ownerUserId ?? 'unknown';
+    return 'id ${offer.shareId} · ${offer.kind} · rev '
+        '${offer.revision} · from ${discovered.peerId}\n'
+        'owner $owner (unverified)';
   }
 }
 
