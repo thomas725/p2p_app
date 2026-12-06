@@ -434,27 +434,7 @@ class CallScreenState extends State<CallScreen> {
                 const SizedBox(height: 8),
                 Text(lines.$2, style: Theme.of(context).textTheme.bodyMedium),
                 if (_phase == CallScreenPhase.inCall)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Column(
-                      children: [
-                        Text(
-                          'Mic ${_muted ? 'muted' : 'on'} · peer frames $_audioFrames',
-                          style: Theme.of(context).textTheme.bodySmall,
-                          textAlign: TextAlign.center,
-                        ),
-                        if (captureError != null)
-                          Text(
-                            captureError,
-                            style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(
-                                  color: Theme.of(context).colorScheme.error,
-                                ),
-                            textAlign: TextAlign.center,
-                          ),
-                      ],
-                    ),
-                  ),
+                  _inCallStatus(context, captureError),
               ],
             ),
           ),
@@ -470,6 +450,30 @@ class CallScreenState extends State<CallScreen> {
       bottomNavigationBar: MainTabNavBar(
         currentIndex: widget.currentTab,
         onSelect: _leaveTab,
+      ),
+    );
+  }
+
+  Widget _inCallStatus(BuildContext context, String? captureError) {
+    final bodySmall = Theme.of(context).textTheme.bodySmall;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        children: [
+          Text(
+            'Mic ${_muted ? 'muted' : 'on'} · peer frames $_audioFrames',
+            style: bodySmall,
+            textAlign: TextAlign.center,
+          ),
+          if (captureError != null)
+            Text(
+              captureError,
+              style: bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.error,
+              ),
+              textAlign: TextAlign.center,
+            ),
+        ],
       ),
     );
   }
