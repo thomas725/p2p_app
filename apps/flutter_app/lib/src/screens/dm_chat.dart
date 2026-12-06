@@ -467,7 +467,10 @@ class _DmChatScreenState extends State<DmChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
-      debugPrint('DM send failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Failed to send DM: $e')));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -498,7 +501,10 @@ class _DmChatScreenState extends State<DmChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
-      debugPrint('DM attachment send failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to send DM attachment: $e')),
+      );
     } finally {
       if (mounted) setState(() => _sending = false);
     }

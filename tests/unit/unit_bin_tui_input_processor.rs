@@ -39,6 +39,56 @@ fn wheel_event(kind: MouseEventKind) -> MouseEvent {
     }
 }
 
+#[test]
+#[serial]
+fn test_dm_send_persistence_failure_is_visible_after_real_enter() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("dm-enter-failure.db");
+    p2p_app::db::set_db_url(db_path.to_str().expect("db path"));
+    p2p_app::db::init_database().expect("init db");
+
+    let mut app = test_app_state();
+    let tab = app.dynamic_tabs.add_dm_tab("peer-dm".to_string());
+    app.switch_to_tab(tab);
+    app.chat_input.insert_str("hello");
+    let state = Arc::new(Mutex::new(app));
+    let moved_db_path = dir.path().join("dm-enter-failure.saved");
+    std::fs::rename(&db_path, &moved_db_path).expect("move database out of the way");
+    std::fs::create_dir(&db_path).expect("make the DB path unavailable");
+    let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(8);
+    let (render_tx, _) = mpsc::channel(1);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+
+    rt.block_on(process_key_event(
+        KeyEvent::new(KeyCode::Enter, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    ));
+
+    rt.block_on(async {
+        let s = state.lock().await;
+        assert!(
+            s.popup
+                .as_deref()
+                .is_some_and(|popup| popup.contains("Could not save outgoing DM locally")),
+            "failure should be visible: {:?}",
+            s.popup
+        );
+    });
+    assert!(
+        matches!(
+            swarm_cmd_rx.try_recv(),
+            Ok(p2p_app::SwarmCommand::SendDm { content, .. }) if content == "hello"
+        ),
+        "the warning must reflect that the command may already be queued"
+    );
+    p2p_app::db::reset_db_url();
+}
+
 fn left_click_event(row: u16, column: u16) -> MouseEvent {
     MouseEvent {
         kind: MouseEventKind::Down(MouseButton::Left),

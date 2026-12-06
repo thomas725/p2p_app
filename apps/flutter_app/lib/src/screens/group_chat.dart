@@ -303,7 +303,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
-      debugPrint('Group send failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to send group message: $e')),
+      );
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -333,7 +336,10 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
-      debugPrint('Group attachment send failed: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to send group attachment: $e')),
+      );
     } finally {
       if (mounted) setState(() => _sending = false);
     }

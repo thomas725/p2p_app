@@ -189,6 +189,34 @@ fn test_push_outgoing_dm_separate_peers() {
 // ── send_message ───────────────────────────────────────────────────────
 
 #[test]
+fn test_send_file_failure_surfaces_popup_and_keeps_composer() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let mut state = test_app_state();
+        state.chat_input.insert_str("draft");
+        let (swarm_cmd_tx, _) = mpsc::channel(1);
+
+        send_file_message(
+            &mut state,
+            &swarm_cmd_tx,
+            "/path/that/does/not/exist.txt",
+            p2p_app::tui_tabs::TabContent::Direct("peer-dm".to_string()),
+        )
+        .await;
+
+        assert!(
+            state
+                .popup
+                .as_deref()
+                .is_some_and(|popup| popup.contains("Failed to attach")),
+            "file failure should be visible: {:?}",
+            state.popup
+        );
+        assert_eq!(state.chat_input.lines().join(""), "draft");
+    });
+}
+
+#[test]
 fn test_send_broadcast_updates_state_and_sends_command() {
     let _guard = p2p_app::db::shared_db_test_lock()
         .lock()
@@ -328,6 +356,62 @@ fn test_send_dm_updates_state_and_sends_command() {
         }
     });
     p2p_app::db::reset_db_url();
+}
+
+#[test]
+fn test_group_and_broadcast_send_save_failures_are_visible() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    for (index, tab, label) in [
+        (0, p2p_app::tui_tabs::TabContent::Chat, "broadcast"),
+        (
+            1,
+            p2p_app::tui_tabs::TabContent::GroupChat("group-1".to_string()),
+            "group",
+        ),
+    ] {
+        let dir = TempDir::new().unwrap();
+        let db_path = dir.path().join(format!("send-failure-{index}.db"));
+        p2p_app::db::set_db_url(db_path.to_str().unwrap());
+        p2p_app::db::init_database().unwrap();
+        let mut state = test_app_state();
+        let moved_db_path = dir.path().join(format!("send-failure-{index}.saved"));
+        std::fs::rename(&db_path, &moved_db_path).expect("move database out of the way");
+        std::fs::create_dir(&db_path).expect("make the DB path unavailable");
+        let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(4);
+
+        rt.block_on(send_message(
+            &mut state,
+            &swarm_cmd_tx,
+            "hello".to_string(),
+            None,
+            tab.clone(),
+        ));
+
+        assert!(
+            state
+                .popup
+                .as_deref()
+                .is_some_and(|popup| popup.contains("Could not save outgoing")),
+            "{label} failure should be visible: {:?}",
+            state.popup
+        );
+        let command = swarm_cmd_rx.try_recv().unwrap();
+        match (tab, command) {
+            (
+                p2p_app::tui_tabs::TabContent::Chat,
+                p2p_app::SwarmCommand::Publish { content, .. },
+            )
+            | (
+                p2p_app::tui_tabs::TabContent::GroupChat(_),
+                p2p_app::SwarmCommand::PublishGroup { content, .. },
+            ) => assert_eq!(content, "hello"),
+            (_, command) => panic!("unexpected send command: {command:?}"),
+        }
+        p2p_app::db::reset_db_url();
+    }
 }
 
 fn with_test_db(f: impl FnOnce(mpsc::Sender<p2p_app::SwarmCommand>)) {

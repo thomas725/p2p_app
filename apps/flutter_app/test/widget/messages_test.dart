@@ -470,6 +470,123 @@ void main() {
     expect(fake.dmSends.single.content, body);
   });
 
+  testWidgets('failed DM send shows feedback and keeps the draft', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => [];
+    fake.saveOutgoingDmOverride = (_, _, _) =>
+        throw StateError('database unavailable');
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    final composer = find.byType(TextField);
+    await tester.enterText(composer, 'keep this message');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to send DM: Bad state: database unavailable'),
+      findsOneWidget,
+    );
+    expect(
+      tester.widget<TextField>(composer).controller?.text,
+      'keep this message',
+    );
+    expect(fake.dmSends.single.content, 'keep this message');
+  });
+
+  testWidgets('failed DM file picker shows visible feedback', (tester) async {
+    final fake = FakeNodeApi()..loadDmMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    pickFileOverride = () async => throw Exception('picker unavailable');
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to send DM attachment: Exception: picker unavailable'),
+      findsOneWidget,
+    );
+    expect(fake.dmSends, isEmpty);
+  });
+
+  testWidgets('failed group send shows feedback and keeps the draft', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadGroupMessagesOverride = (_, _) => [];
+    fake.saveOutgoingGroupOverride = (_, _, _) =>
+        throw StateError('database unavailable');
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GroupChatScreen(group: groupRecord(), serviceRunning: true),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    final composer = find.byType(TextField);
+    await tester.enterText(composer, 'keep this group message');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Failed to send group message: Bad state: database unavailable',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      tester.widget<TextField>(composer).controller?.text,
+      'keep this group message',
+    );
+    expect(fake.groupSends.single.content, 'keep this group message');
+  });
+
+  testWidgets('failed group file picker shows visible feedback', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadGroupMessagesOverride = (_, _) => [];
+    nodeApi = fake;
+    pickFileOverride = () async => throw Exception('picker unavailable');
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GroupChatScreen(group: groupRecord(), serviceRunning: true),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text(
+        'Failed to send group attachment: Exception: picker unavailable',
+      ),
+      findsOneWidget,
+    );
+    expect(fake.groupSends, isEmpty);
+  });
+
   testWidgets('a bubble renders every line of a multiline body', (
     tester,
   ) async {

@@ -372,6 +372,9 @@ async fn send_dm_message(
     ) {
         Ok(saved) => Some(saved.id),
         Err(e) => {
+            state.popup = Some(format!(
+                "Could not save outgoing DM locally; it may already have reached the peer: {e}"
+            ));
             p2plog_debug(format!("Failed to save message: {e}"));
             None
         }
@@ -454,7 +457,12 @@ async fn send_group_message(
                 group_id.clone(),
             ));
         }
-        Err(e) => p2plog_debug(format!("Failed to save group message: {e}")),
+        Err(e) => {
+            state.popup = Some(format!(
+                "Could not save outgoing group message locally; it may already have reached the group: {e}"
+            ));
+            p2plog_debug(format!("Failed to save group message: {e}"));
+        }
     }
 }
 
@@ -506,14 +514,23 @@ async fn send_broadcast_message(
         reply_to,
         encrypted: false,
     };
-    let saved_id =
-        match p2p_app::save_message_with_meta(&text, None, &state.topic_str, false, None, meta) {
-            Ok(saved) => Some(saved.id),
-            Err(e) => {
-                p2plog_debug(format!("Failed to save message: {e}"));
-                None
-            }
-        };
+    let saved_id = match p2p_app::save_message_with_meta(
+        &text,
+        None,
+        &state.topic_str,
+        false,
+        None,
+        meta,
+    ) {
+        Ok(saved) => Some(saved.id),
+        Err(e) => {
+            state.popup = Some(format!(
+                "Could not save outgoing broadcast locally; it may already have reached peers: {e}"
+            ));
+            p2plog_debug(format!("Failed to save message: {e}"));
+            None
+        }
+    };
     let sent_id = saved_id.and_then(|id| match p2p_app::messages::mark_message_sent(id) {
         Ok(()) => Some(id),
         Err(e) => {
