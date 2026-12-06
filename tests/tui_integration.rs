@@ -562,3 +562,85 @@ fn test_tui_peer_info_tab_usage_simulation() {
     assert_eq!(tabs.remove_peer_info_tab("missing"), None);
     assert_eq!(tabs.peer_info_tab_count(), 1);
 }
+
+#[test]
+fn test_tui_mixed_tab_session_simulation() {
+    // Simulates a realistic session: user opens DMs and Peer Info tabs, navigates
+    // around them, closes one, and the visible tab model stays coherent.
+    let mut tabs = p2p_app::tui_tabs::DynamicTabs::new();
+    let base = tabs.total_tab_count();
+    assert_eq!(base, 6);
+
+    // Two peers connect during the session -> two DM tabs.
+    let dm_a = tabs.add_dm_tab("peer-a".to_string());
+    let dm_b = tabs.add_dm_tab("peer-b".to_string());
+    assert_eq!(dm_a, p2p_app::tui_tabs::FIXED_TAB_COUNT);
+    assert_eq!(dm_b, p2p_app::tui_tabs::FIXED_TAB_COUNT + 1);
+    assert_eq!(
+        tabs.tab_index_to_content(dm_a),
+        p2p_app::tui_tabs::TabContent::Direct("peer-a".to_string())
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(dm_b),
+        p2p_app::tui_tabs::TabContent::Direct("peer-b".to_string())
+    );
+
+    // User inspects peer-a, then peer-b: Peer Info tabs are inserted after DMs.
+    let info_a = tabs.add_peer_info_tab("peer-a".to_string());
+    let info_b = tabs.add_peer_info_tab("peer-b".to_string());
+    assert_eq!(info_a, p2p_app::tui_tabs::FIXED_TAB_COUNT + 2);
+    assert_eq!(info_b, p2p_app::tui_tabs::FIXED_TAB_COUNT + 3);
+
+    // Re-opening an existing DM/Info tab is idempotent (no duplicate tab).
+    assert_eq!(tabs.add_dm_tab("peer-a".to_string()), dm_a);
+    assert_eq!(tabs.add_peer_info_tab("peer-b".to_string()), info_b);
+    assert_eq!(tabs.total_tab_count(), base + 4);
+
+    // Forward navigation visits every tab exactly once and wraps to Chat.
+    let mut active = 0usize;
+    let mut seen = Vec::new();
+    for _ in 0..tabs.total_tab_count() {
+        seen.push(tabs.tab_index_to_content(active));
+        active = (active + 1) % tabs.total_tab_count();
+    }
+    assert_eq!(seen.first(), Some(&p2p_app::tui_tabs::TabContent::Chat));
+    assert_eq!(seen.last(), Some(&p2p_app::tui_tabs::TabContent::Shares));
+    assert!(seen.contains(&p2p_app::tui_tabs::TabContent::Direct("peer-a".to_string())));
+    assert!(seen.contains(&p2p_app::tui_tabs::TabContent::Direct("peer-b".to_string())));
+    assert!(seen.contains(&p2p_app::tui_tabs::TabContent::PeerInfo(
+        "peer-a".to_string()
+    )));
+    assert!(seen.contains(&p2p_app::tui_tabs::TabContent::PeerInfo(
+        "peer-b".to_string()
+    )));
+    assert_eq!(active, 0, "forward navigation wraps back to Chat");
+
+    // User closes peer-a DM while peer-b DM and both info tabs remain.
+    let removed = tabs.remove_dm_tab("peer-a");
+    assert_eq!(removed, Some(dm_a));
+    assert_eq!(tabs.total_tab_count(), base + 3);
+    assert_eq!(
+        tabs.tab_index_to_content(dm_a),
+        p2p_app::tui_tabs::TabContent::Direct("peer-b".to_string())
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(dm_a + 1),
+        p2p_app::tui_tabs::TabContent::PeerInfo("peer-a".to_string())
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(dm_a + 2),
+        p2p_app::tui_tabs::TabContent::PeerInfo("peer-b".to_string())
+    );
+
+    // Closing the remaining DM keeps suffix/fixed tabs reachable at the end.
+    let removed_b = tabs.remove_dm_tab("peer-b");
+    assert_eq!(removed_b, Some(dm_a));
+    assert_eq!(
+        tabs.tab_index_to_content(tabs.total_tab_count() - 2),
+        p2p_app::tui_tabs::TabContent::Settings
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(tabs.total_tab_count() - 1),
+        p2p_app::tui_tabs::TabContent::Shares
+    );
+}
