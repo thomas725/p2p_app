@@ -1109,21 +1109,7 @@ class _SettingsState extends State<Settings> {
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               const SizedBox(height: 12),
-              _statusRow(
-                Icons.link,
-                'Connected peers',
-                _live.connectedCount.toString(),
-              ),
-              if (_live.connectedPeerIds.isEmpty)
-                _emptyDash()
-              else
-                ..._connectedPeerRows(),
-              if (_live.connectedCount == 0)
-                _statusRow(
-                  Icons.history,
-                  'Last connection lost',
-                  _lastConnectionLabel(),
-                ),
+              ..._connectedPeersBlock(),
               _statusRow(
                 Icons.network_cell,
                 'Network name',
@@ -1336,6 +1322,26 @@ class _SettingsState extends State<Settings> {
   String _lastConnectionLabel() {
     final last = _live.lastConnection;
     return last == null ? 'Never' : '${last.timestamp} · ${last.label}';
+  }
+
+  List<Widget> _connectedPeersBlock() {
+    return [
+      _statusRow(
+        Icons.link,
+        'Connected peers',
+        _live.connectedCount.toString(),
+      ),
+      if (_live.connectedPeerIds.isEmpty)
+        _emptyDash()
+      else
+        ..._connectedPeerRows(),
+      if (_live.connectedCount == 0)
+        _statusRow(
+          Icons.history,
+          'Last connection lost',
+          _lastConnectionLabel(),
+        ),
+    ];
   }
 
   List<Widget> _connectedPeerRows() {
