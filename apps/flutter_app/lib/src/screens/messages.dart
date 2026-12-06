@@ -1075,15 +1075,10 @@ class MessageBubble extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: 2),
                     child: Text(
                       senderName,
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: onOpenPeerInfo != null
-                            ? cs.primary
-                            : fg.withAlpha(180),
-                        decoration: onOpenPeerInfo != null
-                            ? TextDecoration.underline
-                            : TextDecoration.none,
+                      style: _senderNameStyle(
+                        cs,
+                        fg,
+                        clickable: onOpenPeerInfo != null,
                       ),
                     ),
                   ),
@@ -1172,6 +1167,19 @@ class MessageBubble extends StatelessWidget {
           semanticLabel: 'Add reaction',
         ),
       ),
+    );
+  }
+
+  TextStyle _senderNameStyle(
+    ColorScheme cs,
+    Color fg, {
+    required bool clickable,
+  }) {
+    return TextStyle(
+      fontSize: 11,
+      fontWeight: FontWeight.bold,
+      color: clickable ? cs.primary : fg.withAlpha(180),
+      decoration: clickable ? TextDecoration.underline : TextDecoration.none,
     );
   }
 
