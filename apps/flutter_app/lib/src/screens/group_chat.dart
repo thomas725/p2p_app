@@ -369,32 +369,37 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     );
   }
 
+  Widget _title(MobileGroup group) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(group.displayName),
+        Text(
+          _memberCount == 1 ? '1 member' : '$_memberCount members',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
+
+  List<Widget> _actions() {
+    return [
+      Padding(
+        padding: const EdgeInsets.only(right: 16),
+        child: Center(
+          child: Text(
+            shortIdTail(_groupId),
+            style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
+          ),
+        ),
+      ),
+    ];
+  }
+
   Widget _buildScreen(BuildContext context) {
     final group = _group;
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(group.displayName),
-            Text(
-              _memberCount == 1 ? '1 member' : '$_memberCount members',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                shortIdTail(_groupId),
-                style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
-              ),
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: _title(group), actions: _actions()),
       bottomNavigationBar: MainTabNavBar(
         currentIndex: widget.currentTab,
         onSelect: (i) {
