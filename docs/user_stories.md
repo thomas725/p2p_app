@@ -38,3 +38,5 @@ the linked docs.
 
 - As a developer, tests for these flows are idempotent and run in CI.
   (Rust unit/integration tests, Flutter widget tests, TUI integration tests)
+- As a developer, TUI usage-simulation tests exercise key/mouse flows across
+  tabs without a real network. (e.g. `tests/tui_integration.rs::test_tui_mixed_tab_session_simulation`)
