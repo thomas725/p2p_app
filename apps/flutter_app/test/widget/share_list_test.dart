@@ -58,7 +58,8 @@ Widget detailApp({
   Future<void> Function(String)? onDeleteShare,
   Future<MobileShare> Function(String, String?)? onBindShare,
   Future<MobileShare> Function(String, String)? onSnapshotShare,
-  Future<ShareManifest> Function(String, List<String>, {bool allowSymlinks})? onAddFiles,
+  Future<ShareManifest> Function(String, List<String>, {bool allowSymlinks})?
+  onAddFiles,
   Future<String?> Function()? pickDirectory,
   Future<List<String>?> Function()? pickFiles,
   String? localRoot,
@@ -628,17 +629,50 @@ void main() {
     expect(calls.single.paths, ['/tmp/notes.txt']);
   });
 
+  testWidgets('file picker failure restores the share action controls', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      detailApp(
+        loadGrants: (_) async => const [],
+        pickFiles: () async => throw StateError('picker unavailable'),
+        onAddFiles: (_, _, {allowSymlinks = false}) async =>
+            throw StateError('must not add'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('share-add-files')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to pick files: Bad state: picker unavailable'),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('share-add-files')))
+          .onPressed,
+      isNotNull,
+    );
+  });
+
   testWidgets('symlink rejection shows warning and retries with override', (
     tester,
   ) async {
-    final calls = <({String shareId, List<String> paths, bool allowSymlinks})>[];
+    final calls =
+        <({String shareId, List<String> paths, bool allowSymlinks})>[];
     var first = true;
     await tester.pumpWidget(
       detailApp(
         loadGrants: (_) async => const [],
         pickFiles: () async => ['/tmp/link.txt'],
         onAddFiles: (shareId, paths, {allowSymlinks = false}) async {
-          calls.add((shareId: shareId, paths: paths, allowSymlinks: allowSymlinks));
+          calls.add((
+            shareId: shareId,
+            paths: paths,
+            allowSymlinks: allowSymlinks,
+          ));
           if (first) {
             first = false;
             throw Exception('share source contains a symlink: /tmp/link.txt');
@@ -657,7 +691,10 @@ void main() {
     await tester.tap(find.byKey(const Key('share-add-files')));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('share-symlink-override-dialog')), findsOneWidget);
+    expect(
+      find.byKey(const Key('share-symlink-override-dialog')),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const Key('share-symlink-override-confirm')));
     await tester.pumpAndSettle();
 
@@ -665,6 +702,33 @@ void main() {
     expect(calls[0].allowSymlinks, isFalse);
     expect(calls[1].allowSymlinks, isTrue);
     expect(calls[1].paths, ['/tmp/link.txt']);
+  });
+
+  testWidgets('directory picker failure restores the share action controls', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      detailApp(
+        loadGrants: (_) async => const [],
+        pickDirectory: () async => throw StateError('picker unavailable'),
+        onBindShare: (_, _) async => throw StateError('must not bind'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('share-folder-bind')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to pick folder: Bad state: picker unavailable'),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('share-folder-bind')))
+          .onPressed,
+      isNotNull,
+    );
   });
 
   testWidgets('local file actions are disabled while one is in flight', (

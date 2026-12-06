@@ -436,6 +436,8 @@ Shipped after the core:
   "Add files" action on in-process transports, backed by an injected file picker
   seam and canonical Rust `addFilesToShare` validation/manifest bumping. The web
   transport rejects server-local paths; the browser remains a display client.
+  Native file/directory picker failures are surfaced inline and release the
+  busy state so the operator can retry.
 - Optional symlink override for explicit share file adds — **done 2026-12-02**:
   `shares::add_files_to_share`/`addFilesToShare` reject symlinked components and
   final symlink nodes by default, but frontends can pass an explicit

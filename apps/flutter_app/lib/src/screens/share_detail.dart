@@ -254,7 +254,17 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       _folderBusy = true;
       _folderError = null;
     });
-    final root = await pick();
+    String? root;
+    try {
+      root = await pick();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _folderBusy = false;
+        _folderError = 'Failed to pick folder: $e';
+      });
+      return;
+    }
     if (root == null || !mounted) {
       if (mounted) setState(() => _folderBusy = false);
       return;
@@ -343,23 +353,34 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       _folderBusy = true;
       _folderError = null;
     });
-    final paths = await pick();
-    if (paths == null || paths.isEmpty || !mounted) {
+    List<String>? paths;
+    try {
+      paths = await pick();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _folderBusy = false;
+        _folderError = 'Failed to pick files: $e';
+      });
+      return;
+    }
+    final pickedPaths = paths;
+    if (pickedPaths == null || pickedPaths.isEmpty || !mounted) {
       if (mounted) setState(() => _folderBusy = false);
       return;
     }
     try {
-      await add(_share.shareId, paths);
+      await add(_share.shareId, pickedPaths);
       if (!mounted) return;
       await _reload();
     } catch (e) {
       if (!mounted) return;
       if (_looksLikeSymlinkRejection(e)) {
-        final allow = await _confirmSymlinkOverride(paths);
+        final allow = await _confirmSymlinkOverride(pickedPaths);
         if (!mounted) return;
         if (allow) {
           await _runFolderAction(
-            () => add(_share.shareId, paths, allowSymlinks: true),
+            () => add(_share.shareId, pickedPaths, allowSymlinks: true),
             failureLabel: 'add files',
           );
           return;
