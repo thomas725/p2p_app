@@ -1258,3 +1258,29 @@ fn test_save_outgoing_broadcast_errors_when_node_not_running() {
     );
     assert!(!msgs[0].origin.sent, "unsent row must not be marked sent");
 }
+
+#[test]
+#[serial(db)]
+fn test_save_outgoing_group_errors_when_node_not_running() {
+    let _guard = crate::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("tempdir");
+    let db_path = dir.path().join("group_queue_fail.sqlite");
+    crate::reset_db_url();
+    crate::db::set_db_url(&db_path.to_string_lossy());
+    crate::init_database().expect("init db");
+    crate::groups::ensure_group_for_invite("g-queue").expect("group");
+
+    let err = save_outgoing_group("g-queue".to_string(), "hello".to_string(), None, None)
+        .expect_err("should fail when node is not running");
+    assert!(err.contains("Failed to queue group message"), "{err}");
+    assert!(err.contains("not sent"), "{err}");
+
+    let msgs = load_group_messages("g-queue".to_string(), 100).expect("load group");
+    assert_eq!(
+        msgs.len(),
+        1,
+        "message was saved locally before queue attempt"
+    );
+}
