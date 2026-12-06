@@ -1022,6 +1022,24 @@ class _SettingsState extends State<Settings> {
     return [for (final peer in peers) _networkPeerRow(peer)];
   }
 
+  List<Widget> _addressList(List<String> addresses) {
+    if (addresses.isEmpty) {
+      return const [
+        Padding(
+          padding: EdgeInsets.only(top: 4),
+          child: Text('—', style: TextStyle(color: Colors.grey)),
+        ),
+      ];
+    }
+    return [
+      for (final address in addresses)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: SelectableText(address),
+        ),
+    ];
+  }
+
   List<Widget> _serviceSection(BuildContext context) {
     return [
       const SizedBox(height: 16),
@@ -1120,18 +1138,7 @@ class _SettingsState extends State<Settings> {
                 'Listen addresses',
                 style: Theme.of(context).textTheme.labelSmall,
               ),
-              if (_live.listenAddresses.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.only(top: 4),
-                  child: Text('—', style: TextStyle(color: Colors.grey)),
-                )
-              else
-                ..._live.listenAddresses.map(
-                  (a) => Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: SelectableText(a),
-                  ),
-                ),
+              ..._addressList(_live.listenAddresses),
             ],
           ),
         ),
