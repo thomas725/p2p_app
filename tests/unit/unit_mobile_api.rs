@@ -22,6 +22,12 @@ fn attachment() -> crate::mobile_node::MobileAttachment {
 }
 
 #[test]
+fn format_time_hhmm_extracts_time_or_returns_original() {
+    assert_eq!(format_time_hhmm("2026-12-06 14:23:45"), "14:23");
+    assert_eq!(format_time_hhmm("short"), "short");
+}
+
+#[test]
 fn reply_sender_label_prefers_nickname_then_short_peer_id_then_me() {
     assert_eq!(
         reply_sender_label(Some("Alice"), Some("1234567890abcdef")),
