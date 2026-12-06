@@ -168,6 +168,17 @@ void main() {
     );
   });
 
+  test('merge keeps same peer different share ids separate, like Rust', () {
+    final merged = mergeDiscoveredShares(
+      [(peerId: 'peer-1', offer: offer('share-a', 'Docs'))],
+      'peer-1',
+      offer('share-b', 'Photos'),
+    );
+    expect(merged, hasLength(2));
+    expect(merged[0].offer.shareId, 'share-a');
+    expect(merged[1].offer.shareId, 'share-b');
+  });
+
   testWidgets('discovery failure shows an inline error', (tester) async {
     final offers = ValueNotifier<List<DiscoveredShare>>(const []);
     addTearDown(offers.dispose);
