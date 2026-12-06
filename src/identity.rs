@@ -525,6 +525,10 @@ pub fn set_contact_nickname(
     contact_user_id: String,
     nickname: Option<String>,
 ) -> color_eyre::Result<()> {
+    let nickname = nickname.and_then(|name| {
+        let trimmed = name.trim().to_string();
+        (!trimmed.is_empty()).then_some(trimmed)
+    });
     let Some(owner_user_id) = my_user_id()? else {
         bail!("cannot set a contact nickname before this install is bound to a user");
     };

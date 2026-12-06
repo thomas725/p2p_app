@@ -291,8 +291,8 @@ fn contact_nickname_writer_validates_and_updates_in_place() {
 
         crate::identity::set_contact_nickname("dave".to_string(), Some("Davey".to_string()))
             .expect("first nickname");
-        crate::identity::set_contact_nickname("dave".to_string(), Some("Dave2".to_string()))
-            .expect("replacement");
+        crate::identity::set_contact_nickname("dave".to_string(), Some("  Dave2  ".to_string()))
+            .expect("replacement is trimmed");
 
         let contacts = crate::identity::list_contacts("me").expect("list contacts");
         assert_eq!(contacts.len(), 1, "repeating a set must not add a row");
@@ -313,6 +313,15 @@ fn contact_nickname_writer_validates_and_updates_in_place() {
                 .as_deref(),
             Some("Dave2"),
             "an invalid update must leave the stored override untouched"
+        );
+
+        crate::identity::set_contact_nickname("dave".to_string(), Some(" \t ".to_string()))
+            .expect("blank nickname clears the override");
+        assert_eq!(
+            crate::identity::list_contacts("me").expect("list contacts")[0]
+                .nickname_override
+                .as_deref(),
+            None
         );
 
         assert!(

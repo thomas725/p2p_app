@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       102 |
-| Total Rust Lines      |    48,749 |
-| Total Rust Chars      | 1,871,210 |
+| Total Rust Lines      |    48,753 |
+| Total Rust Chars      | 1,871,360 |
 | Avg Lines/Rust File   |       477 |
-| Avg Chars/Rust File   |    18,345 |
+| Avg Chars/Rust File   |    18,346 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    30,156 |
 | Total Dart Chars      |   973,398 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 174 files, 79,971 lines, 2,884,364 characters
+**Grand Total:** 174 files, 79,975 lines, 2,884,514 characters
 
 ## Rust Source Files
 
@@ -44,7 +44,7 @@
 | src                     | frb_generated.rs       |     6 | 300581 |  7230 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
-| src                     | identity.rs            |     4 | 32740 |   859 |        - |       - | Users, account keys & device bindings              |
+| src                     | identity.rs            |     4 | 32890 |   863 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs                 |     1 |  7682 |   208 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs            |     5 | 31067 |   842 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
@@ -129,7 +129,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13932 |   530 |        - |       - | Source file                                        |
 
-**Total:** 102 files, 48,749 lines, 1,871,210 characters
+**Total:** 102 files, 48,753 lines, 1,871,360 characters
 
 ## Rust Test Files
 
@@ -178,7 +178,7 @@
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
 | unit   | unit_connected.rs                  |   116 |  3688 |     3 | Unit tests for connected module       |
-| unit   | unit_contacts.rs                   |   435 | 14754 |     4 | contacts module tests                 |
+| unit   | unit_contacts.rs                   |   444 | 15109 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 | 10040 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
@@ -213,7 +213,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
 
-**Total:** 77 test files, 43,886 lines, 1,500,357 characters
+**Total:** 77 test files, 43,895 lines, 1,500,712 characters
 
 ## Dart Source Files
 
