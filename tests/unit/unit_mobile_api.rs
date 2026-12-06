@@ -22,6 +22,19 @@ fn attachment() -> crate::mobile_node::MobileAttachment {
 }
 
 #[test]
+fn reply_sender_label_prefers_nickname_then_short_peer_id_then_me() {
+    assert_eq!(
+        reply_sender_label(Some("Alice"), Some("1234567890abcdef")),
+        "Alice"
+    );
+    assert_eq!(
+        reply_sender_label(None, Some("1234567890abcdef")),
+        "90abcdef"
+    );
+    assert_eq!(reply_sender_label(None, None), "Me");
+}
+
+#[test]
 fn reply_draft_quotes_the_canonical_chip() {
     let file_only = reply_draft(
         Some("file-1".to_string()),
