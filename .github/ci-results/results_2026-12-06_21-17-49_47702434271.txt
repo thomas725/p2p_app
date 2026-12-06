@@ -2,10 +2,10 @@
 CI/CD Pipeline Results
 ============================================================
 
-Timestamp: 2026-12-06 21:17:32 UTC
-Commit: 07cede484e744204c1a5fd3e61ad5a1e15d36d43
+Timestamp: 2026-12-06 21:17:49 UTC
+Commit: 80e1c72ed9426ebf68c5bdf65fff18a66e65371d
 Branch: refs/heads/main
-Run ID: 47702309308
+Run ID: 47702434271
 
 ============================================================
 SUMMARY
@@ -40,7 +40,7 @@ Exit code: 0
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m    Checking[0m libp2p-noise v0.47.0
 [1m[92m    Checking[0m libp2p v0.57.1
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 21.43s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 22.85s
 Exit code: 0
 
 
@@ -53,7 +53,7 @@ Phase 2 - Test & Build
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m   Compiling[0m libp2p-noise v0.47.0
 [1m[92m   Compiling[0m libp2p v0.57.1
-[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 29s
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 1m 09s
 [1m[92m     Running[0m unittests src/lib.rs (target/debug/build/p2p_app/9419764edd105faa/out/p2p_app-9419764edd105faa)
 
 running 732 tests
@@ -71,9 +71,9 @@ test behavior::tests::direct_message_default_is_empty ... ok
 test behavior::tests::direct_message_json_roundtrip ... ok
 test behavior::tests::typing_protocol_name_is_stable ... ok
 test behavior::tests::typing_signal_builder_and_json_roundtrip ... ok
-test api::tests::set_peer_local_nickname_validates_and_persists ... ok
-test blocklist::tests::block_unblock_and_list_roundtrip ... ok
 test api::tests::set_self_nickname_validates_and_persists ... ok
+test blocklist::tests::block_unblock_and_list_roundtrip ... ok
+test api::tests::set_peer_local_nickname_validates_and_persists ... ok
 test blocklist::tests::blocking_canonicalizes_the_peer_id ... ok
 test blocklist::tests::blocklist_is_fail_open_when_the_database_cannot_be_opened ... ok
 test call_media::tests::jitter_buffer_is_bounded ... ok
@@ -115,8 +115,8 @@ test connected::tests::starts_empty ... ok
 test contacts::tests::build_contact_rows_is_pure_and_groups_live_inputs ... ok
 test connected::tests::last_connection_out_of_range_epoch_is_blank ... ok
 test blocklist::tests::invalid_peer_ids_are_rejected ... ok
-test api::tests::share_facade_covers_the_full_local_lifecycle ... ok
 test contacts::tests::contact_nickname_writer_requires_a_local_user ... ok
+test api::tests::share_facade_covers_the_full_local_lifecycle ... ok
 test contacts::tests::contact_nickname_writer_validates_and_updates_in_place ... ok
 test contacts::tests::contact_row_aggregates_stats_across_devices ... ok
 test contacts::tests::display_name_falls_back_to_user_self_nickname ... ok
@@ -374,16 +374,16 @@ test mobile_node::tests::test_message_to_chat_empty_content ... ok
 test mobile_node::tests::test_message_to_chat_none_sent_at ... ok
 test mobile_node::tests::test_load_dm_messages_marks_confirmed_receipts ... ok
 test mobile_node::tests::test_message_to_chat_announced_nickname_gets_suffix ... ok
-test mobile_node::tests::test_poll_event_without_start_fails ... ok
 test mobile_node::tests::test_mobile_peer_record_clone_debug ... ok
+test mobile_node::tests::test_poll_event_without_start_fails ... ok
 test mobile_node::tests::test_process_event_ignored_variants ... ok
 test mobile_node::tests::test_process_event_logs_file_received ... ok
 test mobile_node::tests::test_process_event_logs_peer_expired ... ok
+test mobile_node::tests::test_process_event_broadcast_with_nickname ... ok
 test mobile_node::tests::test_message_to_chat_dm ... ok
 test mobile_node::tests::test_message_to_chat_own_message_uses_nickname ... ok
-test mobile_node::tests::test_process_event_broadcast_with_nickname ... ok
-test mobile_node::tests::test_process_event_peer_discovered ... ok
 test mobile_node::tests::test_process_event_peer_connected_returns_greeting ... ok
+test mobile_node::tests::test_process_event_peer_discovered ... ok
 test mobile_node::tests::test_process_event_stores_nickname_from_dm ... ok
 test mobile_node::tests::test_process_event_persists_valid_and_ignores_invalid_received_nickname ... ok
 test mobile_node::tests::test_stop_node_without_start_is_noop ... ok
@@ -422,10 +422,10 @@ test network_config::tests::multiaddr_peer_id_reads_the_embedded_peer ... ok
 test network_config::tests::add_rejects_unknown_kind_and_invalid_address ... ok
 test network_config::tests::relay_validation_requires_an_embedded_peer_id ... ok
 test mobile_node::tests::test_save_outgoing_group_errors_when_node_not_running ... ok
-test network::tests::get_network_size_defaults_small_when_no_sessions ... ok
 test network_config::tests::relay_union_keeps_every_persisted_entry ... ok
-test network_config::tests::stored_addrs_are_kind_filtered_and_parsed ... ok
+test network::tests::get_network_size_defaults_small_when_no_sessions ... ok
 test nickname::tests::ensure_self_nickname_returns_existing ... ok
+test network_config::tests::stored_addrs_are_kind_filtered_and_parsed ... ok
 test nickname::tests::ensure_self_nickname_sets_if_missing ... ok
 test nickname::tests::peer_display_name_received_then_fallback ... ok
 test nickname::tests::peer_display_name_stable_until_setter_invalidates ... ok
@@ -682,22 +682,22 @@ test tui_render_state::tests::test_tui_render_state_add_peer ... ok
 test shares::tests::verified_owner_upgrade_never_rewrites_no_claim_or_locally_owned_rows ... ok
 test tui_render_state::tests::test_tui_render_state_clone ... ok
 test tui_render_state::tests::test_tui_render_state_debug_format ... ok
-test tui_render_state::tests::test_tui_render_state_new ... ok
 test tui_render_state::tests::test_tui_render_state_default ... ok
+test tui_render_state::tests::test_tui_render_state_new ... ok
 test tui_render_state::tests::test_tui_tab_content_clone ... ok
 test tui_render_state::tests::test_tui_tab_content_debug_format ... ok
 test tui_render_state::tests::test_tui_tab_content_is_input_enabled ... ok
 test tui_tabs::tests::test_add_dm_tab_existing_peer ... ok
 test tui_render_state::tests::test_tui_render_state_with_sample_data ... ok
-test shares::tests::visibility_changes_refuse_foreign_owners_and_unknown_shares ... ok
-test swarm_handler::tests::test_bootstrap_addrs_honor_persisted_public_dht_choice_and_lan_only ... ok
 test tui_tabs::tests::test_all_titles_with_group_chat ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_dm_after_group_tab ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_dm_tab ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_group_tab ... ok
-test tui_tabs::tests::test_dynamic_tabs_default_is_empty ... ok
-test tui_tabs::tests::test_dynamic_tabs_dm_tabs_are_peer_scoped ... ok
 test tui_tabs::tests::test_dynamic_tabs_add_group_tab_dedup ... ok
+test tui_tabs::tests::test_dynamic_tabs_default_is_empty ... ok
+test tui_tabs::tests::test_dynamic_tabs_dm_tab_titles ... ok
+test shares::tests::visibility_changes_refuse_foreign_owners_and_unknown_shares ... ok
+test tui_tabs::tests::test_dynamic_tabs_dm_tabs_are_peer_scoped ... ok
 test tui_tabs::tests::test_dynamic_tabs_get_group_tab ... ok
 test tui_tabs::tests::test_dynamic_tabs_group_tab_titles ... ok
 test tui_tabs::tests::test_dynamic_tabs_new ... ok
@@ -720,13 +720,15 @@ test tui_tabs::tests::test_tab_index_to_content_out_of_bounds_dm ... ok
 test tui_test_state::tests::constructors_and_defaults ... ok
 test tui_test_state::tests::formatting_helpers_and_tab_content ... ok
 test tui_test_state::tests::mouse_click_peer_detection ... ok
+test tui_tabs::tests::test_all_titles_with_dms ... ok
+test swarm_handler::tests::test_bootstrap_addrs_honor_persisted_public_dht_choice_and_lan_only ... ok
 test tui_test_state::tests::notification_click_targets ... ok
 test tui_test_state::tests::row_calculations_and_tab_click ... ok
 test tui_test_state::tests::with_messages_extracts_peers ... ok
 test types::tests::test_display_message_from_peer ... ok
 test types::tests::test_display_message_self_sent ... ok
-test types::tests::test_input_mode_modal_editor_boundary ... ok
 test types::tests::test_is_nickname_only_predicate ... ok
+test types::tests::test_input_mode_modal_editor_boundary ... ok
 test types::tests::test_message_event_empty_content ... ok
 test types::tests::test_nickname_only_event_methods_agree_on_every_lane ... ok
 test types::tests::test_peer_record_display ... ok
@@ -749,29 +751,27 @@ test types::tests::test_usize_limit_to_i64_clamps_to_diesel_limit_domain ... ok
 test web::methods::tests::deletion_revision_params_use_the_camel_case_web_shape ... ok
 test web::methods::tests::location_methods_are_not_duplicated_in_ui_helpers ... ok
 test web::methods::tests::location_methods_are_routed_and_validate_params ... ok
+test web::methods::tests::start_node_params_reject_old_bare_string_shape ... ok
 test web::methods::tests::share_methods_are_routed_and_validate_params ... ok
 test web::methods::tests::start_node_params_accept_dart_object_shape ... ok
-test web::methods::tests::start_node_params_reject_old_bare_string_shape ... ok
 test web::methods::tests::validate_emoji_uses_the_canonical_reaction_rule ... ok
 test web::methods::tests::web_manifest_writes_must_go_through_the_revision_checked_lane ... ok
 test web::methods::tests::web_share_roots_are_rejected_before_any_db_access ... ok
-test web::tests::basic_credentials_must_match_the_configured_pair ... ok
 test web::tests::basic_decoding_needs_the_exact_scheme_and_valid_base64 ... ok
+test web::tests::basic_credentials_must_match_the_configured_pair ... ok
 test web::tests::cookie_value_parsing_is_exact ... ok
-test tui_tabs::tests::test_dynamic_tabs_dm_tab_titles ... ok
-test web::tests::direct_invite_candidates_is_routed_as_no_param_helper ... ok
 test web::tests::direct_invite_params_match_the_web_json_shape ... ok
 test web::tests::disposition_filename_strips_header_metacharacters ... ok
 test web::tests::documented_no_params_methods_stay_in_the_dispatch_table ... ok
 test web::tests::documented_params_methods_are_routed ... ok
-test tui_tabs::tests::test_dynamic_tabs_peer_info_tab ... ok
+test web::tests::every_frb_wire_method_has_a_web_arm_or_a_native_only_reason ... ok
 test web::tests::frb_wire_method_parser_handles_modules_and_snake_case ... ok
 test web::tests::friend_request_decision_params_match_the_web_json_shape ... ok
 test web::tests::invalid_frame_is_answered_with_an_error_keyed_to_id_zero ... ok
 test web::tests::missing_method_is_an_error_with_echoed_id ... ok
-test tui_tabs::tests::test_all_titles_with_dms ... ok
-test web::tests::every_frb_wire_method_has_a_web_arm_or_a_native_only_reason ... ok
+test web::tests::direct_invite_candidates_is_routed_as_no_param_helper ... ok
 test web::tests::params_are_camel_case_and_malformed_ones_are_rejected ... ok
+test tui_tabs::tests::test_dynamic_tabs_peer_info_tab ... ok
 test web::tests::pure_helpers_answer_over_the_frame_protocol ... ok
 test web::tests::delete_message_frame_reaches_the_local_delete_helper ... ok
 test web::tests::send_call_signal_rejects_unknown_kind_at_the_web_boundary ... ok
@@ -794,7 +794,7 @@ failures:
 
 ---- web::tests::save_outgoing_never_reads_a_client_supplied_attachment_path stdout ----
 
-thread 'web::tests::save_outgoing_never_reads_a_client_supplied_attachment_path' (4357) panicked at src/web/../../tests/unit/unit_web_mod.rs:520:5:
+thread 'web::tests::save_outgoing_never_reads_a_client_supplied_attachment_path' (4369) panicked at src/web/../../tests/unit/unit_web_mod.rs:520:5:
 message must still save without a path: {"err":"Failed to queue broadcast (node not running); message was saved locally but not sent","id":22}
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
@@ -802,7 +802,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     web::tests::save_outgoing_never_reads_a_client_supplied_attachment_path
 
-test result: FAILED. 731 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 21.96s
+test result: FAILED. 731 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.31s
 
 [1m[91merror[0m: test failed, to rerun pass `--lib`
 Exit code: 101
@@ -812,7 +812,7 @@ Exit code: 101
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m   Compiling[0m libp2p-noise v0.47.0
 [1m[92m   Compiling[0m libp2p v0.57.1
-[1m[92m    Finished[0m `release` profile [optimized] target(s) in 2m 30s
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 2m 21s
 Exit code: 0
 
 --- minimal [PASS] ---
@@ -829,7 +829,7 @@ Exit code: 0
    [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 [1m[33mwarning[0m: `p2p_app` (lib) generated 1 warning (run `cargo fix --lib -p p2p_app` to apply 1 suggestion)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 19.69s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 19.54s
 Exit code: 0
 
 
@@ -925,7 +925,7 @@ Exit code: 0
   [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
 
 [1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" doc) generated 2 warnings
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 8.94s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 9.05s
 [1m[92m   Generated[0m /home/runner/work/p2p_app/p2p_app/target/doc/p2p_app/index.html and 3 other files
 Exit code: 0
 
