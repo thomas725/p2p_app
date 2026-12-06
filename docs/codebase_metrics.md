@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       102 |
-| Total Rust Lines      |    48,753 |
-| Total Rust Chars      | 1,871,360 |
-| Avg Lines/Rust File   |       477 |
-| Avg Chars/Rust File   |    18,346 |
+| Total Rust Files      |       103 |
+| Total Rust Lines      |    48,767 |
+| Total Rust Chars      | 1,871,712 |
+| Avg Lines/Rust File   |       473 |
+| Avg Chars/Rust File   |    18,171 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    30,156 |
 | Total Dart Chars      |   973,398 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 174 files, 79,975 lines, 2,884,514 characters
+**Grand Total:** 175 files, 79,989 lines, 2,884,866 characters
 
 ## Rust Source Files
 
@@ -125,11 +125,12 @@
 | src/tui_render          | peers.rs               |     5 |  5890 |   136 |        - |       - | TUI peers-table renderer                           |
 | src/tui_render          | settings.rs            |     5 | 21345 |   610 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
-| src/web                 | methods.rs             |     5 | 35812 |   943 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | location.rs            |     4 |  3137 |    85 |        - |       - | Source file                                        |
+| src/web                 | methods.rs             |     5 | 33027 |   872 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13932 |   530 |        - |       - | Source file                                        |
 
-**Total:** 102 files, 48,753 lines, 1,871,360 characters
+**Total:** 103 files, 48,767 lines, 1,871,712 characters
 
 ## Rust Test Files
 

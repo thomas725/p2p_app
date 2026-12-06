@@ -16,22 +16,21 @@ use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
-    BuildLocationMessageParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
-    DeleteMessageParams, DeviceBindingParams, DialParams, EditMessageParams, EmojiParams,
-    FormatTimeParams, FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams,
-    GroupLimitParams, IdParams, IsAtBottomParams, IsLocationMessageParams, LanOnlyParams,
-    LimitParams, LoadLocationTrackParams, LocationGpxParams, LocationQueryDueParams,
-    LocationSendDueParams, LocationSessionParams, LocationTrackPointRowsParams,
-    LocationTrackUrlParams, MsgIdParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
-    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PublicDhtAddressesParams,
-    PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams, ReplyDraftParams,
-    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
-    SendDmParams, SendGroupParams, SendLocationParams, SendParams, ShareGrantParams, ShareIdParams,
-    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
-    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
-    WebReviseShareManifestForDeletionParams, parse,
+    AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams, CallMediaMuteParams,
+    CallSignalParams, ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams,
+    EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
+    GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
+    LanOnlyParams, LimitParams, MsgIdParams, NameParams, NetworkPeerParams,
+    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams,
+    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
+    SendCallMediaParams, SendDmParams, SendGroupParams, SendParams, ShareGrantParams,
+    ShareIdParams, ShareVisibilityParams, SnapshotShareParams, SortContactsParams,
+    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
+    WebCreateShareParams, WebReviseShareManifestForDeletionParams, parse,
 };
+
+mod location;
 
 /// Run one method. `params` is the frame's `params` payload (`Null` when
 /// absent).
@@ -130,7 +129,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "locationTrackUrl"
         | "locationTrackPointRows"
         | "sendLocationToDevices"
-        | "setLocationDefaults") => location(m, params),
+        | "setLocationDefaults") => location::dispatch(m, params),
         m @ ("formatTimeHhmm"
         | "isAtBottom"
         | "replyDraft"
@@ -618,76 +617,6 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
             json(api::set_notification_settings(p.sound, p.desktop))
         }
         other => Err(format!("method not routed to ui_helpers: {other}")),
-    }
-}
-
-/// Location-sharing surface. Every policy decision (canonical bodies, time
-/// filters, GPX, cadence, recipients) is made by `crate::location`; the web
-/// arm only decodes camelCase JSON and re-encodes the result.
-fn location(method: &str, params: Value) -> Result<Value, String> {
-    match method {
-        "buildLocationMessage" => {
-            let p: BuildLocationMessageParams = parse(params)?;
-            json(api::build_location_message(p.into()))
-        }
-        "locationMessageUrl" => {
-            let p: IsLocationMessageParams = parse(params)?;
-            ok(api::location_message_url(&p.content))
-        }
-        "locationSessionActive" => {
-            let p: LocationSessionParams = parse(params)?;
-            json(api::location_session_active(
-                p.started_at,
-                &p.mode,
-                p.duration_secs,
-                p.now,
-            ))
-        }
-        "locationSendDue" => {
-            let p: LocationSendDueParams = parse(params)?;
-            ok(api::location_send_due(
-                p.last_sent_at,
-                p.now,
-                p.interval_secs,
-            ))
-        }
-        "locationQueryDue" => {
-            let p: LocationQueryDueParams = parse(params)?;
-            ok(api::location_query_due(
-                p.last_query_at,
-                p.now,
-                p.interval_secs,
-            ))
-        }
-        "loadLocationTrack" => {
-            let p: LoadLocationTrackParams = parse(params)?;
-            json(api::load_location_track(p.peer_id, p.from_text, p.to_text))
-        }
-        "locationGpx" => {
-            let p: LocationGpxParams = parse(params)?;
-            ok(api::location_gpx(p.points, p.device_label))
-        }
-        "locationTrackUrl" => {
-            let p: LocationTrackUrlParams = parse(params)?;
-            ok(api::location_track_url(p.points))
-        }
-        "locationTrackPointRows" => {
-            let p: LocationTrackPointRowsParams = parse(params)?;
-            ok(api::location_track_point_rows(p.points))
-        }
-        "sendLocationToDevices" => {
-            let p: SendLocationParams = parse(params)?;
-            json(api::send_location_to_devices(
-                p.selected_peer_ids,
-                p.all_devices,
-                &p.body,
-            ))
-        }
-        "setLocationDefaults" => {
-            let p: crate::settings::LocationDefaults = parse(params)?;
-            json(api::set_location_defaults(p))
-        }
-        other => Err(format!("method not routed to location: {other}")),
     }
 }
 
