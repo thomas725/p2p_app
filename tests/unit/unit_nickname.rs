@@ -278,3 +278,20 @@ fn peer_nickname_setters_reject_invalid_names() {
         );
     });
 }
+
+#[test]
+fn name_origin_prefers_local_then_received_then_generated() {
+    let local = name_origin(true, true);
+    assert_eq!(local.kind, NameOriginKind::LocalNickname);
+    assert_eq!(local.label, "Local nickname");
+
+    let received = name_origin(false, true);
+    assert_eq!(received.kind, NameOriginKind::ReceivedNickname);
+    assert_eq!(received.label, "Received nickname");
+    assert!(received.detail.contains("Announced"));
+
+    let generated = name_origin(false, false);
+    assert_eq!(generated.kind, NameOriginKind::GeneratedPetname);
+    assert_eq!(generated.label, "Generated petname");
+    assert!(generated.detail.contains("petname"));
+}

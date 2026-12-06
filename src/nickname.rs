@@ -326,6 +326,55 @@ fn ensure_generated_nickname(peer_id: &str) -> color_eyre::Result<String> {
     Ok(name)
 }
 
+/// Where a displayed peer name came from.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NameOriginKind {
+    /// Nickname set locally by this install.
+    LocalNickname,
+    /// Nickname announced by the peer.
+    ReceivedNickname,
+    /// Petname generated locally because no nickname was known.
+    GeneratedPetname,
+}
+
+/// Canonical label/details for a peer-name origin.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NameOrigin {
+    /// Machine-readable origin kind.
+    pub kind: NameOriginKind,
+    /// Short UI label.
+    pub label: &'static str,
+    /// Explanatory detail shown by frontends.
+    pub detail: &'static str,
+}
+
+/// Classify the origin of a peer's displayed name.
+///
+/// Local nickname wins over a received nickname; a missing name falls back to a
+/// generated petname. This is the single source for TUI/Flutter origin text.
+#[must_use]
+pub const fn name_origin(has_local: bool, has_received: bool) -> NameOrigin {
+    if has_local {
+        NameOrigin {
+            kind: NameOriginKind::LocalNickname,
+            label: "Local nickname",
+            detail: "You set this nickname for the peer.",
+        }
+    } else if has_received {
+        NameOrigin {
+            kind: NameOriginKind::ReceivedNickname,
+            label: "Received nickname",
+            detail: "Announced by the peer. (Receipt time is not tracked.)",
+        }
+    } else {
+        NameOrigin {
+            kind: NameOriginKind::GeneratedPetname,
+            label: "Generated petname",
+            detail: "No nickname was known, so a petname was assigned locally.",
+        }
+    }
+}
+
 /// Get a human-friendly display name for a peer: their nickname (local
 /// preferred over received, then an auto-generated name) followed by a short
 /// ID suffix, or just the short ID if nothing is known.

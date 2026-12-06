@@ -17,19 +17,7 @@ pub fn render_peer_info_content(
     let local = state.local_nicknames.get(peer_id);
     let received = state.received_nicknames.get(peer_id);
 
-    let (origin, detail) = if local.is_some() {
-        ("Local nickname", "You set this nickname for the peer.")
-    } else if received.is_some() {
-        (
-            "Received nickname",
-            "Announced by the peer. (Receipt time is not tracked.)",
-        )
-    } else {
-        (
-            "Generated petname",
-            "No nickname was known, so a petname was assigned locally.",
-        )
-    };
+    let origin = crate::nickname::name_origin(local.is_some(), received.is_some());
 
     let (first_seen, last_seen) = state
         .peers
@@ -51,8 +39,8 @@ pub fn render_peer_info_content(
     let mut lines: Vec<String> = Vec::new();
     lines.push(format!("Peer: {display}"));
     lines.push(format!("Peer ID: {peer_id}"));
-    lines.push(format!("Origin: {origin}"));
-    lines.push(format!("  {detail}"));
+    lines.push(format!("Origin: {}", origin.label));
+    lines.push(format!("  {}", origin.detail));
     if let Some(n) = local {
         lines.push(format!("Local nickname: {n}"));
     }
