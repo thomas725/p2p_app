@@ -8,6 +8,8 @@ import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/screens/dm_chat.dart';
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart'
+    show NameOrigin, nameOrigin;
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show ConversationFocusGuard, pushFocusedConversation;
 
@@ -247,27 +249,10 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
 
   // Where the displayed name came from: local nickname > received > generated.
   // Mirrors Rust `nickname::name_origin` (the canonical source).
-  static _NameOrigin _origin({
+  static NameOrigin _origin({
     required String? localNickname,
     required String? nickname,
-  }) {
-    if (localNickname != null) {
-      return const _NameOrigin(
-        label: 'Local nickname',
-        detail: 'You set this nickname for the peer.',
-      );
-    }
-    if (nickname != null) {
-      return const _NameOrigin(
-        label: 'Received nickname',
-        detail: 'Announced by the peer. (Receipt time is not tracked.)',
-      );
-    }
-    return const _NameOrigin(
-      label: 'Generated petname',
-      detail: 'No nickname was known, so a petname was assigned locally.',
-    );
-  }
+  }) => nameOrigin(localNickname: localNickname, receivedNickname: nickname);
 
   Future<void> _editNickname(MobilePeerRecord peer) async {
     final save = widget.onEditLocalNickname;
@@ -311,7 +296,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     BuildContext context,
     MobilePeerRecord peer,
     String? localNickname,
-    _NameOrigin origin,
+    NameOrigin origin,
   ) {
     return Card(
       child: Padding(
@@ -528,12 +513,6 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
       ],
     );
   }
-}
-
-class _NameOrigin {
-  const _NameOrigin({required this.label, required this.detail});
-  final String label;
-  final String detail;
 }
 
 /// Modal dialog for setting a per-peer local nickname. Submitting calls

@@ -22,6 +22,36 @@ final bool isAndroid = kIsWeb ? false : Platform.isAndroid;
 String shortIdTail(String id, {int max = 8}) =>
     id.length <= max ? id : id.substring(id.length - max);
 
+/// Canonical label/details for where a peer's displayed name came from.
+///
+/// Mirrors Rust `nickname::name_origin` (TUI/web canonical source).
+class NameOrigin {
+  const NameOrigin({required this.label, required this.detail});
+  final String label;
+  final String detail;
+}
+
+/// Classify peer-name origin: local nickname > received nickname > generated.
+/// Mirrors Rust `nickname::name_origin`.
+NameOrigin nameOrigin({String? localNickname, String? receivedNickname}) {
+  if (localNickname != null) {
+    return const NameOrigin(
+      label: 'Local nickname',
+      detail: 'You set this nickname for the peer.',
+    );
+  }
+  if (receivedNickname != null) {
+    return const NameOrigin(
+      label: 'Received nickname',
+      detail: 'Announced by the peer. (Receipt time is not tracked.)',
+    );
+  }
+  return const NameOrigin(
+    label: 'Generated petname',
+    detail: 'No nickname was known, so a petname was assigned locally.',
+  );
+}
+
 /// Network/topic name the node joins. Mirrors CHAT_TOPIC in the Rust core.
 const String kNetworkName = 'test-net';
 
