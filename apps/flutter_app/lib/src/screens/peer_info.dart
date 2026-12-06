@@ -300,6 +300,32 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     );
   }
 
+  Widget _identityCard(BuildContext context, MobilePeerRecord peer) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Display name', style: Theme.of(context).textTheme.labelSmall),
+            const SizedBox(height: 4),
+            Text(
+              peer.displayName,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: 12),
+            Text('Peer ID', style: Theme.of(context).textTheme.labelSmall),
+            const SizedBox(height: 4),
+            SelectableText(
+              peer.peerId,
+              style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   List<Widget> _actions(MobilePeerRecord peer) {
     return [
       if (widget.onEditLocalNickname != null)
@@ -362,38 +388,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Display name',
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    peer.displayName,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Peer ID',
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  SelectableText(
-                    peer.peerId,
-                    style: const TextStyle(
-                      fontFamily: 'monospace',
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          _identityCard(context, peer),
           const SizedBox(height: 12),
           Card(
             child: Padding(
