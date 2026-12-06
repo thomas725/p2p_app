@@ -385,7 +385,7 @@ SQLite via Diesel. Nineteen tables:
 |---|---|
 | `identities` | the per-install libp2p keypair, self nickname, account key |
 | `peers` | one row per known peer (addresses, first/last seen) |
-| `peer_name_history` | the nicknames a peer has used, for the name origin label |
+| `peer_name_history` | the nicknames a peer has used, for the name origin label (TUI/web classify via Rust `nickname::name_origin`; Flutter mirrors the same labels until FRB regen is unblocked) |
 | `peer_sessions` | one row per connect/disconnect (real network-size stats) |
 | `messages` | broadcast and direct message bodies; `deleted_at` is a local-only tombstone |
 | `dm_outbox` | sealed DM envelopes awaiting an offline recipient's ack (store-and-forward) |
