@@ -246,11 +246,14 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
   }
 
   // Where the displayed name came from: local nickname > received > generated.
-  static (String, String) _origin(MobilePeerRecord peer) {
-    if (peer.localNickname != null) {
+  static (String, String) _origin({
+    required String? localNickname,
+    required String? nickname,
+  }) {
+    if (localNickname != null) {
       return ('Local nickname', 'You set this nickname for the peer.');
     }
-    if (peer.nickname != null) {
+    if (nickname != null) {
       return (
         'Received nickname',
         'Announced by the peer. (Receipt time is not tracked.)',
@@ -459,14 +462,8 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     final localNickname = peer.localNickname;
     final quality = _quality;
     final (origin, originDetail) = _origin(
-      MobilePeerRecord(
-        peerId: peer.peerId,
-        firstSeen: peer.firstSeen,
-        lastSeen: peer.lastSeen,
-        nickname: peer.nickname,
-        localNickname: localNickname,
-        displayName: peer.displayName,
-      ),
+      localNickname: localNickname,
+      nickname: peer.nickname,
     );
     return Scaffold(
       appBar: AppBar(title: Text(peer.displayName), actions: _actions(peer)),
