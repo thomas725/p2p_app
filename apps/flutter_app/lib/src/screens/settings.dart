@@ -1029,6 +1029,14 @@ class _SettingsState extends State<Settings> {
     );
   }
 
+  List<Widget> _labeledAddresses(String label, List<String> addresses) {
+    return [
+      Text(label, style: Theme.of(context).textTheme.labelSmall),
+      const SizedBox(height: 4),
+      ..._addressList(addresses),
+    ];
+  }
+
   List<Widget> _addressList(List<String> addresses) {
     if (addresses.isEmpty) return [_emptyDash()];
     return [
@@ -1117,11 +1125,7 @@ class _SettingsState extends State<Settings> {
               ),
               _statusRow(Icons.hub, 'Network size', _networkSize),
               const SizedBox(height: 8),
-              Text(
-                'Listen addresses',
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-              ..._addressList(_live.listenAddresses),
+              ..._labeledAddresses('Listen addresses', _live.listenAddresses),
             ],
           ),
         ),
@@ -1238,20 +1242,10 @@ class _SettingsState extends State<Settings> {
               key: const Key('network-dht-announcement'),
             ),
             if (net.externalAddrs.isNotEmpty) ...[
-              Text(
-                'External addresses',
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
-              const SizedBox(height: 4),
-              ..._addressList(net.externalAddrs),
+              ..._labeledAddresses('External addresses', net.externalAddrs),
               const SizedBox(height: 8),
             ],
-            Text(
-              'Listen addresses',
-              style: Theme.of(context).textTheme.labelSmall,
-            ),
-            const SizedBox(height: 4),
-            ..._addressList(net.listenAddrs),
+            ..._labeledAddresses('Listen addresses', net.listenAddrs),
             const SizedBox(height: 8),
             Text('Interfaces', style: Theme.of(context).textTheme.labelSmall),
             if (net.interfaces.isEmpty)
