@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
+import '../helpers/fake_node_api.dart';
+
 void main() {
   group('nameOrigin', () {
     test('prefers local nickname', () {
@@ -29,5 +31,15 @@ void main() {
         'No nickname was known, so a petname was assigned locally.',
       );
     });
+  });
+
+  test('FakeNodeApi.nameOrigin uses canonical fallback', () async {
+    final api = FakeNodeApi();
+    final origin = await api.nameOrigin(
+      localNickname: 'Local',
+      receivedNickname: 'Remote',
+    );
+    expect(origin.label, 'Local nickname');
+    expect(origin.detail, 'You set this nickname for the peer.');
   });
 }
