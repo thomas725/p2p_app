@@ -31,8 +31,24 @@ String messageSenderLabel(ChatMessage message, {bool? isOwn}) {
   return shortIdTail(peerId);
 }
 
+/// Mirrors Rust `reply::preview_line`: collapses whitespace to one bounded line.
+String _previewLine(String value) {
+  final flat = value
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((p) => p.isNotEmpty)
+      .join(' ');
+  final chars = flat.runes.toList(growable: false);
+  const max = 80;
+  if (chars.length <= max) return flat;
+  return '${String.fromCharCodes(chars.take(max))}…';
+}
+
 /// The canonical quoted header Rust prepends to a transcript line.
-String quotedHeader(ReplyRef reply) => '↳ ${reply.sender}: ${reply.preview}';
+/// Mirrors Rust `reply::quoted_header` so multiline/unbounded input cannot
+/// drift from the TUI/web transcript.
+String quotedHeader(ReplyRef reply) =>
+    '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';
 
 /// Freeze [message] into an immutable reply draft. The construction rules live
 /// in Rust and run through [NodeApi] on both transports, so no frontend can
