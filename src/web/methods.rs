@@ -20,7 +20,7 @@ use super::params::{
     CallSignalParams, ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams,
     EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
     GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    LanOnlyParams, LimitParams, MsgIdParams, NameParams, NetworkPeerParams,
+    LanOnlyParams, LimitParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
     NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
     PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams,
     ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
@@ -132,6 +132,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "setLocationDefaults") => location::dispatch(m, params),
         m @ ("formatTimeHhmm"
         | "isAtBottom"
+        | "nameOrigin"
         | "replyDraft"
         | "setTheme"
         | "setNotificationSettings") => ui_helpers(m, params),
@@ -596,6 +597,13 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
                 p.scroll_offset,
                 p.total,
                 p.visible,
+            ))
+        }
+        "nameOrigin" => {
+            let p: NameOriginParams = parse(params)?;
+            ok(mobile_api::name_origin(
+                p.local_nickname.as_deref(),
+                p.received_nickname.as_deref(),
             ))
         }
         "replyDraft" => {

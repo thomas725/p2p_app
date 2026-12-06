@@ -293,6 +293,7 @@ fn documented_params_methods_are_routed() {
         "publishShareSnapshot",
         "formatTimeHhmm",
         "isAtBottom",
+        "nameOrigin",
         "replyDraft",
     ] {
         let err =
@@ -308,6 +309,22 @@ fn documented_params_methods_are_routed() {
     assert_eq!(
         methods::dispatch("formatTimeHhmm", json!({"dt": "08:42"})).expect("pure helper"),
         json!("08:42")
+    );
+    assert_eq!(
+        methods::dispatch(
+            "nameOrigin",
+            json!({"localNickname": "Alice", "receivedNickname": "Remote"}),
+        )
+        .expect("nameOrigin"),
+        json!({"label": "Local nickname", "detail": "You set this nickname for the peer."})
+    );
+    assert_eq!(
+        methods::dispatch(
+            "nameOrigin",
+            json!({"localNickname": null, "receivedNickname": null})
+        )
+        .expect("nameOrigin generated"),
+        json!({"label": "Generated petname", "detail": "No nickname was known, so a petname was assigned locally."})
     );
 }
 

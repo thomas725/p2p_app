@@ -419,6 +419,13 @@ pub struct FormatTimeParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct NameOriginParams {
+    pub local_nickname: Option<String>,
+    pub received_nickname: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct IsAtBottomParams {
     pub scroll_offset: usize,
     pub total: usize,

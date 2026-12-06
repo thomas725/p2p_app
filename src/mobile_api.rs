@@ -32,6 +32,29 @@ pub fn is_at_bottom(scroll_offset: usize, total: usize, visible: usize) -> bool 
     scroll_offset >= total.saturating_sub(visible)
 }
 
+/// Canonical name-origin classification for a peer's displayed name.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MobileNameOrigin {
+    pub label: String,
+    pub detail: String,
+}
+
+/// Classify where a peer's displayed name came from (local > received > generated).
+///
+/// Mirrors TUI `nickname::name_origin` so web/native helpers share one rule.
+#[must_use]
+pub fn name_origin(
+    local_nickname: Option<&str>,
+    received_nickname: Option<&str>,
+) -> MobileNameOrigin {
+    let origin =
+        crate::nickname::name_origin(local_nickname.is_some(), received_nickname.is_some());
+    MobileNameOrigin {
+        label: origin.label.to_string(),
+        detail: origin.detail.to_string(),
+    }
+}
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment
