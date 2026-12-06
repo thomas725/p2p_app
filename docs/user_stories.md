@@ -33,6 +33,9 @@ the linked docs.
 
 - As a user, I can attach/open files and share folders with explicit ACL/scope.
   (files/share lanes, Flutter share screens, TUI shares tab)
+- As a user, I can discover shares offered by a connected peer and explicitly
+  add one to my local list. (Flutter share discovery screen; TUI Shares `f`/`j`/`k`/Enter;
+  `share_discovery_test.dart`, `shares.rs` merge/accept tests)
 
 ## Reliability/quality
 
