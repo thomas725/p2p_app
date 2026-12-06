@@ -119,10 +119,10 @@ pub(super) fn confirm_contact_nickname_edit(s: &mut super::state::AppState) {
 }
 
 /// Applies a per-peer *local* nickname edit (the name only this install shows
-/// for the peer). Invalid input keeps the editor open with a popup, mirroring
-/// the canonical Rust rule the other frontends use; a successful edit updates
-/// the in-memory display maps and re-sorts the Contacts tab so the new name is
-/// reflected immediately.
+/// for the peer). Invalid input and persistence failures keep the editor open
+/// with a popup, mirroring Flutter's retryable dialog; a successful edit
+/// updates the in-memory display maps and re-sorts the Contacts tab so the new
+/// name is reflected immediately.
 fn handle_local_nickname_submission(state: &mut super::state::AppState, peer_id: &str) {
     let new_nickname = state.chat_input.lines().join("\n");
     let trimmed = new_nickname.trim();
@@ -154,7 +154,11 @@ fn handle_local_nickname_submission(state: &mut super::state::AppState, peer_id:
             state.popup = None;
             p2plog_debug(format!("Set local nickname for {peer_id}: {trimmed}"));
         }
-        Err(e) => p2plog_debug(format!("Failed to set local nickname: {e}")),
+        Err(e) => {
+            state.popup = Some(format!("Failed to set local nickname: {e}"));
+            p2plog_debug(format!("Failed to set local nickname: {e}"));
+            return;
+        }
     }
     state.cancel_nickname_edit();
 }

@@ -2159,6 +2159,43 @@ fn test_local_nickname_submission_persists_and_updates_maps() {
     p2p_app::db::reset_db_url();
 }
 
+#[test]
+#[serial]
+fn test_local_nickname_persistence_failure_keeps_editor_open() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("local-nick-failure.db");
+    p2p_app::db::set_db_url(db_path.to_str().expect("db path"));
+    p2p_app::db::init_database().expect("init db");
+
+    let mut state = test_app_state();
+    state.input_mode = p2p_app::InputMode::EditingLocalNickname;
+    state.editing_nickname_peer = Some("peer-local".to_string());
+    state.chat_input.insert_str("Bobby");
+    let moved_db_path = dir.path().join("local-nick-failure.saved");
+    std::fs::rename(&db_path, &moved_db_path).expect("move database out of the way");
+    std::fs::create_dir(&db_path).expect("make the DB path unavailable");
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(handle_nickname_submission(&mut state, &swarm_cmd_tx));
+
+    assert!(state.is_editing_local_nickname());
+    assert_eq!(state.chat_input.lines().join("\n"), "Bobby");
+    assert!(
+        state
+            .popup
+            .as_deref()
+            .is_some_and(|popup| popup.contains("Failed to set local nickname")),
+        "failure should be visible: {:?}",
+        state.popup
+    );
+    assert!(!state.local_nicknames.contains_key("peer-local"));
+    p2p_app::db::reset_db_url();
+}
+
 #[tokio::test]
 async fn test_esc_cancels_local_nickname_edit() {
     let state = Arc::new(Mutex::new(test_app_state()));
