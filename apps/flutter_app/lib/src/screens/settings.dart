@@ -788,14 +788,7 @@ class _SettingsState extends State<Settings> {
               SwitchListTile(
                 key: const Key('public-dht-toggle'),
                 title: const Text('Public peer discovery'),
-                subtitle: Text(
-                  _publicDhtChoice == 'unset'
-                      ? 'Not answered yet. Joining the public IPFS DHT '
-                            'connects to third-party bootstrap nodes and '
-                            'shares your reachable addresses.'
-                      : 'Join the public IPFS DHT so friends can find this '
-                            'peer by ID. Applies on the next node start.',
-                ),
+                subtitle: Text(_publicDhtSubtitle()),
                 value: _publicDhtChoice == 'enabled',
                 onChanged: _setPublicDht,
               ),
@@ -816,6 +809,16 @@ class _SettingsState extends State<Settings> {
         ),
       ),
     ];
+  }
+
+  String _publicDhtSubtitle() {
+    if (_publicDhtChoice == 'unset') {
+      return 'Not answered yet. Joining the public IPFS DHT '
+          'connects to third-party bootstrap nodes and '
+          'shares your reachable addresses.';
+    }
+    return 'Join the public IPFS DHT so friends can find this '
+        'peer by ID. Applies on the next node start.';
   }
 
   List<Widget> _publicDhtAddressFields() {
