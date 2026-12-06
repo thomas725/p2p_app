@@ -151,13 +151,19 @@ void main() {
     expect(loadedPeer, 'sender-device');
   });
 
-  testWidgets('shows a load error without losing the screen', (tester) async {
+  testWidgets('shows a load error and clears stale track data', (tester) async {
+    await tester.pumpWidget(screen());
+    await tester.pumpAndSettle();
+    expect(find.text('2 points from Phone A'), findsOneWidget);
+
     api.loadLocationTrackOverride = (peerId, fromText, toText) =>
         throw StateError('bad filter');
-    await tester.pumpWidget(screen());
+    await tester.tap(find.byKey(const Key('location-track-load')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('location-track-error')), findsOneWidget);
     expect(find.textContaining('bad filter'), findsOneWidget);
+    expect(find.text('0 points from Phone A'), findsOneWidget);
+    expect(find.byKey(const Key('location-map-link')), findsNothing);
   });
 }

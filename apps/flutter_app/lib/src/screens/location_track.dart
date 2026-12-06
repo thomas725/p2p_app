@@ -92,6 +92,9 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
+        _points = const [];
+        _rows = const [];
+        _url = null;
         _loading = false;
         _error = 'Could not load location track: $e';
       });
