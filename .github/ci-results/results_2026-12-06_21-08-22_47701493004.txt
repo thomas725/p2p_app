@@ -2,10 +2,10 @@
 CI/CD Pipeline Results
 ============================================================
 
-Timestamp: 2026-12-06 21:05:53 UTC
-Commit: e1c47eacde7d7290b2eb049dc506768cb25bf7c1
+Timestamp: 2026-12-06 21:08:22 UTC
+Commit: 2b24f39d6668c487377fee59fe5383983d53e0e6
 Branch: refs/heads/main
-Run ID: 47701352713
+Run ID: 47701493004
 
 ============================================================
 SUMMARY
@@ -155,7 +155,7 @@ Exit code: 101
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m   Compiling[0m libp2p-noise v0.47.0
 [1m[92m   Compiling[0m libp2p v0.57.1
-[1m[92m    Finished[0m `release` profile [optimized] target(s) in 1m 41s
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 2m 23s
 Exit code: 0
 
 --- minimal [PASS] ---
@@ -172,7 +172,7 @@ Exit code: 0
    [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 [1m[33mwarning[0m: `p2p_app` (lib) generated 1 warning (run `cargo fix --lib -p p2p_app` to apply 1 suggestion)
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 12.37s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 19.17s
 Exit code: 0
 
 
@@ -268,7 +268,7 @@ Exit code: 0
   [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
 
 [1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" doc) generated 2 warnings
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 5.72s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 8.66s
 [1m[92m   Generated[0m /home/runner/work/p2p_app/p2p_app/target/doc/p2p_app/index.html and 3 other files
 Exit code: 0
 
