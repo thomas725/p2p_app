@@ -517,6 +517,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Flutter reply quote header canonicalized like Rust (newline/length parity) + widget/unit tests | 2026-12-06 | `365df1a1`, `f306ad42` |
 | Location track display rows are Rust-owned (Flutter + TUI preview parity) | 2026-12-05 | [`archive/2026-12-05_rust_owned_track_point_rows.md`](archive/2026-12-05_rust_owned_track_point_rows.md) |
 | Flutter direct-invite reject keeps the pasted text in place | 2026-12-05 | [`archive/2026-12-05_flutter_direct_invite_retry.md`](archive/2026-12-05_flutter_direct_invite_retry.md) |
 | Flutter network-peer reject keeps the address in place | 2026-12-05 | [`archive/2026-12-05_flutter_network_peer_retry.md`](archive/2026-12-05_flutter_network_peer_retry.md) |
