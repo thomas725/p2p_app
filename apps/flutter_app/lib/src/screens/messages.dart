@@ -1070,26 +1070,7 @@ class MessageBubble extends StatelessWidget {
             children: [
               if (!isOwn) _senderHeader(senderName, cs, fg, onOpenPeerInfo),
               if (message.replyTo != null) _replyHeader(message.replyTo!, fg),
-              if (message.content.isNotEmpty)
-                Text(
-                  message.content,
-                  style: TextStyle(fontSize: 14, color: fg),
-                ),
-              if (message.attachment != null)
-                _AttachmentChip(
-                  attachment: message.attachment!,
-                  color: fg.withAlpha(200),
-                  onOpen: (selectionMode || onOpenAttachment == null)
-                      ? null
-                      : onOpenAttachment,
-                ),
-              if (message.content.isNotEmpty)
-                _LocationLink(
-                  content: message.content,
-                  color: fg,
-                  enabled: !selectionMode,
-                  onError: onLocationLinkError,
-                ),
+              ..._bodyContent(fg),
               if ((message.reactions.isNotEmpty || onReact != null) &&
                   !selectionMode &&
                   message.msgId != null)
@@ -1100,6 +1081,28 @@ class MessageBubble extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  List<Widget> _bodyContent(Color fg) {
+    return [
+      if (message.content.isNotEmpty)
+        Text(message.content, style: TextStyle(fontSize: 14, color: fg)),
+      if (message.attachment != null)
+        _AttachmentChip(
+          attachment: message.attachment!,
+          color: fg.withAlpha(200),
+          onOpen: (selectionMode || onOpenAttachment == null)
+              ? null
+              : onOpenAttachment,
+        ),
+      if (message.content.isNotEmpty)
+        _LocationLink(
+          content: message.content,
+          color: fg,
+          enabled: !selectionMode,
+          onError: onLocationLinkError,
+        ),
+    ];
   }
 
   Widget _reactionStrip(BuildContext context, Color fg) {
