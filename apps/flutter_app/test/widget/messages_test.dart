@@ -730,6 +730,33 @@ void main() {
     expect(find.text('[file] notes.txt (2 KiB)'), findsOneWidget);
   });
 
+  testWidgets('reply quote header is canonicalized in the bubble', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MessageBubble(
+            message: chatMessage(
+              id: 1,
+              content: 'reply body',
+              msgId: 'm1',
+              replyTo: const ReplyRef(
+                msgId: 'src',
+                sender: 'Ali  ce',
+                preview: 'hello\nworld',
+              ),
+            ),
+            isOwn: false,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('quote-header')), findsOneWidget);
+    expect(find.text('↳ Ali ce: hello world'), findsOneWidget);
+  });
+
   test('an attachment-only reply quotes the canonical Rust chip', () async {
     const attachment = MobileAttachment(
       fileId: 'abc123',
