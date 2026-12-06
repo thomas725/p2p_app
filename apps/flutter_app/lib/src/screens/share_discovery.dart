@@ -96,51 +96,7 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Ask a connected peer',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 12),
-                if (widget.peerIds.isEmpty)
-                  const Text('No connected peers. Discovery needs a peer.')
-                else ...[
-                  DropdownButtonFormField<String>(
-                    key: const Key('share-discovery-peer'),
-                    initialValue: peerId,
-                    decoration: const InputDecoration(
-                      labelText: 'Connected peer',
-                      hintText: 'peer-…',
-                    ),
-                    items: [
-                      for (final id in widget.peerIds)
-                        DropdownMenuItem(value: id, child: Text(id)),
-                    ],
-                    onChanged: _busy
-                        ? null
-                        : (value) {
-                            if (value != null) {
-                              setState(() => _preferredPeerId = value);
-                            }
-                          },
-                  ),
-                  const SizedBox(height: 8),
-                  FilledButton.tonalIcon(
-                    key: const Key('share-discovery-search'),
-                    icon: const Icon(Icons.search),
-                    label: const Text('Search shares'),
-                    onPressed: _busy ? null : _discover,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
+        _peerPickerCard(peerId),
         if (_error != null)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -150,46 +106,95 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
               style: TextStyle(color: cs.error),
             ),
           ),
-        Expanded(
-          child: ValueListenableBuilder<List<DiscoveredShare>>(
-            valueListenable: widget.offers,
-            builder: (context, offers, _) {
-              if (offers.isEmpty) {
-                return const Center(
-                  child: Text(
-                    'No offers received yet. Search a peer to see its shares.',
-                  ),
-                );
-              }
-              return ListView.separated(
-                itemCount: offers.length,
-                separatorBuilder: (_, _) => const Divider(height: 1),
-                itemBuilder: (context, i) {
-                  final discovered = offers[i];
-                  final offer = discovered.offer;
-                  final owner = offer.ownerUserId ?? 'unknown';
-                  final key = '${discovered.peerId}-${offer.shareId}';
-                  return ListTile(
-                    key: Key('discovered-share-$key'),
-                    title: Text(offer.name),
-                    subtitle: Text(
-                      'id ${offer.shareId} · ${offer.kind} · rev '
-                      '${offer.revision} · from ${discovered.peerId}\n'
-                      'owner $owner (unverified)',
-                    ),
-                    isThreeLine: true,
-                    trailing: FilledButton.tonal(
-                      key: Key('discovered-accept-$key'),
-                      onPressed: _busy ? null : () => _accept(discovered),
-                      child: const Text('Add'),
-                    ),
-                  );
-                },
-              );
-            },
-          ),
-        ),
+        Expanded(child: _offersList()),
       ],
+    );
+  }
+
+  Widget _peerPickerCard(String? peerId) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Ask a connected peer',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 12),
+            if (widget.peerIds.isEmpty)
+              const Text('No connected peers. Discovery needs a peer.')
+            else ...[
+              DropdownButtonFormField<String>(
+                key: const Key('share-discovery-peer'),
+                initialValue: peerId,
+                decoration: const InputDecoration(
+                  labelText: 'Connected peer',
+                  hintText: 'peer-…',
+                ),
+                items: [
+                  for (final id in widget.peerIds)
+                    DropdownMenuItem(value: id, child: Text(id)),
+                ],
+                onChanged: _busy ? null : _selectPeer,
+              ),
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                key: const Key('share-discovery-search'),
+                icon: const Icon(Icons.search),
+                label: const Text('Search shares'),
+                onPressed: _busy ? null : _discover,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _selectPeer(String? value) {
+    if (value != null) setState(() => _preferredPeerId = value);
+  }
+
+  Widget _offersList() {
+    return ValueListenableBuilder<List<DiscoveredShare>>(
+      valueListenable: widget.offers,
+      builder: (context, offers, _) {
+        if (offers.isEmpty) {
+          return const Center(
+            child: Text(
+              'No offers received yet. Search a peer to see its shares.',
+            ),
+          );
+        }
+        return ListView.separated(
+          itemCount: offers.length,
+          separatorBuilder: (_, _) => const Divider(height: 1),
+          itemBuilder: (context, i) => _offerTile(offers[i]),
+        );
+      },
+    );
+  }
+
+  Widget _offerTile(DiscoveredShare discovered) {
+    final offer = discovered.offer;
+    final owner = offer.ownerUserId ?? 'unknown';
+    final key = '${discovered.peerId}-${offer.shareId}';
+    return ListTile(
+      key: Key('discovered-share-$key'),
+      title: Text(offer.name),
+      subtitle: Text(
+        'id ${offer.shareId} · ${offer.kind} · rev '
+        '${offer.revision} · from ${discovered.peerId}\n'
+        'owner $owner (unverified)',
+      ),
+      isThreeLine: true,
+      trailing: FilledButton.tonal(
+        key: Key('discovered-accept-$key'),
+        onPressed: _busy ? null : () => _accept(discovered),
+        child: const Text('Add'),
+      ),
     );
   }
 }
