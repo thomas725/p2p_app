@@ -1,0 +1,274 @@
+============================================================
+CI/CD Pipeline Results
+============================================================
+
+Timestamp: 2026-12-06 21:03:39 UTC
+Commit: 0a496a94529840dd4ef916ce598283f0236cd672
+Branch: refs/heads/main
+Run ID: 47701016852
+
+============================================================
+SUMMARY
+============================================================
+check      exit  result
+fmt        0     PASS
+clippy     101   FAIL (exit 101)
+test       101   FAIL (exit 101)
+build      0     PASS
+minimal    0     PASS
+audit      0     PASS
+doclinks   0     PASS
+docs       0     PASS
+overall: FAIL (2/8 checks failed)
+============================================================
+
+============================================================
+Detailed Logs
+============================================================
+
+
+============================================================
+Phase 1 - Code Quality
+============================================================
+
+--- fmt [PASS] ---
+Exit code: 0
+
+--- clippy [FAIL (exit 101)] ---
+[1m[92m    Updating[0m crates.io index
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m    Checking[0m libp2p-noise v0.47.0
+[1m[92m    Checking[0m libp2p v0.57.1
+[1m[91merror[E0308][0m[1m: arguments to this function are incorrect[0m
+  [1m[94m--> [0msrc/../tests/unit/unit_reply.rs:98:17
+   [1m[94m|[0m
+[1m[94m98[0m [1m[94m|[0m     let reply = ReplyRef::new("m1", "Ali  ce", "hello\nworld\tthere");
+   [1m[94m|[0m                 [1m[91m^^^^^^^^^^^^^[0m [1m[94m----[0m  [1m[94m---------[0m [1m[94mexpected `String`, found `&str`[0m
+   [1m[94m|[0m                               [1m[94m|[0m
+   [1m[94m|[0m                               [1m[94mexpected `String`, found `&str`[0m
+   [1m[94m|[0m
+[1m[92mnote[0m: associated function defined here
+  [1m[94m--> [0msrc/reply.rs:41:12
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m     pub fn new(msg_id: String, sender: String, preview: &str) -> Self {
+   [1m[94m|[0m            [1m[92m^^^[0m [1m[94m--------------[0m  [1m[94m--------------[0m
+[1m[96mhelp[0m: try using a conversion method
+   [1m[94m|[0m
+[1m[94m98[0m [1m[94m| [0m    let reply = ReplyRef::new("m1"[92m.to_string()[0m, "Ali  ce", "hello\nworld\tthere");
+   [1m[94m|[0m                                   [92m++++++++++++[0m
+[1m[96mhelp[0m: try using a conversion method
+   [1m[94m|[0m
+[1m[94m98[0m [1m[94m| [0m    let reply = ReplyRef::new("m1", "Ali  ce"[92m.to_string()[0m, "hello\nworld\tthere");
+   [1m[94m|[0m                                              [92m++++++++++++[0m
+
+[1m[91merror[E0308][0m[1m: arguments to this function are incorrect[0m
+   [1m[94m--> [0msrc/../tests/unit/unit_reply.rs:102:21
+    [1m[94m|[0m
+[1m[94m102[0m [1m[94m|[0m     let truncated = ReplyRef::new("m1", &long, &long);
+    [1m[94m|[0m                     [1m[91m^^^^^^^^^^^^^[0m [1m[94m----[0m  [1m[94m-----[0m [1m[94mexpected `String`, found `&String`[0m
+    [1m[94m|[0m                                   [1m[94m|[0m
+    [1m[94m|[0m                                   [1m[94mexpected `String`, found `&str`[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: associated function defined here
+   [1m[94m--> [0msrc/reply.rs:41:12
+    [1m[94m|[0m
+[1m[94m 41[0m [1m[94m|[0m     pub fn new(msg_id: String, sender: String, preview: &str) -> Self {
+    [1m[94m|[0m            [1m[92m^^^[0m [1m[94m--------------[0m  [1m[94m--------------[0m
+[1m[96mhelp[0m: try using a conversion method
+    [1m[94m|[0m
+[1m[94m102[0m [1m[94m| [0m    let truncated = ReplyRef::new("m1"[92m.to_string()[0m, &long, &long);
+    [1m[94m|[0m                                       [92m++++++++++++[0m
+[1m[96mhelp[0m: consider removing the borrow
+    [1m[94m|[0m
+[1m[94m102[0m [91m- [0m    let truncated = ReplyRef::new("m1", [91m&[0mlong, &long);
+[1m[94m102[0m [92m+ [0m    let truncated = ReplyRef::new("m1", long, &long);
+    [1m[94m|[0m
+
+[1mFor more information about this error, try `rustc --explain E0308`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (lib test) due to 2 previous errors
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+Exit code: 101
+
+
+============================================================
+Phase 2 - Test & Build
+============================================================
+
+--- test [FAIL (exit 101)] ---
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[91merror[E0308][0m[1m: arguments to this function are incorrect[0m
+  [1m[94m--> [0msrc/../tests/unit/unit_reply.rs:98:17
+   [1m[94m|[0m
+[1m[94m98[0m [1m[94m|[0m     let reply = ReplyRef::new("m1", "Ali  ce", "hello\nworld\tthere");
+   [1m[94m|[0m                 [1m[91m^^^^^^^^^^^^^[0m [1m[94m----[0m  [1m[94m---------[0m [1m[94mexpected `String`, found `&str`[0m
+   [1m[94m|[0m                               [1m[94m|[0m
+   [1m[94m|[0m                               [1m[94mexpected `String`, found `&str`[0m
+   [1m[94m|[0m
+[1m[92mnote[0m: associated function defined here
+  [1m[94m--> [0msrc/reply.rs:41:12
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m     pub fn new(msg_id: String, sender: String, preview: &str) -> Self {
+   [1m[94m|[0m            [1m[92m^^^[0m [1m[94m--------------[0m  [1m[94m--------------[0m
+[1m[96mhelp[0m: try using a conversion method
+   [1m[94m|[0m
+[1m[94m98[0m [1m[94m| [0m    let reply = ReplyRef::new("m1"[92m.to_string()[0m, "Ali  ce", "hello\nworld\tthere");
+   [1m[94m|[0m                                   [92m++++++++++++[0m
+[1m[96mhelp[0m: try using a conversion method
+   [1m[94m|[0m
+[1m[94m98[0m [1m[94m| [0m    let reply = ReplyRef::new("m1", "Ali  ce"[92m.to_string()[0m, "hello\nworld\tthere");
+   [1m[94m|[0m                                              [92m++++++++++++[0m
+
+[1m[91merror[E0308][0m[1m: arguments to this function are incorrect[0m
+   [1m[94m--> [0msrc/../tests/unit/unit_reply.rs:102:21
+    [1m[94m|[0m
+[1m[94m102[0m [1m[94m|[0m     let truncated = ReplyRef::new("m1", &long, &long);
+    [1m[94m|[0m                     [1m[91m^^^^^^^^^^^^^[0m [1m[94m----[0m  [1m[94m-----[0m [1m[94mexpected `String`, found `&String`[0m
+    [1m[94m|[0m                                   [1m[94m|[0m
+    [1m[94m|[0m                                   [1m[94mexpected `String`, found `&str`[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: associated function defined here
+   [1m[94m--> [0msrc/reply.rs:41:12
+    [1m[94m|[0m
+[1m[94m 41[0m [1m[94m|[0m     pub fn new(msg_id: String, sender: String, preview: &str) -> Self {
+    [1m[94m|[0m            [1m[92m^^^[0m [1m[94m--------------[0m  [1m[94m--------------[0m
+[1m[96mhelp[0m: try using a conversion method
+    [1m[94m|[0m
+[1m[94m102[0m [1m[94m| [0m    let truncated = ReplyRef::new("m1"[92m.to_string()[0m, &long, &long);
+    [1m[94m|[0m                                       [92m++++++++++++[0m
+[1m[96mhelp[0m: consider removing the borrow
+    [1m[94m|[0m
+[1m[94m102[0m [91m- [0m    let truncated = ReplyRef::new("m1", [91m&[0mlong, &long);
+[1m[94m102[0m [92m+ [0m    let truncated = ReplyRef::new("m1", long, &long);
+    [1m[94m|[0m
+
+[1mFor more information about this error, try `rustc --explain E0308`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (lib test) due to 2 previous errors
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+Exit code: 101
+
+--- build [PASS] ---
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 2m 10s
+Exit code: 0
+
+--- minimal [PASS] ---
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[33mwarning[0m[1m: unused imports: `Mutex` and `OnceLock`[0m
+  [1m[94m--> [0msrc/swarm_handler.rs:17:17
+   [1m[94m|[0m
+[1m[94m17[0m [1m[94m|[0m use std::sync::{Mutex, OnceLock};
+   [1m[94m|[0m                 [1m[33m^^^^^[0m  [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `p2p_app` (lib) generated 1 warning (run `cargo fix --lib -p p2p_app` to apply 1 suggestion)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 15.36s
+Exit code: 0
+
+
+============================================================
+Phase 3 - Security & Documentation
+============================================================
+
+--- audit [PASS] ---
+[0m[0m[1m[32m    Fetching[0m advisory database from `https://github.com/RustSec/advisory-db.git`
+[0m[0m[1m[32m      Loaded[0m 1617 security advisories (from /home/runner/.cargo/advisory-db)
+[0m[0m[1m[32m    Updating[0m crates.io index
+[0m[0m[1m[32m    Scanning[0m Cargo.lock for vulnerabilities (578 crate dependencies)
+[0m[0m[1m[33mCrate:    [0m chrono
+[0m[0m[1m[33mVersion:  [0m 0.4.45
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m chrono is unmaintained
+[0m[0m[1m[33mDate:     [0m 2026-09-14
+[0m[0m[1m[33mID:       [0m RUSTSEC-2026-0543
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0543
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m paste
+[0m[0m[1m[33mVersion:  [0m 1.0.15
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m paste - no longer maintained
+[0m[0m[1m[33mDate:     [0m 2024-10-07
+[0m[0m[1m[33mID:       [0m RUSTSEC-2024-0436
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2024-0436
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m pin-project-lite
+[0m[0m[1m[33mVersion:  [0m 0.2.17
+[0m[0m[1m[33mWarning:  [0m yanked
+
+[0m[0m[1m[33mCrate:    [0m yoke-derive
+[0m[0m[1m[33mVersion:  [0m 0.8.3
+[0m[0m[1m[33mWarning:  [0m yanked
+
+[0m[0m[1m[33mwarning:[0m 4 allowed warnings found
+Exit code: 0
+
+--- doclinks [PASS] ---
+ok: 576 relative link(s) across 200 Markdown file(s) resolve
+Exit code: 0
+
+--- docs [PASS] ---
+[1m[92m    Checking[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m Documenting[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+  [1m[94m--> [0msrc/settings.rs:95:5
+   [1m[94m|[0m
+[1m[94m95[0m [1m[94m|[0m     Unset,
+   [1m[94m|[0m     [1m[33m^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: requested on the command line with `-W missing-docs`
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+  [1m[94m--> [0msrc/settings.rs:96:5
+   [1m[94m|[0m
+[1m[94m96[0m [1m[94m|[0m     Enabled,
+   [1m[94m|[0m     [1m[33m^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+  [1m[94m--> [0msrc/settings.rs:97:5
+   [1m[94m|[0m
+[1m[94m97[0m [1m[94m|[0m     Disabled,
+   [1m[94m|[0m     [1m[33m^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: public documentation for `version` links to private item `INVITE_VERSION`[0m
+  [1m[94m--> [0msrc/direct_invite.rs:41:35
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m     /// Format version; must be [`INVITE_VERSION`].
+   [1m[94m|[0m                                   [1m[33m^^^^^^^^^^^^^^[0m [1m[33mthis item is private[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: this link will resolve properly if you pass `--document-private-items`
+   [1m[94m= [0m[1mnote[0m: `#[warn(rustdoc::private_intra_doc_links)]` on by default
+
+[1m[33mwarning[0m: `p2p_app` (lib doc) generated 4 warnings
+[1m[33mwarning[0m[1m: unresolved link to `command_events::process_swarm_event`[0m
+ [1m[94m--> [0msrc/bin/tui/command_processor.rs:4:36
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m //! Swarm events fan out through [`command_events::process_swarm_event`]; the
+  [1m[94m|[0m                                    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mno item named `command_events` in scope[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+
+[1m[33mwarning[0m[1m: unresolved link to `event_appliers`[0m
+ [1m[94m--> [0msrc/bin/tui/command_processor.rs:5:47
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m //! pure state mutations it applies live in [`event_appliers`]. This module only
+  [1m[94m|[0m                                               [1m[33m^^^^^^^^^^^^^^[0m [1m[33mno item named `event_appliers` in scope[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+[1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" doc) generated 2 warnings
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 7.00s
+[1m[92m   Generated[0m /home/runner/work/p2p_app/p2p_app/target/doc/p2p_app/index.html and 3 other files
+Exit code: 0
+
