@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       475 |
 | Avg Chars/Rust File   |    18,223 |
 | Total Dart Files      |        67 |
-| Total Dart Lines      |    30,218 |
-| Total Dart Chars      |   971,796 |
+| Total Dart Lines      |    30,225 |
+| Total Dart Chars      |   970,768 |
 | Avg Lines/Dart File   |       451 |
-| Avg Chars/Dart File   |    14,504 |
+| Avg Chars/Dart File   |    14,489 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 175 files, 80,233 lines, 2,888,543 characters
+**Grand Total:** 175 files, 80,240 lines, 2,887,515 characters
 
 ## Rust Source Files
 
@@ -259,10 +259,10 @@
 | lib          | peer_info.dart                   |     9 | 20454 |   618 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    13 | 62090 |  1898 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 30635 |   950 |        - |       - | Dart source file                 |
-| lib          | share_discovery.dart             |    15 |  8544 |   242 |        - |       - | Dart source file                 |
+| lib          | share_discovery.dart             |    10 |  8056 |   247 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    12 | 10967 |   327 |        - |       - | Dart source file                 |
-| lib          | share_network.dart               |    13 |  4750 |   139 |        - |       - | Dart source file                 |
-| lib          | share_publish.dart               |    14 | 10136 |   289 |        - |       - | Dart source file                 |
+| lib          | share_network.dart               |    10 |  4655 |   137 |        - |       - | Dart source file                 |
+| lib          | share_publish.dart               |     9 |  9691 |   293 |        - |       - | Dart source file                 |
 | lib          | attachments.dart                 |     4 |  3656 |    92 |        - |       - | File picker & opener seams       |
 | lib          | blocklist.dart                   |     2 |   755 |    19 |        - |       - | Dart source file                 |
 | lib          | call_audio.dart                  |     4 |  4139 |   104 |        - |       - | Dart source file                 |
@@ -288,7 +288,7 @@
 | lib          | ui_utils.dart                    |     2 |  1482 |    32 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 30,218 lines, 971,796 characters
+**Total:** 67 files, 30,225 lines, 970,768 characters
 
 ## Dart Test Files
 
