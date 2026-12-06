@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       475 |
 | Avg Chars/Rust File   |    18,223 |
 | Total Dart Files      |        67 |
-| Total Dart Lines      |    30,223 |
-| Total Dart Chars      |   973,190 |
-| Avg Lines/Dart File   |       451 |
-| Avg Chars/Dart File   |    14,525 |
+| Total Dart Lines      |    30,211 |
+| Total Dart Chars      |   972,172 |
+| Avg Lines/Dart File   |       450 |
+| Avg Chars/Dart File   |    14,510 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 175 files, 80,238 lines, 2,889,937 characters
+**Grand Total:** 175 files, 80,226 lines, 2,888,919 characters
 
 ## Rust Source Files
 
@@ -193,7 +193,7 @@
 | unit   | unit_location.rs                   |   349 | 12326 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   439 | 13618 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   458 | 14150 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    51 |  1650 |     2 | Unit tests for network module         |
@@ -212,9 +212,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1383 | 48433 |     9 | Test file                             |
 
-**Total:** 77 test files, 44,354 lines, 1,517,185 characters
+**Total:** 77 test files, 44,391 lines, 1,518,437 characters
 
 ## Dart Source Files
 
@@ -247,17 +247,17 @@
 | lib/src/rust | theme.dart                       |     5 |  1851 |    68 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                 |     9 | 16568 |   513 |        - |       - | Call overlay screen              |
 | lib          | contact_list.dart                |    10 | 19677 |   602 |        - |       - | Contacts roster screen           |
-| lib          | dm_chat.dart                     |     7 | 30190 |   848 |        - |       - | Direct-message chat screen       |
+| lib          | dm_chat.dart                     |     7 | 30179 |   848 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 15709 |   453 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |     9 |  7448 |   247 |        - |       - | Group list screen                |
 | lib          | home.dart                        |    10 | 67595 |  1887 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    10 | 13598 |   422 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7784 |   241 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    13 | 49468 |  1500 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    13 | 49319 |  1509 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
-| lib          | peer_info.dart                   |    11 | 20884 |   612 |        - |       - | Peer Info screen                 |
-| lib          | settings.dart                    |    13 | 62894 |  1918 |        - |       - | Settings screen                  |
+| lib          | peer_info.dart                   |    11 | 20679 |   607 |        - |       - | Peer Info screen                 |
+| lib          | settings.dart                    |    13 | 62241 |  1902 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 30635 |   950 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    15 |  8544 |   242 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    12 | 10967 |   327 |        - |       - | Dart source file                 |
@@ -288,7 +288,7 @@
 | lib          | ui_utils.dart                    |     2 |  1482 |    32 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 30,223 lines, 973,190 characters
+**Total:** 67 files, 30,211 lines, 972,172 characters
 
 ## Dart Test Files
 
