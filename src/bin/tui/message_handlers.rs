@@ -338,7 +338,7 @@ async fn send_dm_message(
 
     state.chat_input = ratatui_textarea::TextArea::default();
 
-    let _ = swarm_cmd_tx
+    let queued = swarm_cmd_tx
         .send(SwarmCommand::SendDm {
             peer_id: peer_id.clone(),
             content: text.clone(),
@@ -348,11 +348,19 @@ async fn send_dm_message(
             attachment: attachment.clone(),
             reply_to: reply_to.clone(),
         })
-        .await;
-    // Clear the remote indicator only after the message itself is queued, so
-    // a peer sees "typing…" until the DM arrives. Fire-and-forget: a full lane
-    // never blocks the message send.
-    send_typing(state, swarm_cmd_tx, &peer_id, false);
+        .await
+        .is_ok();
+    if queued {
+        // Clear the remote indicator only after the message itself is queued, so
+        // a peer sees "typing…" until the DM arrives. Fire-and-forget: a full lane
+        // never blocks the message send.
+        send_typing(state, swarm_cmd_tx, &peer_id, false);
+    } else {
+        state.popup = Some(
+            "Failed to queue outgoing DM (node not running); the message was not sent.".to_string(),
+        );
+        p2plog_debug(format!("Failed to queue DM to {peer_id}"));
+    }
 
     let meta = p2p_app::MessageMeta {
         sender_nickname: Some(own_nickname),
@@ -372,21 +380,30 @@ async fn send_dm_message(
     ) {
         Ok(saved) => Some(saved.id),
         Err(e) => {
-            state.popup = Some(format!(
-                "Could not save outgoing DM locally; it may already have reached the peer: {e}"
-            ));
+            let popup = if queued {
+                format!(
+                    "Could not save outgoing DM locally; it may already have reached the peer: {e}"
+                )
+            } else {
+                format!("Failed to queue outgoing DM and could not save it locally: {e}")
+            };
+            state.popup = Some(popup);
             p2plog_debug(format!("Failed to save message: {e}"));
             None
         }
     };
     // The TUI is the sender: stamp `sent = 1` so the row is deletable (US-005).
-    let sent_id = saved_id.and_then(|id| match p2p_app::messages::mark_message_sent(id) {
-        Ok(()) => Some(id),
-        Err(e) => {
-            p2plog_debug(format!("Failed to mark message as sent: {e}"));
-            None
-        }
-    });
+    let sent_id = if queued {
+        saved_id.and_then(|id| match p2p_app::messages::mark_message_sent(id) {
+            Ok(()) => Some(id),
+            Err(e) => {
+                p2plog_debug(format!("Failed to mark message as sent: {e}"));
+                None
+            }
+        })
+    } else {
+        None
+    };
     if let Some(id) = sent_id {
         attach_sent_db_id(state.dm_message_db_ids.get_mut(&peer_id), row_idx, id);
         state
@@ -426,7 +443,7 @@ async fn send_group_message(
 
     state.chat_input = ratatui_textarea::TextArea::default();
 
-    let _ = swarm_cmd_tx
+    let queued = swarm_cmd_tx
         .send(SwarmCommand::PublishGroup {
             group_id: group_id.clone(),
             content: text.clone(),
@@ -435,7 +452,15 @@ async fn send_group_message(
             attachment: attachment.clone(),
             reply_to: reply_to.clone(),
         })
-        .await;
+        .await
+        .is_ok();
+    if !queued {
+        state.popup = Some(
+            "Failed to queue outgoing group message (node not running); it was not sent."
+                .to_string(),
+        );
+        p2plog_debug(format!("Failed to queue group message to {group_id}"));
+    }
 
     let meta = p2p_app::groups::GroupMessageMeta {
         sender_nickname: Some(own_nickname),
@@ -458,9 +483,14 @@ async fn send_group_message(
             ));
         }
         Err(e) => {
-            state.popup = Some(format!(
-                "Could not save outgoing group message locally; it may already have reached the group: {e}"
-            ));
+            let popup = if queued {
+                format!(
+                    "Could not save outgoing group message locally; it may already have reached the group: {e}"
+                )
+            } else {
+                format!("Failed to queue outgoing group message and could not save it locally: {e}")
+            };
+            state.popup = Some(popup);
             p2plog_debug(format!("Failed to save group message: {e}"));
         }
     }
@@ -496,7 +526,7 @@ async fn send_broadcast_message(
 
     state.chat_input = ratatui_textarea::TextArea::default();
 
-    let _ = swarm_cmd_tx
+    let queued = swarm_cmd_tx
         .send(SwarmCommand::Publish {
             content: text.clone(),
             nickname: Some(own_nickname.clone()),
@@ -504,7 +534,15 @@ async fn send_broadcast_message(
             attachment: attachment.clone(),
             reply_to: reply_to.clone(),
         })
-        .await;
+        .await
+        .is_ok();
+    if !queued {
+        state.popup = Some(
+            "Failed to queue outgoing broadcast (node not running); the message was not sent."
+                .to_string(),
+        );
+        p2plog_debug("Failed to queue broadcast message".to_string());
+    }
 
     let meta = p2p_app::MessageMeta {
         sender_nickname: Some(own_nickname),
@@ -524,20 +562,29 @@ async fn send_broadcast_message(
     ) {
         Ok(saved) => Some(saved.id),
         Err(e) => {
-            state.popup = Some(format!(
-                "Could not save outgoing broadcast locally; it may already have reached peers: {e}"
-            ));
+            let popup = if queued {
+                format!(
+                    "Could not save outgoing broadcast locally; it may already have reached peers: {e}"
+                )
+            } else {
+                format!("Failed to queue outgoing broadcast and could not save it locally: {e}")
+            };
+            state.popup = Some(popup);
             p2plog_debug(format!("Failed to save message: {e}"));
             None
         }
     };
-    let sent_id = saved_id.and_then(|id| match p2p_app::messages::mark_message_sent(id) {
-        Ok(()) => Some(id),
-        Err(e) => {
-            p2plog_debug(format!("Failed to mark message as sent: {e}"));
-            None
-        }
-    });
+    let sent_id = if queued {
+        saved_id.and_then(|id| match p2p_app::messages::mark_message_sent(id) {
+            Ok(()) => Some(id),
+            Err(e) => {
+                p2plog_debug(format!("Failed to mark message as sent: {e}"));
+                None
+            }
+        })
+    } else {
+        None
+    };
     if let Some(id) = sent_id {
         attach_sent_db_id(Some(&mut state.message_db_ids), row_idx, id);
         state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Chat);
@@ -546,13 +593,15 @@ async fn send_broadcast_message(
     // watermark too (matches Flutter's send path).
     state.mark_broadcast_viewed();
 
-    let recipients: Vec<String> = state
-        .connected
-        .connected_peer_ids()
-        .map(str::to_owned)
-        .collect();
-    if !recipients.is_empty() {
-        let _ = p2p_app::peers::record_broadcast_recipients(&msg_id_for_db, &recipients);
+    if queued {
+        let recipients: Vec<String> = state
+            .connected
+            .connected_peer_ids()
+            .map(str::to_owned)
+            .collect();
+        if !recipients.is_empty() {
+            let _ = p2p_app::peers::record_broadcast_recipients(&msg_id_for_db, &recipients);
+        }
     }
 }
 
