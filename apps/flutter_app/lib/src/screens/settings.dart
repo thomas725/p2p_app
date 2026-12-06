@@ -629,36 +629,35 @@ class _SettingsState extends State<Settings> {
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 8),
-                for (final device in devices)
-                  InkWell(
-                    onTap: () => widget.onOpenPeerInfo(device.peerId),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: Row(
-                        children: [
-                          const Icon(Icons.devices, size: 16),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              '${device.displayName} · bound ${device.boundAt}',
-                              style: Theme.of(context).textTheme.bodyMedium,
-                            ),
-                          ),
-                          const Icon(
-                            Icons.chevron_right,
-                            size: 16,
-                            color: Colors.grey,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                for (final device in devices) _boundDeviceRow(context, device),
               ],
             ),
           ),
         ),
       ],
     ];
+  }
+
+  Widget _boundDeviceRow(BuildContext context, MobileDeviceInfo device) {
+    return InkWell(
+      onTap: () => widget.onOpenPeerInfo(device.peerId),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            const Icon(Icons.devices, size: 16),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                '${device.displayName} · bound ${device.boundAt}',
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ),
+            const Icon(Icons.chevron_right, size: 16, color: Colors.grey),
+          ],
+        ),
+      ),
+    );
   }
 
   List<Widget> _connectionSection(BuildContext context) {
