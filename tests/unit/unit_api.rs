@@ -36,6 +36,16 @@ fn set_peer_local_nickname_validates_and_persists() {
         Some("alice-1")
     );
 
+    // Both frontends trim this field before sending it. Keep the Rust/web
+    // boundary consistent for clients that submit the raw editor value.
+    set_peer_local_nickname("peer-1", "  bob-2  ").expect("trimmed nickname");
+    assert_eq!(
+        crate::nickname::get_peer_local_nickname("peer-1")
+            .expect("read back")
+            .as_deref(),
+        Some("bob-2")
+    );
+
     // Invalid input is rejected by the same canonical rules everywhere
     // (empty, over the length cap, non-alphanumeric/dash characters).
     for bad in ["", "a-very-long-nickname-over-20", "has space", "bad!"] {
@@ -49,7 +59,7 @@ fn set_peer_local_nickname_validates_and_persists() {
         crate::nickname::get_peer_local_nickname("peer-1")
             .expect("read back")
             .as_deref(),
-        Some("alice-1")
+        Some("bob-2")
     );
 }
 

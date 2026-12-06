@@ -594,6 +594,7 @@ pub fn set_self_nickname(nickname: &str) -> Result<(), String> {
 /// # Errors
 /// Returns an error if the nickname is invalid or cannot be persisted.
 pub fn set_peer_local_nickname(peer_id: &str, nickname: &str) -> Result<(), String> {
+    let nickname = nickname.trim();
     if !crate::nickname::validate_nickname(nickname) {
         return Err(format!("invalid nickname: {nickname}"));
     }
