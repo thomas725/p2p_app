@@ -57,24 +57,6 @@ Still open when the project moves to a PR flow:
 - pin the CI toolchain to the dev toolchain, or the stable/nightly clippy drift
   will produce false reds the moment the check becomes required.
 
-### Location sharing (US-055) — **shipped**
-
-Rust owns validation, canonical bodies and URLs, cadence, expiry, recipient
-policy, time filters, GPX and map URLs; both frontends sample sensors and
-render Rust-owned strings. Location rides sealed DMs, and a track always keys
-on one exact sending device. Full record:
-[`archive/2026-11-27_device_location_sharing.md`](archive/2026-11-27_device_location_sharing.md).
-
-### Direct address invite (no DHT) — **shipped**
-
-Signed, time-limited direct-address invites let a peer with a reachable
-IP:port bootstrap a dial without DHT lookup. Rust owns candidate selection,
-canonical address normalization, signing, verification, expiry/blocklist
-checks and dial queueing; frontends only collect addresses/text and render
-Rust-owned results. Accepting an invite only dials — it never persists a
-contact and never sends a friend request. Full record:
-[`archive/2026-12-03_direct_address_invite.md`](archive/2026-12-03_direct_address_invite.md).
-
 ### Database-level at-rest encryption
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
