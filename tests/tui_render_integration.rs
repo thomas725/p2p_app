@@ -1568,6 +1568,28 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peer_info_shows_generated_name_origin() {
+        let mut terminal = create_test_terminal();
+        let state = TuiRenderState::with_sample_data();
+        let peer_id = "peer-generated-origin-test";
+
+        terminal
+            .draw(|f| render_peer_info_content(f, f.area(), peer_id, &state))
+            .unwrap();
+        let buf = terminal.backend().buffer();
+        let text: String = buf
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Origin: Generated petname"), "got: {text:?}");
+        assert!(
+            text.contains("No nickname was known, so a petname was assigned locally."),
+            "got: {text:?}"
+        );
+    }
+
+    #[test]
     fn test_render_peer_info_shows_ping_quality() {
         // Unique peer id so the global net_diag sample cannot collide with a
         // concurrently running test.
