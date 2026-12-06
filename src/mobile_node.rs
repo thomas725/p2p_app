@@ -1256,11 +1256,11 @@ pub fn get_reactions(msg_id: &str) -> Vec<crate::reactions::ReactionSummary> {
 }
 
 mod groups;
+pub(crate) use groups::save_outgoing_group_attached;
 pub use groups::{
     MobileGroup, MobileGroupMessage, accept_group_invite, create_group, delete_group, list_groups,
     load_group_messages, save_outgoing_group,
 };
-pub(crate) use groups::save_outgoing_group_attached;
 
 /// Absolute on-disk path for a received attachment's blob (files lane §12).
 ///
