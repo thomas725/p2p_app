@@ -30,6 +30,20 @@ and is recorded in
 
 ---
 
+## Blocked
+
+- **FRB codegen duplicate `ChatMessage` (Flutter native Rust-surface growth).**
+  `flutter_rust_bridge_codegen generate` (2.13.0) fails before writing with
+  `Will generate duplicated class names (["ChatMessage"])...` even though only
+  one Rust struct exists (`src/mobile_node/chat.rs`, re-exported by
+  `src/mobile_node.rs` after `3fc4d1d9`). This blocks regenerating bindings for
+  new FRB-exposed helpers (e.g. name-origin) so Flutter native can consume more
+  canonical Rust logic. Blocker: needs an agreed FRB/code structure fix, then
+  regeneration per AGENTS.md protocol. Web/TUI can still use Rust via JSON/CLI
+  paths.
+
+---
+
 ## P1 — planned work
 
 ### Gate CI properly (CI lane) — **deferred, report-then-fail shipped**
