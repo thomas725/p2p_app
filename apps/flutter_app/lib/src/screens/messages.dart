@@ -1083,17 +1083,7 @@ class MessageBubble extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (message.replyTo != null)
-                Padding(
-                  key: const Key('quote-header'),
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text(
-                    quotedHeader(message.replyTo!),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 11, color: fg.withAlpha(150)),
-                  ),
-                ),
+              if (message.replyTo != null) _replyHeader(message.replyTo!, fg),
               if (message.content.isNotEmpty)
                 Text(
                   message.content,
@@ -1166,6 +1156,19 @@ class MessageBubble extends StatelessWidget {
           color: fg.withAlpha(160),
           semanticLabel: 'Add reaction',
         ),
+      ),
+    );
+  }
+
+  Widget _replyHeader(ReplyRef reply, Color fg) {
+    return Padding(
+      key: const Key('quote-header'),
+      padding: const EdgeInsets.only(bottom: 4),
+      child: Text(
+        quotedHeader(reply),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontSize: 11, color: fg.withAlpha(150)),
       ),
     );
   }
