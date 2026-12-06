@@ -194,64 +194,8 @@ class _SharePublishSectionState extends State<SharePublishSection> {
                 key: const Key('share-publish-stale'),
                 style: TextStyle(color: cs.error),
               )
-            else ...[
-              if (manifest.entries.isEmpty)
-                const Text('The manifest is empty; there is nothing to remove.')
-              else ...[
-                const Text(
-                  'Select files to remove from the owner\'s manifest:',
-                ),
-                for (final entry in manifest.entries) _entryRow(entry),
-              ],
-              const SizedBox(height: 8),
-              if (widget.peerIds.isEmpty)
-                const Text('No connected peers. Publishing needs a peer.')
-              else
-                DropdownButtonFormField<String>(
-                  key: const Key('share-publish-peer'),
-                  initialValue: peerId,
-                  decoration: const InputDecoration(
-                    labelText: 'Owner peer',
-                    hintText: 'peer-…',
-                  ),
-                  items: [
-                    for (final id in widget.peerIds)
-                      DropdownMenuItem(value: id, child: Text(id)),
-                  ],
-                  onChanged: _busy ? null : _selectPeer,
-                ),
-              const SizedBox(height: 8),
-              if (!_hasPreviousRevision(manifest))
-                const Text(
-                  'The initial revision has no previous version to publish.',
-                ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  FilledButton.tonalIcon(
-                    key: const Key('share-publish-submit'),
-                    icon: const Icon(Icons.publish),
-                    label: const Text('Publish deletion'),
-                    onPressed:
-                        _busy || _removed.isEmpty || widget.peerIds.isEmpty
-                        ? null
-                        : _publish,
-                  ),
-                  OutlinedButton.icon(
-                    key: const Key('share-publish-snapshot-submit'),
-                    icon: const Icon(Icons.cloud_upload_outlined),
-                    label: const Text('Publish snapshot'),
-                    onPressed:
-                        _busy ||
-                            !_hasPreviousRevision(manifest) ||
-                            widget.peerIds.isEmpty
-                        ? null
-                        : _publishSnapshot,
-                  ),
-                ],
-              ),
-            ],
+            else
+              ..._manifestBody(manifest, peerId),
             if (_status != null)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
@@ -273,6 +217,68 @@ class _SharePublishSectionState extends State<SharePublishSection> {
           ],
         ),
       ),
+    );
+  }
+
+  List<Widget> _manifestBody(ShareManifest manifest, String? peerId) {
+    return [
+      if (manifest.entries.isEmpty)
+        const Text('The manifest is empty; there is nothing to remove.')
+      else ...[
+        const Text('Select files to remove from the owner\'s manifest:'),
+        for (final entry in manifest.entries) _entryRow(entry),
+      ],
+      const SizedBox(height: 8),
+      if (widget.peerIds.isEmpty)
+        const Text('No connected peers. Publishing needs a peer.')
+      else
+        _peerDropdown(peerId),
+      const SizedBox(height: 8),
+      if (!_hasPreviousRevision(manifest))
+        const Text('The initial revision has no previous version to publish.'),
+      _publishActions(manifest),
+    ];
+  }
+
+  Widget _peerDropdown(String? peerId) {
+    return DropdownButtonFormField<String>(
+      key: const Key('share-publish-peer'),
+      initialValue: peerId,
+      decoration: const InputDecoration(
+        labelText: 'Owner peer',
+        hintText: 'peer-…',
+      ),
+      items: [
+        for (final id in widget.peerIds)
+          DropdownMenuItem(value: id, child: Text(id)),
+      ],
+      onChanged: _busy ? null : _selectPeer,
+    );
+  }
+
+  Widget _publishActions(ShareManifest manifest) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        FilledButton.tonalIcon(
+          key: const Key('share-publish-submit'),
+          icon: const Icon(Icons.publish),
+          label: const Text('Publish deletion'),
+          onPressed: _busy || _removed.isEmpty || widget.peerIds.isEmpty
+              ? null
+              : _publish,
+        ),
+        OutlinedButton.icon(
+          key: const Key('share-publish-snapshot-submit'),
+          icon: const Icon(Icons.cloud_upload_outlined),
+          label: const Text('Publish snapshot'),
+          onPressed:
+              _busy || !_hasPreviousRevision(manifest) || widget.peerIds.isEmpty
+              ? null
+              : _publishSnapshot,
+        ),
+      ],
     );
   }
 
