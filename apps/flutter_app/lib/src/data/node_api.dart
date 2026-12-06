@@ -38,6 +38,9 @@ import 'package:p2p_app_flutter/src/rust/location.dart'
         LocationShareInput,
         LocationTrackPoint,
         LocationTrackPointRow;
+
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' as ui;
+
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -557,6 +560,13 @@ abstract class NodeApi {
   /// callers must then fall back to [formatTimeHhmm] (results are pure, so a
   /// memo hit can never diverge from Rust).
   String? formatTimeHhmmSync({required String dt});
+
+  /// Canonical name-origin classification (local > received > generated).
+  /// Web uses Rust; native uses the same canonical local rule until FRB regen.
+  Future<ui.NameOrigin> nameOrigin({
+    String? localNickname,
+    String? receivedNickname,
+  });
 
   /// Freeze a chat row into the immutable reply snapshot sent on the wire.
   ///

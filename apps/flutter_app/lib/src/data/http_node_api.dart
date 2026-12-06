@@ -29,6 +29,7 @@ import 'package:p2p_app_flutter/src/rust/location.dart'
         LocationShareInput,
         LocationTrackPoint,
         LocationTrackPointRow;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' as ui;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
@@ -1416,6 +1417,23 @@ class HttpNodeApi implements NodeApi {
     final value = await _call('formatTimeHhmm', {'dt': dt}) as String;
     _timeFormatCache[dt] = value;
     return value;
+  }
+
+  @override
+  Future<ui.NameOrigin> nameOrigin({
+    String? localNickname,
+    String? receivedNickname,
+  }) async {
+    final raw =
+        await _call('nameOrigin', {
+              'localNickname': localNickname,
+              'receivedNickname': receivedNickname,
+            })
+            as Map;
+    return ui.NameOrigin(
+      label: raw['label'] as String,
+      detail: raw['detail'] as String,
+    );
   }
 
   @override

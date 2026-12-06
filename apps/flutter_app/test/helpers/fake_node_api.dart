@@ -37,6 +37,7 @@ import 'package:p2p_app_flutter/src/rust/settings.dart' show LocationDefaults;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareManifest, ShareOffer;
 import 'package:p2p_app_flutter/src/rust/theme.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' as ui;
 
 class FakeNodeApi implements NodeApi {
   FakeNodeApi({this.isRemoteTransport = false});
@@ -110,6 +111,15 @@ class FakeNodeApi implements NodeApi {
     }
     return override(dt);
   }
+
+  @override
+  Future<ui.NameOrigin> nameOrigin({
+    String? localNickname,
+    String? receivedNickname,
+  }) async => ui.nameOrigin(
+    localNickname: localNickname,
+    receivedNickname: receivedNickname,
+  );
 
   @override
   Future<ReplyRef?> replyDraft({

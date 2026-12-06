@@ -17,6 +17,7 @@ import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
 import 'package:p2p_app_flutter/src/rust/location.dart'
     show LocationRecipient, LocationTrackPoint, LocationTrackPointRow;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' as ui;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' as mobile;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' as node;
@@ -693,6 +694,15 @@ class FrbNodeApi implements NodeApi {
   @override
   Future<String> formatTimeHhmm({required String dt}) async =>
       mobile.formatTimeHhmm(dt: dt);
+
+  @override
+  Future<ui.NameOrigin> nameOrigin({
+    String? localNickname,
+    String? receivedNickname,
+  }) async => ui.nameOrigin(
+    localNickname: localNickname,
+    receivedNickname: receivedNickname,
+  );
 
   @override
   Future<ReplyRef?> replyDraft({
