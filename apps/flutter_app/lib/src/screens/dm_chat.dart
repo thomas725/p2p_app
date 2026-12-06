@@ -705,25 +705,7 @@ class _DmChatScreenState extends State<DmChatScreen>
     final peer = _peer;
     return Scaffold(
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(peer.displayName),
-            if (_peerTyping)
-              const Text(
-                'typing…',
-                key: Key('peer-typing'),
-                style: TextStyle(fontSize: 11, fontStyle: FontStyle.italic),
-              ),
-            if (_locationSession?.active ?? false)
-              Text(
-                'Sharing location · sample $_locationSequence',
-                key: const Key('location-sharing-status'),
-                style: const TextStyle(fontSize: 11),
-              ),
-          ],
-        ),
+        title: _title(peer),
         actions: [
           IconButton(
             key: const Key('dm-location'),
@@ -812,6 +794,28 @@ class _DmChatScreenState extends State<DmChatScreen>
           ),
         ],
       ),
+    );
+  }
+
+  Widget _title(MobilePeerRecord peer) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Text(peer.displayName),
+        if (_peerTyping)
+          const Text(
+            'typing…',
+            key: Key('peer-typing'),
+            style: TextStyle(fontSize: 11, fontStyle: FontStyle.italic),
+          ),
+        if (_locationSession?.active ?? false)
+          Text(
+            'Sharing location · sample $_locationSequence',
+            key: const Key('location-sharing-status'),
+            style: const TextStyle(fontSize: 11),
+          ),
+      ],
     );
   }
 
