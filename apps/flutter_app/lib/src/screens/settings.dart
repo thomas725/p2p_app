@@ -1032,42 +1032,48 @@ class _SettingsState extends State<Settings> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Icon(
-                    widget.serviceRunning ? Icons.wifi : Icons.wifi_off,
-                    color: widget.serviceRunning ? Colors.green : Colors.grey,
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    widget.serviceRunning ? 'Node Running' : 'Node Stopped',
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
-                ],
-              ),
+              _serviceStatusRow(context),
               const SizedBox(height: 12),
-              Row(
-                children: [
-                  FilledButton(
-                    onPressed: widget.serviceRunning
-                        ? null
-                        : widget.onToggleService,
-                    child: const Text('Start'),
-                  ),
-                  const SizedBox(width: 8),
-                  OutlinedButton(
-                    onPressed: widget.serviceRunning
-                        ? widget.onToggleService
-                        : null,
-                    child: const Text('Stop'),
-                  ),
-                ],
-              ),
+              _serviceControls(),
             ],
           ),
         ),
       ),
     ];
+  }
+
+  Widget _serviceStatusRow(BuildContext context) {
+    final running = widget.serviceRunning;
+    return Row(
+      children: [
+        Icon(
+          running ? Icons.wifi : Icons.wifi_off,
+          color: running ? Colors.green : Colors.grey,
+        ),
+        const SizedBox(width: 8),
+        Text(
+          running ? 'Node Running' : 'Node Stopped',
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+      ],
+    );
+  }
+
+  Widget _serviceControls() {
+    final running = widget.serviceRunning;
+    return Row(
+      children: [
+        FilledButton(
+          onPressed: running ? null : widget.onToggleService,
+          child: const Text('Start'),
+        ),
+        const SizedBox(width: 8),
+        OutlinedButton(
+          onPressed: running ? widget.onToggleService : null,
+          child: const Text('Stop'),
+        ),
+      ],
+    );
   }
 
   List<Widget> _statusSection(BuildContext context) {
