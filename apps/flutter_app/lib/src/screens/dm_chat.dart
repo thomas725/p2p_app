@@ -784,7 +784,7 @@ class _DmChatScreenState extends State<DmChatScreen>
         icon: const Icon(Icons.info_outline),
         tooltip: 'Peer info',
         key: const Key('dm-peer-info'),
-        onPressed: () => _openPeerInfo(widget.peer.peerId),
+        onPressed: () => _openPeerInfo(_peerId),
       ),
       Padding(
         padding: const EdgeInsets.only(right: 16),
