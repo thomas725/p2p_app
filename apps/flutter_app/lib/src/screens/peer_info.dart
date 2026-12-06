@@ -326,6 +326,27 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     );
   }
 
+  Widget _qualityCard(BuildContext context, PeerQuality quality) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Connection quality',
+              style: Theme.of(context).textTheme.labelSmall,
+            ),
+            const SizedBox(height: 4),
+            _infoRow('Round-trip time', quality.rttLabel),
+            const SizedBox(height: 8),
+            _infoRow('Ping loss', quality.lossLabel),
+          ],
+        ),
+      ),
+    );
+  }
+
   List<Widget> _actions(MobilePeerRecord peer) {
     return [
       if (widget.onEditLocalNickname != null)
@@ -454,25 +475,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          if (quality != null)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Connection quality',
-                      style: Theme.of(context).textTheme.labelSmall,
-                    ),
-                    const SizedBox(height: 4),
-                    _infoRow('Round-trip time', quality.rttLabel),
-                    const SizedBox(height: 8),
-                    _infoRow('Ping loss', quality.lossLabel),
-                  ],
-                ),
-              ),
-            ),
+          if (quality != null) _qualityCard(context, quality),
           const SizedBox(height: 16),
           FilledButton.icon(
             icon: const Icon(Icons.chat),
