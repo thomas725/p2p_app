@@ -300,6 +300,77 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     );
   }
 
+  Widget _originCard(
+    BuildContext context,
+    MobilePeerRecord peer,
+    String? localNickname,
+    String origin,
+    String originDetail,
+  ) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Origin', style: Theme.of(context).textTheme.labelSmall),
+            const SizedBox(height: 4),
+            Text(origin, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(originDetail, style: Theme.of(context).textTheme.bodySmall),
+            const SizedBox(height: 12),
+            if (localNickname != null) ...[
+              _infoRow('Local nickname', localNickname),
+              const SizedBox(height: 8),
+            ],
+            if (peer.nickname != null) ...[
+              _infoRow('Received nickname', peer.nickname!),
+              const SizedBox(height: 8),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _activityCard(
+    BuildContext context,
+    MobilePeerRecord peer,
+    MobileContactRow? contact,
+  ) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Activity', style: Theme.of(context).textTheme.labelSmall),
+            const SizedBox(height: 4),
+            _infoRow('First seen', peer.firstSeen),
+            const SizedBox(height: 8),
+            _infoRow('Last seen', peer.lastSeen),
+            if (widget.loadBlocked != null || widget.toggleBlock != null) ...[
+              const SizedBox(height: 8),
+              _infoRow(
+                'Blocked',
+                _blocked == null ? '…' : (_isBlocked ? 'yes' : 'no'),
+              ),
+            ],
+            if (contact != null) ...[
+              const SizedBox(height: 8),
+              _infoRow('Direct messages', '${contact.dmCount.toInt()}'),
+              const SizedBox(height: 8),
+              _infoRow(
+                'Broadcasts sent',
+                '${contact.broadcastSentToPeer.toInt()}',
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _identityCard(BuildContext context, MobilePeerRecord peer) {
     return Card(
       child: Padding(
@@ -411,69 +482,9 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
         children: [
           _identityCard(context, peer),
           const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Origin', style: Theme.of(context).textTheme.labelSmall),
-                  const SizedBox(height: 4),
-                  Text(origin, style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  Text(
-                    originDetail,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 12),
-                  if (localNickname != null) ...[
-                    _infoRow('Local nickname', localNickname),
-                    const SizedBox(height: 8),
-                  ],
-                  if (peer.nickname != null) ...[
-                    _infoRow('Received nickname', peer.nickname!),
-                    const SizedBox(height: 8),
-                  ],
-                ],
-              ),
-            ),
-          ),
+          _originCard(context, peer, localNickname, origin, originDetail),
           const SizedBox(height: 12),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Activity',
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  _infoRow('First seen', peer.firstSeen),
-                  const SizedBox(height: 8),
-                  _infoRow('Last seen', peer.lastSeen),
-                  if (widget.loadBlocked != null ||
-                      widget.toggleBlock != null) ...[
-                    const SizedBox(height: 8),
-                    _infoRow(
-                      'Blocked',
-                      _blocked == null ? '…' : (_isBlocked ? 'yes' : 'no'),
-                    ),
-                  ],
-                  if (contact != null) ...[
-                    const SizedBox(height: 8),
-                    _infoRow('Direct messages', '${contact.dmCount.toInt()}'),
-                    const SizedBox(height: 8),
-                    _infoRow(
-                      'Broadcasts sent',
-                      '${contact.broadcastSentToPeer.toInt()}',
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
+          _activityCard(context, peer, contact),
           const SizedBox(height: 12),
           if (quality != null) _qualityCard(context, quality),
           const SizedBox(height: 16),
