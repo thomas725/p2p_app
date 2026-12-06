@@ -704,45 +704,7 @@ class _DmChatScreenState extends State<DmChatScreen>
   Widget _buildScreen(BuildContext context) {
     final peer = _peer;
     return Scaffold(
-      appBar: AppBar(
-        title: _title(peer),
-        actions: [
-          IconButton(
-            key: const Key('dm-location'),
-            icon: const Icon(Icons.location_on_outlined),
-            tooltip: 'Share location',
-            onPressed: () => unawaited(_openLocationShare()),
-          ),
-          IconButton(
-            key: const Key('dm-location-track'),
-            icon: const Icon(Icons.route_outlined),
-            tooltip: 'Location track',
-            onPressed: _openLocationTrack,
-          ),
-          if (_locationSession?.active ?? false)
-            IconButton(
-              key: const Key('location-session-stop'),
-              icon: const Icon(Icons.stop_circle_outlined),
-              tooltip: 'Stop sharing location',
-              onPressed: () => unawaited(_stopLocation()),
-            ),
-          IconButton(
-            icon: const Icon(Icons.info_outline),
-            tooltip: 'Peer info',
-            key: const Key('dm-peer-info'),
-            onPressed: () => _openPeerInfo(widget.peer.peerId),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Center(
-              child: Text(
-                shortIdTail(_peerId),
-                style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
-              ),
-            ),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: _title(peer), actions: _actions()),
       bottomNavigationBar: MainTabNavBar(
         currentIndex: widget.currentTab,
         onSelect: (i) {
@@ -795,6 +757,45 @@ class _DmChatScreenState extends State<DmChatScreen>
         ],
       ),
     );
+  }
+
+  List<Widget> _actions() {
+    return [
+      IconButton(
+        key: const Key('dm-location'),
+        icon: const Icon(Icons.location_on_outlined),
+        tooltip: 'Share location',
+        onPressed: () => unawaited(_openLocationShare()),
+      ),
+      IconButton(
+        key: const Key('dm-location-track'),
+        icon: const Icon(Icons.route_outlined),
+        tooltip: 'Location track',
+        onPressed: _openLocationTrack,
+      ),
+      if (_locationSession?.active ?? false)
+        IconButton(
+          key: const Key('location-session-stop'),
+          icon: const Icon(Icons.stop_circle_outlined),
+          tooltip: 'Stop sharing location',
+          onPressed: () => unawaited(_stopLocation()),
+        ),
+      IconButton(
+        icon: const Icon(Icons.info_outline),
+        tooltip: 'Peer info',
+        key: const Key('dm-peer-info'),
+        onPressed: () => _openPeerInfo(widget.peer.peerId),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(right: 16),
+        child: Center(
+          child: Text(
+            shortIdTail(_peerId),
+            style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
+          ),
+        ),
+      ),
+    ];
   }
 
   Widget _title(MobilePeerRecord peer) {
