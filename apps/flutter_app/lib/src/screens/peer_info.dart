@@ -300,6 +300,39 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     );
   }
 
+  List<Widget> _actions(MobilePeerRecord peer) {
+    return [
+      if (widget.onEditLocalNickname != null)
+        IconButton(
+          key: const Key('edit-nickname-peer-info'),
+          icon: const Icon(Icons.edit),
+          tooltip: 'Set local nickname',
+          onPressed: () => _editNickname(peer),
+        ),
+      if (widget.toggleBlock != null)
+        IconButton(
+          key: const Key('block-peer-info'),
+          icon: Icon(_isBlocked ? Icons.undo : Icons.block),
+          tooltip: _isBlocked ? 'Unblock peer' : 'Block peer',
+          onPressed: _blocking ? null : _toggleBlock,
+        ),
+      if (widget.onCall != null)
+        IconButton(
+          key: const Key('call-peer-info'),
+          icon: const Icon(Icons.phone),
+          tooltip: 'Call',
+          onPressed: () => widget.onCall!(peer),
+        ),
+      if (widget.onLinkDevice != null)
+        IconButton(
+          key: const Key('link-device-peer-info'),
+          icon: const Icon(Icons.link),
+          tooltip: 'Link device',
+          onPressed: () => widget.onLinkDevice!(peer),
+        ),
+    ];
+  }
+
   Widget _buildScreen(
     BuildContext context,
     MobilePeerRecord peer,
@@ -318,39 +351,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
       ),
     );
     return Scaffold(
-      appBar: AppBar(
-        title: Text(peer.displayName),
-        actions: [
-          if (widget.onEditLocalNickname != null)
-            IconButton(
-              key: const Key('edit-nickname-peer-info'),
-              icon: const Icon(Icons.edit),
-              tooltip: 'Set local nickname',
-              onPressed: () => _editNickname(peer),
-            ),
-          if (widget.toggleBlock != null)
-            IconButton(
-              key: const Key('block-peer-info'),
-              icon: Icon(_isBlocked ? Icons.undo : Icons.block),
-              tooltip: _isBlocked ? 'Unblock peer' : 'Block peer',
-              onPressed: _blocking ? null : _toggleBlock,
-            ),
-          if (widget.onCall != null)
-            IconButton(
-              key: const Key('call-peer-info'),
-              icon: const Icon(Icons.phone),
-              tooltip: 'Call',
-              onPressed: () => widget.onCall!(peer),
-            ),
-          if (widget.onLinkDevice != null)
-            IconButton(
-              key: const Key('link-device-peer-info'),
-              icon: const Icon(Icons.link),
-              tooltip: 'Link device',
-              onPressed: () => widget.onLinkDevice!(peer),
-            ),
-        ],
-      ),
+      appBar: AppBar(title: Text(peer.displayName), actions: _actions(peer)),
       bottomNavigationBar: MainTabNavBar(
         currentIndex: widget.currentTab,
         onSelect: (i) {
