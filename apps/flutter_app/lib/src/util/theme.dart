@@ -22,7 +22,9 @@ const defaultTheme = AppTheme(
 /// Live theme shared by the root `MaterialApp` and the Settings screen. Rust
 /// owns the palette; this notifier only carries the resolved snapshot so a
 /// toggle repaints the whole app without a manual rebuild chain.
-final ValueNotifier<AppTheme> themeNotifier = ValueNotifier<AppTheme>(defaultTheme);
+final ValueNotifier<AppTheme> themeNotifier = ValueNotifier<AppTheme>(
+  defaultTheme,
+);
 
 /// Load the persisted theme from Rust through the active [nodeApi]. Best-effort:
 /// a transport error leaves the default palette in place.
@@ -38,7 +40,10 @@ Future<void> loadTheme() async {
 /// validated in Rust, so an invalid swatch never reaches the renderer.
 ///
 /// Returns an error string from Rust/Dart on failure, or `null` on success.
-Future<String?> setTheme({required bool dark, required String accentName}) async {
+Future<String?> setTheme({
+  required bool dark,
+  required String accentName,
+}) async {
   try {
     await nodeApi.setTheme(dark: dark, accentName: accentName);
     await loadTheme();
