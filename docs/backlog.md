@@ -450,6 +450,10 @@ own archive entries.
 
 ---
 
+## Blocked
+
+- **Dioxus frontend usage-simulation tests** — blocked on product decision: no Dioxus frontend/dependency exists in this repo (only archived references). Needs decision to add a Dioxus frontend or drop/replace this requirement.
+
 ## P2 — polish
 
 ### Dependency bumps — nothing urgent right now
