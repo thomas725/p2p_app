@@ -861,6 +861,28 @@ class _SettingsState extends State<Settings> {
     ];
   }
 
+  Widget _networkPeerRow(NetworkPeer peer) {
+    return Row(
+      key: ValueKey('network-peer-${peer.id}'),
+      children: [
+        Chip(label: Text(peer.kind)),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            peer.multiaddr,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+        IconButton(
+          key: Key('network-peer-remove-${peer.id}'),
+          tooltip: 'Remove',
+          onPressed: () => _removeNetworkPeer(peer),
+          icon: const Icon(Icons.delete_outline, size: 18),
+        ),
+      ],
+    );
+  }
+
   List<Widget> _appearanceSection(BuildContext context) {
     return [
       const SizedBox(height: 16),
@@ -980,26 +1002,7 @@ class _SettingsState extends State<Settings> {
                   style: TextStyle(color: Colors.grey),
                 )
               else
-                for (final peer in _networkPeers!)
-                  Row(
-                    key: ValueKey('network-peer-${peer.id}'),
-                    children: [
-                      Chip(label: Text(peer.kind)),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          peer.multiaddr,
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ),
-                      IconButton(
-                        key: Key('network-peer-remove-${peer.id}'),
-                        tooltip: 'Remove',
-                        onPressed: () => _removeNetworkPeer(peer),
-                        icon: const Icon(Icons.delete_outline, size: 18),
-                      ),
-                    ],
-                  ),
+                for (final peer in _networkPeers!) _networkPeerRow(peer),
             ],
           ),
         ),
