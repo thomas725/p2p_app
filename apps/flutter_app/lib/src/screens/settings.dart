@@ -737,19 +737,7 @@ class _SettingsState extends State<Settings> {
                     padding: const EdgeInsets.only(top: 8),
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Tooltip(
-                        message: peerId == null
-                            ? 'Look up a peer ID first'
-                            : 'Send a signed friend request to $peerId',
-                        child: OutlinedButton.icon(
-                          key: const Key('friend-request-button'),
-                          icon: const Icon(Icons.person_add_alt_1),
-                          label: const Text('Send friend request'),
-                          onPressed: peerId == null
-                              ? null
-                              : () => _sendFriendRequest(peerId),
-                        ),
-                      ),
+                      child: _friendRequestButton(peerId),
                     ),
                   ),
                 ),
@@ -758,6 +746,21 @@ class _SettingsState extends State<Settings> {
         ),
       ),
     ];
+  }
+
+  Widget _friendRequestButton(String? peerId) {
+    final target = peerId;
+    return Tooltip(
+      message: target == null
+          ? 'Look up a peer ID first'
+          : 'Send a signed friend request to $target',
+      child: OutlinedButton.icon(
+        key: const Key('friend-request-button'),
+        icon: const Icon(Icons.person_add_alt_1),
+        label: const Text('Send friend request'),
+        onPressed: target == null ? null : () => _sendFriendRequest(target),
+      ),
+    );
   }
 
   List<Widget> _discoverySection(BuildContext context) {
