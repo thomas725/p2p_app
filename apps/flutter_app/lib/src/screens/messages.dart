@@ -443,48 +443,7 @@ class MessageChatBody extends StatelessWidget {
       child: Stack(
         alignment: Alignment.bottomCenter,
         children: [
-          if (loading)
-            const Center(child: CircularProgressIndicator())
-          else if (messages.isEmpty)
-            Center(
-              child: Text(emptyText, style: TextStyle(color: Colors.grey[500])),
-            )
-          else
-            SelectionArea(
-              child: SingleChildScrollView(
-                controller: scrollController,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                child: Column(
-                  children: [
-                    for (int i = 0; i < messages.length; i++)
-                      MessageBubble(
-                        message: messages[i],
-                        isOwn: messages[i].peerId == null,
-                        selected: selectedIndices.contains(i),
-                        selectionMode: selectionMode,
-                        onDoubleTap: () => onBubbleDoubleTap(i),
-                        onTap: () => onBubbleTap(i),
-                        onBodyTap: !selectionMode && onBubbleBodyTap != null
-                            ? () => onBubbleBodyTap!(messages[i])
-                            : null,
-                        onOpenPeerInfo: onOpenPeerInfo,
-                        onOpenAttachment: onOpenAttachment == null
-                            ? null
-                            : () => onOpenAttachment!(messages[i]),
-                        onReact:
-                            onReact == null ||
-                                messages[i].msgId?.isEmpty != false
-                            ? null
-                            : (emoji) => onReact!(messages[i].msgId!, emoji),
-                        onLocationLinkError: onLocationLinkError,
-                      ),
-                  ],
-                ),
-              ),
-            ),
+          _messagesView(),
           if (selectionMode)
             SelectionToolbar(
               count: selectedIndices.length,
@@ -496,22 +455,65 @@ class MessageChatBody extends StatelessWidget {
               onEdit: editIndex == null ? null : onEdit,
             )
           else if (unreadCount > 0)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: FilledButton.icon(
-                onPressed: onJumpToBottom,
-                icon: const Icon(Icons.arrow_downward, size: 16),
-                label: Text(unreadLabel, style: const TextStyle(fontSize: 12)),
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  visualDensity: VisualDensity.compact,
-                ),
-              ),
-            ),
+            _unreadButton(),
         ],
+      ),
+    );
+  }
+
+  Widget _messagesView() {
+    if (loading) return const Center(child: CircularProgressIndicator());
+    if (messages.isEmpty) {
+      return Center(
+        child: Text(emptyText, style: TextStyle(color: Colors.grey[500])),
+      );
+    }
+    return SelectionArea(
+      child: SingleChildScrollView(
+        controller: scrollController,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Column(
+          children: [
+            for (int i = 0; i < messages.length; i++) _messageBubble(i),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _messageBubble(int i) {
+    final message = messages[i];
+    final canReact = onReact != null && message.msgId?.isNotEmpty == true;
+    return MessageBubble(
+      message: message,
+      isOwn: message.peerId == null,
+      selected: selectedIndices.contains(i),
+      selectionMode: selectionMode,
+      onDoubleTap: () => onBubbleDoubleTap(i),
+      onTap: () => onBubbleTap(i),
+      onBodyTap: !selectionMode && onBubbleBodyTap != null
+          ? () => onBubbleBodyTap!(message)
+          : null,
+      onOpenPeerInfo: onOpenPeerInfo,
+      onOpenAttachment: onOpenAttachment == null
+          ? null
+          : () => onOpenAttachment!(message),
+      onReact: canReact ? (emoji) => onReact!(message.msgId!, emoji) : null,
+      onLocationLinkError: onLocationLinkError,
+    );
+  }
+
+  Widget _unreadButton() {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: FilledButton.icon(
+        onPressed: onJumpToBottom,
+        icon: const Icon(Icons.arrow_downward, size: 16),
+        label: Text(unreadLabel, style: const TextStyle(fontSize: 12)),
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          visualDensity: VisualDensity.compact,
+        ),
       ),
     );
   }
