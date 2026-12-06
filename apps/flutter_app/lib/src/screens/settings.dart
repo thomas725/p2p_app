@@ -1022,15 +1022,15 @@ class _SettingsState extends State<Settings> {
     return [for (final peer in peers) _networkPeerRow(peer)];
   }
 
+  Widget _emptyDash() {
+    return const Padding(
+      padding: EdgeInsets.only(top: 4),
+      child: Text('—', style: TextStyle(color: Colors.grey)),
+    );
+  }
+
   List<Widget> _addressList(List<String> addresses) {
-    if (addresses.isEmpty) {
-      return const [
-        Padding(
-          padding: EdgeInsets.only(top: 4),
-          child: Text('—', style: TextStyle(color: Colors.grey)),
-        ),
-      ];
-    }
+    if (addresses.isEmpty) return [_emptyDash()];
     return [
       for (final address in addresses)
         Padding(
@@ -1115,10 +1115,7 @@ class _SettingsState extends State<Settings> {
                 _live.connectedCount.toString(),
               ),
               if (_live.connectedPeerIds.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.only(top: 4),
-                  child: Text('—', style: TextStyle(color: Colors.grey)),
-                )
+                _emptyDash()
               else
                 ..._connectedPeerRows(),
               if (_live.connectedCount == 0)
