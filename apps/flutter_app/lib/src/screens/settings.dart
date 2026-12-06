@@ -1269,24 +1269,11 @@ class _SettingsState extends State<Settings> {
               style: Theme.of(context).textTheme.labelSmall,
             ),
             const SizedBox(height: 4),
-            if (net.listenAddrs.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(top: 4),
-                child: Text('—', style: TextStyle(color: Colors.grey)),
-              )
-            else
-              for (final addr in net.listenAddrs)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: SelectableText(addr),
-                ),
+            ..._addressList(net.listenAddrs),
             const SizedBox(height: 8),
             Text('Interfaces', style: Theme.of(context).textTheme.labelSmall),
             if (net.interfaces.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(top: 4),
-                child: Text('—', style: TextStyle(color: Colors.grey)),
-              )
+              _emptyDash()
             else
               for (final iface in net.interfaces)
                 Padding(
