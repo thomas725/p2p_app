@@ -695,7 +695,7 @@ fn test_group_message_to_mobile_uses_message_timestamps() {
     };
 
     let chat = message_to_chat(message);
-    let group = group_message_to_mobile(group_message);
+    let group = super::groups::group_message_to_mobile(group_message);
     assert!(chat.sent_at.is_some());
     assert_eq!(group.sent_at, chat.sent_at);
     assert_eq!(group.created_at, chat.created_at);
