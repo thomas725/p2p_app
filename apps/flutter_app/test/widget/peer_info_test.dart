@@ -128,6 +128,37 @@ void main() {
     expect(find.byKey(const Key('edit-nickname-peer-info')), findsNothing);
   });
 
+  testWidgets('shows generated petname origin when no nickname is known', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(home: PeerInfoScreen(peer: peer(), serviceRunning: true)),
+    );
+    expect(find.text('Generated petname'), findsOneWidget);
+    expect(
+      find.text('No nickname was known, so a petname was assigned locally.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('shows received nickname origin when peer announced a name', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PeerInfoScreen(
+          peer: peer(nickname: 'RemoteAlice'),
+          serviceRunning: true,
+        ),
+      ),
+    );
+    expect(find.text('Received nickname'), findsNWidgets(2));
+    expect(
+      find.text('Announced by the peer. (Receipt time is not tracked.)'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('editing the local nickname persists and updates the page', (
     tester,
   ) async {
