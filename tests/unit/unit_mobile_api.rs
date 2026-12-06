@@ -41,6 +41,27 @@ fn reply_sender_label_prefers_nickname_then_short_peer_id_then_me() {
 }
 
 #[test]
+fn name_origin_prefers_local_then_received_then_generated() {
+    let local = name_origin(Some("Local"), Some("Remote"));
+    assert_eq!(local.label, "Local nickname");
+    assert_eq!(local.detail, "You set this nickname for the peer.");
+
+    let received = name_origin(None, Some("Remote"));
+    assert_eq!(received.label, "Received nickname");
+    assert_eq!(
+        received.detail,
+        "Announced by the peer. (Receipt time is not tracked.)"
+    );
+
+    let generated = name_origin(None, None);
+    assert_eq!(generated.label, "Generated petname");
+    assert_eq!(
+        generated.detail,
+        "No nickname was known, so a petname was assigned locally."
+    );
+}
+
+#[test]
 fn reply_draft_quotes_the_canonical_chip() {
     let file_only = reply_draft(
         Some("file-1".to_string()),
