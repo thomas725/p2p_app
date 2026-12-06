@@ -1155,16 +1155,15 @@ class MessageBubble extends StatelessWidget {
     Color fg,
     VoidCallback? onOpen,
   ) {
-    return GestureDetector(
-      onTap: onOpen,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 2),
-        child: Text(
-          senderName,
-          style: _senderNameStyle(cs, fg, clickable: onOpen != null),
-        ),
+    final label = Padding(
+      padding: const EdgeInsets.only(bottom: 2),
+      child: Text(
+        senderName,
+        style: _senderNameStyle(cs, fg, clickable: onOpen != null),
       ),
     );
+    if (onOpen == null) return label;
+    return GestureDetector(onTap: onOpen, child: label);
   }
 
   Widget _replyHeader(ReplyRef reply, Color fg) {
