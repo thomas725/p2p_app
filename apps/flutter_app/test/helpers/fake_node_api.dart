@@ -1152,8 +1152,14 @@ class FakeNodeApi implements NodeApi {
   sortContactsOverride;
 
   @override
-  Future<String> startCall({required String peerId}) =>
-      throw UnimplementedError();
+  Future<String> startCall({required String peerId}) {
+    final override = startCallOverride;
+    return override != null
+        ? override(peerId)
+        : Future<String>.error(UnimplementedError());
+  }
+
+  Future<String> Function(String peerId)? startCallOverride;
 
   @override
   Future<void> sendCallSignal({

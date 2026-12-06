@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       103 |
-| Total Rust Lines      |    48,785 |
-| Total Rust Chars      | 1,872,295 |
+| Total Rust Lines      |    48,795 |
+| Total Rust Chars      | 1,872,643 |
 | Avg Lines/Rust File   |       473 |
-| Avg Chars/Rust File   |    18,177 |
+| Avg Chars/Rust File   |    18,181 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    30,156 |
 | Total Dart Chars      |   973,398 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 175 files, 80,007 lines, 2,885,449 characters
+**Grand Total:** 175 files, 80,017 lines, 2,885,797 characters
 
 ## Rust Source Files
 
@@ -75,7 +75,7 @@
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5137 |   145 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14236 |   397 |        - |       - | Main TUI application entry point                   |
-| src/bin/tui             | call_actions.rs        |     6 |  7011 |   173 |        - |       - | Source file                                        |
+| src/bin/tui             | call_actions.rs        |     6 |  7359 |   183 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs      |     7 | 26895 |   641 |        - |       - | Click handlers & index mapping                     |
 | src/bin/tui             | command_events.rs      |     5 | 21366 |   542 |        - |       - | Source file                                        |
@@ -130,7 +130,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 13932 |   530 |        - |       - | Source file                                        |
 
-**Total:** 103 files, 48,785 lines, 1,872,295 characters
+**Total:** 103 files, 48,795 lines, 1,872,643 characters
 
 ## Rust Test Files
 
@@ -166,7 +166,7 @@
 | unit   | unit_bin_tui_click_handlers.rs     |  1083 | 39860 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2351 | 80442 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
-| unit   | unit_bin_tui_input_processor.rs    |  8343 | 297863 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    |  8376 | 298766 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   480 | 15536 |     5 | Unit tests for TUI message handlers   |
@@ -214,7 +214,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1365 | 47713 |     9 | Test file                             |
 
-**Total:** 77 test files, 43,989 lines, 1,504,178 characters
+**Total:** 77 test files, 44,022 lines, 1,505,081 characters
 
 ## Dart Source Files
 
@@ -294,7 +294,7 @@
 
 | Folder  | File                             | Lines | Chars | Depth | Description                           |
 |:--------|:---------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart               |  1367 | 43292 |     4 | In-memory node fake                   |
+| helpers | fake_node_api.dart               |  1373 | 43472 |     4 | In-memory node fake                   |
 | unit    | api_test.dart                    |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart            |   132 |  4053 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart              |    47 |  1429 |     4 | Dart test file                        |
@@ -315,7 +315,7 @@
 | widget  | group_list_test.dart             |   233 |  7295 |     5 | Group list widget tests               |
 | widget  | home_contact_nickname_test.dart  |   101 |  3475 |     5 | Dart test file                        |
 | widget  | home_last_connection_test.dart   |   108 |  3735 |     5 | Dart test file                        |
-| widget  | home_roster_refresh_test.dart    |   360 | 10201 |     6 | Dart test file                        |
+| widget  | home_roster_refresh_test.dart    |   388 | 11052 |     6 | Dart test file                        |
 | widget  | home_share_delete_test.dart      |   232 |  7816 |     6 | Dart test file                        |
 | widget  | home_share_folder_test.dart      |   227 |  8424 |     7 | Dart test file                        |
 | widget  | location_share_test.dart         |   188 |  5999 |     4 | Dart test file                        |
@@ -333,7 +333,7 @@
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 38 test files, 14,485 lines, 454,519 characters
+**Total:** 38 test files, 14,519 lines, 455,550 characters
 
 ## Kotlin Source Files
 

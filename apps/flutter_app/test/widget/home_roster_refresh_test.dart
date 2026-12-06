@@ -113,6 +113,34 @@ Future<void> _prepareContactsTab(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('outgoing call failure is visible from the Contacts action', (
+    tester,
+  ) async {
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+
+    final fake = _fakeWithRoster(() async => [_contact(peerId: 'peer-1')]);
+    var startedPeerId = '';
+    fake.startCallOverride = (peerId) async {
+      startedPeerId = peerId;
+      throw Exception('node stopped');
+    };
+    nodeApi = fake;
+    await _prepareContactsTab(tester);
+
+    final callButton = find.byKey(const Key('call-peer-1.best'));
+    await tester.ensureVisible(callButton);
+    await tester.tap(callButton);
+    await tester.pumpAndSettle();
+
+    expect(startedPeerId, 'peer-1');
+    expect(
+      find.text('Failed to start call: Exception: node stopped'),
+      findsOneWidget,
+    );
+    expect(find.text('Incoming call'), findsNothing);
+  });
+
   testWidgets('a nickname-less broadcast refreshes the Contacts counts', (
     tester,
   ) async {

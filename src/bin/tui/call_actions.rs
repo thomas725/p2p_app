@@ -18,13 +18,15 @@ async fn send_call_signal(
     peer_id: &str,
     call_id: &str,
     kind: CallSignalKind,
-) {
-    let _ = swarm_cmd_tx
+) -> Result<(), String> {
+    swarm_cmd_tx
         .send(SwarmCommand::SendCallSignal {
             peer_id: peer_id.to_string(),
             signal: Box::new(p2p_app::CallSignal::new(kind, call_id.to_string())),
         })
-        .await;
+        .await
+        .map_err(|_| "node is not running".to_string())?;
+    Ok(())
 }
 
 /// Place an outgoing call to `peer_id`: mint a fresh session and send its
@@ -44,7 +46,13 @@ async fn start_call_to_peer(
     }
     let session = p2p_app::CallSession::outgoing(peer_id);
     let call_id = session.call_id.clone();
-    send_call_signal(swarm_cmd_tx, peer_id, &call_id, CallSignalKind::Invite).await;
+    if let Err(error) =
+        send_call_signal(swarm_cmd_tx, peer_id, &call_id, CallSignalKind::Invite).await
+    {
+        state.popup = Some(format!("Failed to start call: {error}"));
+        p2plog_debug(format!("Failed to start call to {peer_id}: {error}"));
+        return;
+    }
     state.call_session = Some(session);
     state.call_media = CallMediaStatus::default();
     p2plog_debug(format!("Placing call to {peer_id} ({call_id})"));
@@ -107,7 +115,7 @@ pub(super) async fn handle_call_overlay_key(
                 s.call_session = None;
             }
             drop(s);
-            send_call_signal(swarm_cmd_tx, &peer_id, &call_id, kind).await;
+            let _ = send_call_signal(swarm_cmd_tx, &peer_id, &call_id, kind).await;
             if accept {
                 // Opening the media session on accept (rather than on invite)
                 // pins sender/receiver call ids before any frame can arrive.
@@ -138,7 +146,8 @@ pub(super) async fn handle_call_overlay_key(
                 s.call_session = None;
                 s.call_audio.stop();
                 drop(s);
-                send_call_signal(swarm_cmd_tx, &peer_id, &call_id, CallSignalKind::End).await;
+                let _ =
+                    send_call_signal(swarm_cmd_tx, &peer_id, &call_id, CallSignalKind::End).await;
                 let _ = swarm_cmd_tx.send(SwarmCommand::StopCallMedia).await;
                 p2plog_debug(format!("Cancelled outgoing call {call_id}"));
             }
@@ -162,7 +171,8 @@ pub(super) async fn handle_call_overlay_key(
                 s.call_media = CallMediaStatus::default();
                 s.call_audio.stop();
                 drop(s);
-                send_call_signal(swarm_cmd_tx, &peer_id, &call_id, CallSignalKind::End).await;
+                let _ =
+                    send_call_signal(swarm_cmd_tx, &peer_id, &call_id, CallSignalKind::End).await;
                 let _ = swarm_cmd_tx.send(SwarmCommand::StopCallMedia).await;
                 p2plog_debug(format!("Hanging up call {call_id}"));
             }

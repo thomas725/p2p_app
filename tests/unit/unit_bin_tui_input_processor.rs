@@ -3006,6 +3006,39 @@ async fn test_c_key_on_contacts_starts_outgoing_call() {
 }
 
 #[tokio::test]
+async fn test_c_key_does_not_open_call_when_invite_cannot_be_queued() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    {
+        let mut s = state.lock().await;
+        s.active_tab = s.dynamic_tabs.add_peer_info_tab("bob-d1".to_string());
+    }
+    let (swarm_cmd_tx, swarm_cmd_rx) = mpsc::channel(1);
+    drop(swarm_cmd_rx);
+    let (render_tx, _) = mpsc::channel(1);
+
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(
+        s.call_session.is_none(),
+        "failed invite must not create a call"
+    );
+    assert!(
+        s.popup
+            .as_deref()
+            .is_some_and(|popup| popup.contains("Failed to start call")),
+        "failure should be visible: {:?}",
+        s.popup
+    );
+}
+
+#[tokio::test]
 async fn test_c_key_on_peer_info_starts_outgoing_call() {
     let state = Arc::new(Mutex::new(test_app_state()));
     {
