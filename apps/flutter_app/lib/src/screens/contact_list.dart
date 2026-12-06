@@ -387,95 +387,102 @@ class ContactListState extends State<ContactList> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final sorted = _sortedCache ?? _visibleRows();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          color: cs.primaryContainer,
-          child: Row(
-            children: [
-              const Icon(Icons.people, size: 20),
-              const SizedBox(width: 8),
-              Text(
-                _query.isEmpty
-                    ? 'Contacts (${widget.rows.length})'
-                    : 'Contacts (${sorted.length}/${widget.rows.length})',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
-              ),
-              const Spacer(),
-              SizedBox(
-                width: 220,
-                child: TextField(
-                  key: const Key('contacts-search'),
-                  controller: _searchController,
-                  onChanged: _onQueryChanged,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    hintText: 'Search contacts',
-                    prefixIcon: const Icon(Icons.search, size: 18),
-                    suffixIcon: _query.isEmpty
-                        ? null
-                        : IconButton(
-                            key: const Key('contacts-search-clear'),
-                            icon: const Icon(Icons.close, size: 18),
-                            tooltip: 'Clear search',
-                            onPressed: () {
-                              _searchController.clear();
-                              _onQueryChanged('');
-                            },
-                          ),
-                    filled: true,
-                    fillColor: cs.surface,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        _header(context, sorted.length),
         Expanded(
-          child: sorted.isEmpty
-              ? Center(
-                  child: Text(
-                    _query.isEmpty ? 'No contacts yet.' : 'No contacts match.',
-                    style: TextStyle(color: Colors.grey[500]),
-                  ),
-                )
-              : SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: DataTable(
-                    sortColumnIndex: _sortColumn,
-                    sortAscending: _ascending,
-                    columns: [
-                      DataColumn(label: const Text('Name'), onSort: _sort),
-                      DataColumn(label: const Text('DMs'), onSort: _sort),
-                      DataColumn(
-                        label: const Text('Broadcasts'),
-                        onSort: _sort,
-                      ),
-                      DataColumn(label: const Text('Last seen'), onSort: _sort),
-                      DataColumn(
-                        label: const Text('First seen'),
-                        onSort: _sort,
-                      ),
-                      const DataColumn(label: Text('')),
-                    ],
-                    rows: [
-                      for (final c in sorted) ...[
-                        _contactRow(c),
-                        if (_expanded.contains(c.contactId))
-                          for (final d in c.deviceRows) _deviceRow(c, d),
-                      ],
-                    ],
-                  ),
-                ),
+          child: sorted.isEmpty ? _emptyState() : _contactsTable(sorted),
         ),
       ],
+    );
+  }
+
+  Widget _header(BuildContext context, int visibleCount) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      color: cs.primaryContainer,
+      child: Row(
+        children: [
+          const Icon(Icons.people, size: 20),
+          const SizedBox(width: 8),
+          Text(
+            _query.isEmpty
+                ? 'Contacts (${widget.rows.length})'
+                : 'Contacts ($visibleCount/${widget.rows.length})',
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
+          ),
+          const Spacer(),
+          SizedBox(width: 220, child: _searchField(cs)),
+        ],
+      ),
+    );
+  }
+
+  Widget _searchField(ColorScheme cs) {
+    return TextField(
+      key: const Key('contacts-search'),
+      controller: _searchController,
+      onChanged: _onQueryChanged,
+      decoration: InputDecoration(
+        isDense: true,
+        hintText: 'Search contacts',
+        prefixIcon: const Icon(Icons.search, size: 18),
+        suffixIcon: _query.isEmpty ? null : _clearSearchButton(),
+        filled: true,
+        fillColor: cs.surface,
+        border: const OutlineInputBorder(),
+      ),
+    );
+  }
+
+  Widget _clearSearchButton() {
+    return IconButton(
+      key: const Key('contacts-search-clear'),
+      icon: const Icon(Icons.close, size: 18),
+      tooltip: 'Clear search',
+      onPressed: () {
+        _searchController.clear();
+        _onQueryChanged('');
+      },
+    );
+  }
+
+  Widget _emptyState() {
+    return Center(
+      child: Text(
+        _query.isEmpty ? 'No contacts yet.' : 'No contacts match.',
+        style: TextStyle(color: Colors.grey[500]),
+      ),
+    );
+  }
+
+  Widget _contactsTable(List<MobileContactRow> sorted) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: DataTable(
+        sortColumnIndex: _sortColumn,
+        sortAscending: _ascending,
+        columns: [
+          DataColumn(label: const Text('Name'), onSort: _sort),
+          DataColumn(label: const Text('DMs'), onSort: _sort),
+          DataColumn(label: const Text('Broadcasts'), onSort: _sort),
+          DataColumn(label: const Text('Last seen'), onSort: _sort),
+          DataColumn(label: const Text('First seen'), onSort: _sort),
+          const DataColumn(label: Text('')),
+        ],
+        rows: [
+          for (final c in sorted) ...[
+            _contactRow(c),
+            if (_expanded.contains(c.contactId))
+              for (final d in c.deviceRows) _deviceRow(c, d),
+          ],
+        ],
+      ),
     );
   }
 }
