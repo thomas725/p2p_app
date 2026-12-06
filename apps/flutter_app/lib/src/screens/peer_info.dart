@@ -246,22 +246,26 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
   }
 
   // Where the displayed name came from: local nickname > received > generated.
-  static (String, String) _origin({
+  // Mirrors Rust `nickname::name_origin` (the canonical source).
+  static _NameOrigin _origin({
     required String? localNickname,
     required String? nickname,
   }) {
     if (localNickname != null) {
-      return ('Local nickname', 'You set this nickname for the peer.');
-    }
-    if (nickname != null) {
-      return (
-        'Received nickname',
-        'Announced by the peer. (Receipt time is not tracked.)',
+      return const _NameOrigin(
+        label: 'Local nickname',
+        detail: 'You set this nickname for the peer.',
       );
     }
-    return (
-      'Generated petname',
-      'No nickname was known, so a petname was assigned locally.',
+    if (nickname != null) {
+      return const _NameOrigin(
+        label: 'Received nickname',
+        detail: 'Announced by the peer. (Receipt time is not tracked.)',
+      );
+    }
+    return const _NameOrigin(
+      label: 'Generated petname',
+      detail: 'No nickname was known, so a petname was assigned locally.',
     );
   }
 
@@ -307,8 +311,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
     BuildContext context,
     MobilePeerRecord peer,
     String? localNickname,
-    String origin,
-    String originDetail,
+    _NameOrigin origin,
   ) {
     return Card(
       child: Padding(
@@ -318,9 +321,9 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
           children: [
             Text('Origin', style: Theme.of(context).textTheme.labelSmall),
             const SizedBox(height: 4),
-            Text(origin, style: Theme.of(context).textTheme.titleMedium),
+            Text(origin.label, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 4),
-            Text(originDetail, style: Theme.of(context).textTheme.bodySmall),
+            Text(origin.detail, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 12),
             if (localNickname != null) ...[
               _infoRow('Local nickname', localNickname),
@@ -461,7 +464,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
   ) {
     final localNickname = peer.localNickname;
     final quality = _quality;
-    final (origin, originDetail) = _origin(
+    final origin = _origin(
       localNickname: localNickname,
       nickname: peer.nickname,
     );
@@ -479,7 +482,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
         children: [
           _identityCard(context, peer),
           const SizedBox(height: 12),
-          _originCard(context, peer, localNickname, origin, originDetail),
+          _originCard(context, peer, localNickname, origin),
           const SizedBox(height: 12),
           _activityCard(context, peer, contact),
           const SizedBox(height: 12),
@@ -525,6 +528,12 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
       ],
     );
   }
+}
+
+class _NameOrigin {
+  const _NameOrigin({required this.label, required this.detail});
+  final String label;
+  final String detail;
 }
 
 /// Modal dialog for setting a per-peer local nickname. Submitting calls
