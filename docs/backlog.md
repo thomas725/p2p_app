@@ -289,7 +289,9 @@ Shipped after the core:
 - TUI local share deletion: `D` opens a confirmation that captures the selected
   share id, and `y`/Enter calls the same canonical `delete_share` facade; any
   other key cancels. The prompt owns keyboard and mouse, the list reloads with a
-  visible notice, and no swarm command is queued (peers keep their copies).
+  visible notice, and no swarm command is queued (peers keep their copies). A
+  failed delete shows the error and keeps the confirmation armed for retry,
+  matching Flutter's detail dialog.
   Record:
   [`archive/2026-11-27_tui_local_share_deletion.md`](archive/2026-11-27_tui_local_share_deletion.md).
 - Native Flutter folder workflow: the share detail route exposes Bind folder,

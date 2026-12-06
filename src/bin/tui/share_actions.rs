@@ -515,8 +515,8 @@ fn arm_share_delete(s: &mut super::state::AppState) {
 /// queued, so peers that already accepted the share keep their copy.
 pub(super) async fn confirm_share_delete(state: &SharedState) {
     let prompt = {
-        let mut s = state.lock().await;
-        s.share_delete_prompt.take()
+        let s = state.lock().await;
+        s.share_delete_prompt.clone()
     };
     let Some(prompt) = prompt else {
         return;
@@ -524,6 +524,12 @@ pub(super) async fn confirm_share_delete(state: &SharedState) {
     match p2p_app::api::delete_share(&prompt.share_id) {
         Ok(()) => {
             let mut s = state.lock().await;
+            if s.share_delete_prompt
+                .as_ref()
+                .is_some_and(|active| active.share_id == prompt.share_id)
+            {
+                s.share_delete_prompt = None;
+            }
             s.reload_shares();
             s.share_event_notice = Some(format!("Share deleted: {}", prompt.name));
             drop(s);

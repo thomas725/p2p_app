@@ -6521,6 +6521,44 @@ fn test_share_delete_confirmation_removes_row_grants_and_reloads() {
 
 #[test]
 #[serial]
+fn test_share_delete_failure_keeps_confirmation_for_retry() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (dir, state, share_id) =
+            share_db_state("owner", p2p_app::shares::ShareKind::Private, false, &[]);
+        let mut session = KeySession::new(state);
+
+        assert!(!session.press_char('D').await);
+        let db_path = dir.path().join("test.db");
+        let moved_db_path = dir.path().join("test.db.saved");
+        std::fs::rename(&db_path, &moved_db_path).expect("move database out of the way");
+        std::fs::create_dir(&db_path).expect("make the DB path unavailable");
+
+        assert!(!session.press_code(KeyCode::Enter).await);
+
+        let s = session.state.lock().await;
+        let prompt = s
+            .share_delete_prompt
+            .as_ref()
+            .expect("failed delete keeps confirmation open");
+        assert_eq!(prompt.share_id, share_id);
+        assert_eq!(prompt.name, "Docs");
+        assert!(
+            s.popup
+                .as_deref()
+                .is_some_and(|popup| popup.contains("Could not delete share")),
+            "failure should be visible: {:?}",
+            s.popup
+        );
+    });
+    close_share_grant_db();
+}
+
+#[test]
+#[serial]
 fn test_share_delete_cancel_and_esc_leave_the_store_untouched() {
     let _guard = p2p_app::db::shared_db_test_lock()
         .lock()
