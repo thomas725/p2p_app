@@ -183,8 +183,8 @@ async fn handle_prompt_action(
 /// keep their copy of the history (mirrors Flutter's "Leave group").
 async fn confirm_group_leave(state: &SharedState, swarm_cmd_tx: &mpsc::Sender<SwarmCommand>) {
     let prompt = {
-        let mut s = state.lock().await;
-        s.group_leave_prompt.take()
+        let s = state.lock().await;
+        s.group_leave_prompt.clone()
     };
     let Some(prompt) = prompt else {
         return;
@@ -196,12 +196,24 @@ async fn confirm_group_leave(state: &SharedState, swarm_cmd_tx: &mpsc::Sender<Sw
                     group_id: prompt.group_id.clone(),
                 })
                 .await;
-            state.lock().await.apply_group_leave(&prompt.group_id);
+            let mut s = state.lock().await;
+            if s.group_leave_prompt
+                .as_ref()
+                .is_some_and(|active| active.group_id == prompt.group_id)
+            {
+                s.group_leave_prompt = None;
+            }
+            s.apply_group_leave(&prompt.group_id);
+            drop(s);
             p2plog_debug(format!(
                 "Left group: {} ({})",
                 prompt.display_name, prompt.group_id
             ));
         }
-        Err(e) => p2plog_debug(format!("Failed to leave group: {e}")),
+        Err(e) => {
+            let message = format!("Could not leave group: {e}");
+            state.lock().await.popup = Some(message.clone());
+            p2plog_debug(message);
+        }
     }
 }

@@ -3382,6 +3382,62 @@ fn test_group_leave_confirmation_deletes_and_unsubscribes() {
     });
 }
 
+#[test]
+#[serial]
+fn test_group_leave_failure_keeps_confirmation_for_retry() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("group-leave-failure.db");
+    p2p_app::db::set_db_url(db_path.to_str().expect("db path"));
+    p2p_app::db::init_database().expect("init db");
+
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let group = p2p_app::groups::create_public_group("Retry Team").expect("create group");
+        let group_id = group.group_id.clone();
+        let mut s = groups_tab_state(&group_id, "Retry Team");
+        s.reload_group_summaries();
+        s.begin_group_leave(group_id.clone(), "Retry Team".to_string());
+
+        let state = Arc::new(Mutex::new(s));
+        let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(4);
+        let (render_tx, _) = mpsc::channel(1);
+
+        let moved_db_path = dir.path().join("group-leave-failure.saved");
+        std::fs::rename(&db_path, &moved_db_path).expect("move database out of the way");
+        std::fs::create_dir(&db_path).expect("make the DB path unavailable");
+
+        let _ = process_key_event(
+            KeyEvent::new(KeyCode::Char('y'), KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+
+        let s = state.lock().await;
+        let prompt = s
+            .group_leave_prompt
+            .as_ref()
+            .expect("failed leave keeps confirmation open");
+        assert_eq!(prompt.group_id, group_id);
+        assert_eq!(prompt.display_name, "Retry Team");
+        assert!(
+            s.popup
+                .as_deref()
+                .is_some_and(|popup| popup.contains("Could not leave group")),
+            "failure should be visible: {:?}",
+            s.popup
+        );
+        assert!(
+            swarm_cmd_rx.try_recv().is_err(),
+            "failed leave is not unsubscribed"
+        );
+    });
+}
+
 // ── reply drafts (Ctrl+R capture, Esc clear) ─────────────────────────────
 
 fn reply_state() -> AppState {
