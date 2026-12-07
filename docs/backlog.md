@@ -468,7 +468,7 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
-### Database-level at-rest encryption — **steps 1-4 shipped (key mgmt + SQLCipher + migration + TUI UI); Flutter UI next**
+### Database-level at-rest encryption — **steps 1-5 shipped (key mgmt + SQLCipher + migration + TUI UI + Flutter web UI); startup wiring next**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
@@ -491,8 +491,9 @@ per-message E2E lane (US-042) is not it.
   tests + 2 migration tests) plus `db.rs` integration (`PRAGMA key` under
   `db-encryption`) and TUI settings toggle (`E` key) + display. Config
   persists to `<db>.enc` sidecar; identity key in `<db>.key`. The feature
-  stays opt-in. Remaining: Flutter mode-selection UI, passphrase/keychain
-  wiring at startup, enabling in default builds.
+  stays opt-in. Flutter web mode-selection UI shipped (settings dropdown).
+  Remaining: passphrase/keychain wiring at startup, enabling in default
+  builds.
 
 Analysis of options (for later decision):
 
