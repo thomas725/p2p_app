@@ -691,34 +691,38 @@ class _SettingsState extends State<Settings> {
         ),
       ),
       const SizedBox(height: 8),
-      Card(
-        child: Column(
-          children: [
-            ListTile(
-              key: const Key('direct-invite-generate'),
-              leading: const Icon(Icons.qr_code_2),
-              title: const Text('Generate direct invite'),
-              subtitle: const Text(
-                'Signed, time-limited dial bootstrap. No contact or friend request is created.',
-              ),
-              onTap: _generateDirectInvite,
-            ),
-            const Divider(height: 1),
-            ListTile(
-              key: const Key('direct-invite-accept'),
-              leading: const Icon(Icons.input),
-              title: const Text('Accept direct invite'),
-              subtitle: const Text(
-                'Verify and dial a pasted invite. Send a friend request after connecting.',
-              ),
-              onTap: _acceptDirectInvite,
-            ),
-          ],
-        ),
-      ),
+      _directInviteSection(context),
       const SizedBox(height: 8),
       _peerLookupSection(context),
     ];
+  }
+
+  Widget _directInviteSection(BuildContext context) {
+    return Card(
+      child: Column(
+        children: [
+          ListTile(
+            key: const Key('direct-invite-generate'),
+            leading: const Icon(Icons.qr_code_2),
+            title: const Text('Generate direct invite'),
+            subtitle: const Text(
+              'Signed, time-limited dial bootstrap. No contact or friend request is created.',
+            ),
+            onTap: _generateDirectInvite,
+          ),
+          const Divider(height: 1),
+          ListTile(
+            key: const Key('direct-invite-accept'),
+            leading: const Icon(Icons.input),
+            title: const Text('Accept direct invite'),
+            subtitle: const Text(
+              'Verify and dial a pasted invite. Send a friend request after connecting.',
+            ),
+            onTap: _acceptDirectInvite,
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _peerLookupSection(BuildContext context) {
