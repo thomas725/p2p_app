@@ -651,4 +651,25 @@ void main() {
     expect(fake.savedNicknames, ['Brave Otter']);
     expect(find.text('Edit Nickname'), findsNothing);
   });
+
+  testWidgets('Connected peers render in sorted peer-id order', (tester) async {
+    _useTallSurface(tester);
+
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        liveStatus: const LiveStatus(
+          connectedCount: 2,
+          connectedPeerIds: ['z-peer', 'a-peer'],
+          listenAddresses: [],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final aTop = tester.getTopLeft(find.text('a-peer'));
+    final zTop = tester.getTopLeft(find.text('z-peer'));
+    expect(aTop.dy, lessThan(zTop.dy));
+  });
 }
