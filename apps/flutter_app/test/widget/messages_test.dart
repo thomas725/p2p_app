@@ -3071,4 +3071,65 @@ void main() {
       'second',
     );
   });
+
+  testWidgets('DM usage simulation: typing, send, receipt, confirmed tick', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => [];
+    fake.saveOutgoingDmOverride = (peerId, content, replyTo) =>
+        chatMessage(id: 42, content: content, msgId: 'dm-42');
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    // Typing indicator from peer appears and is cleared by a stop signal.
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'typing',
+        peerId: 'peer-abc',
+        content: 'start',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    expect(find.byKey(const Key('peer-typing')), findsOneWidget);
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'typing',
+        peerId: 'peer-abc',
+        content: 'stop',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    expect(find.byKey(const Key('peer-typing')), findsNothing);
+
+    // Send a message.
+    final composer = find.byType(TextField);
+    await tester.enterText(composer, 'hello');
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(find.text('hello'), findsOneWidget);
+    expect(find.byIcon(Icons.done_all), findsNothing);
+
+    // A receipt ticks the acknowledged message.
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'receipt',
+        peerId: 'peer-abc',
+        encrypted: false,
+        msgId: 'dm-42',
+      ),
+    );
+    await tester.pump();
+    expect(find.byIcon(Icons.done_all), findsOneWidget);
+  });
 }
