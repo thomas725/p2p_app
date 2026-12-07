@@ -468,7 +468,7 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
-### Database-level at-rest encryption — **blocked (OS keychain wiring + default build)**
+### Database-level at-rest encryption — **steps 1-6 shipped (key mgmt + SQLCipher + migration + TUI UI + Flutter web UI + passphrase + OS keychain); default build blocked**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
@@ -487,12 +487,12 @@ per-message E2E lane (US-042) is not it.
 - **Decision (user)**: support 4 modes — passphrase (recoverable), OS keychain
   (where available), identity-derived (default), plain text (debugging). Ship
   SQLCipher as a bundled dep so all targets work; migration strategy TBD.
-- **Status**: steps 1-5 shipped — key management (11 tests), SQLCipher
+- **Status**: steps 1-6 shipped — key management (11 tests), SQLCipher
   wiring, migration (2 tests), TUI settings toggle (`E` key) + display, Flutter
-  web mode selector, passphrase startup wiring (CLI flag + env for server and
-  TUI). Config persists to `<db>.enc` sidecar; identity key in `<db>.key`. The
-  feature stays opt-in. **Blocked**: OS keychain wiring at startup (platform
-  keychain APIs) and enabling in default builds (bundled sqlcipher fills disk).
+  web mode selector, passphrase startup wiring (CLI flag + env), OS keychain
+  wiring (keyring crate). Config persists to `<db>.enc` sidecar; identity key
+  in `<db>.key`. The feature stays opt-in. **Blocked**: enabling in default
+  builds (bundled sqlcipher fills disk).
 
 Analysis of options (for later decision):
 
