@@ -705,4 +705,48 @@ void main() {
     final zTop = tester.getTopLeft(find.textContaining('Zed'));
     expect(aTop.dy, lessThan(zTop.dy));
   });
+
+
+  testWidgets('web encryption mode card calls setDbEncryptionMode', (tester) async {
+    _useTallSurface(tester);
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..getDbEncryptionModeOverride = () async => 'identityDerived';
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Settings(
+            liveStatus: ValueNotifier(_live),
+            status: ValueNotifier<MobilePeerStatus?>(null),
+            serviceRunning: false,
+            onToggleService: () {},
+            onShareApk: () {},
+            isAndroid: false,
+            peers: const [],
+            networkName: 'test',
+            onOpenPeerInfo: (_) {},
+            userId: 'user-abc',
+            devices: const [],
+            networkDetails: null,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('db-encryption-mode')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('db-encryption-mode')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Plain text (debugging)').last);
+    await tester.pumpAndSettle();
+
+    expect(
+      fake.calls.any((c) => c.method == 'setDbEncryptionMode'),
+      isTrue,
+    );
+  });
+
 }

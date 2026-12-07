@@ -16,16 +16,6 @@ import 'package:p2p_app_flutter/src/util/attachments.dart'
 
 import '../helpers/fake_node_api.dart';
 
-MobileShare _share() => MobileShare(
-  shareId: 'share-a',
-  ownerUserId: 'user-owner',
-  name: 'Docs',
-  kind: 'private',
-  publicWrite: false,
-  localRoot: null,
-  revision: 2,
-);
-
 ShareManifest _manifest() => ShareManifest(
   shareId: 'share-a',
   name: 'Docs',

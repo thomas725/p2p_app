@@ -52,6 +52,7 @@ class FakeNodeApi implements NodeApi {
 
   /// Returned by [formatTimeHhmm] (and its sync variant when set).
   String Function(String dt)? formatTimeHhmmOverride;
+  Future<String> Function()? getDbEncryptionModeOverride;
 
   /// When set, [isAtBottom] returns this instead of the default `false`.
   bool Function(int scrollOffset, int total, int visible)? isAtBottomOverride;
@@ -115,6 +116,8 @@ class FakeNodeApi implements NodeApi {
   @override
   Future<String> getDbEncryptionMode() async {
     _record('getDbEncryptionMode');
+    final override = getDbEncryptionModeOverride;
+    if (override != null) return override();
     return 'identityDerived';
   }
 
