@@ -72,18 +72,24 @@ fn message_sender_label_prefers_nickname_then_peer_tail_then_me() {
     assert_eq!(
         message_sender_label(
             Some("Alice".to_owned()),
-            Some("1234567890abcdef".to_owned())
+            Some("1234567890abcdef".to_owned()),
+            false,
         ),
         "Alice"
     );
     assert_eq!(
-        message_sender_label(None, Some("1234567890abcdef".to_owned())),
+        message_sender_label(None, Some("1234567890abcdef".to_owned()), false),
         "90abcdef"
     );
-    assert_eq!(message_sender_label(None, None), "Me");
+    assert_eq!(message_sender_label(None, None, true), "Me");
+    assert_eq!(message_sender_label(None, None, false), "Unknown");
     // Empty string is preserved as an explicit nickname value (presence semantics).
     assert_eq!(
-        message_sender_label(Some(String::new()), Some("1234567890abcdef".to_owned())),
+        message_sender_label(
+            Some(String::new()),
+            Some("1234567890abcdef".to_owned()),
+            false
+        ),
         ""
     );
 }

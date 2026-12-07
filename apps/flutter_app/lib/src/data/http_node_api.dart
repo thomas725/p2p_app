@@ -1440,10 +1440,12 @@ class HttpNodeApi implements NodeApi {
   Future<String> messageSenderLabel({
     String? senderNickname,
     String? peerId,
+    required bool isOwn,
   }) async =>
       await _call('messageSenderLabel', {
             'senderNickname': senderNickname,
             'peerId': peerId,
+            'isOwn': isOwn,
           })
           as String;
 

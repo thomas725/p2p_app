@@ -457,6 +457,8 @@ pub struct QuotedHeaderParams {
 pub struct MessageSenderLabelParams {
     pub sender_nickname: Option<String>,
     pub peer_id: Option<String>,
+    #[serde(default)]
+    pub is_own: bool,
 }
 
 /// Sort request for the contacts table.

@@ -2177,11 +2177,13 @@ fn wire__crate__mobile_api__message_sender_label_impl(
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_sender_nickname = <Option<String>>::sse_decode(&mut deserializer);
             let api_peer_id = <Option<String>>::sse_decode(&mut deserializer);
+            let api_is_own = <bool>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
                 let output_ok = Ok::<_, ()>(crate::mobile_api::message_sender_label(
                     api_sender_nickname,
                     api_peer_id,
+                    api_is_own,
                 ))?;
                 std::result::Result::Ok(output_ok)
             })())

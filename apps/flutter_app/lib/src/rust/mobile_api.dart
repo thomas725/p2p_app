@@ -52,12 +52,17 @@ String quotedHeader({required ReplyRef reply}) =>
 
 /// Canonical sender label for a message row or reply snapshot.
 ///
-/// Prefers a known nickname, then the short peer-id tail, then `Me`.
-String messageSenderLabel({String? senderNickname, String? peerId}) =>
-    RustLib.instance.api.crateMobileApiMessageSenderLabel(
-      senderNickname: senderNickname,
-      peerId: peerId,
-    );
+/// Prefers a known nickname, then the short peer-id tail for a known peer,
+/// then `Me` for own rows and `Unknown` otherwise.
+String messageSenderLabel({
+  String? senderNickname,
+  String? peerId,
+  required bool isOwn,
+}) => RustLib.instance.api.crateMobileApiMessageSenderLabel(
+  senderNickname: senderNickname,
+  peerId: peerId,
+  isOwn: isOwn,
+);
 
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///

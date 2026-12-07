@@ -137,10 +137,11 @@ class FakeNodeApi implements NodeApi {
   Future<String> messageSenderLabel({
     String? senderNickname,
     String? peerId,
+    required bool isOwn,
   }) async {
     _record('messageSenderLabel', senderNickname ?? peerId);
     if (senderNickname != null) return senderNickname;
-    if (peerId == null) return 'Me';
+    if (peerId == null) return isOwn ? 'Me' : 'Unknown';
     if (peerId.length <= 8) return peerId;
     return peerId.substring(peerId.length - 8);
   }

@@ -621,6 +621,7 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
             ok(mobile_api::message_sender_label(
                 p.sender_nickname,
                 p.peer_id,
+                p.is_own,
             ))
         }
         "quotedHeader" => {

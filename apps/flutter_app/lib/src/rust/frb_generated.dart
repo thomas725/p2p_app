@@ -282,6 +282,7 @@ abstract class RustLibApi extends BaseApi {
   String crateMobileApiMessageSenderLabel({
     String? senderNickname,
     String? peerId,
+    required bool isOwn,
   });
 
   MobileNameOrigin crateMobileApiNameOrigin({
@@ -2368,6 +2369,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   String crateMobileApiMessageSenderLabel({
     String? senderNickname,
     String? peerId,
+    required bool isOwn,
   }) {
     return handler.executeSync(
       SyncTask(
@@ -2375,6 +2377,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_opt_String(senderNickname, serializer);
           sse_encode_opt_String(peerId, serializer);
+          sse_encode_bool(isOwn, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 64)!;
         },
         codec: SseCodec(
@@ -2382,7 +2385,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeErrorData: null,
         ),
         constMeta: kCrateMobileApiMessageSenderLabelConstMeta,
-        argValues: [senderNickname, peerId],
+        argValues: [senderNickname, peerId, isOwn],
         apiImpl: this,
       ),
     );
@@ -2391,7 +2394,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateMobileApiMessageSenderLabelConstMeta =>
       const TaskConstMeta(
         debugName: "message_sender_label",
-        argNames: ["senderNickname", "peerId"],
+        argNames: ["senderNickname", "peerId", "isOwn"],
       );
 
   @override

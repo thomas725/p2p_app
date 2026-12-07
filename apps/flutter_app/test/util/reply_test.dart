@@ -110,6 +110,7 @@ void main() {
         await api.messageSenderLabel(
           senderNickname: 'Alice',
           peerId: '1234567890abcdef',
+          isOwn: false,
         ),
         'Alice',
       );
@@ -117,12 +118,25 @@ void main() {
         await api.messageSenderLabel(
           senderNickname: null,
           peerId: '1234567890abcdef',
+          isOwn: false,
         ),
         '90abcdef',
       );
       expect(
-        await api.messageSenderLabel(senderNickname: null, peerId: null),
+        await api.messageSenderLabel(
+          senderNickname: null,
+          peerId: null,
+          isOwn: true,
+        ),
         'Me',
+      );
+      expect(
+        await api.messageSenderLabel(
+          senderNickname: null,
+          peerId: null,
+          isOwn: false,
+        ),
+        'Unknown',
       );
     });
   });

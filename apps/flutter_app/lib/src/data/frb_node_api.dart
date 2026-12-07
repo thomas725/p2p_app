@@ -711,8 +711,12 @@ class FrbNodeApi implements NodeApi {
   Future<String> messageSenderLabel({
     String? senderNickname,
     String? peerId,
-  }) async =>
-      mobile.messageSenderLabel(senderNickname: senderNickname, peerId: peerId);
+    required bool isOwn,
+  }) async => mobile.messageSenderLabel(
+    senderNickname: senderNickname,
+    peerId: peerId,
+    isOwn: isOwn,
+  );
 
   @override
   Future<String> quotedHeader({required ReplyRef reply}) async =>
