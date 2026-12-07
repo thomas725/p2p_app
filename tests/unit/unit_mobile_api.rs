@@ -42,11 +42,11 @@ fn reply_sender_label_prefers_nickname_then_short_peer_id_then_me() {
 
 #[test]
 fn name_origin_prefers_local_then_received_then_generated() {
-    let local = name_origin(Some("Local"), Some("Remote"));
+    let local = name_origin(Some("Local".to_owned()), Some("Remote".to_owned()));
     assert_eq!(local.label, "Local nickname");
     assert_eq!(local.detail, "You set this nickname for the peer.");
 
-    let received = name_origin(None, Some("Remote"));
+    let received = name_origin(None, Some("Remote".to_owned()));
     assert_eq!(received.label, "Received nickname");
     assert_eq!(
         received.detail,

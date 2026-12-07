@@ -44,11 +44,12 @@ pub struct MobileNameOrigin {
 /// Mirrors TUI `nickname::name_origin` so web/native helpers share one rule.
 #[must_use]
 pub fn name_origin(
-    local_nickname: Option<&str>,
-    received_nickname: Option<&str>,
+    local_nickname: Option<String>,
+    received_nickname: Option<String>,
 ) -> MobileNameOrigin {
-    let origin =
-        crate::nickname::name_origin(local_nickname.is_some(), received_nickname.is_some());
+    let local_present = local_nickname.is_some_and(|name| !name.is_empty());
+    let received_present = received_nickname.is_some_and(|name| !name.is_empty());
+    let origin = crate::nickname::name_origin(local_present, received_present);
     MobileNameOrigin {
         label: origin.label.to_string(),
         detail: origin.detail.to_string(),

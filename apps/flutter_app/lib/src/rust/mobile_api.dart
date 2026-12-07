@@ -9,7 +9,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'reply.dart';
 
 // These functions are ignored because they are not marked as `pub`: `contact_device_from`, `contact_row_from`, `device_info_from`, `reply_sender_label`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `broadcasts_sent`, `display_name`, `dm_count`, `first_seen`, `get_contacts_with_stats`, `get_last_connection`, `get_mobile_peer_status`, `get_my_user_id`, `get_network_details`, `get_peer_quality`, `get_user_devices`, `init_mobile_database`, `last_seen`, `stable_id`
 
 /// Format an ISO timestamp string ("YYYY-MM-DD HH:MM:SS") to "HH:MM".
@@ -31,6 +31,17 @@ bool isAtBottom({
   scrollOffset: scrollOffset,
   total: total,
   visible: visible,
+);
+
+/// Classify where a peer's displayed name came from (local > received > generated).
+///
+/// Mirrors TUI `nickname::name_origin` so web/native helpers share one rule.
+Future<MobileNameOrigin> nameOrigin({
+  String? localNickname,
+  String? receivedNickname,
+}) => RustLib.instance.api.crateMobileApiNameOrigin(
+  localNickname: localNickname,
+  receivedNickname: receivedNickname,
 );
 
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
@@ -335,6 +346,25 @@ class MobileInitStatus {
           runtimeType == other.runtimeType &&
           databaseUrl == other.databaseUrl &&
           localPeerId == other.localPeerId;
+}
+
+/// Canonical name-origin classification for a peer's displayed name.
+class MobileNameOrigin {
+  final String label;
+  final String detail;
+
+  const MobileNameOrigin({required this.label, required this.detail});
+
+  @override
+  int get hashCode => label.hashCode ^ detail.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MobileNameOrigin &&
+          runtimeType == other.runtimeType &&
+          label == other.label &&
+          detail == other.detail;
 }
 
 /// Current mobile install identity reported to the UI.

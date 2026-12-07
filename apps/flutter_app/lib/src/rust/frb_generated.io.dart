@@ -246,6 +246,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MobileInitStatus dco_decode_mobile_init_status(dynamic raw);
 
   @protected
+  MobileNameOrigin dco_decode_mobile_name_origin(dynamic raw);
+
+  @protected
   MobilePeerRecord dco_decode_mobile_peer_record(dynamic raw);
 
   @protected
@@ -637,6 +640,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MobileInitStatus sse_decode_mobile_init_status(SseDeserializer deserializer);
+
+  @protected
+  MobileNameOrigin sse_decode_mobile_name_origin(SseDeserializer deserializer);
 
   @protected
   MobilePeerRecord sse_decode_mobile_peer_record(SseDeserializer deserializer);
@@ -1141,6 +1147,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_mobile_init_status(
     MobileInitStatus self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_mobile_name_origin(
+    MobileNameOrigin self,
     SseSerializer serializer,
   );
 

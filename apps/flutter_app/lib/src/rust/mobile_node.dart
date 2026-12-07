@@ -11,11 +11,11 @@ import 'reactions.dart';
 import 'reply.dart';
 import 'shares.dart';
 
-// These functions are ignored because they are not marked as `pub`: `attachment_from_row`, `blocking_send_cmd`, `forward_swarm_events`, `group_message_to_mobile`, `group_to_mobile`, `hydrate_group_reactions`, `hydrate_reactions`, `lock_node_mutex`, `mark_confirmed`, `message_timestamps`, `message_to_chat`, `mobile_attachment`, `process_event_for_mobile`, `queue_share_command`, `save_outgoing_broadcast_attached`, `save_outgoing_dm_attached`, `save_outgoing_group_attached`, `sender_nickname_label`, `start_node_impl`, `store_send_attachment`, `try_send_cmd`, `with_cmd_tx`
+// These functions are ignored because they are not marked as `pub`: `blocking_send_cmd`, `forward_swarm_events`, `lock_node_mutex`, `process_event_for_mobile`, `queue_share_command`, `save_outgoing_broadcast_attached`, `save_outgoing_dm_attached`, `start_node_impl`, `try_send_cmd`, `with_cmd_tx`
 // These functions are ignored because they have generic arguments: `serialize_offer`, `serialize_offer`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `IncomingMessageData`, `MobileNode`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`
-// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `accept_device_binding`, `accept_group_invite`, `command_sender`, `create_group`, `delete_group`, `dial_peer`, `disconnect_peer`, `get_known_peers`, `get_reactions`, `last_disconnection`, `list_groups`, `load_broadcast_messages`, `load_dm_messages`, `load_group_messages`, `lookup_peer`, `poll_event`, `respond_friend_request`, `save_incoming_message`, `save_outgoing_broadcast`, `save_outgoing_dm`, `save_outgoing_group`, `send_call_media`, `send_call_signal`, `send_device_binding_intro`, `send_friend_request`, `send_typing`, `set_call_media_mute`, `start_call_media`, `start_call`, `start_node_auto`, `start_node`, `stop_call_media`, `stop_node`, `subscribe_events`, `toggle_reaction`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `accept_device_binding`, `command_sender`, `dial_peer`, `disconnect_peer`, `get_known_peers`, `get_reactions`, `last_disconnection`, `load_broadcast_messages`, `load_dm_messages`, `lookup_peer`, `poll_event`, `respond_friend_request`, `save_incoming_message`, `save_outgoing_broadcast`, `save_outgoing_dm`, `send_call_media`, `send_call_signal`, `send_device_binding_intro`, `send_friend_request`, `send_typing`, `set_call_media_mute`, `start_call_media`, `start_call`, `start_node_auto`, `start_node`, `stop_call_media`, `stop_node`, `subscribe_events`, `toggle_reaction`
 
 /// Absolute on-disk path for a received attachment's blob (files lane §12).
 ///
@@ -63,30 +63,19 @@ class ChatMessage {
   /// Attachment descriptor, if the message carries a file.
   final MobileAttachment? attachment;
 
-  /// True when the body arrived sealed end to end (US-042) — surfaced in
-  /// the UI as a lock marker. Always false for outgoing rows and broadcasts.
+  /// True when the body arrived sealed end to end (US-042).
   final bool encrypted;
 
-  /// True once a recipient acknowledged this (outgoing) message — a delivery
-  /// tick in the UI. Always false for incoming messages and for the value
-  /// returned right after sending; [`load_broadcast_messages`] /
-  /// [`load_dm_messages`] fill it in from the receipts table.
+  /// True once a recipient acknowledged this (outgoing) message.
   final bool confirmed;
 
-  /// True when the body was edited locally after sending (US-005). The edit
-  /// is device-only; peers keep the original body. Filled from the row's
-  /// `edited_at` marker on history loads.
+  /// True when the body was edited locally after sending (US-005).
   final bool edited;
 
-  /// Round-trip latency of a *live* incoming message (`5ms`, `<1ms`, `1.2s`),
-  /// the value the TUI prefixes onto the message line. `None` for outgoing
-  /// messages, group messages, and every row read back from the database —
-  /// the TUI measures it in memory only and never persists it.
+  /// Round-trip latency of a *live* incoming message.
   final String? latency;
 
-  /// Aggregated reactions on this message (US-008). Empty on a freshly sent
-  /// row; history loaders fill it in one batched query via the internal
-  /// `hydrate_reactions` helper.
+  /// Aggregated reactions on this message (US-008).
   final List<ReactionSummary> reactions;
 
   const ChatMessage({
@@ -177,9 +166,6 @@ class ChatMessageOrigin {
 }
 
 /// Mobile mirror of [`crate::files::MessageAttachment`] (files lane §12).
-///
-/// `Deserialize` lets pure Rust helpers accept the same projection back from
-/// the web client (FRB hands structs directly, web crosses JSON).
 class MobileAttachment {
   /// SHA-256 hex of the file bytes (content address)
   final String fileId;

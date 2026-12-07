@@ -32,17 +32,7 @@ and is recorded in
 
 ## Blocked
 
-- **FRB codegen still blocked (Flutter native Rust-surface growth).**
-  The duplicate-`ChatMessage` name error was fixed by making `ChatMessage`,
-  `ChatMessageOrigin`, `MobileAttachment` and the mobile group DTOs single-path
-  definitions in `src/mobile_node.rs` (with internal helpers in
-  `src/mobile_node/chat.rs` / `src/mobile_node/groups.rs` marked `#[frb(ignore)]`).
-  `flutter_rust_bridge_codegen generate` (2.13.0) now completes, but the
-  generated Rust still does not compile (e.g. `RustAutoOpaqueInner<str>` sized
-  errors, 47 errors on 2026-12-07). Regeneration remains unsafe until the
-  remaining codegen incompatibilities are resolved (upgrade FRB / adjust scanned
-  signatures or settings) and the full AGENTS.md FRB protocol passes. Web/TUI
-  can still use Rust via JSON/CLI paths.
+- **Dioxus frontend usage-simulation tests** — blocked on product decision: no Dioxus frontend/dependency exists in this repo (only archived references). Needs decision to add a Dioxus frontend or drop/replace this requirement.
 
 ---
 
@@ -466,10 +456,6 @@ own archive entries.
 
 ---
 
-## Blocked
-
-- **Dioxus frontend usage-simulation tests** — blocked on product decision: no Dioxus frontend/dependency exists in this repo (only archived references). Needs decision to add a Dioxus frontend or drop/replace this requirement.
-
 ## P2 — polish
 
 ### Dependency bumps — nothing urgent right now
@@ -523,6 +509,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| FRB 2.13.0 regeneration fixed (ChatMessage/group DTO single-path + FRB-friendly name_origin signature); generated bindings compile and Flutter native uses Rust nameOrigin | 2026-12-07 | `61288e7b`, this commit |
 | Web attachmentPath guard test accepts queue-not-running response shape after save | 2026-12-06 | `108b75b4` |
 | Flutter reply quote header canonicalized like Rust (newline/length parity) + widget/unit tests | 2026-12-06 | `365df1a1`, `f306ad42` |
 | Location track display rows are Rust-owned (Flutter + TUI preview parity) | 2026-12-05 | [`archive/2026-12-05_rust_owned_track_point_rows.md`](archive/2026-12-05_rust_owned_track_point_rows.md) |

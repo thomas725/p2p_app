@@ -602,8 +602,8 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
         "nameOrigin" => {
             let p: NameOriginParams = parse(params)?;
             ok(mobile_api::name_origin(
-                p.local_nickname.as_deref(),
-                p.received_nickname.as_deref(),
+                p.local_nickname,
+                p.received_nickname,
             ))
         }
         "replyDraft" => {
