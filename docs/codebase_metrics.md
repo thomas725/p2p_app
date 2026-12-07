@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       109 |
-| Total Rust Lines      |    49,400 |
-| Total Rust Chars      | 1,891,751 |
-| Avg Lines/Rust File   |       453 |
-| Avg Chars/Rust File   |    17,355 |
+| Total Rust Files      |       110 |
+| Total Rust Lines      |    49,405 |
+| Total Rust Chars      | 1,891,682 |
+| Avg Lines/Rust File   |       449 |
+| Avg Chars/Rust File   |    17,197 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,565 |
 | Total Dart Chars      |   978,752 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 182 files, 81,031 lines, 2,910,259 characters
+**Grand Total:** 183 files, 81,036 lines, 2,910,190 characters
 
 ## Rust Source Files
 
@@ -88,6 +88,7 @@
 | src/bin/tui             | event_appliers.rs      |     3 | 14834 |   429 |        - |       - | Source file                                        |
 | src/bin/tui             | event_source.rs        |     4 |  1227 |    40 |        - |       - | Terminal event polling (60 FPS)                    |
 | src/bin/tui             | group_actions.rs       |     5 |  2759 |    66 |        - |       - | Source file                                        |
+| src/bin/tui             | groups.rs              |     4 |  2378 |    56 |        - |       - | Group management & persistence                     |
 | src/bin/tui             | input_processor.rs     |     7 | 20467 |   513 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
@@ -105,7 +106,7 @@
 | src/bin/tui             | settings_actions.rs    |     4 |  8134 |   191 |        - |       - | Source file                                        |
 | src/bin/tui             | share_actions.rs       |     5 | 32387 |   885 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 18076 |   432 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     4 | 38349 |   834 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs               |     4 | 35902 |   783 |        - |       - | Shared application state                           |
 | src/bin/tui             | tabs.rs                |     3 |  2543 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | transcript.rs          |     7 | 22747 |   563 |        - |       - | Source file                                        |
 | src/bin/tui             | typing.rs              |     4 |  1994 |    57 |        - |       - | Source file                                        |
@@ -136,7 +137,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
 
-**Total:** 109 files, 49,400 lines, 1,891,751 characters
+**Total:** 110 files, 49,405 lines, 1,891,682 characters
 
 ## Rust Test Files
 
