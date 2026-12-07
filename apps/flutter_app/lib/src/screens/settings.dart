@@ -584,6 +584,16 @@ class _SettingsState extends State<Settings> {
         ),
       ),
       const SizedBox(height: 8),
+      ..._deviceInfoSection(status, platformLabel),
+      ..._accountSection(context, devices),
+    ];
+  }
+
+  List<Widget> _deviceInfoSection(
+    MobilePeerStatus? status,
+    String platformLabel,
+  ) {
+    return [
       // Peer ID
       Card(
         child: ListTile(
@@ -608,7 +618,6 @@ class _SettingsState extends State<Settings> {
           subtitle: Text(platformLabel),
         ),
       ),
-      ..._accountSection(context, devices),
     ];
   }
 
