@@ -5,8 +5,8 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       103 |
-| Total Rust Lines      |    49,254 |
-| Total Rust Chars      | 1,888,075 |
+| Total Rust Lines      |    49,253 |
+| Total Rust Chars      | 1,888,041 |
 | Avg Lines/Rust File   |       478 |
 | Avg Chars/Rust File   |    18,330 |
 | Total Dart Files      |        68 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 176 files, 80,885 lines, 2,906,583 characters
+**Grand Total:** 176 files, 80,884 lines, 2,906,549 characters
 
 ## Rust Source Files
 
@@ -49,7 +49,7 @@
 | src                     | location.rs            |     5 | 31067 |   842 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
-| src                     | mobile_api.rs          |     4 | 18800 |   504 |        - |       - | Mobile FRB API surface                             |
+| src                     | mobile_api.rs          |     4 | 18766 |   503 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs         |     5 | 50655 |  1260 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | net_diag.rs            |     4 | 22750 |   632 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
@@ -130,7 +130,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
 
-**Total:** 103 files, 49,254 lines, 1,888,075 characters
+**Total:** 103 files, 49,253 lines, 1,888,041 characters
 
 ## Rust Test Files
 
@@ -193,7 +193,7 @@
 | unit   | unit_location.rs                   |   349 | 12326 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   507 | 15863 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   512 | 16022 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    51 |  1650 |     2 | Unit tests for network module         |
@@ -212,9 +212,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1459 | 51017 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1467 | 51274 |     9 | Test file                             |
 
-**Total:** 77 test files, 44,608 lines, 1,526,035 characters
+**Total:** 77 test files, 44,621 lines, 1,526,451 characters
 
 ## Dart Source Files
 
@@ -295,7 +295,7 @@
 
 | Folder  | File                             | Lines | Chars | Depth | Description                           |
 |:--------|:---------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart               |  1416 | 44775 |     4 | In-memory node fake                   |
+| helpers | fake_node_api.dart               |  1417 | 44788 |     4 | In-memory node fake                   |
 | unit    | api_test.dart                    |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart            |   132 |  4053 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart              |    47 |  1429 |     4 | Dart test file                        |
@@ -308,7 +308,7 @@
 | unit    | reply_test.dart                  |    67 |  2304 |     4 | Dart test file                        |
 | unit    | ui_utils_test.dart               |    40 |  1442 |     4 | Dart test file                        |
 | util    | name_origin_test.dart            |    51 |  1631 |     4 | Dart test file                        |
-| util    | reply_test.dart                  |   143 |  3704 |     5 | Dart test file                        |
+| util    | reply_test.dart                  |   212 |  5607 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart        |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | call_screen_test.dart            |   737 | 22466 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart           |   938 | 30854 |     7 | Contacts roster widget tests          |
@@ -322,7 +322,7 @@
 | widget  | home_share_folder_test.dart      |   227 |  8424 |     7 | Dart test file                        |
 | widget  | location_share_test.dart         |   188 |  5999 |     4 | Dart test file                        |
 | widget  | location_track_test.dart         |   169 |  5347 |     4 | Dart test file                        |
-| widget  | messages_test.dart               |  3009 | 91379 |    10 | Chat widget tests                     |
+| widget  | messages_test.dart               |  3074 | 93194 |    10 | Chat widget tests                     |
 | widget  | peer_info_test.dart              |   515 | 15469 |     6 | Peer Info widget tests                |
 | widget  | public_dht_test.dart             |   192 |  5445 |     7 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart     |   105 |  3379 |     3 | Dart test file                        |
@@ -335,7 +335,7 @@
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 39 test files, 14,978 lines, 468,698 characters
+**Total:** 39 test files, 15,113 lines, 472,429 characters
 
 ## Kotlin Source Files
 
