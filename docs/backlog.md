@@ -487,13 +487,12 @@ per-message E2E lane (US-042) is not it.
 - **Decision (user)**: support 4 modes — passphrase (recoverable), OS keychain
   (where available), identity-derived (default), plain text (debugging). Ship
   SQLCipher as a bundled dep so all targets work; migration strategy TBD.
-- **Status**: steps 1-4 shipped — `src/db_encryption.rs` (key management, 11
-  tests + 2 migration tests) plus `db.rs` integration (`PRAGMA key` under
-  `db-encryption`) and TUI settings toggle (`E` key) + display. Config
-  persists to `<db>.enc` sidecar; identity key in `<db>.key`. The feature
-  stays opt-in. Flutter web mode-selection UI shipped (settings dropdown).
-  Remaining: passphrase/keychain wiring at startup, enabling in default
-  builds.
+- **Status**: steps 1-5 shipped — key management (11 tests), SQLCipher
+  wiring, migration (2 tests), TUI settings toggle (`E` key) + display, Flutter
+  web mode selector, passphrase startup wiring (CLI flag + env for server and
+  TUI). Config persists to `<db>.enc` sidecar; identity key in `<db>.key`. The
+  feature stays opt-in. Remaining: OS keychain wiring at startup, enabling in
+  default builds.
 
 Analysis of options (for later decision):
 
