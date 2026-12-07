@@ -93,4 +93,28 @@ void main() {
       );
     });
   });
+
+  group('NodeApi.messageSenderLabel', () {
+    test('matches canonical Rust-owned rule', () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.messageSenderLabel(
+          senderNickname: 'Alice',
+          peerId: '1234567890abcdef',
+        ),
+        'Alice',
+      );
+      expect(
+        await api.messageSenderLabel(
+          senderNickname: null,
+          peerId: '1234567890abcdef',
+        ),
+        '90abcdef',
+      );
+      expect(
+        await api.messageSenderLabel(senderNickname: null, peerId: null),
+        'Me',
+      );
+    });
+  });
 }
