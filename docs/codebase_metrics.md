@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       107 |
-| Total Rust Lines      |    49,396 |
-| Total Rust Chars      | 1,892,021 |
-| Avg Lines/Rust File   |       461 |
-| Avg Chars/Rust File   |    17,682 |
+| Total Rust Files      |       108 |
+| Total Rust Lines      |    49,393 |
+| Total Rust Chars      | 1,891,437 |
+| Avg Lines/Rust File   |       457 |
+| Avg Chars/Rust File   |    17,513 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,565 |
 | Total Dart Chars      |   978,752 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 180 files, 81,027 lines, 2,910,529 characters
+**Grand Total:** 181 files, 81,024 lines, 2,909,945 characters
 
 ## Rust Source Files
 
@@ -104,7 +104,8 @@
 | src/bin/tui             | settings_actions.rs    |     4 |  8134 |   191 |        - |       - | Source file                                        |
 | src/bin/tui             | share_actions.rs       |     5 | 32387 |   885 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 18076 |   432 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     4 | 43884 |   972 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs               |     4 | 40757 |   903 |        - |       - | Shared application state                           |
+| src/bin/tui             | tabs.rs                |     3 |  2543 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | transcript.rs          |     7 | 22747 |   563 |        - |       - | Source file                                        |
 | src/bin/tui             | typing.rs              |     4 |  1994 |    57 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5260 |   132 |        - |       - | UI layout component rendering                      |
@@ -134,7 +135,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
 
-**Total:** 107 files, 49,396 lines, 1,892,021 characters
+**Total:** 108 files, 49,393 lines, 1,891,437 characters
 
 ## Rust Test Files
 
