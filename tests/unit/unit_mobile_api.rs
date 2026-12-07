@@ -24,6 +24,7 @@ fn attachment() -> crate::mobile_node::MobileAttachment {
 #[test]
 fn format_time_hhmm_extracts_time_or_returns_original() {
     assert_eq!(format_time_hhmm("2026-12-06 14:23:45"), "14:23");
+    assert_eq!(format_time_hhmm("2024-06-15 09:05:00"), "09:05");
     assert_eq!(format_time_hhmm("short"), "short");
 }
 
@@ -247,21 +248,6 @@ fn test_mobile_peer_status_clone_debug() {
     let cloned = s.clone();
     assert_eq!(cloned.self_nickname.as_deref(), Some("Alice"));
     let _ = format!("{s:?}");
-}
-
-#[test]
-fn test_format_time_hhmm() {
-    // ISO format "YYYY-MM-DD HH:MM:SS"
-    let result = format_time_hhmm("2024-06-15 10:30:00");
-    assert_eq!(result, "10:30");
-
-    // Short string fallback
-    let result = format_time_hhmm("short");
-    assert_eq!(result, "short");
-
-    // Edge case: exactly 16 chars
-    let result = format_time_hhmm("2024-06-15 09:05:00");
-    assert_eq!(result, "09:05");
 }
 
 #[test]
