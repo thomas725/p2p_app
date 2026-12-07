@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       438 |
 | Avg Chars/Rust File   |    16,774 |
 | Total Dart Files      |        68 |
-| Total Dart Lines      |    30,669 |
-| Total Dart Chars      |   982,395 |
-| Avg Lines/Dart File   |       451 |
-| Avg Chars/Dart File   |    14,446 |
+| Total Dart Lines      |    30,764 |
+| Total Dart Chars      |   985,789 |
+| Avg Lines/Dart File   |       452 |
+| Avg Chars/Dart File   |    14,496 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 186 files, 81,246 lines, 2,917,712 characters
+**Grand Total:** 186 files, 81,341 lines, 2,921,106 characters
 
 ## Rust Source Files
 
@@ -269,7 +269,7 @@
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20265 |   606 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    13 | 62140 |  1925 |        - |       - | Settings screen                  |
-| lib          | share_detail.dart                |    10 | 32409 |   998 |        - |       - | Dart source file                 |
+| lib          | share_detail.dart                |    12 | 35803 |  1093 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |     8 |  6735 |   213 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    12 | 10967 |   327 |        - |       - | Dart source file                 |
 | lib          | share_network.dart               |     8 |  4271 |   137 |        - |       - | Dart source file                 |
@@ -300,7 +300,7 @@
 | lib          | ui_utils.dart                    |     3 |  2430 |    62 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 68 files, 30,669 lines, 982,395 characters
+**Total:** 68 files, 30,764 lines, 985,789 characters
 
 ## Dart Test Files
 
