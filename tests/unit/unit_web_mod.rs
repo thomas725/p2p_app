@@ -294,6 +294,7 @@ fn documented_params_methods_are_routed() {
         "formatTimeHhmm",
         "isAtBottom",
         "nameOrigin",
+        "quotedHeader",
         "replyDraft",
     ] {
         let err =
@@ -342,6 +343,14 @@ fn documented_params_methods_are_routed() {
         )
         .expect("nameOrigin empty local"),
         json!({"label": "Local nickname", "detail": "You set this nickname for the peer."})
+    );
+    assert_eq!(
+        methods::dispatch(
+            "quotedHeader",
+            json!({"reply": {"msgId": "m1", "sender": " Alice  ", "preview": "  hello\nworld  "}})
+        )
+        .expect("quotedHeader"),
+        json!("↳ Alice: hello world")
     );
 }
 

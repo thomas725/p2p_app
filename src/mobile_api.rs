@@ -57,6 +57,15 @@ pub fn name_origin(
     }
 }
 
+/// Canonical quoted header for a reply snapshot (single-line, bounded).
+///
+/// Mirrors the TUI transcript so frontends do not re-implement preview rules.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn quoted_header(reply: crate::ReplyRef) -> String {
+    crate::reply::quoted_header(&reply)
+}
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment

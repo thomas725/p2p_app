@@ -68,6 +68,16 @@ fn name_origin_prefers_local_then_received_then_generated() {
 }
 
 #[test]
+fn quoted_header_canonicalizes_reply_fields() {
+    let header = quoted_header(crate::reply::ReplyRef {
+        msg_id: "m1".to_string(),
+        sender: " Alice  ".to_string(),
+        preview: "  hello\nworld  ".to_string(),
+    });
+    assert_eq!(header, "↳ Alice: hello world");
+}
+
+#[test]
 fn reply_draft_quotes_the_canonical_chip() {
     let file_only = reply_draft(
         Some("file-1".to_string()),

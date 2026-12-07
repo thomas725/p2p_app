@@ -44,6 +44,12 @@ MobileNameOrigin nameOrigin({
   receivedNickname: receivedNickname,
 );
 
+/// Canonical quoted header for a reply snapshot (single-line, bounded).
+///
+/// Mirrors the TUI transcript so frontends do not re-implement preview rules.
+String quotedHeader({required ReplyRef reply}) =>
+    RustLib.instance.api.crateMobileApiQuotedHeader(reply: reply);
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment

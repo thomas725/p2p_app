@@ -568,6 +568,9 @@ abstract class NodeApi {
     String? receivedNickname,
   });
 
+  /// Canonical quoted header for a reply snapshot (single-line, bounded).
+  Future<String> quotedHeader({required ReplyRef reply});
+
   /// Freeze a chat row into the immutable reply snapshot sent on the wire.
   ///
   /// Rust owns the sender-label, attachment-chip and bounded-preview rules, so

@@ -708,6 +708,10 @@ class FrbNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> quotedHeader({required ReplyRef reply}) async =>
+      mobile.quotedHeader(reply: reply);
+
+  @override
   Future<ReplyRef?> replyDraft({
     String? msgId,
     String? senderNickname,

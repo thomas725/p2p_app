@@ -121,6 +121,24 @@ class FakeNodeApi implements NodeApi {
     receivedNickname: receivedNickname,
   );
 
+  static String _previewLine(String value) {
+    final flat = value
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .join(' ');
+    final chars = flat.runes.toList(growable: false);
+    const max = 80;
+    if (chars.length <= max) return flat;
+    return '${String.fromCharCodes(chars.take(max))}…';
+  }
+
+  @override
+  Future<String> quotedHeader({required ReplyRef reply}) async {
+    _record('quotedHeader', reply.msgId);
+    return '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';
+  }
+
   @override
   Future<ReplyRef?> replyDraft({
     String? msgId,

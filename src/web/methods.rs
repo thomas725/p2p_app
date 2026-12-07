@@ -22,12 +22,13 @@ use super::params::{
     GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
     LanOnlyParams, LimitParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
     NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
-    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams, ReactionParams,
-    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
-    SendCallMediaParams, SendDmParams, SendGroupParams, SendParams, ShareGrantParams,
-    ShareIdParams, ShareVisibilityParams, SnapshotShareParams, SortContactsParams,
-    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
-    WebCreateShareParams, WebReviseShareManifestForDeletionParams, parse,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
+    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
+    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
+    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
+    SnapshotShareParams, SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
+    TypingParams, UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams,
+    parse,
 };
 
 mod location;
@@ -133,6 +134,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         m @ ("formatTimeHhmm"
         | "isAtBottom"
         | "nameOrigin"
+        | "quotedHeader"
         | "replyDraft"
         | "setTheme"
         | "setNotificationSettings") => ui_helpers(m, params),
@@ -605,6 +607,10 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
                 p.local_nickname,
                 p.received_nickname,
             ))
+        }
+        "quotedHeader" => {
+            let p: QuotedHeaderParams = parse(params)?;
+            ok(mobile_api::quoted_header(p.reply))
         }
         "replyDraft" => {
             let p: ReplyDraftParams = parse(params)?;

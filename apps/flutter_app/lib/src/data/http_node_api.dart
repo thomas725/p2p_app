@@ -1437,6 +1437,10 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> quotedHeader({required ReplyRef reply}) async =>
+      await _call('quotedHeader', {'reply': replyToJson(reply)}) as String;
+
+  @override
   Future<ReplyRef?> replyDraft({
     String? msgId,
     String? senderNickname,

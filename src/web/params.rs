@@ -444,6 +444,13 @@ pub struct ReplyDraftParams {
     pub attachment: Option<crate::mobile_node::MobileAttachment>,
 }
 
+/// Canonical quoted header for a reply snapshot.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct QuotedHeaderParams {
+    pub reply: crate::reply::ReplyRef,
+}
+
 /// Sort request for the contacts table.
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
