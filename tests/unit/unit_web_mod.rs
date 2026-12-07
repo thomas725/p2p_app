@@ -846,6 +846,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "stopCallMedia",
         "listShares",
         "getLocationDefaults",
+        "getDbEncryptionMode",
         "listLocationRecipients",
     ] {
         assert!(

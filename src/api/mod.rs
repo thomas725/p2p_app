@@ -1334,6 +1334,47 @@ pub fn publish_share_snapshot(
     })
 }
 
+/// Read the persisted database encryption mode (defaults to identity-derived).
+///
+/// # Errors
+/// Returns an error if the config cannot be loaded.
+pub fn get_db_encryption_mode() -> Result<String, String> {
+    let db_path = crate::db::get_database_url();
+    let config = crate::db_encryption::load_config(&db_path);
+    Ok(format!("{:?}", config.mode))
+}
+
+/// Persist a new database encryption mode. Takes effect on the next restart
+/// (the running connection keeps its current key).
+///
+/// `passphrase` is required for `Passphrase` mode and ignored otherwise.
+/// `os_keychain` availability is platform-dependent; falls back to
+/// identity-derived when unavailable.
+///
+/// # Errors
+/// Returns an error if the config cannot be saved or the mode is unknown.
+pub fn set_db_encryption_mode(mode: &str, passphrase: Option<&str>) -> Result<(), String> {
+    use crate::db_encryption::{DbEncryptionConfig, DbEncryptionMode, new_passphrase_salt};
+    let db_path = crate::db::get_database_url();
+    let mode = match mode {
+        "identityDerived" | "IdentityDerived" => DbEncryptionMode::IdentityDerived,
+        "passphrase" | "Passphrase" => DbEncryptionMode::Passphrase,
+        "osKeychain" | "OsKeychain" => DbEncryptionMode::OsKeychain,
+        "plainText" | "PlainText" => DbEncryptionMode::PlainText,
+        other => return Err(format!("unknown encryption mode: {other}")),
+    };
+    let salt = if mode == DbEncryptionMode::Passphrase {
+        match passphrase {
+            Some(p) if !p.is_empty() => new_passphrase_salt().to_vec(),
+            _ => return Err("passphrase is required for passphrase mode".to_string()),
+        }
+    } else {
+        Vec::new()
+    };
+    let config = DbEncryptionConfig { mode, salt };
+    crate::db_encryption::save_config(&db_path, &config).map_err(|e| e.to_string())
+}
+
 #[cfg(test)]
 #[path = "../../tests/unit/unit_api.rs"]
 mod tests;

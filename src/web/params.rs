@@ -249,6 +249,14 @@ pub struct PublicDhtAddressesParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct DbEncryptionModeParams {
+    pub mode: String,
+    #[serde(default)]
+    pub passphrase: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ThemeParams {
     pub dark: bool,
     pub accent_name: String,

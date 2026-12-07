@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    50,011 |
-| Total Rust Chars      | 1,912,685 |
-| Avg Lines/Rust File   |       438 |
-| Avg Chars/Rust File   |    16,777 |
+| Total Rust Lines      |    50,086 |
+| Total Rust Chars      | 1,915,300 |
+| Avg Lines/Rust File   |       439 |
+| Avg Chars/Rust File   |    16,800 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,764 |
 | Total Dart Chars      |   985,789 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 81,841 lines, 2,938,230 characters
+**Grand Total:** 187 files, 81,916 lines, 2,940,845 characters
 
 ## Rust Source Files
 
@@ -35,7 +35,7 @@
 | src                     | connected.rs           |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db.rs                  |     5 | 28504 |   713 |        - |       - | Database connection & identity mgmt                |
-| src                     | db_encryption.rs       |     4 | 14752 |   437 |        - |       - | Source file                                        |
+| src                     | db_encryption.rs       |     4 | 15015 |   456 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
@@ -73,7 +73,7 @@
 | src                     | tui_render_state.rs    |     4 | 32261 |   831 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26266 |   672 |        - |       - | Event & command type defs                          |
-| src/api                 | mod.rs                 |     3 | 48003 |  1339 |        - |       - | FRB API surface                                    |
+| src/api                 | mod.rs                 |     3 | 49830 |  1380 |        - |       - | FRB API surface                                    |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5137 |   145 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14236 |   397 |        - |       - | Main TUI application entry point                   |
@@ -137,11 +137,11 @@
 | src/tui_render          | settings.rs            |     5 | 21345 |   610 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3137 |    85 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 34366 |   916 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 34707 |   923 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
-| src/web                 | params.rs              |     3 | 14825 |   564 |        - |       - | Source file                                        |
+| src/web                 | params.rs              |     3 | 15009 |   572 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 50,011 lines, 1,912,685 characters
+**Total:** 114 files, 50,086 lines, 1,915,300 characters
 
 ## Rust Test Files
 
@@ -224,9 +224,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1466 | 51202 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1467 | 51233 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,834 lines, 1,533,225 characters
+**Total:** 78 test files, 44,835 lines, 1,533,256 characters
 
 ## Dart Source Files
 

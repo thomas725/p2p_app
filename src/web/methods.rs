@@ -18,18 +18,18 @@ use serde_json::Value;
 use super::params::{
     AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
     AddUploadedFileToShareParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
-    DeleteMessageParams, DeviceBindingParams, DialParams, EditMessageParams, EmojiParams,
-    FormatTimeParams, FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams,
-    GroupLimitParams, IdParams, IsAtBottomParams, LanOnlyParams, LimitParams,
-    MessageSenderLabelParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
-    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
-    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
-    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
-    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
-    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
-    SnapshotShareParams, SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
-    TypingParams, UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams,
-    parse,
+    DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DialParams,
+    EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
+    GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
+    LanOnlyParams, LimitParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
+    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
+    PeerLimitParams, PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams,
+    PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
+    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
+    SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
+    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
+    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
+    WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -112,7 +112,9 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "removeNetworkPeer"
         | "setLanOnly"
         | "setPublicDhtEnabled"
-        | "setPublicDhtAddresses") => network_config(m, params),
+        | "setPublicDhtAddresses"
+        | "getDbEncryptionMode"
+        | "setDbEncryptionMode") => network_config(m, params),
         m @ ("isPeerBlocked" | "blockPeer" | "unblockPeer" | "listBlockedPeers") => {
             blocklist(m, params)
         }
@@ -164,6 +166,7 @@ fn no_param_helpers(method: &str) -> Option<Result<Value, String>> {
         "getTheme" => ok(api::get_theme()),
         "getNotificationSettings" => ok(api::get_notification_settings()),
         "getLocationDefaults" => ok(api::get_location_defaults()),
+        "getDbEncryptionMode" => ok(api::get_db_encryption_mode()),
         "listLocationRecipients" => json(api::list_location_recipients()),
         _ => return None,
     };
@@ -241,6 +244,13 @@ fn network_config(method: &str, params: Value) -> Result<Value, String> {
         "setPublicDhtAddresses" => {
             let p: PublicDhtAddressesParams = parse(params)?;
             json(api::set_public_dht_addresses(p.addresses))
+        }
+        "setDbEncryptionMode" => {
+            let p: DbEncryptionModeParams = parse(params)?;
+            json(api::set_db_encryption_mode(
+                &p.mode,
+                p.passphrase.as_deref(),
+            ))
         }
         other => Err(format!("method not routed to network_config: {other}")),
     }
