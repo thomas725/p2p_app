@@ -189,7 +189,7 @@
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
-| unit   | unit_connected.rs                  |   116 |  3688 |     3 | Unit tests for connected module       |
+| unit   | unit_connected.rs                  |   160 |  5116 |     3 | Unit tests for connected module       |
 | unit   | unit_contacts.rs                   |   444 | 15109 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 | 10040 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51233 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,839 lines, 1,533,398 characters
+**Total:** 78 test files, 44,883 lines, 1,534,826 characters
 
 ## Dart Source Files
 

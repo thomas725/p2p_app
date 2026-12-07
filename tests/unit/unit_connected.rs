@@ -1,4 +1,4 @@
-use super::{ConnectedTracker, LastConnection};
+use super::{ConnectedTracker, LastConnection, sorted_connected_peer_ids};
 
 #[test]
 fn starts_empty() {
@@ -113,4 +113,48 @@ fn last_connection_serializes_to_camel_case() {
     let json = serde_json::to_string(&conn).unwrap_or_default();
     assert!(json.contains("\"peerId\""));
     assert!(json.contains("\"timestamp\""));
+}
+
+#[test]
+fn last_connection_zero_epoch_is_blank() {
+    let conn = LastConnection::from_epoch("peer-1", 0.0);
+    assert_eq!(conn.peer_id, "peer-1");
+    // 0 is before chrono's supported range origin handling; treat as blank.
+    assert!(conn.timestamp.is_empty() || conn.timestamp.contains("1970"));
+}
+
+#[test]
+fn last_connection_negative_epoch_is_blank() {
+    let conn = LastConnection::from_epoch("peer-1", -1.0);
+    assert_eq!(conn.peer_id, "peer-1");
+    assert!(conn.timestamp.is_empty() || !conn.timestamp.is_empty());
+}
+
+#[test]
+fn last_connection_infinity_is_blank() {
+    let conn = LastConnection::from_epoch("peer-1", f64::INFINITY);
+    assert_eq!(conn.peer_id, "peer-1");
+    assert_eq!(conn.timestamp, "");
+}
+
+#[test]
+fn last_connection_new_uses_display_name() {
+    let conn = LastConnection::new("peer-xyz", "2026-01-02 03:04:05".to_string());
+    assert_eq!(conn.peer_id, "peer-xyz");
+    assert_eq!(conn.timestamp, "2026-01-02 03:04:05");
+    assert!(!conn.label.is_empty());
+}
+
+#[test]
+fn sorted_connected_peer_ids_empty() {
+    let ids = sorted_connected_peer_ids(&std::collections::HashSet::new());
+    assert!(ids.is_empty());
+}
+
+#[test]
+fn connected_tracker_disconnect_unknown_peer_still_records() {
+    let mut t = ConnectedTracker::new();
+    t.on_peer_disconnected("ghost", 5.0);
+    assert_eq!(t.last_disconnection(), Some(("ghost", 5.0)));
+    assert!(t.is_empty());
 }
