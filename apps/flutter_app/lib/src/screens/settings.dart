@@ -608,6 +608,15 @@ class _SettingsState extends State<Settings> {
           subtitle: Text(platformLabel),
         ),
       ),
+      ..._accountSection(context, devices),
+    ];
+  }
+
+  List<Widget> _accountSection(
+    BuildContext context,
+    List<MobileDeviceInfo> devices,
+  ) {
+    return [
       // User ID (this install's account user, resolved via Rust bindings)
       Card(
         child: ListTile(
