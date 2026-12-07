@@ -468,6 +468,16 @@ mod tests {
         assert!(migrate_plaintext_to_encrypted(db_str).is_ok());
     }
 
+    #[cfg(feature = "db-encryption")]
+    #[test]
+    fn os_keychain_constructs_and_reports_unavailable_without_daemon() {
+        let kc = OsKeychain::new("p2p-chat-test", "db-key");
+        // On this headless box there is no Secret Service daemon, so load_key
+        // must report unavailable rather than panic.
+        let res = kc.load_key();
+        assert!(res.is_err() || res.unwrap().is_none());
+    }
+
     #[test]
     fn default_mode_is_identity_derived() {
         assert_eq!(
@@ -572,5 +582,82 @@ pub fn migrate_plaintext_to_encrypted(db_path: &str) -> Result<(), DbEncryptionE
 impl From<std::io::Error> for DbEncryptionError {
     fn from(e: std::io::Error) -> Self {
         Self::Io(e.to_string())
+    }
+}
+
+/// OS keychain implementation backed by the `keyring` crate.
+///
+/// Secret Service on Linux, Keychain on macOS, Credential Manager on Windows.
+/// Available only when the `db-encryption` feature is enabled (pulls in
+/// `keyring`).
+#[cfg(feature = "db-encryption")]
+#[derive(Debug, Clone)]
+pub struct OsKeychain {
+    service: String,
+    username: String,
+}
+
+#[cfg(feature = "db-encryption")]
+impl OsKeychain {
+    /// Create a keychain handle for the given service/username pair.
+    #[must_use]
+    pub fn new(service: impl Into<String>, username: impl Into<String>) -> Self {
+        Self {
+            service: service.into(),
+            username: username.into(),
+        }
+    }
+
+    fn entry(&self) -> Result<keyring::Entry, DbEncryptionError> {
+        keyring::Entry::new(&self.service, &self.username)
+            .map_err(|_| DbEncryptionError::KeychainUnavailable)
+    }
+
+    fn hex_encode(bytes: &[u8]) -> String {
+        let mut out = String::with_capacity(bytes.len().saturating_mul(2));
+        for b in bytes {
+            if let Some(hi) = char::from_digit(u32::from(b >> 4), 16) {
+                out.push(hi);
+            }
+            if let Some(lo) = char::from_digit(u32::from(b & 0x0f), 16) {
+                out.push(lo);
+            }
+        }
+        out
+    }
+
+    fn hex_decode(s: &str) -> Option<[u8; DB_KEY_LEN]> {
+        if s.len() != DB_KEY_LEN * 2 {
+            return None;
+        }
+        let mut out = [0u8; DB_KEY_LEN];
+        for (i, chunk) in s.as_bytes().chunks(2).enumerate() {
+            let (Some(&hi), Some(&lo)) = (chunk.first(), chunk.get(1)) else {
+                return None;
+            };
+            let hi = char::from(hi).to_digit(16)?;
+            let lo = char::from(lo).to_digit(16)?;
+            *out.get_mut(i)? = u8::try_from((hi << 4) | lo).ok()?;
+        }
+        Some(out)
+    }
+}
+
+#[cfg(feature = "db-encryption")]
+impl Keychain for OsKeychain {
+    fn load_key(&self) -> Result<Option<[u8; DB_KEY_LEN]>, DbEncryptionError> {
+        let entry = self.entry()?;
+        match entry.get_password() {
+            Ok(pw) => Ok(Self::hex_decode(&pw)),
+            Err(keyring::Error::NoEntry) => Ok(None),
+            Err(_) => Err(DbEncryptionError::KeychainUnavailable),
+        }
+    }
+
+    fn store_key(&self, key: &[u8; DB_KEY_LEN]) -> Result<(), DbEncryptionError> {
+        let entry = self.entry()?;
+        entry
+            .set_password(&Self::hex_encode(key))
+            .map_err(|_| DbEncryptionError::KeychainUnavailable)
     }
 }

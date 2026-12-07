@@ -55,7 +55,7 @@ kad = [ "dep:libp2p", "libp2p/kad", "libp2p/identify" ]
 relay = [ "dep:libp2p", "libp2p/relay" ]
 nat = [ "dep:libp2p", "libp2p/autonat", "libp2p/dcutr" ]
 sqlite_bundled = [ "dep:libp2p", "dep:libsqlite3-sys" ]
-db-encryption = [ "sqlite_bundled", "libsqlite3-sys/bundled-sqlcipher" ]
+db-encryption = [ "sqlite_bundled", "libsqlite3-sys/bundled-sqlcipher", "dep:keyring" ]
 quic = [ "dep:libp2p", "libp2p/quic" ]
 tracing = [ "dep:libp2p", "dep:tracing", "dep:tracing-subscriber", "tracing-subscriber/env-filter" ]
 tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-width" ]
@@ -168,6 +168,7 @@ ed25519-dalek = "3.0"
 x25519-dalek = { version = "3.0", features = ["static_secrets"] }
 hkdf = "0.13"
 pbkdf2 = "0.13"
+keyring = { version = "4", optional = true }
 chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
 getrandom = "0.4"
 

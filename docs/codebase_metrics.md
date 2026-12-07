@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    50,289 |
-| Total Rust Chars      | 1,922,934 |
-| Avg Lines/Rust File   |       441 |
-| Avg Chars/Rust File   |    16,867 |
+| Total Rust Lines      |    50,389 |
+| Total Rust Chars      | 1,926,532 |
+| Avg Lines/Rust File   |       442 |
+| Avg Chars/Rust File   |    16,899 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,893 |
 | Total Dart Chars      |   989,653 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 82,248 lines, 2,952,343 characters
+**Grand Total:** 187 files, 82,348 lines, 2,955,941 characters
 
 ## Rust Source Files
 
@@ -34,8 +34,8 @@
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
 | src                     | connected.rs           |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
-| src                     | db.rs                  |     5 | 29588 |   746 |        - |       - | Database connection & identity mgmt                |
-| src                     | db_encryption.rs       |     4 | 19676 |   576 |        - |       - | Source file                                        |
+| src                     | db.rs                  |     5 | 30253 |   759 |        - |       - | Database connection & identity mgmt                |
+| src                     | db_encryption.rs       |     4 | 22609 |   663 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
@@ -141,7 +141,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15009 |   572 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 50,289 lines, 1,922,934 characters
+**Total:** 114 files, 50,389 lines, 1,926,532 characters
 
 ## Rust Test Files
 

@@ -246,11 +246,24 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
         }
         let identity_secret = db_encryption::ensure_identity_key(&db_path);
         let passphrase = get_db_passphrase();
+        #[cfg(feature = "db-encryption")]
+        let keychain: &dyn db_encryption::Keychain =
+            if config.mode == db_encryption::DbEncryptionMode::OsKeychain {
+                // Leak a long-lived keychain handle; it is small and lives for the
+                // process. Avoids needing a generic over the connection function.
+                Box::leak(Box::new(db_encryption::OsKeychain::new(
+                    "p2p-chat", "db-key",
+                )))
+            } else {
+                &db_encryption::UnavailableKeychain
+            };
+        #[cfg(not(feature = "db-encryption"))]
+        let keychain: &dyn db_encryption::Keychain = &db_encryption::UnavailableKeychain;
         let key = db_encryption::derive_key(
             &config,
             Some(&identity_secret),
             passphrase.as_deref(),
-            &db_encryption::UnavailableKeychain,
+            keychain,
         )
         .ok()
         .flatten()
