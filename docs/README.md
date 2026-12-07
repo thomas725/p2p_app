@@ -11,6 +11,7 @@ Start here if you do not know which file to open.
 | [../AGENTS.md](../AGENTS.md) | Operating rules for agents working in this repo | yes |
 | [../KEYBOARD_SHORTCUTS.md](../KEYBOARD_SHORTCUTS.md) | Every TUI key and mouse binding | yes |
 | [backlog.md](backlog.md) | **Live, open work** — engineering items and product stories | yes |
+| [sweep_plan.md](sweep_plan.md) | **Terminating sweep plan** — phases, parity matrix, definition of done, per-turn rules, stop condition | yes |
 | [user_stories.md](user_stories.md) | Selected user-visible stories mapped to current behavior/tests | yes |
 | [architecture.md](architecture.md) | How the system fits together: binaries, protocols, tables, frontends | yes |
 | [dependencies.md](dependencies.md) | Direct dependencies, versions, and why each one is here | yes |

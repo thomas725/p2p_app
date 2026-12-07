@@ -1,0 +1,104 @@
+# Sweep plan (long-running, terminating)
+
+This document turns the broad "sweep" objective into a phased, checkable plan
+with an explicit stop condition. It is the single source of truth for what
+"done" means. Update statuses here, not in commit messages alone.
+
+## Definition of done
+
+The sweep is complete only when **all** of the following hold:
+
+1. `cargo clippy --all-targets --features test-utils,web,mobile -- -D warnings` exits 0.
+2. `cargo test --features test-utils,web,mobile --lib` passes.
+3. `cargo test --features test-utils,web,mobile --bin p2p_chat_tui` passes.
+4. `flutter analyze` (in `apps/flutter_app`) reports no issues.
+5. `python3 scripts/check_docs_links.py` passes.
+6. `docs/codebase_metrics.md` is regenerated after the last meaningful change.
+7. `docs/backlog.md` has no item with status `open` or `in-progress` outside
+   of "Known limitations (by design)".
+8. Every row in the parity matrix (Phase A) is ✅ or `waived (reason)`.
+
+If any of 1–8 fails, the sweep is **not** done — report the failing gate, do
+not declare completion.
+
+## Phases
+
+### Phase A — Feature parity matrix (TUI vs Flutter vs Web)
+
+Build a table in `docs/backlog.md` (or here) of features × frontends. Each cell
+is ✅ (shipped), ❌ (missing), or `waived (reason)`. A ❌ must become either ✅
+(implemented + tested) or `waived` with a documented reason in the same commit.
+
+Columns: feature, TUI, Flutter (native), Flutter (web), notes/test.
+
+### Phase B — Rust-ification of Dart/Kotlin
+
+List every computation in `apps/flutter_app/lib` and `*.kt` that duplicates a
+Rust rule (sorting, formatting, validation, nickname resolution, size labels,
+time parsing). Each entry: `file:line`, the Rust owner, status. Done when each
+is either moved to Rust (with an FRB/web binding + test) or documented as
+"frontend-only by design" (sensor I/O, rendering).
+
+### Phase C — Dead code and unused dependencies
+
+- `cargo clippy ... -W dead_code` and `-W unused_crate_dependencies` clean.
+- `flutter analyze` clean (already).
+- Kotlin tests pass.
+- Remove anything flagged; if a flag is a false positive, document why.
+
+### Phase D — Coverage
+
+Targets (adjust only with a documented reason):
+- Pure-logic Rust modules (`fmt`, `transcript`, `contacts`, `shares`, `location`,
+  `nickname`, `identity`): ≥ 80% line coverage.
+- TUI input/render pure helpers: ≥ 70%.
+- Flutter widget tests for every user story in `docs/user_stories.md`.
+
+### Phase E — Structure / nesting
+
+Files over 1000 lines must have a stated split plan or be waived. Track in
+`docs/codebase_metrics.md` (regenerated). Current large files and owners:
+`settings.dart`, `home.dart`, `messages.dart`, `swarm_handler.rs`, `shares.rs`,
+`mobile_node.rs`.
+
+## Per-turn rules
+
+1. **One task per turn.** Pick exactly one open item by ID (e.g. `P-A-07`,
+   `R-B-03`). State it in the first line of the turn.
+2. **Implement + test + commit.** The commit message names the item ID and
+   moves its status to `done` or `waived (reason)`.
+3. **No substitution.** If the chosen item is blocked, report the blocker in
+   one line and stop. Do not pick a different item to look busy.
+4. **No busywork.** A turn that only refactors without closing a matrix item,
+   reducing a metric, or adding a test must say so explicitly and justify it,
+   or stop.
+5. **Refactor budget.** No more than one refactor-only commit per feature/parity
+   commit. File splits count as refactor-only.
+6. **Verify before claiming done.** Run the gates in "Definition of done" for
+   the affected scope and paste the result.
+
+## Stop condition
+
+The sweep stops when all phases are green (definition of done) **or** every
+remaining item is `waived` with a documented reason. At that point, report
+"all items triaged" with the final gate output and stop. Do not continue
+inventing improvements.
+
+## Item ID scheme
+
+`P-<phase>-<nn>` e.g. `P-A-03` = Phase A item 3. Statuses:
+`open | in-progress | done | waived (reason)`. IDs are stable; never reuse.
+
+## Current state (seed)
+
+- Phase A: parity declared complete 2026-10-21 for latency/PeerInfo-stats/
+  contacts-search. Re-verify the full matrix; many rows are untriaged.
+- Phase B: several Dart computations already Rust-owned (sort, sender label,
+  size label, last-seen parse, reply draft, location track rows). Audit the
+  rest.
+- Phase C: clippy clean on `test-utils,web,mobile`; `flutter analyze` clean;
+  no dead-code warnings seen. Needs a full `--all-features` pass (blocked on
+  ALSA for tui-audio).
+- Phase D: TUI unit tests 580, lib tests 746; coverage not measured.
+- Phase E: `state.rs` split into submodules (done this sweep); `shares.rs`
+  (1513 LOC) and `mobile_node.rs` (1260 LOC) still large.

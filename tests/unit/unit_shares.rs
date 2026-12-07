@@ -579,7 +579,7 @@ fn owner_devices_always_have_write_access() {
             .expect("create share");
         bind_peer("peer-owner-device-2", "owner-user");
         assert_eq!(
-            permission_for(&share.share_id, "peer-owner-device-2"),
+            super::owners::permission_for(&share.share_id, "peer-owner-device-2"),
             Some(ShareMode::ReadWrite)
         );
     });
@@ -1505,7 +1505,7 @@ fn unverified_owner_claim_denies_owner_shortcuts_until_rust_verifies_it() {
 
         bind_peer("owner-device", "owner-user");
         assert_eq!(
-            permission_for(&share.share_id, "owner-device"),
+            super::owners::permission_for(&share.share_id, "owner-device"),
             None,
             "an offer's claim is not an ACL"
         );
@@ -1531,7 +1531,7 @@ fn unverified_owner_claim_denies_owner_shortcuts_until_rust_verifies_it() {
         let verified = get_share(&share.share_id).expect("get").expect("present");
         assert_eq!(verified.owner_user_id, "owner-user");
         assert_eq!(
-            permission_for(&share.share_id, "owner-device"),
+            super::owners::permission_for(&share.share_id, "owner-device"),
             Some(ShareMode::ReadWrite)
         );
         assert_eq!(
