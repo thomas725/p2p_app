@@ -31,6 +31,12 @@ void main() {
         'No nickname was known, so a petname was assigned locally.',
       );
     });
+
+    test('treats explicit empty string as present (presence semantics)', () {
+      final origin = nameOrigin(localNickname: '', receivedNickname: null);
+      expect(origin.label, 'Local nickname');
+      expect(origin.detail, 'You set this nickname for the peer.');
+    });
   });
 
   test('FakeNodeApi.nameOrigin uses canonical fallback', () async {
