@@ -731,6 +731,28 @@ fn test_format_dm_messages_from_db_outgoing() {
 }
 
 #[test]
+fn test_format_dm_messages_from_db_prefers_the_stored_signed_nickname() {
+    // A DM row carries the sender's nickname at send time. The TUI must show
+    // that signed name (like the broadcast/group tabs and Flutter's
+    // `messageSenderLabel`) instead of the peer's current live nickname.
+    let messages = [dm_msg(
+        "hi",
+        Some("peer-abc"),
+        Some("Signed Alice"),
+        "2024-01-01 12:00:00",
+    )];
+    let local = HashMap::from([("peer-abc".to_string(), "Renamed Alice".to_string())]);
+    let (result, _, _) =
+        super::format_dm_messages_from_db(&messages, "Me", &local, &HashMap::new());
+    assert!(
+        result[0].contains("[Signed Alice]"),
+        "stored nickname must win over the live map: {}",
+        result[0]
+    );
+    assert!(!result[0].contains("Renamed Alice"));
+}
+
+#[test]
 fn test_format_dm_messages_from_db_incoming_uses_display_name() {
     let messages = [dm_msg("hi", Some("peer-abc"), None, "2024-01-01 12:00:00")];
     let local = HashMap::from([("peer-abc".to_string(), "Alice".to_string())]);
