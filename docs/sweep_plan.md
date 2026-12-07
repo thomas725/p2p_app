@@ -102,3 +102,59 @@ inventing improvements.
 - Phase D: TUI unit tests 580, lib tests 746; coverage not measured.
 - Phase E: `state.rs` split into submodules (done this sweep); `shares.rs`
   (1513 LOC) and `mobile_node.rs` (1260 LOC) still large.
+
+## Phase A parity matrix (seeded from AGENTS.md, verified 2026-12-07)
+
+Legend: ✅ shipped+tested, ❌ missing, W waived(reason).
+
+| Feature | TUI | Flutter native | Flutter web | Notes |
+|---|---|---|---|---|
+| Send DM / broadcast / group | ✅ | ✅ | ✅ (display) | Rust-owned persistence |
+| Reply quote (canonical header) | ✅ | ✅ | ✅ | `reply.rs` |
+| Reactions | ✅ | ✅ | ✅ | |
+| Edit sent message (local tombstone) | ✅ | ✅ | ✅ | |
+| Delete sent message (local tombstone) | ✅ | ✅ | ✅ | |
+| Attachments (file lane) | ✅ | ✅ | ✅ (download) | `files::format_file_size` |
+| Open attachment | ✅ | ✅ | ✅ | |
+| Open map (location in msg) | ✅ | ✅ | ✅ | |
+| Delivery receipts (confirmed tick) | n/a (in-mem) | ✅ | ✅ | TUI has no tick; by design |
+| Per-message latency | ✅ | ✅ | ✅ | live only |
+| Contacts list + grouping + search | ✅ | ✅ | ✅ | Rust sort authority |
+| Column sort (contacts) | ✅ | ✅ | ✅ | |
+| Peer Info tab (transient) | ✅ | ✅ | ✅ | |
+| Peer Info stats (DMs/broadcasts) | ✅ | ✅ | ✅ | |
+| Block/mute peer | ✅ | ✅ | ✅ | boundary enforcement |
+| Local nickname (per-peer) | ✅ | ✅ | ✅ | |
+| Owner-side contact nickname | ✅ | ✅ | ✅ | |
+| Nickname edit (self) | ✅ | ✅ | ✅ | |
+| Group create/join/leave | ✅ | ✅ | ✅ | |
+| Group backfill | ✅ | ✅ | ✅ | |
+| Direct invite (device binding) | ✅ | ✅ | ✅ | |
+| Link device (intro) | ✅ | ✅ | ✅ | |
+| Location share (sealed DM) | ✅ | ✅ | ✅ | |
+| Location track export (GPX) | ✅ | ✅ | n/a | TUI Ctrl+L; Flutter DM actions |
+| Location track view | ✅ | ✅ | ✅ | Rust-owned rows |
+| Shares: list/detail | ✅ | ✅ | ✅ | |
+| Shares: create | ✅ | ✅ | ✅ | |
+| Shares: bind/clear folder | ✅ | ✅ | ✅ (native) | web rejects server paths |
+| Shares: snapshot | ✅ | ✅ | ✅ (via publish) | |
+| Shares: add files | ✅ | ✅ | W (web cannot read server files; by design) | |
+| Shares: delete (local) | ✅ | ✅ | ✅ | |
+| Shares: publish deletions | ✅ | ✅ | ✅ | |
+| Shares: grants (add/revoke) | ✅ | ✅ | ✅ | |
+| Shares: visibility toggle | ✅ | ✅ | ✅ | |
+| Shares: discovery | ✅ | ✅ | ✅ | |
+| Shares: re-advertise | ✅ | ✅ | ✅ | |
+| Call signaling | ✅ | ✅ | ✅ | |
+| Call media (audio) | W (cpal, opt-in) | ✅ web+android | ✅ web | iOS/desktop W |
+| Network peers (bootstrap/relay) | ✅ | ✅ | ✅ | |
+| Public DHT choice + addresses | ✅ | ✅ | ✅ | |
+| Network size label | ✅ | ✅ | ✅ | |
+| Last connection lost label | ✅ | ✅ | ✅ | Rust-owned |
+| Net diagnostics | ✅ | ✅ | ✅ | |
+| Peer quality (ping RTT) | ✅ | ✅ | ✅ | |
+| Notification focus | ✅ | ✅ | ✅ | |
+| Log tab (copy/clear) | ✅ | ✅ | ✅ | |
+| Settings: nickname/theme/accent/sound/alerts | ✅ | ✅ | ✅ | |
+| Info tab (two-pane) | ✅ | n/a | n/a | TUI-only by design |
+| Shares tab (suffix) | ✅ | n/a | n/a | TUI-only by design |
