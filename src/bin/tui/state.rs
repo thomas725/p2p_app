@@ -1,12 +1,12 @@
 use super::call_audio::TuiAudioHandle;
 use super::{DynamicTabs, TextArea};
-use std::cmp::Ordering;
 use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 mod contacts;
 mod editing;
+mod groups;
 pub mod messages;
 mod prompts;
 mod shares;
@@ -673,57 +673,6 @@ impl AppState {
     /// refresh the list, keep the selection in range, drop the in-memory
     /// history (so re-joining starts from the backfill, not stale rows), and
     /// close the group's chat tab (adjusting the active tab if it was open).
-    pub fn apply_group_leave(&mut self, group_id: &str) {
-        self.reload_group_summaries();
-        self.group_selection = self
-            .group_selection
-            .min(self.group_summaries.len().saturating_sub(1));
-        self.group_messages.remove(group_id);
-        self.group_message_ids.remove(group_id);
-        self.group_message_db_ids.remove(group_id);
-        self.group_message_peer_ids.remove(group_id);
-        self.group_scroll_state.remove(group_id);
-        self.group_unread_count.remove(group_id);
-        self.reply_drafts.remove(&format!("group:{group_id}"));
-        self.message_selection.remove(&format!("group:{group_id}"));
-        if let Some(closed) = self.dynamic_tabs.remove_group_tab(group_id) {
-            let next_tab = match closed.cmp(&self.active_tab) {
-                // Leaving from the group's own chat tab: back to the list.
-                Ordering::Equal => p2p_app::tui_tabs::FIXED_TAB_COUNT.saturating_sub(1),
-                Ordering::Less => self.active_tab.saturating_sub(1),
-                Ordering::Greater => self.active_tab,
-            };
-            self.switch_to_tab(next_tab);
-        }
-    }
-
-    /// Refresh the group list from the database (used after create/join and on
-    /// incoming group messages so member counts stay current).
-    pub fn reload_group_summaries(&mut self) {
-        if let Ok(summaries) = p2p_app::groups::list_groups_with_member_counts() {
-            self.group_summaries = summaries;
-        }
-    }
-
-    /// Re-resolve this install's user identity for the Settings tab: our
-    /// `user_id` plus the devices bound into it. Called at startup right after
-    /// auto-provisioning and after any claim exchange that changes the local
-    /// user's device-set (accepting an intro binds a foreign device into our
-    /// user; a `DeviceBindingReceived` binds us into a foreign user).
-    pub fn refresh_my_user(&mut self) {
-        self.own_user_id = p2p_app::identity::my_user_id().ok().flatten();
-        self.own_user_devices = match p2p_app::identity::my_user_devices() {
-            Ok(devices) => devices
-                .into_iter()
-                .map(|(peer_id, bound_at)| (peer_id, p2p_app::format_peer_datetime(bound_at)))
-                .collect(),
-            Err(e) => {
-                p2p_app::p2plog_debug(format!("Failed to refresh own user identity: {e}"));
-                Vec::new()
-            }
-        };
-    }
-
     pub fn new(
         topic_str: String,
         own_nickname: String,
