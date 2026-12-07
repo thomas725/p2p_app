@@ -6,8 +6,8 @@
 //! `state.rs` (`is_modal_editor`/`has_prompt_or_call_overlay`).
 
 use super::{
-    AppState, DeleteMessagePrompt, EditMessagePrompt, FriendRequestPrompt, GroupLeavePrompt,
-    ReactionPrompt, TextArea,
+    AppState, ContactNicknamePrompt, DeleteMessagePrompt, EditMessagePrompt, FriendRequestPrompt,
+    GroupLeavePrompt, ReactionPrompt, TextArea,
 };
 use ratatui_textarea::CursorMove;
 
@@ -356,5 +356,114 @@ impl AppState {
             self.chat_input = TextArea::default();
         }
         was_adding
+    }
+
+    /// True while a modal prompt owns the shared input. See
+    /// [`p2p_app::InputMode::is_modal_editor`] for why Contacts search is not
+    /// included.
+    #[must_use]
+    pub const fn is_modal_editor(&self) -> bool {
+        self.input_mode.is_modal_editor()
+    }
+
+    /// True while a confirmation prompt or a live call covers the screen.
+    ///
+    /// These surfaces render above the ordinary popup and own both keyboard and
+    /// mouse. `AppState::popup` and modal editors are deliberately excluded:
+    /// a click still dismisses the visible popup, while an editor with no popup
+    /// swallows navigation without being a full-screen confirmation.
+    #[must_use]
+    pub fn has_prompt_or_call_overlay(&self) -> bool {
+        self.device_binding_prompt.is_some()
+            || self.friend_request_prompt.is_some()
+            || self.group_leave_prompt.is_some()
+            || self.delete_message_prompt.is_some()
+            || self.share_delete_prompt.is_some()
+            || self.share_symlink_override_prompt.is_some()
+            || self
+                .call_session
+                .as_ref()
+                .is_some_and(p2p_app::CallSession::is_active)
+    }
+
+    /// True while the shared text input is capturing a nickname edit (either
+    /// this install's own nickname, a per-peer announced nickname, or a peer's
+    /// local display name).
+    pub const fn is_editing_nickname(&self) -> bool {
+        matches!(
+            self.input_mode,
+            p2p_app::InputMode::EditingNickname | p2p_app::InputMode::EditingLocalNickname
+        )
+    }
+
+    /// True while the editor is setting the local display name of
+    /// [`Self::editing_nickname_peer`].
+    pub const fn is_editing_local_nickname(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::EditingLocalNickname)
+    }
+
+    /// True while the shared input captures a user contact's owner-side name.
+    #[must_use]
+    pub const fn is_editing_contact_nickname(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::EditingContactNickname)
+    }
+
+    /// Open the contact-nickname editor for one bound user contact. The target
+    /// is captured here so a selection change cannot retarget the write.
+    pub fn begin_contact_nickname_edit(&mut self, prompt: ContactNicknamePrompt) {
+        self.input_mode = p2p_app::InputMode::EditingContactNickname;
+        self.contact_nickname_prompt = Some(prompt);
+        self.chat_input = TextArea::default();
+    }
+
+    /// Close the contact-nickname editor without writing anything.
+    pub fn cancel_contact_nickname_edit(&mut self) {
+        if !self.is_editing_contact_nickname() {
+            return;
+        }
+        self.input_mode = p2p_app::InputMode::Chat;
+        self.contact_nickname_prompt = None;
+        self.chat_input = TextArea::default();
+    }
+
+    /// True while the shared text input is capturing a group name.
+    pub const fn is_creating_group(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::CreatingGroup)
+    }
+    #[must_use]
+    pub const fn is_dialing_peer(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::DialingPeer)
+    }
+
+    /// True while the shared input captures a device location-track filter.
+    #[must_use]
+    pub const fn is_exporting_location_track(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::ExportingLocationTrack)
+    }
+
+    /// Open the one-line `from;to` export prompt for a single DM device.
+    pub fn begin_export_location_track(&mut self, peer_id: String) {
+        self.input_mode = p2p_app::InputMode::ExportingLocationTrack;
+        self.location_export_peer_id = Some(peer_id);
+        self.chat_input = TextArea::default();
+    }
+
+    /// Close the export prompt without writing anything.
+    pub fn cancel_export_location_track(&mut self) {
+        if !self.is_exporting_location_track() {
+            return;
+        }
+        self.input_mode = p2p_app::InputMode::Chat;
+        self.location_export_peer_id = None;
+        self.chat_input = TextArea::default();
+    }
+
+    pub fn cancel_nickname_edit(&mut self) {
+        if !self.is_editing_nickname() {
+            return;
+        }
+        self.input_mode = p2p_app::InputMode::Chat;
+        self.editing_nickname_peer = None;
+        self.chat_input = TextArea::default();
     }
 }
