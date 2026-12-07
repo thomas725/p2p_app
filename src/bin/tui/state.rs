@@ -1099,25 +1099,24 @@ fn format_messages_from_db(
     let mut message_db_ids = VecDeque::new();
     for msg in db_messages.iter().rev() {
         let ts = p2p_app::format_peer_datetime(msg.created_at);
-        let sender = match (msg.sender_nickname.as_ref(), msg.peer_id.as_ref()) {
-            (Some(nick), _) => format!("[{nick}]"),
-            (None, Some(pid)) => {
-                let display = p2p_app::peer_display_name(pid, local_nicknames, received_nicknames);
-                format!("[{display}]")
-            }
-            (None, None) => format!("[{own_nickname}]"),
-        };
-        let body = p2p_app::files::render_stored_body(&msg.content, msg.attachment_json.as_deref());
-        let body = p2p_app::fmt::with_edited_marker_if(msg.edited_at.is_some(), &body);
+        let sender = p2p_app::transcript::sender_tag(
+            msg.sender_nickname.as_deref(),
+            msg.peer_id.as_deref(),
+            local_nicknames,
+            received_nicknames,
+            own_nickname,
+        );
+        let body = p2p_app::files::render_stored_display_body(
+            &msg.content,
+            msg.attachment_json.as_deref(),
+            msg.edited_at.is_some(),
+        );
         let reply = msg
             .reply_to_json
             .as_deref()
             .and_then(p2p_app::reply::decode);
         messages.push_back(p2p_app::DisplayMessage {
-            text: p2p_app::reply::with_quoted_header(
-                format!("{ts} {sender} {body}"),
-                reply.as_ref(),
-            ),
+            text: p2p_app::transcript::render(&ts, None, &sender, &body, reply.as_ref()),
             sender_peer_id: msg.peer_id.clone(),
         });
         message_ids.push_back(msg.msg_id.clone());

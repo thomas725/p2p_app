@@ -99,6 +99,7 @@ mod shares_json;
 pub mod sort;
 pub mod swarm_handler;
 pub mod theme;
+pub mod transcript;
 pub mod tui_tabs;
 pub mod types;
 #[cfg(feature = "web")]

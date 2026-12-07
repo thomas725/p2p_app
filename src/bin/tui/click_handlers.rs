@@ -70,12 +70,18 @@ fn format_dm_messages_from_db(
     let mut message_db_ids = VecDeque::new();
     for msg in db_messages {
         let ts = p2p_app::format_peer_datetime(msg.created_at);
-        let sender_display = msg.peer_id.as_ref().map_or_else(
-            || self_nick_for_peer.to_string(),
-            |p| p2p_app::peer_display_name(p, local_nicknames, received_nicknames),
+        let sender = p2p_app::transcript::sender_tag(
+            msg.sender_nickname.as_deref(),
+            msg.peer_id.as_deref(),
+            local_nicknames,
+            received_nicknames,
+            self_nick_for_peer,
         );
-        let body = p2p_app::files::render_stored_body(&msg.content, msg.attachment_json.as_deref());
-        let body = p2p_app::fmt::with_edited_marker_if(msg.edited_at.is_some(), &body);
+        let body = p2p_app::files::render_stored_display_body(
+            &msg.content,
+            msg.attachment_json.as_deref(),
+            msg.edited_at.is_some(),
+        );
         // The live path marks a sealed DM at the body; the persisted flag must
         // make a reload (or a restart) render the same line.
         let body = p2p_app::e2e::mark_encrypted(body, msg.encrypted != 0);
@@ -83,8 +89,11 @@ fn format_dm_messages_from_db(
             .reply_to_json
             .as_deref()
             .and_then(p2p_app::reply::decode);
-        messages.push_back(p2p_app::reply::with_quoted_header(
-            format!("{ts} [{sender_display}] {body}"),
+        messages.push_back(p2p_app::transcript::render(
+            &ts,
+            None,
+            &sender,
+            &body,
             reply.as_ref(),
         ));
         message_ids.push_back(msg.msg_id.clone());
@@ -211,28 +220,27 @@ fn format_group_messages_from_db(
     let mut message_db_ids = VecDeque::new();
     for msg in db_messages.iter().rev() {
         let ts = p2p_app::format_peer_datetime(msg.created_at);
-        let sender = msg.sender_nickname.as_ref().map_or_else(
-            || {
-                msg.peer_id.as_ref().map_or_else(
-                    || format!("[{own_nickname}]"),
-                    |pid| {
-                        format!(
-                            "[{}]",
-                            p2p_app::peer_display_name(pid, local_nicknames, received_nicknames)
-                        )
-                    },
-                )
-            },
-            |nick| format!("[{nick}]"),
+        let sender = p2p_app::transcript::sender_tag(
+            msg.sender_nickname.as_deref(),
+            msg.peer_id.as_deref(),
+            local_nicknames,
+            received_nicknames,
+            own_nickname,
         );
-        let body = p2p_app::files::render_stored_body(&msg.content, msg.attachment_json.as_deref());
-        let body = p2p_app::fmt::with_edited_marker_if(msg.edited_at.is_some(), &body);
+        let body = p2p_app::files::render_stored_display_body(
+            &msg.content,
+            msg.attachment_json.as_deref(),
+            msg.edited_at.is_some(),
+        );
         let reply = msg
             .reply_to_json
             .as_deref()
             .and_then(p2p_app::reply::decode);
-        messages.push_back(p2p_app::reply::with_quoted_header(
-            format!("{ts} {sender} {body}"),
+        messages.push_back(p2p_app::transcript::render(
+            &ts,
+            None,
+            &sender,
+            &body,
             reply.as_ref(),
         ));
         message_ids.push_back(msg.msg_id.clone());

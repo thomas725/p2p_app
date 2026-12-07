@@ -50,15 +50,14 @@ pub(super) fn apply_broadcast_to_state(
     reply_to: Option<&p2p_app::ReplyRef>,
 ) -> String {
     let ts = p2p_app::format_now();
-    let sender_display =
-        p2p_app::peer_display_name(peer_id, &state.local_nicknames, &state.received_nicknames);
-    let msg = p2p_app::reply::with_quoted_header(
-        format!(
-            "{ts} {} [{sender_display}] {content}",
-            latency.unwrap_or_default(),
-        ),
-        reply_to,
+    let sender = p2p_app::transcript::sender_tag(
+        None,
+        Some(peer_id),
+        &state.local_nicknames,
+        &state.received_nicknames,
+        &state.own_nickname,
     );
+    let msg = p2p_app::transcript::render(&ts, latency, &sender, content, reply_to);
     state.messages.push_back(DisplayMessage {
         text: msg.clone(),
         sender_peer_id: Some(peer_id.to_string()),
@@ -86,15 +85,14 @@ pub(super) fn apply_dm_to_state(
     reply_to: Option<&p2p_app::ReplyRef>,
 ) -> String {
     let ts = p2p_app::format_now();
-    let sender_display =
-        p2p_app::peer_display_name(peer_id, &state.local_nicknames, &state.received_nicknames);
-    let msg = p2p_app::reply::with_quoted_header(
-        format!(
-            "{ts} {} [{sender_display}] {content}",
-            latency.unwrap_or_default(),
-        ),
-        reply_to,
+    let sender = p2p_app::transcript::sender_tag(
+        None,
+        Some(peer_id),
+        &state.local_nicknames,
+        &state.received_nicknames,
+        &state.own_nickname,
     );
+    let msg = p2p_app::transcript::render(&ts, latency, &sender, content, reply_to);
     state
         .dm_message_ids
         .entry(peer_id.to_string())
@@ -186,10 +184,14 @@ pub(super) fn apply_group_message_to_state(
         return;
     }
     let ts = p2p_app::format_now();
-    let sender_display =
-        p2p_app::peer_display_name(peer_id, &state.local_nicknames, &state.received_nicknames);
-    let msg =
-        p2p_app::reply::with_quoted_header(format!("{ts} [{sender_display}] {content}"), reply_to);
+    let sender = p2p_app::transcript::sender_tag(
+        None,
+        Some(peer_id),
+        &state.local_nicknames,
+        &state.received_nicknames,
+        &state.own_nickname,
+    );
+    let msg = p2p_app::transcript::render(&ts, None, &sender, content, reply_to);
     let group_msgs = state
         .group_messages
         .entry(group_id.to_string())

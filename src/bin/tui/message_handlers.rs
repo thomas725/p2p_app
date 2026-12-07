@@ -27,7 +27,13 @@ fn push_outgoing_broadcast_to_state(
     reply_to: Option<&p2p_app::ReplyRef>,
 ) -> usize {
     let body = render_outgoing_body(content, attachment);
-    let msg = p2p_app::reply::with_quoted_header(format!("{ts} [{own_nickname}] {body}"), reply_to);
+    let msg = p2p_app::transcript::render(
+        ts,
+        None,
+        &p2p_app::transcript::own_tag(own_nickname),
+        &body,
+        reply_to,
+    );
     state.messages.push_back(DisplayMessage {
         text: msg,
         sender_peer_id: None,
@@ -84,8 +90,13 @@ fn push_outgoing_dm_to_state(state: &mut AppState, dm: OutgoingDm<'_>) -> usize 
         encrypted,
     } = dm;
     let body = p2p_app::e2e::mark_encrypted(render_outgoing_body(content, attachment), encrypted);
-    let msg =
-        p2p_app::reply::with_quoted_header(format!("{ts} [{self_nickname}] {body}"), reply_to);
+    let msg = p2p_app::transcript::render(
+        ts,
+        None,
+        &p2p_app::transcript::own_tag(self_nickname),
+        &body,
+        reply_to,
+    );
     let dm_msgs = state.dm_messages.entry(peer_id.to_string()).or_default();
     dm_msgs.push_back(msg);
     state
@@ -146,7 +157,13 @@ fn push_outgoing_group_message_to_state(state: &mut AppState, group: OutgoingGro
         reply_to,
     } = group;
     let body = render_outgoing_body(content, attachment);
-    let msg = p2p_app::reply::with_quoted_header(format!("{ts} [{own_nickname}] {body}"), reply_to);
+    let msg = p2p_app::transcript::render(
+        ts,
+        None,
+        &p2p_app::transcript::own_tag(own_nickname),
+        &body,
+        reply_to,
+    );
     let msgs = state
         .group_messages
         .entry(group_id.to_string())
