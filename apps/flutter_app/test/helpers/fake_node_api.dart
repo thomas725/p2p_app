@@ -113,6 +113,20 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> getDbEncryptionMode() async {
+    _record('getDbEncryptionMode');
+    return 'identityDerived';
+  }
+
+  @override
+  Future<void> setDbEncryptionMode({
+    required String mode,
+    String? passphrase,
+  }) async {
+    _record('setDbEncryptionMode', (mode: mode, passphrase: passphrase));
+  }
+
+  @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,

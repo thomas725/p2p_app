@@ -567,6 +567,15 @@ abstract class NodeApi {
 
   Future<String> formatTimeHhmm({required String dt});
 
+  /// Web-only: read the persisted DB encryption mode.
+  Future<String> getDbEncryptionMode();
+
+  /// Web-only: persist a new DB encryption mode (applies on restart).
+  Future<void> setDbEncryptionMode({
+    required String mode,
+    String? passphrase,
+  });
+
   /// Synchronous variant of [formatTimeHhmm] for hot render paths. The
   /// in-process transport always answers (its Rust call is sync); the remote
   /// transport returns its memoized Rust answer, or `null` on a cold miss —

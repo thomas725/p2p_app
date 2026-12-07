@@ -709,6 +709,17 @@ class FrbNodeApi implements NodeApi {
       mobile.formatTimeHhmm(dt: dt);
 
   @override
+  Future<String> getDbEncryptionMode() =>
+      throw UnsupportedError('getDbEncryptionMode is web-only');
+
+  @override
+  Future<void> setDbEncryptionMode({
+    required String mode,
+    String? passphrase,
+  }) =>
+      throw UnsupportedError('setDbEncryptionMode is web-only');
+
+  @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,

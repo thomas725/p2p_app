@@ -1442,6 +1442,21 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> getDbEncryptionMode() async =>
+      await _call('getDbEncryptionMode', {}) as String;
+
+  @override
+  Future<void> setDbEncryptionMode({
+    required String mode,
+    String? passphrase,
+  }) async {
+    await _call('setDbEncryptionMode', {
+      'mode': mode,
+      'passphrase': ?passphrase,
+    });
+  }
+
+  @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,

@@ -169,6 +169,8 @@ class _SettingsState extends State<Settings> {
   String _publicDhtChoice = 'unset';
   bool _publicDhtAnyAddress = true;
   List<String> _publicDhtAddresses = const [];
+  String _encryptionMode = 'identityDerived';
+  bool _encryptionBusy = false;
   late final TextEditingController _publicDhtAddressController;
   late final TextEditingController _peerLookupController;
   AppTheme _theme = themeNotifier.value;
@@ -194,6 +196,7 @@ class _SettingsState extends State<Settings> {
     _refreshNetworkPeers();
     _refreshLanOnly();
     _refreshPublicDht();
+    _refreshEncryptionMode();
     _refreshNotifications();
   }
 
@@ -260,6 +263,42 @@ class _SettingsState extends State<Settings> {
 
   /// Load the persisted public-DHT choice and address allow-list. Best-effort:
   /// a transport error keeps the safe "unset"/"any available" defaults.
+  Future<void> _refreshEncryptionMode() async {
+    if (!nodeApi.isRemoteTransport) return;
+    try {
+      final mode = await nodeApi.getDbEncryptionMode();
+      if (mounted) setState(() => _encryptionMode = mode);
+    } catch (_) {
+      // best-effort; keep default
+    }
+  }
+
+  Future<void> _setEncryptionMode(String mode) async {
+    if (!nodeApi.isRemoteTransport) return;
+    setState(() => _encryptionBusy = true);
+    try {
+      await nodeApi.setDbEncryptionMode(mode: mode, passphrase: null);
+      if (mounted) {
+        setState(() => _encryptionMode = mode);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Encryption mode saved. Restart the server to apply.',
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to set encryption mode: $e')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _encryptionBusy = false);
+    }
+  }
+
   Future<void> _refreshPublicDht() async {
     try {
       final choice = await nodeApi.getPublicDhtChoice();
@@ -544,6 +583,10 @@ class _SettingsState extends State<Settings> {
         ..._discoverySection(context),
         ..._appearanceSection(context),
         ..._networkPeersSection(context),
+        if (nodeApi.isRemoteTransport) ...[
+          const SizedBox(height: 8),
+          _encryptionModeCard(context),
+        ],
         ..._serviceSection(context),
         ..._statusSection(context),
         ..._footerSection(context),
@@ -979,6 +1022,57 @@ class _SettingsState extends State<Settings> {
         ),
       ),
     ];
+  }
+
+  Widget _encryptionModeCard(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Database encryption (web server)',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<String>(
+              key: const Key('db-encryption-mode'),
+              initialValue: _encryptionMode,
+              decoration: const InputDecoration(labelText: 'Mode'),
+              items: const [
+                DropdownMenuItem(
+                  value: 'identityDerived',
+                  child: Text('Identity-derived (default)'),
+                ),
+                DropdownMenuItem(
+                  value: 'passphrase',
+                  child: Text('Passphrase'),
+                ),
+                DropdownMenuItem(
+                  value: 'osKeychain',
+                  child: Text('OS keychain'),
+                ),
+                DropdownMenuItem(
+                  value: 'plainText',
+                  child: Text('Plain text (debugging)'),
+                ),
+              ],
+              onChanged: _encryptionBusy
+                  ? null
+                  : (v) {
+                      if (v != null) _setEncryptionMode(v);
+                    },
+            ),
+            if (_encryptionBusy)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: LinearProgressIndicator(),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 
   List<Widget> _networkPeersSection(BuildContext context) {
