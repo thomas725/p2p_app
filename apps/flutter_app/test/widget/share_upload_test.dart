@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show MobileAttachment;
-import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareManifest;
+import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/share_detail.dart';
 import '../helpers/fake_node_api.dart';
@@ -110,4 +110,53 @@ void main() {
 
     expect(find.byKey(const Key('share-upload-file')), findsNothing);
   });
+
+  testWidgets('rename entry builds a revised manifest and publishes it', (tester) async {
+  tester.view.physicalSize = const Size(1000, 4000);
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+
+  final manifest = ShareManifest(
+    shareId: 'share-a',
+    name: 'Docs',
+    revision: BigInt.from(1),
+    entries: [
+      ShareEntry(
+        path: 'docs/a.md',
+        fileId: 'abcdef0123456789',
+        size: BigInt.from(12),
+        mime: 'text/plain',
+        sizeLabel: '12 B',
+      ),
+    ],
+  );
+
+  final published = <String>[];
+  await tester.pumpWidget(
+    MaterialApp(
+      home: ShareDetailScreen(
+        share: _share(),
+        loadManifest: (_) async => manifest,
+        loadGrants: (_) async => const [],
+        peerIds: const ['peer-a'],
+        onPublish: (peerId, baseRevision, revised) async {
+          published.add(revised.entries.first.path);
+        },
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+
+  // Tap the rename icon on the entry.
+  await tester.tap(find.byKey(const Key('share-rename-docs/a.md')));
+  await tester.pumpAndSettle();
+
+  // Enter a new path and confirm.
+  await tester.enterText(find.byKey(const Key('share-rename-input')), 'docs/renamed.md');
+  await tester.tap(find.byKey(const Key('share-rename-confirm')));
+  await tester.pumpAndSettle();
+
+  expect(published, ['docs/renamed.md']);
+});
 }

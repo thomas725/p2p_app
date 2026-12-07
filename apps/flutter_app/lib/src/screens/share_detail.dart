@@ -447,22 +447,24 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
           title: const Text('Rename file'),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                key: const Key('share-rename-input'),
-                controller: controller,
-                decoration: const InputDecoration(labelText: 'New path'),
-              ),
-              const SizedBox(height: 12),
-              connectedPeerDropdown(
-                fieldKey: const Key('share-rename-peer'),
-                value: preferredPeer,
-                peerIds: widget.peerIds,
-                onChanged: (v) => setState(() => preferredPeer = v),
-              ),
-            ],
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  key: const Key('share-rename-input'),
+                  controller: controller,
+                  decoration: const InputDecoration(labelText: 'New path'),
+                ),
+                const SizedBox(height: 12),
+                connectedPeerDropdown(
+                  fieldKey: const Key('share-rename-peer'),
+                  value: preferredPeer,
+                  peerIds: widget.peerIds,
+                  onChanged: (v) => setState(() => preferredPeer = v),
+                ),
+              ],
+            ),
           ),
           actions: [
             TextButton(
@@ -479,8 +481,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       ),
     );
     final newPath = controller.text.trim();
-    controller.dispose();
-    if (confirmed != true || newPath.isEmpty || newPath == entry.path) return;
+    if (confirmed != true || newPath.isEmpty || newPath == entry.path) {
+      return;
+    }
     final peer = effectiveSharePeer(widget.peerIds, preferredPeer);
     if (peer == null) {
       setState(() => _folderError = 'No connected peer to publish to.');
