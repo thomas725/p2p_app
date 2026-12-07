@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    50,086 |
-| Total Rust Chars      | 1,915,300 |
-| Avg Lines/Rust File   |       439 |
-| Avg Chars/Rust File   |    16,800 |
+| Total Rust Lines      |    50,198 |
+| Total Rust Chars      | 1,919,964 |
+| Avg Lines/Rust File   |       440 |
+| Avg Chars/Rust File   |    16,841 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,764 |
 | Total Dart Chars      |   985,789 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 81,916 lines, 2,940,845 characters
+**Grand Total:** 187 files, 82,028 lines, 2,945,509 characters
 
 ## Rust Source Files
 
@@ -34,8 +34,8 @@
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
 | src                     | connected.rs           |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
-| src                     | db.rs                  |     5 | 28504 |   713 |        - |       - | Database connection & identity mgmt                |
-| src                     | db_encryption.rs       |     4 | 15015 |   456 |        - |       - | Source file                                        |
+| src                     | db.rs                  |     5 | 28572 |   716 |        - |       - | Database connection & identity mgmt                |
+| src                     | db_encryption.rs       |     4 | 19564 |   562 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
@@ -137,11 +137,11 @@
 | src/tui_render          | settings.rs            |     5 | 21345 |   610 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3137 |    85 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 34707 |   923 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 34754 |   926 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15009 |   572 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 50,086 lines, 1,915,300 characters
+**Total:** 114 files, 50,198 lines, 1,919,964 characters
 
 ## Rust Test Files
 

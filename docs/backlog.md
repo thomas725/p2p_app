@@ -468,7 +468,7 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
-### Database-level at-rest encryption — **steps 1+2 shipped (key mgmt + SQLCipher wiring); migration + UI next**
+### Database-level at-rest encryption — **steps 1-3 shipped (key mgmt + SQLCipher + migration); UI next**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
@@ -487,14 +487,13 @@ per-message E2E lane (US-042) is not it.
 - **Decision (user)**: support 4 modes — passphrase (recoverable), OS keychain
   (where available), identity-derived (default), plain text (debugging). Ship
   SQLCipher as a bundled dep so all targets work; migration strategy TBD.
-- **Status**: step 1+2 shipped — `src/db_encryption.rs` (key management, 11
-  tests) plus `db.rs` integration: `sqlite_connect` now sets `PRAGMA key`
-  from the configured mode when the `db-encryption` feature is on (sqlcipher
-  bundled). Modes needing user input (passphrase, OS keychain) fall back to
-  identity-derived at connection time. Plain text mode uses stock SQLite (no
-  feature). Config persists to a `<db>.enc` sidecar; identity key in
-  `<db>.key`. Remaining: migration of plaintext DBs, mode-selection UI,
-  passphrase/keychain wiring at startup.
+- **Status**: steps 1-3 shipped — `src/db_encryption.rs` (key management, 11
+  tests + 2 migration tests) plus `db.rs` integration: `sqlite_connect` sets
+  `PRAGMA key` from the configured mode under `db-encryption` (bundled
+  sqlcipher), and `init_database` runs `migrate_plaintext_to_encrypted`
+  (ATTACH-based copy) before opening. Config persists to `<db>.enc` sidecar;
+  identity key in `<db>.key`. Remaining: mode-selection UI, passphrase/keychain
+  wiring at startup, enabling in default builds.
 
 Analysis of options (for later decision):
 

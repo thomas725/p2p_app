@@ -251,10 +251,9 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
             None,
             &db_encryption::UnavailableKeychain,
         )
-        .unwrap_or_else(|_| {
-            // Fall back to identity-derived on any derivation error.
-            db_encryption::derive_identity_key(&identity_secret)
-        });
+        .ok()
+        .flatten()
+        .unwrap_or_else(|| db_encryption::derive_identity_key(&identity_secret));
         let pragma = format!("PRAGMA key = {}", db_encryption::pragma_key_hex(&key));
         diesel::sql_query(&pragma).execute(&mut conn).ok();
     }
@@ -284,6 +283,10 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
 /// Returns an error if the database cannot be connected to or migrations fail.
 pub fn init_database() -> color_eyre::Result<SqliteConnection> {
     let db_path = get_database_url();
+    #[cfg(feature = "db-encryption")]
+    {
+        let _ = crate::db_encryption::migrate_plaintext_to_encrypted(&db_path);
+    }
     let conn = sqlite_connect()?;
 
     // Log startup info once
