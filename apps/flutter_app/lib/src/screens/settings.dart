@@ -1273,34 +1273,36 @@ class _SettingsState extends State<Settings> {
             ..._labeledAddresses('Listen addresses', net.listenAddrs),
             const SizedBox(height: 8),
             Text('Interfaces', style: Theme.of(context).textTheme.labelSmall),
-            if (net.interfaces.isEmpty)
-              _emptyDash()
-            else
-              for (final iface in net.interfaces)
-                Padding(
-                  key: Key('network-interface-${iface.name}'),
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${iface.name} — ${iface.mac ?? 'no MAC'}'
-                        '${iface.internal ? ' (loopback)' : ''}',
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      if (iface.ipv4.isNotEmpty)
-                        Text('IPv4: ${iface.ipv4.join(', ')}'),
-                      if (iface.ipv6.isNotEmpty)
-                        Text('IPv6: ${iface.ipv6.join(', ')}'),
-                    ],
-                  ),
-                ),
+            ..._interfaceRows(net),
           ],
         ),
       ),
     );
+  }
+
+  List<Widget> _interfaceRows(NetworkDetails net) {
+    if (net.interfaces.isEmpty) return [_emptyDash()];
+    return [
+      for (final iface in net.interfaces)
+        Padding(
+          key: Key('network-interface-${iface.name}'),
+          padding: const EdgeInsets.only(top: 6),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${iface.name} — ${iface.mac ?? 'no MAC'}'
+                '${iface.internal ? ' (loopback)' : ''}',
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              if (iface.ipv4.isNotEmpty) Text('IPv4: ${iface.ipv4.join(', ')}'),
+              if (iface.ipv6.isNotEmpty) Text('IPv6: ${iface.ipv6.join(', ')}'),
+            ],
+          ),
+        ),
+    ];
   }
 
   Widget _statusRow(IconData icon, String label, String value, {Key? key}) {
