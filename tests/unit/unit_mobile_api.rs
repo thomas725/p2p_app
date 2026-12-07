@@ -59,6 +59,11 @@ fn name_origin_prefers_local_then_received_then_generated() {
         generated.detail,
         "No nickname was known, so a petname was assigned locally."
     );
+
+    // Presence follows Option::is_some() (FRB/web callers send null for
+    // absent), so an explicit empty string is still treated as present.
+    let empty_local = name_origin(Some(String::new()), None);
+    assert_eq!(empty_local.label, "Local nickname");
 }
 
 #[test]
