@@ -84,14 +84,16 @@ Files over 1000 lines must have a stated split plan or be waived. Track in
 
 ## Stop condition
 
-The sweep stops when all phases are green (definition of done) **or** every
-remaining item is `waived` with a documented reason. At that point, report
-"all items triaged" with the final gate output and stop. Do not continue
-inventing improvements.
+The sweep continues iterating until the backlog is empty (all items `done`) or
+every remaining item is `blocked` with a documented reason that requires a
+human decision or an external dependency. At that point, report "backlog
+exhausted" with the final gate output and the list of blockers, and stop.
 
 Each iteration must implement at least one feature from the backlog. If no
 feature can be implemented this iteration (all remaining are blocked/waived),
-report the blockers and stop — do not substitute refactors for features.
+report the blockers and stop — do not substitute refactors for features. A
+blocked item needs a documented reason (user decision, platform limitation,
+external dependency) before it counts as exhausted.
 
 ## Item ID scheme
 
