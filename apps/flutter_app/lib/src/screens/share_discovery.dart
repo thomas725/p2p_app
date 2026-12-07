@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareOffer;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show effectiveSharePeer;
+    show connectedPeerDropdown, effectiveSharePeer;
 
 /// One advertised share together with the connection peer that sent it. Peer
 /// identity matters: the same share id from two peers is two separate offers,
@@ -126,17 +126,10 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
             if (widget.peerIds.isEmpty)
               const Text('No connected peers. Discovery needs a peer.')
             else ...[
-              DropdownButtonFormField<String>(
-                key: const Key('share-discovery-peer'),
-                initialValue: peerId,
-                decoration: const InputDecoration(
-                  labelText: 'Connected peer',
-                  hintText: 'peer-…',
-                ),
-                items: [
-                  for (final id in widget.peerIds)
-                    DropdownMenuItem(value: id, child: Text(id)),
-                ],
+              connectedPeerDropdown(
+                fieldKey: const Key('share-discovery-peer'),
+                value: peerId,
+                peerIds: widget.peerIds,
                 onChanged: _busy ? null : _selectPeer,
               ),
               const SizedBox(height: 8),

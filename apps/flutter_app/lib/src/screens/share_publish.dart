@@ -4,7 +4,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show effectiveSharePeer;
+    show connectedPeerDropdown, effectiveSharePeer;
 
 /// Publish a revision back to the peer that owns a share.
 ///
@@ -241,18 +241,12 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   }
 
   Widget _peerDropdown(String? peerId) {
-    return DropdownButtonFormField<String>(
-      key: const Key('share-publish-peer'),
-      initialValue: peerId,
-      decoration: const InputDecoration(
-        labelText: 'Owner peer',
-        hintText: 'peer-…',
-      ),
-      items: [
-        for (final id in widget.peerIds)
-          DropdownMenuItem(value: id, child: Text(id)),
-      ],
+    return connectedPeerDropdown(
+      fieldKey: const Key('share-publish-peer'),
+      value: peerId,
+      peerIds: widget.peerIds,
       onChanged: _busy ? null : _selectPeer,
+      label: 'Owner peer',
     );
   }
 

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show effectiveSharePeer;
+    show connectedPeerDropdown, effectiveSharePeer;
 
 /// Network actions for one share: ask a connected peer for the latest manifest
 /// and re-advertise our copy of the offer to that peer.
@@ -119,17 +119,10 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
             if (widget.peerIds.isEmpty)
               const Text('No connected peers. Network actions need a peer.')
             else ...[
-              DropdownButtonFormField<String>(
-                key: const Key('share-network-peer'),
-                initialValue: peerId,
-                decoration: const InputDecoration(
-                  labelText: 'Connected peer',
-                  hintText: 'peer-…',
-                ),
-                items: [
-                  for (final id in widget.peerIds)
-                    DropdownMenuItem(value: id, child: Text(id)),
-                ],
+              connectedPeerDropdown(
+                fieldKey: const Key('share-network-peer'),
+                value: peerId,
+                peerIds: widget.peerIds,
                 onChanged: _busy ? null : _selectPeer,
               ),
               const SizedBox(height: 8),

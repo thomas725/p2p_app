@@ -1,9 +1,11 @@
-// Pure helpers for choosing the peer a share action targets.
+// Helpers for choosing the peer a share action targets.
 //
 // Share actions (manifest refresh, re-advertise, publish, discovery) are only
 // valid against a *connected* peer. Home owns the live connection set; Rust
 // sorts it canonically. These helpers keep every picker on that same rule so a
 // peer that disconnects while a route is open can never leave a stale target.
+
+import 'package:flutter/material.dart';
 
 /// The connected peers offered by share network/publish/discovery pickers,
 /// deduplicated and sorted by peer ID (mirrors the TUI's
@@ -21,4 +23,23 @@ String? effectiveSharePeer(List<String> peerIds, String? preferred) {
   if (peerIds.isEmpty) return null;
   if (preferred != null && peerIds.contains(preferred)) return preferred;
   return peerIds.first;
+}
+
+/// Shared connected-peer dropdown used by share network/publish/discovery.
+Widget connectedPeerDropdown({
+  required Key fieldKey,
+  required String? value,
+  required List<String> peerIds,
+  required ValueChanged<String?>? onChanged,
+  String label = 'Connected peer',
+}) {
+  return DropdownButtonFormField<String>(
+    key: fieldKey,
+    initialValue: value,
+    decoration: InputDecoration(labelText: label, hintText: 'peer-…'),
+    items: [
+      for (final id in peerIds) DropdownMenuItem(value: id, child: Text(id)),
+    ],
+    onChanged: onChanged,
+  );
 }
