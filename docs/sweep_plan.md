@@ -177,7 +177,7 @@ Legend: ✅ shipped+tested, ❌ missing, W waived(reason).
 | Shares: discovery | ✅ | ✅ | ✅ | |
 | Shares: re-advertise | ✅ | ✅ | ✅ | |
 | Call signaling | ✅ | ✅ | ✅ | |
-| Call media (audio) | ✅ (cpal, opt-in) | ✅ web+android | ✅ web | iOS/desktop ❌ (platform adapter gap) |
+| Call media (audio) | ✅ (cpal, opt-in) | ✅ web+android | ✅ web | iOS/desktop W (platform audio adapters) |
 | Network peers (bootstrap/relay) | ✅ | ✅ | ✅ | |
 | Public DHT choice + addresses | ✅ | ✅ | ✅ | |
 | Network size label | ✅ | ✅ | ✅ | |
