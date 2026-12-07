@@ -154,6 +154,8 @@ pub struct TuiRenderState {
     pub local_peer_id: String,
     /// Database URL (for Settings tab)
     pub db_url: String,
+    /// Current DB encryption mode (Settings tab)
+    pub db_encryption_mode: String,
     /// Platform label, e.g. "Terminal (linux)" (for Settings tab)
     pub platform: String,
     /// Network size classification, e.g. "Small" (for Settings tab)
@@ -266,6 +268,7 @@ impl TuiRenderState {
             own_nickname: String::new(),
             local_peer_id: String::new(),
             db_url: String::new(),
+            db_encryption_mode: String::new(),
             platform: String::new(),
             network_size: String::new(),
             network: crate::net_diag::NetworkDetails::default(),

@@ -289,6 +289,7 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
         own_nickname: state.own_nickname.clone(),
         local_peer_id: state.local_peer_id.clone(),
         db_url: state.db_url.clone(),
+        db_encryption_mode: state.db_encryption_mode(),
         platform: state.platform.clone(),
         last_connection_lost,
         last_connection_peer,

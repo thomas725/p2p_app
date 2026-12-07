@@ -492,8 +492,9 @@ per-message E2E lane (US-042) is not it.
   `PRAGMA key` from the configured mode under `db-encryption` (bundled
   sqlcipher), and `init_database` runs `migrate_plaintext_to_encrypted`
   (ATTACH-based copy) before opening. Config persists to `<db>.enc` sidecar;
-  identity key in `<db>.key`. Remaining: mode-selection UI, passphrase/keychain
-  wiring at startup, enabling in default builds.
+  identity key in `<db>.key`. The feature stays opt-in (bundled sqlcipher
+  bloats the build; enabling by default filled the disk). Remaining:
+  mode-selection UI, passphrase/keychain wiring at startup.
 
 Analysis of options (for later decision):
 

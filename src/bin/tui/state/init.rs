@@ -89,6 +89,31 @@ impl AppState {
         }
     }
 
+    /// Current database encryption mode (read from the sidecar config).
+    #[must_use]
+    pub fn db_encryption_mode(&self) -> String {
+        format!(
+            "{:?}",
+            p2p_app::db_encryption::load_config(&self.db_url).mode
+        )
+    }
+
+    /// Toggle between identity-derived and plain-text encryption modes,
+    /// persisting the choice. Takes effect on next restart.
+    pub fn toggle_db_encryption_mode(&self) {
+        use p2p_app::db_encryption::{DbEncryptionConfig, DbEncryptionMode, save_config};
+        let current = p2p_app::db_encryption::load_config(&self.db_url).mode;
+        let next = match current {
+            DbEncryptionMode::PlainText => DbEncryptionMode::IdentityDerived,
+            _ => DbEncryptionMode::PlainText,
+        };
+        let config = DbEncryptionConfig {
+            mode: next,
+            salt: Vec::new(),
+        };
+        let _ = save_config(&self.db_url, &config);
+    }
+
     /// Refresh the muted-peer set from the `blocked_peers` table (US-054).
     pub fn reload_blocked_peers(&mut self) {
         self.blocked_peers = p2p_app::blocklist::list_blocked_peers()

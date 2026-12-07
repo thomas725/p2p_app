@@ -465,6 +465,10 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
 
     info.push(SettingsLine::section("Status"));
     info.push(SettingsLine::plain(format!("Database: {}", state.db_url)));
+    info.push(SettingsLine::plain(format!(
+        "DB encryption: {} (E to toggle plain/identity)",
+        state.db_encryption_mode.clone()
+    )));
     info.push(SettingsLine::plain(format!("Platform: {}", state.platform)));
     info.push(SettingsLine::plain("Node: Running"));
     info.push(SettingsLine::plain(format!(

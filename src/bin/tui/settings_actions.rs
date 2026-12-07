@@ -23,6 +23,10 @@ pub(super) fn handle_settings_shortcut(c: char, s: &mut super::state::AppState) 
         'c' => cycle_theme_accent(s),
         's' => toggle_notification_sound(s),
         'o' => toggle_notification_desktop(s),
+        'E' => {
+            s.toggle_db_encryption_mode();
+            p2plog_debug("Toggled DB encryption mode".to_string());
+        }
         'd' if !s.is_dialing_peer() => {
             s.begin_dial_peer();
             p2plog_debug("Started peer dial".to_string());

@@ -535,10 +535,24 @@ pub fn migrate_plaintext_to_encrypted(db_path: &str) -> Result<(), DbEncryptionE
     // by reading the file's table list from sqlite_master through a raw query.
     // Simpler: hardcode the copy for the tables we know exist.
     for table in [
-        "messages", "groups", "group_messages", "peers", "identities", "contacts",
-        "broadcast_recipients", "message_receipts", "peer_sessions", "network_peers",
-        "dm_outbox", "files", "files_recipients", "shares", "share_entries",
-        "share_grants", "settings", "blocked_peers",
+        "messages",
+        "groups",
+        "group_messages",
+        "peers",
+        "identities",
+        "contacts",
+        "broadcast_recipients",
+        "message_receipts",
+        "peer_sessions",
+        "network_peers",
+        "dm_outbox",
+        "files",
+        "files_recipients",
+        "shares",
+        "share_entries",
+        "share_grants",
+        "settings",
+        "blocked_peers",
     ] {
         let stmt = format!("INSERT INTO main.{table} SELECT * FROM src.{table}");
         let _ = sql_query(&stmt).execute(&mut conn);
