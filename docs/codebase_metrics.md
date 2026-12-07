@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       104 |
-| Total Rust Lines      |    49,351 |
-| Total Rust Chars      | 1,890,328 |
-| Avg Lines/Rust File   |       474 |
-| Avg Chars/Rust File   |    18,176 |
+| Total Rust Files      |       105 |
+| Total Rust Lines      |    49,373 |
+| Total Rust Chars      | 1,891,338 |
+| Avg Lines/Rust File   |       470 |
+| Avg Chars/Rust File   |    18,012 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,565 |
 | Total Dart Chars      |   978,752 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 177 files, 80,982 lines, 2,908,836 characters
+**Grand Total:** 178 files, 81,004 lines, 2,909,846 characters
 
 ## Rust Source Files
 
@@ -65,7 +65,7 @@
 | src                     | shares.rs              |     6 | 56322 |  1513 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  6475 |   195 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
-| src                     | swarm_handler.rs       |     6 | 73619 |  1938 |        - |       - | Network event translation                          |
+| src                     | swarm_handler.rs       |     6 | 59332 |  1593 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs         |     5 | 16596 |   509 |        - |       - | TUI helper functions & utilities                   |
@@ -117,6 +117,7 @@
 | src/mobile_node         | groups.rs              |     4 |  7752 |   195 |        - |       - | Group management & persistence                     |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
 | src/swarm_handler       | dm.rs                  |     5 | 16419 |   393 |        - |       - | Source file                                        |
+| src/swarm_handler       | groups.rs              |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
 | src/swarm_handler       | shares.rs              |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/swarm_handler       | signaling.rs           |     6 | 13421 |   354 |        - |       - | Source file                                        |
 | src/tui_render          | chat.rs                |     4 |  7347 |   206 |        - |       - | TUI chat & DM pane renderer                        |
@@ -131,7 +132,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
 
-**Total:** 104 files, 49,351 lines, 1,890,328 characters
+**Total:** 105 files, 49,373 lines, 1,891,338 characters
 
 ## Rust Test Files
 
@@ -164,7 +165,7 @@
 | unit   | unit_api.rs                        |   269 |  8562 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   125 |  3701 |     2 | Test file                             |
-| unit   | unit_bin_tui_click_handlers.rs     |  1083 | 39860 |     4 | Unit tests for TUI click handlers     |
+| unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2351 | 80442 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
 | unit   | unit_bin_tui_input_processor.rs    |  8495 | 303253 |     6 | Unit tests for TUI input processor    |
@@ -207,7 +208,7 @@
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
 | unit   | unit_shares.rs                     |  1974 | 71656 |     6 | shares module tests                   |
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
-| unit   | unit_swarm_handler.rs              |   579 | 19255 |     4 | Unit tests for swarm_handler module   |
+| unit   | unit_swarm_handler.rs              |   580 | 19352 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_transcript.rs                 |   120 |  3371 |     3 | Test file                             |
 | unit   | unit_tui_helpers.rs                |   437 | 14146 |     5 | Unit tests for TUI helpers            |
 | unit   | unit_tui_render_state.rs           |   416 | 13159 |     2 | Unit tests for TUI render state       |
@@ -216,7 +217,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51274 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,741 lines, 1,529,822 characters
+**Total:** 78 test files, 44,764 lines, 1,530,753 characters
 
 ## Dart Source Files
 

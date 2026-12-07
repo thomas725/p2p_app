@@ -512,6 +512,7 @@ here so they are not mistaken for unfinished work.
 | FRB 2.13.0 regeneration fixed (ChatMessage/group DTO single-path + FRB-friendly name_origin signature); generated bindings compile and Flutter native uses Rust nameOrigin | 2026-12-07 | `61288e7b`, `187a860c`, `99d7cb19` |
 | Canonical reply quoted-header exposed via Rust/FRB/web NodeApi (Rust-owned formatting rule) | 2026-12-07 | `db30ca3d` |
 | Canonical message sender label exposed via Rust/FRB/web NodeApi (nickname → Me for own → peer-tail → Unknown), plus Dart/UI parity test | 2026-12-07 | `8ca01a36`, `761dfbf5` |
+| `src/swarm_handler.rs` group cluster (handle_group_message, handle_backfill_request, publish/subscribe/unsubscribe, build_group_message_with_reply, helpers) extracted into `src/swarm_handler/groups.rs` | 2026-12-07 | pending |
 | One canonical TUI transcript formatter (`src/transcript.rs`) replaces nine hand-built `{ts} [{sender}] {body}` sites (broadcast/DM/group, live + reload) | 2026-12-07 | `c0d8da11` |
 | Web attachmentPath guard test accepts queue-not-running response shape after save | 2026-12-06 | `108b75b4` |
 | Flutter reply quote header canonicalized like Rust (newline/length parity) + widget/unit tests | 2026-12-06 | `365df1a1`, `f306ad42` |
