@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       108 |
-| Total Rust Lines      |    49,393 |
-| Total Rust Chars      | 1,891,437 |
-| Avg Lines/Rust File   |       457 |
-| Avg Chars/Rust File   |    17,513 |
+| Total Rust Files      |       109 |
+| Total Rust Lines      |    49,400 |
+| Total Rust Chars      | 1,891,751 |
+| Avg Lines/Rust File   |       453 |
+| Avg Chars/Rust File   |    17,355 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,565 |
 | Total Dart Chars      |   978,752 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 181 files, 81,024 lines, 2,909,945 characters
+**Grand Total:** 182 files, 81,031 lines, 2,910,259 characters
 
 ## Rust Source Files
 
@@ -91,9 +91,10 @@
 | src/bin/tui             | input_processor.rs     |     7 | 20467 |   513 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
-| src/bin/tui             | main_loop.rs           |     6 | 15979 |   400 |        - |       - | Task orchestration & async                         |
+| src/bin/tui             | main_loop.rs           |     6 | 15989 |   400 |        - |       - | Task orchestration & async                         |
 | src/bin/tui             | message_actions.rs     |     5 | 11292 |   280 |        - |       - | Source file                                        |
 | src/bin/tui             | message_handlers.rs    |     5 | 20537 |   627 |        - |       - | Message sending logic                              |
+| src/bin/tui             | messages.rs            |     4 |  2712 |    76 |        - |       - | Message persistence & retrieval                    |
 | src/bin/tui             | navigation_actions.rs  |     5 | 12615 |   307 |        - |       - | Source file                                        |
 | src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5076 |   136 |        - |       - | Source file                                        |
@@ -104,7 +105,7 @@
 | src/bin/tui             | settings_actions.rs    |     4 |  8134 |   191 |        - |       - | Source file                                        |
 | src/bin/tui             | share_actions.rs       |     5 | 32387 |   885 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 18076 |   432 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     4 | 40757 |   903 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs               |     4 | 38349 |   834 |        - |       - | Shared application state                           |
 | src/bin/tui             | tabs.rs                |     3 |  2543 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | transcript.rs          |     7 | 22747 |   563 |        - |       - | Source file                                        |
 | src/bin/tui             | typing.rs              |     4 |  1994 |    57 |        - |       - | Source file                                        |
@@ -135,7 +136,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
 
-**Total:** 108 files, 49,393 lines, 1,891,437 characters
+**Total:** 109 files, 49,400 lines, 1,891,751 characters
 
 ## Rust Test Files
 
@@ -178,7 +179,7 @@
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   594 | 21126 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
-| unit   | unit_bin_tui_state.rs              |  1972 | 66915 |     3 | Unit tests for TUI state              |
+| unit   | unit_bin_tui_state.rs              |  1989 | 67253 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8615 |     5 | Unit tests for TUI test helpers       |
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
@@ -220,7 +221,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51274 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,764 lines, 1,530,821 characters
+**Total:** 78 test files, 44,781 lines, 1,531,159 characters
 
 ## Dart Source Files
 
