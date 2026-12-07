@@ -166,7 +166,7 @@
 | tests  | tui_binary_integration.rs          |   333 | 10403 |     3 | TUI binary integration tests          |
 | tests  | tui_chat.rs                        |   741 | 23664 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
-| tests  | tui_integration.rs                 |   646 | 21755 |     4 | TUI integration tests                 |
+| tests  | tui_integration.rs                 |   711 | 24380 |     4 | TUI integration tests                 |
 | tests  | tui_render_integration.rs          |  2406 | 85946 |     6 | TUI render integration tests          |
 | tests  | tui_state.rs                       |   269 |  8303 |     2 | TUI state tests                       |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51233 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,883 lines, 1,534,822 characters
+**Total:** 78 test files, 44,948 lines, 1,537,447 characters
 
 ## Dart Source Files
 

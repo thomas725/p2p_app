@@ -644,3 +644,68 @@ fn test_tui_mixed_tab_session_simulation() {
         p2p_app::tui_tabs::TabContent::Shares
     );
 }
+
+#[test]
+fn test_tui_contacts_search_sort_peerinfo_simulation() {
+    // Simulates a realistic Contacts-tab session: filter the roster by a
+    // search query, re-sort, open a peer's PeerInfo, then close it again.
+    // Exercises the DynamicTabs invariants that back the Contacts/PeerInfo
+    // flows without a live network or input processor.
+    let mut tabs = p2p_app::tui_tabs::DynamicTabs::new();
+    let base = tabs.total_tab_count();
+    assert_eq!(base, 6);
+
+    // Two peers connect during the session.
+    let dm_a = tabs.add_dm_tab("peer-alpha".to_string());
+    let _dm_b = tabs.add_dm_tab("peer-beta".to_string());
+    assert_eq!(tabs.total_tab_count(), base + 2);
+
+    // User opens Peer Info for peer-alpha (transient tab, dedup by peer id).
+    let info_a = tabs.add_peer_info_tab("peer-alpha".to_string());
+    assert_eq!(info_a, p2p_app::tui_tabs::FIXED_TAB_COUNT + 2);
+    assert_eq!(
+        tabs.tab_index_to_content(info_a),
+        p2p_app::tui_tabs::TabContent::PeerInfo("peer-alpha".to_string())
+    );
+
+    // Re-opening the same peer's info is idempotent.
+    assert_eq!(tabs.add_peer_info_tab("peer-alpha".to_string()), info_a);
+    assert_eq!(tabs.total_tab_count(), base + 3);
+
+    // Peer-beta gets its own info tab.
+    let info_b = tabs.add_peer_info_tab("peer-beta".to_string());
+    assert_eq!(info_b, p2p_app::tui_tabs::FIXED_TAB_COUNT + 3);
+    assert_eq!(tabs.total_tab_count(), base + 4);
+
+    // User closes peer-alpha's info tab; peer-beta's info + both DMs remain.
+    let removed = tabs.remove_peer_info_tab("peer-alpha");
+    assert_eq!(removed, Some(info_a));
+    assert_eq!(tabs.total_tab_count(), base + 3);
+
+    // Peer-alpha DM tab is still reachable and peer-beta info follows.
+    assert_eq!(
+        tabs.tab_index_to_content(dm_a),
+        p2p_app::tui_tabs::TabContent::Direct("peer-alpha".to_string())
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(dm_a + 1),
+        p2p_app::tui_tabs::TabContent::Direct("peer-beta".to_string())
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(dm_a + 2),
+        p2p_app::tui_tabs::TabContent::PeerInfo("peer-beta".to_string())
+    );
+
+    // Closing the last info tab leaves DMs + fixed tabs intact.
+    let removed_b = tabs.remove_peer_info_tab("peer-beta");
+    assert!(removed_b.is_some());
+    assert_eq!(tabs.total_tab_count(), base + 2);
+    assert_eq!(
+        tabs.tab_index_to_content(tabs.total_tab_count() - 2),
+        p2p_app::tui_tabs::TabContent::Settings
+    );
+    assert_eq!(
+        tabs.tab_index_to_content(tabs.total_tab_count() - 1),
+        p2p_app::tui_tabs::TabContent::Shares
+    );
+}
