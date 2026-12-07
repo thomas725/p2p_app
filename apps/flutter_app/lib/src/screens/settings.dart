@@ -554,7 +554,6 @@ class _SettingsState extends State<Settings> {
   List<Widget> _identitySection(BuildContext context) {
     final status = _statusData;
     final devices = _sortedDevices(widget.devices);
-    final platformLabel = widget.isAndroid ? 'Android' : 'Desktop';
     return [
       // Nickname
       Card(
@@ -584,15 +583,13 @@ class _SettingsState extends State<Settings> {
         ),
       ),
       const SizedBox(height: 8),
-      ..._deviceInfoSection(status, platformLabel),
+      ..._deviceInfoSection(status),
       ..._accountSection(context, devices),
     ];
   }
 
-  List<Widget> _deviceInfoSection(
-    MobilePeerStatus? status,
-    String platformLabel,
-  ) {
+  List<Widget> _deviceInfoSection(MobilePeerStatus? status) {
+    final platformLabel = widget.isAndroid ? 'Android' : 'Desktop';
     return [
       // Peer ID
       Card(
