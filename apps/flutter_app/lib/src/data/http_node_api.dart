@@ -1437,6 +1437,17 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> messageSenderLabel({
+    String? senderNickname,
+    String? peerId,
+  }) async =>
+      await _call('messageSenderLabel', {
+            'senderNickname': senderNickname,
+            'peerId': peerId,
+          })
+          as String;
+
+  @override
   Future<String> quotedHeader({required ReplyRef reply}) async =>
       await _call('quotedHeader', {'reply': replyToJson(reply)}) as String;
 

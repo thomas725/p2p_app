@@ -293,6 +293,7 @@ fn documented_params_methods_are_routed() {
         "publishShareSnapshot",
         "formatTimeHhmm",
         "isAtBottom",
+        "messageSenderLabel",
         "nameOrigin",
         "quotedHeader",
         "replyDraft",
@@ -351,6 +352,14 @@ fn documented_params_methods_are_routed() {
         )
         .expect("quotedHeader"),
         json!("↳ Alice: hello world")
+    );
+    assert_eq!(
+        methods::dispatch(
+            "messageSenderLabel",
+            json!({"senderNickname": null, "peerId": "1234567890abcdef"})
+        )
+        .expect("messageSenderLabel"),
+        json!("90abcdef")
     );
 }
 

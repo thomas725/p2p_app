@@ -20,18 +20,32 @@ use super::params::{
     CallSignalParams, ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams,
     EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
     GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    LanOnlyParams, LimitParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
-    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
-    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
-    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
-    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
-    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
-    SnapshotShareParams, SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
-    TypingParams, UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams,
-    parse,
+    LanOnlyParams, LimitParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
+    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
+    PeerLimitParams, PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams,
+    PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
+    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
+    SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
+    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
+    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
+    WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
+
+fn is_ui_helper(method: &str) -> bool {
+    matches!(
+        method,
+        "formatTimeHhmm"
+            | "isAtBottom"
+            | "messageSenderLabel"
+            | "nameOrigin"
+            | "quotedHeader"
+            | "replyDraft"
+            | "setTheme"
+            | "setNotificationSettings"
+    )
+}
 
 /// Run one method. `params` is the frame's `params` payload (`Null` when
 /// absent).
@@ -131,13 +145,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "locationTrackPointRows"
         | "sendLocationToDevices"
         | "setLocationDefaults") => location::dispatch(m, params),
-        m @ ("formatTimeHhmm"
-        | "isAtBottom"
-        | "nameOrigin"
-        | "quotedHeader"
-        | "replyDraft"
-        | "setTheme"
-        | "setNotificationSettings") => ui_helpers(m, params),
+        m if is_ui_helper(m) => ui_helpers(m, params),
         other => Err(format!("unknown method: {other}")),
     }
 }
@@ -606,6 +614,13 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
             ok(mobile_api::name_origin(
                 p.local_nickname,
                 p.received_nickname,
+            ))
+        }
+        "messageSenderLabel" => {
+            let p: MessageSenderLabelParams = parse(params)?;
+            ok(mobile_api::message_sender_label(
+                p.sender_nickname,
+                p.peer_id,
             ))
         }
         "quotedHeader" => {

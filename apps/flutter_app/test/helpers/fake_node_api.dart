@@ -134,6 +134,18 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> messageSenderLabel({
+    String? senderNickname,
+    String? peerId,
+  }) async {
+    _record('messageSenderLabel', senderNickname ?? peerId);
+    if (senderNickname != null) return senderNickname;
+    if (peerId == null) return 'Me';
+    if (peerId.length <= 8) return peerId;
+    return peerId.substring(peerId.length - 8);
+  }
+
+  @override
   Future<String> quotedHeader({required ReplyRef reply}) async {
     _record('quotedHeader', reply.msgId);
     return '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';

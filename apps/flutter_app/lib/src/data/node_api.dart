@@ -568,6 +568,9 @@ abstract class NodeApi {
     String? receivedNickname,
   });
 
+  /// Canonical sender label for a message row or reply snapshot.
+  Future<String> messageSenderLabel({String? senderNickname, String? peerId});
+
   /// Canonical quoted header for a reply snapshot (single-line, bounded).
   Future<String> quotedHeader({required ReplyRef reply});
 

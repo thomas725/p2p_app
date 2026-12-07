@@ -68,6 +68,22 @@ fn name_origin_prefers_local_then_received_then_generated() {
 }
 
 #[test]
+fn message_sender_label_prefers_nickname_then_peer_tail_then_me() {
+    assert_eq!(
+        message_sender_label(
+            Some("Alice".to_owned()),
+            Some("1234567890abcdef".to_owned())
+        ),
+        "Alice"
+    );
+    assert_eq!(
+        message_sender_label(None, Some("1234567890abcdef".to_owned())),
+        "90abcdef"
+    );
+    assert_eq!(message_sender_label(None, None), "Me");
+}
+
+#[test]
 fn quoted_header_canonicalizes_reply_fields() {
     let header = quoted_header(crate::reply::ReplyRef {
         msg_id: "m1".to_string(),

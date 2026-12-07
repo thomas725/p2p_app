@@ -451,6 +451,14 @@ pub struct QuotedHeaderParams {
     pub reply: crate::reply::ReplyRef,
 }
 
+/// Canonical sender label for a message row or reply snapshot.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MessageSenderLabelParams {
+    pub sender_nickname: Option<String>,
+    pub peer_id: Option<String>,
+}
+
 /// Sort request for the contacts table.
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

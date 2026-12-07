@@ -50,6 +50,15 @@ MobileNameOrigin nameOrigin({
 String quotedHeader({required ReplyRef reply}) =>
     RustLib.instance.api.crateMobileApiQuotedHeader(reply: reply);
 
+/// Canonical sender label for a message row or reply snapshot.
+///
+/// Prefers a known nickname, then the short peer-id tail, then `Me`.
+String messageSenderLabel({String? senderNickname, String? peerId}) =>
+    RustLib.instance.api.crateMobileApiMessageSenderLabel(
+      senderNickname: senderNickname,
+      peerId: peerId,
+    );
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment
