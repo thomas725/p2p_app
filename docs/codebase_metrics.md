@@ -342,13 +342,14 @@
 | widget  | settings_network_peers_test.dart |   135 |  4267 |     3 | Dart test file                        |
 | widget  | settings_test.dart               |   708 | 21690 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart        |   227 |  7221 |     4 | Dart test file                        |
+| widget  | share_flow_test.dart             |   176 |  5445 |     9 | Dart test file                        |
 | widget  | share_list_test.dart             |  1415 | 43735 |     9 | Dart test file                        |
 | widget  | share_network_test.dart          |   211 |  6387 |     7 | Dart test file                        |
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | widget  | share_upload_test.dart           |   162 |  4988 |     6 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 40 test files, 15,327 lines, 478,806 characters
+**Total:** 41 test files, 15,503 lines, 484,251 characters
 
 ## Kotlin Source Files
 
