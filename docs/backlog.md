@@ -468,7 +468,7 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
-### Database-level at-rest encryption — **step 1 shipped (key management); SQLCipher integration next**
+### Database-level at-rest encryption — **steps 1+2 shipped (key mgmt + SQLCipher wiring); migration + UI next**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
