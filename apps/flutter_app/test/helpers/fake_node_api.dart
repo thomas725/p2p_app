@@ -882,7 +882,7 @@ class FakeNodeApi implements NodeApi {
   }
 
   /// Override the network-size label returned by the Rust boundary helper.
-  /// Defaults to throwing so an unconfigured test fails loudly.
+  /// Defaults to the same Small/Medium/Large thresholds as Rust.
   Future<String> Function(int peerCount)? networkSizeLabelOverride;
 
   @override
@@ -890,7 +890,9 @@ class FakeNodeApi implements NodeApi {
     _record('networkSizeLabel', peerCount);
     final override = networkSizeLabelOverride;
     if (override != null) return override(peerCount);
-    throw UnimplementedError('set networkSizeLabelOverride in this test');
+    if (peerCount <= 3) return Future.value('Small');
+    if (peerCount <= 15) return Future.value('Medium');
+    return Future.value('Large');
   }
 
   /// Rust-owned location helpers. Tests override these rather than formatting
