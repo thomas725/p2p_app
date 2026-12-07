@@ -1,0 +1,1580 @@
+============================================================
+CI/CD Pipeline Results
+============================================================
+
+Timestamp: 2026-12-07 14:04:12 UTC
+Commit: ca0fea7e8d63e2dfa318f3887753bcbf7d102978
+Branch: refs/heads/main
+Run ID: 47836214380
+
+============================================================
+SUMMARY
+============================================================
+check      exit  result
+fmt        0     PASS
+clippy     101   FAIL (exit 101)
+test       101   FAIL (exit 101)
+build      101   FAIL (exit 101)
+minimal    0     PASS
+audit      1     FAIL (exit 1)
+doclinks   0     PASS
+docs       101   FAIL (exit 101)
+overall: FAIL (5/8 checks failed)
+============================================================
+
+============================================================
+Detailed Logs
+============================================================
+
+
+============================================================
+Phase 1 - Code Quality
+============================================================
+
+--- fmt [PASS] ---
+Exit code: 0
+
+--- clippy [FAIL (exit 101)] ---
+[1m[92m    Updating[0m crates.io index
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m pbkdf2 v0.13.0
+[1m[92m  Downloaded[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.26
+[1m[92m   Compiling[0m libc v0.2.189
+[1m[92m    Checking[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m    Checking[0m pin-project-lite v0.2.17
+[1m[92m    Checking[0m memchr v2.8.3
+[1m[92m    Checking[0m log v0.4.34
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m    Checking[0m typenum v1.20.1
+[1m[92m    Checking[0m critical-section v1.2.0
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m    Checking[0m futures-core v0.3.34
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m    Checking[0m futures-sink v0.3.34
+[1m[92m    Checking[0m smallvec v1.16.1
+[1m[92m    Checking[0m futures-channel v0.3.34
+[1m[92m    Checking[0m slab v0.4.12
+[1m[92m    Checking[0m futures-io v0.3.34
+[1m[92m    Checking[0m once_cell v1.21.4
+[1m[92m    Checking[0m subtle v2.6.1
+[1m[92m    Checking[0m futures-task v0.3.34
+[1m[92m    Checking[0m errno v0.3.14
+[1m[92m   Compiling[0m find-msvc-tools v0.1.13
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m    Checking[0m signal-hook-registry v1.4.8
+[1m[92m    Checking[0m tracing-core v0.1.36
+[1m[92m    Checking[0m zeroize v1.9.0
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m cc v1.4.7
+[1m[92m    Checking[0m mio v1.2.3
+[1m[92m    Checking[0m stable_deref_trait v1.2.1
+[1m[92m    Checking[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m    Checking[0m cpufeatures v0.3.1
+[1m[92m    Checking[0m rand_core v0.10.1
+[1m[92m    Checking[0m socket2 v0.6.5
+[1m[92m   Compiling[0m serde_derive v1.0.229
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m    Checking[0m futures-util v0.3.34
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m    Checking[0m zerofrom v0.1.8
+[1m[92m    Checking[0m tracing v0.1.44
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m    Checking[0m yoke v0.8.3
+[1m[92m    Checking[0m cmov v0.5.4
+[1m[92m   Compiling[0m semver v1.0.28
+[1m[92m    Checking[0m zerovec v0.11.8
+[1m[92m    Checking[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m rustc_version v0.4.1
+[1m[92m    Checking[0m bytes v1.12.1
+[1m[92m    Checking[0m ctutils v0.4.7
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m    Checking[0m crypto-common v0.2.2
+[1m[92m    Checking[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m getrandom v0.4.3
+[1m[92m    Checking[0m const-oid v0.10.2
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m    Checking[0m tokio v1.54.1
+[1m[92m    Checking[0m digest v0.11.3
+[1m[92m    Checking[0m tinystr v0.8.4
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m    Checking[0m foldhash v0.2.0
+[1m[92m    Checking[0m writeable v0.6.4
+[1m[92m    Checking[0m litemap v0.8.3
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m    Checking[0m icu_locale_core v2.3.0
+[1m[92m    Checking[0m potential_utf v0.1.6
+[1m[92m    Checking[0m zerotrie v0.2.5
+[1m[92m    Checking[0m data-encoding v2.11.1
+[1m[92m    Checking[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m    Checking[0m utf8_iter v1.0.4
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m    Checking[0m icu_collections v2.3.0
+[1m[92m    Checking[0m lock_api v0.4.14
+[1m[92m    Checking[0m icu_provider v2.3.1
+[1m[92m    Checking[0m futures-executor v0.3.34
+[1m[92m    Checking[0m chacha20 v0.10.2
+[1m[92m    Checking[0m percent-encoding v2.3.2
+[1m[92m    Checking[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m    Checking[0m rand v0.10.3
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m    Checking[0m icu_properties v2.3.0
+[1m[92m    Checking[0m icu_normalizer v2.3.0
+[1m[92m    Checking[0m form_urlencoded v1.2.3
+[1m[92m    Checking[0m futures v0.3.34
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m    Checking[0m equivalent v1.0.2
+[1m[92m    Checking[0m unsigned-varint v0.8.0
+[1m[92m    Checking[0m allocator-api2 v0.2.21
+[1m[92m    Checking[0m idna_adapter v1.2.2
+[1m[92m    Checking[0m hmac v0.13.0
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m    Checking[0m itoa v1.0.18
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m    Checking[0m bitflags v2.13.2
+[1m[92m    Checking[0m signature v3.0.0
+[1m[92m    Checking[0m ed25519 v3.0.0
+[1m[92m    Checking[0m idna v1.1.0
+[1m[92m    Checking[0m sha2 v0.11.3
+[1m[92m    Checking[0m pin-project v1.1.13
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
+[1m[92m    Checking[0m byteorder v1.5.0
+[1m[92m    Checking[0m const-str v0.4.3
+[1m[92m    Checking[0m ed25519-dalek v3.0.0
+[1m[92m    Checking[0m data-encoding-macro v0.1.21
+[1m[92m    Checking[0m base256emoji v1.0.2
+[1m[92m    Checking[0m url v2.5.9
+[1m[92m    Checking[0m hkdf v0.13.0
+[1m[92m    Checking[0m hashbrown v0.17.1
+[1m[92m    Checking[0m multihash v0.19.5
+[1m[92m    Checking[0m base45 v3.2.0
+[1m[92m    Checking[0m bs58 v0.5.1
+[1m[92m    Checking[0m base-x v0.2.11
+[1m[92m    Checking[0m prost v0.14.4
+[1m[92m    Checking[0m arrayref v0.3.9
+[1m[92m    Checking[0m multibase v0.9.3
+[1m[92m    Checking[0m fnv v1.0.7
+[1m[92m    Checking[0m web-time v1.1.0
+[1m[92m    Checking[0m futures-timer v3.0.3
+[1m[92m    Checking[0m rw-stream-sink v0.5.0
+[1m[92m    Checking[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m autocfg v1.5.1
+[1m[92m    Checking[0m libp2p-identity v0.3.0
+[1m[92m    Checking[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m cfg_aliases v0.2.2
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m    Checking[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m cmake v0.1.58
+[1m[92m    Checking[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m fs_extra v1.3.0
+[1m[92m    Checking[0m deranged v0.5.8
+[1m[92m    Checking[0m num_threads v0.1.7
+[1m[92m    Checking[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m dunce v1.0.5
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m    Checking[0m hashlink v0.12.2
+[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m    Checking[0m time v0.3.55
+[1m[92m   Compiling[0m ident_case v1.0.1
+[1m[92m    Checking[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m    Checking[0m untrusted v0.9.0
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m paste v1.0.15
+[1m[92m    Checking[0m cpufeatures v0.2.17
+[1m[92m    Checking[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m rustversion v1.0.23
+[1m[92m    Checking[0m lazy_static v1.5.0
+[1m[92m    Checking[0m base64 v0.22.1
+[1m[92m    Checking[0m digest v0.10.7
+[1m[92m    Checking[0m http v1.5.0
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m    Checking[0m asynchronous-codec v0.7.0
+[1m[92m    Checking[0m rustls-pki-types v1.15.1
+[1m[92m    Checking[0m getrandom v0.2.17
+[1m[92m    Checking[0m aho-corasick v1.1.5
+[1m[92m    Checking[0m regex-syntax v0.8.11
+[1m[92m    Checking[0m minimal-lexical v0.2.1
+[1m[92m    Checking[0m ryu v1.0.23
+[1m[92m    Checking[0m nom v7.1.3
+[1m[92m    Checking[0m regex-automata v0.4.18
+[1m[92m    Checking[0m netlink-packet-core v0.8.2
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m synstructure v0.13.2
+[1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+[1m[92m    Checking[0m castaway v0.2.4
+[1m[92m    Checking[0m rusticata-macros v4.1.0
+[1m[92m    Checking[0m prost-codec v0.4.0
+[1m[92m    Checking[0m futures-bounded v0.3.0
+[1m[92m    Checking[0m netlink-sys v0.8.8
+[1m[92m    Checking[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m    Checking[0m unicode-width v0.2.3
+[1m[92m    Checking[0m unicode-segmentation v1.13.3
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m    Checking[0m strum v0.28.0
+[1m[92m   Compiling[0m convert_case v0.10.0
+[1m[92m    Checking[0m unicode-truncate v2.0.1
+[1m[92m    Checking[0m asn1-rs v0.7.2
+[1m[92m    Checking[0m kasuari v0.4.12
+[1m[92m    Checking[0m netlink-proto v0.12.2
+[1m[92m    Checking[0m compact_str v0.9.1
+[1m[92m    Checking[0m netlink-packet-route v0.28.0
+[1m[92m    Checking[0m http-body v1.1.0
+[1m[92m    Checking[0m num-integer v0.1.47
+[1m[92m    Checking[0m lru v0.18.4
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[1m[92m   Compiling[0m indoc v2.0.7
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m    Checking[0m ipnet v2.12.2
+[1m[92m    Checking[0m tinyvec v1.13.3
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m    Checking[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m vcpkg v0.2.15
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m    Checking[0m ppv-lite86 v0.2.21
+[1m[92m    Checking[0m rtnetlink v0.20.0
+[1m[92m    Checking[0m ratatui-core v0.1.2
+[1m[92m    Checking[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m    Checking[0m rand_core v0.9.5
+[1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m    Checking[0m siphasher v1.0.3
+[1m[92m    Checking[0m gimli v0.32.3
+[1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m    Checking[0m adler2 v2.0.1
+[1m[92m   Compiling[0m litrs v1.0.0
+[1m[92m    Checking[0m tower-service v0.3.3
+[1m[92m    Checking[0m parking v2.2.1
+[1m[92m    Checking[0m event-listener v5.4.2
+[1m[92m   Compiling[0m document-features v0.2.12
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m    Checking[0m miniz_oxide v0.8.9
+[1m[92m    Checking[0m fastbloom v0.17.0
+[1m[92m    Checking[0m rand_chacha v0.9.0
+[1m[92m    Checking[0m derive_more v2.1.1
+[1m[92m    Checking[0m signal-hook-mio v0.2.5
+[1m[92m    Checking[0m der-parser v10.0.0
+[1m[92m    Checking[0m addr2line v0.25.1
+[1m[92m    Checking[0m if-watch v3.2.2
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m    Checking[0m matchers v0.2.0
+[1m[92m    Checking[0m pem v3.0.6
+[1m[92m    Checking[0m sharded-slab v0.1.7
+[1m[92m    Checking[0m yasna v0.5.2
+[1m[92m   Compiling[0m quinn v0.11.12
+[1m[92m    Checking[0m line-clipping v0.3.8
+[1m[92m   Compiling[0m alsa-sys v0.4.0
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m    Checking[0m rand_pcg v0.10.2
+[1m[92m    Checking[0m tracing-log v0.2.0
+[1m[92m    Checking[0m thread_local v1.1.10
+[1m[92m    Checking[0m mime v0.3.17
+[1m[92m    Checking[0m rustc-hash v2.1.3
+[1m[92m    Checking[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m    Checking[0m httpdate v1.0.3
+[1m[92m    Checking[0m lru-slab v0.1.3
+[1m[92m    Checking[0m rustc-demangle v0.1.28
+[1m[92m    Checking[0m tower-layer v0.3.3
+[1m[92m    Checking[0m nu-ansi-term v0.50.3
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m    Checking[0m tracing-subscriber v0.3.23
+[1m[92m    Checking[0m backtrace v0.3.76
+[1m[92m    Checking[0m anstyle-parse v1.0.0
+[1m[92m    Checking[0m ratatui-widgets v0.3.2
+[1m[92m    Checking[0m rcgen v0.13.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m    Checking[0m concurrent-queue v2.5.0
+[1m[92m    Checking[0m x509-parser v0.18.1
+[1m[92m    Checking[0m crossterm v0.29.0
+[1m[92m    Checking[0m rand v0.9.5
+[1m[92m    Checking[0m event-listener-strategy v0.5.4
+[1m[92m    Checking[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m    Checking[0m sha2 v0.10.9
+[1m[92m    Checking[0m blake2 v0.10.6
+[1m[92m    Checking[0m sha1 v0.10.7
+[1m[92m    Checking[0m inout v0.1.4
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m    Checking[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m dart-sys v4.1.5
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m    Checking[0m atomic-waker v1.1.2
+[1m[92m    Checking[0m hex v0.4.3
+[1m[92m   Compiling[0m build-target v0.4.0
+[1m[92m    Checking[0m nohash-hasher v0.2.0
+[1m[92m    Checking[0m iana-time-zone v0.1.65
+[1m[92m    Checking[0m is_terminal_polyfill v1.70.2
+[1m[92m    Checking[0m anstyle v1.0.14
+[1m[92m    Checking[0m sync_wrapper v1.0.2
+[1m[92m    Checking[0m anstyle-query v1.1.5
+[1m[92m    Checking[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m    Checking[0m yasna v0.6.0
+[1m[92m    Checking[0m anstream v1.0.0
+[1m[92m    Checking[0m chrono v0.4.45
+[1m[92m   Compiling[0m md-5 v0.10.6
+[1m[92m    Checking[0m uint v0.10.1
+[1m[92m    Checking[0m yamux v0.14.0
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m    Checking[0m hyper v1.11.1
+[1m[92m    Checking[0m libp2p-request-response v0.30.0
+[1m[92m    Checking[0m cipher v0.4.4
+[1m[92m    Checking[0m tungstenite v0.29.0
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m    Checking[0m async-channel v2.5.0
+[1m[92m    Checking[0m ratatui-crossterm v0.1.2
+[1m[92m    Checking[0m tracing-error v0.2.1
+[1m[92m    Checking[0m hickory-proto v0.26.3
+[1m[92m    Checking[0m regex v1.13.1
+[1m[92m    Checking[0m universal-hash v0.5.1
+[1m[92m    Checking[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m    Checking[0m num_cpus v1.17.0
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m    Checking[0m atomic v0.5.3
+[1m[92m    Checking[0m opaque-debug v0.3.1
+[1m[92m    Checking[0m hex_fmt v0.3.0
+[1m[92m    Checking[0m owo-colors v4.4.0
+[1m[92m    Checking[0m indenter v0.3.4
+[1m[92m    Checking[0m clap_lex v1.1.1
+[1m[92m    Checking[0m sqlstate v0.2.0
+[1m[92m    Checking[0m base64 v0.23.1
+[1m[92m    Checking[0m downcast-rs v2.0.2
+[1m[92m    Checking[0m clap_builder v4.6.10
+[1m[92m    Checking[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m    Checking[0m allo-isolate v0.1.27
+[1m[92m    Checking[0m poly1305 v0.8.0
+[1m[92m    Checking[0m libp2p-mdns v0.49.0
+[1m[92m    Checking[0m diesel v2.4.0
+[1m[92m    Checking[0m threadpool v1.8.1
+[1m[92m    Checking[0m libp2p-noise v0.47.0
+[1m[92m    Checking[0m alsa v0.11.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m    Checking[0m tokio-tungstenite v0.29.0
+[1m[92m    Checking[0m chacha20 v0.9.1
+[1m[92m    Checking[0m libp2p-autonat v0.16.0
+[1m[92m    Checking[0m hyper-util v0.1.20
+[1m[92m    Checking[0m libp2p-yamux v0.48.0
+[1m[92m    Checking[0m libp2p-kad v0.49.0
+[1m[92m    Checking[0m axum-core v0.5.6
+[1m[92m    Checking[0m tower v0.5.3
+[1m[92m    Checking[0m ratatui-macros v0.7.2
+[1m[92m    Checking[0m libp2p-tcp v0.45.0
+[1m[92m    Checking[0m libp2p-identify v0.48.0
+[1m[92m    Checking[0m libp2p-dcutr v0.15.0
+[1m[92m    Checking[0m libp2p-relay v0.22.0
+[1m[92m    Checking[0m serde_urlencoded v0.7.1
+[1m[92m    Checking[0m libp2p-allow-block-list v0.7.0
+[1m[92m    Checking[0m libp2p-connection-limits v0.7.0
+[1m[92m    Checking[0m libp2p-ping v0.48.0
+[1m[92m    Checking[0m aead v0.5.2
+[1m[92m    Checking[0m serde_path_to_error v0.1.20
+[1m[92m    Checking[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m clap_derive v4.6.9
+[1m[92m   Compiling[0m delegate-attr v0.3.1
+[1m[92m   Compiling[0m petname-macros v3.2.0
+[1m[92m    Checking[0m matchit v0.8.4
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m    Checking[0m http-range-header v0.4.2
+[1m[92m    Checking[0m dasp_sample v0.11.0
+[1m[92m    Checking[0m tower-http v0.7.1
+[1m[92m    Checking[0m clap v4.6.10
+[1m[92m    Checking[0m axum v0.8.9
+[1m[92m    Checking[0m petname v3.2.0
+[1m[92m    Checking[0m chacha20poly1305 v0.10.1
+[1m[92m    Checking[0m ratatui v0.30.2
+[1m[92m    Checking[0m color-eyre v0.6.5
+[1m[92m    Checking[0m ratatui-textarea v0.9.5
+[1m[92m    Checking[0m pbkdf2 v0.13.0
+[1m[92m   Compiling[0m serial_test_derive v4.0.1
+[1m[92m    Checking[0m fastrand v2.5.0
+[1m[92m    Checking[0m tempfile v3.27.0
+[1m[92m    Checking[0m serial_test v4.0.1
+[1m[92m    Checking[0m diesel_migrations v2.4.0
+[1m[92m    Checking[0m rustls-webpki v0.103.16
+[1m[92m    Checking[0m quinn-proto v0.11.19
+[1m[92m    Checking[0m futures-rustls v0.26.0
+[1m[92m    Checking[0m libp2p-tls v0.7.0
+[1m[92m    Checking[0m libp2p-quic v0.14.0
+[1m[92m    Checking[0m libp2p v0.57.1
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:256:13
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m|[0m             db_encryption::derive_identity_key(&identity_secret)
+    [1m[94m|[0m             [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Option<[u8; 32]>`, found `[u8; 32]`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected enum `[1m[35mstd::option::Option<[u8; 32]>[0m`
+              found array `[1m[35m[u8; 32][0m`
+[1m[96mhelp[0m: try wrapping the expression in `Some`
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m| [0m            [92mSome([0mdb_encryption::derive_identity_key(&identity_secret)[92m)[0m
+    [1m[94m|[0m             [92m+++++[0m                                                    [92m+[0m
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:258:79
+    [1m[94m|[0m
+[1m[94m258[0m [1m[94m|[0m         let pragma = format!("PRAGMA key = {}", db_encryption::pragma_key_hex(&key));
+    [1m[94m|[0m                                                 [1m[94m-----------------------------[0m [1m[91m^^^^[0m [1m[91mexpected `&[u8; 32]`, found `&Option<[u8; 32]>`[0m
+    [1m[94m|[0m                                                 [1m[94m|[0m
+    [1m[94m|[0m                                                 [1m[94marguments to this function are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected reference `&[1m[35m[u8; 32][0m`
+               found reference `&[1m[35mstd::option::Option<[u8; 32]>[0m`
+[1m[92mnote[0m: function defined here
+   [1m[94m--> [0msrc/db_encryption.rs:94:8
+    [1m[94m|[0m
+[1m[94m 94[0m [1m[94m|[0m pub fn pragma_key_hex(key: &[u8; DB_KEY_LEN]) -> String {
+    [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^[0m [1m[94m----------------------[0m
+
+[1mFor more information about this error, try `rustc --explain E0308`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (lib) due to 2 previous errors
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+[1m[91merror[0m: could not compile `p2p_app` (lib test) due to 2 previous errors
+Exit code: 101
+
+
+============================================================
+Phase 2 - Test & Build
+============================================================
+
+--- test [FAIL (exit 101)] ---
+[1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m libc v0.2.189
+[1m[92m   Compiling[0m pin-project-lite v0.2.17
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m critical-section v1.2.0
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m smallvec v1.16.1
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m futures-task v0.3.34
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m errno v0.3.14
+[1m[92m   Compiling[0m signal-hook-registry v1.4.8
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m zeroize v1.9.0
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m mio v1.2.3
+[1m[92m   Compiling[0m stable_deref_trait v1.2.1
+[1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m zerovec v0.11.8
+[1m[92m   Compiling[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m rand_core v0.10.1
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m socket2 v0.6.5
+[1m[92m   Compiling[0m cmov v0.5.4
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m ctutils v0.4.7
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m const-oid v0.10.2
+[1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m litemap v0.8.3
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m writeable v0.6.4
+[1m[92m   Compiling[0m getrandom v0.4.3
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m data-encoding v2.11.1
+[1m[92m   Compiling[0m utf8_iter v1.0.4
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m chacha20 v0.10.2
+[1m[92m   Compiling[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m rand v0.10.3
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m unsigned-varint v0.8.0
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m allocator-api2 v0.2.21
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m hmac v0.13.0
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m signature v3.0.0
+[1m[92m   Compiling[0m ed25519 v3.0.0
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m sha2 v0.11.3
+[1m[92m   Compiling[0m byteorder v1.5.0
+[1m[92m   Compiling[0m const-str v0.4.3
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m data-encoding-macro v0.1.21
+[1m[92m   Compiling[0m hkdf v0.13.0
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m bs58 v0.5.1
+[1m[92m   Compiling[0m base-x v0.2.11
+[1m[92m   Compiling[0m base45 v3.2.0
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m multibase v0.9.3
+[1m[92m   Compiling[0m web-time v1.1.0
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m futures-timer v3.0.3
+[1m[92m   Compiling[0m arrayref v0.3.9
+[1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m deranged v0.5.8
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m num_threads v0.1.7
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m untrusted v0.9.0
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m lazy_static v1.5.0
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m http v1.5.0
+[1m[92m   Compiling[0m asynchronous-codec v0.7.0
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m rustls-pki-types v1.15.1
+[1m[92m   Compiling[0m getrandom v0.2.17
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m ryu v1.0.23
+[1m[92m   Compiling[0m minimal-lexical v0.2.1
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m nom v7.1.3
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m netlink-packet-core v0.8.2
+[1m[92m   Compiling[0m castaway v0.2.4
+[1m[92m   Compiling[0m rusticata-macros v4.1.0
+[1m[92m   Compiling[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m rustls-webpki v0.103.16
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m unicode-width v0.2.3
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m asn1-rs v0.7.2
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m kasuari v0.4.12
+[1m[92m   Compiling[0m unicode-truncate v2.0.1
+[1m[92m   Compiling[0m strum v0.28.0
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m   Compiling[0m netlink-proto v0.12.2
+[1m[92m   Compiling[0m compact_str v0.9.1
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m   Compiling[0m netlink-packet-route v0.28.0
+[1m[92m   Compiling[0m http-body v1.1.0
+[1m[92m   Compiling[0m convert_case v0.10.0
+[1m[92m   Compiling[0m num-integer v0.1.47
+[1m[92m   Compiling[0m lru v0.18.4
+[1m[92m   Compiling[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m tinyvec v1.13.3
+[1m[92m   Compiling[0m ppv-lite86 v0.2.21
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m ratatui-core v0.1.2
+[1m[92m   Compiling[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m rtnetlink v0.20.0
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m rand_core v0.9.5
+[1m[92m   Compiling[0m gimli v0.32.3
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m parking v2.2.1
+[1m[92m   Compiling[0m siphasher v1.0.3
+[1m[92m   Compiling[0m tower-service v0.3.3
+[1m[92m   Compiling[0m fastbloom v0.17.0
+[1m[92m   Compiling[0m if-watch v3.2.2
+[1m[92m   Compiling[0m event-listener v5.4.2
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m rand_chacha v0.9.0
+[1m[92m   Compiling[0m signal-hook-mio v0.2.5
+[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m derive_more v2.1.1
+[1m[92m   Compiling[0m der-parser v10.0.0
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m matchers v0.2.0
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m addr2line v0.25.1
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m yasna v0.5.2
+[1m[92m   Compiling[0m sharded-slab v0.1.7
+[1m[92m   Compiling[0m pem v3.0.6
+[1m[92m   Compiling[0m line-clipping v0.3.8
+[1m[92m   Compiling[0m rand_pcg v0.10.2
+[1m[92m   Compiling[0m tracing-log v0.2.0
+[1m[92m   Compiling[0m thread_local v1.1.10
+[1m[92m   Compiling[0m httpdate v1.0.3
+[1m[92m   Compiling[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m rustc-demangle v0.1.28
+[1m[92m   Compiling[0m nu-ansi-term v0.50.3
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m mime v0.3.17
+[1m[92m   Compiling[0m lru-slab v0.1.3
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m quinn-proto v0.11.19
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m ratatui-widgets v0.3.2
+[1m[92m   Compiling[0m backtrace v0.3.76
+[1m[92m   Compiling[0m rcgen v0.13.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m   Compiling[0m x509-parser v0.18.1
+[1m[92m   Compiling[0m concurrent-queue v2.5.0
+[1m[92m   Compiling[0m crossterm v0.29.0
+[1m[92m   Compiling[0m rand v0.9.5
+[1m[92m   Compiling[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m futures-rustls v0.26.0
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m sha1 v0.10.7
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m inout v0.1.4
+[1m[92m   Compiling[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m nohash-hasher v0.2.0
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m anstyle-query v1.1.5
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m yasna v0.6.0
+[1m[92m   Compiling[0m iana-time-zone v0.1.65
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m uint v0.10.1
+[1m[92m   Compiling[0m chrono v0.4.45
+[1m[92m   Compiling[0m hyper v1.11.1
+[1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m libp2p-tls v0.7.0
+[1m[92m   Compiling[0m yamux v0.14.0
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m cipher v0.4.4
+[1m[92m   Compiling[0m tungstenite v0.29.0
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m   Compiling[0m quinn v0.11.12
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m ratatui-crossterm v0.1.2
+[1m[92m   Compiling[0m md-5 v0.10.6
+[1m[92m   Compiling[0m tracing-error v0.2.1
+[1m[92m   Compiling[0m alsa-sys v0.4.0
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m   Compiling[0m hickory-proto v0.26.3
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m universal-hash v0.5.1
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m num_cpus v1.17.0
+[1m[92m   Compiling[0m opaque-debug v0.3.1
+[1m[92m   Compiling[0m hex_fmt v0.3.0
+[1m[92m   Compiling[0m owo-colors v4.4.0
+[1m[92m   Compiling[0m atomic v0.5.3
+[1m[92m   Compiling[0m indenter v0.3.4
+[1m[92m   Compiling[0m clap_lex v1.1.1
+[1m[92m   Compiling[0m base64 v0.23.1
+[1m[92m   Compiling[0m sqlstate v0.2.0
+[1m[92m   Compiling[0m downcast-rs v2.0.2
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m   Compiling[0m clap_builder v4.6.10
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m   Compiling[0m allo-isolate v0.1.27
+[1m[92m   Compiling[0m threadpool v1.8.1
+[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m diesel v2.4.0
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m alsa v0.11.0
+[1m[92m   Compiling[0m libp2p-quic v0.14.0
+[1m[92m   Compiling[0m tokio-tungstenite v0.29.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m   Compiling[0m chacha20 v0.9.1
+[1m[92m   Compiling[0m dart-sys v4.1.5
+[1m[92m   Compiling[0m libp2p-yamux v0.48.0
+[1m[92m   Compiling[0m hyper-util v0.1.20
+[1m[92m   Compiling[0m libp2p-autonat v0.16.0
+[1m[92m   Compiling[0m libp2p-kad v0.49.0
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m axum-core v0.5.6
+[1m[92m   Compiling[0m ratatui-macros v0.7.2
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
+[1m[92m   Compiling[0m libp2p-relay v0.22.0
+[1m[92m   Compiling[0m libp2p-identify v0.48.0
+[1m[92m   Compiling[0m serde_urlencoded v0.7.1
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
+[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
+[1m[92m   Compiling[0m libp2p-ping v0.48.0
+[1m[92m   Compiling[0m aead v0.5.2
+[1m[92m   Compiling[0m serde_path_to_error v0.1.20
+[1m[92m   Compiling[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m matchit v0.8.4
+[1m[92m   Compiling[0m dasp_sample v0.11.0
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m http-range-header v0.4.2
+[1m[92m   Compiling[0m tower-http v0.7.1
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m   Compiling[0m axum v0.8.9
+[1m[92m   Compiling[0m petname v3.2.0
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m   Compiling[0m clap v4.6.10
+[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[92m   Compiling[0m ratatui v0.30.2
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m ratatui-textarea v0.9.5
+[1m[92m   Compiling[0m pbkdf2 v0.13.0
+[1m[92m   Compiling[0m fastrand v2.5.0
+[1m[92m   Compiling[0m tempfile v3.27.0
+[1m[92m   Compiling[0m serial_test v4.0.1
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:256:13
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m|[0m             db_encryption::derive_identity_key(&identity_secret)
+    [1m[94m|[0m             [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Option<[u8; 32]>`, found `[u8; 32]`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected enum `[1m[35mstd::option::Option<[u8; 32]>[0m`
+              found array `[1m[35m[u8; 32][0m`
+[1m[96mhelp[0m: try wrapping the expression in `Some`
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m| [0m            [92mSome([0mdb_encryption::derive_identity_key(&identity_secret)[92m)[0m
+    [1m[94m|[0m             [92m+++++[0m                                                    [92m+[0m
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:258:79
+    [1m[94m|[0m
+[1m[94m258[0m [1m[94m|[0m         let pragma = format!("PRAGMA key = {}", db_encryption::pragma_key_hex(&key));
+    [1m[94m|[0m                                                 [1m[94m-----------------------------[0m [1m[91m^^^^[0m [1m[91mexpected `&[u8; 32]`, found `&Option<[u8; 32]>`[0m
+    [1m[94m|[0m                                                 [1m[94m|[0m
+    [1m[94m|[0m                                                 [1m[94marguments to this function are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected reference `&[1m[35m[u8; 32][0m`
+               found reference `&[1m[35mstd::option::Option<[u8; 32]>[0m`
+[1m[92mnote[0m: function defined here
+   [1m[94m--> [0msrc/db_encryption.rs:94:8
+    [1m[94m|[0m
+[1m[94m 94[0m [1m[94m|[0m pub fn pragma_key_hex(key: &[u8; DB_KEY_LEN]) -> String {
+    [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^[0m [1m[94m----------------------[0m
+
+[1mFor more information about this error, try `rustc --explain E0308`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (lib) due to 2 previous errors
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+[1m[91merror[0m: could not compile `p2p_app` (lib test) due to 2 previous errors
+Exit code: 101
+
+--- build [FAIL (exit 101)] ---
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.26
+[1m[92m   Compiling[0m libc v0.2.189
+[1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m pin-project-lite v0.2.17
+[1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m critical-section v1.2.0
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m smallvec v1.16.1
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m futures-task v0.3.34
+[1m[92m   Compiling[0m errno v0.3.14
+[1m[92m   Compiling[0m find-msvc-tools v0.1.13
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m   Compiling[0m signal-hook-registry v1.4.8
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m cc v1.4.7
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m zeroize v1.9.0
+[1m[92m   Compiling[0m mio v1.2.3
+[1m[92m   Compiling[0m serde_derive v1.0.229
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m   Compiling[0m stable_deref_trait v1.2.1
+[1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m   Compiling[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m socket2 v0.6.5
+[1m[92m   Compiling[0m zerovec v0.11.8
+[1m[92m   Compiling[0m cmov v0.5.4
+[1m[92m   Compiling[0m semver v1.0.28
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m rand_core v0.10.1
+[1m[92m   Compiling[0m rustc_version v0.4.1
+[1m[92m   Compiling[0m ctutils v0.4.7
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m   Compiling[0m const-oid v0.10.2
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m getrandom v0.4.3
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m writeable v0.6.4
+[1m[92m   Compiling[0m litemap v0.8.3
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m   Compiling[0m utf8_iter v1.0.4
+[1m[92m   Compiling[0m data-encoding v2.11.1
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m chacha20 v0.10.2
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m rand v0.10.3
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m unsigned-varint v0.8.0
+[1m[92m   Compiling[0m allocator-api2 v0.2.21
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m hmac v0.13.0
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m signature v3.0.0
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m ed25519 v3.0.0
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m sha2 v0.11.3
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m byteorder v1.5.0
+[1m[92m   Compiling[0m const-str v0.4.3
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m data-encoding-macro v0.1.21
+[1m[92m   Compiling[0m hkdf v0.13.0
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m bs58 v0.5.1
+[1m[92m   Compiling[0m base-x v0.2.11
+[1m[92m   Compiling[0m base45 v3.2.0
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m multibase v0.9.3
+[1m[92m   Compiling[0m arrayref v0.3.9
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m web-time v1.1.0
+[1m[92m   Compiling[0m futures-timer v3.0.3
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
+[1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m autocfg v1.5.1
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m cfg_aliases v0.2.2
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m cmake v0.1.58
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m dunce v1.0.5
+[1m[92m   Compiling[0m fs_extra v1.3.0
+[1m[92m   Compiling[0m deranged v0.5.8
+[1m[92m   Compiling[0m num_threads v0.1.7
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m ident_case v1.0.1
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m untrusted v0.9.0
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m paste v1.0.15
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m lazy_static v1.5.0
+[1m[92m   Compiling[0m rustversion v1.0.23
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m http v1.5.0
+[1m[92m   Compiling[0m asynchronous-codec v0.7.0
+[1m[92m   Compiling[0m rustls-pki-types v1.15.1
+[1m[92m   Compiling[0m getrandom v0.2.17
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m ryu v1.0.23
+[1m[92m   Compiling[0m minimal-lexical v0.2.1
+[1m[92m   Compiling[0m nom v7.1.3
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m netlink-packet-core v0.8.2
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m synstructure v0.13.2
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+[1m[92m   Compiling[0m castaway v0.2.4
+[1m[92m   Compiling[0m rusticata-macros v4.1.0
+[1m[92m   Compiling[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m unicode-width v0.2.3
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m convert_case v0.10.0
+[1m[92m   Compiling[0m unicode-truncate v2.0.1
+[1m[92m   Compiling[0m asn1-rs v0.7.2
+[1m[92m   Compiling[0m strum v0.28.0
+[1m[92m   Compiling[0m netlink-proto v0.12.2
+[1m[92m   Compiling[0m kasuari v0.4.12
+[1m[92m   Compiling[0m compact_str v0.9.1
+[1m[92m   Compiling[0m netlink-packet-route v0.28.0
+[1m[92m   Compiling[0m http-body v1.1.0
+[1m[92m   Compiling[0m num-integer v0.1.47
+[1m[92m   Compiling[0m lru v0.18.4
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m vcpkg v0.2.15
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m indoc v2.0.7
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m   Compiling[0m tinyvec v1.13.3
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m   Compiling[0m ppv-lite86 v0.2.21
+[1m[92m   Compiling[0m rtnetlink v0.20.0
+[1m[92m   Compiling[0m ratatui-core v0.1.2
+[1m[92m   Compiling[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m   Compiling[0m rand_core v0.9.5
+[1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m siphasher v1.0.3
+[1m[92m   Compiling[0m litrs v1.0.0
+[1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m parking v2.2.1
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m tower-service v0.3.3
+[1m[92m   Compiling[0m gimli v0.32.3
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m document-features v0.2.12
+[1m[92m   Compiling[0m event-listener v5.4.2
+[1m[92m   Compiling[0m if-watch v3.2.2
+[1m[92m   Compiling[0m fastbloom v0.17.0
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m rand_chacha v0.9.0
+[1m[92m   Compiling[0m derive_more v2.1.1
+[1m[92m   Compiling[0m der-parser v10.0.0
+[1m[92m   Compiling[0m addr2line v0.25.1
+[1m[92m   Compiling[0m signal-hook-mio v0.2.5
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m matchers v0.2.0
+[1m[92m   Compiling[0m pem v3.0.6
+[1m[92m   Compiling[0m sharded-slab v0.1.7
+[1m[92m   Compiling[0m yasna v0.5.2
+[1m[92m   Compiling[0m quinn v0.11.12
+[1m[92m   Compiling[0m line-clipping v0.3.8
+[1m[92m   Compiling[0m alsa-sys v0.4.0
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m rand_pcg v0.10.2
+[1m[92m   Compiling[0m tracing-log v0.2.0
+[1m[92m   Compiling[0m thread_local v1.1.10
+[1m[92m   Compiling[0m rustc-demangle v0.1.28
+[1m[92m   Compiling[0m mime v0.3.17
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m nu-ansi-term v0.50.3
+[1m[92m   Compiling[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m lru-slab v0.1.3
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m httpdate v1.0.3
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m backtrace v0.3.76
+[1m[92m   Compiling[0m ratatui-widgets v0.3.2
+[1m[92m   Compiling[0m rcgen v0.13.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m   Compiling[0m x509-parser v0.18.1
+[1m[92m   Compiling[0m concurrent-queue v2.5.0
+[1m[92m   Compiling[0m crossterm v0.29.0
+[1m[92m   Compiling[0m rand v0.9.5
+[1m[92m   Compiling[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m sha1 v0.10.7
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m   Compiling[0m inout v0.1.4
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m   Compiling[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m dart-sys v4.1.5
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m yasna v0.6.0
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m iana-time-zone v0.1.65
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m   Compiling[0m nohash-hasher v0.2.0
+[1m[92m   Compiling[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m build-target v0.4.0
+[1m[92m   Compiling[0m anstyle-query v1.1.5
+[1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m   Compiling[0m hyper v1.11.1
+[1m[92m   Compiling[0m yamux v0.14.0
+[1m[92m   Compiling[0m chrono v0.4.45
+[1m[92m   Compiling[0m uint v0.10.1
+[1m[92m   Compiling[0m md-5 v0.10.6
+[1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m cipher v0.4.4
+[1m[92m   Compiling[0m tungstenite v0.29.0
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m   Compiling[0m ratatui-crossterm v0.1.2
+[1m[92m   Compiling[0m tracing-error v0.2.1
+[1m[92m   Compiling[0m hickory-proto v0.26.3
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m universal-hash v0.5.1
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m   Compiling[0m num_cpus v1.17.0
+[1m[92m   Compiling[0m clap_lex v1.1.1
+[1m[92m   Compiling[0m owo-colors v4.4.0
+[1m[92m   Compiling[0m hex_fmt v0.3.0
+[1m[92m   Compiling[0m indenter v0.3.4
+[1m[92m   Compiling[0m base64 v0.23.1
+[1m[92m   Compiling[0m opaque-debug v0.3.1
+[1m[92m   Compiling[0m atomic v0.5.3
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m   Compiling[0m sqlstate v0.2.0
+[1m[92m   Compiling[0m downcast-rs v2.0.2
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m   Compiling[0m allo-isolate v0.1.27
+[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m clap_builder v4.6.10
+[1m[92m   Compiling[0m diesel v2.4.0
+[1m[92m   Compiling[0m threadpool v1.8.1
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m alsa v0.11.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m   Compiling[0m tokio-tungstenite v0.29.0
+[1m[92m   Compiling[0m chacha20 v0.9.1
+[1m[92m   Compiling[0m libp2p-autonat v0.16.0
+[1m[92m   Compiling[0m libp2p-kad v0.49.0
+[1m[92m   Compiling[0m hyper-util v0.1.20
+[1m[92m   Compiling[0m libp2p-yamux v0.48.0
+[1m[92m   Compiling[0m axum-core v0.5.6
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m ratatui-macros v0.7.2
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m libp2p-identify v0.48.0
+[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
+[1m[92m   Compiling[0m libp2p-relay v0.22.0
+[1m[92m   Compiling[0m serde_urlencoded v0.7.1
+[1m[92m   Compiling[0m libp2p-ping v0.48.0
+[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
+[1m[92m   Compiling[0m aead v0.5.2
+[1m[92m   Compiling[0m serde_path_to_error v0.1.20
+[1m[92m   Compiling[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m clap_derive v4.6.9
+[1m[92m   Compiling[0m delegate-attr v0.3.1
+[1m[92m   Compiling[0m petname-macros v3.2.0
+[1m[92m   Compiling[0m http-range-header v0.4.2
+[1m[92m   Compiling[0m dasp_sample v0.11.0
+[1m[92m   Compiling[0m matchit v0.8.4
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m axum v0.8.9
+[1m[92m   Compiling[0m petname v3.2.0
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
+[1m[92m   Compiling[0m tower-http v0.7.1
+[1m[92m   Compiling[0m clap v4.6.10
+[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
+[1m[92m   Compiling[0m ratatui v0.30.2
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m ratatui-textarea v0.9.5
+[1m[92m   Compiling[0m pbkdf2 v0.13.0
+[1m[92m   Compiling[0m rustls-webpki v0.103.16
+[1m[92m   Compiling[0m quinn-proto v0.11.19
+[1m[92m   Compiling[0m futures-rustls v0.26.0
+[1m[92m   Compiling[0m libp2p-tls v0.7.0
+[1m[92m   Compiling[0m libp2p-quic v0.14.0
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:256:13
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m|[0m             db_encryption::derive_identity_key(&identity_secret)
+    [1m[94m|[0m             [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Option<[u8; 32]>`, found `[u8; 32]`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected enum `[1m[35mstd::option::Option<[u8; 32]>[0m`
+              found array `[1m[35m[u8; 32][0m`
+[1m[96mhelp[0m: try wrapping the expression in `Some`
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m| [0m            [92mSome([0mdb_encryption::derive_identity_key(&identity_secret)[92m)[0m
+    [1m[94m|[0m             [92m+++++[0m                                                    [92m+[0m
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:258:79
+    [1m[94m|[0m
+[1m[94m258[0m [1m[94m|[0m         let pragma = format!("PRAGMA key = {}", db_encryption::pragma_key_hex(&key));
+    [1m[94m|[0m                                                 [1m[94m-----------------------------[0m [1m[91m^^^^[0m [1m[91mexpected `&[u8; 32]`, found `&Option<[u8; 32]>`[0m
+    [1m[94m|[0m                                                 [1m[94m|[0m
+    [1m[94m|[0m                                                 [1m[94marguments to this function are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected reference `&[1m[35m[u8; 32][0m`
+               found reference `&[1m[35mstd::option::Option<[u8; 32]>[0m`
+[1m[92mnote[0m: function defined here
+   [1m[94m--> [0msrc/db_encryption.rs:94:8
+    [1m[94m|[0m
+[1m[94m 94[0m [1m[94m|[0m pub fn pragma_key_hex(key: &[u8; DB_KEY_LEN]) -> String {
+    [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^[0m [1m[94m----------------------[0m
+
+[1mFor more information about this error, try `rustc --explain E0308`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (lib) due to 2 previous errors
+Exit code: 101
+
+--- minimal [PASS] ---
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m smallvec v1.16.1
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m cc v1.4.7
+[1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m mio v1.2.3
+[1m[92m   Compiling[0m multibase v0.9.3
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m netlink-packet-route v0.28.0
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m netlink-proto v0.12.2
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m   Compiling[0m asynchronous-codec v0.7.0
+[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m rtnetlink v0.20.0
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m if-watch v3.2.2
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m yamux v0.14.0
+[1m[92m   Compiling[0m chrono v0.4.45
+[1m[92m   Compiling[0m hickory-proto v0.26.3
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m   Compiling[0m tracing-error v0.2.1
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m universal-hash v0.5.1
+[1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m   Compiling[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m   Compiling[0m libp2p-yamux v0.48.0
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m diesel v2.4.0
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
+[1m[92m   Compiling[0m libp2p-ping v0.48.0
+[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
+[1m[33mwarning[0m[1m: unused imports: `Mutex` and `OnceLock`[0m
+  [1m[94m--> [0msrc/swarm_handler.rs:17:17
+   [1m[94m|[0m
+[1m[94m17[0m [1m[94m|[0m use std::sync::{Mutex, OnceLock};
+   [1m[94m|[0m                 [1m[33m^^^^^[0m  [1m[33m^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m: `p2p_app` (lib) generated 1 warning (run `cargo fix --lib -p p2p_app` to apply 1 suggestion)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 55.12s
+Exit code: 0
+
+
+============================================================
+Phase 3 - Security & Documentation
+============================================================
+
+--- audit [FAIL (exit 1)] ---
+[0m[0m[1m[32m    Fetching[0m advisory database from `https://github.com/RustSec/advisory-db.git`
+[0m[0m[1m[32m      Loaded[0m 1627 security advisories (from /home/runner/.cargo/advisory-db)
+[0m[0m[1m[32m    Updating[0m crates.io index
+[0m[0m[1m[32m    Scanning[0m Cargo.lock for vulnerabilities (580 crate dependencies)
+[0m[0m[1m[31mCrate:    [0m serde_json
+[0m[0m[1m[31mVersion:  [0m 1.0.154
+[0m[0m[1m[31mTitle:    [0m Deserializing RawValue from Map skips JSON validation
+[0m[0m[1m[31mDate:     [0m 2026-12-06
+[0m[0m[1m[31mID:       [0m RUSTSEC-2026-0649
+[0m[0m[1m[31mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0649
+[0m[0m[1m[31mSolution: [0m Upgrade to >=1.0.157 (patched)
+
+[0m[0m[1m[31mCrate:    [0m serde_json
+[0m[0m[1m[31mVersion:  [0m 1.0.154
+[0m[0m[1m[31mTitle:    [0m Parsing Value from untrusted input can overflow stack
+[0m[0m[1m[31mDate:     [0m 2026-12-06
+[0m[0m[1m[31mID:       [0m RUSTSEC-2026-0650
+[0m[0m[1m[31mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0650
+[0m[0m[1m[31mSolution: [0m Upgrade to >=1.0.157 (patched)
+
+[0m[0m[1m[31mCrate:    [0m sqlcipher-src
+[0m[0m[1m[31mVersion:  [0m 419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[0m[0m[1m[31mTitle:    [0m `sqlcipher-src` via C SQLite CVE-2026-119375
+[0m[0m[1m[31mDate:     [0m 2026-10-30
+[0m[0m[1m[31mID:       [0m RUSTSEC-2026-0502
+[0m[0m[1m[31mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0502
+[0m[0m[1m[31mSeverity: [0m 6.8 (medium)
+[0m[0m[1m[31mSolution: [0m Upgrade to >=420.0.0 (patched)
+
+[0m[0m[1m[33mCrate:    [0m chrono
+[0m[0m[1m[33mVersion:  [0m 0.4.45
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m chrono is unmaintained
+[0m[0m[1m[33mDate:     [0m 2026-09-14
+[0m[0m[1m[33mID:       [0m RUSTSEC-2026-0543
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0543
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m paste
+[0m[0m[1m[33mVersion:  [0m 1.0.15
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m paste - no longer maintained
+[0m[0m[1m[33mDate:     [0m 2024-10-07
+[0m[0m[1m[33mID:       [0m RUSTSEC-2024-0436
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2024-0436
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m pin-project-lite
+[0m[0m[1m[33mVersion:  [0m 0.2.17
+[0m[0m[1m[33mWarning:  [0m yanked
+
+[0m[0m[1m[33mCrate:    [0m yoke-derive
+[0m[0m[1m[33mVersion:  [0m 0.8.3
+[0m[0m[1m[33mWarning:  [0m yanked
+
+[0m[0m[1m[31merror:[0m 3 vulnerabilities found!
+[0m[0m[1m[33mwarning:[0m 4 allowed warnings found
+Exit code: 1
+
+--- doclinks [PASS] ---
+ok: 576 relative link(s) across 203 Markdown file(s) resolve
+Exit code: 0
+
+--- docs [FAIL (exit 101)] ---
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m    Checking[0m crossterm v0.29.0
+[1m[92m    Checking[0m ratatui-crossterm v0.1.2
+[1m[92m    Checking[0m ratatui v0.30.2
+[1m[92m    Checking[0m ratatui-textarea v0.9.5
+[1m[92m Documenting[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m    Checking[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/mobile_api.rs:38:5
+   [1m[94m|[0m
+[1m[94m38[0m [1m[94m|[0m     pub label: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: requested on the command line with `-W missing-docs`
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/mobile_api.rs:39:5
+   [1m[94m|[0m
+[1m[94m39[0m [1m[94m|[0m     pub detail: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+  [1m[94m--> [0msrc/settings.rs:95:5
+   [1m[94m|[0m
+[1m[94m95[0m [1m[94m|[0m     Unset,
+   [1m[94m|[0m     [1m[33m^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+  [1m[94m--> [0msrc/settings.rs:96:5
+   [1m[94m|[0m
+[1m[94m96[0m [1m[94m|[0m     Enabled,
+   [1m[94m|[0m     [1m[33m^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+  [1m[94m--> [0msrc/settings.rs:97:5
+   [1m[94m|[0m
+[1m[94m97[0m [1m[94m|[0m     Disabled,
+   [1m[94m|[0m     [1m[33m^^^^^^^^[0m
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:256:13
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m|[0m             db_encryption::derive_identity_key(&identity_secret)
+    [1m[94m|[0m             [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[91mexpected `Option<[u8; 32]>`, found `[u8; 32]`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected enum `[1m[35mstd::option::Option<[u8; 32]>[0m`
+              found array `[1m[35m[u8; 32][0m`
+[1m[96mhelp[0m: try wrapping the expression in `Some`
+    [1m[94m|[0m
+[1m[94m256[0m [1m[94m| [0m            [92mSome([0mdb_encryption::derive_identity_key(&identity_secret)[92m)[0m
+    [1m[94m|[0m             [92m+++++[0m                                                    [92m+[0m
+
+[1m[91merror[E0308][0m[1m: mismatched types[0m
+   [1m[94m--> [0msrc/db.rs:258:79
+    [1m[94m|[0m
+[1m[94m258[0m [1m[94m|[0m         let pragma = format!("PRAGMA key = {}", db_encryption::pragma_key_hex(&key));
+    [1m[94m|[0m                                                 [1m[94m-----------------------------[0m [1m[91m^^^^[0m [1m[91mexpected `&[u8; 32]`, found `&Option<[u8; 32]>`[0m
+    [1m[94m|[0m                                                 [1m[94m|[0m
+    [1m[94m|[0m                                                 [1m[94marguments to this function are incorrect[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: expected reference `&[1m[35m[u8; 32][0m`
+               found reference `&[1m[35mstd::option::Option<[u8; 32]>[0m`
+[1m[92mnote[0m: function defined here
+   [1m[94m--> [0msrc/db_encryption.rs:94:8
+    [1m[94m|[0m
+[1m[94m 94[0m [1m[94m|[0m pub fn pragma_key_hex(key: &[u8; DB_KEY_LEN]) -> String {
+    [1m[94m|[0m        [1m[92m^^^^^^^^^^^^^^[0m [1m[94m----------------------[0m
+
+[1m[33mwarning[0m[1m: public documentation for `version` links to private item `INVITE_VERSION`[0m
+  [1m[94m--> [0msrc/direct_invite.rs:41:35
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m     /// Format version; must be [`INVITE_VERSION`].
+   [1m[94m|[0m                                   [1m[33m^^^^^^^^^^^^^^[0m [1m[33mthis item is private[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: this link will resolve properly if you pass `--document-private-items`
+   [1m[94m= [0m[1mnote[0m: `#[warn(rustdoc::private_intra_doc_links)]` on by default
+
+[1m[33mwarning[0m[1m: public documentation for `set_visibility` links to private item `effective_public_write`[0m
+   [1m[94m--> [0msrc/shares.rs:520:29
+    [1m[94m|[0m
+[1m[94m520[0m [1m[94m|[0m /// is normalised through [`effective_public_write`], making anonymous writes
+    [1m[94m|[0m                             [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mthis item is private[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: this link will resolve properly if you pass `--document-private-items`
+
+[1m[33mwarning[0m: `p2p_app` (lib doc) generated 7 warnings
+[1mFor more information about this error, try `rustc --explain E0308`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (lib) due to 2 previous errors
+Exit code: 101
+
