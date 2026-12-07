@@ -511,6 +511,7 @@ here so they are not mistaken for unfinished work.
 |---|---|---|
 | FRB 2.13.0 regeneration fixed (ChatMessage/group DTO single-path + FRB-friendly name_origin signature); generated bindings compile and Flutter native uses Rust nameOrigin | 2026-12-07 | `61288e7b`, `187a860c`, `99d7cb19` |
 | Canonical reply quoted-header exposed via Rust/FRB/web NodeApi (Rust-owned formatting rule) | 2026-12-07 | `db30ca3d` |
+| Canonical message sender label exposed via Rust/FRB/web NodeApi (nickname/peer-tail/Me rule) | 2026-12-07 | `8ca01a36` |
 | Web attachmentPath guard test accepts queue-not-running response shape after save | 2026-12-06 | `108b75b4` |
 | Flutter reply quote header canonicalized like Rust (newline/length parity) + widget/unit tests | 2026-12-06 | `365df1a1`, `f306ad42` |
 | Location track display rows are Rust-owned (Flutter + TUI preview parity) | 2026-12-05 | [`archive/2026-12-05_rust_owned_track_point_rows.md`](archive/2026-12-05_rust_owned_track_point_rows.md) |
