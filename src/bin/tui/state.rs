@@ -6,6 +6,7 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 mod contacts;
+mod editing;
 mod prompts;
 mod shares;
 mod transcript;
@@ -550,11 +551,6 @@ pub struct ShareGrantPrompt {
     pub action: ShareGrantAction,
 }
 
-/// Position of a specific DB id in an aligned queue (newest wins).
-fn index_of_db_id(ids: &VecDeque<Option<i32>>, id: i32) -> Option<usize> {
-    ids.iter().rposition(|slot| *slot == Some(id))
-}
-
 impl AppState {
     /// True while a modal prompt owns the shared input. See
     /// [`p2p_app::InputMode::is_modal_editor`] for why Contacts search is not
@@ -741,137 +737,6 @@ impl AppState {
 
     /// Remove the prompted row from the conversation's aligned queues after the
     /// DB tombstone succeeded. Only local state changes — no swarm command.
-    /// Returns false (leaving state untouched) if the row is no longer present.
-    pub fn remove_deleted_message(&mut self, prompt: &DeleteMessagePrompt) -> bool {
-        use p2p_app::tui_tabs::TabContent;
-
-        match &prompt.tab_content {
-            TabContent::Chat => {
-                let Some(idx) = index_of_db_id(&self.message_db_ids, prompt.message_id) else {
-                    return false;
-                };
-                let _ = self.message_db_ids.remove(idx);
-                let _ = self.message_ids.remove(idx);
-                let _ = self.messages.remove(idx);
-                self.chat_scroll_offset = self.chat_scroll_offset.min(self.messages.len());
-                self.invalidate_rendered_selection(&TabContent::Chat);
-                true
-            }
-            TabContent::Direct(peer_id) => {
-                let Some(ids) = self.dm_message_db_ids.get_mut(peer_id) else {
-                    return false;
-                };
-                let Some(idx) = index_of_db_id(ids, prompt.message_id) else {
-                    return false;
-                };
-                let _ = ids.remove(idx);
-                if let Some(ids) = self.dm_message_ids.get_mut(peer_id) {
-                    let _ = ids.remove(idx);
-                }
-                if let Some(msgs) = self.dm_messages.get_mut(peer_id) {
-                    let _ = msgs.remove(idx);
-                    if let Some(offset) = self.dm_scroll_state.get_mut(peer_id) {
-                        offset.0 = offset.0.min(msgs.len());
-                    }
-                }
-                self.invalidate_rendered_selection(&TabContent::Direct(peer_id.clone()));
-                true
-            }
-            TabContent::GroupChat(group_id) => {
-                let Some(ids) = self.group_message_db_ids.get_mut(group_id) else {
-                    return false;
-                };
-                let Some(idx) = index_of_db_id(ids, prompt.message_id) else {
-                    return false;
-                };
-                let _ = ids.remove(idx);
-                if let Some(ids) = self.group_message_ids.get_mut(group_id) {
-                    let _ = ids.remove(idx);
-                }
-                if let Some(msgs) = self.group_messages.get_mut(group_id) {
-                    let _ = msgs.remove(idx);
-                }
-                if let Some(ids) = self.group_message_peer_ids.get_mut(group_id) {
-                    let _ = ids.remove(idx);
-                }
-                if let Some(msgs) = self.group_messages.get(group_id)
-                    && let Some(scroll) = self.group_scroll_state.get_mut(group_id)
-                {
-                    scroll.0 = scroll.0.min(msgs.len());
-                }
-                self.invalidate_rendered_selection(&TabContent::GroupChat(group_id.clone()));
-                true
-            }
-            _ => false,
-        }
-    }
-
-    /// Refresh the prompted row's in-memory line after a successful local edit.
-    /// The replacement is re-rendered from the DB row (text + attachment chip +
-    /// marker), so it matches the next reload exactly. Returns false (leaving
-    /// state untouched) if the row is no longer loaded.
-    pub fn replace_edited_message(&mut self, prompt: &EditMessagePrompt, content: &str) -> bool {
-        use p2p_app::tui_tabs::TabContent;
-
-        let rendered = if prompt.is_group {
-            p2p_app::groups::group_message_display_body(prompt.message_id)
-        } else {
-            p2p_app::messages::message_display_body(prompt.message_id)
-        }
-        .ok()
-        .flatten()
-        .unwrap_or_else(|| p2p_app::fmt::with_edited_marker(content));
-        let replace = |line: &str| p2p_app::reply::with_body(line, &rendered);
-        match &prompt.tab_content {
-            TabContent::Chat => {
-                let Some(idx) = index_of_db_id(&self.message_db_ids, prompt.message_id) else {
-                    return false;
-                };
-                if let Some(line) = self.messages.get_mut(idx) {
-                    let old = line.text.clone();
-                    line.text = replace(&old);
-                }
-                self.invalidate_rendered_selection(&TabContent::Chat);
-                true
-            }
-            TabContent::Direct(peer_id) => {
-                let Some(idx) = self
-                    .dm_message_db_ids
-                    .get(peer_id)
-                    .and_then(|ids| index_of_db_id(ids, prompt.message_id))
-                else {
-                    return false;
-                };
-                if let Some(msgs) = self.dm_messages.get_mut(peer_id)
-                    && let Some(line) = msgs.get_mut(idx)
-                {
-                    let old = line.clone();
-                    *line = replace(&old);
-                }
-                self.invalidate_rendered_selection(&TabContent::Direct(peer_id.clone()));
-                true
-            }
-            TabContent::GroupChat(group_id) => {
-                let Some(idx) = self
-                    .group_message_db_ids
-                    .get(group_id)
-                    .and_then(|ids| index_of_db_id(ids, prompt.message_id))
-                else {
-                    return false;
-                };
-                if let Some(msgs) = self.group_messages.get_mut(group_id)
-                    && let Some(line) = msgs.get_mut(idx)
-                {
-                    let old = line.clone();
-                    *line = replace(&old);
-                }
-                self.invalidate_rendered_selection(&TabContent::GroupChat(group_id.clone()));
-                true
-            }
-            _ => false,
-        }
-    }
-
     /// Apply the local side of leaving `group_id` after the DB rows are gone:
     /// refresh the list, keep the selection in range, drop the in-memory
     /// history (so re-joining starts from the backfill, not stale rows), and
