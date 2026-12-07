@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare, MobileShareGrant;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show MobileAttachment;
-import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareManifest;
+import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
@@ -13,6 +13,7 @@ import 'package:p2p_app_flutter/src/screens/share_publish.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart' show pickFileOverride;
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride, PickFilesOverride;
+import 'package:p2p_app_flutter/src/util/share_peers.dart' show connectedPeerDropdown, effectiveSharePeer;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 class ShareDetailScreen extends StatefulWidget {
@@ -435,6 +436,90 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     }
   }
 
+  Future<void> _renameEntry(ShareEntry entry) async {
+    final publish = widget.onPublish;
+    final manifest = _manifest;
+    if (publish == null || manifest == null || _folderBusy) return;
+    final controller = TextEditingController(text: entry.path);
+    String? preferredPeer = widget.peerIds.isNotEmpty ? widget.peerIds.first : null;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => AlertDialog(
+          title: const Text('Rename file'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                key: const Key('share-rename-input'),
+                controller: controller,
+                decoration: const InputDecoration(labelText: 'New path'),
+              ),
+              const SizedBox(height: 12),
+              connectedPeerDropdown(
+                fieldKey: const Key('share-rename-peer'),
+                value: preferredPeer,
+                peerIds: widget.peerIds,
+                onChanged: (v) => setState(() => preferredPeer = v),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              key: const Key('share-rename-confirm'),
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Rename'),
+            ),
+          ],
+        ),
+      ),
+    );
+    final newPath = controller.text.trim();
+    controller.dispose();
+    if (confirmed != true || newPath.isEmpty || newPath == entry.path) return;
+    final peer = effectiveSharePeer(widget.peerIds, preferredPeer);
+    if (peer == null) {
+      setState(() => _folderError = 'No connected peer to publish to.');
+      return;
+    }
+    setState(() {
+      _folderBusy = true;
+      _folderError = null;
+    });
+    try {
+      final revised = ShareManifest(
+        shareId: manifest.shareId,
+        name: manifest.name,
+        revision: manifest.revision,
+        entries: [
+          for (final e in manifest.entries)
+            if (e.path == entry.path)
+              ShareEntry(
+                path: newPath,
+                fileId: e.fileId,
+                size: e.size,
+                mime: e.mime,
+                sizeLabel: e.sizeLabel,
+              )
+            else
+              e,
+        ]..sort((a, b) => a.path.compareTo(b.path)),
+      );
+      await publish(peer, BigInt.from(_share.revision.toInt()), revised);
+      if (!mounted) return;
+      await _reload();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _folderError = 'Rename failed: $e');
+    } finally {
+      if (mounted) setState(() => _folderBusy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -551,6 +636,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
             leading: const Icon(Icons.insert_drive_file),
             title: Text(entry.path),
             subtitle: Text('${entry.sizeLabel} · ${_shortId(entry.fileId)}'),
+            trailing: widget.onPublish == null
+                ? null
+                : IconButton(
+                    key: Key('share-rename-${entry.path}'),
+                    icon: const Icon(Icons.edit_outlined),
+                    tooltip: 'Rename',
+                    onPressed: _folderBusy
+                        ? null
+                        : () => _renameEntry(entry),
+                  ),
           ),
         );
       }
