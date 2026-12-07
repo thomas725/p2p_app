@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       111 |
-| Total Rust Lines      |    49,389 |
-| Total Rust Chars      | 1,890,394 |
-| Avg Lines/Rust File   |       444 |
-| Avg Chars/Rust File   |    17,030 |
+| Total Rust Files      |       112 |
+| Total Rust Lines      |    49,399 |
+| Total Rust Chars      | 1,890,940 |
+| Avg Lines/Rust File   |       441 |
+| Avg Chars/Rust File   |    16,883 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,565 |
 | Total Dart Chars      |   978,752 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 184 files, 81,020 lines, 2,908,902 characters
+**Grand Total:** 185 files, 81,030 lines, 2,909,448 characters
 
 ## Rust Source Files
 
@@ -62,7 +62,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 14515 |   376 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     6 | 56322 |  1513 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     6 | 49685 |  1322 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  6475 |   195 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 | 59332 |  1593 |        - |       - | Network event translation                          |
@@ -121,6 +121,7 @@
 | src/mobile_node         | chat.rs                |     5 |  5353 |   160 |        - |       - | Source file                                        |
 | src/mobile_node         | event_json.rs          |     4 | 13260 |   366 |        - |       - | Source file                                        |
 | src/mobile_node         | groups.rs              |     4 |  7752 |   195 |        - |       - | Group management & persistence                     |
+| src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
 | src/swarm_handler       | dm.rs                  |     5 | 16419 |   393 |        - |       - | Source file                                        |
 | src/swarm_handler       | groups.rs              |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
@@ -138,7 +139,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
 
-**Total:** 111 files, 49,389 lines, 1,890,394 characters
+**Total:** 112 files, 49,399 lines, 1,890,940 characters
 
 ## Rust Test Files
 
