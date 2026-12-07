@@ -659,6 +659,19 @@ class FrbNodeApi implements NodeApi {
   );
 
   @override
+  Future<shares.ShareManifest> addUploadedFileToShare({
+    required String shareId,
+    required String fileId,
+    required String path,
+    String? mime,
+  }) =>
+      throw UnsupportedError('addUploadedFileToShare is web-only');
+
+  @override
+  Future<MobileAttachment> uploadBytes(Uint8List bytes, String name) =>
+      throw UnsupportedError('uploadBytes is web-only');
+
+  @override
   Future<void> requestPeerShares(String peerId) =>
       bridge.requestPeerShares(peerId: peerId);
 

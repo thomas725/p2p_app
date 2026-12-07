@@ -529,6 +529,19 @@ abstract class NodeApi {
     bool allowSymlinks = false,
   });
 
+  /// Web-only: attach an already-uploaded (content-addressed) blob to a share.
+  /// Native clients use [addFilesToShare] with local paths instead.
+  Future<ShareManifest> addUploadedFileToShare({
+    required String shareId,
+    required String fileId,
+    required String path,
+    String? mime,
+  });
+
+  /// Web-only: upload raw bytes to the node and return the content-addressed
+  /// descriptor. Native clients never call this (they hand Rust a local path).
+  Future<MobileAttachment> uploadBytes(Uint8List bytes, String name);
+
   Future<void> requestPeerShares(String peerId);
 
   Future<void> requestShareManifest({

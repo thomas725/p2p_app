@@ -1393,6 +1393,40 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  Future<ShareManifest> Function(
+    String shareId,
+    String fileId,
+    String path,
+    String? mime,
+  )?
+  addUploadedFileToShareOverride;
+
+  @override
+  Future<ShareManifest> addUploadedFileToShare({
+    required String shareId,
+    required String fileId,
+    required String path,
+    String? mime,
+  }) async {
+    _record('addUploadedFileToShare', (
+      shareId: shareId,
+      fileId: fileId,
+      path: path,
+      mime: mime,
+    ));
+    final override = addUploadedFileToShareOverride;
+    if (override != null) {
+      return override(shareId, fileId, path, mime);
+    }
+    throw UnimplementedError('addUploadedFileToShare($shareId, $fileId, $path)');
+  }
+
+  @override
+  Future<MobileAttachment> uploadBytes(Uint8List bytes, String name) async {
+    _record('uploadBytes', (bytes: bytes, name: name));
+    throw UnimplementedError('uploadBytes($name)');
+  }
+
   @override
   Future<void> requestPeerShares(String peerId) => throw UnimplementedError();
 

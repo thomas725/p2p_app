@@ -1374,6 +1374,28 @@ class HttpNodeApi implements NodeApi {
   );
 
   @override
+  Future<ShareManifest> addUploadedFileToShare({
+    required String shareId,
+    required String fileId,
+    required String path,
+    String? mime,
+  }) async => shareManifestFromJson(
+    (await _call('addUploadedFileToShare', {
+          'shareId': shareId,
+          'fileId': fileId,
+          'path': path,
+          'mime': ?mime,
+        })
+        as Map<String, dynamic>),
+  );
+
+  @override
+  Future<MobileAttachment> uploadBytes(Uint8List bytes, String name) async {
+    final body = await _upload(_transport!, bytes, name);
+    return attachmentFromJson(body['attachment']);
+  }
+
+  @override
   Future<void> requestPeerShares(String peerId) async {
     await _call('requestPeerShares', {'peerId': peerId});
   }

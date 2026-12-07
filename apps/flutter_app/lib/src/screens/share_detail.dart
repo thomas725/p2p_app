@@ -3,12 +3,14 @@ import 'dart:async' show unawaited;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
-import 'package:p2p_app_flutter/src/rust/api.dart'
-    show MobileShare, MobileShareGrant;
+import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare, MobileShareGrant;
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show MobileAttachment;
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareManifest;
+import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
 import 'package:p2p_app_flutter/src/screens/share_publish.dart';
+import 'package:p2p_app_flutter/src/util/attachments.dart' show pickFileOverride;
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride, PickFilesOverride;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
@@ -27,6 +29,7 @@ class ShareDetailScreen extends StatefulWidget {
     this.onBindShare,
     this.onSnapshotShare,
     this.onAddFiles,
+    this.onUploadFile,
     this.pickDirectory,
     this.pickFiles,
     this.shareRows,
@@ -82,6 +85,10 @@ class ShareDetailScreen extends StatefulWidget {
     bool allowSymlinks,
   })?
   onAddFiles;
+
+  /// Web-only: upload a single file and attach it to the share.
+  final Future<ShareManifest> Function(String shareId, MobileAttachment attachment)?
+  onUploadFile;
 
   /// Directory picker used by [onBindShare]. Kept separate from the bind
   /// callback so widget tests can drive the flow without a platform channel.
@@ -394,6 +401,40 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     }
   }
 
+  Future<void> _uploadFile() async {
+    final upload = widget.onUploadFile;
+    if (_folderBusy || upload == null) return;
+    setState(() {
+      _folderBusy = true;
+      _folderError = null;
+    });
+    try {
+      final picked = await pickFileOverride();
+      if (!mounted) return;
+      if (picked == null) {
+        setState(() => _folderBusy = false);
+        return;
+      }
+      final bytes = picked.bytes;
+      if (bytes == null) {
+        // On native transports the picker yields a path; web uploads bytes.
+        setState(() => _folderError = 'No bytes to upload.');
+        return;
+      }
+      final attachment = await nodeApi.uploadBytes(bytes, picked.name);
+      final upload = widget.onUploadFile;
+      if (upload == null) return;
+      await upload(_share.shareId, attachment);
+      if (!mounted) return;
+      await _reload();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _folderError = 'Failed to upload file: $e');
+    } finally {
+      if (mounted) setState(() => _folderBusy = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -549,6 +590,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
               onPressed: widget.pickFiles == null || _folderBusy
                   ? null
                   : _addFiles,
+            ),
+          if (widget.onUploadFile != null)
+            FilledButton.tonalIcon(
+              key: const Key('share-upload-file'),
+              icon: const Icon(Icons.upload_file),
+              label: const Text('Upload file'),
+              onPressed: _folderBusy ? null : _uploadFile,
             ),
           if (widget.onSnapshotShare != null)
             FilledButton.tonalIcon(

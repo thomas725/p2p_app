@@ -1701,6 +1701,14 @@ class _HomeScreenState extends State<HomeScreen> {
             onBindShare: nativeFolders ? _bindShare : null,
             onSnapshotShare: nativeFolders ? _snapshotShare : null,
             onAddFiles: nativeFolders ? _addFilesToShare : null,
+            onUploadFile: !nativeFolders
+                ? (shareId, attachment) => nodeApi.addUploadedFileToShare(
+                      shareId: shareId,
+                      fileId: attachment.fileId,
+                      path: attachment.name,
+                      mime: attachment.mime,
+                    )
+                : null,
             pickDirectory: nativeFolders ? pickDirectoryOverride : null,
             pickFiles: nativeFolders ? pickFilesOverride : null,
             peerIds: peerIds,

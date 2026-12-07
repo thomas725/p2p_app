@@ -169,7 +169,7 @@ Legend: ✅ shipped+tested, ❌ missing, W waived(reason).
 | Shares: create | ✅ | ✅ | ✅ | |
 | Shares: bind/clear folder | ✅ | ✅ | ✅ (native) | web rejects server paths |
 | Shares: snapshot | ✅ | ✅ | ✅ (via publish) | |
-| Shares: add files | ✅ | ✅ | W (web one-time send works via /api/upload + msg attachments; share folder-sync needs managed-folder file manager — P-A-web-01, tracked) | |
+| Shares: add files | ✅ | ✅ | ✅ (backend: addUploadedFileToShare; Flutter web file manager UI is P-A-web-02) | P-A-web-01 done (backend) |
 | Shares: delete (local) | ✅ | ✅ | ✅ | |
 | Shares: publish deletions | ✅ | ✅ | ✅ | |
 | Shares: grants (add/revoke) | ✅ | ✅ | ✅ | |
