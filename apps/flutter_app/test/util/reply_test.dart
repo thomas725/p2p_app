@@ -101,6 +101,66 @@ void main() {
         '',
       );
     });
+
+    test('matches the Rust-owned NodeApi rule for every case', () async {
+      final api = FakeNodeApi();
+      final cases = <({ChatMessage message, bool? isOwn})>[
+        (
+          message: _msg(
+            peerId: '1234567890abcdef',
+            sent: false,
+            senderNickname: 'Alice',
+          ),
+          isOwn: null,
+        ),
+        (
+          message: _msg(
+            peerId: '1234567890abcdef',
+            sent: false,
+            senderNickname: null,
+          ),
+          isOwn: null,
+        ),
+        (
+          message: _msg(peerId: null, sent: true, senderNickname: null),
+          isOwn: null,
+        ),
+        // Own row with a peer id still prefers "Me" over the tail.
+        (
+          message: _msg(
+            peerId: '1234567890abcdef',
+            sent: true,
+            senderNickname: null,
+          ),
+          isOwn: true,
+        ),
+        (
+          message: _msg(peerId: null, sent: false, senderNickname: null),
+          isOwn: false,
+        ),
+        (
+          message: _msg(
+            peerId: '1234567890abcdef',
+            sent: false,
+            senderNickname: '',
+          ),
+          isOwn: null,
+        ),
+      ];
+      for (final c in cases) {
+        final own = c.isOwn ?? c.message.peerId == null;
+        expect(
+          messageSenderLabel(c.message, isOwn: c.isOwn),
+          await api.messageSenderLabel(
+            senderNickname: c.message.senderNickname,
+            peerId: c.message.peerId,
+            isOwn: own,
+          ),
+          reason:
+              'peerId=${c.message.peerId} nickname=${c.message.senderNickname} isOwn=${c.isOwn}',
+        );
+      }
+    });
   });
 
   group('NodeApi.messageSenderLabel', () {
