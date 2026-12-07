@@ -6,10 +6,23 @@
 //! keep the cursor on the same contact across re-sorts.
 
 use super::{AppState, ContactNicknamePrompt, TextArea};
-use crate::tui::state::contact_matches;
 use p2p_app::contacts::ContactDeviceInput;
 use p2p_app::messages::PeerMessageStats;
 use std::collections::{HashMap, HashSet, VecDeque};
+
+/// Whether a contact row matches the (lowercased) search query.
+///
+/// A grouped user stays findable by any of its devices' peer ids or display
+/// names, so the filter never hides a machine the user is looking for.
+#[must_use]
+pub fn contact_matches(contact: &p2p_app::contacts::ContactRow, query_lower: &str) -> bool {
+    contact.contact_id.to_lowercase().contains(query_lower)
+        || contact.display_name.to_lowercase().contains(query_lower)
+        || contact.device_rows.iter().any(|d| {
+            d.peer_id.to_lowercase().contains(query_lower)
+                || d.display_name.to_lowercase().contains(query_lower)
+        })
+}
 
 impl AppState {
     /// Re-sort the Contacts tab: refresh the per-contact stats, rebuild the

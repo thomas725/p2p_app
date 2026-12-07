@@ -1148,21 +1148,6 @@ pub fn load_and_format_messages(
     )
 }
 
-/// Does a contact row match a Contacts-tab search query?
-///
-/// Case-insensitive substring match against the contact's id and display name
-/// plus every device's peer id and display name — so searching a peer ID finds
-/// the row even when the contact is shown by a grouped user name.
-#[must_use]
-pub fn contact_matches(contact: &p2p_app::contacts::ContactRow, query_lower: &str) -> bool {
-    contact.contact_id.to_lowercase().contains(query_lower)
-        || contact.display_name.to_lowercase().contains(query_lower)
-        || contact.device_rows.iter().any(|d| {
-            d.peer_id.to_lowercase().contains(query_lower)
-                || d.display_name.to_lowercase().contains(query_lower)
-        })
-}
-
 #[cfg(test)]
 #[path = "../../../tests/unit/unit_bin_tui_state.rs"]
 mod tests;
