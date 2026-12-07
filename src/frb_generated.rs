@@ -2155,16 +2155,15 @@ fn wire__crate__api__mark_broadcast_viewed_impl(
     )
 }
 fn wire__crate__mobile_api__name_origin_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "name_origin",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -2179,15 +2178,13 @@ fn wire__crate__mobile_api__name_origin_impl(
             let api_local_nickname = <Option<String>>::sse_decode(&mut deserializer);
             let api_received_nickname = <Option<String>>::sse_decode(&mut deserializer);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::mobile_api::name_origin(
-                        api_local_nickname,
-                        api_received_nickname,
-                    ))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::mobile_api::name_origin(
+                    api_local_nickname,
+                    api_received_nickname,
+                ))?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -5242,7 +5239,6 @@ fn pde_ffi_dispatcher_primary_impl(
         61 => wire__crate__api__location_track_url_impl(port, ptr, rust_vec_len, data_len),
         62 => wire__crate__api__lookup_peer_impl(port, ptr, rust_vec_len, data_len),
         63 => wire__crate__api__mark_broadcast_viewed_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__crate__mobile_api__name_origin_impl(port, ptr, rust_vec_len, data_len),
         65 => wire__crate__api__network_size_label_impl(port, ptr, rust_vec_len, data_len),
         66 => wire__crate__api__poll_event_impl(port, ptr, rust_vec_len, data_len),
         67 => wire__crate__api__publish_share_snapshot_impl(port, ptr, rust_vec_len, data_len),
@@ -5307,6 +5303,7 @@ fn pde_ffi_dispatcher_sync_impl(
     match func_id {
         20 => wire__crate__mobile_api__format_time_hhmm_impl(ptr, rust_vec_len, data_len),
         42 => wire__crate__mobile_api__is_at_bottom_impl(ptr, rust_vec_len, data_len),
+        64 => wire__crate__mobile_api__name_origin_impl(ptr, rust_vec_len, data_len),
         72 => wire__crate__mobile_api__reply_draft_impl(ptr, rust_vec_len, data_len),
         101 => wire__crate__mobile_api__sort_contacts_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),

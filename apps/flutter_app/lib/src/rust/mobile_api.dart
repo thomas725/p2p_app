@@ -36,7 +36,7 @@ bool isAtBottom({
 /// Classify where a peer's displayed name came from (local > received > generated).
 ///
 /// Mirrors TUI `nickname::name_origin` so web/native helpers share one rule.
-Future<MobileNameOrigin> nameOrigin({
+MobileNameOrigin nameOrigin({
   String? localNickname,
   String? receivedNickname,
 }) => RustLib.instance.api.crateMobileApiNameOrigin(

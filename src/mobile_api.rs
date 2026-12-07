@@ -43,6 +43,7 @@ pub struct MobileNameOrigin {
 ///
 /// Mirrors TUI `nickname::name_origin` so web/native helpers share one rule.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn name_origin(
     local_nickname: Option<String>,
     received_nickname: Option<String>,

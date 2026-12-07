@@ -700,7 +700,7 @@ class FrbNodeApi implements NodeApi {
     String? localNickname,
     String? receivedNickname,
   }) async {
-    final origin = await mobile.nameOrigin(
+    final origin = mobile.nameOrigin(
       localNickname: localNickname,
       receivedNickname: receivedNickname,
     );

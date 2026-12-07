@@ -279,7 +279,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiMarkBroadcastViewed();
 
-  Future<MobileNameOrigin> crateMobileApiNameOrigin({
+  MobileNameOrigin crateMobileApiNameOrigin({
     String? localNickname,
     String? receivedNickname,
   });
@@ -2358,22 +2358,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "mark_broadcast_viewed", argNames: []);
 
   @override
-  Future<MobileNameOrigin> crateMobileApiNameOrigin({
+  MobileNameOrigin crateMobileApiNameOrigin({
     String? localNickname,
     String? receivedNickname,
   }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_opt_String(localNickname, serializer);
           sse_encode_opt_String(receivedNickname, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 64,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 64)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_mobile_name_origin,
