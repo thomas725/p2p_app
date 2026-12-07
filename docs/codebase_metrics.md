@@ -5,8 +5,8 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       111 |
-| Total Rust Lines      |    49,391 |
-| Total Rust Chars      | 1,890,389 |
+| Total Rust Lines      |    49,389 |
+| Total Rust Chars      | 1,890,394 |
 | Avg Lines/Rust File   |       444 |
 | Avg Chars/Rust File   |    17,030 |
 | Total Dart Files      |        68 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 184 files, 81,022 lines, 2,908,897 characters
+**Grand Total:** 184 files, 81,020 lines, 2,908,902 characters
 
 ## Rust Source Files
 
@@ -102,12 +102,12 @@
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5076 |   136 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_trust_actions.rs  |     5 |  6806 |   173 |        - |       - | Source file                                        |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7712 |   219 |        - |       - | Source file                                        |
-| src/bin/tui             | prompts.rs             |     4 | 13775 |   360 |        - |       - | Source file                                        |
+| src/bin/tui             | prompts.rs             |     4 | 18144 |   469 |        - |       - | Source file                                        |
 | src/bin/tui             | scroll_handlers.rs     |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | settings_actions.rs    |     4 |  8134 |   191 |        - |       - | Source file                                        |
 | src/bin/tui             | share_actions.rs       |     5 | 32387 |   885 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 18076 |   432 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     4 | 31277 |   670 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs               |     2 | 26913 |   559 |        - |       - | Shared application state                           |
 | src/bin/tui             | tabs.rs                |     3 |  2543 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | transcript.rs          |     7 | 22747 |   563 |        - |       - | Source file                                        |
 | src/bin/tui             | typing.rs              |     4 |  1994 |    57 |        - |       - | Source file                                        |
@@ -138,7 +138,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
 
-**Total:** 111 files, 49,391 lines, 1,890,389 characters
+**Total:** 111 files, 49,389 lines, 1,890,394 characters
 
 ## Rust Test Files
 
