@@ -3,46 +3,12 @@
 //! Persistence and command queueing stay in the parent module; this file owns
 //! the shared DTO shapes and pure row-to-DTO mapping/hydration helpers.
 
+use super::{ChatMessage, ChatMessageOrigin, MobileAttachment};
 use crate::p2plog_debug;
 use chrono::TimeZone;
 use num_traits::ToPrimitive;
-use serde::{Deserialize, Serialize};
 
-/// Channel and direction of a chat row.
-///
-/// Grouped so [`ChatMessage`] stays under clippy's bool limit; `serde(flatten)`
-/// keeps the web JSON keys (`isBroadcast`, `sent`) exactly as before, and Dart
-/// keeps its old property names through a hand-written extension.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ChatMessageOrigin {
-    /// True for a gossipsub broadcast, false for DMs and group messages.
-    pub is_broadcast: bool,
-    /// True for messages we sent, false for incoming ones.
-    pub sent: bool,
-}
-
-/// Mobile mirror of [`crate::files::MessageAttachment`] (files lane §12).
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MobileAttachment {
-    /// SHA-256 hex of the file bytes (content address)
-    pub file_id: String,
-    /// Original filename the sender advertised
-    pub name: String,
-    /// Total byte length
-    pub size: i64,
-    /// Human-readable label for `size` (`2 KiB`, `64 MiB`), produced by the
-    /// canonical `files::format_file_size` so the Flutter chip does no byte
-    /// math of its own.
-    pub size_label: String,
-    /// Canonical `[file] name (size)` chip text, reused verbatim for
-    /// attachment-only reply previews so no frontend assembles it.
-    pub chip: String,
-    /// Best-effort MIME type hint (`None` when unknown)
-    pub mime: Option<String>,
-}
-
+#[flutter_rust_bridge::frb(ignore)]
 pub fn mobile_attachment(att: crate::files::MessageAttachment) -> MobileAttachment {
     let chip = crate::files::file_chip(&att);
     MobileAttachment {
@@ -66,6 +32,7 @@ impl From<MobileAttachment> for crate::files::MessageAttachment {
     }
 }
 
+#[flutter_rust_bridge::frb(ignore)]
 pub fn attachment_from_row(attachment_json: Option<&str>) -> Option<MobileAttachment> {
     attachment_json
         .and_then(crate::files::attachment_from_json)
@@ -73,6 +40,7 @@ pub fn attachment_from_row(attachment_json: Option<&str>) -> Option<MobileAttach
 }
 
 /// Resolve a message's sender label, shared by DMs/broadcasts and group chats.
+#[flutter_rust_bridge::frb(ignore)]
 pub fn sender_nickname_label(
     sender_nickname: Option<String>,
     peer_id: Option<String>,
@@ -89,6 +57,7 @@ pub fn sender_nickname_label(
 }
 
 /// Display timestamps shared by message-like rows.
+#[flutter_rust_bridge::frb(ignore)]
 pub fn message_timestamps(
     sent_at: Option<f64>,
     created_at: &chrono::NaiveDateTime,
@@ -109,45 +78,7 @@ pub fn message_timestamps(
     (sent_at, created_at)
 }
 
-/// One chat message row shared by the broadcast, DM and group screens.
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ChatMessage {
-    /// Database row ID (unique per message).
-    pub id: i32,
-    /// Message body, or the canonical file chip for an attachment-only row.
-    pub content: String,
-    /// Peer ID of the sender (incoming) or partner (outgoing DM), if known.
-    pub peer_id: Option<String>,
-    /// Channel and direction of this row (flat in the serialized form).
-    #[serde(flatten)]
-    pub origin: ChatMessageOrigin,
-    /// Intended recipient of an outgoing DM, if any.
-    pub target_peer: Option<String>,
-    /// Stable wire message ID, used for dedup and delivery receipts.
-    pub msg_id: Option<String>,
-    /// Immutable reply snapshot (US-006); `None` for an ordinary message.
-    pub reply_to: Option<crate::ReplyRef>,
-    /// Send time as `HH:MM` (from the Unix-seconds wire value), if recorded.
-    pub sent_at: Option<String>,
-    /// Time the row was stored, formatted for display.
-    pub created_at: String,
-    /// Display label for the sender, when the nickname is known.
-    pub sender_nickname: Option<String>,
-    /// Attachment descriptor, if the message carries a file.
-    pub attachment: Option<MobileAttachment>,
-    /// True when the body arrived sealed end to end (US-042).
-    pub encrypted: bool,
-    /// True once a recipient acknowledged this (outgoing) message.
-    pub confirmed: bool,
-    /// True when the body was edited locally after sending (US-005).
-    pub edited: bool,
-    /// Round-trip latency of a *live* incoming message.
-    pub latency: Option<String>,
-    /// Aggregated reactions on this message (US-008).
-    pub reactions: Vec<crate::reactions::ReactionSummary>,
-}
-
+#[flutter_rust_bridge::frb(ignore)]
 pub fn message_to_chat(msg: crate::generated::models_queryable::Message) -> ChatMessage {
     let sender_nickname = sender_nickname_label(msg.sender_nickname.clone(), msg.peer_id.clone());
     let (sent_at, created_at) = message_timestamps(msg.sent_at, &msg.created_at);
@@ -174,6 +105,7 @@ pub fn message_to_chat(msg: crate::generated::models_queryable::Message) -> Chat
     }
 }
 
+#[flutter_rust_bridge::frb(ignore)]
 pub fn mark_confirmed(messages: &mut [ChatMessage]) {
     let ids: Vec<String> = messages
         .iter()
@@ -194,6 +126,7 @@ pub fn mark_confirmed(messages: &mut [ChatMessage]) {
     }
 }
 
+#[flutter_rust_bridge::frb(ignore)]
 pub fn hydrate_reactions(messages: &mut [ChatMessage]) {
     let ids: Vec<String> = messages.iter().filter_map(|m| m.msg_id.clone()).collect();
     let all = crate::reactions::summaries_for_many(&ids);
@@ -204,6 +137,7 @@ pub fn hydrate_reactions(messages: &mut [ChatMessage]) {
     }
 }
 
+#[flutter_rust_bridge::frb(ignore)]
 pub fn hydrate_group_reactions(messages: &mut [super::MobileGroupMessage]) {
     let ids: Vec<String> = messages.iter().filter_map(|m| m.msg_id.clone()).collect();
     let all = crate::reactions::summaries_for_many(&ids);
@@ -214,6 +148,7 @@ pub fn hydrate_group_reactions(messages: &mut [super::MobileGroupMessage]) {
     }
 }
 
+#[flutter_rust_bridge::frb(ignore)]
 pub fn store_send_attachment(
     attachment_path: Option<String>,
 ) -> Result<Option<crate::files::MessageAttachment>, String> {

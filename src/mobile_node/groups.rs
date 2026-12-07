@@ -5,58 +5,12 @@
 //! this module only adapts it to the node command bus and JSON/FRB surface.
 
 use super::{
-    MobileAttachment, attachment_from_row, blocking_send_cmd, hydrate_group_reactions,
-    message_timestamps, sender_nickname_label, store_send_attachment,
+    MobileGroup, MobileGroupMessage, attachment_from_row, blocking_send_cmd,
+    hydrate_group_reactions, message_timestamps, sender_nickname_label, store_send_attachment,
 };
 use crate::{current_timestamp, gen_msg_id};
-use serde::Serialize;
 
-/// A saved group shown in the group list.
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MobileGroup {
-    /// Stable group topic identifier.
-    pub group_id: String,
-    /// Human-readable group name.
-    pub display_name: String,
-    /// Number of members recorded for this group.
-    pub member_count: i64,
-    /// True for a private (invite-only) group.
-    pub is_private: bool,
-}
-
-/// One message in a group's persisted history.
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MobileGroupMessage {
-    /// Database row ID.
-    pub id: i32,
-    /// Message body, or the canonical file chip for an attachment-only row.
-    pub content: String,
-    /// Peer ID of the sender, when recorded.
-    pub peer_id: Option<String>,
-    /// True for a message we sent.
-    pub sent: bool,
-    /// True when the body was edited locally after sending (US-005). Device-only,
-    /// filled from the row's `edited_at` marker on history loads.
-    pub edited: bool,
-    /// Stable wire ID used for deduplication, if the sender supplied one.
-    pub msg_id: Option<String>,
-    /// Immutable reply snapshot (US-006); `None` for an ordinary message.
-    pub reply_to: Option<crate::ReplyRef>,
-    /// Send time as `HH:MM`, if recorded.
-    pub sent_at: Option<String>,
-    /// Time the row was stored, formatted for display.
-    pub created_at: String,
-    /// Display label for the sender, when the nickname is known.
-    pub sender_nickname: Option<String>,
-    /// Attachment descriptor, if the message carries a file.
-    pub attachment: Option<MobileAttachment>,
-    /// Aggregated reactions on this message (US-008). Empty on a freshly sent
-    /// row; history loaders fill it in one batched query.
-    pub reactions: Vec<crate::reactions::ReactionSummary>,
-}
-
+#[flutter_rust_bridge::frb(ignore)]
 pub(super) fn group_to_mobile(
     group: crate::generated::models_queryable::Group,
     member_count: i64,
@@ -69,6 +23,7 @@ pub(super) fn group_to_mobile(
     }
 }
 
+#[flutter_rust_bridge::frb(ignore)]
 pub(super) fn group_message_to_mobile(
     msg: crate::generated::models_queryable::GroupMessage,
 ) -> MobileGroupMessage {

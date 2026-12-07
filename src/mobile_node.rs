@@ -13,19 +13,94 @@ use crate::{
 };
 use chrono::TimeZone;
 use libp2p::gossipsub;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use std::sync::{LazyLock, Mutex, MutexGuard, OnceLock};
 use tokio::sync::mpsc;
 
+#[flutter_rust_bridge::frb(ignore)]
 mod chat;
 mod event_json;
-pub use chat::{ChatMessage, ChatMessageOrigin, MobileAttachment};
 pub(super) use chat::{
     attachment_from_row, hydrate_group_reactions, hydrate_reactions, mark_confirmed,
     message_timestamps, message_to_chat, mobile_attachment, sender_nickname_label,
     store_send_attachment,
 };
+
+/// Channel and direction of a chat row.
+///
+/// Grouped so [`ChatMessage`] stays under clippy's bool limit; `serde(flatten)`
+/// keeps the web JSON keys (`isBroadcast`, `sent`) exactly as before, and Dart
+/// keeps its old property names through a hand-written extension.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatMessageOrigin {
+    /// True for a gossipsub broadcast, false for DMs and group messages.
+    pub is_broadcast: bool,
+    /// True for messages we sent, false for incoming ones.
+    pub sent: bool,
+}
+
+/// Mobile mirror of [`crate::files::MessageAttachment`] (files lane §12).
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MobileAttachment {
+    /// SHA-256 hex of the file bytes (content address)
+    pub file_id: String,
+    /// Original filename the sender advertised
+    pub name: String,
+    /// Total byte length
+    pub size: i64,
+    /// Human-readable label for `size` (`2 KiB`, `64 MiB`), produced by the
+    /// canonical `files::format_file_size` so the Flutter chip does no byte
+    /// math of its own.
+    pub size_label: String,
+    /// Canonical `[file] name (size)` chip text, reused verbatim for
+    /// attachment-only reply previews so no frontend assembles it.
+    pub chip: String,
+    /// Best-effort MIME type hint (`None` when unknown)
+    pub mime: Option<String>,
+}
+
+/// One chat message row shared by the broadcast, DM and group screens.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatMessage {
+    /// Database row ID (unique per message).
+    pub id: i32,
+    /// Message body, or the canonical file chip for an attachment-only row.
+    pub content: String,
+    /// Peer ID of the sender (incoming) or partner (outgoing DM), if known.
+    pub peer_id: Option<String>,
+    /// Channel and direction of this row (flat in the serialized form).
+    #[serde(flatten)]
+    pub origin: ChatMessageOrigin,
+    /// Intended recipient of an outgoing DM, if any.
+    pub target_peer: Option<String>,
+    /// Stable wire message ID, used for dedup and delivery receipts.
+    pub msg_id: Option<String>,
+    /// Immutable reply snapshot (US-006); `None` for an ordinary message.
+    pub reply_to: Option<crate::ReplyRef>,
+    /// Send time as `HH:MM` (from the Unix-seconds wire value), if recorded.
+    pub sent_at: Option<String>,
+    /// Time the row was stored, formatted for display.
+    pub created_at: String,
+    /// Display label for the sender, when the nickname is known.
+    pub sender_nickname: Option<String>,
+    /// Attachment descriptor, if the message carries a file.
+    pub attachment: Option<MobileAttachment>,
+    /// True when the body arrived sealed end to end (US-042).
+    pub encrypted: bool,
+    /// True once a recipient acknowledged this (outgoing) message.
+    pub confirmed: bool,
+    /// True when the body was edited locally after sending (US-005).
+    pub edited: bool,
+    /// Round-trip latency of a *live* incoming message.
+    pub latency: Option<String>,
+    /// Aggregated reactions on this message (US-008).
+    pub reactions: Vec<crate::reactions::ReactionSummary>,
+}
+
 #[cfg(test)]
 use event_json::default_event;
 use event_json::event_to_json;
@@ -1028,12 +1103,59 @@ pub fn get_reactions(msg_id: &str) -> Vec<crate::reactions::ReactionSummary> {
     crate::reactions::summaries_for(msg_id).unwrap_or_default()
 }
 
+#[flutter_rust_bridge::frb(ignore)]
 mod groups;
 pub(crate) use groups::save_outgoing_group_attached;
 pub use groups::{
-    MobileGroup, MobileGroupMessage, accept_group_invite, create_group, delete_group, list_groups,
-    load_group_messages, save_outgoing_group,
+    accept_group_invite, create_group, delete_group, list_groups, load_group_messages,
+    save_outgoing_group,
 };
+
+/// A saved group shown in the group list.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MobileGroup {
+    /// Stable group topic identifier.
+    pub group_id: String,
+    /// Human-readable group name.
+    pub display_name: String,
+    /// Number of members recorded for this group.
+    pub member_count: i64,
+    /// True for a private (invite-only) group.
+    pub is_private: bool,
+}
+
+/// One message in a group's persisted history.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MobileGroupMessage {
+    /// Database row ID.
+    pub id: i32,
+    /// Message body, or the canonical file chip for an attachment-only row.
+    pub content: String,
+    /// Peer ID of the sender, when recorded.
+    pub peer_id: Option<String>,
+    /// True for a message we sent.
+    pub sent: bool,
+    /// True when the body was edited locally after sending (US-005). Device-only,
+    /// filled from the row's `edited_at` marker on history loads.
+    pub edited: bool,
+    /// Stable wire ID used for deduplication, if the sender supplied one.
+    pub msg_id: Option<String>,
+    /// Immutable reply snapshot (US-006); `None` for an ordinary message.
+    pub reply_to: Option<crate::ReplyRef>,
+    /// Send time as `HH:MM`, if recorded.
+    pub sent_at: Option<String>,
+    /// Time the row was stored, formatted for display.
+    pub created_at: String,
+    /// Display label for the sender, when the nickname is known.
+    pub sender_nickname: Option<String>,
+    /// Attachment descriptor, if the message carries a file.
+    pub attachment: Option<MobileAttachment>,
+    /// Aggregated reactions on this message (US-008). Empty on a freshly sent
+    /// row; history loaders fill it in one batched query.
+    pub reactions: Vec<crate::reactions::ReactionSummary>,
+}
 
 /// Absolute on-disk path for a received attachment's blob (files lane §12).
 ///
