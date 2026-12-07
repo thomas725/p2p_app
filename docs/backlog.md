@@ -468,7 +468,7 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
-### Database-level at-rest encryption — **waived (blocked on key-management decision)**
+### Database-level at-rest encryption — **step 1 shipped (key management); SQLCipher integration next**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
@@ -484,8 +484,17 @@ per-message E2E lane (US-042) is not it.
   migrations runner.
 - **Blast radius**: `db.rs` connection setup, all four cfg variants, the
   `p2p_chat_server`/TUI startup paths, the Flutter/Android DB open path.
-- **Blocked on**: a decision on key management (identity-derived vs.
-  passphrase) and whether to ship SQLCipher as a bundled dep.
+- **Decision (user)**: support 4 modes — passphrase (recoverable), OS keychain
+  (where available), identity-derived (default), plain text (debugging). Ship
+  SQLCipher as a bundled dep so all targets work; migration strategy TBD.
+- **Status**: step 1+2 shipped — `src/db_encryption.rs` (key management, 11
+  tests) plus `db.rs` integration: `sqlite_connect` now sets `PRAGMA key`
+  from the configured mode when the `db-encryption` feature is on (sqlcipher
+  bundled). Modes needing user input (passphrase, OS keychain) fall back to
+  identity-derived at connection time. Plain text mode uses stock SQLite (no
+  feature). Config persists to a `<db>.enc` sidecar; identity key in
+  `<db>.key`. Remaining: migration of plaintext DBs, mode-selection UI,
+  passphrase/keychain wiring at startup.
 
 Analysis of options (for later decision):
 

@@ -270,6 +270,16 @@ fn blocklist(method: &str, params: Value) -> Result<Value, String> {
 /// Versioned file shares / folder sync. Local folder paths are a native-only
 /// capability: the browser transport can list, grant and negotiate shares but
 /// must never let a client pick a directory on the server.
+fn add_uploaded_file_to_share_arm(params: Value) -> Result<Value, String> {
+    let p: AddUploadedFileToShareParams = parse(params)?;
+    json(api::add_uploaded_file_to_share(
+        &p.share_id,
+        &p.file_id,
+        &p.path,
+        p.mime,
+    ))
+}
+
 fn shares(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "createShare" => {
@@ -352,15 +362,7 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
             let _ = (share_id, paths, allow_symlinks);
             Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
         }
-        "addUploadedFileToShare" => {
-            let p: AddUploadedFileToShareParams = parse(params)?;
-            json(api::add_uploaded_file_to_share(
-                &p.share_id,
-                &p.file_id,
-                &p.path,
-                p.mime,
-            ))
-        }
+        "addUploadedFileToShare" => add_uploaded_file_to_share_arm(params),
         "requestPeerShares" => {
             let p: PeerIdParams = parse(params)?;
             json(api::request_peer_shares(&p.peer_id))

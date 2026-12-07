@@ -232,6 +232,33 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
     let mut conn = SqliteConnection::establish(&db_path)
         .wrap_err_with(|| format!("Error connecting to {db_path}"))?;
 
+    // At-rest encryption (opt-in `db-encryption` feature, SQLCipher). The key is
+    // derived from the configured mode; modes that need user input (passphrase,
+    // OS keychain) fall back to identity-derived when the input is unavailable
+    // at connection time. Plain-text mode sets no key (only meaningful without
+    // the feature, where stock SQLite is used).
+    #[cfg(feature = "db-encryption")]
+    {
+        use crate::db_encryption::{self, DbEncryptionMode};
+        let mut config = db_encryption::load_config(&db_path);
+        if config.mode == DbEncryptionMode::PlainText {
+            config.mode = DbEncryptionMode::IdentityDerived;
+        }
+        let identity_secret = db_encryption::ensure_identity_key(&db_path);
+        let key = db_encryption::derive_key(
+            &config,
+            Some(&identity_secret),
+            None,
+            &db_encryption::UnavailableKeychain,
+        )
+        .unwrap_or_else(|_| {
+            // Fall back to identity-derived on any derivation error.
+            db_encryption::derive_identity_key(&identity_secret)
+        });
+        let pragma = format!("PRAGMA key = {}", db_encryption::pragma_key_hex(&key));
+        diesel::sql_query(&pragma).execute(&mut conn).ok();
+    }
+
     // Set busy timeout so we retry instead of getting "database is locked"
     diesel::sql_query("PRAGMA busy_timeout = 5000")
         .execute(&mut conn)
