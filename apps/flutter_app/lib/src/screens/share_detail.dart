@@ -580,7 +580,8 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         _overviewSection(),
         if (widget.onBindShare != null ||
             widget.onSnapshotShare != null ||
-            widget.onAddFiles != null)
+            widget.onAddFiles != null ||
+            widget.onUploadFile != null)
           _localFilesSection(),
         if (_canEditVisibility) _visibilitySection(),
         if (_share.kind == 'private') _grantsSection(),

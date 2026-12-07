@@ -1435,9 +1435,13 @@ class FakeNodeApi implements NodeApi {
     throw UnimplementedError('addUploadedFileToShare($shareId, $fileId, $path)');
   }
 
+  Future<MobileAttachment> Function(Uint8List bytes, String name)? uploadBytesOverride;
+
   @override
   Future<MobileAttachment> uploadBytes(Uint8List bytes, String name) async {
     _record('uploadBytes', (bytes: bytes, name: name));
+    final override = uploadBytesOverride;
+    if (override != null) return override(bytes, name);
     throw UnimplementedError('uploadBytes($name)');
   }
 

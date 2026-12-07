@@ -1,0 +1,113 @@
+import 'dart:typed_data';
+// Widget test for the web share upload flow on ShareDetailScreen.
+//
+// The detail page takes injected callbacks (same seam pattern as PeerInfoScreen),
+// so the upload path can be exercised without FFI or a real NodeApi.
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show MobileAttachment;
+import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareManifest;
+import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
+import 'package:p2p_app_flutter/src/screens/share_detail.dart';
+import '../helpers/fake_node_api.dart';
+import 'package:p2p_app_flutter/src/util/attachments.dart'
+    show pickFileOverride, PickedAttachment;
+
+MobileShare _share() => MobileShare(
+  shareId: 'share-a',
+  ownerUserId: 'user-owner',
+  name: 'Docs',
+  kind: 'private',
+  publicWrite: false,
+  localRoot: null,
+  revision: 1,
+);
+
+ShareManifest _manifest() => ShareManifest(
+  shareId: 'share-a',
+  name: 'Docs',
+  revision: BigInt.from(1),
+  entries: const [],
+);
+
+void main() {
+  testWidgets('upload file button calls onUploadFile and reloads manifest', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final previousPicker = pickFileOverride;
+    addTearDown(() => pickFileOverride = previousPicker);
+
+    pickFileOverride = () async => PickedAttachment(
+      bytes: Uint8List.fromList([1, 2, 3]),
+      name: 'note.txt',
+    );
+
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..uploadBytesOverride = ((bytes, name) async => MobileAttachment(
+            fileId: 'file-1',
+            name: name,
+            size: bytes.length,
+            sizeLabel: '3 B',
+            chip: '[file] $name (3 B)',
+            mime: 'text/plain',
+          ));
+    nodeApi = fake;
+
+    final uploaded = <String>[];
+    final reloaded = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: _share(),
+          loadManifest: (id) async {
+            reloaded.add(id);
+            return _manifest();
+          },
+          loadGrants: (_) async => const [],
+          onUploadFile: (shareId, attachment) async {
+            uploaded.add(shareId);
+            return _manifest();
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-upload-file')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('share-upload-file')));
+    await tester.pumpAndSettle();
+
+    expect(uploaded, ['share-a']);
+    expect(reloaded, contains('share-a'));
+  });
+
+  testWidgets('upload button is hidden when onUploadFile is null', (tester) async {
+    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: _share(),
+          loadManifest: (_) async => _manifest(),
+          loadGrants: (_) async => const [],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-upload-file')), findsNothing);
+  });
+}
