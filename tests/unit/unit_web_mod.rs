@@ -361,6 +361,14 @@ fn documented_params_methods_are_routed() {
         .expect("messageSenderLabel"),
         json!("90abcdef")
     );
+    assert_eq!(
+        methods::dispatch(
+            "messageSenderLabel",
+            json!({"senderNickname": "Alice", "peerId": "1234567890abcdef"})
+        )
+        .expect("messageSenderLabel nickname"),
+        json!("Alice")
+    );
 }
 
 #[tokio::test]
