@@ -17,19 +17,19 @@ use serde_json::Value;
 
 use super::params::{
     AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
-    AddUploadedFileToShareParams, CallMediaMuteParams,
-    CallSignalParams, ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams,
-    EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
-    GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    LanOnlyParams, LimitParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
-    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
-    PeerLimitParams, PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams,
-    PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
-    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
-    SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
-    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
-    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
-    WebReviseShareManifestForDeletionParams, parse,
+    AddUploadedFileToShareParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
+    DeleteMessageParams, DeviceBindingParams, DialParams, EditMessageParams, EmojiParams,
+    FormatTimeParams, FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams,
+    GroupLimitParams, IdParams, IsAtBottomParams, LanOnlyParams, LimitParams,
+    MessageSenderLabelParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
+    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
+    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
+    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
+    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
+    SnapshotShareParams, SortContactsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
+    TypingParams, UserIdParams, WebCreateShareParams, WebReviseShareManifestForDeletionParams,
+    parse,
 };
 
 mod location;
@@ -354,7 +354,12 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
         }
         "addUploadedFileToShare" => {
             let p: AddUploadedFileToShareParams = parse(params)?;
-            json(api::add_uploaded_file_to_share(&p.share_id, &p.file_id, &p.path, p.mime))
+            json(api::add_uploaded_file_to_share(
+                &p.share_id,
+                &p.file_id,
+                &p.path,
+                p.mime,
+            ))
         }
         "requestPeerShares" => {
             let p: PeerIdParams = parse(params)?;

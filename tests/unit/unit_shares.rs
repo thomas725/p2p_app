@@ -376,24 +376,16 @@ fn add_uploaded_file_to_share_stores_blob_and_bumps_revision() {
 
         // A second upload with a different path adds a second entry.
         let stored2 = crate::files::store_outgoing_bytes("other.txt", b"world!").expect("store2");
-        let manifest2 = add_uploaded_file_to_share(
-            &share.share_id,
-            &stored2.file_id,
-            "sub/other.txt",
-            None,
-        )
-        .expect("add second");
+        let manifest2 =
+            add_uploaded_file_to_share(&share.share_id, &stored2.file_id, "sub/other.txt", None)
+                .expect("add second");
         assert_eq!(manifest2.entries.len(), 2);
         assert_eq!(manifest2.revision, 2);
 
         // Re-adding the same path replaces the entry rather than duplicating.
-        let manifest3 = add_uploaded_file_to_share(
-            &share.share_id,
-            &stored.file_id,
-            "note.txt",
-            None,
-        )
-        .expect("replace");
+        let manifest3 =
+            add_uploaded_file_to_share(&share.share_id, &stored.file_id, "note.txt", None)
+                .expect("replace");
         assert_eq!(manifest3.entries.len(), 2);
     });
 }

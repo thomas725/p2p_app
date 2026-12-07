@@ -148,7 +148,7 @@ Legend: ✅ shipped+tested, ❌ missing, W waived(reason).
 | Attachments (file lane) | ✅ | ✅ | ✅ (download) | `files::format_file_size` |
 | Open attachment | ✅ | ✅ | ✅ | |
 | Open map (location in msg) | ✅ | ✅ | ✅ | |
-| Delivery receipts (confirmed tick) | n/a (in-mem) | ✅ | ✅ | TUI has no tick; by design |
+| Delivery receipts (confirmed tick) | ✅ | ✅ | ✅ | TUI now prefixes ✓ on confirmed outgoing rows |
 | Per-message latency | ✅ | ✅ | ✅ | live only |
 | Contacts list + grouping + search | ✅ | ✅ | ✅ | Rust sort authority |
 | Column sort (contacts) | ✅ | ✅ | ✅ | |
@@ -177,7 +177,7 @@ Legend: ✅ shipped+tested, ❌ missing, W waived(reason).
 | Shares: discovery | ✅ | ✅ | ✅ | |
 | Shares: re-advertise | ✅ | ✅ | ✅ | |
 | Call signaling | ✅ | ✅ | ✅ | |
-| Call media (audio) | W (cpal, opt-in) | ✅ web+android | ✅ web | iOS/desktop W |
+| Call media (audio) | ✅ (cpal, opt-in) | ✅ web+android | ✅ web | iOS/desktop ❌ (platform adapter gap) |
 | Network peers (bootstrap/relay) | ✅ | ✅ | ✅ | |
 | Public DHT choice + addresses | ✅ | ✅ | ✅ | |
 | Network size label | ✅ | ✅ | ✅ | |

@@ -940,7 +940,8 @@ pub fn add_uploaded_file_to_share(
     mime: Option<String>,
 ) -> color_eyre::Result<ShareManifest> {
     let share = get_share(share_id)?.ok_or_else(|| eyre!("unknown share: {share_id}"))?;
-    let path = validate_share_path(path).map_err(|error| eyre!("invalid share file path: {error}"))?;
+    let path =
+        validate_share_path(path).map_err(|error| eyre!("invalid share file path: {error}"))?;
     // Verify the blob exists and its hash matches before touching the manifest.
     let blob = crate::files::store_path_for(file_id)?;
     let bytes = std::fs::read(&blob).wrap_err("failed to read share blob")?;
@@ -970,7 +971,12 @@ pub fn add_uploaded_file_to_share(
     manifest.share_id = share_id.to_string();
     manifest.name.clone_from(&share.name);
 
-    let entry = ShareEntry::new(path.clone(), file_id.to_string(), u64::try_from(bytes.len()).unwrap_or(u64::MAX), mime);
+    let entry = ShareEntry::new(
+        path.clone(),
+        file_id.to_string(),
+        u64::try_from(bytes.len()).unwrap_or(u64::MAX),
+        mime,
+    );
     let mut by_path: BTreeMap<String, ShareEntry> = std::mem::take(&mut manifest.entries)
         .into_iter()
         .map(|e| (e.path.clone(), e))

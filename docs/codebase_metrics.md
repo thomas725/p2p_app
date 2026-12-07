@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       113 |
-| Total Rust Lines      |    49,511 |
-| Total Rust Chars      | 1,895,561 |
+| Total Rust Lines      |    49,544 |
+| Total Rust Chars      | 1,896,608 |
 | Avg Lines/Rust File   |       438 |
-| Avg Chars/Rust File   |    16,774 |
+| Avg Chars/Rust File   |    16,784 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,764 |
 | Total Dart Chars      |   985,789 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 186 files, 81,341 lines, 2,921,106 characters
+**Grand Total:** 186 files, 81,374 lines, 2,922,153 characters
 
 ## Rust Source Files
 
@@ -62,7 +62,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 14515 |   376 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     6 | 47549 |  1259 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     6 | 47596 |  1265 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  6475 |   195 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 | 59332 |  1593 |        - |       - | Network event translation                          |
@@ -85,7 +85,7 @@
 | src/bin/tui             | contacts.rs            |     8 | 12986 |   309 |        - |       - | Canonical contacts-roster model                    |
 | src/bin/tui             | early_out.rs           |     3 |  6226 |   155 |        - |       - | Source file                                        |
 | src/bin/tui             | editing.rs             |     6 |  6325 |   149 |        - |       - | Source file                                        |
-| src/bin/tui             | event_appliers.rs      |     3 | 14834 |   429 |        - |       - | Source file                                        |
+| src/bin/tui             | event_appliers.rs      |     4 | 15755 |   451 |        - |       - | Source file                                        |
 | src/bin/tui             | event_source.rs        |     4 |  1227 |    40 |        - |       - | Terminal event polling (60 FPS)                    |
 | src/bin/tui             | group_actions.rs       |     5 |  2759 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | groups.rs              |     4 |  2378 |    56 |        - |       - | Group management & persistence                     |
@@ -136,11 +136,11 @@
 | src/tui_render          | settings.rs            |     5 | 21345 |   610 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3137 |    85 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 34236 |   909 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 34315 |   914 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 14825 |   564 |        - |       - | Source file                                        |
 
-**Total:** 113 files, 49,511 lines, 1,895,561 characters
+**Total:** 113 files, 49,544 lines, 1,896,608 characters
 
 ## Rust Test Files
 
@@ -214,7 +214,7 @@
 | unit   | unit_relay.rs                      |    51 |  1450 |     2 | Test file                             |
 | unit   | unit_reply.rs                      |   230 |  8222 |     3 | Test file                             |
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
-| unit   | unit_shares.rs                     |  2036 | 73872 |     6 | shares module tests                   |
+| unit   | unit_shares.rs                     |  2028 | 73794 |     6 | shares module tests                   |
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
 | unit   | unit_swarm_handler.rs              |   580 | 19352 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_transcript.rs                 |   120 |  3371 |     3 | Test file                             |
@@ -225,7 +225,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1466 | 51202 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,842 lines, 1,533,303 characters
+**Total:** 78 test files, 44,834 lines, 1,533,225 characters
 
 ## Dart Source Files
 
