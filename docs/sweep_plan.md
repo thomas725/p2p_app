@@ -6,7 +6,9 @@ with an explicit stop condition. It is the single source of truth for what
 
 ## Definition of done
 
-The sweep is complete only when **all** of the following hold:
+The sweep is complete only when **all** of the following hold AND at least one
+backlog feature has been implemented per iteration (a turn that only refactors
+or triages without landing a feature does not count as progress):
 
 1. `cargo clippy --all-targets --features test-utils,web,mobile -- -D warnings` exits 0.
 2. `cargo test --features test-utils,web,mobile --lib` passes.
@@ -63,10 +65,13 @@ Files over 1000 lines must have a stated split plan or be waived. Track in
 
 ## Per-turn rules
 
-1. **One task per turn.** Pick exactly one open item by ID (e.g. `P-A-07`,
-   `R-B-03`). State it in the first line of the turn.
+1. **One feature per turn.** Pick exactly one open backlog item (feature or
+   parity gap) by ID. State it in the first line of the turn. Every turn must
+   land a user-visible or test-visible feature/change — a turn that only
+   refactors or triages does not count as progress.
 2. **Implement + test + commit.** The commit message names the item ID and
-   moves its status to `done` or `waived (reason)`.
+   moves its status to `done` or `waived (reason)`. The change must be
+   verifiable (new behavior, new test, or closed gap), not just a file split.
 3. **No substitution.** If the chosen item is blocked, report the blocker in
    one line and stop. Do not pick a different item to look busy.
 4. **No busywork.** A turn that only refactors without closing a matrix item,
@@ -83,6 +88,10 @@ The sweep stops when all phases are green (definition of done) **or** every
 remaining item is `waived` with a documented reason. At that point, report
 "all items triaged" with the final gate output and stop. Do not continue
 inventing improvements.
+
+Each iteration must implement at least one feature from the backlog. If no
+feature can be implemented this iteration (all remaining are blocked/waived),
+report the blockers and stop — do not substitute refactors for features.
 
 ## Item ID scheme
 
