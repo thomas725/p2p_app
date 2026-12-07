@@ -468,7 +468,7 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
-### Database-level at-rest encryption — **steps 1-5 shipped (key mgmt + SQLCipher + migration + TUI UI + Flutter web UI); startup wiring next**
+### Database-level at-rest encryption — **blocked (OS keychain wiring + default build)**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
@@ -491,8 +491,8 @@ per-message E2E lane (US-042) is not it.
   wiring, migration (2 tests), TUI settings toggle (`E` key) + display, Flutter
   web mode selector, passphrase startup wiring (CLI flag + env for server and
   TUI). Config persists to `<db>.enc` sidecar; identity key in `<db>.key`. The
-  feature stays opt-in. Remaining: OS keychain wiring at startup, enabling in
-  default builds.
+  feature stays opt-in. **Blocked**: OS keychain wiring at startup (platform
+  keychain APIs) and enabling in default builds (bundled sqlcipher fills disk).
 
 Analysis of options (for later decision):
 
@@ -533,6 +533,7 @@ here so they are not mistaken for unfinished work.
 | The browser is a display client, never a node | The Rust core is not compiled to WASM. By decision — see [`web_frontend.md`](web_frontend.md). |
 | DMs are readable by a store-and-forward holder | US-042 seals DM bodies per recipient; a holder sees only the envelope (see `e2e_encryption.md`). |
 | The web frontend's HTTP Basic credentials are not encrypted on the wire | The server has no TLS of its own (it is a LAN display client). Put a TLS-terminating reverse proxy in front for any exposure beyond a trusted LAN; the browser-native credential dialog and the session cookie already keep the secret out of URLs, history and logs. |
+| At-rest DB encryption (full) | Steps 1-5 shipped (key management, SQLCipher wiring, migration, TUI toggle, Flutter web selector, passphrase startup wiring) but the feature stays opt-in. Enabling by default is blocked on disk space (bundled sqlcipher); OS keychain mode is blocked on platform keychain APIs. Identity-derived and passphrase modes work today. See the P1 item. |
 | `cargo outdated` reports five direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, and two semver-incompatible majors — see the dependency lane above. |
 | Calls have no device audio on iOS / native desktop | The media transport ships (μ-law frames over the calls lane); Flutter web and Android have real mic/speaker adapters, and the TUI has an opt-in `cpal` adapter (`tui-audio`). Non-Android native Flutter targets still have transport only (see US-044 above). |
 | Native Flutter desktop builds deliver no notification sound/system alert | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The `flutter build linux` artifact is currently a display shell without a native notification plugin; TUI users get bell/OSC 777. |
