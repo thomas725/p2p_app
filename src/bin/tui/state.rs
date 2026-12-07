@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 mod contacts;
 mod editing;
 mod groups;
+mod init;
 pub mod messages;
 mod prompts;
 mod shares;
@@ -661,120 +662,6 @@ impl AppState {
         self.input_mode = p2p_app::InputMode::Chat;
         self.editing_nickname_peer = None;
         self.chat_input = TextArea::default();
-    }
-
-    /// Finalize the shared single-line input when focus leaves a tab.
-    ///
-    /// Contacts search is an inline filter rather than a modal editor, so Tab,
-    /// mouse clicks, and Peer Info shortcuts can move focus while it is open.
-    /// Remove the prompted row from the conversation's aligned queues after the
-    /// DB tombstone succeeded. Only local state changes — no swarm command.
-    /// Apply the local side of leaving `group_id` after the DB rows are gone:
-    /// refresh the list, keep the selection in range, drop the in-memory
-    /// history (so re-joining starts from the backfill, not stale rows), and
-    /// close the group's chat tab (adjusting the active tab if it was open).
-    pub fn new(
-        topic_str: String,
-        own_nickname: String,
-        local_peer_id: String,
-        local_nicknames: HashMap<String, String>,
-        received_nicknames: HashMap<String, String>,
-        self_nicknames_for_peers: HashMap<String, String>,
-        data: InitialStateData,
-    ) -> Self {
-        let mut state = Self::with_initial_fields(
-            topic_str,
-            own_nickname,
-            local_peer_id,
-            local_nicknames,
-            received_nicknames,
-            self_nicknames_for_peers,
-            data,
-        );
-        state.finish_initialization();
-        state
-    }
-
-    /// Field-by-field construction, kept separate from [`Self::new`] so the DB-
-    /// backed derived views are initialized in one short, reviewable caller.
-    #[rustfmt::skip]
-    fn with_initial_fields(
-        topic_str: String,
-        own_nickname: String,
-        local_peer_id: String,
-        local_nicknames: HashMap<String, String>,
-        received_nicknames: HashMap<String, String>,
-        self_nicknames_for_peers: HashMap<String, String>,
-        data: InitialStateData,
-    ) -> Self {
-        Self {
-            messages: data.messages,
-            message_ids: data.message_ids,
-            message_db_ids: data.message_db_ids,
-            broadcast_receipts: data.broadcast_receipts,
-            dm_receipts: data.dm_receipts,
-            peers: data.peers,
-            group_summaries: data.groups,
-            own_nickname,
-            local_peer_id,
-            local_nicknames,
-            received_nicknames,
-            self_nicknames_for_peers,
-            topic_str,
-            peer_sort_column: 3,
-            env: INITIAL_TERMINAL_ENV,
-            auto_scroll: p2p_app::AutoScrollFlags {
-                chat: true,
-                log: true,
-            },
-            palette: p2p_app::theme::Palette::current(),
-            ..Self::default()
-        }
-    }
-
-    /// Load the derived views that depend on the canonical DB after construction.
-    fn finish_initialization(&mut self) {
-        self.reload_blocked_peers();
-        self.reload_shares();
-        self.rebuild_contacts();
-        self.contacts_all.clone_from(&self.contacts);
-    }
-
-    /// Seed the broadcast badge from the persisted watermark at startup. With
-    /// unread rows the pane opens on the first unread message (as in Flutter)
-    /// instead of auto-scrolling past them while claiming "N new".
-    pub fn seed_broadcast_unread(&mut self, unread: usize) {
-        // `front` keeps this plain method (VecDeque's length accessors are not
-        // const on stable), while `is_none` is the same empty-deque guard.
-        if unread == 0 || self.messages.front().is_none() {
-            return;
-        }
-        self.chat_unread_count = unread;
-        self.auto_scroll.chat = false;
-        self.chat_scroll_offset = self.messages.len().saturating_sub(unread);
-    }
-
-    /// Record that the newest broadcast is on screen: clear the badge and
-    /// advance the shared DB watermark so Flutter/web agree after a restart.
-    ///
-    /// Best-effort by design — a settings write failure must never block input
-    /// or navigation; it only means the badge may reappear next launch.
-    pub fn mark_broadcast_viewed(&mut self) {
-        self.chat_unread_count = 0;
-        if let Err(e) = p2p_app::messages::mark_broadcast_viewed() {
-            p2p_app::p2plog_debug(format!("Failed to persist broadcast viewed marker: {e}"));
-        }
-    }
-
-    /// Refresh the muted-peer set from the `blocked_peers` table (US-054).
-    ///
-    /// Best-effort, like the blocklist itself: an unreadable database yields an
-    /// empty set, so a broken DB never makes the UI claim peers are muted.
-    pub fn reload_blocked_peers(&mut self) {
-        self.blocked_peers = p2p_app::blocklist::list_blocked_peers()
-            .unwrap_or_default()
-            .into_iter()
-            .collect();
     }
 }
 
