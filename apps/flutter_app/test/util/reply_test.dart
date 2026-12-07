@@ -92,6 +92,15 @@ void main() {
         'Me',
       );
     });
+
+    test('keeps explicit empty nickname (presence semantics)', () {
+      expect(
+        messageSenderLabel(
+          _msg(peerId: '1234567890abcdef', sent: false, senderNickname: ''),
+        ),
+        '',
+      );
+    });
   });
 
   group('NodeApi.messageSenderLabel', () {
