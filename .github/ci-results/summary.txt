@@ -2,13 +2,13 @@
 SUMMARY
 ============================================================
 check      exit  result
-fmt        0     PASS
-clippy     101   FAIL (exit 101)
-test       101   FAIL (exit 101)
-build      101   FAIL (exit 101)
+fmt        1     FAIL (exit 1)
+clippy     0     PASS
+test       0     PASS
+build      0     PASS
 minimal    0     PASS
 audit      1     FAIL (exit 1)
 doclinks   0     PASS
-docs       101   FAIL (exit 101)
-overall: FAIL (5/8 checks failed)
+docs       0     PASS
+overall: FAIL (2/8 checks failed)
 ============================================================
