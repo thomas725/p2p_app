@@ -3,6 +3,8 @@ import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 
+import '../helpers/fake_node_api.dart';
+
 ChatMessage _msg({
   required String? peerId,
   required bool sent,
@@ -50,6 +52,16 @@ void main() {
       final header = quotedHeader(reply);
       expect(header, startsWith('↳ ${'x' * 80}…: ${'x' * 80}…'));
       expect(header.contains('\n'), isFalse);
+    });
+
+    test('NodeApi quotedHeader matches canonical formatting', () async {
+      final api = FakeNodeApi();
+      const reply = ReplyRef(
+        msgId: 'm1',
+        sender: ' Alice  ',
+        preview: '  hello\nworld  ',
+      );
+      expect(await api.quotedHeader(reply: reply), quotedHeader(reply));
     });
   });
 
