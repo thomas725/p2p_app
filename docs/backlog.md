@@ -32,7 +32,7 @@ and is recorded in
 
 ## Blocked
 
-- **Dioxus frontend usage-simulation tests** — blocked on product decision: no Dioxus frontend/dependency exists in this repo (only archived references). Needs decision to add a Dioxus frontend or drop/replace this requirement.
+None. (Dioxus frontend was replaced by Flutter and must not be added back; TUI + Flutter are the supported frontends.)
 
 ---
 
