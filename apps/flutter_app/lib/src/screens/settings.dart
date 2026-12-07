@@ -717,52 +717,55 @@ class _SettingsState extends State<Settings> {
         ),
       ),
       const SizedBox(height: 8),
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Find a peer by ID',
-                style: Theme.of(context).textTheme.titleSmall,
+      _peerLookupSection(context),
+    ];
+  }
+
+  Widget _peerLookupSection(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Find a peer by ID',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const Key('peer-lookup-field'),
+              controller: _peerLookupController,
+              decoration: const InputDecoration(
+                labelText: 'Peer ID',
+                hintText: '12D3Koo…',
+                helperText: 'Queries the public DHT when discovery is enabled.',
               ),
-              const SizedBox(height: 8),
-              TextField(
-                key: const Key('peer-lookup-field'),
-                controller: _peerLookupController,
-                decoration: const InputDecoration(
-                  labelText: 'Peer ID',
-                  hintText: '12D3Koo…',
-                  helperText:
-                      'Queries the public DHT when discovery is enabled.',
-                ),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FilledButton(
+                key: const Key('peer-lookup-button'),
+                onPressed: _lookupPeer,
+                child: const Text('Look up peer'),
               ),
-              const SizedBox(height: 8),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: FilledButton(
-                  key: const Key('peer-lookup-button'),
-                  onPressed: _lookupPeer,
-                  child: const Text('Look up peer'),
-                ),
-              ),
-              if (widget.lastPeerLookup != null)
-                ValueListenableBuilder<String?>(
-                  valueListenable: widget.lastPeerLookup!,
-                  builder: (context, peerId, _) => Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: _friendRequestButton(peerId),
-                    ),
+            ),
+            if (widget.lastPeerLookup != null)
+              ValueListenableBuilder<String?>(
+                valueListenable: widget.lastPeerLookup!,
+                builder: (context, peerId, _) => Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: _friendRequestButton(peerId),
                   ),
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
-    ];
+    );
   }
 
   Widget _friendRequestButton(String? peerId) {
