@@ -321,6 +321,14 @@ fn documented_params_methods_are_routed() {
     assert_eq!(
         methods::dispatch(
             "nameOrigin",
+            json!({"localNickname": null, "receivedNickname": "Remote"})
+        )
+        .expect("nameOrigin received"),
+        json!({"label": "Received nickname", "detail": "Announced by the peer. (Receipt time is not tracked.)"})
+    );
+    assert_eq!(
+        methods::dispatch(
+            "nameOrigin",
             json!({"localNickname": null, "receivedNickname": null})
         )
         .expect("nameOrigin generated"),
