@@ -47,8 +47,8 @@ pub fn name_origin(
     local_nickname: Option<String>,
     received_nickname: Option<String>,
 ) -> MobileNameOrigin {
-    let local_present = local_nickname.is_some_and(|name| !name.is_empty());
-    let received_present = received_nickname.is_some_and(|name| !name.is_empty());
+    let local_present = local_nickname.is_some_and(|_| true);
+    let received_present = received_nickname.is_some_and(|_| true);
     let origin = crate::nickname::name_origin(local_present, received_present);
     MobileNameOrigin {
         label: origin.label.to_string(),
