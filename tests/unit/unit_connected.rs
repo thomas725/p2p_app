@@ -142,13 +142,13 @@ fn last_connection_new_uses_display_name() {
     let conn = LastConnection::new("peer-xyz", "2026-01-02 03:04:05".to_string());
     assert_eq!(conn.peer_id, "peer-xyz");
     assert_eq!(conn.timestamp, "2026-01-02 03:04:05");
-    assert!(!conn.label.is_empty());
+    assert_ne!(conn.label, "");
 }
 
 #[test]
 fn sorted_connected_peer_ids_empty() {
     let ids = sorted_connected_peer_ids(&std::collections::HashSet::new());
-    assert!(ids.is_empty());
+    assert_eq!(ids.len(), 0);
 }
 
 #[test]
