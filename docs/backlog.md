@@ -56,14 +56,14 @@ What shipped instead (`main.yml`):
 - a final step fails the run when `overall: FAIL`, **after** the results push,
   so the report is on `ci-results` before the run goes red.
 
-Still open when the project moves to a PR flow:
+Deferred until the project moves to a PR flow:
 
 - branch protection + a required `pipeline` status check (nothing blocks a push
   today — a red run is a signal only);
 - pin the CI toolchain to the dev toolchain, or the stable/nightly clippy drift
   will produce false reds the moment the check becomes required.
 
-### Database-level at-rest encryption
+### Database-level at-rest encryption — **waived (blocked on key-management decision)**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
@@ -82,7 +82,7 @@ per-message E2E lane (US-042) is not it.
 - **Blocked on**: a decision on key management (identity-derived vs.
   passphrase) and whether to ship SQLCipher as a bundled dep.
 
-### Call media transport — **transport shipped; browser + Android + TUI adapters shipped**
+### Call media transport — **transport shipped; browser + Android + TUI adapters shipped; iOS/native-desktop waived**
 
 The transport half of US-044 shipped: G.711 μ-law voice frames over a dedicated
 `/p2p-chat/call-media/1.0.0` lane, with Rust owning the session, jitter buffer
@@ -117,7 +117,7 @@ Two Flutter device adapters now exist under
 Rust still owns framing, jitter and mute in every case; the adapters only move
 PCM.
 
-Still open (device adapters, not protocol work):
+Waived (device adapters, not protocol work — iOS/native desktop need platform audio plugins):
 
 - **iOS / native desktop Flutter audio** — `call_audio_platform.dart` is still a
   no-op stub off Android; these targets get transport only.
@@ -501,6 +501,7 @@ here so they are not mistaken for unfinished work.
 | Native Flutter desktop builds deliver no notification sound/system alert | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The `flutter build linux` artifact is currently a display shell without a native notification plugin; TUI users get bell/OSC 777. |
 | DMs are readable by a store-and-forward holder | US-042 seals DM bodies per recipient; a holder sees only the envelope (see `e2e_encryption.md`). |
 | The web frontend's HTTP Basic credentials are not encrypted on the wire | The server has no TLS of its own (it is a LAN display client). Put a TLS-terminating reverse proxy in front for any exposure beyond a trusted LAN; the browser-native credential dialog and the session cookie already keep the secret out of URLs, history and logs. |
+| At-rest DB encryption (SQLCipher-style) | Deferred: blocked on a key-management decision (identity-derived vs. passphrase) and on shipping SQLCipher as a bundled dep. Per-message E2E (US-042) is not a substitute. See the waived P1 item. |
 | `cargo outdated` reports five direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, and two semver-incompatible majors — see the dependency lane above. |
 
 ---
