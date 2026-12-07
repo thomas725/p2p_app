@@ -4,6 +4,8 @@
 // valid against a *connected* peer. Home owns the live connection set; Rust
 // sorts it canonically. These helpers keep every picker on that same rule so a
 // peer that disconnects while a route is open can never leave a stale target.
+// The dropdown widget is shared by the share screens to keep labels/keys
+// consistent.
 
 import 'package:flutter/material.dart';
 

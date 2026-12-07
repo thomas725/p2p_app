@@ -16,7 +16,7 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/screens/share_list.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show connectedShareActionPeerIds, effectiveSharePeer;
+    show connectedPeerDropdown, connectedShareActionPeerIds, effectiveSharePeer;
 
 MobileShare makeShare(
   String id, {
@@ -1386,5 +1386,30 @@ void main() {
     expect(find.byKey(const Key('share-delete-dialog-error')), findsOneWidget);
     expect(find.textContaining('Failed to delete share'), findsOneWidget);
     expect(find.text('Share ID'), findsOneWidget);
+  });
+
+  testWidgets('connectedPeerDropdown renders peers and forwards selection', (
+    tester,
+  ) async {
+    String? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: connectedPeerDropdown(
+            fieldKey: const Key('peer-picker'),
+            value: 'peer-a',
+            peerIds: const ['peer-a', 'peer-b'],
+            onChanged: (value) => selected = value,
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byKey(const Key('peer-picker')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('peer-picker')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('peer-b').last);
+    await tester.pumpAndSettle();
+    expect(selected, 'peer-b');
   });
 }
