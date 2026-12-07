@@ -81,6 +81,11 @@ fn message_sender_label_prefers_nickname_then_peer_tail_then_me() {
         "90abcdef"
     );
     assert_eq!(message_sender_label(None, None), "Me");
+    // Empty string is preserved as an explicit nickname value (presence semantics).
+    assert_eq!(
+        message_sender_label(Some(String::new()), Some("1234567890abcdef".to_owned())),
+        ""
+    );
 }
 
 #[test]
