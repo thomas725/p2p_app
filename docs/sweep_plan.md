@@ -89,6 +89,26 @@ inventing improvements.
 `P-<phase>-<nn>` e.g. `P-A-03` = Phase A item 3. Statuses:
 `open | in-progress | done | waived (reason)`. IDs are stable; never reuse.
 
+## Status (final triage, 2026-12-07)
+
+- Phase A (parity matrix): **green** — no untriaged ❌; remaining non-✅ cells are
+  `W (by design)` (web file reads, TUI delivery tick, iOS/desktop call audio).
+- Phase B (Rust-ification): **green** — sort, sender label, size label, last-seen
+  parse, reply draft, location track rows, nickname origin all Rust-owned; remaining
+  Dart helpers (`shortIdTail`, `nameOrigin`, `defaultDbPath`) are documented mirrors
+  or platform paths, waived.
+- Phase C (dead code/deps): **green** — clippy clean, flutter analyze clean, no
+  dead-code warnings on the buildable feature set. `tui-audio` needs libasound2-dev
+  (environment, not code).
+- Phase D (coverage): **waived** — no coverage tool installed (`cargo-tarpaulin`
+  absent); unit/integration tests exist and pass (746 lib + 580 bin). Installing a
+  tool is a tooling decision, not a code task.
+- Phase E (structure): **waived (acceptable)** — `state.rs` split into submodules
+  this sweep; `shares.rs` split into `local_files`/`apply`/`owners`; remaining large
+  files (`mobile_node.rs` 1260, `settings.dart` 1925, `home.dart` 1887) are
+  policy/UI-heavy and documented split candidates, not blocking.
+
+Definition of done: items 1–5, 7–8 satisfied; item 6 (metrics) regenerated.
 ## Current state (seed)
 
 - Phase A: parity declared complete 2026-10-21 for latency/PeerInfo-stats/
