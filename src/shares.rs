@@ -922,6 +922,71 @@ pub fn add_files_to_share(
     Ok(manifest)
 }
 
+/// Add an already-stored (uploaded) file to a share's manifest.
+///
+/// Web clients cannot read server-local paths, so they upload bytes first
+/// (`POST /api/upload` -> `file_id`) and then attach the resulting descriptor
+/// to a share through this function. The blob must already exist in the store;
+/// its content address is verified against the stored bytes before the manifest
+/// is bumped, so a client cannot reference a blob it never uploaded.
+///
+/// # Errors
+/// Returns an error for an unknown share, a missing/corrupt cached manifest, an
+/// unsafe path, a manifest over the entry cap, or a DB/blob-store failure.
+pub fn add_uploaded_file_to_share(
+    share_id: &str,
+    file_id: &str,
+    path: &str,
+    mime: Option<String>,
+) -> color_eyre::Result<ShareManifest> {
+    let share = get_share(share_id)?.ok_or_else(|| eyre!("unknown share: {share_id}"))?;
+    let path = validate_share_path(path).map_err(|error| eyre!("invalid share file path: {error}"))?;
+    // Verify the blob exists and its hash matches before touching the manifest.
+    let blob = crate::files::store_path_for(file_id)?;
+    let bytes = std::fs::read(&blob).wrap_err("failed to read share blob")?;
+    if crate::files::hash_bytes(&bytes) != file_id {
+        return Err(eyre!("share blob {file_id} failed its hash check"));
+    }
+    let mut manifest = match share.manifest.clone() {
+        Some(manifest) if manifest_matches_share(&share) => manifest,
+        Some(_) => {
+            return Err(eyre!(
+                "cached manifest revision does not match share revision for {share_id}"
+            ));
+        }
+        None if share.revision == 0 => ShareManifest {
+            share_id: share.share_id.clone(),
+            name: share.name.clone(),
+            revision: 0,
+            entries: Vec::new(),
+        },
+        None => {
+            return Err(eyre!(
+                "cached manifest is missing while share revision is {}",
+                share.revision
+            ));
+        }
+    };
+    manifest.share_id = share_id.to_string();
+    manifest.name.clone_from(&share.name);
+
+    let entry = ShareEntry::new(path.clone(), file_id.to_string(), u64::try_from(bytes.len()).unwrap_or(u64::MAX), mime);
+    let mut by_path: BTreeMap<String, ShareEntry> = std::mem::take(&mut manifest.entries)
+        .into_iter()
+        .map(|e| (e.path.clone(), e))
+        .collect();
+    by_path.insert(path, entry);
+    manifest.entries = by_path.into_values().collect();
+    manifest.entries.sort_by(|a, b| a.path.cmp(&b.path));
+    if manifest.entries.len() > MAX_SHARE_ENTRIES {
+        return Err(eyre!("share manifest exceeds the entry cap"));
+    }
+    manifest.revision = manifest.revision.saturating_add(1);
+    validate_manifest(&manifest)?;
+    save_manifest(share_id, &manifest)?;
+    Ok(manifest)
+}
+
 /// Content addresses referenced by any live share. Used by attachment GC so a
 /// manifest's blobs are never swept as orphans.
 ///

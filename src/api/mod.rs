@@ -1260,6 +1260,21 @@ pub fn add_files_to_share(
         .map_err(|error| error.to_string())
 }
 
+/// Add an already-uploaded (content-addressed) file to a share's manifest.
+/// Web clients use this after `POST /api/upload` returns a `file_id`.
+///
+/// # Errors
+/// Returns an error if the share or blob is unknown, or persistence fails.
+pub fn add_uploaded_file_to_share(
+    share_id: &str,
+    file_id: &str,
+    path: &str,
+    mime: Option<String>,
+) -> Result<crate::shares::ShareManifest, String> {
+    crate::shares::add_uploaded_file_to_share(share_id, file_id, path, mime)
+        .map_err(|error| error.to_string())
+}
+
 /// Ask a peer for every share we are allowed to read.
 ///
 /// # Errors

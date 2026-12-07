@@ -354,6 +354,68 @@ fn add_files_to_share_stores_blobs_bumps_revision_and_replaces_paths() {
 
 #[test]
 #[serial(db)]
+fn add_uploaded_file_to_share_stores_blob_and_bumps_revision() {
+    with_test_db(|| {
+        let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)
+            .expect("create share");
+        let stored = crate::files::store_outgoing_bytes("note.txt", b"hello").expect("store");
+        let manifest = add_uploaded_file_to_share(
+            &share.share_id,
+            &stored.file_id,
+            "note.txt",
+            Some("text/plain".to_string()),
+        )
+        .expect("add uploaded file");
+
+        assert_eq!(manifest.share_id, share.share_id);
+        assert_eq!(manifest.revision, 1);
+        assert_eq!(manifest.entries.len(), 1);
+        assert_eq!(manifest.entries[0].path, "note.txt");
+        assert_eq!(manifest.entries[0].file_id, stored.file_id);
+        assert_eq!(manifest.entries[0].size, 5);
+
+        // A second upload with a different path adds a second entry.
+        let stored2 = crate::files::store_outgoing_bytes("other.txt", b"world!").expect("store2");
+        let manifest2 = add_uploaded_file_to_share(
+            &share.share_id,
+            &stored2.file_id,
+            "sub/other.txt",
+            None,
+        )
+        .expect("add second");
+        assert_eq!(manifest2.entries.len(), 2);
+        assert_eq!(manifest2.revision, 2);
+
+        // Re-adding the same path replaces the entry rather than duplicating.
+        let manifest3 = add_uploaded_file_to_share(
+            &share.share_id,
+            &stored.file_id,
+            "note.txt",
+            None,
+        )
+        .expect("replace");
+        assert_eq!(manifest3.entries.len(), 2);
+    });
+}
+
+#[test]
+#[serial(db)]
+fn add_uploaded_file_to_share_rejects_unknown_blob() {
+    with_test_db(|| {
+        let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)
+            .expect("create share");
+        let err = add_uploaded_file_to_share(
+            &share.share_id,
+            "0000000000000000000000000000000000000000000000000000000000000000",
+            "ghost.txt",
+            None,
+        );
+        assert!(err.is_err(), "an unknown blob must be rejected");
+    });
+}
+
+#[test]
+#[serial(db)]
 fn add_files_to_share_rejects_bad_sources_without_changing_the_manifest() {
     with_test_db(|| {
         let share = create_share("Docs", "owner-user", ShareKind::Private, false, None)

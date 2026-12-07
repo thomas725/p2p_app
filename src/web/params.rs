@@ -540,6 +540,16 @@ pub struct AddFilesToShareParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct AddUploadedFileToShareParams {
+    pub share_id: String,
+    pub file_id: String,
+    pub path: String,
+    #[serde(default)]
+    pub mime: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct RequestShareManifestParams {
     pub peer_id: String,
     pub share_id: String,

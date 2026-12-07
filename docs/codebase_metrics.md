@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       113 |
-| Total Rust Lines      |    49,414 |
-| Total Rust Chars      | 1,891,668 |
-| Avg Lines/Rust File   |       437 |
-| Avg Chars/Rust File   |    16,740 |
+| Total Rust Lines      |    49,511 |
+| Total Rust Chars      | 1,895,561 |
+| Avg Lines/Rust File   |       438 |
+| Avg Chars/Rust File   |    16,774 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,565 |
 | Total Dart Chars      |   978,752 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 186 files, 81,045 lines, 2,910,176 characters
+**Grand Total:** 186 files, 81,142 lines, 2,914,069 characters
 
 ## Rust Source Files
 
@@ -62,7 +62,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 14515 |   376 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     6 | 44736 |  1194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     6 | 47549 |  1259 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  6475 |   195 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 | 59332 |  1593 |        - |       - | Network event translation                          |
@@ -72,7 +72,7 @@
 | src                     | tui_render_state.rs    |     4 | 32261 |   831 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26266 |   672 |        - |       - | Event & command type defs                          |
-| src/api                 | mod.rs                 |     3 | 47471 |  1324 |        - |       - | FRB API surface                                    |
+| src/api                 | mod.rs                 |     3 | 48003 |  1339 |        - |       - | FRB API surface                                    |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5137 |   145 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14236 |   397 |        - |       - | Main TUI application entry point                   |
@@ -136,11 +136,11 @@
 | src/tui_render          | settings.rs            |     5 | 21345 |   610 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3137 |    85 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 33923 |   902 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 34236 |   909 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
-| src/web                 | params.rs              |     3 | 14590 |   554 |        - |       - | Source file                                        |
+| src/web                 | params.rs              |     3 | 14825 |   564 |        - |       - | Source file                                        |
 
-**Total:** 113 files, 49,414 lines, 1,891,668 characters
+**Total:** 113 files, 49,511 lines, 1,895,561 characters
 
 ## Rust Test Files
 
@@ -214,7 +214,7 @@
 | unit   | unit_relay.rs                      |    51 |  1450 |     2 | Test file                             |
 | unit   | unit_reply.rs                      |   230 |  8222 |     3 | Test file                             |
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
-| unit   | unit_shares.rs                     |  1974 | 71701 |     6 | shares module tests                   |
+| unit   | unit_shares.rs                     |  2036 | 73872 |     6 | shares module tests                   |
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
 | unit   | unit_swarm_handler.rs              |   580 | 19352 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_transcript.rs                 |   120 |  3371 |     3 | Test file                             |
@@ -223,9 +223,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1467 | 51274 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1466 | 51202 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,781 lines, 1,531,204 characters
+**Total:** 78 test files, 44,842 lines, 1,533,303 characters
 
 ## Dart Source Files
 

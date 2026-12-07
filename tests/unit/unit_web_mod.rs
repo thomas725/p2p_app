@@ -307,7 +307,6 @@ fn documented_params_methods_are_routed() {
         assert!(err.starts_with("invalid params:"), "{method}: {err}");
     }
 
-    // A routed pure helper returns its value (proves the arm is live).
     assert_eq!(
         methods::dispatch("formatTimeHhmm", json!({"dt": "08:42"})).expect("pure helper"),
         json!("08:42")

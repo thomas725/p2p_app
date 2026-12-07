@@ -16,7 +16,8 @@ use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams, CallMediaMuteParams,
+    AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
+    AddUploadedFileToShareParams, CallMediaMuteParams,
     CallSignalParams, ContactNicknameParams, DeleteMessageParams, DeviceBindingParams, DialParams,
     EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
     GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
@@ -130,6 +131,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "acceptShareOffer"
         | "snapshotShare"
         | "addFilesToShare"
+        | "addUploadedFileToShare"
         | "requestPeerShares"
         | "requestShareManifest"
         | "readvertiseShare"
@@ -349,6 +351,10 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
             } = parse(params)?;
             let _ = (share_id, paths, allow_symlinks);
             Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
+        }
+        "addUploadedFileToShare" => {
+            let p: AddUploadedFileToShareParams = parse(params)?;
+            json(api::add_uploaded_file_to_share(&p.share_id, &p.file_id, &p.path, p.mime))
         }
         "requestPeerShares" => {
             let p: PeerIdParams = parse(params)?;
@@ -785,6 +791,7 @@ mod tests {
             "acceptShareOffer",
             "snapshotShare",
             "addFilesToShare",
+            "addUploadedFileToShare",
             "requestPeerShares",
             "requestShareManifest",
             "readvertiseShare",
