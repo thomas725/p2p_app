@@ -63,25 +63,6 @@ Deferred until the project moves to a PR flow:
 - pin the CI toolchain to the dev toolchain, or the stable/nightly clippy drift
   will produce false reds the moment the check becomes required.
 
-### Database-level at-rest encryption — **waived (blocked on key-management decision)**
-
-Message bodies, peer data and group state currently live in plaintext SQLite.
-At-rest protection should be provided at the **database level** (encrypted
-SQLite / SQLCipher-style), not per message — per-message envelopes only protect
-individual fields and leave metadata, indexes and the rest of the schema
-readable. This is the intended home for "data at rest" protection; the
-per-message E2E lane (US-042) is not it.
-
-- **Scope**: choose an encryption approach compatible with the existing
-  `sqlite`/`sqlite_bundled` features and the Android/iOS targets; key
-  derivation from the install's identity (or a user passphrase); migration of
-  existing plaintext databases; interaction with `ensure_columns` and the
-  migrations runner.
-- **Blast radius**: `db.rs` connection setup, all four cfg variants, the
-  `p2p_chat_server`/TUI startup paths, the Flutter/Android DB open path.
-- **Blocked on**: a decision on key management (identity-derived vs.
-  passphrase) and whether to ship SQLCipher as a bundled dep.
-
 ### Call media transport — **transport shipped; browser + Android + TUI adapters shipped; iOS/native-desktop waived**
 
 The transport half of US-044 shipped: G.711 μ-law voice frames over a dedicated
@@ -487,6 +468,52 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
+### Database-level at-rest encryption — **waived (blocked on key-management decision)**
+
+Message bodies, peer data and group state currently live in plaintext SQLite.
+At-rest protection should be provided at the **database level** (encrypted
+SQLite / SQLCipher-style), not per message — per-message envelopes only protect
+individual fields and leave metadata, indexes and the rest of the schema
+readable. This is the intended home for "data at rest" protection; the
+per-message E2E lane (US-042) is not it.
+
+- **Scope**: choose an encryption approach compatible with the existing
+  `sqlite`/`sqlite_bundled` features and the Android/iOS targets; key
+  derivation from the install's identity (or a user passphrase); migration of
+  existing plaintext databases; interaction with `ensure_columns` and the
+  migrations runner.
+- **Blast radius**: `db.rs` connection setup, all four cfg variants, the
+  `p2p_chat_server`/TUI startup paths, the Flutter/Android DB open path.
+- **Blocked on**: a decision on key management (identity-derived vs.
+  passphrase) and whether to ship SQLCipher as a bundled dep.
+
+Analysis of options (for later decision):
+
+- **A. SQLCipher + passphrase** — drop-in AES-256, mature/audited, works on
+  all targets. Cost: passphrase UX, migration of plaintext DBs, +1–2 MB bundled
+  dep. Best for: maximum protection, user controls the secret.
+- **B. SQLCipher + identity-derived key** — same as A but key from the
+  Ed25519 account keypair (HKDF); no prompt. Protects against copied-DB
+  extraction but not full-device compromise (key recoverable from identity
+  file). Cheapest strong option.
+- **C. Application-level column encryption** — seal fields in Rust before
+  insert. Does **not** protect metadata/indexes (fails the stated goal); high
+  blast radius. Not recommended.
+- **D. OS/filesystem-level encryption** — zero app code but not app-controlled;
+  not portable. Defense-in-depth only.
+- **E. SQLCipher + OS keychain** — random key in Keystore/Keychain/Secret
+  Service; best UX+security, highest platform code cost; unrecoverable if
+  keychain entry lost.
+
+Recommendation: **A or E** for a real product feature (A simplest, E best UX);
+**B** for transparent protection with zero UX change. Avoid C and D.
+
+Open decisions needed: (1) key management (passphrase / identity-derived /
+keychain), (2) bundled vs. system sqlcipher, (3) migration strategy,
+(4) scope (everything vs. bodies only).
+
+---
+
 ## Known limitations (by design — not backlog items)
 
 These are deliberate properties of the current architecture. They are recorded
@@ -499,7 +526,6 @@ here so they are not mistaken for unfinished work.
 | The browser is a display client, never a node | The Rust core is not compiled to WASM. By decision — see [`web_frontend.md`](web_frontend.md). |
 | DMs are readable by a store-and-forward holder | US-042 seals DM bodies per recipient; a holder sees only the envelope (see `e2e_encryption.md`). |
 | The web frontend's HTTP Basic credentials are not encrypted on the wire | The server has no TLS of its own (it is a LAN display client). Put a TLS-terminating reverse proxy in front for any exposure beyond a trusted LAN; the browser-native credential dialog and the session cookie already keep the secret out of URLs, history and logs. |
-| At-rest DB encryption (SQLCipher-style) | Deferred: blocked on a key-management decision (identity-derived vs. passphrase) and on shipping SQLCipher as a bundled dep. Per-message E2E (US-042) is not a substitute. See the waived P1 item. |
 | `cargo outdated` reports five direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, and two semver-incompatible majors — see the dependency lane above. |
 | Calls have no device audio on iOS / native desktop | The media transport ships (μ-law frames over the calls lane); Flutter web and Android have real mic/speaker adapters, and the TUI has an opt-in `cpal` adapter (`tui-audio`). Non-Android native Flutter targets still have transport only (see US-044 above). |
 | Native Flutter desktop builds deliver no notification sound/system alert | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The `flutter build linux` artifact is currently a display shell without a native notification plugin; TUI users get bell/OSC 777. |
