@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
@@ -131,6 +132,23 @@ void _selectMessage(WidgetTester tester, Type screenType, int index) {
   }
   final state = tester.state(find.byType(screenType));
   (state as dynamic).onBubbleDoubleTap(index);
+}
+
+/// Capture Clipboard.setData without a platform plugin.
+List<String> _mockClipboard(WidgetTester tester) {
+  final copied = <String>[];
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'Clipboard.setData') {
+      copied.add((call.arguments as Map)['text'] as String);
+    }
+    return null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
+  return copied;
 }
 
 void main() {
@@ -1302,6 +1320,53 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('reply-draft')), findsNothing);
     expect(fake.dmSends, isEmpty);
+  });
+
+  testWidgets('selection copy labels own rows and peers canonically', (
+    tester,
+  ) async {
+    final copied = _mockClipboard(tester);
+    final fake = FakeNodeApi()
+      ..loadDmMessagesOverride = (_, _) => [
+        chatMessage(id: 1, content: 'mine', msgId: 'dm-1'),
+        chatMessage(
+          id: 2,
+          content: 'theirs',
+          peerId: '1234567890abcdef',
+          sent: false,
+          msgId: 'dm-2',
+        ),
+        chatMessage(
+          id: 3,
+          content: 'named',
+          peerId: 'peer-abc',
+          sent: false,
+          msgId: 'dm-3',
+          senderNickname: 'Alice',
+        ),
+      ];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    for (var i = 0; i < 3; i++) {
+      _selectMessage(tester, DmChatScreen, i);
+    }
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.copy));
+    await tester.pumpAndSettle();
+
+    expect(copied, hasLength(1));
+    expect(
+      copied.single,
+      'Me\nmine\n10:00\n\n'
+      '90abcdef\ntheirs\n10:00\n\n'
+      'Alice\nnamed\n10:00\n',
+    );
   });
 
   testWidgets('selection delete hides an own DM locally only', (tester) async {
