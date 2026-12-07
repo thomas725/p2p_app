@@ -2,8 +2,8 @@
 SUMMARY
 ============================================================
 check      exit  result
-fmt        1     FAIL (exit 1)
-clippy     0     PASS
+fmt        0     PASS
+clippy     101   FAIL (exit 101)
 test       0     PASS
 build      0     PASS
 minimal    0     PASS
