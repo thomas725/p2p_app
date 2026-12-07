@@ -122,6 +122,15 @@ void main() {
         ),
         '90abcdef',
       );
+      // Own rows prefer "Me" over peer tail.
+      expect(
+        await api.messageSenderLabel(
+          senderNickname: null,
+          peerId: '1234567890abcdef',
+          isOwn: true,
+        ),
+        'Me',
+      );
       expect(
         await api.messageSenderLabel(
           senderNickname: null,

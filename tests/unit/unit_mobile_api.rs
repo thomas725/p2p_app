@@ -81,6 +81,11 @@ fn message_sender_label_prefers_nickname_then_peer_tail_then_me() {
         message_sender_label(None, Some("1234567890abcdef".to_owned()), false),
         "90abcdef"
     );
+    // Own rows prefer "Me" over peer tail.
+    assert_eq!(
+        message_sender_label(None, Some("1234567890abcdef".to_owned()), true),
+        "Me"
+    );
     assert_eq!(message_sender_label(None, None, true), "Me");
     assert_eq!(message_sender_label(None, None, false), "Unknown");
     // Empty string is preserved as an explicit nickname value (presence semantics).

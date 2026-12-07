@@ -141,7 +141,8 @@ class FakeNodeApi implements NodeApi {
   }) async {
     _record('messageSenderLabel', senderNickname ?? peerId);
     if (senderNickname != null) return senderNickname;
-    if (peerId == null) return isOwn ? 'Me' : 'Unknown';
+    if (isOwn) return 'Me';
+    if (peerId == null) return 'Unknown';
     if (peerId.length <= 8) return peerId;
     return peerId.substring(peerId.length - 8);
   }

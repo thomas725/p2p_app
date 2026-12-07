@@ -68,8 +68,8 @@ pub fn quoted_header(reply: crate::ReplyRef) -> String {
 
 /// Canonical sender label for a message row or reply snapshot.
 ///
-/// Prefers a known nickname, then the short peer-id tail for a known peer,
-/// then `Me` for own rows and `Unknown` otherwise.
+/// Prefers a known nickname, then `Me` for own rows, then the short peer-id
+/// tail, then `Unknown`.
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn message_sender_label(
@@ -80,14 +80,13 @@ pub fn message_sender_label(
     if let Some(name) = sender_nickname {
         return name;
     }
+    if is_own {
+        return "Me".to_string();
+    }
     if let Some(peer_id) = peer_id {
         return crate::fmt::short_peer_id(&peer_id);
     }
-    if is_own {
-        "Me".to_string()
-    } else {
-        "Unknown".to_string()
-    }
+    "Unknown".to_string()
 }
 
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
