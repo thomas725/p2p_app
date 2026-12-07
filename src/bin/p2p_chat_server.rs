@@ -38,6 +38,8 @@ struct Cli {
     assets: Option<PathBuf>,
     #[arg(long)]
     db: Option<String>,
+    #[arg(long, env = "P2P_DB_PASSPHRASE")]
+    db_passphrase: Option<String>,
     #[arg(long, action = clap::ArgAction::SetTrue)]
     public_dht: bool,
     // The two overrides contradict each other; letting clap reject the pair
@@ -106,6 +108,9 @@ pub fn run_server() -> color_eyre::Result<()> {
     // Start the node on this plain (non-async) thread: the mobile lifecycle
     // builds its own tokio runtime for the swarm, which must not happen
     // inside an async context.
+    if let Some(passphrase) = cli.db_passphrase.as_deref() {
+        p2p_app::db::set_db_passphrase(passphrase);
+    }
     let peer_id = cli
         .db
         .as_deref()

@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    50,249 |
-| Total Rust Chars      | 1,921,515 |
-| Avg Lines/Rust File   |       440 |
-| Avg Chars/Rust File   |    16,855 |
+| Total Rust Lines      |    50,289 |
+| Total Rust Chars      | 1,922,934 |
+| Avg Lines/Rust File   |       441 |
+| Avg Chars/Rust File   |    16,867 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,893 |
 | Total Dart Chars      |   989,653 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 82,208 lines, 2,950,924 characters
+**Grand Total:** 187 files, 82,248 lines, 2,952,343 characters
 
 ## Rust Source Files
 
@@ -34,7 +34,7 @@
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
 | src                     | connected.rs           |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
-| src                     | db.rs                  |     5 | 28572 |   716 |        - |       - | Database connection & identity mgmt                |
+| src                     | db.rs                  |     5 | 29588 |   746 |        - |       - | Database connection & identity mgmt                |
 | src                     | db_encryption.rs       |     4 | 19676 |   576 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
@@ -75,8 +75,8 @@
 | src                     | types.rs               |     4 | 26266 |   672 |        - |       - | Event & command type defs                          |
 | src/api                 | mod.rs                 |     3 | 49830 |  1380 |        - |       - | FRB API surface                                    |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
-| src/bin                 | p2p_chat_server.rs     |     4 |  5137 |   145 |        - |       - | Headless node + web server entry point             |
-| src/bin                 | p2p_chat_tui.rs        |     6 | 14236 |   397 |        - |       - | Main TUI application entry point                   |
+| src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
+| src/bin                 | p2p_chat_tui.rs        |     6 | 14441 |   402 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs        |     4 |  8221 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs      |     5 | 26671 |   649 |        - |       - | Click handlers & index mapping                     |
@@ -141,7 +141,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15009 |   572 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 50,249 lines, 1,921,515 characters
+**Total:** 114 files, 50,289 lines, 1,922,934 characters
 
 ## Rust Test Files
 
@@ -173,7 +173,7 @@
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | unit   | unit_api.rs                        |   269 |  8562 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
-| unit   | unit_bin_p2p_chat_server.rs        |   125 |  3701 |     2 | Test file                             |
+| unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2351 | 80442 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51233 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,835 lines, 1,533,256 characters
+**Total:** 78 test files, 44,839 lines, 1,533,398 characters
 
 ## Dart Source Files
 

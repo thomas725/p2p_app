@@ -245,10 +245,11 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
             config.mode = DbEncryptionMode::IdentityDerived;
         }
         let identity_secret = db_encryption::ensure_identity_key(&db_path);
+        let passphrase = get_db_passphrase();
         let key = db_encryption::derive_key(
             &config,
             Some(&identity_secret),
-            None,
+            passphrase.as_deref(),
             &db_encryption::UnavailableKeychain,
         )
         .ok()
@@ -709,6 +710,35 @@ pub fn existing_local_peer_id() -> Option<libp2p::PeerId> {
             .ok()
             .map(|keypair| keypair.public().to_peer_id())
     })
+}
+
+/// Process-wide database passphrase (for at-rest encryption passphrase mode).
+static DB_PASSPHRASE: std::sync::OnceLock<std::sync::Mutex<Option<String>>> =
+    std::sync::OnceLock::new();
+
+fn db_passphrase_slot() -> &'static std::sync::Mutex<Option<String>> {
+    DB_PASSPHRASE.get_or_init(|| std::sync::Mutex::new(None))
+}
+
+/// Set the database passphrase used when opening an encrypted database in
+/// passphrase mode. Must be called before `sqlite_connect`.
+pub fn set_db_passphrase(passphrase: &str) {
+    if let Ok(mut g) = db_passphrase_slot().lock() {
+        *g = Some(passphrase.to_string());
+    }
+}
+
+/// Read the current database passphrase, if any.
+#[must_use]
+pub fn get_db_passphrase() -> Option<String> {
+    db_passphrase_slot().lock().ok().and_then(|g| g.clone())
+}
+
+/// Clear the stored passphrase (test helper / logout).
+pub fn reset_db_passphrase() {
+    if let Ok(mut g) = db_passphrase_slot().lock() {
+        *g = None;
+    }
 }
 
 #[cfg(test)]

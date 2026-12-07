@@ -11,6 +11,7 @@ fn cli(user: &str, password: Option<&str>) -> Cli {
         password: password.map(str::to_owned),
         assets: None,
         db: None,
+        db_passphrase: None,
         public_dht: false,
         no_public_dht: false,
     }
@@ -71,6 +72,8 @@ fn every_flag_parses_into_the_expected_field() {
         "/srv/web",
         "--db",
         "/tmp/p2p.db",
+        "--db-passphrase",
+        "secret-pw",
         "--public-dht",
     ])
     .unwrap();
@@ -81,6 +84,7 @@ fn every_flag_parses_into_the_expected_field() {
     assert_eq!(cli.password.as_deref(), Some("secret"));
     assert_eq!(cli.assets, Some(PathBuf::from("/srv/web")));
     assert_eq!(cli.db.as_deref(), Some("/tmp/p2p.db"));
+    assert_eq!(cli.db_passphrase.as_deref(), Some("secret-pw"));
     assert!(cli.public_dht);
     assert!(!cli.no_public_dht);
 }

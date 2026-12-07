@@ -246,6 +246,11 @@ pub async fn run_tui() -> color_eyre::Result<()> {
         }
     }
 
+    // Passphrase for at-rest DB encryption (identity-derived mode needs none).
+    if let Ok(passphrase) = std::env::var("P2P_DB_PASSPHRASE") {
+        p2p_app::db::set_db_passphrase(&passphrase);
+    }
+
     // Initialize database once at startup (logs database path and peer ID)
     let _db = p2p_app::init_database()?;
 
