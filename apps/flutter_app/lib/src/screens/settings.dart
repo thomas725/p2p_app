@@ -555,37 +555,40 @@ class _SettingsState extends State<Settings> {
     final status = _statusData;
     final devices = _sortedDevices(widget.devices);
     return [
-      // Nickname
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Nickname', style: Theme.of(context).textTheme.titleSmall),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      _nickname ?? 'Not set',
-                      style: const TextStyle(fontSize: 16),
-                    ),
-                  ),
-                  IconButton(
-                    onPressed: _editNickname,
-                    icon: const Icon(Icons.edit),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+      _nicknameCard(context),
       const SizedBox(height: 8),
       ..._deviceInfoSection(status),
       ..._accountSection(context, devices),
     ];
+  }
+
+  Widget _nicknameCard(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Nickname', style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    _nickname ?? 'Not set',
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                ),
+                IconButton(
+                  onPressed: _editNickname,
+                  icon: const Icon(Icons.edit),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   List<Widget> _deviceInfoSection(MobilePeerStatus? status) {
