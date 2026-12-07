@@ -672,4 +672,37 @@ void main() {
     final zTop = tester.getTopLeft(find.text('z-peer'));
     expect(aTop.dy, lessThan(zTop.dy));
   });
+
+  testWidgets('Bound devices render in sorted peer-id order', (tester) async {
+    _useTallSurface(tester);
+
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: [
+          MobileDeviceInfo(
+            claimId: 'claim-z',
+            userId: 'user-abc',
+            peerId: 'z-peer',
+            displayName: 'Zed',
+            devicePubkey: Uint8List(0),
+            boundAt: '2026-01-01 00:00:00',
+          ),
+          MobileDeviceInfo(
+            claimId: 'claim-a',
+            userId: 'user-abc',
+            peerId: 'a-peer',
+            displayName: 'Alpha',
+            devicePubkey: Uint8List(0),
+            boundAt: '2026-01-01 00:00:00',
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final aTop = tester.getTopLeft(find.textContaining('Alpha'));
+    final zTop = tester.getTopLeft(find.textContaining('Zed'));
+    expect(aTop.dy, lessThan(zTop.dy));
+  });
 }
