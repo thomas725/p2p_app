@@ -1397,6 +1397,29 @@ void main() {
     expect(copied.single, 'Me\n↳ Alice: hi\nreply body\n10:00\n');
   });
 
+  testWidgets('selection copy includes edited marker', (tester) async {
+    final copied = _mockClipboard(tester);
+    final fake = FakeNodeApi()
+      ..loadDmMessagesOverride = (_, _) => [
+        chatMessage(id: 1, content: 'fixed', msgId: 'dm-1', edited: true),
+      ];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: peerRecord(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, DmChatScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.copy));
+    await tester.pumpAndSettle();
+
+    expect(copied, hasLength(1));
+    expect(copied.single, 'Me\nfixed (edited)\n10:00\n');
+  });
+
   testWidgets('selection delete hides an own DM locally only', (tester) async {
     final fake = FakeNodeApi()
       ..loadDmMessagesOverride = (_, _) => [

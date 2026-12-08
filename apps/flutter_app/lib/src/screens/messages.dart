@@ -305,7 +305,7 @@ Future<int> _copyMessages(
         nodeApi.quotedHeaderSync(reply: reply) ?? quotedHeader(reply),
       );
     }
-    buf.writeln(msg.content);
+    buf.writeln(msg.edited ? '${msg.content} (edited)' : msg.content);
     buf.writeln(time);
     if (i < sorted.length - 1) buf.writeln();
   }
