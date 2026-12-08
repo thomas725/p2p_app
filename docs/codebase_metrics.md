@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       447 |
 | Avg Chars/Rust File   |    17,118 |
 | Total Dart Files      |        67 |
-| Total Dart Lines      |    31,452 |
-| Total Dart Chars      | 1,006,691 |
+| Total Dart Lines      |    31,457 |
+| Total Dart Chars      | 1,006,880 |
 | Avg Lines/Dart File   |       469 |
-| Avg Chars/Dart File   |    15,025 |
+| Avg Chars/Dart File   |    15,028 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 186 files, 83,561 lines, 2,997,930 characters
+**Grand Total:** 186 files, 83,566 lines, 2,998,119 characters
 
 ## Rust Source Files
 
@@ -235,11 +235,11 @@
 | lib          | main.dart                        |     5 |  3163 |   108 |        - |       - | Flutter app entry point          |
 | lib          | chat_message_ext.dart            |     3 |  2342 |    60 |        - |       - | Hand-written message helpers     |
 | lib          | frb_node_api.dart                |     5 | 23705 |   812 |        - |       - | In-process FRB transport         |
-| lib          | http_node_api.dart               |     9 | 49810 |  1573 |        - |       - | WebSocket/HTTP transport         |
+| lib          | http_node_api.dart               |     8 | 49648 |  1567 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart               |     5 |  2270 |    59 |        - |       - | Dart source file                 |
 | lib          | node_api.dart                    |     4 | 23023 |   638 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart              |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
-| lib          | shares_json.dart                 |     5 |  3471 |    95 |        - |       - | Dart source file                 |
+| lib          | shares_json.dart                 |     5 |  3822 |   106 |        - |       - | Dart source file                 |
 | lib/src/rust | api.dart                         |     5 | 49371 |  1379 |        - |       - | FRB API bindings (generated)     |
 | lib/src/rust | connected.dart                   |     5 |  1431 |    43 |        - |       - | Dart source file                 |
 | lib/src/rust | direct_invite.dart               |     5 |  2420 |    83 |        - |       - | Dart source file                 |
@@ -300,7 +300,7 @@
 | lib          | ui_utils.dart                    |     3 |  2430 |    62 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 31,452 lines, 1,006,691 characters
+**Total:** 67 files, 31,457 lines, 1,006,880 characters
 
 ## Dart Test Files
 
@@ -317,6 +317,7 @@
 | unit    | location_test.dart               |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notifications_test.dart          |   117 |  4343 |     5 | Dart test file                        |
 | unit    | reply_test.dart                  |    67 |  2304 |     4 | Dart test file                        |
+| unit    | shares_json_test.dart            |    29 |   966 |     3 | Dart test file                        |
 | unit    | ui_utils_test.dart               |    40 |  1442 |     4 | Dart test file                        |
 | util    | name_origin_test.dart            |    51 |  1631 |     4 | Dart test file                        |
 | util    | reply_test.dart                  |   212 |  5607 |     7 | Dart test file                        |
@@ -350,7 +351,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 43 test files, 16,303 lines, 507,081 characters
+**Total:** 44 test files, 16,332 lines, 508,047 characters
 
 ## Kotlin Source Files
 

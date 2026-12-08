@@ -1371,20 +1371,14 @@ class HttpNodeApi implements NodeApi {
   }) async {
     final raw =
         await _call('mergeDiscoveredShareRows', {
-              'rows': [
-                for (final row in rows)
-                  {'peerId': row.peerId, 'offer': shareOfferToJson(row.offer)},
-              ],
+              'rows': [for (final row in rows) discoveredShareToJson(row)],
               'peerId': peerId,
               'offer': shareOfferToJson(offer),
             })
             as List;
     return [
       for (final row in raw.cast<Map>())
-        (
-          peerId: row['peerId'] as String,
-          offer: shareOfferFromJson(row['offer'] as Map<String, dynamic>),
-        ),
+        discoveredShareFromJson(row.cast<String, dynamic>()),
     ];
   }
 

@@ -88,6 +88,17 @@ Map<String, dynamic> shareOfferToJson(ShareOffer offer) => {
   if (offer.ownerUserId != null) 'ownerUserId': offer.ownerUserId,
 };
 
+Map<String, dynamic> discoveredShareToJson(
+  ({String peerId, ShareOffer offer}) row,
+) => {'peerId': row.peerId, 'offer': shareOfferToJson(row.offer)};
+
+({String peerId, ShareOffer offer}) discoveredShareFromJson(
+  Map<String, dynamic> m,
+) => (
+  peerId: m['peerId'] as String,
+  offer: shareOfferFromJson(m['offer'] as Map<String, dynamic>),
+);
+
 /// The manifest model uses `BigInt` on every platform; FRB uses the platform's
 /// native 64-bit integer. Keep that conversion at the facade boundary so widget
 /// code can stay platform-independent.
