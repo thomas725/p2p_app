@@ -7379,6 +7379,27 @@ async fn test_share_manifest_rename_requires_selected_share() {
 }
 
 #[test]
+fn test_share_manifest_rename_requires_selected_manifest_entry() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_dir, mut state, _share_id) = share_manifest_db_state();
+        state.share_manifest_selection = usize::MAX;
+        let mut session = KeySession::new(state);
+        assert!(!session.press_char('R').await);
+        let s = session.state.lock().await;
+        assert_eq!(
+            s.popup.as_deref(),
+            Some("Select a manifest file with Ctrl+Left/Right first")
+        );
+        assert!(!s.is_renaming_share_entry());
+    });
+    close_share_grant_db();
+}
+
+#[test]
 fn test_share_manifest_rename_prompt_rejects_empty_path() {
     let _guard = p2p_app::db::shared_db_test_lock()
         .lock()
