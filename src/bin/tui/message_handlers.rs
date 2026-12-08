@@ -226,8 +226,8 @@ pub async fn send_message(
     tab_content: p2p_app::tui_tabs::TabContent,
 ) {
     let own_nickname = state.own_nickname.clone();
-    // One reply per outgoing message: the draft is consumed here so a failed
-    // send still clears the affordance instead of silently quoting twice.
+    // One reply per outgoing message: consume the draft now. Queue failures
+    // (not sent) restore it so the user can retry.
     let reply_to = state.take_reply(&tab_content);
     match &tab_content {
         p2p_app::tui_tabs::TabContent::Direct(peer_id) => {
@@ -407,6 +407,12 @@ async fn send_dm_message(
         .await
         .is_ok();
     if !queued {
+        if let Some(reply) = reply_to.clone() {
+            state.restore_reply_draft(
+                &p2p_app::tui_tabs::TabContent::Direct(peer_id.clone()),
+                reply,
+            );
+        }
         restore_unsent_dm(state, &peer_id, text.clone());
         state.popup = Some(
             "Failed to queue outgoing DM (node not running); the message was not sent.".to_string(),
@@ -512,6 +518,12 @@ async fn send_group_message(
         .await
         .is_ok();
     if !queued {
+        if let Some(reply) = reply_to.clone() {
+            state.restore_reply_draft(
+                &p2p_app::tui_tabs::TabContent::GroupChat(group_id.clone()),
+                reply,
+            );
+        }
         restore_unsent_group(state, &group_id, text.clone());
         state.popup = Some(
             "Failed to queue outgoing group message (node not running); it was not sent."
@@ -596,6 +608,9 @@ async fn send_broadcast_message(
         .await
         .is_ok();
     if !queued {
+        if let Some(reply) = reply_to.clone() {
+            state.restore_reply_draft(&p2p_app::tui_tabs::TabContent::Chat, reply);
+        }
         restore_unsent_broadcast(state, text.clone());
         state.popup = Some(
             "Failed to queue outgoing broadcast (node not running); the message was not sent."

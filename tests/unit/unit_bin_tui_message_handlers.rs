@@ -559,6 +559,14 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
         let mut state = test_app_state();
         let (swarm_cmd_tx, swarm_cmd_rx) = mpsc::channel(1);
         drop(swarm_cmd_rx);
+        state.reply_drafts.insert(
+            "chat".to_string(),
+            p2p_app::ReplyRef {
+                msg_id: "orig".into(),
+                sender: "Alice".into(),
+                preview: "hi".into(),
+            },
+        );
 
         send_message(
             &mut state,
@@ -583,6 +591,7 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
             msgs.is_empty(),
             "queue failure must not persist a broadcast row"
         );
+        assert_eq!(state.reply_drafts.get("chat").unwrap().msg_id, "orig");
     });
     p2p_app::db::reset_db_url();
 }
@@ -603,6 +612,14 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
         state.dynamic_tabs.add_dm_tab(peer_id.to_string());
         let (swarm_cmd_tx, swarm_cmd_rx) = mpsc::channel(1);
         drop(swarm_cmd_rx);
+        state.reply_drafts.insert(
+            "dm:peer-dm".to_string(),
+            p2p_app::ReplyRef {
+                msg_id: "orig".into(),
+                sender: "Alice".into(),
+                preview: "hi".into(),
+            },
+        );
 
         send_message(
             &mut state,
@@ -624,6 +641,9 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
                 .get(peer_id)
                 .is_none_or(VecDeque::is_empty)
         );
+        let msgs = p2p_app::api::load_dm_messages(peer_id.to_string(), 50).unwrap();
+        assert!(msgs.is_empty(), "queue failure must not persist a DM row");
+        assert_eq!(state.reply_drafts.get("dm:peer-dm").unwrap().msg_id, "orig");
     });
     p2p_app::db::reset_db_url();
 }
@@ -646,6 +666,14 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
             .add_group_tab(group_id.to_string(), "Group One".to_string());
         let (swarm_cmd_tx, swarm_cmd_rx) = mpsc::channel(1);
         drop(swarm_cmd_rx);
+        state.reply_drafts.insert(
+            "group:group-1".to_string(),
+            p2p_app::ReplyRef {
+                msg_id: "orig".into(),
+                sender: "Alice".into(),
+                preview: "hi".into(),
+            },
+        );
 
         send_message(
             &mut state,
@@ -674,6 +702,10 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
         assert!(
             msgs.is_empty(),
             "queue failure must not persist a group row"
+        );
+        assert_eq!(
+            state.reply_drafts.get("group:group-1").unwrap().msg_id,
+            "orig"
         );
     });
     p2p_app::db::reset_db_url();

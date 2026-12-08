@@ -560,4 +560,15 @@ impl AppState {
         };
         self.reply_drafts.remove(key.as_str()).is_some()
     }
+
+    /// Put a taken draft back (queue failure should not lose it).
+    pub fn restore_reply_draft(
+        &mut self,
+        tab: &p2p_app::tui_tabs::TabContent,
+        reply: p2p_app::ReplyRef,
+    ) {
+        if let Some(key) = Self::conversation_key(tab) {
+            self.reply_drafts.insert(key, reply);
+        }
+    }
 }
