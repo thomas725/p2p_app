@@ -1121,5 +1121,28 @@ void main() {
         hasLength(1),
       );
     });
+
+    test('formatTimeHhmmSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'formatTimeHhmm') {
+          fake.respond(request, ok: '10:00');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.formatTimeHhmmSync(dt: '2026-01-01 10:00:00'), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.formatTimeHhmmSync(dt: '2026-01-01 10:00:00'), '10:00');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'formatTimeHhmm'),
+        hasLength(1),
+      );
+    });
   });
 }
