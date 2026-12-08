@@ -7367,6 +7367,48 @@ fn test_share_manifest_rename_prompt_publishes_a_rust_built_revision() {
     close_share_grant_db();
 }
 
+#[test]
+fn test_share_manifest_rename_prompt_keeps_text_on_invalid_rename() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_dir, mut state, share_id) = share_manifest_db_state();
+        state.connected.on_peer_connected("peer-a".to_string());
+        let mut session = KeySession::new(state);
+
+        assert!(!session.press_char('R').await);
+        for _ in 0.."docs/a.md".len() {
+            assert!(!session.press_code(KeyCode::Backspace).await);
+        }
+        assert!(!session.type_text("docs/b.md").await);
+        assert!(!session.press_code(KeyCode::Enter).await);
+
+        assert_eq!(session.drain_commands().len(), 0);
+        {
+            let s = session.state.lock().await;
+            assert!(s.is_renaming_share_entry());
+            assert_eq!(s.chat_input.lines().join("\n"), "docs/b.md");
+            assert!(
+                s.popup
+                    .as_deref()
+                    .is_some_and(|msg| msg.contains("Could not rename share file"))
+            );
+        }
+        let manifest = p2p_app::shares::load_manifest(&share_id).expect("manifest");
+        assert_eq!(
+            manifest
+                .entries
+                .iter()
+                .map(|entry| entry.path.as_str())
+                .collect::<Vec<_>>(),
+            ["docs/a.md", "docs/b.md"]
+        );
+    });
+    close_share_grant_db();
+}
+
 // ── peer-share discovery (Flutter parity) ─────────────────────────────────
 
 fn discovered_offer(share_id: &str, name: &str, revision: u64) -> p2p_app::shares::ShareOffer {
