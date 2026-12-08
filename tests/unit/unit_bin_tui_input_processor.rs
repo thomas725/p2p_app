@@ -7420,6 +7420,15 @@ async fn test_share_discovery_f_sends_list_shares_to_canonical_selected_peer() {
     assert_eq!(s.discovered_shares.len(), 3, "asking never mutates offers");
 }
 
+#[test]
+fn test_share_discovery_retransmit_updates_row_without_duplication() {
+    let mut state = discovered_offers_state();
+    state.record_discovered_share("peer-a".to_string(), discovered_offer("a", "Alpha v2", 9));
+    assert_eq!(state.discovered_shares.len(), 3);
+    assert_eq!(state.discovered_shares[0].offer.name, "Alpha v2");
+    assert_eq!(state.discovered_shares[0].offer.revision, 9);
+}
+
 #[tokio::test]
 async fn test_share_discovery_f_without_peer_shows_hint_and_sends_nothing() {
     let mut state = test_app_state();
