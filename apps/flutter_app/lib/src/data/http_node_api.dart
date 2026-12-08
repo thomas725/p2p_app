@@ -79,6 +79,8 @@ class HttpNodeApi implements NodeApi {
   /// [formatTimeHhmmSync]).
   final Map<String, String> _timeFormatCache = {};
   final Map<String, ui.NameOrigin> _nameOriginCache = {};
+  final Map<String, String> _senderLabelCache = {};
+  final Map<String, String> _quotedHeaderCache = {};
 
   @override
   bool get isRemoteTransport => true;
@@ -1518,22 +1520,51 @@ class HttpNodeApi implements NodeApi {
     return value;
   }
 
+  String _senderLabelCacheKey(
+    String? senderNickname,
+    String? peerId,
+    bool isOwn,
+  ) => '${senderNickname ?? ''}\u0000${peerId ?? ''}\u0000$isOwn';
+
+  @override
+  String? messageSenderLabelSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+  }) => _senderLabelCache[_senderLabelCacheKey(senderNickname, peerId, isOwn)];
+
   @override
   Future<String> messageSenderLabel({
     String? senderNickname,
     String? peerId,
     required bool isOwn,
-  }) async =>
-      await _call('messageSenderLabel', {
-            'senderNickname': senderNickname,
-            'peerId': peerId,
-            'isOwn': isOwn,
-          })
-          as String;
+  }) async {
+    final value =
+        await _call('messageSenderLabel', {
+              'senderNickname': senderNickname,
+              'peerId': peerId,
+              'isOwn': isOwn,
+            })
+            as String;
+    _senderLabelCache[_senderLabelCacheKey(senderNickname, peerId, isOwn)] =
+        value;
+    return value;
+  }
+
+  String _quotedHeaderCacheKey(ReplyRef reply) =>
+      '${reply.msgId}\u0000${reply.sender}\u0000${reply.preview}';
 
   @override
-  Future<String> quotedHeader({required ReplyRef reply}) async =>
-      await _call('quotedHeader', {'reply': replyToJson(reply)}) as String;
+  String? quotedHeaderSync({required ReplyRef reply}) =>
+      _quotedHeaderCache[_quotedHeaderCacheKey(reply)];
+
+  @override
+  Future<String> quotedHeader({required ReplyRef reply}) async {
+    final value =
+        await _call('quotedHeader', {'reply': replyToJson(reply)}) as String;
+    _quotedHeaderCache[_quotedHeaderCacheKey(reply)] = value;
+    return value;
+  }
 
   @override
   Future<ReplyRef?> replyDraft({

@@ -167,6 +167,19 @@ class FakeNodeApi implements NodeApi {
     required bool isOwn,
   }) async {
     _record('messageSenderLabel', senderNickname ?? peerId);
+    return messageSenderLabelSync(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+    )!;
+  }
+
+  @override
+  String? messageSenderLabelSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+  }) {
     if (senderNickname != null) return senderNickname;
     if (isOwn) return 'Me';
     if (peerId == null) return 'Unknown';
@@ -177,8 +190,12 @@ class FakeNodeApi implements NodeApi {
   @override
   Future<String> quotedHeader({required ReplyRef reply}) async {
     _record('quotedHeader', reply.msgId);
-    return '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';
+    return quotedHeaderSync(reply: reply)!;
   }
+
+  @override
+  String? quotedHeaderSync({required ReplyRef reply}) =>
+      '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';
 
   @override
   Future<ReplyRef?> replyDraft({

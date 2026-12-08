@@ -615,8 +615,18 @@ abstract class NodeApi {
     required bool isOwn,
   });
 
+  /// Synchronous variant of [messageSenderLabel] for render paths.
+  String? messageSenderLabelSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+  });
+
   /// Canonical quoted header for a reply snapshot (single-line, bounded).
   Future<String> quotedHeader({required ReplyRef reply});
+
+  /// Synchronous variant of [quotedHeader] for render paths.
+  String? quotedHeaderSync({required ReplyRef reply});
 
   /// Freeze a chat row into the immutable reply snapshot sent on the wire.
   ///

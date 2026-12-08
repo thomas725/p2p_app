@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       447 |
 | Avg Chars/Rust File   |    17,119 |
 | Total Dart Files      |        68 |
-| Total Dart Lines      |    31,752 |
-| Total Dart Chars      | 1,015,691 |
-| Avg Lines/Dart File   |       466 |
-| Avg Chars/Dart File   |    14,936 |
+| Total Dart Lines      |    31,822 |
+| Total Dart Chars      | 1,017,817 |
+| Avg Lines/Dart File   |       467 |
+| Avg Chars/Dart File   |    14,967 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 83,864 lines, 3,007,054 characters
+**Grand Total:** 187 files, 83,934 lines, 3,009,180 characters
 
 ## Rust Source Files
 
@@ -234,10 +234,10 @@
 |:-------------|:---------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
 | lib          | main.dart                        |     5 |  3163 |   108 |        - |       - | Flutter app entry point          |
 | lib          | chat_message_ext.dart            |     3 |  2342 |    60 |        - |       - | Hand-written message helpers     |
-| lib          | frb_node_api.dart                |     5 | 23913 |   821 |        - |       - | In-process FRB transport         |
-| lib          | http_node_api.dart               |     8 | 50152 |  1580 |        - |       - | WebSocket/HTTP transport         |
+| lib          | frb_node_api.dart                |     5 | 24255 |   836 |        - |       - | In-process FRB transport         |
+| lib          | http_node_api.dart               |     8 | 51111 |  1611 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart               |     5 |  2270 |    59 |        - |       - | Dart source file                 |
-| lib          | node_api.dart                    |     4 | 23321 |   646 |        - |       - | Transport-agnostic node API      |
+| lib          | node_api.dart                    |     4 | 23622 |   656 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart              |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
 | lib          | shares_json.dart                 |     5 |  3822 |   106 |        - |       - | Dart source file                 |
 | lib/src/rust | api.dart                         |     5 | 49371 |  1379 |        - |       - | FRB API bindings (generated)     |
@@ -266,7 +266,7 @@
 | lib          | location_share.dart              |    10 | 13598 |   422 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    13 | 49319 |  1509 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    14 | 49777 |  1522 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    13 | 65114 |  2019 |        - |       - | Settings screen                  |
@@ -293,7 +293,7 @@
 | lib          | notifications.dart               |     3 |  5958 |   163 |        - |       - | Dart source file                 |
 | lib          | notifications_platform.dart      |     3 |  1897 |    56 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
-| lib          | reply.dart                       |     3 |  2910 |    63 |        - |       - | Dart source file                 |
+| lib          | reply.dart                       |     3 |  2976 |    64 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart               |     1 |  1171 |    29 |        - |       - | Dart source file                 |
 | lib          | share_peers.dart                 |     3 |  1893 |    47 |        - |       - | Dart source file                 |
 | lib          | text_prompt_dialog.dart          |     7 |  3365 |   120 |        - |       - | Dart source file                 |
@@ -301,13 +301,13 @@
 | lib          | ui_utils.dart                    |     3 |  2544 |    65 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 68 files, 31,752 lines, 1,015,691 characters
+**Total:** 68 files, 31,822 lines, 1,017,817 characters
 
 ## Dart Test Files
 
 | Folder  | File                             | Lines | Chars | Depth | Description                           |
 |:--------|:---------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart               |  1507 | 47335 |     4 | In-memory node fake                   |
+| helpers | fake_node_api.dart               |  1524 | 47699 |     4 | In-memory node fake                   |
 | unit    | api_test.dart                    |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart            |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart              |    47 |  1429 |     4 | Dart test file                        |
@@ -353,7 +353,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 45 test files, 16,560 lines, 514,998 characters
+**Total:** 45 test files, 16,577 lines, 515,362 characters
 
 ## Kotlin Source Files
 

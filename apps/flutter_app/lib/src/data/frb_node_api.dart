@@ -766,7 +766,18 @@ class FrbNodeApi implements NodeApi {
     String? senderNickname,
     String? peerId,
     required bool isOwn,
-  }) async => mobile.messageSenderLabel(
+  }) async => messageSenderLabelSync(
+    senderNickname: senderNickname,
+    peerId: peerId,
+    isOwn: isOwn,
+  )!;
+
+  @override
+  String? messageSenderLabelSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+  }) => mobile.messageSenderLabel(
     senderNickname: senderNickname,
     peerId: peerId,
     isOwn: isOwn,
@@ -774,6 +785,10 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> quotedHeader({required ReplyRef reply}) async =>
+      quotedHeaderSync(reply: reply)!;
+
+  @override
+  String? quotedHeaderSync({required ReplyRef reply}) =>
       mobile.quotedHeader(reply: reply);
 
   @override

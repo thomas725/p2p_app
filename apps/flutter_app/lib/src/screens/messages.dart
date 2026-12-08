@@ -290,7 +290,13 @@ Future<int> _copyMessages(
   final buf = StringBuffer();
   for (var i = 0; i < sorted.length; i++) {
     final msg = messages[sorted[i]];
-    final peerName = messageSenderLabel(msg);
+    final peerName =
+        nodeApi.messageSenderLabelSync(
+          senderNickname: msg.senderNickname,
+          peerId: msg.peerId,
+          isOwn: msg.peerId == null,
+        ) ??
+        messageSenderLabel(msg);
     final time = msg.sentAt ?? await nodeApi.formatTimeHhmm(dt: msg.createdAt);
     buf.writeln(peerName);
     buf.writeln(msg.content);
@@ -655,7 +661,8 @@ class MessageInputBar extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        quotedHeader(replyTo!),
+                        nodeApi.quotedHeaderSync(reply: replyTo!) ??
+                            quotedHeader(replyTo!),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -1042,7 +1049,13 @@ class MessageBubble extends StatelessWidget {
     final bg = isOwn ? cs.primaryContainer : cs.surfaceContainerHighest;
     final fg = isOwn ? cs.onPrimaryContainer : cs.onSurface;
 
-    final senderName = messageSenderLabel(message, isOwn: isOwn);
+    final senderName =
+        nodeApi.messageSenderLabelSync(
+          senderNickname: message.senderNickname,
+          peerId: message.peerId,
+          isOwn: isOwn,
+        ) ??
+        messageSenderLabel(message, isOwn: isOwn);
     // Tapping the sender name opens the peer info page (unless selecting).
     final onOpenPeerInfo =
         (!isOwn && !selectionMode && this.onOpenPeerInfo != null)
@@ -1171,7 +1184,7 @@ class MessageBubble extends StatelessWidget {
       key: const Key('quote-header'),
       padding: const EdgeInsets.only(bottom: 4),
       child: Text(
-        quotedHeader(reply),
+        nodeApi.quotedHeaderSync(reply: reply) ?? quotedHeader(reply),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(fontSize: 11, color: fg.withAlpha(150)),
