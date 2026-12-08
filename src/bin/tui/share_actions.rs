@@ -112,6 +112,90 @@ fn handle_share_manifest_action_key(
     }
 }
 
+/// `R` opens the rename editor for the highlighted manifest entry. The share
+/// id and old path are frozen in the prompt target; Enter rebuilds the revision
+/// in Rust and publishes it to the selected peer.
+fn arm_share_rename(s: &mut super::state::AppState) {
+    let Some(share_id) = s
+        .shares
+        .get(s.share_selection)
+        .map(|share| share.share_id.clone())
+    else {
+        s.popup = Some("No share selected".to_string());
+        return;
+    };
+    let Some(path) = s
+        .selected_share_manifest()
+        .and_then(|manifest| manifest.entries.get(s.share_manifest_selection))
+        .map(|entry| entry.path.clone())
+    else {
+        s.popup = Some("Select a manifest file with Ctrl+Left/Right first".to_string());
+        return;
+    };
+    s.begin_share_rename(share_id, path);
+}
+
+/// Commit the rename prompt: Rust rebuilds the next revision from the stored
+/// snapshot, then the canonical publish command sends it to the selected peer.
+pub(super) fn confirm_share_rename(
+    s: &mut super::state::AppState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+) {
+    let Some(prompt) = s.share_prompt_target.clone() else {
+        return;
+    };
+    let Some(old_path) = prompt.entry_path.clone() else {
+        return;
+    };
+    let new_path = s.chat_input.lines().join("\n").trim().to_string();
+    if new_path.is_empty() {
+        s.popup = Some("Enter the new manifest path".to_string());
+        return;
+    }
+    let Some(peer_id) = s.selected_share_peer_id() else {
+        s.popup = Some("Select a connected peer before renaming".to_string());
+        return;
+    };
+    let Some(base_revision) = s
+        .shares
+        .iter()
+        .find(|share| share.share_id == prompt.share_id)
+        .map(|share| share.revision)
+    else {
+        s.popup = Some("Share no longer exists".to_string());
+        return;
+    };
+    let manifest = match p2p_app::shares::manifest_with_renamed_entry(
+        &prompt.share_id,
+        &old_path,
+        &new_path,
+    ) {
+        Ok(manifest) => manifest,
+        Err(error) => {
+            s.popup = Some(format!("Could not rename share file: {error}"));
+            return;
+        }
+    };
+    match swarm_cmd_tx.try_send(SwarmCommand::PublishShareSnapshot {
+        peer_id: peer_id.clone(),
+        base_revision,
+        manifest: Box::new(manifest),
+    }) {
+        Ok(()) => {
+            s.cancel_share_rename();
+            s.share_event_notice = Some(format!(
+                "Renamed {old_path} to {new_path}; submitted to {peer_id}"
+            ));
+            s.reload_shares();
+            select_share_by_id(s, &prompt.share_id);
+            s.sync_share_manifest_draft();
+        }
+        Err(error) => {
+            s.popup = Some(format!("Could not publish share rename: {error}"));
+        }
+    }
+}
+
 /// Left/Right move the Shares network-peer cursor. Modal editors own every key,
 /// so grant/nickname prompts never move the target underneath the user.
 fn handle_share_peer_selection_key(
@@ -836,6 +920,10 @@ pub(super) fn handle_shares_tab_shortcut(
         // Shift+A keeps the existing `a` add-grant binding distinct.
         crossterm::event::KeyCode::Char('A') => {
             arm_add_share_files(s);
+            true
+        }
+        crossterm::event::KeyCode::Char('R') => {
+            arm_share_rename(s);
             true
         }
         crossterm::event::KeyCode::Char('s') => {

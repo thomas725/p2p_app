@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    50,673 |
-| Total Rust Chars      | 1,937,904 |
-| Avg Lines/Rust File   |       444 |
-| Avg Chars/Rust File   |    16,999 |
+| Total Rust Lines      |    50,812 |
+| Total Rust Chars      | 1,942,984 |
+| Avg Lines/Rust File   |       445 |
+| Avg Chars/Rust File   |    17,043 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    31,217 |
 | Total Dart Chars      |   999,790 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 82,956 lines, 2,977,450 characters
+**Grand Total:** 187 files, 83,095 lines, 2,982,530 characters
 
 ## Rust Source Files
 
@@ -72,7 +72,7 @@
 | src                     | tui_helpers.rs         |     5 | 16596 |   509 |        - |       - | TUI helper functions & utilities                   |
 | src                     | tui_render_state.rs    |     4 | 32394 |   834 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
-| src                     | types.rs               |     4 | 26266 |   672 |        - |       - | Event & command type defs                          |
+| src                     | types.rs               |     4 | 26547 |   677 |        - |       - | Event & command type defs                          |
 | src/api                 | mod.rs                 |     3 | 51473 |  1422 |        - |       - | FRB API surface                                    |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
@@ -84,14 +84,14 @@
 | src/bin/tui             | command_processor.rs   |     6 |  2957 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     6 |  8259 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | contacts.rs            |     8 | 12986 |   309 |        - |       - | Canonical contacts-roster model                    |
-| src/bin/tui             | early_out.rs           |     3 |  6226 |   155 |        - |       - | Source file                                        |
+| src/bin/tui             | early_out.rs           |     3 |  6331 |   157 |        - |       - | Source file                                        |
 | src/bin/tui             | editing.rs             |     6 |  6325 |   149 |        - |       - | Source file                                        |
 | src/bin/tui             | event_appliers.rs      |     4 | 15755 |   451 |        - |       - | Source file                                        |
 | src/bin/tui             | event_source.rs        |     4 |  1227 |    40 |        - |       - | Terminal event polling (60 FPS)                    |
 | src/bin/tui             | group_actions.rs       |     5 |  2759 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | groups.rs              |     4 |  2378 |    56 |        - |       - | Group management & persistence                     |
 | src/bin/tui             | init.rs                |     4 |  4274 |   124 |        - |       - | Source file                                        |
-| src/bin/tui             | input_processor.rs     |     7 | 20467 |   513 |        - |       - | Input event routing & processing                   |
+| src/bin/tui             | input_processor.rs     |     7 | 20580 |   515 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
 | src/bin/tui             | main_loop.rs           |     6 | 15989 |   400 |        - |       - | Task orchestration & async                         |
@@ -106,10 +106,10 @@
 | src/bin/tui             | prompts.rs             |     4 | 18144 |   469 |        - |       - | Source file                                        |
 | src/bin/tui             | scroll_handlers.rs     |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | settings_actions.rs    |     4 |  8272 |   195 |        - |       - | Source file                                        |
-| src/bin/tui             | share_actions.rs       |     5 | 32387 |   885 |        - |       - | Source file                                        |
-| src/bin/tui             | shares.rs              |     4 | 18076 |   432 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     2 | 26913 |   559 |        - |       - | Shared application state                           |
-| src/bin/tui             | tabs.rs                |     3 |  2543 |    66 |        - |       - | Source file                                        |
+| src/bin/tui             | share_actions.rs       |     5 | 35311 |   973 |        - |       - | Source file                                        |
+| src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/bin/tui             | state.rs               |     2 | 27019 |   561 |        - |       - | Shared application state                           |
+| src/bin/tui             | tabs.rs                |     3 |  2579 |    67 |        - |       - | Source file                                        |
 | src/bin/tui             | transcript.rs          |     7 | 22747 |   563 |        - |       - | Source file                                        |
 | src/bin/tui             | typing.rs              |     4 |  1994 |    57 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5260 |   132 |        - |       - | UI layout component rendering                      |
@@ -131,17 +131,17 @@
 | src/swarm_handler       | signaling.rs           |     6 | 13421 |   354 |        - |       - | Source file                                        |
 | src/tui_render          | chat.rs                |     4 |  7347 |   206 |        - |       - | TUI chat & DM pane renderer                        |
 | src/tui_render          | groups.rs              |     5 |  5197 |   139 |        - |       - | TUI groups renderer                                |
-| src/tui_render          | mod.rs                 |     4 | 16674 |   376 |        - |       - | TUI render chrome & dispatch                       |
+| src/tui_render          | mod.rs                 |     4 | 16810 |   378 |        - |       - | TUI render chrome & dispatch                       |
 | src/tui_render          | peer_info.rs           |     3 |  2792 |    76 |        - |       - | TUI peer-info renderer                             |
 | src/tui_render          | peers.rs               |     5 |  5890 |   136 |        - |       - | TUI peers-table renderer                           |
 | src/tui_render          | settings.rs            |     5 | 21496 |   614 |        - |       - | TUI settings renderer                              |
-| src/tui_render          | shares.rs              |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
+| src/tui_render          | shares.rs              |     4 |  8601 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3137 |    85 |        - |       - | Source file                                        |
 | src/web                 | methods.rs             |     5 | 36771 |   976 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15202 |   580 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 50,673 lines, 1,937,904 characters
+**Total:** 114 files, 50,812 lines, 1,942,984 characters
 
 ## Rust Test Files
 
@@ -177,7 +177,7 @@
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2351 | 80442 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_event_source.rs       |    44 |  1352 |     2 | Unit tests for TUI event source       |
-| unit   | unit_bin_tui_input_processor.rs    |  8495 | 303253 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    |  8574 | 306161 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   600 | 19637 |     5 | Unit tests for TUI message handlers   |
@@ -223,10 +223,10 @@
 | unit   | unit_tui_render_state.rs           |   416 | 13159 |     2 | Unit tests for TUI render state       |
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
-| unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
+| unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51233 |     9 | Test file                             |
 
-**Total:** 78 test files, 45,229 lines, 1,546,962 characters
+**Total:** 78 test files, 45,309 lines, 1,549,909 characters
 
 ## Dart Source Files
 

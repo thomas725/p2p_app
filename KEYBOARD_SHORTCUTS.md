@@ -388,6 +388,7 @@ kept.
 | `c` | Create a private, read-only share from a name prompt |
 | `b` | Bind or clear a local folder for the selected share |
 | `A` | Add explicit local file(s) to the selected share from a path prompt |
+| `R` | Rename the highlighted manifest file from a path prompt |
 | `s` | Snapshot the bound folder into the next manifest revision |
 | `u` | Publish the cached snapshot to the selected connected peer |
 | `a` | Add or upgrade a grant on the selected private share |
@@ -430,6 +431,14 @@ store, replaces any existing entry with that basename, sorts the manifest, bumps
 the revision and reloads the share list with a visible notice. Missing,
 non-regular or unsafe paths and a stale cached manifest keep the prompt open
 with its text and an error popup; `Esc` cancels without writing.
+
+`R` opens a rename prompt prefilled with the highlighted manifest file's path.
+The share id and old path are captured when it opens, so a reload or cursor move
+cannot retarget the write. `Enter` calls Rust's `manifest_with_renamed_entry`
+(validates both paths, rejects a missing source or colliding target, sorts the
+entries and bumps the revision) and submits the result to the selected connected
+peer through the canonical publish command; a rejected rename keeps the prompt
+open with its text and an error popup. `Esc` cancels.
 
 The add prompt takes a verified user id. `Tab` switches between `readonly`
 and `readwrite`, `Enter` saves through Rust's canonical grant store, and `Esc`

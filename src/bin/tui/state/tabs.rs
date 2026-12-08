@@ -16,6 +16,7 @@ impl AppState {
         self.cancel_share_grant();
         self.cancel_share_binding();
         self.cancel_add_share_files();
+        self.cancel_share_rename();
         self.cancel_create_share();
         self.cancel_export_location_track();
         self.cancel_public_dht_addresses();

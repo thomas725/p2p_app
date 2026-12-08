@@ -189,6 +189,8 @@ pub fn render_input_section(
         "Published DHT addresses (comma-separated IPs)".to_string()
     } else if state.input_mode == crate::InputMode::AddingShareFiles {
         "Add local file".to_string()
+    } else if state.input_mode == crate::InputMode::RenamingShareEntry {
+        "Rename share file".to_string()
     } else if state.input_mode == crate::InputMode::BindingShare {
         "Bind share folder".to_string()
     } else if state.input_mode == crate::InputMode::CreatingShare {
@@ -268,7 +270,7 @@ pub const fn shortcuts_text(tab_content: &TabContent, kitty: bool) -> &'static s
             "Tab: next | PgUp/PgDn: scroll | Home/End: jump | Ctrl+C: copy all | c: clear logs | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Shares => {
-            "Tab: next | Up/Down: share | Left/Right: peer | Ctrl+Up/Down: grant | Ctrl+Left/Right: file | j/k: offer | Enter: accept | c: create | b: bind folder | A: add file | s: snapshot | u: publish | f: discover | d: mark delete | Ctrl+D: publish deletions | D: delete share | a: add grant | x: revoke grant | m: refresh manifest | o: re-advertise | r: refresh | F12: mouse | ?: help | Ctrl+Q: quit"
+            "Tab: next | Up/Down: share | Left/Right: peer | Ctrl+Up/Down: grant | Ctrl+Left/Right: file | j/k: offer | Enter: accept | c: create | b: bind folder | A: add file | R: rename | s: snapshot | u: publish | f: discover | d: mark delete | Ctrl+D: publish deletions | D: delete share | a: add grant | x: revoke grant | m: refresh manifest | o: re-advertise | r: refresh | F12: mouse | ?: help | Ctrl+Q: quit"
         }
     }
 }
@@ -302,7 +304,7 @@ Info: Ctrl+P -> connected peer / bound device | click a peer row for its Peer In
 Contacts: i Info | e expand | c call | d link device | Ctrl+N edit contact name | / search | 1-5 sort | o reverse
 Groups: g create/join | d leave | y confirm leave
 Peer Info: n local nickname | c call | d link device | b block / unblock
-Shares: Up/Down share | Left/Right peer | Ctrl+Up/Down grant | Ctrl+Left/Right file | c create | b bind/clear folder | A add file | s snapshot | u publish | p private/public | w anon writes | f discover | j/k offer | Enter accept | d mark delete | Ctrl+D publish deletions | D delete share | a add grant | x revoke | m manifest | o re-advertise | r refresh
+Shares: Up/Down share | Left/Right peer | Ctrl+Up/Down grant | Ctrl+Left/Right file | c create | b bind/clear folder | A add file | R rename | s snapshot | u publish | p private/public | w anon writes | f discover | j/k offer | Enter accept | d mark delete | Ctrl+D publish deletions | D delete share | a add grant | x revoke | m manifest | o re-advertise | r refresh
 Log: Ctrl+C copy all logs | c clear logs
 Settings: n nickname | d dial | Ctrl+D find peer ID | Ctrl+F friend request | Ctrl+G generate invite | Ctrl+V accept invite | b/r add peer | x remove | l LAN only | p public DHT | a any IP | e edit IPs | t dark/light | c accent | s sound | o desktop alert
 

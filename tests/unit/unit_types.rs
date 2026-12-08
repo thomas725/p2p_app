@@ -411,6 +411,7 @@ fn test_input_mode_modal_editor_boundary() {
         InputMode::EditingShareGrant,
         InputMode::CreatingShare,
         InputMode::BindingShare,
+        InputMode::RenamingShareEntry,
         InputMode::EditingContactNickname,
         InputMode::ExportingLocationTrack,
     ] {

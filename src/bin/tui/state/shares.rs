@@ -373,7 +373,10 @@ impl AppState {
     /// prefilled, and an empty submission clears the binding.
     pub fn begin_bind_share(&mut self, share_id: String, current_root: Option<&str>) {
         self.input_mode = p2p_app::InputMode::BindingShare;
-        self.share_prompt_target = Some(SharePromptTarget { share_id });
+        self.share_prompt_target = Some(SharePromptTarget {
+            share_id,
+            entry_path: None,
+        });
         let mut input = TextArea::new(vec![current_root.unwrap_or_default().to_string()]);
         input.move_cursor(CursorMove::End);
         self.chat_input = input;
@@ -401,7 +404,10 @@ impl AppState {
     /// the manifest write.
     pub fn begin_add_share_files(&mut self, share_id: String) {
         self.input_mode = p2p_app::InputMode::AddingShareFiles;
-        self.share_prompt_target = Some(SharePromptTarget { share_id });
+        self.share_prompt_target = Some(SharePromptTarget {
+            share_id,
+            entry_path: None,
+        });
         self.share_symlink_override_prompt = None;
         self.chat_input = TextArea::default();
     }
@@ -416,6 +422,37 @@ impl AppState {
         }
         self.cancel_share_symlink_override();
         was_adding
+    }
+
+    /// True while the shared input captures a new path for one manifest entry.
+    #[must_use]
+    pub const fn is_renaming_share_entry(&self) -> bool {
+        matches!(self.input_mode, p2p_app::InputMode::RenamingShareEntry)
+    }
+
+    /// Open the rename editor for one manifest entry. The share id and old path
+    /// are captured now so a cursor move or reload cannot retarget the write;
+    /// the old path is prefilled for editing.
+    pub fn begin_share_rename(&mut self, share_id: String, old_path: String) {
+        self.input_mode = p2p_app::InputMode::RenamingShareEntry;
+        let mut input = TextArea::new(vec![old_path.clone()]);
+        input.move_cursor(CursorMove::End);
+        self.chat_input = input;
+        self.share_prompt_target = Some(SharePromptTarget {
+            share_id,
+            entry_path: Some(old_path),
+        });
+    }
+
+    /// Close the rename prompt without touching the canonical store.
+    pub fn cancel_share_rename(&mut self) -> bool {
+        let was_renaming = self.is_renaming_share_entry();
+        if was_renaming {
+            self.input_mode = p2p_app::InputMode::Chat;
+            self.share_prompt_target = None;
+            self.chat_input = TextArea::default();
+        }
+        was_renaming
     }
 
     /// Move the highlighted grant in the selected share's detail pane. Bare

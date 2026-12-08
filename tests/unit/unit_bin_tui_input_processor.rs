@@ -7293,6 +7293,80 @@ fn test_share_manifest_deletion_keys_are_inert_while_a_modal_prompt_is_open() {
     close_share_grant_db();
 }
 
+#[test]
+#[serial]
+fn test_share_manifest_rename_prompt_publishes_a_rust_built_revision() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_dir, mut state, share_id) = share_manifest_db_state();
+        state.connected.on_peer_connected("peer-a".to_string());
+        let mut session = KeySession::new(state);
+
+        // R opens the editor on the highlighted entry, prefilled and captured.
+        assert!(!session.press_char('R').await);
+        {
+            let s = session.state.lock().await;
+            assert!(s.is_renaming_share_entry());
+            assert!(s.is_modal_editor());
+            assert_eq!(s.chat_input.lines().join("\n"), "docs/a.md");
+            assert_eq!(
+                s.share_prompt_target
+                    .as_ref()
+                    .and_then(|prompt| prompt.entry_path.as_deref()),
+                Some("docs/a.md")
+            );
+        }
+
+        // Esc closes the prompt without writing anything.
+        assert!(!session.press_code(KeyCode::Esc).await);
+        assert!(!session.state.lock().await.is_renaming_share_entry());
+        assert_eq!(session.drain_commands().len(), 0);
+
+        // Reopen, replace the path and submit: Rust builds the next revision.
+        assert!(!session.press_char('R').await);
+        for _ in 0.."docs/a.md".len() {
+            assert!(!session.press_code(KeyCode::Backspace).await);
+        }
+        assert!(!session.type_text("docs/z.md").await);
+        assert!(!session.press_code(KeyCode::Enter).await);
+
+        let commands = session.drain_commands();
+        assert_eq!(commands.len(), 1);
+        match &commands[0] {
+            SwarmCommand::PublishShareSnapshot {
+                peer_id,
+                base_revision,
+                manifest,
+            } => {
+                assert_eq!(peer_id, "peer-a");
+                assert_eq!(*base_revision, 1);
+                assert_eq!(
+                    manifest
+                        .entries
+                        .iter()
+                        .map(|entry| entry.path.as_str())
+                        .collect::<Vec<_>>(),
+                    ["docs/b.md", "docs/z.md"]
+                );
+            }
+            other => panic!("unexpected command: {other:?}"),
+        }
+        {
+            let s = session.state.lock().await;
+            assert!(!s.is_renaming_share_entry());
+            assert_eq!(
+                s.share_event_notice.as_deref(),
+                Some("Renamed docs/a.md to docs/z.md; submitted to peer-a")
+            );
+        }
+        assert!(p2p_app::shares::get_share(&share_id).is_ok());
+    });
+    close_share_grant_db();
+}
+
 // ── peer-share discovery (Flutter parity) ─────────────────────────────────
 
 fn discovered_offer(share_id: &str, name: &str, revision: u64) -> p2p_app::shares::ShareOffer {
@@ -7524,10 +7598,15 @@ fn test_share_bind_snapshot_and_publish_through_real_keys() {
         let mut session = KeySession::new(state);
 
         let frame = session.frame_text().await;
-        assert!(
-            frame.contains("b: bind folder | A: add file | s: snapshot | u: publish"),
-            "frame: {frame}"
-        );
+        for hint in [
+            "b: bind folder",
+            "A: add file",
+            "R: rename",
+            "s: snapshot",
+            "u: publish",
+        ] {
+            assert!(frame.contains(hint), "missing {hint}; frame: {frame}");
+        }
 
         assert!(!session.press_char('b').await);
         {

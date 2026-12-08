@@ -104,6 +104,8 @@ pub(super) async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender
         p2plog_debug("Cancelled share folder binding".to_string());
     } else if s.cancel_add_share_files() {
         p2plog_debug("Cancelled share file add".to_string());
+    } else if s.cancel_share_rename() {
+        p2plog_debug("Cancelled share file rename".to_string());
     } else if s.cancel_create_share() {
         p2plog_debug("Cancelled share creation".to_string());
     } else if s.is_exporting_location_track() {

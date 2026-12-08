@@ -74,6 +74,10 @@ pub enum InputMode {
     /// layout; any other readable regular file is flattened to its basename.
     /// Rust owns symlink/path validation, blob storage and versioning.
     AddingShareFiles,
+    /// Capturing a new manifest path for one share entry (Shares tab). The
+    /// share id and old path are frozen in `AppState::share_prompt_target`;
+    /// Rust validates the rename and rebuilds the revision.
+    RenamingShareEntry,
     /// Capturing a `from;to` time filter for a device location-track GPX export
     /// (Direct/DM tab; the source device is held in `AppState::location_export_peer_id`).
     ExportingLocationTrack,
@@ -106,6 +110,7 @@ impl InputMode {
                 | Self::CreatingShare
                 | Self::BindingShare
                 | Self::AddingShareFiles
+                | Self::RenamingShareEntry
                 | Self::ExportingLocationTrack
                 | Self::AcceptingDirectInvite
         )

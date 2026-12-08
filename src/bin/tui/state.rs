@@ -516,11 +516,13 @@ pub struct ReactionPrompt {
 }
 
 /// Share captured for a modal share editor. `InputMode` distinguishes binding
-/// a local folder from adding explicit files, so one target slot can serve
-/// both without letting a reload or cursor move retarget either write.
+/// a local folder, adding explicit files and renaming one entry, so one target
+/// slot can serve all three without letting a reload or cursor move retarget a
+/// write. `entry_path` is set only by the rename editor.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SharePromptTarget {
     pub share_id: String,
+    pub entry_path: Option<String>,
 }
 
 /// The user contact whose owner-side nickname the shared editor changes.

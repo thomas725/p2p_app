@@ -28,7 +28,7 @@ use super::scroll_handlers::handle_mouse_scroll;
 use super::settings_actions::{handle_add_network_peer_submission, submit_public_dht_addresses};
 use super::share_actions::{
     confirm_add_share_files, confirm_create_share, confirm_share_binding, confirm_share_grant,
-    handle_shares_tab_keys,
+    confirm_share_rename, handle_shares_tab_keys,
 };
 use super::state::SharedState;
 use p2p_app::{SwarmCommand, p2plog_debug};
@@ -389,6 +389,8 @@ async fn handle_enter_dispatch(
         confirm_share_binding(s);
     } else if s.is_adding_share_files() {
         confirm_add_share_files(s);
+    } else if s.is_renaming_share_entry() {
+        confirm_share_rename(s, swarm_cmd_tx);
     } else if s.is_exporting_location_track() {
         let root = super::location_export::default_export_root();
         super::location_export::submit_location_export(s, &root);
