@@ -13,6 +13,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/screens/group_chat.dart';
+import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
 
 import '../helpers/fake_node_api.dart';
@@ -332,5 +333,41 @@ void main() {
     expect(find.widgetWithText(TextField, 'unsent reply'), findsOneWidget);
     expect(find.byKey(const Key('reply-draft')), findsOneWidget);
     expect(find.text('unsent reply'), findsOneWidget);
+  });
+
+  testWidgets('group attachment send failure shows snackbar', (tester) async {
+    final previousPick = pickFileOverride;
+    pickFileOverride = () async =>
+        const PickedAttachment(path: '/tmp/fake.txt', name: 'fake.txt');
+    addTearDown(() => pickFileOverride = previousPick);
+
+    final fake = FakeNodeApi()
+      ..loadGroupMessagesOverride = (_, _) => [
+        _message(
+          1,
+          'hello',
+          msgId: 'wire-1',
+          peerId: 'group-peer',
+          sender: 'Alice',
+        ),
+      ];
+    fake.saveOutgoingGroupOverride = (_, _, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to send group attachment: Exception: boom'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('fake.txt'), findsNothing);
   });
 }
