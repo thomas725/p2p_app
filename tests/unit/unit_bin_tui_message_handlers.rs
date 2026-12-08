@@ -576,6 +576,8 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
         );
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
+        assert_eq!(state.chat_input.lines().join("\n"), "hello");
+        assert!(state.messages.is_empty());
     });
     p2p_app::db::reset_db_url();
 }
@@ -610,6 +612,13 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
         assert!(popup.contains("Failed to queue outgoing DM"), "{popup}");
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
+        assert_eq!(state.chat_input.lines().join("\n"), "secret");
+        assert!(
+            state
+                .dm_messages
+                .get(peer_id)
+                .is_none_or(VecDeque::is_empty)
+        );
     });
     p2p_app::db::reset_db_url();
 }
@@ -649,6 +658,13 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
         );
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
+        assert_eq!(state.chat_input.lines().join("\n"), "hello group");
+        assert!(
+            state
+                .group_messages
+                .get(group_id)
+                .is_none_or(VecDeque::is_empty)
+        );
     });
     p2p_app::db::reset_db_url();
 }

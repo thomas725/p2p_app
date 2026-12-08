@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       109 |
-| Total Rust Lines      |    51,001 |
-| Total Rust Chars      | 1,950,057 |
-| Avg Lines/Rust File   |       467 |
-| Avg Chars/Rust File   |    17,890 |
+| Total Rust Lines      |    51,034 |
+| Total Rust Chars      | 1,951,279 |
+| Avg Lines/Rust File   |       468 |
+| Avg Chars/Rust File   |    17,901 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    31,903 |
 | Total Dart Chars      | 1,019,256 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 182 files, 83,970 lines, 3,009,069 characters
+**Grand Total:** 182 files, 84,003 lines, 3,010,291 characters
 
 ## Rust Source Files
 
@@ -92,9 +92,9 @@
 | src/bin/tui             | input_processor.rs     |     7 | 20577 |   515 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
-| src/bin/tui             | main_loop.rs           |     6 | 17080 |   436 |        - |       - | Task orchestration & async                         |
+| src/bin/tui             | main_loop.rs           |     6 | 16853 |   433 |        - |       - | Task orchestration & async                         |
 | src/bin/tui             | message_actions.rs     |     5 | 11292 |   280 |        - |       - | Source file                                        |
-| src/bin/tui             | message_handlers.rs    |     5 | 20537 |   627 |        - |       - | Message sending logic                              |
+| src/bin/tui             | message_handlers.rs    |     5 | 21986 |   663 |        - |       - | Message sending logic                              |
 | src/bin/tui             | navigation_actions.rs  |     5 | 12615 |   307 |        - |       - | Source file                                        |
 | src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5076 |   136 |        - |       - | Source file                                        |
@@ -136,7 +136,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15450 |   588 |        - |       - | Source file                                        |
 
-**Total:** 109 files, 51,001 lines, 1,950,057 characters
+**Total:** 109 files, 51,034 lines, 1,951,279 characters
 
 ## Rust Test Files
 
@@ -174,7 +174,7 @@
 | unit   | unit_bin_tui_input_processor.rs    |  8727 | 311819 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
-| unit   | unit_bin_tui_message_handlers.rs   |   686 | 22738 |     5 | Unit tests for TUI message handlers   |
+| unit   | unit_bin_tui_message_handlers.rs   |   702 | 23297 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   594 | 21126 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
@@ -220,7 +220,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1507 | 52480 |     9 | Test file                             |
 
-**Total:** 77 test files, 45,612 lines, 1,560,903 characters
+**Total:** 77 test files, 45,628 lines, 1,561,462 characters
 
 ## Dart Source Files
 

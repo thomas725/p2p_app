@@ -314,6 +314,21 @@ pub fn send_typing(
     });
 }
 
+fn restore_unsent_dm(state: &mut AppState, peer_id: &str, text: String) {
+    if let Some(messages) = state.dm_messages.get_mut(peer_id) {
+        messages.pop_back();
+    }
+    if let Some(ids) = state.dm_message_ids.get_mut(peer_id) {
+        ids.pop_back();
+    }
+    if let Some(ids) = state.dm_message_db_ids.get_mut(peer_id) {
+        ids.pop_back();
+    }
+    state
+        .invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Direct(peer_id.to_string()));
+    state.chat_input = ratatui_textarea::TextArea::new(vec![text]);
+}
+
 /// Send a direct message: push to the DM chat state, dispatch over the swarm,
 /// and persist with receipt metadata. The sender nickname is the per-peer
 /// override when one exists, else our own nickname.
@@ -367,17 +382,18 @@ async fn send_dm_message(
         })
         .await
         .is_ok();
-    if queued {
-        // Clear the remote indicator only after the message itself is queued, so
-        // a peer sees "typing…" until the DM arrives. Fire-and-forget: a full lane
-        // never blocks the message send.
-        send_typing(state, swarm_cmd_tx, &peer_id, false);
-    } else {
+    if !queued {
+        restore_unsent_dm(state, &peer_id, text.clone());
         state.popup = Some(
             "Failed to queue outgoing DM (node not running); the message was not sent.".to_string(),
         );
         p2plog_debug(format!("Failed to queue DM to {peer_id}"));
+        return;
     }
+    // Clear the remote indicator only after the message itself is queued, so
+    // a peer sees "typing…" until the DM arrives. Fire-and-forget: a full lane
+    // never blocks the message send.
+    send_typing(state, swarm_cmd_tx, &peer_id, false);
 
     let meta = p2p_app::MessageMeta {
         sender_nickname: Some(own_nickname),
@@ -472,11 +488,25 @@ async fn send_group_message(
         .await
         .is_ok();
     if !queued {
+        if let Some(messages) = state.group_messages.get_mut(&group_id) {
+            messages.pop_back();
+        }
+        if let Some(ids) = state.group_message_ids.get_mut(&group_id) {
+            ids.pop_back();
+        }
+        if let Some(ids) = state.group_message_db_ids.get_mut(&group_id) {
+            ids.pop_back();
+        }
+        state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::GroupChat(
+            group_id.clone(),
+        ));
+        state.chat_input = ratatui_textarea::TextArea::new(vec![text.clone()]);
         state.popup = Some(
             "Failed to queue outgoing group message (node not running); it was not sent."
                 .to_string(),
         );
         p2plog_debug(format!("Failed to queue group message to {group_id}"));
+        return;
     }
 
     let meta = p2p_app::groups::GroupMessageMeta {
@@ -554,11 +584,17 @@ async fn send_broadcast_message(
         .await
         .is_ok();
     if !queued {
+        state.messages.pop_back();
+        state.message_ids.pop_back();
+        state.message_db_ids.pop_back();
+        state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Chat);
+        state.chat_input = ratatui_textarea::TextArea::new(vec![text.clone()]);
         state.popup = Some(
             "Failed to queue outgoing broadcast (node not running); the message was not sent."
                 .to_string(),
         );
         p2plog_debug("Failed to queue broadcast message".to_string());
+        return;
     }
 
     let meta = p2p_app::MessageMeta {
