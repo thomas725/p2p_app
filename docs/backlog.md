@@ -63,7 +63,7 @@ Deferred until the project moves to a PR flow:
 - pin the CI toolchain to the dev toolchain, or the stable/nightly clippy drift
   will produce false reds the moment the check becomes required.
 
-### Call media transport — **transport shipped; browser + Android + TUI adapters shipped; iOS/native-desktop waived**
+### Call media transport — **transport shipped; browser + Android + Linux desktop + TUI adapters shipped; iOS/macOS/Windows waived**
 
 The transport half of US-044 shipped: G.711 μ-law voice frames over a dedicated
 `/p2p-chat/call-media/1.0.0` lane, with Rust owning the session, jitter buffer
@@ -71,8 +71,8 @@ and mute state in `src/call_media.rs`. Both frontends hand raw 16 kHz mono PCM
 to Rust and receive decoded PCM back. Full record:
 [`archive/2026-11-22_call_media_transport.md`](archive/2026-11-22_call_media_transport.md).
 
-Two Flutter device adapters now exist under
-`apps/flutter_app/lib/src/util/call_audio*.dart`, both wired in `CallScreen`:
+Three Flutter device adapters now exist under
+`apps/flutter_app/lib/src/util/call_audio*.dart`, all wired in `CallScreen`:
 
 - **Flutter web browser** — `getUserMedia` + Web Audio capture resampled to
   16 kHz mono i16 frames, and `AudioBufferSourceNode` playback. Raw
@@ -86,6 +86,13 @@ Two Flutter device adapters now exist under
   activity-scoped — backgrounding the app ends it rather than leaving the mic
   open (no microphone foreground-service type).
 
+- **Linux desktop (PipeWire)** — `call_audio_platform_linux.dart` drives
+  `pw-record`/`pw-play` as child processes with raw 16 kHz mono s16le PCM, so
+  no resampling or new dependency is needed. Capture failure leaves playback
+  running and shows an actionable error (the same contract as Android). The
+  command names are overridable for tests; the adapter is selected only on
+  native Linux (`Platform.isLinux`) and never enters the web build.
+
 - **TUI (opt-in)** — `src/bin/tui/call_audio.rs` drives `cpal`
   capture/playback on a dedicated thread, resampling the device rate to the
   16 kHz mono wire format and back. It lives behind the new `tui-audio`
@@ -98,10 +105,11 @@ Two Flutter device adapters now exist under
 Rust still owns framing, jitter and mute in every case; the adapters only move
 PCM.
 
-Waived (device adapters, not protocol work — iOS/native desktop need platform audio plugins):
+Waived (device adapters, not protocol work — iOS/macOS/Windows need platform audio plugins):
 
-- **iOS / native desktop Flutter audio** — `call_audio_platform.dart` is still a
-  no-op stub off Android; these targets get transport only.
+- **iOS / macOS / Windows Flutter audio** — `call_audio_platform.dart` falls
+  back to a no-op stub on these native targets; they get transport only. Linux
+  desktop now has a real PipeWire adapter.
 - **Background mic on Android** — would need a microphone-type foreground
   service (and its notification), deliberately not part of the activity-scoped
   adapter.
@@ -535,8 +543,8 @@ here so they are not mistaken for unfinished work.
 | The web frontend's HTTP Basic credentials are not encrypted on the wire | The server has no TLS of its own (it is a LAN display client). Put a TLS-terminating reverse proxy in front for any exposure beyond a trusted LAN; the browser-native credential dialog and the session cookie already keep the secret out of URLs, history and logs. |
 | At-rest DB encryption (full) | Steps 1-5 shipped (key management, SQLCipher wiring, migration, TUI toggle, Flutter web selector, passphrase startup wiring) but the feature stays opt-in. Enabling by default is blocked on disk space (bundled sqlcipher); OS keychain mode is blocked on platform keychain APIs. Identity-derived and passphrase modes work today. See the P1 item. |
 | `cargo outdated` reports five direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, and two semver-incompatible majors — see the dependency lane above. |
-| Calls have no device audio on iOS / native desktop | The media transport ships (μ-law frames over the calls lane); Flutter web and Android have real mic/speaker adapters, and the TUI has an opt-in `cpal` adapter (`tui-audio`). Non-Android native Flutter targets still have transport only (see US-044 above). |
-| Native Flutter desktop builds deliver no notification sound/system alert | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The `flutter build linux` artifact is currently a display shell without a native notification plugin; TUI users get bell/OSC 777. |
+| Calls have no device audio on iOS / macOS / Windows | The media transport ships (μ-law frames over the calls lane); Flutter web, Android and Linux desktop (PipeWire `pw-record`/`pw-play`) have real mic/speaker adapters, and the TUI has an opt-in `cpal` adapter (`tui-audio`). iOS/macOS/Windows native Flutter targets still have transport only (see US-044 above). |
+| Native Flutter desktop builds have only best-effort Linux notifications | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The Flutter Linux desktop build now attempts system notifications via `notify-send` and sound via `canberra-gtk-play`/PipeWire sound files (best effort, no permission prompt); other native desktop targets still have no notification adapter. TUI users get bell/OSC 777. |
 
 ---
 

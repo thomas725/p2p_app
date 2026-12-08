@@ -16,7 +16,7 @@ import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
 import 'package:flutter/services.dart';
 
 import 'package:p2p_app_flutter/src/rust/notifications.dart' as api;
-import 'ui_utils.dart' show isAndroid;
+import 'ui_utils.dart' show isAndroid, isLinux;
 import 'notifications_platform.dart'
     if (dart.library.js_interop) 'notifications_platform_web.dart';
 
@@ -135,9 +135,12 @@ Future<void> _deliverSound() async {
     await platformBeep();
   } else if (isAndroid) {
     await _channel.invokeMethod<void>('playSound');
+  } else if (isLinux) {
+    await platformBeep();
   }
-  // Native desktop builds have no platform audio adapter; the browser frontend
-  // is the primary desktop path and delivers sound via notifications_platform_web.
+  // Other native desktop builds have no platform audio adapter; the browser
+  // frontend is the primary desktop path and delivers sound via
+  // notifications_platform_web.
 }
 
 Future<void> _deliverSystem({
@@ -148,11 +151,13 @@ Future<void> _deliverSystem({
     await platformShowNotification(title, body);
   } else if (isAndroid) {
     await _channel.invokeMethod<void>('show', {'title': title, 'body': body});
+  } else if (isLinux) {
+    await platformShowNotification(title, body);
   }
 }
 
 /// Ask the platform for permission to show system notifications. Called when
 /// the user enables the desktop channel. Native Android's `POST_NOTIFICATIONS`
 /// grant is handled when the foreground service is created; the web browser
-/// prompt is triggered here.
+/// prompt is triggered here. Linux uses best-effort `notify-send` (no prompt).
 Future<void> requestNotificationPermission() => platformRequestPermission();

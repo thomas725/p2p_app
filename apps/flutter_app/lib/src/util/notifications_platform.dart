@@ -1,18 +1,56 @@
-// Native stubs for the browser-only notification primitives (US-027/US-028).
+// Native notification primitives.
 //
 // The web build selects `notifications_platform_web.dart` via the conditional
-// import in `notifications.dart`; on native targets these no-ops are the whole
-// implementation. Sound and system notifications on Android go through the
-// MethodChannel in `notifications.dart`. Native desktop builds currently have
-// no platform adapter — the browser frontend is the primary desktop path and
-// does deliver both channels through the web implementation.
+// import in `notifications.dart`; on native targets this file is used. Android
+// sound/system notifications are delivered through the MethodChannel in
+// `notifications.dart`. Linux desktop gets a best-effort `notify-send` / sound
+// command; other native desktop builds remain no-ops (the browser frontend is
+// the primary desktop path and delivers both channels through the web
+// implementation).
 
-/// No browser audio on native targets.
-Future<void> platformBeep() async {}
+import 'dart:io';
 
-/// No browser `Notification` API on native targets.
-Future<void> platformShowNotification(String title, String body) async {}
+import 'ui_utils.dart' show isLinux;
+
+/// Best-effort desktop notification sound. No-op on non-Linux native targets.
+Future<void> platformBeep() async {
+  if (!isLinux) return;
+  const candidates = <List<String>>[
+    <String>['canberra-gtk-play', '-i', 'message-new-instant'],
+    <String>[
+      'pw-play',
+      '--volume',
+      '0.4',
+      '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga',
+    ],
+  ];
+  for (final cmd in candidates) {
+    try {
+      final result = await Process.run(cmd.first, cmd.sublist(1));
+      if (result.exitCode == 0) return;
+    } on Object {
+      // Try next candidate.
+    }
+  }
+}
+
+/// Best-effort Linux desktop notification via `notify-send` (libnotify).
+/// Fails silently when the tool is missing so a headless/CI run is unaffected.
+/// No-op on non-Linux native targets.
+Future<void> platformShowNotification(String title, String body) async {
+  if (!isLinux) return;
+  try {
+    await Process.run('notify-send', <String>[
+      '--app-name=P2P-Chat',
+      title,
+      body,
+    ]);
+  } on Object {
+    // No notification daemon/tool available; best effort.
+  }
+}
 
 /// No browser permission prompt on native targets (Android's POST_NOTIFICATIONS
-/// grant is handled when the foreground service starts).
+/// grant is handled when the foreground service starts; Linux desktop needs no
+/// permission prompt).
 Future<void> platformRequestPermission() async {}

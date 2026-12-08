@@ -11,6 +11,9 @@ const serviceChannel = MethodChannel('com.example.p2p_app_flutter/service');
 /// web build to `false` before `Platform` is ever evaluated).
 final bool isAndroid = kIsWeb ? false : Platform.isAndroid;
 
+/// True on native Linux desktop (not web, not Android).
+final bool isLinux = kIsWeb ? false : Platform.isLinux;
+
 /// Short display form of a stable id (peer id, group id, file id): the **last**
 /// [max] characters, unchanged when the id already fits.
 ///
