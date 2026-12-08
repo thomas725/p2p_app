@@ -214,6 +214,28 @@ mod tests {
     }
 
     #[test]
+    fn discovered_share_round_trip_uses_camel_case() {
+        let row = crate::shares::DiscoveredShare {
+            peer_id: "peer-a".to_string(),
+            offer: ShareOffer {
+                share_id: "share-2".to_string(),
+                name: "Photos".to_string(),
+                kind: ShareKind::Public,
+                revision: 2,
+                public_write: true,
+                owner_user_id: Some("owner".to_string()),
+            },
+        };
+        let raw = serde_json::to_value(DiscoveredShareJson::from(&row)).expect("encode row");
+        assert_eq!(raw["peerId"], "peer-a");
+        assert_eq!(raw["offer"]["shareId"], "share-2");
+        assert_eq!(raw["offer"]["publicWrite"], true);
+
+        let parsed: DiscoveredShareJson = serde_json::from_value(raw).expect("decode row");
+        assert_eq!(crate::shares::DiscoveredShare::from(parsed), row);
+    }
+
+    #[test]
     fn missing_required_fields_are_an_error_not_a_default() {
         // This is the bug the DTO exists to prevent: `#[serde(default)]` on the
         // domain types would silently turn a name mismatch into empty shares.
