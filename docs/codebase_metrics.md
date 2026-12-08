@@ -325,7 +325,7 @@
 | widget  | friend_request_test.dart              |   288 |  9088 |     6 | Dart test file                        |
 | widget  | group_chat_session_test.dart          |   424 | 12727 |     5 | Dart test file                        |
 | widget  | group_list_test.dart                  |   233 |  7295 |     5 | Group list widget tests               |
-| widget  | home_broadcast_send_failure_test.dart |   130 |  4303 |     5 | Dart test file                        |
+| widget  | home_broadcast_send_failure_test.dart |   159 |  5125 |     5 | Dart test file                        |
 | widget  | home_contact_nickname_test.dart       |   101 |  3475 |     5 | Dart test file                        |
 | widget  | home_last_connection_test.dart        |   108 |  3735 |     5 | Dart test file                        |
 | widget  | home_roster_refresh_test.dart         |   388 | 11052 |     6 | Dart test file                        |
@@ -348,7 +348,7 @@
 | widget  | share_upload_test.dart                |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                      |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 46 test files, 17,340 lines, 539,716 characters
+**Total:** 46 test files, 17,369 lines, 540,538 characters
 
 ## Kotlin Source Files
 

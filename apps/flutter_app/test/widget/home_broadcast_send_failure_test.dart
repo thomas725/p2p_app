@@ -60,6 +60,35 @@ void main() {
     );
   });
 
+  testWidgets('broadcast send failure shows snackbar and keeps composer text', (
+    tester,
+  ) async {
+    final previousNodeApi = nodeApi;
+    addTearDown(() {
+      nodeApi = previousNodeApi;
+    });
+
+    final fake = _fake();
+    fake.saveOutgoingBroadcastOverride = (_, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).first, 'unsent');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(
+      find.text('Failed to send broadcast: Exception: boom'),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(TextField, 'unsent'), findsOneWidget);
+  });
+
   testWidgets('broadcast attachment send failure keeps reply draft', (
     tester,
   ) async {
