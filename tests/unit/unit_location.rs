@@ -404,3 +404,84 @@ fn location_url_from_display_line_strips_decorations() {
     let edited = format!("12:00 [peer] {body} (edited)");
     assert!(location_url_from_display_line(&edited).is_some());
 }
+
+#[test]
+fn validate_location_settings_accepts_valid_and_normalises() {
+    use super::{LocationMode, LocationSessionSettings, validate_location_settings};
+    let settings = LocationSessionSettings {
+        mode: LocationMode::Limited,
+        duration_secs: Some(300),
+        sensor_interval_secs: 10,
+        send_interval_secs: 60,
+        motion_gate: true,
+    };
+    let normalised = validate_location_settings(&settings).expect("valid");
+    assert_eq!(normalised, settings);
+
+    // Unlimited drops duration.
+    let unlimited = LocationSessionSettings {
+        mode: LocationMode::Unlimited,
+        duration_secs: Some(300),
+        sensor_interval_secs: 10,
+        send_interval_secs: 60,
+        motion_gate: true,
+    };
+    let n = validate_location_settings(&unlimited).expect("valid");
+    assert_eq!(n.duration_secs, None);
+
+    // Limited without duration is rejected.
+    let bad = LocationSessionSettings {
+        mode: LocationMode::Limited,
+        duration_secs: None,
+        sensor_interval_secs: 10,
+        send_interval_secs: 60,
+        motion_gate: true,
+    };
+    assert!(validate_location_settings(&bad).is_err());
+
+    // Out-of-range sensor interval rejected.
+    let bad2 = LocationSessionSettings {
+        mode: LocationMode::Once,
+        duration_secs: None,
+        sensor_interval_secs: 0,
+        send_interval_secs: 60,
+        motion_gate: true,
+    };
+    assert!(validate_location_settings(&bad2).is_err());
+}
+
+#[test]
+fn location_gpx_emits_valid_xml() {
+    use super::{LocationTrackPoint, location_gpx};
+    let points = vec![LocationTrackPoint {
+        latitude: 1.0,
+        longitude: 2.0,
+        accuracy: 5.0,
+        timestamp_secs: 1_700_000_000.0,
+        sequence: 1,
+        is_final: true,
+    }];
+    let gpx = location_gpx(points, "Laptop");
+    assert!(gpx.contains("<gpx"), "{gpx}");
+    assert!(gpx.contains("Laptop"), "{gpx}");
+    assert!(gpx.contains("<trkpt"), "{gpx}");
+    assert!(gpx.contains("lat=\"1.000000\""), "{gpx}");
+}
+
+#[test]
+fn parse_location_time_filter_handles_forms() {
+    use super::parse_location_time_filter;
+    let now = 1_700_000_000.0;
+    // empty is rejected (use a real filter or leave the field blank in the UI)
+    assert!(parse_location_time_filter("", now).is_err());
+    // relative "1 hour ago" -> now - 3600
+    let r = parse_location_time_filter("1 hour ago", now).unwrap();
+    assert!((r - (now - 3600.0)).abs() < 1e-6, "got {r}");
+    // epoch seconds
+    assert_eq!(
+        parse_location_time_filter("1700000000", now).unwrap(),
+        1_700_000_000.0
+    );
+    // invalid
+    assert!(parse_location_time_filter("not-a-time", now).is_err());
+}
