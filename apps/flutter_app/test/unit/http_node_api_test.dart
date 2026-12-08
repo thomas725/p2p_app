@@ -1142,6 +1142,7 @@ void main() {
       final api = HttpNodeApi(connect: () async => fake);
 
       expect(api.formatTimeHhmmSync(dt: '2026-01-01 10:00:00'), isNull);
+      expect(api.formatTimeHhmmSync(dt: '2026-01-01 10:00:00'), isNull);
       await FakeRemoteTransport.pump();
       await FakeRemoteTransport.pump();
 
@@ -1195,6 +1196,10 @@ void main() {
       };
       final api = HttpNodeApi(connect: () async => fake);
 
+      expect(
+        api.nameOriginSync(localNickname: 'L', receivedNickname: 'R'),
+        isNull,
+      );
       expect(
         api.nameOriginSync(localNickname: 'L', receivedNickname: 'R'),
         isNull,
