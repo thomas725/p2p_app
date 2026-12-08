@@ -1102,6 +1102,15 @@ void main() {
         ),
         isNull,
       );
+      // A second cold miss before the response must not send a duplicate.
+      expect(
+        api.messageSenderLabelSync(
+          senderNickname: 'Alice',
+          peerId: 'p1',
+          isOwn: false,
+        ),
+        isNull,
+      );
       await FakeRemoteTransport.pump();
       await FakeRemoteTransport.pump();
 
