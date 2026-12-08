@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       463 |
 | Avg Chars/Rust File   |    17,729 |
 | Total Dart Files      |        68 |
-| Total Dart Lines      |    31,907 |
-| Total Dart Chars      | 1,019,801 |
+| Total Dart Lines      |    31,911 |
+| Total Dart Chars      | 1,019,906 |
 | Avg Lines/Dart File   |       469 |
-| Avg Chars/Dart File   |    14,997 |
+| Avg Chars/Dart File   |    14,998 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 183 files, 83,979 lines, 3,009,772 characters
+**Grand Total:** 183 files, 83,983 lines, 3,009,877 characters
 
 ## Rust Source Files
 
@@ -176,7 +176,7 @@
 | unit   | unit_bin_tui_input_processor.rs    |  8727 | 311819 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   233 |  7016 |     3 | Unit tests for TUI main loop          |
-| unit   | unit_bin_tui_message_handlers.rs   |   600 | 19637 |     5 | Unit tests for TUI message handlers   |
+| unit   | unit_bin_tui_message_handlers.rs   |   634 | 20876 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   594 | 21126 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
@@ -222,7 +222,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1507 | 52480 |     9 | Test file                             |
 
-**Total:** 78 test files, 45,527 lines, 1,557,775 characters
+**Total:** 78 test files, 45,561 lines, 1,559,014 characters
 
 ## Dart Source Files
 
@@ -262,7 +262,7 @@
 | lib          | location_share.dart              |    10 | 13598 |   422 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    14 | 50192 |  1536 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    14 | 50297 |  1540 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    13 | 65114 |  2019 |        - |       - | Settings screen                  |
@@ -297,7 +297,7 @@
 | lib          | ui_utils.dart                    |     3 |  2544 |    65 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 68 files, 31,907 lines, 1,019,801 characters
+**Total:** 68 files, 31,911 lines, 1,019,906 characters
 
 ## Dart Test Files
 
@@ -310,7 +310,7 @@
 | unit    | call_audio_android_test.dart     |   187 |  5583 |     6 | Dart test file                        |
 | unit    | call_audio_linux_test.dart       |   108 |  3597 |     5 | Dart test file                        |
 | unit    | call_audio_test.dart             |    96 |  3495 |     5 | Dart test file                        |
-| unit    | http_node_api_test.dart          |  1238 | 40573 |    10 | Web transport wire-contract tests     |
+| unit    | http_node_api_test.dart          |  1247 | 40817 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart       |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart               |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notifications_test.dart          |   117 |  4343 |     5 | Dart test file                        |
@@ -349,7 +349,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 45 test files, 16,888 lines, 524,553 characters
+**Total:** 45 test files, 16,897 lines, 524,797 characters
 
 ## Kotlin Source Files
 
