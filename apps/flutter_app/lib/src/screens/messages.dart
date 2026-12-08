@@ -299,6 +299,12 @@ Future<int> _copyMessages(
         messageSenderLabel(msg);
     final time = msg.sentAt ?? await nodeApi.formatTimeHhmm(dt: msg.createdAt);
     buf.writeln(peerName);
+    final reply = msg.replyTo;
+    if (reply != null) {
+      buf.writeln(
+        nodeApi.quotedHeaderSync(reply: reply) ?? quotedHeader(reply),
+      );
+    }
     buf.writeln(msg.content);
     buf.writeln(time);
     if (i < sorted.length - 1) buf.writeln();
