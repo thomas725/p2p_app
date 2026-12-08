@@ -2133,4 +2133,14 @@ fn merge_discovered_share_rows_uses_canonical_policy() {
         discovered_offer("", "bad", 9),
     );
     assert_eq!(merged2, merged);
+
+    // empty rows + valid offer becomes one row
+    let from_empty = crate::api::merge_discovered_share_rows(
+        Vec::new(),
+        "peer-b".to_string(),
+        discovered_offer("share-9", "Fresh", 1),
+    );
+    assert_eq!(from_empty.len(), 1);
+    assert_eq!(from_empty[0].peer_id, "peer-b");
+    assert_eq!(from_empty[0].offer.share_id, "share-9");
 }
