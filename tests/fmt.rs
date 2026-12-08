@@ -312,3 +312,49 @@ fn test_format_ping_loss() {
     assert_eq!(format_ping_loss(1, 3), "33% (1/3)");
     assert_eq!(format_ping_loss(8, 8), "100% (8/8)");
 }
+
+#[test]
+fn test_format_epoch_seconds_valid() {
+    use p2p_app::fmt::format_epoch_seconds;
+    let out = format_epoch_seconds(1_700_000_000.0);
+    assert_eq!(out.len(), 19, "got: {out}");
+    assert!(out.contains("2023-11-1"), "got: {out}");
+}
+
+#[test]
+fn test_format_epoch_seconds_nan_is_blank() {
+    use p2p_app::fmt::format_epoch_seconds;
+    assert_eq!(format_epoch_seconds(f64::NAN), "");
+}
+
+#[test]
+fn test_format_epoch_seconds_negative_is_valid_or_blank() {
+    use p2p_app::fmt::format_epoch_seconds;
+    // -1.0 is a valid (pre-epoch) instant in most zones; just ensure no panic.
+    let _ = format_epoch_seconds(-1.0);
+}
+
+#[test]
+fn test_format_now_non_empty() {
+    use p2p_app::fmt::format_now;
+    let out = format_now();
+    assert!(!out.is_empty(), "got: {out}");
+    assert!(out.contains(':'), "got: {out}");
+}
+
+#[test]
+fn test_to_lower_hex() {
+    use p2p_app::fmt::to_lower_hex;
+    assert_eq!(to_lower_hex(&[]), "");
+    assert_eq!(to_lower_hex(&[0x0a, 0xff]), "0aff");
+    assert_eq!(to_lower_hex(&[0xAB, 0xCD]), "abcd");
+}
+
+#[test]
+fn test_parse_last_seen_ms_space_and_t() {
+    use p2p_app::fmt::parse_last_seen_ms;
+    assert!(parse_last_seen_ms("2024-01-01 00:00:01") > 0);
+    assert!(parse_last_seen_ms("2024-01-01T00:00:01") > 0);
+    assert_eq!(parse_last_seen_ms("not-a-date"), 0);
+    assert_eq!(parse_last_seen_ms(""), 0);
+}

@@ -347,3 +347,60 @@ fn track_point_rows_render_coordinates_and_markers() {
         Vec::<LocationTrackPointRow>::new()
     );
 }
+
+#[test]
+fn location_map_url_is_canonical() {
+    use super::location_map_url;
+    let url = location_map_url(1.5, 2.5);
+    assert!(url.starts_with("https://www.openstreetmap.org/"));
+    assert!(url.contains("mlat=1.500000"));
+    assert!(url.contains("mlon=2.500000"));
+}
+
+#[test]
+fn location_message_url_extracts_from_canonical_body() {
+    use super::{LocationShareInput, build_location_message, location_message_url};
+    let body = build_location_message(LocationShareInput {
+        latitude: 1.0,
+        longitude: 2.0,
+        accuracy: 5.0,
+        mode: "once".to_string(),
+        duration_secs: None,
+        sensor_interval_secs: 10,
+        send_interval_secs: 60,
+        motion_gate: true,
+        session_id: "s1".to_string(),
+        sequence: 1,
+        is_final: false,
+    })
+    .expect("build");
+    let url = location_message_url(&body).expect("url");
+    assert!(url.starts_with("https://www.openstreetmap.org/"));
+    // non-location body has no url
+    assert!(location_message_url("hello world").is_none());
+}
+
+#[test]
+fn location_url_from_display_line_strips_decorations() {
+    use super::{LocationShareInput, build_location_message, location_url_from_display_line};
+    let body = build_location_message(LocationShareInput {
+        latitude: 1.0,
+        longitude: 2.0,
+        accuracy: 5.0,
+        mode: "once".to_string(),
+        duration_secs: None,
+        sensor_interval_secs: 10,
+        send_interval_secs: 60,
+        motion_gate: true,
+        session_id: "s1".to_string(),
+        sequence: 1,
+        is_final: false,
+    })
+    .expect("build");
+    let line = format!("12:00 [peer] {body}");
+    let url = location_url_from_display_line(&line).expect("url");
+    assert!(url.starts_with("https://www.openstreetmap.org/"));
+    // edited marker is stripped
+    let edited = format!("12:00 [peer] {body} (edited)");
+    assert!(location_url_from_display_line(&edited).is_some());
+}

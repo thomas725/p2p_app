@@ -153,7 +153,7 @@
 | tests  | behavior.rs                        |   252 |  7228 |     5 | behavior module tests                 |
 | tests  | db.rs                              |   263 |  8079 |     4 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
-| tests  | fmt.rs                             |   314 |  8733 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   360 | 10092 |     2 | fmt module tests                      |
 | tests  | location_integration.rs            |   379 | 13038 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   572 | 18456 |     5 | messages module tests                 |
@@ -201,7 +201,7 @@
 | unit   | unit_groups.rs                     |   649 | 23459 |     5 | Unit tests for groups module          |
 | unit   | unit_identity.rs                   |   747 | 29217 |     4 | identity module tests                 |
 | unit   | unit_lib.rs                        |   298 |  8790 |     3 | Unit tests for library re-exports/api |
-| unit   | unit_location.rs                   |   349 | 12326 |     3 | Test file                             |
+| unit   | unit_location.rs                   |   406 | 14259 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
 | unit   | unit_mobile_api.rs                 |   512 | 16022 |     3 | Test file                             |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51233 |     9 | Test file                             |
 
-**Total:** 78 test files, 44,948 lines, 1,537,447 characters
+**Total:** 78 test files, 45,051 lines, 1,540,739 characters
 
 ## Dart Source Files
 
