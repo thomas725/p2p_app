@@ -1276,7 +1276,11 @@ class _HomeScreenState extends State<HomeScreen> {
       _forceScrollToBottom();
       return true;
     } catch (e) {
-      if (mounted) _showError(e);
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Failed to send broadcast: $e')));
+      }
       return false;
     } finally {
       if (mounted) setState(() => _broadcastSending = false);
@@ -1306,7 +1310,11 @@ class _HomeScreenState extends State<HomeScreen> {
       });
       _forceScrollToBottom();
     } catch (e) {
-      if (mounted) _showError(e);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to send broadcast attachment: $e')),
+        );
+      }
     } finally {
       if (mounted) setState(() => _broadcastSending = false);
     }
