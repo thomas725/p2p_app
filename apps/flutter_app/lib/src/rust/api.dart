@@ -20,7 +20,8 @@ import 'shares.dart';
 import 'theme.dart';
 
 // These functions are ignored because they are not marked as `pub`: `local_share_owner`, `parse_share_kind`, `parse_share_mode`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
+// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `get_db_encryption_mode`, `set_db_encryption_mode`
 
 /// Initialize the mobile database at the given path and return peer info.
 ///
@@ -940,6 +941,21 @@ Future<ShareManifest> reviseShareManifestForDeletion({
 }) =>
     RustLib.instance.api.crateApiReviseShareManifestForDeletion(params: params);
 
+/// Build the next revision of a share manifest after renaming one entry.
+///
+/// The share id and the two paths are the only client input; Rust reads the
+/// canonical snapshot, validates both paths, rejects a missing source or a
+/// colliding target and bumps the revision. The returned manifest still goes
+/// through the owner's ACL and base revision check when published.
+///
+/// # Errors
+/// Returns an error for an unknown share without a manifest, an invalid or
+/// unchanged path, a missing source entry, a target that already exists, or a
+/// DB failure.
+Future<ShareManifest> reviseShareManifestForRename({
+  required RenameShareManifestEntryParams params,
+}) => RustLib.instance.api.crateApiReviseShareManifestForRename(params: params);
+
 /// Persist a validated manifest and bump the share's revision.
 ///
 /// # Errors
@@ -988,6 +1004,23 @@ Future<ShareManifest> addFilesToShare({
   shareId: shareId,
   paths: paths,
   allowSymlinks: allowSymlinks,
+);
+
+/// Add an already-uploaded (content-addressed) file to a share's manifest.
+/// Web clients use this after `POST /api/upload` returns a `file_id`.
+///
+/// # Errors
+/// Returns an error if the share or blob is unknown, or persistence fails.
+Future<ShareManifest> addUploadedFileToShare({
+  required String shareId,
+  required String fileId,
+  required String path,
+  String? mime,
+}) => RustLib.instance.api.crateApiAddUploadedFileToShare(
+  shareId: shareId,
+  fileId: fileId,
+  path: path,
+  mime: mime,
 );
 
 /// Ask a peer for every share we are allowed to read.
@@ -1179,6 +1212,36 @@ class MobileShareGrant {
           runtimeType == other.runtimeType &&
           userId == other.userId &&
           mode == other.mode;
+}
+
+/// Inputs for renaming one entry in a share manifest.
+class RenameShareManifestEntryParams {
+  /// Share whose canonical stored manifest is revised.
+  final String shareId;
+
+  /// Existing manifest path to rename.
+  final String oldPath;
+
+  /// New manifest path; Rust validates it and rejects collisions.
+  final String newPath;
+
+  const RenameShareManifestEntryParams({
+    required this.shareId,
+    required this.oldPath,
+    required this.newPath,
+  });
+
+  @override
+  int get hashCode => shareId.hashCode ^ oldPath.hashCode ^ newPath.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RenameShareManifestEntryParams &&
+          runtimeType == other.runtimeType &&
+          shareId == other.shareId &&
+          oldPath == other.oldPath &&
+          newPath == other.newPath;
 }
 
 /// Inputs for building a deletion revision of a share manifest.

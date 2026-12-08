@@ -29,7 +29,7 @@ use super::params::{
     SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
     ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
     StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
-    WebReviseShareManifestForDeletionParams, parse,
+    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -129,6 +129,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "removeShareGrant"
         | "loadShareManifest"
         | "reviseShareManifestForDeletion"
+        | "reviseShareManifestForRename"
         | "saveShareManifest"
         | "acceptShareOffer"
         | "snapshotShare"
@@ -334,15 +335,8 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
             let p: ShareGrantParams = parse(params)?;
             json(api::remove_share_grant(&p.share_id, &p.user_id))
         }
-        "reviseShareManifestForDeletion" => {
-            let p: WebReviseShareManifestForDeletionParams = parse(params)?;
-            let manifest = api::revise_share_manifest_for_deletion(
-                api::ReviseShareManifestForDeletionParams {
-                    share_id: p.share_id,
-                    removed_paths: p.removed_paths,
-                },
-            )?;
-            json(Ok(crate::shares_json::ShareManifestJson::from(&manifest)))
+        m @ ("reviseShareManifestForDeletion" | "reviseShareManifestForRename") => {
+            revise_share_manifest(m, params)
         }
         "saveShareManifest" => {
             // The raw store write bypasses ACLs and base_revision checks. Web
@@ -685,6 +679,26 @@ fn ok<T: Serialize>(value: T) -> Result<Value, String> {
     serde_json::to_value(value).map_err(|e| e.to_string())
 }
 
+/// Build (but never persist) a revised manifest snapshot. Deletion and rename
+/// share the same JSON response shape; Rust still owns the stored snapshot.
+fn revise_share_manifest(method: &str, params: Value) -> Result<Value, String> {
+    let manifest = if method == "reviseShareManifestForDeletion" {
+        let p: WebReviseShareManifestForDeletionParams = parse(params)?;
+        api::revise_share_manifest_for_deletion(api::ReviseShareManifestForDeletionParams {
+            share_id: p.share_id,
+            removed_paths: p.removed_paths,
+        })?
+    } else {
+        let p: WebRenameShareManifestEntryParams = parse(params)?;
+        api::revise_share_manifest_for_rename(api::RenameShareManifestEntryParams {
+            share_id: p.share_id,
+            old_path: p.old_path,
+            new_path: p.new_path,
+        })?
+    };
+    json(Ok(crate::shares_json::ShareManifestJson::from(&manifest)))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -804,6 +818,7 @@ mod tests {
             "removeShareGrant",
             "loadShareManifest",
             "reviseShareManifestForDeletion",
+            "reviseShareManifestForRename",
             "saveShareManifest",
             "acceptShareOffer",
             "snapshotShare",

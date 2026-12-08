@@ -631,6 +631,11 @@ class FrbNodeApi implements NodeApi {
   }) => bridge.reviseShareManifestForDeletion(params: params);
 
   @override
+  Future<shares.ShareManifest> reviseShareManifestForRename({
+    required bridge.RenameShareManifestEntryParams params,
+  }) => bridge.reviseShareManifestForRename(params: params);
+
+  @override
   Future<void> saveShareManifest({
     required String shareId,
     required shares.ShareManifest manifest,
@@ -664,8 +669,7 @@ class FrbNodeApi implements NodeApi {
     required String fileId,
     required String path,
     String? mime,
-  }) =>
-      throw UnsupportedError('addUploadedFileToShare is web-only');
+  }) => throw UnsupportedError('addUploadedFileToShare is web-only');
 
   @override
   Future<MobileAttachment> uploadBytes(Uint8List bytes, String name) =>
@@ -716,8 +720,7 @@ class FrbNodeApi implements NodeApi {
   Future<void> setDbEncryptionMode({
     required String mode,
     String? passphrase,
-  }) =>
-      throw UnsupportedError('setDbEncryptionMode is web-only');
+  }) => throw UnsupportedError('setDbEncryptionMode is web-only');
 
   @override
   Future<ui.NameOrigin> nameOrigin({

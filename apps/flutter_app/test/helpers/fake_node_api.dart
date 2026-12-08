@@ -18,6 +18,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         CreateShareParams,
         MobileShare,
         MobileShareGrant,
+        RenameShareManifestEntryParams,
         ReviseShareManifestForDeletionParams;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart';
 import 'package:p2p_app_flutter/src/rust/location.dart'
@@ -1370,6 +1371,11 @@ class FakeNodeApi implements NodeApi {
   }) => throw UnimplementedError();
 
   @override
+  Future<ShareManifest> reviseShareManifestForRename({
+    required RenameShareManifestEntryParams params,
+  }) => throw UnimplementedError();
+
+  @override
   Future<void> saveShareManifest({
     required String shareId,
     required ShareManifest manifest,
@@ -1435,10 +1441,13 @@ class FakeNodeApi implements NodeApi {
     if (override != null) {
       return override(shareId, fileId, path, mime);
     }
-    throw UnimplementedError('addUploadedFileToShare($shareId, $fileId, $path)');
+    throw UnimplementedError(
+      'addUploadedFileToShare($shareId, $fileId, $path)',
+    );
   }
 
-  Future<MobileAttachment> Function(Uint8List bytes, String name)? uploadBytesOverride;
+  Future<MobileAttachment> Function(Uint8List bytes, String name)?
+  uploadBytesOverride;
 
   @override
   Future<MobileAttachment> uploadBytes(Uint8List bytes, String name) async {

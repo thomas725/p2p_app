@@ -552,6 +552,8 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Share manifest rename revision is Rust-owned (`reviseShareManifestForRename`); Dart no longer rebuilds the manifest | 2026-12-08 | this commit |
+| FRB codegen unblocked on the `UnavailableKeychain` unit struct (empty braced struct) | 2026-12-08 | this commit |
 | FRB 2.13.0 regeneration fixed (ChatMessage/group DTO single-path + FRB-friendly name_origin signature); generated bindings compile and Flutter native uses Rust nameOrigin | 2026-12-07 | `61288e7b`, `187a860c`, `99d7cb19` |
 | Canonical reply quoted-header exposed via Rust/FRB/web NodeApi (Rust-owned formatting rule) | 2026-12-07 | `db30ca3d` |
 | Canonical message sender label exposed via Rust/FRB/web NodeApi (nickname → Me for own → peer-tail → Unknown), plus Dart/UI parity test | 2026-12-07 | `8ca01a36`, `761dfbf5` |

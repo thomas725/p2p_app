@@ -77,6 +77,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Notification dco_decode_box_autoadd_notification(dynamic raw);
 
   @protected
+  RenameShareManifestEntryParams
+  dco_decode_box_autoadd_rename_share_manifest_entry_params(dynamic raw);
+
+  @protected
   ReplyRef dco_decode_box_autoadd_reply_ref(dynamic raw);
 
   @protected
@@ -324,6 +328,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ReactionSummary dco_decode_reaction_summary(dynamic raw);
 
   @protected
+  RenameShareManifestEntryParams dco_decode_rename_share_manifest_entry_params(
+    dynamic raw,
+  );
+
+  @protected
   ReplyRef dco_decode_reply_ref(dynamic raw);
 
   @protected
@@ -421,6 +430,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   Notification sse_decode_box_autoadd_notification(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RenameShareManifestEntryParams
+  sse_decode_box_autoadd_rename_share_manifest_entry_params(
     SseDeserializer deserializer,
   );
 
@@ -738,6 +753,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ReactionSummary sse_decode_reaction_summary(SseDeserializer deserializer);
 
   @protected
+  RenameShareManifestEntryParams sse_decode_rename_share_manifest_entry_params(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   ReplyRef sse_decode_reply_ref(SseDeserializer deserializer);
 
   @protected
@@ -850,6 +870,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_notification(
     Notification self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_rename_share_manifest_entry_params(
+    RenameShareManifestEntryParams self,
     SseSerializer serializer,
   );
 
@@ -1279,6 +1305,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_reaction_summary(
     ReactionSummary self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_rename_share_manifest_entry_params(
+    RenameShareManifestEntryParams self,
     SseSerializer serializer,
   );
 

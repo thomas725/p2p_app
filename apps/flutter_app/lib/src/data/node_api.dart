@@ -29,6 +29,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         CreateShareParams,
         MobileShare,
         MobileShareGrant,
+        RenameShareManifestEntryParams,
         ReviseShareManifestForDeletionParams;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
@@ -506,6 +507,11 @@ abstract class NodeApi {
     required ReviseShareManifestForDeletionParams params,
   });
 
+  /// Build the next manifest revision after renaming one stored entry.
+  Future<ShareManifest> reviseShareManifestForRename({
+    required RenameShareManifestEntryParams params,
+  });
+
   /// Native-only raw store write. Web clients must use
   /// [publishShareSnapshot], which enforces ACLs and `base_revision`; the web
   /// transport rejects this method.
@@ -571,10 +577,7 @@ abstract class NodeApi {
   Future<String> getDbEncryptionMode();
 
   /// Web-only: persist a new DB encryption mode (applies on restart).
-  Future<void> setDbEncryptionMode({
-    required String mode,
-    String? passphrase,
-  });
+  Future<void> setDbEncryptionMode({required String mode, String? passphrase});
 
   /// Synchronous variant of [formatTimeHhmm] for hot render paths. The
   /// in-process transport always answers (its Rust call is sync); the remote

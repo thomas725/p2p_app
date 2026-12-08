@@ -255,10 +255,10 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
                     "p2p-chat", "db-key",
                 )))
             } else {
-                &db_encryption::UnavailableKeychain
+                &db_encryption::UnavailableKeychain {}
             };
         #[cfg(not(feature = "db-encryption"))]
-        let keychain: &dyn db_encryption::Keychain = &db_encryption::UnavailableKeychain;
+        let keychain: &dyn db_encryption::Keychain = &db_encryption::UnavailableKeychain {};
         let key = db_encryption::derive_key(
             &config,
             Some(&identity_secret),

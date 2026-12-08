@@ -520,6 +520,14 @@ pub struct WebReviseShareManifestForDeletionParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct WebRenameShareManifestEntryParams {
+    pub share_id: String,
+    pub old_path: String,
+    pub new_path: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SaveShareManifestParams {
     pub share_id: String,
     pub manifest: crate::shares_json::ShareManifestJson,

@@ -3,17 +3,22 @@ import 'dart:async' show unawaited;
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
-import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare, MobileShareGrant;
-import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show MobileAttachment;
-import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareEntry, ShareManifest;
+import 'package:p2p_app_flutter/src/rust/api.dart'
+    show MobileShare, MobileShareGrant;
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart'
+    show MobileAttachment;
+import 'package:p2p_app_flutter/src/rust/shares.dart'
+    show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
 import 'package:p2p_app_flutter/src/screens/share_publish.dart';
-import 'package:p2p_app_flutter/src/util/attachments.dart' show pickFileOverride;
+import 'package:p2p_app_flutter/src/util/attachments.dart'
+    show pickFileOverride;
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride, PickFilesOverride;
-import 'package:p2p_app_flutter/src/util/share_peers.dart' show connectedPeerDropdown, effectiveSharePeer;
+import 'package:p2p_app_flutter/src/util/share_peers.dart'
+    show connectedPeerDropdown, effectiveSharePeer;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 class ShareDetailScreen extends StatefulWidget {
@@ -39,6 +44,7 @@ class ShareDetailScreen extends StatefulWidget {
     this.onRequestManifest,
     this.onReadvertise,
     this.onReviseManifest,
+    this.onRenameManifest,
     this.onPublish,
     this.onNavigate,
     this.currentTab = 4,
@@ -88,7 +94,10 @@ class ShareDetailScreen extends StatefulWidget {
   onAddFiles;
 
   /// Web-only: upload a single file and attach it to the share.
-  final Future<ShareManifest> Function(String shareId, MobileAttachment attachment)?
+  final Future<ShareManifest> Function(
+    String shareId,
+    MobileAttachment attachment,
+  )?
   onUploadFile;
 
   /// Directory picker used by [onBindShare]. Kept separate from the bind
@@ -115,6 +124,16 @@ class ShareDetailScreen extends StatefulWidget {
     List<String> removedPaths,
   )?
   onReviseManifest;
+
+  /// Builds the next revision after renaming one manifest entry. Rust owns the
+  /// snapshot, path validation and collision check; this transport only calls
+  /// it and submits the result through [onPublish].
+  final Future<ShareManifest> Function(
+    String shareId,
+    String oldPath,
+    String newPath,
+  )?
+  onRenameManifest;
   final Future<void> Function(
     String peerId,
     BigInt baseRevision,
@@ -436,12 +455,24 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     }
   }
 
+  /// One-shot feedback for an action whose controls are not tied to the
+  /// native local-files section (where `_folderError` renders).
+  void _showActionMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(message)));
+  }
+
   Future<void> _renameEntry(ShareEntry entry) async {
     final publish = widget.onPublish;
-    final manifest = _manifest;
-    if (publish == null || manifest == null || _folderBusy) return;
+    final revise = widget.onRenameManifest;
+    if (publish == null || revise == null || _manifest == null || _folderBusy) {
+      return;
+    }
     final controller = TextEditingController(text: entry.path);
-    String? preferredPeer = widget.peerIds.isNotEmpty ? widget.peerIds.first : null;
+    String? preferredPeer = widget.peerIds.isNotEmpty
+        ? widget.peerIds.first
+        : null;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
@@ -486,7 +517,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     }
     final peer = effectiveSharePeer(widget.peerIds, preferredPeer);
     if (peer == null) {
-      setState(() => _folderError = 'No connected peer to publish to.');
+      _showActionMessage('No connected peer to publish to.');
       return;
     }
     setState(() {
@@ -494,30 +525,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       _folderError = null;
     });
     try {
-      final revised = ShareManifest(
-        shareId: manifest.shareId,
-        name: manifest.name,
-        revision: manifest.revision,
-        entries: [
-          for (final e in manifest.entries)
-            if (e.path == entry.path)
-              ShareEntry(
-                path: newPath,
-                fileId: e.fileId,
-                size: e.size,
-                mime: e.mime,
-                sizeLabel: e.sizeLabel,
-              )
-            else
-              e,
-        ]..sort((a, b) => a.path.compareTo(b.path)),
-      );
+      final revised = await revise(_share.shareId, entry.path, newPath);
       await publish(peer, BigInt.from(_share.revision.toInt()), revised);
       if (!mounted) return;
       await _reload();
     } catch (e) {
       if (!mounted) return;
-      setState(() => _folderError = 'Rename failed: $e');
+      _showActionMessage('Rename failed: $e');
     } finally {
       if (mounted) setState(() => _folderBusy = false);
     }
@@ -640,15 +654,14 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
             leading: const Icon(Icons.insert_drive_file),
             title: Text(entry.path),
             subtitle: Text('${entry.sizeLabel} · ${_shortId(entry.fileId)}'),
-            trailing: widget.onPublish == null
+            trailing:
+                widget.onPublish == null || widget.onRenameManifest == null
                 ? null
                 : IconButton(
                     key: Key('share-rename-${entry.path}'),
                     icon: const Icon(Icons.edit_outlined),
                     tooltip: 'Rename',
-                    onPressed: _folderBusy
-                        ? null
-                        : () => _renameEntry(entry),
+                    onPressed: _folderBusy ? null : () => _renameEntry(entry),
                   ),
           ),
         );

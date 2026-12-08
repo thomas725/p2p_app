@@ -20,6 +20,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         CreateShareParams,
         MobileShare,
         MobileShareGrant,
+        RenameShareManifestEntryParams,
         ReviseShareManifestForDeletionParams;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
@@ -1328,6 +1329,18 @@ class HttpNodeApi implements NodeApi {
     (await _call('reviseShareManifestForDeletion', {
           'shareId': params.shareId,
           'removedPaths': params.removedPaths,
+        }))
+        as Map<String, dynamic>,
+  );
+
+  @override
+  Future<ShareManifest> reviseShareManifestForRename({
+    required RenameShareManifestEntryParams params,
+  }) async => shareManifestFromJson(
+    (await _call('reviseShareManifestForRename', {
+          'shareId': params.shareId,
+          'oldPath': params.oldPath,
+          'newPath': params.newPath,
         }))
         as Map<String, dynamic>,
   );

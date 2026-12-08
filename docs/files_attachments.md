@@ -226,7 +226,11 @@ fetch and *who may change it*. Its Rust core is shipped; UI work is tracked in
   marked deletions with `Ctrl+D`: Rust rebuilds the next revision from the
   canonical store via `shares::manifest_with_deletions`, using the displayed
   manifest revision as the base and rejecting stale or moved snapshots before a
-  command is queued. The TUI also binds or clears a canonical local folder with
+  command is queued. Flutter's per-entry rename follows the same rule: Dart
+  passes only the share id and the old/new paths to
+  `reviseShareManifestForRename`, and Rust rebuilds the revision from the store
+  (path validation, missing-source and collision rejection, sorted entries,
+  revision bump) before the result is published. The TUI also binds or clears a canonical local folder with
   `b`, snapshots it into the next revision with `s`, and submits a fresh snapshot
   to the selected peer with `u`; the target share is captured when the binding
   prompt opens, and ACL and stale-revision checks stay in receiving Rust. Share

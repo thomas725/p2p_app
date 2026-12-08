@@ -1208,6 +1208,40 @@ pub fn revise_share_manifest_for_deletion(
         .map_err(|error| error.to_string())
 }
 
+/// Inputs for renaming one entry in a share manifest.
+#[derive(Debug, Clone)]
+pub struct RenameShareManifestEntryParams {
+    /// Share whose canonical stored manifest is revised.
+    pub share_id: String,
+    /// Existing manifest path to rename.
+    pub old_path: String,
+    /// New manifest path; Rust validates it and rejects collisions.
+    pub new_path: String,
+}
+
+/// Build the next revision of a share manifest after renaming one entry.
+///
+/// The share id and the two paths are the only client input; Rust reads the
+/// canonical snapshot, validates both paths, rejects a missing source or a
+/// colliding target and bumps the revision. The returned manifest still goes
+/// through the owner's ACL and base revision check when published.
+///
+/// # Errors
+/// Returns an error for an unknown share without a manifest, an invalid or
+/// unchanged path, a missing source entry, a target that already exists, or a
+/// DB failure.
+pub fn revise_share_manifest_for_rename(
+    params: RenameShareManifestEntryParams,
+) -> Result<crate::shares::ShareManifest, String> {
+    let RenameShareManifestEntryParams {
+        share_id,
+        old_path,
+        new_path,
+    } = params;
+    crate::shares::manifest_with_renamed_entry(&share_id, &old_path, &new_path)
+        .map_err(|error| error.to_string())
+}
+
 /// Persist a validated manifest and bump the share's revision.
 ///
 /// # Errors
@@ -1336,8 +1370,13 @@ pub fn publish_share_snapshot(
 
 /// Read the persisted database encryption mode (defaults to identity-derived).
 ///
+/// Web-only: the in-process FRB transport has no DB-encryption setting
+/// (`FrbNodeApi` reports it unsupported), so codegen must not scan the
+/// keychain types behind it.
+///
 /// # Errors
 /// Returns an error if the config cannot be loaded.
+#[flutter_rust_bridge::frb(ignore)]
 pub fn get_db_encryption_mode() -> Result<String, String> {
     let db_path = crate::db::get_database_url();
     let config = crate::db_encryption::load_config(&db_path);
@@ -1351,8 +1390,11 @@ pub fn get_db_encryption_mode() -> Result<String, String> {
 /// `os_keychain` availability is platform-dependent; falls back to
 /// identity-derived when unavailable.
 ///
+/// Web-only, like [`get_db_encryption_mode`]: no FRB binding is generated.
+///
 /// # Errors
 /// Returns an error if the config cannot be saved or the mode is unknown.
+#[flutter_rust_bridge::frb(ignore)]
 pub fn set_db_encryption_mode(mode: &str, passphrase: Option<&str>) -> Result<(), String> {
     use crate::db_encryption::{DbEncryptionConfig, DbEncryptionMode, new_passphrase_salt};
     let db_path = crate::db::get_database_url();

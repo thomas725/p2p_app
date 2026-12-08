@@ -858,6 +858,89 @@ fn manifest_with_deletions_rejects_empty_unsafe_and_unmatched_selections() {
 
 #[test]
 #[serial(db)]
+fn manifest_with_renamed_entry_rebuilds_a_sorted_next_revision() {
+    with_test_db(|| {
+        let share =
+            create_share("Docs", "owner", ShareKind::Private, false, None).expect("create share");
+        let ids = [
+            crate::files::hash_bytes(b"a"),
+            crate::files::hash_bytes(b"b"),
+            crate::files::hash_bytes(b"c"),
+        ];
+        let manifest = ShareManifest {
+            share_id: share.share_id.clone(),
+            name: share.name.clone(),
+            revision: 3,
+            entries: vec![
+                entry("docs/a.md", ids[0].clone()),
+                entry("docs/b.md", ids[1].clone()),
+                entry("docs/c.md", ids[2].clone()),
+            ],
+        };
+        save_manifest(&share.share_id, &manifest).expect("save");
+
+        let revised =
+            manifest_with_renamed_entry(&share.share_id, "docs/b.md", "docs/z.md").expect("rename");
+        assert_eq!(revised.share_id, share.share_id);
+        assert_eq!(revised.name, "Docs");
+        assert_eq!(revised.revision, 4);
+        assert_eq!(
+            revised
+                .entries
+                .iter()
+                .map(|e| e.path.as_str())
+                .collect::<Vec<_>>(),
+            ["docs/a.md", "docs/c.md", "docs/z.md"]
+        );
+        assert_eq!(revised.entries[2].file_id, ids[1]);
+        assert!(validate_manifest(&revised).is_ok());
+
+        // The helper only builds the snapshot; publishing still owns the write.
+        assert_eq!(load_manifest(&share.share_id).expect("load"), manifest);
+    });
+}
+
+#[test]
+#[serial(db)]
+fn manifest_with_renamed_entry_rejects_invalid_source_and_target() {
+    with_test_db(|| {
+        let share =
+            create_share("Docs", "owner", ShareKind::Private, false, None).expect("create share");
+        let id = crate::files::hash_bytes(b"abc");
+        let manifest = ShareManifest {
+            share_id: share.share_id.clone(),
+            name: share.name.clone(),
+            revision: 1,
+            entries: vec![entry("docs/a.md", id.clone()), entry("docs/b.md", id)],
+        };
+        save_manifest(&share.share_id, &manifest).expect("save");
+
+        for (old, new) in [
+            ("../secret", "docs/x.md"),
+            ("docs/a.md", "../secret"),
+            ("docs/a.md", "docs//a.md"),
+            ("docs/a.md", "docs/a.md"),
+            ("docs/missing.md", "docs/x.md"),
+            ("docs/a.md", "docs/b.md"),
+        ] {
+            assert!(
+                manifest_with_renamed_entry(&share.share_id, old, new).is_err(),
+                "accepted rename {old:?} -> {new:?}"
+            );
+        }
+        assert!(manifest_with_renamed_entry("never-created", "a", "b").is_err());
+
+        let empty = create_share("Empty", "owner", ShareKind::Private, false, None)
+            .expect("create empty share");
+        assert!(
+            manifest_with_renamed_entry(&empty.share_id, "a", "b").is_err(),
+            "renamed a share with no manifest"
+        );
+    });
+}
+
+#[test]
+#[serial(db)]
 fn save_manifest_rejects_same_revision_with_different_content() {
     with_test_db(|| {
         let share =

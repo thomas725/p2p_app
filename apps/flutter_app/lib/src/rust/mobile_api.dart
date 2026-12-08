@@ -52,8 +52,8 @@ String quotedHeader({required ReplyRef reply}) =>
 
 /// Canonical sender label for a message row or reply snapshot.
 ///
-/// Prefers a known nickname, then the short peer-id tail for a known peer,
-/// then `Me` for own rows and `Unknown` otherwise.
+/// Prefers a known nickname, then `Me` for own rows, then the short peer-id
+/// tail, then `Unknown`.
 String messageSenderLabel({
   String? senderNickname,
   String? peerId,

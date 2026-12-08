@@ -13,6 +13,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         BindShareParams,
         CreateShareParams,
         MobileShare,
+        RenameShareManifestEntryParams,
         ReviseShareManifestForDeletionParams;
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareManifest;
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
@@ -1703,11 +1704,11 @@ class _HomeScreenState extends State<HomeScreen> {
             onAddFiles: nativeFolders ? _addFilesToShare : null,
             onUploadFile: !nativeFolders
                 ? (shareId, attachment) => nodeApi.addUploadedFileToShare(
-                      shareId: shareId,
-                      fileId: attachment.fileId,
-                      path: attachment.name,
-                      mime: attachment.mime,
-                    )
+                    shareId: shareId,
+                    fileId: attachment.fileId,
+                    path: attachment.name,
+                    mime: attachment.mime,
+                  )
                 : null,
             pickDirectory: nativeFolders ? pickDirectoryOverride : null,
             pickFiles: nativeFolders ? pickFilesOverride : null,
@@ -1721,6 +1722,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   params: ReviseShareManifestForDeletionParams(
                     shareId: shareId,
                     removedPaths: removedPaths,
+                  ),
+                ),
+            onRenameManifest: (shareId, oldPath, newPath) =>
+                nodeApi.reviseShareManifestForRename(
+                  params: RenameShareManifestEntryParams(
+                    shareId: shareId,
+                    oldPath: oldPath,
+                    newPath: newPath,
                   ),
                 ),
             onPublish: (peerId, baseRevision, manifest) =>

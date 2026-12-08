@@ -216,7 +216,7 @@ pub trait Keychain: Send + Sync {
 
 /// A keychain that is never available (fallback for unsupported platforms).
 #[derive(Debug, Default, Clone, Copy)]
-pub struct UnavailableKeychain;
+pub struct UnavailableKeychain {}
 
 impl Keychain for UnavailableKeychain {
     fn load_key(&self) -> Result<Option<[u8; DB_KEY_LEN]>, DbEncryptionError> {
@@ -294,10 +294,10 @@ mod tests {
             mode: DbEncryptionMode::Passphrase,
             salt: salt.to_vec(),
         };
-        assert!(derive_key(&cfg, None, Some("hunter2"), &UnavailableKeychain).is_ok());
+        assert!(derive_key(&cfg, None, Some("hunter2"), &UnavailableKeychain {}).is_ok());
         // missing passphrase
         assert_eq!(
-            derive_key(&cfg, None, None, &UnavailableKeychain).unwrap_err(),
+            derive_key(&cfg, None, None, &UnavailableKeychain {}).unwrap_err(),
             DbEncryptionError::MissingSecret
         );
         // wrong salt length
@@ -305,10 +305,10 @@ mod tests {
             mode: DbEncryptionMode::Passphrase,
             salt: vec![1, 2, 3],
         };
-        assert!(derive_key(&bad, None, Some("hunter2"), &UnavailableKeychain).is_err());
+        assert!(derive_key(&bad, None, Some("hunter2"), &UnavailableKeychain {}).is_err());
         // empty passphrase
         assert_eq!(
-            derive_key(&cfg, None, Some(""), &UnavailableKeychain).unwrap_err(),
+            derive_key(&cfg, None, Some(""), &UnavailableKeychain {}).unwrap_err(),
             DbEncryptionError::MissingSecret
         );
     }
@@ -320,8 +320,8 @@ mod tests {
             mode: DbEncryptionMode::Passphrase,
             salt: salt.to_vec(),
         };
-        let a = derive_key(&cfg, None, Some("pw"), &UnavailableKeychain).unwrap();
-        let b = derive_key(&cfg, None, Some("pw"), &UnavailableKeychain).unwrap();
+        let a = derive_key(&cfg, None, Some("pw"), &UnavailableKeychain {}).unwrap();
+        let b = derive_key(&cfg, None, Some("pw"), &UnavailableKeychain {}).unwrap();
         assert_eq!(a, b);
         assert_ne!(a.unwrap(), [0u8; DB_KEY_LEN]);
     }
@@ -337,7 +337,7 @@ mod tests {
             },
             None,
             Some("pw"),
-            &UnavailableKeychain,
+            &UnavailableKeychain {},
         )
         .unwrap()
         .unwrap();
@@ -348,7 +348,7 @@ mod tests {
             },
             None,
             Some("pw"),
-            &UnavailableKeychain,
+            &UnavailableKeychain {},
         )
         .unwrap()
         .unwrap();
@@ -359,7 +359,7 @@ mod tests {
             },
             None,
             Some("other"),
-            &UnavailableKeychain,
+            &UnavailableKeychain {},
         )
         .unwrap()
         .unwrap();
@@ -374,7 +374,7 @@ mod tests {
             salt: Vec::new(),
         };
         assert!(
-            derive_key(&cfg, None, None, &UnavailableKeychain)
+            derive_key(&cfg, None, None, &UnavailableKeychain {})
                 .unwrap()
                 .is_none()
         );
@@ -387,11 +387,11 @@ mod tests {
             salt: Vec::new(),
         };
         assert_eq!(
-            derive_key(&cfg, None, None, &UnavailableKeychain).unwrap_err(),
+            derive_key(&cfg, None, None, &UnavailableKeychain {}).unwrap_err(),
             DbEncryptionError::MissingSecret
         );
         assert!(
-            derive_key(&cfg, Some(b"secret"), None, &UnavailableKeychain)
+            derive_key(&cfg, Some(b"secret"), None, &UnavailableKeychain {})
                 .unwrap()
                 .is_some()
         );
@@ -404,7 +404,7 @@ mod tests {
             salt: Vec::new(),
         };
         assert_eq!(
-            derive_key(&cfg, None, None, &UnavailableKeychain).unwrap_err(),
+            derive_key(&cfg, None, None, &UnavailableKeychain {}).unwrap_err(),
             DbEncryptionError::KeychainUnavailable
         );
     }
@@ -522,9 +522,14 @@ pub fn migrate_plaintext_to_encrypted(db_path: &str) -> Result<(), DbEncryptionE
     }
 
     let identity_secret = ensure_identity_key(db_path);
-    let key = derive_key(&config, Some(&identity_secret), None, &UnavailableKeychain)
-        .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?
-        .ok_or(DbEncryptionError::MissingSecret)?;
+    let key = derive_key(
+        &config,
+        Some(&identity_secret),
+        None,
+        &UnavailableKeychain {},
+    )
+    .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?
+    .ok_or(DbEncryptionError::MissingSecret)?;
 
     let encrypted_path = format!("{db_path}.migrating");
     let _ = std::fs::remove_file(&encrypted_path);
