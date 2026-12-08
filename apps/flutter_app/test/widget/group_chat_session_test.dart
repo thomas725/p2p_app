@@ -1,0 +1,251 @@
+// Usage-simulation tests for a full group-chat session.
+//
+// Unlike the focused widget tests in messages_test.dart, these drive one
+// realistic sequence through the real GroupChatScreen: select a message,
+// build a reply draft through the transport, send it, receive a live group
+// message, and scroll back through the unread banner. The node is still the
+// FakeNodeApi, so no FFI or network is involved.
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
+import 'package:p2p_app_flutter/src/rust/reply.dart';
+import 'package:p2p_app_flutter/src/screens/group_chat.dart';
+import 'package:p2p_app_flutter/src/util/event_bus.dart';
+
+import '../helpers/fake_node_api.dart';
+
+MobileGroup _group() => MobileGroup(
+  groupId: 'group-1',
+  displayName: 'Test group',
+  memberCount: 2,
+  isPrivate: false,
+);
+
+MobileGroupMessage _message(
+  int id,
+  String content, {
+  bool sent = false,
+  String? msgId,
+  String? peerId,
+  String? sender,
+  ReplyRef? replyTo,
+}) => MobileGroupMessage(
+  id: id,
+  content: content,
+  msgId: msgId,
+  peerId: peerId,
+  sent: sent,
+  edited: false,
+  senderNickname: sender,
+  replyTo: replyTo,
+  createdAt: '2026-01-01 10:00:00',
+  reactions: const [],
+);
+
+/// Enter selection mode through the same mixin method the bubble's double-tap
+/// calls (driving the recognizer with synthetic pointer events is brittle in
+/// widget tests).
+void _selectMessage(WidgetTester tester, int index) {
+  final state = tester.state(find.byType(GroupChatScreen));
+  (state as dynamic).onBubbleDoubleTap(index);
+}
+
+void main() {
+  final previousNodeApi = nodeApi;
+  setUp(() => nodeApi = FakeNodeApi());
+  tearDown(() {
+    nodeApi = previousNodeApi;
+    setEventSink(null);
+  });
+
+  testWidgets('group session: reply to a message, send it, then receive live', (
+    tester,
+  ) async {
+    final history = [
+      _message(
+        1,
+        'hello from group',
+        msgId: 'wire-1',
+        peerId: 'group-peer',
+        sender: 'Alice',
+      ),
+    ];
+    final fake = FakeNodeApi()..loadGroupMessagesOverride = (_, _) => history;
+    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+        ReplyRef(
+          msgId: msgId ?? 'wire-1',
+          sender: sender ?? 'Alice',
+          preview: content,
+        );
+    fake.saveOutgoingGroupOverride = (groupId, content, replyTo) =>
+        _message(2, content, sent: true, replyTo: replyTo);
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('hello from group'), findsOneWidget);
+
+    // Select the incoming row and ask for a reply draft.
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+    expect(find.textContaining('↳ Alice: hello from group'), findsOneWidget);
+
+    // Type and send the reply: the draft is threaded onto the transport and
+    // the composer/chip reset afterwards.
+    await tester.enterText(find.byType(TextField), 'my answer');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(fake.groupSends, hasLength(1));
+    expect(fake.groupSends.single.content, 'my answer');
+    expect(fake.groupSends.single.replyTo?.msgId, 'wire-1');
+    expect(find.text('my answer'), findsOneWidget);
+    expect(find.byKey(const Key('reply-draft')), findsNothing);
+
+    // A live group message for this group reloads the DB snapshot.
+    history.add(
+      _message(
+        3,
+        'live incoming',
+        msgId: 'wire-3',
+        peerId: 'group-peer',
+        sender: 'Bob',
+      ),
+    );
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'group_message',
+        groupId: 'group-1',
+        content: 'live incoming',
+        encrypted: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('live incoming'), findsOneWidget);
+  });
+
+  testWidgets('group session: incoming while scrolled up shows the unread '
+      'banner and jumping clears it', (tester) async {
+    final history = [
+      for (var i = 0; i < 40; i++)
+        _message(
+          i + 1,
+          'history $i',
+          msgId: 'wire-$i',
+          peerId: 'group-peer',
+          sender: 'Alice',
+        ),
+    ];
+    final fake = FakeNodeApi()..loadGroupMessagesOverride = (_, _) => history;
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    // Scroll up, away from the tail.
+    await tester.drag(
+      find.byType(SingleChildScrollView).first,
+      const Offset(0, 600),
+    );
+    await tester.pumpAndSettle();
+
+    history.add(
+      _message(
+        41,
+        'while away',
+        msgId: 'wire-40',
+        peerId: 'group-peer',
+        sender: 'Bob',
+      ),
+    );
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'group_message',
+        groupId: 'group-1',
+        content: 'while away',
+        encrypted: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('1 new'), findsOneWidget);
+
+    await tester.tap(find.text('1 new'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 new'), findsNothing);
+    expect(find.text('while away'), findsOneWidget);
+  });
+
+  testWidgets('a reply draft still targets its row after a live reload', (
+    tester,
+  ) async {
+    final history = [
+      _message(
+        1,
+        'original',
+        msgId: 'wire-1',
+        peerId: 'group-peer',
+        sender: 'Alice',
+      ),
+    ];
+    final fake = FakeNodeApi()..loadGroupMessagesOverride = (_, _) => history;
+    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+        ReplyRef(
+          msgId: msgId ?? 'wire-1',
+          sender: sender ?? 'Alice',
+          preview: content,
+        );
+    fake.saveOutgoingGroupOverride = (groupId, content, replyTo) =>
+        _message(2, content, sent: true, replyTo: replyTo);
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+
+    // The snapshot gains an older row, shifting the replied-to index.
+    history.insert(
+      0,
+      _message(
+        0,
+        'older',
+        msgId: 'wire-0',
+        peerId: 'group-peer',
+        sender: 'Bob',
+      ),
+    );
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'group_message',
+        groupId: 'group-1',
+        content: 'older',
+        encrypted: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'still a reply');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(fake.groupSends.single.replyTo?.msgId, 'wire-1');
+  });
+}

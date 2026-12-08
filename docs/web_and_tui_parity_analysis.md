@@ -28,17 +28,19 @@ folder on disk, the browser manages it over HTTP. Concretely:
   `accept_submitted_manifest` path the native frontends use, so ACLs and
   revision checks stay in Rust.
 
-Implementation sketch (not yet done):
-- Add `GET/POST/DELETE/... /api/shares/{id}/files[/{path}]` endpoints in
-  `src/web/mod.rs` that operate on the share's managed folder, reusing
-  `shares::apply_manifest` / `files::store_path_for`.
-- Add a Flutter-web-only file manager widget (or reuse the existing share
-  detail screen with an injected HTTP-backed picker) that calls these endpoints.
-- Keep `bindShare`/`snapshotShare` rejection for *arbitrary server paths* (that
-  stays a path-escape guard), but allow the managed-folder operations.
-- Add dispatch tests in `tests/unit/unit_web_mod.rs` for each new endpoint.
+What shipped instead (P-A-web-01 + P-A-web-02, done):
+- The browser uploads bytes through the existing `POST /api/upload` and attaches
+  them with `addUploadedFileToShare`; no server-local path is needed.
+- Manifest editing reuses `publishShareSnapshot` with the loaded revision as
+  `base_revision`: upload, delete, download and per-entry rename all go through
+  Rust's ACL and stale-revision checks (`reviseShareManifestForDeletion` /
+  `reviseShareManifestForRename` build the revision, the browser only submits).
+- `bindShare`/`snapshotShare` still reject *arbitrary server paths* (a
+  path-escape guard), and native installs keep their folder picker.
+- Dispatch coverage lives in `tests/unit/unit_web_mod.rs` plus the Flutter
+  widget tests for the upload/rename/publish flows.
 
-Status: **open (P-A-web-01)** — feature gap, not "by design".
+Status: **done** (see the share records in `docs/backlog.md`).
 
 ## 2. TUI-only tabs vs Flutter
 
@@ -76,8 +78,7 @@ features. The one real gap is the web share file manager (section 1).
 
 ## Consequence for the sweep
 
-- Phase A matrix row "Shares: add files / web" should change from `W (by
-  design)` to `❌` (open, P-A-web-01) until the upload + managed-folder work
-  ships.
+- Phase A matrix row "Shares: add files / web" is ✅ (upload, delete,
+  download and rename via manifest revisions).
 - Everything else in the matrix stays ✅ or `W (by design)` with a documented
   reason.
