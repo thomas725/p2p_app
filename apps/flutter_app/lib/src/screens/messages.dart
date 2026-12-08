@@ -1069,7 +1069,11 @@ class MessageBubble extends StatelessWidget {
           peerId: message.peerId,
           isOwn: isOwn,
         ) ??
-        messageSenderLabel(message, isOwn: isOwn);
+        messageSenderLabelFromParts(
+          senderNickname: message.senderNickname,
+          peerId: message.peerId,
+          isOwn: isOwn,
+        );
     // Tapping the sender name opens the peer info page (unless selecting).
     final onOpenPeerInfo =
         (!isOwn && !selectionMode && this.onOpenPeerInfo != null)
