@@ -117,6 +117,8 @@ Waived (device adapters, not protocol work — iOS/macOS/Windows need platform a
   both un-gated. Do **not** gate either behind it; that happened once and was
   corrected.
 
+## Records (shipped; details in archive/)
+
 ### File shares / folder sync UI — **shipped**
 
 Shipped across Rust core, FRB/web, TUI and Flutter/web: private/public shares with verified-user ACLs, versioned manifests, snapshots/bound-folder apply, discovery/offer/manifest/publish flows, deletion publishing, native folder bind/snapshot/add-file, symlink-override add, and two-node blob-pull coverage. Web remains a display client (no server-local paths). Per-feature records live in [archive/](archive/) (`2026-11-24_*` through `2026-12-04_*` share entries); no open share UI work remains.
