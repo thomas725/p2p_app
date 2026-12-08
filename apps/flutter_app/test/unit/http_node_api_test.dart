@@ -1168,5 +1168,43 @@ void main() {
         hasLength(1),
       );
     });
+
+    test('nameOriginSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'nameOrigin') {
+          fake.respond(
+            request,
+            ok: {
+              'label': 'Local nickname',
+              'detail': 'You set this nickname for the peer.',
+            },
+          );
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(
+        api.nameOriginSync(localNickname: 'L', receivedNickname: 'R'),
+        isNull,
+      );
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      final warmed = api.nameOriginSync(
+        localNickname: 'L',
+        receivedNickname: 'R',
+      );
+      expect(warmed, isNotNull);
+      expect(warmed!.label, 'Local nickname');
+      expect(warmed.detail, 'You set this nickname for the peer.');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'nameOrigin'),
+        hasLength(1),
+      );
+    });
   });
 }
