@@ -11,6 +11,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/screens/dm_chat.dart';
+import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
 
 import '../helpers/fake_node_api.dart';
@@ -381,5 +382,36 @@ void main() {
     expect(find.widgetWithText(TextField, 'unsent reply'), findsOneWidget);
     expect(find.byKey(const Key('reply-draft')), findsOneWidget);
     expect(find.text('unsent reply'), findsOneWidget);
+  });
+
+  testWidgets('dm attachment send failure shows snackbar', (tester) async {
+    final previousPick = pickFileOverride;
+    pickFileOverride = () async =>
+        const PickedAttachment(path: '/tmp/fake.txt', name: 'fake.txt');
+    addTearDown(() => pickFileOverride = previousPick);
+
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => [
+      _message(1, 'hello', msgId: 'dm-1', peerId: 'peer-1', sender: 'Alice'),
+    ];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.saveOutgoingDmOverride = (_, _, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to send DM attachment: Exception: boom'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('fake.txt'), findsNothing);
   });
 }
