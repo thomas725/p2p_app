@@ -285,4 +285,52 @@ void main() {
     // No sent bubble was added (only the text field shows "unsent").
     expect(find.text('unsent'), findsOneWidget);
   });
+
+  testWidgets('group send failure keeps reply draft and composer text', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi()
+      ..loadGroupMessagesOverride = (_, _) => [
+        _message(
+          1,
+          'hello from group',
+          msgId: 'wire-1',
+          peerId: 'group-peer',
+          sender: 'Alice',
+        ),
+      ];
+    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+        ReplyRef(
+          msgId: msgId ?? 'wire-1',
+          sender: sender ?? 'Alice',
+          preview: content,
+        );
+    fake.saveOutgoingGroupOverride = (_, _, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'unsent reply');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to send group message: Exception: boom'),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(TextField, 'unsent reply'), findsOneWidget);
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+    expect(find.text('unsent reply'), findsOneWidget);
+  });
 }
