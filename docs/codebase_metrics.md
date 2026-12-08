@@ -194,7 +194,7 @@
 | unit   | unit_db.rs                         |   312 | 10040 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
-| unit   | unit_e2e.rs                        |   339 | 12712 |     3 | Test file                             |
+| unit   | unit_e2e.rs                        |   353 | 13250 |     3 | Test file                             |
 | unit   | unit_file_transfer.rs              |   276 |  9628 |     4 | Test file                             |
 | unit   | unit_files.rs                      |   603 | 22666 |     4 | files module tests                    |
 | unit   | unit_friend_request.rs             |   571 | 20603 |     4 | Test file                             |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   516 | 16643 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1467 | 51233 |     9 | Test file                             |
 
-**Total:** 78 test files, 45,132 lines, 1,543,403 characters
+**Total:** 78 test files, 45,146 lines, 1,543,941 characters
 
 ## Dart Source Files
 

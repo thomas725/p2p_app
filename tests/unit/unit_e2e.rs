@@ -337,3 +337,17 @@ fn seal_dm_payload_falls_back_to_plaintext_without_an_ed25519_peer_id() {
     assert_eq!(msg.nickname.as_deref(), Some("alice"));
     assert!(msg.attachment.is_none() && msg.encrypted.is_none());
 }
+
+#[test]
+fn mark_encrypted_prefixes_only_when_sealed() {
+    use crate::e2e::TUI_ENCRYPTED_MARKER;
+    use crate::e2e::mark_encrypted;
+    assert_eq!(mark_encrypted("hello".to_string(), false), "hello");
+    assert_eq!(
+        mark_encrypted("hello".to_string(), true),
+        format!("{TUI_ENCRYPTED_MARKER}hello")
+    );
+    // idempotent on already-marked input is not required; just check no panic
+    let twice = mark_encrypted(mark_encrypted("hi".to_string(), true), true);
+    assert!(twice.starts_with(TUI_ENCRYPTED_MARKER));
+}
