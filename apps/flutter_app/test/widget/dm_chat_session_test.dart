@@ -313,4 +313,33 @@ void main() {
       expect(fake.dmSends.single.replyTo?.msgId, 'dm-1');
     },
   );
+
+  testWidgets('dm send failure shows snackbar and keeps composer text', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => [
+      _message(1, 'hello', msgId: 'dm-1', peerId: 'peer-1', sender: 'Alice'),
+    ];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.saveOutgoingDmOverride = (_, _, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'unsent');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Failed to send DM: Exception: boom'), findsOneWidget);
+    // Composer text is preserved for retry.
+    expect(find.widgetWithText(TextField, 'unsent'), findsOneWidget);
+    // No sent bubble was added (only the text field shows "unsent").
+    expect(find.text('unsent'), findsOneWidget);
+  });
 }
