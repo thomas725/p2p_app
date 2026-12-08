@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    51,021 |
-| Total Rust Chars      | 1,950,586 |
+| Total Rust Lines      |    51,043 |
+| Total Rust Chars      | 1,951,483 |
 | Avg Lines/Rust File   |       447 |
-| Avg Chars/Rust File   |    17,110 |
+| Avg Chars/Rust File   |    17,118 |
 | Total Dart Files      |        67 |
-| Total Dart Lines      |    31,445 |
-| Total Dart Chars      | 1,006,451 |
+| Total Dart Lines      |    31,452 |
+| Total Dart Chars      | 1,006,691 |
 | Avg Lines/Dart File   |       469 |
-| Avg Chars/Dart File   |    15,021 |
+| Avg Chars/Dart File   |    15,025 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 186 files, 83,532 lines, 2,996,793 characters
+**Grand Total:** 186 files, 83,561 lines, 2,997,930 characters
 
 ## Rust Source Files
 
@@ -64,7 +64,7 @@
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 14515 |   376 |        - |       - | Source file                                        |
 | src                     | shares.rs              |     6 | 49839 |  1317 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src                     | shares_json.rs         |     4 |  7295 |   223 |        - |       - | Source file                                        |
+| src                     | shares_json.rs         |     4 |  8192 |   245 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 | 59332 |  1593 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
@@ -141,7 +141,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15450 |   588 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 51,021 lines, 1,950,586 characters
+**Total:** 114 files, 51,043 lines, 1,951,483 characters
 
 ## Rust Test Files
 
@@ -224,9 +224,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1468 | 51269 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1507 | 52480 |     9 | Test file                             |
 
-**Total:** 78 test files, 45,335 lines, 1,550,744 characters
+**Total:** 78 test files, 45,374 lines, 1,551,955 characters
 
 ## Dart Source Files
 
@@ -262,7 +262,7 @@
 | lib          | dm_chat.dart                     |     7 | 30179 |   848 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 15709 |   453 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |     9 |  7448 |   247 |        - |       - | Group list screen                |
-| lib          | home.dart                        |    10 | 68370 |  1903 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                        |    10 | 68610 |  1910 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    10 | 13598 |   422 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
@@ -300,7 +300,7 @@
 | lib          | ui_utils.dart                    |     3 |  2430 |    62 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 31,445 lines, 1,006,451 characters
+**Total:** 67 files, 31,452 lines, 1,006,691 characters
 
 ## Dart Test Files
 
@@ -324,6 +324,7 @@
 | widget  | call_screen_test.dart            |   737 | 22466 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart           |   938 | 30854 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart         |    71 |  1965 |     3 | Device-binding prompt tests           |
+| widget  | dm_chat_session_test.dart        |   159 |  4331 |     5 | Dart test file                        |
 | widget  | friend_request_test.dart         |   288 |  9088 |     6 | Dart test file                        |
 | widget  | group_chat_session_test.dart     |   251 |  7472 |     5 | Dart test file                        |
 | widget  | group_list_test.dart             |   233 |  7295 |     5 | Group list widget tests               |
@@ -349,7 +350,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 42 test files, 15,987 lines, 498,517 characters
+**Total:** 43 test files, 16,146 lines, 502,848 characters
 
 ## Kotlin Source Files
 

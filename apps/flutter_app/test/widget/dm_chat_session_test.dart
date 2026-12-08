@@ -1,0 +1,159 @@
+// Usage-simulation test for a full DM-chat session.
+//
+// Drives one realistic sequence through the real DmChatScreen: load history,
+// reply through the transport, send, then receive a live DM. The node is
+// FakeNodeApi, so no FFI or network is involved.
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
+import 'package:p2p_app_flutter/src/rust/reply.dart';
+import 'package:p2p_app_flutter/src/screens/dm_chat.dart';
+import 'package:p2p_app_flutter/src/util/event_bus.dart';
+
+import '../helpers/fake_node_api.dart';
+
+MobilePeerRecord _peer() => MobilePeerRecord(
+  peerId: 'peer-1',
+  displayName: 'Alice',
+  nickname: 'Alice',
+  localNickname: null,
+  firstSeen: '2026-01-01 00:00:00',
+  lastSeen: '2026-01-01 00:00:00',
+);
+
+ChatMessage _message(
+  int id,
+  String content, {
+  bool sent = false,
+  String? msgId,
+  String? peerId,
+  String? sender,
+  ReplyRef? replyTo,
+  bool isBroadcast = false,
+}) => ChatMessage(
+  id: id,
+  content: content,
+  msgId: msgId,
+  peerId: peerId ?? 'peer-1',
+  senderNickname: sender,
+  origin: ChatMessageOrigin(isBroadcast: isBroadcast, sent: sent),
+  edited: false,
+  replyTo: replyTo,
+  createdAt: '2026-01-01 10:00:00',
+  attachment: null,
+  reactions: const [],
+  confirmed: false,
+  encrypted: false,
+  latency: null,
+);
+
+void _selectMessage(WidgetTester tester, int index) {
+  final state = tester.state(find.byType(DmChatScreen));
+  (state as dynamic).onBubbleDoubleTap(index);
+}
+
+void main() {
+  final previousNodeApi = nodeApi;
+  setUp(() => nodeApi = FakeNodeApi());
+  tearDown(() {
+    nodeApi = previousNodeApi;
+    setEventSink(null);
+  });
+
+  testWidgets('dm session: reply to a message, send it, then receive live', (
+    tester,
+  ) async {
+    final history = [
+      _message(
+        1,
+        'hello from peer',
+        msgId: 'dm-1',
+        peerId: 'peer-1',
+        sender: 'Alice',
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => history;
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.saveIncomingMessageOverride =
+        (
+          content,
+          peerId,
+          isDirect,
+          nickname,
+          latency,
+          msgId,
+          replyTo,
+          encrypted,
+          attachment,
+        ) => _message(
+          99,
+          content,
+          peerId: peerId,
+          msgId: msgId,
+          sender: nickname,
+          replyTo: replyTo,
+        );
+    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+        ReplyRef(
+          msgId: msgId ?? 'dm-1',
+          sender: sender ?? 'Alice',
+          preview: content,
+        );
+    fake.saveOutgoingDmOverride = (peerId, content, replyTo) => _message(
+      2,
+      content,
+      sent: true,
+      msgId: 'dm-2',
+      peerId: peerId,
+      replyTo: replyTo,
+    );
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('hello from peer'), findsOneWidget);
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'my reply');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+    expect(fake.dmSends, hasLength(1));
+    expect(fake.dmSends.single.content, 'my reply');
+    expect(fake.dmSends.single.replyTo?.msgId, 'dm-1');
+    expect(find.text('my reply'), findsOneWidget);
+    expect(find.byKey(const Key('reply-draft')), findsNothing);
+
+    history.add(
+      _message(
+        3,
+        'live incoming',
+        msgId: 'dm-3',
+        peerId: 'peer-1',
+        sender: 'Alice',
+      ),
+    );
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'dm',
+        peerId: 'peer-1',
+        content: 'live incoming',
+        encrypted: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('live incoming'), findsOneWidget);
+  });
+}
