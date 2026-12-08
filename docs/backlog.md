@@ -476,7 +476,7 @@ Full record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifica
 
 ---
 
-### Database-level at-rest encryption — **steps 1-6 shipped (key mgmt + SQLCipher + migration + TUI UI + Flutter web UI + passphrase + OS keychain); default build blocked**
+### Database-level at-rest encryption — **steps 1-6 shipped (key mgmt + SQLCipher + migration + TUI UI + Flutter web UI + passphrase + OS keychain); opt-in**
 
 Message bodies, peer data and group state currently live in plaintext SQLite.
 At-rest protection should be provided at the **database level** (encrypted
@@ -499,8 +499,9 @@ per-message E2E lane (US-042) is not it.
   wiring, migration (2 tests), TUI settings toggle (`E` key) + display, Flutter
   web mode selector, passphrase startup wiring (CLI flag + env), OS keychain
   wiring (keyring crate). Config persists to `<db>.enc` sidecar; identity key
-  in `<db>.key`. The feature stays opt-in. **Blocked**: enabling in default
-  builds (bundled sqlcipher fills disk).
+  in `<db>.key`. The feature stays opt-in. Enabling it by default remains a
+  product/packaging decision (bundled SQLCipher increases build time and
+  artifact size).
 
 Analysis of options (for later decision):
 
