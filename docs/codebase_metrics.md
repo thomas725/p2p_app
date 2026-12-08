@@ -9,18 +9,18 @@
 | Total Rust Chars      | 1,951,607 |
 | Avg Lines/Rust File   |       447 |
 | Avg Chars/Rust File   |    17,119 |
-| Total Dart Files      |        67 |
-| Total Dart Lines      |    31,457 |
-| Total Dart Chars      | 1,006,880 |
-| Avg Lines/Dart File   |       469 |
-| Avg Chars/Dart File   |    15,028 |
+| Total Dart Files      |        68 |
+| Total Dart Lines      |    31,697 |
+| Total Dart Chars      | 1,013,850 |
+| Avg Lines/Dart File   |       466 |
+| Avg Chars/Dart File   |    14,909 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 186 files, 83,569 lines, 2,998,243 characters
+**Grand Total:** 187 files, 83,809 lines, 3,005,213 characters
 
 ## Rust Source Files
 
@@ -279,8 +279,9 @@
 | lib          | blocklist.dart                   |     2 |   755 |    19 |        - |       - | Dart source file                 |
 | lib          | call_audio.dart                  |     4 |  4139 |   104 |        - |       - | Dart source file                 |
 | lib          | call_audio_device.dart           |     2 |   436 |    11 |        - |       - | Dart source file                 |
-| lib          | call_audio_platform.dart         |     2 |   850 |    26 |        - |       - | Dart source file                 |
+| lib          | call_audio_platform.dart         |     1 |  1006 |    31 |        - |       - | Dart source file                 |
 | lib          | call_audio_platform_android.dart |     4 |  3895 |   102 |        - |       - | Dart source file                 |
+| lib          | call_audio_platform_linux.dart   |     4 |  5541 |   189 |        - |       - | Dart source file                 |
 | lib          | call_audio_platform_web.dart     |     5 |  7096 |   192 |        - |       - | Dart source file                 |
 | lib          | event_bus.dart                   |     2 |  1813 |    45 |        - |       - | Node event fan-out               |
 | lib          | location.dart                    |     3 |  4274 |   117 |        - |       - | Dart source file                 |
@@ -289,18 +290,18 @@
 | lib          | location_device_web.dart         |     6 |  6872 |   208 |        - |       - | Dart source file                 |
 | lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
 | lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
-| lib          | notifications.dart               |     3 |  5765 |   158 |        - |       - | Dart source file                 |
-| lib          | notifications_platform.dart      |     0 |   931 |    18 |        - |       - | Dart source file                 |
+| lib          | notifications.dart               |     3 |  5958 |   163 |        - |       - | Dart source file                 |
+| lib          | notifications_platform.dart      |     3 |  1897 |    56 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
 | lib          | reply.dart                       |     3 |  2910 |    63 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart               |     1 |  1171 |    29 |        - |       - | Dart source file                 |
 | lib          | share_peers.dart                 |     3 |  1893 |    47 |        - |       - | Dart source file                 |
 | lib          | text_prompt_dialog.dart          |     7 |  3365 |   120 |        - |       - | Dart source file                 |
 | lib          | theme.dart                       |     2 |  1833 |    54 |        - |       - | Dart source file                 |
-| lib          | ui_utils.dart                    |     3 |  2430 |    62 |        - |       - | Shared formatting & env helpers  |
+| lib          | ui_utils.dart                    |     3 |  2544 |    65 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 67 files, 31,457 lines, 1,006,880 characters
+**Total:** 68 files, 31,697 lines, 1,013,850 characters
 
 ## Dart Test Files
 
@@ -311,6 +312,7 @@
 | unit    | attachments_test.dart            |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart              |    47 |  1429 |     4 | Dart test file                        |
 | unit    | call_audio_android_test.dart     |   187 |  5583 |     6 | Dart test file                        |
+| unit    | call_audio_linux_test.dart       |   108 |  3597 |     5 | Dart test file                        |
 | unit    | call_audio_test.dart             |    96 |  3495 |     5 | Dart test file                        |
 | unit    | http_node_api_test.dart          |  1085 | 35571 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart       |   488 | 14981 |     6 | Dart test file                        |
@@ -351,7 +353,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 44 test files, 16,332 lines, 508,047 characters
+**Total:** 45 test files, 16,440 lines, 511,644 characters
 
 ## Kotlin Source Files
 
