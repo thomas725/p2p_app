@@ -81,6 +81,9 @@ class HttpNodeApi implements NodeApi {
   final Map<String, ui.NameOrigin> _nameOriginCache = {};
   final Map<String, String> _senderLabelCache = {};
   final Map<String, String> _quotedHeaderCache = {};
+  final Set<String> _nameOriginInFlight = {};
+  final Set<String> _senderLabelInFlight = {};
+  final Set<String> _quotedHeaderInFlight = {};
 
   @override
   bool get isRemoteTransport => true;
@@ -1498,7 +1501,26 @@ class HttpNodeApi implements NodeApi {
   ui.NameOrigin? nameOriginSync({
     String? localNickname,
     String? receivedNickname,
-  }) => _nameOriginCache[_nameOriginCacheKey(localNickname, receivedNickname)];
+  }) {
+    final key = _nameOriginCacheKey(localNickname, receivedNickname);
+    final cached = _nameOriginCache[key];
+    if (cached != null) return cached;
+    if (_nameOriginInFlight.add(key)) {
+      unawaited(() async {
+        try {
+          await nameOrigin(
+            localNickname: localNickname,
+            receivedNickname: receivedNickname,
+          );
+        } catch (_) {
+          // Cold miss: Dart fallback stays active until next render.
+        } finally {
+          _nameOriginInFlight.remove(key);
+        }
+      }());
+    }
+    return null;
+  }
 
   @override
   Future<ui.NameOrigin> nameOrigin({
@@ -1531,7 +1553,27 @@ class HttpNodeApi implements NodeApi {
     String? senderNickname,
     String? peerId,
     required bool isOwn,
-  }) => _senderLabelCache[_senderLabelCacheKey(senderNickname, peerId, isOwn)];
+  }) {
+    final key = _senderLabelCacheKey(senderNickname, peerId, isOwn);
+    final cached = _senderLabelCache[key];
+    if (cached != null) return cached;
+    if (_senderLabelInFlight.add(key)) {
+      unawaited(() async {
+        try {
+          await messageSenderLabel(
+            senderNickname: senderNickname,
+            peerId: peerId,
+            isOwn: isOwn,
+          );
+        } catch (_) {
+          // Cold miss: Dart fallback stays active until next render.
+        } finally {
+          _senderLabelInFlight.remove(key);
+        }
+      }());
+    }
+    return null;
+  }
 
   @override
   Future<String> messageSenderLabel({
@@ -1555,8 +1597,23 @@ class HttpNodeApi implements NodeApi {
       '${reply.msgId}\u0000${reply.sender}\u0000${reply.preview}';
 
   @override
-  String? quotedHeaderSync({required ReplyRef reply}) =>
-      _quotedHeaderCache[_quotedHeaderCacheKey(reply)];
+  String? quotedHeaderSync({required ReplyRef reply}) {
+    final key = _quotedHeaderCacheKey(reply);
+    final cached = _quotedHeaderCache[key];
+    if (cached != null) return cached;
+    if (_quotedHeaderInFlight.add(key)) {
+      unawaited(() async {
+        try {
+          await quotedHeader(reply: reply);
+        } catch (_) {
+          // Cold miss: Dart fallback stays active until next render.
+        } finally {
+          _quotedHeaderInFlight.remove(key);
+        }
+      }());
+    }
+    return null;
+  }
 
   @override
   Future<String> quotedHeader({required ReplyRef reply}) async {
