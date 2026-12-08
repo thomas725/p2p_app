@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    51,043 |
-| Total Rust Chars      | 1,951,483 |
+| Total Rust Lines      |    51,046 |
+| Total Rust Chars      | 1,951,607 |
 | Avg Lines/Rust File   |       447 |
-| Avg Chars/Rust File   |    17,118 |
+| Avg Chars/Rust File   |    17,119 |
 | Total Dart Files      |        67 |
 | Total Dart Lines      |    31,457 |
 | Total Dart Chars      | 1,006,880 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 186 files, 83,566 lines, 2,998,119 characters
+**Grand Total:** 186 files, 83,569 lines, 2,998,243 characters
 
 ## Rust Source Files
 
@@ -64,7 +64,7 @@
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 14515 |   376 |        - |       - | Source file                                        |
 | src                     | shares.rs              |     6 | 49839 |  1317 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src                     | shares_json.rs         |     4 |  8192 |   245 |        - |       - | Source file                                        |
+| src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 | 59332 |  1593 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
@@ -141,7 +141,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15450 |   588 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 51,043 lines, 1,951,483 characters
+**Total:** 114 files, 51,046 lines, 1,951,607 characters
 
 ## Rust Test Files
 
