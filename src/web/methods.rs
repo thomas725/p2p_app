@@ -923,4 +923,39 @@ mod tests {
             Ok(json!(false))
         );
     }
+
+    #[test]
+    fn location_dispatch_arms_accept_valid_params() {
+        // Pure location helpers must not report "unknown method"/"not routed".
+        let cases = [
+            (
+                "locationMessageUrl",
+                json!({"content": "[Location] 1.0,2.0 (±5 m) @1000 https://x (once)"}),
+            ),
+            (
+                "locationSendDue",
+                json!({"lastSentAt": 1.0, "now": 2.0, "intervalSecs": 5}),
+            ),
+            (
+                "locationQueryDue",
+                json!({"lastQueryAt": 1.0, "now": 2.0, "intervalSecs": 5}),
+            ),
+            (
+                "locationSessionActive",
+                json!({"startedAt": 1.0, "mode": "once", "durationSecs": null, "now": 2.0}),
+            ),
+            ("locationTrackUrl", json!({"points": []})),
+            ("locationTrackPointRows", json!({"points": []})),
+        ];
+        for (method, params) in cases {
+            let result = dispatch(method, params);
+            // Must be routed (not "unknown method" / "not routed").
+            if let Err(err) = &result {
+                assert!(
+                    !err.starts_with("unknown method") && !err.contains("not routed"),
+                    "{method} not routed: {err}"
+                );
+            }
+        }
+    }
 }

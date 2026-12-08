@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       114 |
-| Total Rust Lines      |    50,389 |
-| Total Rust Chars      | 1,926,532 |
+| Total Rust Lines      |    50,424 |
+| Total Rust Chars      | 1,927,840 |
 | Avg Lines/Rust File   |       442 |
-| Avg Chars/Rust File   |    16,899 |
+| Avg Chars/Rust File   |    16,910 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    30,897 |
 | Total Dart Chars      |   989,771 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 82,352 lines, 2,956,059 characters
+**Grand Total:** 187 files, 82,387 lines, 2,957,367 characters
 
 ## Rust Source Files
 
@@ -137,11 +137,11 @@
 | src/tui_render          | settings.rs            |     5 | 21496 |   614 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8589 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3137 |    85 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 34754 |   926 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 36062 |   961 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15009 |   572 |        - |       - | Source file                                        |
 
-**Total:** 114 files, 50,389 lines, 1,926,532 characters
+**Total:** 114 files, 50,424 lines, 1,927,840 characters
 
 ## Rust Test Files
 
