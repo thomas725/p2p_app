@@ -248,4 +248,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(fake.groupSends.single.replyTo?.msgId, 'wire-1');
   });
+
+  testWidgets('group send failure shows snackbar and keeps composer text', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi()
+      ..loadGroupMessagesOverride = (_, _) => [
+        _message(
+          1,
+          'hello',
+          msgId: 'wire-1',
+          peerId: 'group-peer',
+          sender: 'Alice',
+        ),
+      ];
+    fake.saveOutgoingGroupOverride = (_, _, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'unsent');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to send group message: Exception: boom'),
+      findsOneWidget,
+    );
+    // Composer text is preserved for retry.
+    expect(find.widgetWithText(TextField, 'unsent'), findsOneWidget);
+    // No sent bubble was added (only the text field shows "unsent").
+    expect(find.text('unsent'), findsOneWidget);
+  });
 }
