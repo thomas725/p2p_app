@@ -63,6 +63,16 @@ void main() {
       );
       expect(await api.quotedHeader(reply: reply), quotedHeader(reply));
     });
+
+    test('NodeApi quotedHeaderSync mirrors canonical formatting', () {
+      final api = FakeNodeApi();
+      const reply = ReplyRef(
+        msgId: 'm1',
+        sender: ' Alice  ',
+        preview: '  hello\nworld  ',
+      );
+      expect(api.quotedHeaderSync(reply: reply), quotedHeader(reply));
+    });
   });
 
   group('messageSenderLabel', () {
@@ -201,6 +211,50 @@ void main() {
       );
       expect(
         await api.messageSenderLabel(
+          senderNickname: null,
+          peerId: null,
+          isOwn: false,
+        ),
+        'Unknown',
+      );
+    });
+
+    test('NodeApi messageSenderLabelSync matches canonical rule', () {
+      final api = FakeNodeApi();
+      expect(
+        api.messageSenderLabelSync(
+          senderNickname: 'Alice',
+          peerId: '1234567890abcdef',
+          isOwn: false,
+        ),
+        'Alice',
+      );
+      expect(
+        api.messageSenderLabelSync(
+          senderNickname: null,
+          peerId: '1234567890abcdef',
+          isOwn: false,
+        ),
+        '90abcdef',
+      );
+      expect(
+        api.messageSenderLabelSync(
+          senderNickname: null,
+          peerId: '1234567890abcdef',
+          isOwn: true,
+        ),
+        'Me',
+      );
+      expect(
+        api.messageSenderLabelSync(
+          senderNickname: null,
+          peerId: null,
+          isOwn: true,
+        ),
+        'Me',
+      );
+      expect(
+        api.messageSenderLabelSync(
           senderNickname: null,
           peerId: null,
           isOwn: false,
