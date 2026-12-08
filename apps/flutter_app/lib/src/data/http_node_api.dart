@@ -85,6 +85,23 @@ class HttpNodeApi implements NodeApi {
   final Set<String> _senderLabelInFlight = {};
   final Set<String> _quotedHeaderInFlight = {};
 
+  void _warmSyncCache<T>(
+    String key,
+    Set<String> inFlight,
+    Future<T> Function() load,
+  ) {
+    if (!inFlight.add(key)) return;
+    unawaited(() async {
+      try {
+        await load();
+      } catch (_) {
+        // Cold miss: Dart fallback stays active until next render.
+      } finally {
+        inFlight.remove(key);
+      }
+    }());
+  }
+
   @override
   bool get isRemoteTransport => true;
 
@@ -1505,20 +1522,14 @@ class HttpNodeApi implements NodeApi {
     final key = _nameOriginCacheKey(localNickname, receivedNickname);
     final cached = _nameOriginCache[key];
     if (cached != null) return cached;
-    if (_nameOriginInFlight.add(key)) {
-      unawaited(() async {
-        try {
-          await nameOrigin(
-            localNickname: localNickname,
-            receivedNickname: receivedNickname,
-          );
-        } catch (_) {
-          // Cold miss: Dart fallback stays active until next render.
-        } finally {
-          _nameOriginInFlight.remove(key);
-        }
-      }());
-    }
+    _warmSyncCache(
+      key,
+      _nameOriginInFlight,
+      () => nameOrigin(
+        localNickname: localNickname,
+        receivedNickname: receivedNickname,
+      ),
+    );
     return null;
   }
 
@@ -1557,21 +1568,15 @@ class HttpNodeApi implements NodeApi {
     final key = _senderLabelCacheKey(senderNickname, peerId, isOwn);
     final cached = _senderLabelCache[key];
     if (cached != null) return cached;
-    if (_senderLabelInFlight.add(key)) {
-      unawaited(() async {
-        try {
-          await messageSenderLabel(
-            senderNickname: senderNickname,
-            peerId: peerId,
-            isOwn: isOwn,
-          );
-        } catch (_) {
-          // Cold miss: Dart fallback stays active until next render.
-        } finally {
-          _senderLabelInFlight.remove(key);
-        }
-      }());
-    }
+    _warmSyncCache(
+      key,
+      _senderLabelInFlight,
+      () => messageSenderLabel(
+        senderNickname: senderNickname,
+        peerId: peerId,
+        isOwn: isOwn,
+      ),
+    );
     return null;
   }
 
@@ -1601,17 +1606,11 @@ class HttpNodeApi implements NodeApi {
     final key = _quotedHeaderCacheKey(reply);
     final cached = _quotedHeaderCache[key];
     if (cached != null) return cached;
-    if (_quotedHeaderInFlight.add(key)) {
-      unawaited(() async {
-        try {
-          await quotedHeader(reply: reply);
-        } catch (_) {
-          // Cold miss: Dart fallback stays active until next render.
-        } finally {
-          _quotedHeaderInFlight.remove(key);
-        }
-      }());
-    }
+    _warmSyncCache(
+      key,
+      _quotedHeaderInFlight,
+      () => quotedHeader(reply: reply),
+    );
     return null;
   }
 
