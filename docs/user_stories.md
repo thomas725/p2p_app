@@ -11,6 +11,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   broadcast history, sender labels, replies, edits, reactions, delivery ticks,
   and attachments. (Flutter broadcast/chat widget tests incl. session simulation;
   TUI transcript/render tests)
+- **Copy transcript:** As a user, copied chat selections include sender, quoted
+  reply (when present), message body, edited marker, and timestamp.
+  (Flutter copy-selection tests; TUI transcript rendering)
 - **Direct messages (DM):** As a user, I can open a DM with a contact/device,
   send/receive direct messages, see history, reply/quote, edit/delete my own
   local copies, react, and see delivery/typing state. (`messages_test.dart`,
