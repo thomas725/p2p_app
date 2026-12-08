@@ -359,7 +359,7 @@ fn test_send_dm_updates_state_and_sends_command() {
 }
 
 #[test]
-fn test_group_and_broadcast_send_save_failures_are_visible() {
+fn test_outgoing_send_save_failures_are_visible_for_broadcast_group_and_dm() {
     let _guard = p2p_app::db::shared_db_test_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -371,12 +371,21 @@ fn test_group_and_broadcast_send_save_failures_are_visible() {
             p2p_app::tui_tabs::TabContent::GroupChat("group-1".to_string()),
             "group",
         ),
+        (
+            2,
+            p2p_app::tui_tabs::TabContent::Direct("peer-dm".to_string()),
+            "dm",
+        ),
     ] {
         let dir = TempDir::new().unwrap();
         let db_path = dir.path().join(format!("send-failure-{index}.db"));
         p2p_app::db::set_db_url(db_path.to_str().unwrap());
         p2p_app::db::init_database().unwrap();
         let mut state = test_app_state();
+        if let p2p_app::tui_tabs::TabContent::Direct(peer_id) = &tab {
+            state.dynamic_tabs.add_dm_tab(peer_id.clone());
+            state.dm_scroll_state.insert(peer_id.clone(), (0, false));
+        }
         let moved_db_path = dir.path().join(format!("send-failure-{index}.saved"));
         std::fs::rename(&db_path, &moved_db_path).expect("move database out of the way");
         std::fs::create_dir(&db_path).expect("make the DB path unavailable");
@@ -407,6 +416,10 @@ fn test_group_and_broadcast_send_save_failures_are_visible() {
             | (
                 p2p_app::tui_tabs::TabContent::GroupChat(_),
                 p2p_app::SwarmCommand::PublishGroup { content, .. },
+            )
+            | (
+                p2p_app::tui_tabs::TabContent::Direct(_),
+                p2p_app::SwarmCommand::SendDm { content, .. },
             ) => assert_eq!(content, "hello"),
             (_, command) => panic!("unexpected send command: {command:?}"),
         }
