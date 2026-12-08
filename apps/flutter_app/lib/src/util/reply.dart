@@ -27,20 +27,6 @@ String messageSenderLabelFromParts({
   return shortIdTail(peerId);
 }
 
-/// Canonical sender label for a message row. Delegates to
-/// [messageSenderLabelFromParts] (single Dart fallback rule).
-///
-/// [isOwn] defaults to the wire rule (`peerId == null`) but can be supplied by
-/// widgets that track ownership separately (e.g. `MessageBubble`).
-String messageSenderLabel(ChatMessage message, {bool? isOwn}) {
-  final own = isOwn ?? message.peerId == null;
-  return messageSenderLabelFromParts(
-    senderNickname: message.senderNickname,
-    peerId: message.peerId,
-    isOwn: own,
-  );
-}
-
 /// Mirrors Rust `reply::preview_line`: collapses whitespace to one bounded line.
 String _previewLine(String value) {
   final flat = value

@@ -1,34 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 
 import '../helpers/fake_node_api.dart';
-
-ChatMessage _msg({
-  required String? peerId,
-  required bool sent,
-  String? senderNickname,
-}) {
-  return ChatMessage(
-    id: 1,
-    content: 'hi',
-    peerId: peerId,
-    origin: ChatMessageOrigin(isBroadcast: false, sent: sent),
-    targetPeer: null,
-    msgId: 'm1',
-    replyTo: null,
-    sentAt: null,
-    createdAt: 'now',
-    senderNickname: senderNickname,
-    attachment: null,
-    encrypted: false,
-    confirmed: false,
-    edited: false,
-    latency: null,
-    reactions: const [],
-  );
-}
 
 void main() {
   group('quotedHeader', () {
@@ -113,8 +87,10 @@ void main() {
 
     test('prefers sender nickname', () {
       expect(
-        messageSenderLabel(
-          _msg(peerId: 'peer-12345678', sent: false, senderNickname: 'Alice'),
+        messageSenderLabelFromParts(
+          senderNickname: 'Alice',
+          peerId: 'peer-12345678',
+          isOwn: false,
         ),
         'Alice',
       );
@@ -122,8 +98,10 @@ void main() {
 
     test('falls back to short peer id tail for unknown peer', () {
       expect(
-        messageSenderLabel(
-          _msg(peerId: '1234567890abcdef', sent: false, senderNickname: null),
+        messageSenderLabelFromParts(
+          senderNickname: null,
+          peerId: '1234567890abcdef',
+          isOwn: false,
         ),
         '90abcdef',
       );
@@ -131,8 +109,10 @@ void main() {
 
     test('falls back to Me for own message without nickname', () {
       expect(
-        messageSenderLabel(
-          _msg(peerId: null, sent: true, senderNickname: null),
+        messageSenderLabelFromParts(
+          senderNickname: null,
+          peerId: null,
+          isOwn: true,
         ),
         'Me',
       );
@@ -140,8 +120,10 @@ void main() {
 
     test('keeps explicit empty nickname (presence semantics)', () {
       expect(
-        messageSenderLabel(
-          _msg(peerId: '1234567890abcdef', sent: false, senderNickname: ''),
+        messageSenderLabelFromParts(
+          senderNickname: '',
+          peerId: '1234567890abcdef',
+          isOwn: false,
         ),
         '',
       );
@@ -149,60 +131,29 @@ void main() {
 
     test('matches the Rust-owned NodeApi rule for every case', () async {
       final api = FakeNodeApi();
-      final cases = <({ChatMessage message, bool? isOwn})>[
-        (
-          message: _msg(
-            peerId: '1234567890abcdef',
-            sent: false,
-            senderNickname: 'Alice',
-          ),
-          isOwn: null,
-        ),
-        (
-          message: _msg(
-            peerId: '1234567890abcdef',
-            sent: false,
-            senderNickname: null,
-          ),
-          isOwn: null,
-        ),
-        (
-          message: _msg(peerId: null, sent: true, senderNickname: null),
-          isOwn: null,
-        ),
+      final cases = <({String? senderNickname, String? peerId, bool isOwn})>[
+        (senderNickname: 'Alice', peerId: '1234567890abcdef', isOwn: false),
+        (senderNickname: null, peerId: '1234567890abcdef', isOwn: false),
+        (senderNickname: null, peerId: null, isOwn: true),
         // Own row with a peer id still prefers "Me" over the tail.
-        (
-          message: _msg(
-            peerId: '1234567890abcdef',
-            sent: true,
-            senderNickname: null,
-          ),
-          isOwn: true,
-        ),
-        (
-          message: _msg(peerId: null, sent: false, senderNickname: null),
-          isOwn: false,
-        ),
-        (
-          message: _msg(
-            peerId: '1234567890abcdef',
-            sent: false,
-            senderNickname: '',
-          ),
-          isOwn: null,
-        ),
+        (senderNickname: null, peerId: '1234567890abcdef', isOwn: true),
+        (senderNickname: null, peerId: null, isOwn: false),
+        (senderNickname: '', peerId: '1234567890abcdef', isOwn: false),
       ];
       for (final c in cases) {
-        final own = c.isOwn ?? c.message.peerId == null;
         expect(
-          messageSenderLabel(c.message, isOwn: c.isOwn),
+          messageSenderLabelFromParts(
+            senderNickname: c.senderNickname,
+            peerId: c.peerId,
+            isOwn: c.isOwn,
+          ),
           await api.messageSenderLabel(
-            senderNickname: c.message.senderNickname,
-            peerId: c.message.peerId,
-            isOwn: own,
+            senderNickname: c.senderNickname,
+            peerId: c.peerId,
+            isOwn: c.isOwn,
           ),
           reason:
-              'peerId=${c.message.peerId} nickname=${c.message.senderNickname} isOwn=${c.isOwn}',
+              'peerId=${c.peerId} nickname=${c.senderNickname} isOwn=${c.isOwn}',
         );
       }
     });
