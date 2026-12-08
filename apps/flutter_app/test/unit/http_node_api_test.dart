@@ -1082,4 +1082,44 @@ void main() {
       },
     );
   });
+
+  group('HttpNodeApi sync cache warmup', () {
+    test('messageSenderLabelSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'messageSenderLabel') {
+          fake.respond(request, ok: 'Alice');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(
+        api.messageSenderLabelSync(
+          senderNickname: 'Alice',
+          peerId: 'p1',
+          isOwn: false,
+        ),
+        isNull,
+      );
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(
+        api.messageSenderLabelSync(
+          senderNickname: 'Alice',
+          peerId: 'p1',
+          isOwn: false,
+        ),
+        'Alice',
+      );
+      // Deduped: only one warmup request was sent.
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'messageSenderLabel'),
+        hasLength(1),
+      );
+    });
+  });
 }
