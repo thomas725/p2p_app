@@ -25,6 +25,25 @@ Future<bool> chatScrollAtBottom(ScrollPosition pos) => nodeApi.isAtBottom(
   visible: 80,
 );
 
+String _senderLabel({
+  String? senderNickname,
+  String? peerId,
+  required bool isOwn,
+}) =>
+    nodeApi.messageSenderLabelSync(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+    ) ??
+    messageSenderLabelFromParts(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+    );
+
+String _quotedHeader(ReplyRef reply) =>
+    nodeApi.quotedHeaderSync(reply: reply) ?? quotedHeader(reply);
+
 /// Selection + at-bottom + unread state shared by the full-screen DM and group
 /// chat tabs. The broadcast tab (_HomeScreenState) owns equivalent state so it
 /// can survive IndexedStack tab switches and does not use this mixin.
@@ -291,17 +310,11 @@ Future<int> _copyMessages(
   for (var i = 0; i < sorted.length; i++) {
     final msg = messages[sorted[i]];
     final isOwn = msg.peerId == null;
-    final peerName =
-        nodeApi.messageSenderLabelSync(
-          senderNickname: msg.senderNickname,
-          peerId: msg.peerId,
-          isOwn: isOwn,
-        ) ??
-        messageSenderLabelFromParts(
-          senderNickname: msg.senderNickname,
-          peerId: msg.peerId,
-          isOwn: isOwn,
-        );
+    final peerName = _senderLabel(
+      senderNickname: msg.senderNickname,
+      peerId: msg.peerId,
+      isOwn: isOwn,
+    );
     final time =
         msg.sentAt ??
         nodeApi.formatTimeHhmmSync(dt: msg.createdAt) ??
@@ -309,9 +322,7 @@ Future<int> _copyMessages(
     buf.writeln(peerName);
     final reply = msg.replyTo;
     if (reply != null) {
-      buf.writeln(
-        nodeApi.quotedHeaderSync(reply: reply) ?? quotedHeader(reply),
-      );
+      buf.writeln(_quotedHeader(reply));
     }
     buf.writeln(msg.edited ? '${msg.content} (edited)' : msg.content);
     buf.writeln(time);
@@ -675,8 +686,7 @@ class MessageInputBar extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        nodeApi.quotedHeaderSync(reply: replyTo!) ??
-                            quotedHeader(replyTo!),
+                        _quotedHeader(replyTo!),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -1063,17 +1073,11 @@ class MessageBubble extends StatelessWidget {
     final bg = isOwn ? cs.primaryContainer : cs.surfaceContainerHighest;
     final fg = isOwn ? cs.onPrimaryContainer : cs.onSurface;
 
-    final senderName =
-        nodeApi.messageSenderLabelSync(
-          senderNickname: message.senderNickname,
-          peerId: message.peerId,
-          isOwn: isOwn,
-        ) ??
-        messageSenderLabelFromParts(
-          senderNickname: message.senderNickname,
-          peerId: message.peerId,
-          isOwn: isOwn,
-        );
+    final senderName = _senderLabel(
+      senderNickname: message.senderNickname,
+      peerId: message.peerId,
+      isOwn: isOwn,
+    );
     // Tapping the sender name opens the peer info page (unless selecting).
     final onOpenPeerInfo =
         (!isOwn && !selectionMode && this.onOpenPeerInfo != null)
@@ -1202,7 +1206,7 @@ class MessageBubble extends StatelessWidget {
       key: const Key('quote-header'),
       padding: const EdgeInsets.only(bottom: 4),
       child: Text(
-        nodeApi.quotedHeaderSync(reply: reply) ?? quotedHeader(reply),
+        _quotedHeader(reply),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: TextStyle(fontSize: 11, color: fg.withAlpha(150)),
