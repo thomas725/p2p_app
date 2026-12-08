@@ -21,3 +21,4 @@ apps/flutter_app/android/app/src/main/jniLibs/
 
 # Tooling
 .opencode/
+tarpaulin-report.json

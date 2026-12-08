@@ -13,6 +13,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 
 | Doc | What it records | Closed |
 |---|---|---|
+| [2026-04-27_dm_tab_improvements.md](2026-04-27_dm_tab_improvements.md) | Split DM tab: peer broadcasts above the direct thread, with independent scrolling | 2026-04-27 |
 | [2026-08-29_tui_peerinfo_tab_and_peer_table.md](2026-08-29_tui_peerinfo_tab_and_peer_table.md) | TUI PeerInfo tab + the sortable peer table | 2026-08-29 |
 | [2026-09-01_tui_polish_and_peer_perf.md](2026-09-01_tui_polish_and_peer_perf.md) | ConnectedTracker, paging, stateful `Table`, display-name memoization | 2026-09-01 |
 | [2026-09-02_mobile_frb_flutter_parity.md](2026-09-02_mobile_frb_flutter_parity.md) | Sortable peer table, single-round-trip stats, FRB 2.13.0 | 2026-09-02 |

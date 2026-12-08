@@ -1,3 +1,5 @@
+> **ARCHIVED** — historical record, not current behaviour.
+
 # DM Tab Split Layout & Interaction Improvements
 
 **Date:** 2026-04-27  
