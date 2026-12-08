@@ -297,7 +297,10 @@ Future<int> _copyMessages(
           isOwn: msg.peerId == null,
         ) ??
         messageSenderLabel(msg);
-    final time = msg.sentAt ?? await nodeApi.formatTimeHhmm(dt: msg.createdAt);
+    final time =
+        msg.sentAt ??
+        nodeApi.formatTimeHhmmSync(dt: msg.createdAt) ??
+        await nodeApi.formatTimeHhmm(dt: msg.createdAt);
     buf.writeln(peerName);
     final reply = msg.replyTo;
     if (reply != null) {
