@@ -338,7 +338,7 @@
 | widget  | home_share_folder_test.dart      |   228 |  8442 |     9 | Dart test file                        |
 | widget  | location_share_test.dart         |   188 |  5999 |     4 | Dart test file                        |
 | widget  | location_track_test.dart         |   169 |  5347 |     4 | Dart test file                        |
-| widget  | messages_test.dart               |  3135 | 94963 |    10 | Chat widget tests                     |
+| widget  | messages_test.dart               |  3213 | 97107 |    10 | Chat widget tests                     |
 | widget  | peer_info_test.dart              |   534 | 16075 |     9 | Peer Info widget tests                |
 | widget  | public_dht_test.dart             |   193 |  5472 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart     |   105 |  3379 |     3 | Dart test file                        |
@@ -353,7 +353,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 45 test files, 16,482 lines, 512,854 characters
+**Total:** 45 test files, 16,560 lines, 514,998 characters
 
 ## Kotlin Source Files
 

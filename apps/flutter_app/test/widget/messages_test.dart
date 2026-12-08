@@ -3132,4 +3132,82 @@ void main() {
     await tester.pump();
     expect(find.byIcon(Icons.done_all), findsOneWidget);
   });
+
+  testWidgets('Broadcast chat session: send, receive, receipt tick', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      );
+    fake.saveOutgoingBroadcastOverride = (content, replyTo) =>
+        chatMessage(id: 2, msgId: 'bc-new', content: content);
+    fake.saveIncomingMessageOverride =
+        (
+          content,
+          peerId,
+          isDirect,
+          nickname,
+          latency,
+          msgId,
+          replyTo,
+          encrypted,
+          attachment,
+        ) => chatMessage(
+          id: 3,
+          content: content,
+          peerId: peerId,
+          msgId: msgId,
+          senderNickname: nickname,
+          latency: latency,
+          encrypted: encrypted,
+        );
+    fake.loadBroadcastMessagesOverride = (_) => [
+      chatMessage(id: 1, msgId: 'old', content: 'old broadcast'),
+    ];
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('old broadcast'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'hello all');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('hello all'), findsOneWidget);
+    expect(fake.broadcastSends, hasLength(1));
+    expect(fake.broadcastSends.single.content, 'hello all');
+    expect(find.byIcon(Icons.done_all), findsNothing);
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'broadcast',
+        peerId: 'peer-remote',
+        content: 'hello from peer',
+        nickname: 'Alice',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('hello from peer'), findsOneWidget);
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'receipt',
+        peerId: 'peer-remote',
+        encrypted: false,
+        msgId: 'bc-new',
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byIcon(Icons.done_all), findsOneWidget);
+  });
 }
