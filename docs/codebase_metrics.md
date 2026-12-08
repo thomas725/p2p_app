@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       112 |
-| Total Rust Lines      |    51,026 |
-| Total Rust Chars      | 1,950,946 |
-| Avg Lines/Rust File   |       455 |
-| Avg Chars/Rust File   |    17,419 |
+| Total Rust Files      |       111 |
+| Total Rust Lines      |    51,015 |
+| Total Rust Chars      | 1,950,605 |
+| Avg Lines/Rust File   |       459 |
+| Avg Chars/Rust File   |    17,573 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    31,907 |
 | Total Dart Chars      | 1,019,801 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 185 files, 83,999 lines, 3,010,503 characters
+**Grand Total:** 184 files, 83,988 lines, 3,010,162 characters
 
 ## Rust Source Files
 
@@ -107,8 +107,7 @@
 | src/bin/tui             | settings_actions.rs    |     4 |  8272 |   195 |        - |       - | Source file                                        |
 | src/bin/tui             | share_actions.rs       |     5 | 35311 |   973 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     4 | 30754 |   654 |        - |       - | Shared application state                           |
-| src/bin/tui             | tabs.rs                |     3 |  2579 |    67 |        - |       - | Source file                                        |
+| src/bin/tui             | state.rs               |     4 | 32992 |   710 |        - |       - | Shared application state                           |
 | src/bin/tui             | transcript.rs          |     7 | 22747 |   563 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5260 |   132 |        - |       - | UI layout component rendering                      |
 | src/bin/tui/render_loop | mod.rs                 |     6 | 18709 |   467 |        - |       - | Render loop orchestration (60 FPS)                 |
@@ -139,7 +138,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15450 |   588 |        - |       - | Source file                                        |
 
-**Total:** 112 files, 51,026 lines, 1,950,946 characters
+**Total:** 111 files, 51,015 lines, 1,950,605 characters
 
 ## Rust Test Files
 
