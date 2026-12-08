@@ -329,6 +329,30 @@ fn restore_unsent_dm(state: &mut AppState, peer_id: &str, text: String) {
     state.chat_input = ratatui_textarea::TextArea::new(vec![text]);
 }
 
+fn restore_unsent_group(state: &mut AppState, group_id: &str, text: String) {
+    if let Some(messages) = state.group_messages.get_mut(group_id) {
+        messages.pop_back();
+    }
+    if let Some(ids) = state.group_message_ids.get_mut(group_id) {
+        ids.pop_back();
+    }
+    if let Some(ids) = state.group_message_db_ids.get_mut(group_id) {
+        ids.pop_back();
+    }
+    state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::GroupChat(
+        group_id.to_string(),
+    ));
+    state.chat_input = ratatui_textarea::TextArea::new(vec![text]);
+}
+
+fn restore_unsent_broadcast(state: &mut AppState, text: String) {
+    state.messages.pop_back();
+    state.message_ids.pop_back();
+    state.message_db_ids.pop_back();
+    state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Chat);
+    state.chat_input = ratatui_textarea::TextArea::new(vec![text]);
+}
+
 /// Send a direct message: push to the DM chat state, dispatch over the swarm,
 /// and persist with receipt metadata. The sender nickname is the per-peer
 /// override when one exists, else our own nickname.
@@ -488,19 +512,7 @@ async fn send_group_message(
         .await
         .is_ok();
     if !queued {
-        if let Some(messages) = state.group_messages.get_mut(&group_id) {
-            messages.pop_back();
-        }
-        if let Some(ids) = state.group_message_ids.get_mut(&group_id) {
-            ids.pop_back();
-        }
-        if let Some(ids) = state.group_message_db_ids.get_mut(&group_id) {
-            ids.pop_back();
-        }
-        state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::GroupChat(
-            group_id.clone(),
-        ));
-        state.chat_input = ratatui_textarea::TextArea::new(vec![text.clone()]);
+        restore_unsent_group(state, &group_id, text.clone());
         state.popup = Some(
             "Failed to queue outgoing group message (node not running); it was not sent."
                 .to_string(),
@@ -584,11 +596,7 @@ async fn send_broadcast_message(
         .await
         .is_ok();
     if !queued {
-        state.messages.pop_back();
-        state.message_ids.pop_back();
-        state.message_db_ids.pop_back();
-        state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Chat);
-        state.chat_input = ratatui_textarea::TextArea::new(vec![text.clone()]);
+        restore_unsent_broadcast(state, text.clone());
         state.popup = Some(
             "Failed to queue outgoing broadcast (node not running); the message was not sent."
                 .to_string(),
