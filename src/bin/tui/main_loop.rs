@@ -115,19 +115,16 @@ fn organize_receipts(receipts: &[MessageReceipt]) -> (BroadcastReceipts, DmRecei
     (broadcast, dm)
 }
 
-/// Run the new 4-task TUI architecture
+/// Runs the TUI task architecture.
 ///
-/// Orchestrates the spawning and supervision of the four concurrent tasks:
-/// - **`SwarmHandler`**: Translates libp2p events to `SwarmEvent`
-/// - **`EventSource`**: Polls terminal for keyboard/mouse input
-/// - **`CommandProcessor`**: Receives events, mutates shared `AppState`
-/// - **`RenderLoop`**: Renders `AppState` to terminal when requested
+/// Orchestrates the TUI tasks:
+/// - **Input handler**: polls terminal input and sends `InputEvent`s
+/// - **Command processor**: handles input/swarm events and mutates `AppState`
+/// - **Render loop**: renders `AppState` when a `RenderEvent` is requested
 ///
-/// All tasks communicate via bounded MPSC channels (capacity: 100 events).
-/// State is shared behind `Arc<Mutex<AppState>>` for safe concurrent access.
-///
-/// The function sets up terminal mode (alternate screen, raw mode, mouse capture),
-/// initializes the state from database, and waits for any task to exit (indicating error).
+/// The swarm handler runs inside `mobile_node`; this function forwards its
+/// events into the command processor. Tasks communicate via bounded MPSC
+/// channels and share `Arc<Mutex<AppState>>`.
 /// Signal to trigger a render (instead of busy-polling)
 #[derive(Debug, Clone, Copy)]
 pub struct RenderEvent;
@@ -394,8 +391,8 @@ pub async fn run_new_tui() -> color_eyre::Result<()> {
         p2plog_debug(format!("attachment GC failed: {e}"));
     }
 
-    // EventSource sends InputEvent to this channel
-    let event_source = spawn_input_handler(input_tx);
+    // Input handler sends InputEvent to this channel
+    let input_handler = spawn_input_handler(input_tx);
 
     // CommandProcessor receives both InputEvent and SwarmEvent, sends RenderEvent and SwarmCommand
     let (command_processor, _) = super::command_processor::spawn_command_processor(
@@ -414,8 +411,8 @@ pub async fn run_new_tui() -> color_eyre::Result<()> {
     // Wait for any task to complete (indicates error or exit). The swarm
     // handler lives inside mobile_node now, so we only watch the TUI tasks.
     let exit_reason = tokio::select! {
-        result = event_source => {
-            if result.is_err() { "EventSource task error" } else { "EventSource completed" }
+        result = input_handler => {
+            if result.is_err() { "Input handler task error" } else { "Input handler completed" }
         }
         result = command_processor => {
             if result.is_err() { "CommandProcessor task error" } else { "CommandProcessor completed" }
