@@ -81,6 +81,7 @@ class HttpNodeApi implements NodeApi {
   final Map<String, ui.NameOrigin> _nameOriginCache = {};
   final Map<String, String> _senderLabelCache = {};
   final Map<String, String> _quotedHeaderCache = {};
+  final Set<String> _timeFormatInFlight = {};
   final Set<String> _nameOriginInFlight = {};
   final Set<String> _senderLabelInFlight = {};
   final Set<String> _quotedHeaderInFlight = {};
@@ -1487,7 +1488,12 @@ class HttpNodeApi implements NodeApi {
   // ── Pure UI helpers (Rust is the single source) ───────────────────────────
 
   @override
-  String? formatTimeHhmmSync({required String dt}) => _timeFormatCache[dt];
+  String? formatTimeHhmmSync({required String dt}) {
+    final cached = _timeFormatCache[dt];
+    if (cached != null) return cached;
+    _warmSyncCache(dt, _timeFormatInFlight, () => formatTimeHhmm(dt: dt));
+    return null;
+  }
 
   @override
   Future<String> formatTimeHhmm({required String dt}) async {
