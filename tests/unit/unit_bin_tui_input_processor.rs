@@ -7367,6 +7367,17 @@ fn test_share_manifest_rename_prompt_publishes_a_rust_built_revision() {
     close_share_grant_db();
 }
 
+#[tokio::test]
+async fn test_share_manifest_rename_requires_selected_share() {
+    let mut state = test_app_state();
+    state.active_tab = shares_tab_index(&state);
+    let mut session = KeySession::new(state);
+    assert!(!session.press_char('R').await);
+    let s = session.state.lock().await;
+    assert_eq!(s.popup.as_deref(), Some("No share selected"));
+    assert!(!s.is_renaming_share_entry());
+}
+
 #[test]
 fn test_share_manifest_rename_prompt_rejects_empty_path() {
     let _guard = p2p_app::db::shared_db_test_lock()
