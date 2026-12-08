@@ -12,14 +12,13 @@ api.Notification notification({
   String key = 'dm:peer1',
   bool sound = true,
   bool desktop = true,
-}) =>
-    api.Notification(
-      title: 'Alice',
-      body: 'hello',
-      conversationKey: key,
-      sound: sound,
-      desktop: desktop,
-    );
+}) => api.Notification(
+  title: 'Alice',
+  body: 'hello',
+  conversationKey: key,
+  sound: sound,
+  desktop: desktop,
+);
 
 void main() {
   late List<String> delivered;
@@ -29,12 +28,10 @@ void main() {
     notifications.soundDelivery = () async {
       delivered.add('sound');
     };
-    notifications.systemDelivery = ({
-      required String title,
-      required String body,
-    }) async {
-      delivered.add('system:$title:$body');
-    };
+    notifications.systemDelivery =
+        ({required String title, required String body}) async {
+          delivered.add('system:$title:$body');
+        };
     notifications.setFocusedConversation(null);
     notifications.setAppInForeground(true);
   });

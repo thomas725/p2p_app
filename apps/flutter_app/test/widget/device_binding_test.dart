@@ -10,10 +10,8 @@ void main() {
   final devicePubkey = Uint8List.fromList([0x99, 0x01, 0x02]);
 
   Widget harness() => MaterialApp(
-        home: Scaffold(
-          body: Builder(builder: (context) => const Text('host')),
-        ),
-      );
+    home: Scaffold(body: Builder(builder: (context) => const Text('host'))),
+  );
 
   final accepted = <({String peerId, Uint8List devicePubkey})>[];
 
@@ -23,8 +21,9 @@ void main() {
 
   setUp(accepted.clear);
 
-  testWidgets('Allow binds the incoming device into the account',
-      (tester) async {
+  testWidgets('Allow binds the incoming device into the account', (
+    tester,
+  ) async {
     await tester.pumpWidget(harness());
     final context = tester.element(find.byType(Text));
     final prompt = promptDeviceBinding(

@@ -112,8 +112,8 @@ void main() {
     });
 
     test('resolution failures surface as error strings', () async {
-      fake.resolveAttachmentLocationOverride =
-          (fileId) => throw StateError('blob missing');
+      fake.resolveAttachmentLocationOverride = (fileId) =>
+          throw StateError('blob missing');
       final error = await openAttachedFile(messageWithAttachment('abc'));
       expect(error, contains('blob missing'));
     });
@@ -121,10 +121,7 @@ void main() {
 
   group('PickedAttachment seam', () {
     test('carries either a path or bytes, never neither', () {
-      expect(
-        () => PickedAttachment(name: 'x'),
-        throwsA(isA<AssertionError>()),
-      );
+      expect(() => PickedAttachment(name: 'x'), throwsA(isA<AssertionError>()));
       expect(PickedAttachment(path: '/a', name: 'x').bytes, isNull);
       expect(PickedAttachment(bytes: null, path: '/a', name: 'x').path, '/a');
     });

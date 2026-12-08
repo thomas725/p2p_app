@@ -146,9 +146,10 @@ void main() {
       isTrue,
     );
     expect(
-      (tester.widget<TextField>(find.byKey(const Key('peer-lookup-field')))
-              .controller ??
-          TextEditingController())
+      (tester
+                  .widget<TextField>(find.byKey(const Key('peer-lookup-field')))
+                  .controller ??
+              TextEditingController())
           .text,
       isEmpty,
     );

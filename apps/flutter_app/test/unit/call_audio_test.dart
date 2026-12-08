@@ -12,8 +12,8 @@ import 'package:p2p_app_flutter/src/util/call_audio.dart';
 /// A continuous ramp: block `start..start+length` carries those source indices
 /// as sample values, so a phase-preserving converter maps them straight to i16.
 Float32List ramp(int length, [int start = 0]) => Float32List.fromList(
-      List<double>.generate(length, (i) => (start + i) / 32767),
-    );
+  List<double>.generate(length, (i) => (start + i) / 32767),
+);
 
 void main() {
   group('PcmCaptureConverter', () {
@@ -40,17 +40,20 @@ void main() {
       expect(frames.single[319], 957);
     });
 
-    test('successive blocks continue frame numbering without a phase reset', () {
-      final converter = PcmCaptureConverter(48000);
-      final first = converter.feed(ramp(960)).single;
-      final second = converter.feed(ramp(960, 960)).single;
+    test(
+      'successive blocks continue frame numbering without a phase reset',
+      () {
+        final converter = PcmCaptureConverter(48000);
+        final first = converter.feed(ramp(960)).single;
+        final second = converter.feed(ramp(960, 960)).single;
 
-      // 960 source samples at 48 kHz is exactly 320 output samples, so the
-      // second frame starts at source index 960, not back at zero.
-      expect(first[319], 957);
-      expect(second[0], 960);
-      expect(second[1], 963);
-    });
+        // 960 source samples at 48 kHz is exactly 320 output samples, so the
+        // second frame starts at source index 960, not back at zero.
+        expect(first[319], 957);
+        expect(second[0], 960);
+        expect(second[1], 963);
+      },
+    );
 
     test('handles a non-integer 44.1 kHz ratio', () {
       final converter = PcmCaptureConverter(44100);

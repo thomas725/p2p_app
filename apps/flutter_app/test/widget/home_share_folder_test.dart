@@ -179,8 +179,9 @@ void main() {
     final addCalls = fake.calls
         .where((call) => call.method == 'addFilesToShare')
         .map(
-          (call) => call.argument
-              as ({String shareId, List<String> paths, bool allowSymlinks}),
+          (call) =>
+              call.argument
+                  as ({String shareId, List<String> paths, bool allowSymlinks}),
         )
         .toList();
     expect(addCalls, hasLength(1));

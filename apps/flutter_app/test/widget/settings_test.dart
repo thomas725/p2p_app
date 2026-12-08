@@ -706,8 +706,9 @@ void main() {
     expect(aTop.dy, lessThan(zTop.dy));
   });
 
-
-  testWidgets('web encryption mode card calls setDbEncryptionMode', (tester) async {
+  testWidgets('web encryption mode card calls setDbEncryptionMode', (
+    tester,
+  ) async {
     _useTallSurface(tester);
     final previousApi = nodeApi;
     addTearDown(() => nodeApi = previousApi);
@@ -743,10 +744,6 @@ void main() {
     await tester.tap(find.text('Plain text (debugging)').last);
     await tester.pumpAndSettle();
 
-    expect(
-      fake.calls.any((c) => c.method == 'setDbEncryptionMode'),
-      isTrue,
-    );
+    expect(fake.calls.any((c) => c.method == 'setDbEncryptionMode'), isTrue);
   });
-
 }

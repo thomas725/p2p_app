@@ -8,8 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
-import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show MobileAttachment;
-import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareEntry, ShareManifest;
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart'
+    show MobileAttachment;
+import 'package:p2p_app_flutter/src/rust/shares.dart'
+    show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/screens/share_detail.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart'
     show pickFileOverride, PickedAttachment;
@@ -74,13 +76,13 @@ void main() {
       ..loadShareManifestOverride = ((_) async => _manifest())
       ..listShareGrantsOverride = ((_) async => const [])
       ..uploadBytesOverride = ((bytes, name) async => MobileAttachment(
-            fileId: 'file-new',
-            name: name,
-            size: bytes.length,
-            sizeLabel: '3 B',
-            chip: '[file] $name (3 B)',
-            mime: 'text/plain',
-          ))
+        fileId: 'file-new',
+        name: name,
+        size: bytes.length,
+        sizeLabel: '3 B',
+        chip: '[file] $name (3 B)',
+        mime: 'text/plain',
+      ))
       ..addUploadedFileToShareOverride = ((shareId, fileId, path, mime) async =>
           ShareManifest(
             shareId: shareId,
@@ -148,10 +150,7 @@ void main() {
     await tester.tap(find.byKey(const Key('share-upload-file')));
     await tester.pumpAndSettle();
     expect(fake.calls.any((c) => c.method == 'uploadBytes'), isTrue);
-    expect(
-      fake.calls.any((c) => c.method == 'addUploadedFileToShare'),
-      isTrue,
-    );
+    expect(fake.calls.any((c) => c.method == 'addUploadedFileToShare'), isTrue);
 
     // Step 2: mark an entry for deletion and publish.
     final checkbox = find.byType(Checkbox).first;

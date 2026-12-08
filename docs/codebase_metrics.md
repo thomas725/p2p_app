@@ -309,14 +309,14 @@
 |:--------|:---------------------------------|------:|------:|------:|--------------------------------------:|
 | helpers | fake_node_api.dart               |  1481 | 46541 |     4 | In-memory node fake                   |
 | unit    | api_test.dart                    |    32 |   895 |     4 | Dart API layer unit tests             |
-| unit    | attachments_test.dart            |   132 |  4053 |     5 | Attachment helper tests               |
+| unit    | attachments_test.dart            |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart              |    47 |  1429 |     4 | Dart test file                        |
-| unit    | call_audio_android_test.dart     |   167 |  5393 |     5 | Dart test file                        |
-| unit    | call_audio_test.dart             |    93 |  3466 |     5 | Dart test file                        |
+| unit    | call_audio_android_test.dart     |   187 |  5583 |     6 | Dart test file                        |
+| unit    | call_audio_test.dart             |    96 |  3495 |     5 | Dart test file                        |
 | unit    | http_node_api_test.dart          |  1085 | 35571 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart       |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart               |   186 |  6323 |     6 | Dart test file                        |
-| unit    | notifications_test.dart          |   120 |  4374 |     3 | Dart test file                        |
+| unit    | notifications_test.dart          |   117 |  4343 |     5 | Dart test file                        |
 | unit    | reply_test.dart                  |    67 |  2304 |     4 | Dart test file                        |
 | unit    | ui_utils_test.dart               |    40 |  1442 |     4 | Dart test file                        |
 | util    | name_origin_test.dart            |    51 |  1631 |     4 | Dart test file                        |
@@ -324,7 +324,7 @@
 | widget  | attachment_chip_test.dart        |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | call_screen_test.dart            |   737 | 22466 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart           |   938 | 30854 |     7 | Contacts roster widget tests          |
-| widget  | device_binding_test.dart         |    72 |  1990 |     5 | Device-binding prompt tests           |
+| widget  | device_binding_test.dart         |    71 |  1965 |     3 | Device-binding prompt tests           |
 | widget  | friend_request_test.dart         |   288 |  9088 |     6 | Dart test file                        |
 | widget  | group_chat_session_test.dart     |   251 |  7472 |     5 | Dart test file                        |
 | widget  | group_list_test.dart             |   233 |  7295 |     5 | Group list widget tests               |
@@ -332,25 +332,25 @@
 | widget  | home_last_connection_test.dart   |   108 |  3735 |     5 | Dart test file                        |
 | widget  | home_roster_refresh_test.dart    |   388 | 11052 |     6 | Dart test file                        |
 | widget  | home_share_delete_test.dart      |   232 |  7816 |     6 | Dart test file                        |
-| widget  | home_share_folder_test.dart      |   227 |  8424 |     7 | Dart test file                        |
+| widget  | home_share_folder_test.dart      |   228 |  8442 |     9 | Dart test file                        |
 | widget  | location_share_test.dart         |   188 |  5999 |     4 | Dart test file                        |
 | widget  | location_track_test.dart         |   169 |  5347 |     4 | Dart test file                        |
 | widget  | messages_test.dart               |  3135 | 94963 |    10 | Chat widget tests                     |
 | widget  | peer_info_test.dart              |   515 | 15469 |     6 | Peer Info widget tests                |
-| widget  | public_dht_test.dart             |   192 |  5445 |     7 | Dart test file                        |
+| widget  | public_dht_test.dart             |   193 |  5472 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart     |   105 |  3379 |     3 | Dart test file                        |
 | widget  | settings_direct_invite_test.dart |   168 |  5419 |     4 | Dart test file                        |
 | widget  | settings_network_peers_test.dart |   135 |  4267 |     3 | Dart test file                        |
-| widget  | settings_test.dart               |   752 | 23012 |     6 | Settings widget tests                 |
+| widget  | settings_test.dart               |   749 | 23000 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart        |   227 |  7221 |     4 | Dart test file                        |
-| widget  | share_flow_test.dart             |   166 |  5262 |     9 | Dart test file                        |
+| widget  | share_flow_test.dart             |   165 |  5223 |     9 | Dart test file                        |
 | widget  | share_list_test.dart             |  1415 | 43735 |     9 | Dart test file                        |
 | widget  | share_network_test.dart          |   211 |  6387 |     7 | Dart test file                        |
 | widget  | share_publish_test.dart          |   433 | 13171 |     6 | Dart test file                        |
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 42 test files, 15,942 lines, 497,470 characters
+**Total:** 42 test files, 15,956 lines, 497,602 characters
 
 ## Kotlin Source Files
 
