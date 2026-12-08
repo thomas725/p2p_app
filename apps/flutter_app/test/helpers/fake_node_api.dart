@@ -38,6 +38,7 @@ import 'package:p2p_app_flutter/src/rust/settings.dart' show LocationDefaults;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareManifest, ShareOffer;
 import 'package:p2p_app_flutter/src/rust/theme.dart';
+import 'package:p2p_app_flutter/src/util/reply.dart' as reply_util;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' as ui;
 
 class FakeNodeApi implements NodeApi {
@@ -148,18 +149,6 @@ class FakeNodeApi implements NodeApi {
     receivedNickname: receivedNickname,
   );
 
-  static String _previewLine(String value) {
-    final flat = value
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((p) => p.isNotEmpty)
-        .join(' ');
-    final chars = flat.runes.toList(growable: false);
-    const max = 80;
-    if (chars.length <= max) return flat;
-    return '${String.fromCharCodes(chars.take(max))}…';
-  }
-
   @override
   Future<String> messageSenderLabel({
     String? senderNickname,
@@ -195,7 +184,7 @@ class FakeNodeApi implements NodeApi {
 
   @override
   String? quotedHeaderSync({required ReplyRef reply}) =>
-      '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';
+      reply_util.quotedHeader(reply);
 
   @override
   Future<ReplyRef?> replyDraft({
