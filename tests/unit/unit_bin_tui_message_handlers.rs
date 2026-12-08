@@ -602,6 +602,45 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
 }
 
 #[test]
+fn test_send_group_reports_queue_failure_when_node_channel_closed() {
+    let _guard = p2p_app::db::shared_db_test_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().unwrap();
+    let db_path = dir.path().join("queue-failure-group.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let mut state = test_app_state();
+        let group_id = "group-1";
+        state
+            .dynamic_tabs
+            .add_group_tab(group_id.to_string(), "Group One".to_string());
+        let (swarm_cmd_tx, swarm_cmd_rx) = mpsc::channel(1);
+        drop(swarm_cmd_rx);
+
+        send_message(
+            &mut state,
+            &swarm_cmd_tx,
+            "hello group".to_string(),
+            None,
+            p2p_app::tui_tabs::TabContent::GroupChat(group_id.to_string()),
+        )
+        .await;
+
+        let popup = state.popup.as_deref().unwrap_or_default();
+        assert!(
+            popup.contains("Failed to queue outgoing group message"),
+            "{popup}"
+        );
+        assert!(popup.contains("not sent"), "{popup}");
+        assert!(!popup.contains("may already have reached"), "{popup}");
+    });
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_send_typing_throttles_starts_and_always_sends_stops() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
