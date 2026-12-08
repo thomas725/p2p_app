@@ -342,4 +342,44 @@ void main() {
     // No sent bubble was added (only the text field shows "unsent").
     expect(find.text('unsent'), findsOneWidget);
   });
+
+  testWidgets('dm send failure keeps reply draft and composer text', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => [
+      _message(1, 'hello', msgId: 'dm-1', peerId: 'peer-1', sender: 'Alice'),
+    ];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+        ReplyRef(
+          msgId: msgId ?? 'dm-1',
+          sender: sender ?? 'Alice',
+          preview: content,
+        );
+    fake.saveOutgoingDmOverride = (_, _, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'unsent reply');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Failed to send DM: Exception: boom'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'unsent reply'), findsOneWidget);
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+    expect(find.text('unsent reply'), findsOneWidget);
+  });
 }
