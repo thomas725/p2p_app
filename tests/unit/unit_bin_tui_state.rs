@@ -35,7 +35,7 @@ fn msg(
 #[test]
 fn test_format_messages_from_db_empty() {
     let (msgs, ids, db_ids) =
-        super::messages::format_messages_from_db(&[], &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&[], &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs.len(), 0);
     assert_eq!(ids.len(), 0);
     assert_eq!(db_ids.len(), 0);
@@ -61,12 +61,8 @@ fn test_format_messages_from_db_restores_edit_marker() {
     );
     edited.edited_at = Some(1_700_000_000.0);
 
-    let (msgs, _, db_ids) = super::messages::format_messages_from_db(
-        &[plain, edited],
-        &HashMap::new(),
-        &HashMap::new(),
-        "Me",
-    );
+    let (msgs, _, db_ids) =
+        super::format_messages_from_db(&[plain, edited], &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs.len(), 2);
     assert!(msgs[1].text.ends_with("plain body"));
     assert!(!msgs[1].text.contains("(edited)"));
@@ -217,7 +213,7 @@ fn test_format_outgoing_without_sender_nickname() {
         "2024-01-01 12:00:00",
     )];
     let (msgs, ids, db_ids) =
-        super::messages::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs.len(), 1);
     assert!(msgs[0].text.contains("[Me]"));
     assert!(msgs[0].text.contains("hello"));
@@ -236,7 +232,7 @@ fn test_format_outgoing_with_sender_nickname() {
         "2024-01-01 12:00:00",
     )];
     let (msgs, _, _) =
-        super::messages::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
     assert!(msgs[0].text.contains("[OldNick]"));
     assert!(msgs[0].text.contains("hello"));
 }
@@ -252,8 +248,7 @@ fn test_format_incoming_without_sender_nickname_falls_back_to_display_name() {
         "2024-01-01 12:00:00",
     )];
     let local = HashMap::from([("peer-abc".to_string(), "Alice".to_string())]);
-    let (msgs, _, _) =
-        super::messages::format_messages_from_db(&messages, &local, &HashMap::new(), "Me");
+    let (msgs, _, _) = super::format_messages_from_db(&messages, &local, &HashMap::new(), "Me");
     assert!(msgs[0].text.contains("[Alice]"));
     assert!(msgs[0].text.contains("hi there"));
 }
@@ -269,7 +264,7 @@ fn test_format_incoming_with_sender_nickname() {
         "2024-01-01 12:00:00",
     )];
     let (msgs, _, _) =
-        super::messages::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
     assert!(msgs[0].text.contains("[Bob]"));
     assert!(msgs[0].text.contains("hey"));
 }
@@ -288,7 +283,7 @@ fn test_format_messages_reverses_newest_first_to_oldest_first() {
         msg("first", Some("p1"), None, None, None, "2024-01-01 12:00:00"),
     ];
     let (msgs, _, _) =
-        super::messages::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs.len(), 2);
     assert!(
         msgs[0].text.contains("first"),
@@ -311,7 +306,7 @@ fn test_format_messages_skipped_when_sent_at_none() {
         "2024-01-01 12:00:00",
     )];
     let (msgs, ids, _) =
-        super::messages::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs.len(), 1);
     assert_eq!(ids[0], Some("m1".to_string()));
 }
@@ -327,7 +322,7 @@ fn test_format_messages_peer_id_maps_correctly() {
         "2024-01-01 12:00:00",
     )];
     let (msgs, _, _) =
-        super::messages::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs[0].sender_peer_id, Some("p1".to_string()));
 }
 
@@ -342,7 +337,7 @@ fn test_format_messages_outgoing_peer_id_is_none() {
         "2024-01-01 12:00:00",
     )];
     let (msgs, _, _) =
-        super::messages::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
+        super::format_messages_from_db(&messages, &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs[0].sender_peer_id, None);
 }
 
@@ -369,7 +364,7 @@ fn test_format_messages_records_db_ids_only_for_sent_rows() {
     incoming.id = 8;
 
     // DB rows are newest-first; the formatter reverses them chronologically.
-    let (msgs, _, db_ids) = super::messages::format_messages_from_db(
+    let (msgs, _, db_ids) = super::format_messages_from_db(
         &[incoming, outgoing],
         &HashMap::new(),
         &HashMap::new(),
@@ -937,13 +932,8 @@ fn test_load_and_format_messages_db_failure_returns_empty() {
     p2p_app::db::set_db_url(&db_str);
     p2p_app::db::init_database().unwrap();
 
-    let (msgs, ids, db_ids) = super::messages::load_and_format_messages(
-        "test",
-        10,
-        &HashMap::new(),
-        &HashMap::new(),
-        "Me",
-    );
+    let (msgs, ids, db_ids) =
+        super::load_and_format_messages("test", 10, &HashMap::new(), &HashMap::new(), "Me");
     assert_eq!(msgs.len(), 0);
     assert_eq!(ids.len(), 0);
     assert_eq!(db_ids.len(), 0);

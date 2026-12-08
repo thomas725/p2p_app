@@ -172,7 +172,7 @@ fn initialize_state(
         );
 
     let (initial_messages, initial_message_ids, initial_message_db_ids) =
-        super::state::messages::load_and_format_messages(
+        super::state::load_and_format_messages(
             topic_str,
             super::state::MAX_MESSAGE_HISTORY,
             &local_nicknames,
