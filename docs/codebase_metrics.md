@@ -310,7 +310,7 @@
 | unit    | call_audio_android_test.dart     |   187 |  5583 |     6 | Dart test file                        |
 | unit    | call_audio_linux_test.dart       |   108 |  3597 |     5 | Dart test file                        |
 | unit    | call_audio_test.dart             |    96 |  3495 |     5 | Dart test file                        |
-| unit    | http_node_api_test.dart          |  1148 | 37517 |    10 | Web transport wire-contract tests     |
+| unit    | http_node_api_test.dart          |  1172 | 38387 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart       |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart               |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notifications_test.dart          |   117 |  4343 |     5 | Dart test file                        |
@@ -349,7 +349,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 45 test files, 16,798 lines, 521,497 characters
+**Total:** 45 test files, 16,822 lines, 522,367 characters
 
 ## Kotlin Source Files
 

@@ -1144,5 +1144,29 @@ void main() {
         hasLength(1),
       );
     });
+
+    test('quotedHeaderSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'quotedHeader') {
+          fake.respond(request, ok: '↳ Alice: hi');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+      const reply = ReplyRef(msgId: 'm1', sender: 'Alice', preview: 'hi');
+
+      expect(api.quotedHeaderSync(reply: reply), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.quotedHeaderSync(reply: reply), '↳ Alice: hi');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'quotedHeader'),
+        hasLength(1),
+      );
+    });
   });
 }
