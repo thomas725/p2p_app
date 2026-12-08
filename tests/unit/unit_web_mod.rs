@@ -355,6 +355,45 @@ fn documented_params_methods_are_routed() {
     );
     assert_eq!(
         methods::dispatch(
+            "mergeDiscoveredShareRows",
+            json!({
+                "rows": [{
+                    "peerId": "peer-a",
+                    "offer": {
+                        "shareId": "share-1",
+                        "name": "Old name",
+                        "kind": "public",
+                        "revision": 1,
+                        "publicWrite": false,
+                        "ownerUserId": null
+                    }
+                }],
+                "peerId": "peer-a",
+                "offer": {
+                    "shareId": "share-1",
+                    "name": "New name",
+                    "kind": "public",
+                    "revision": 2,
+                    "publicWrite": false,
+                    "ownerUserId": null
+                }
+            }),
+        )
+        .expect("mergeDiscoveredShareRows"),
+        json!([{
+            "peerId": "peer-a",
+            "offer": {
+                "shareId": "share-1",
+                "name": "New name",
+                "kind": "public",
+                "revision": 2,
+                "publicWrite": false,
+                "ownerUserId": null
+            }
+        }])
+    );
+    assert_eq!(
+        methods::dispatch(
             "messageSenderLabel",
             json!({"senderNickname": null, "peerId": "1234567890abcdef", "isOwn": false})
         )
