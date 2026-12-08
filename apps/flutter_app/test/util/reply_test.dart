@@ -76,6 +76,41 @@ void main() {
   });
 
   group('messageSenderLabel', () {
+    test('messageSenderLabelFromParts matches the primitive rule', () {
+      expect(
+        messageSenderLabelFromParts(
+          senderNickname: 'Alice',
+          peerId: '1234567890abcdef',
+          isOwn: false,
+        ),
+        'Alice',
+      );
+      expect(
+        messageSenderLabelFromParts(
+          senderNickname: null,
+          peerId: '1234567890abcdef',
+          isOwn: false,
+        ),
+        '90abcdef',
+      );
+      expect(
+        messageSenderLabelFromParts(
+          senderNickname: null,
+          peerId: '1234567890abcdef',
+          isOwn: true,
+        ),
+        'Me',
+      );
+      expect(
+        messageSenderLabelFromParts(
+          senderNickname: null,
+          peerId: null,
+          isOwn: false,
+        ),
+        'Unknown',
+      );
+    });
+
     test('prefers sender nickname', () {
       expect(
         messageSenderLabel(
