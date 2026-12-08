@@ -232,4 +232,85 @@ void main() {
       expect(find.text('while away'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'dm session: a reply draft still targets its row after a live reload',
+    (tester) async {
+      final history = [
+        _message(
+          1,
+          'original',
+          msgId: 'dm-1',
+          peerId: 'peer-1',
+          sender: 'Alice',
+        ),
+      ];
+      final fake = FakeNodeApi();
+      fake.loadDmMessagesOverride = (_, _) => history;
+      fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+      fake.saveIncomingMessageOverride =
+          (
+            content,
+            peerId,
+            isDirect,
+            nickname,
+            latency,
+            msgId,
+            replyTo,
+            encrypted,
+            attachment,
+          ) => _message(
+            99,
+            content,
+            peerId: peerId,
+            msgId: msgId,
+            sender: nickname,
+          );
+      fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+          ReplyRef(
+            msgId: msgId ?? 'dm-1',
+            sender: sender ?? 'Alice',
+            preview: content,
+          );
+      fake.saveOutgoingDmOverride = (peerId, content, replyTo) => _message(
+        2,
+        content,
+        sent: true,
+        msgId: 'dm-2',
+        peerId: peerId,
+        replyTo: replyTo,
+      );
+      nodeApi = fake;
+      startEventPolling();
+      addTearDown(stopEventPolling);
+
+      await tester.pumpWidget(
+        MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+      );
+      await tester.pumpAndSettle();
+      _selectMessage(tester, 0);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('reply-action')));
+      await tester.pumpAndSettle();
+
+      history.insert(
+        0,
+        _message(0, 'older', msgId: 'dm-0', peerId: 'peer-1', sender: 'Alice'),
+      );
+      fake.deliverEvent(
+        const SwarmEventJson(
+          eventType: 'dm',
+          peerId: 'peer-1',
+          content: 'older',
+          encrypted: false,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField), 'still a reply');
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pumpAndSettle();
+      expect(fake.dmSends.single.replyTo?.msgId, 'dm-1');
+    },
+  );
 }
