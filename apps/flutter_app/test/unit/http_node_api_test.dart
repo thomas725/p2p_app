@@ -1166,6 +1166,7 @@ void main() {
       const reply = ReplyRef(msgId: 'm1', sender: 'Alice', preview: 'hi');
 
       expect(api.quotedHeaderSync(reply: reply), isNull);
+      expect(api.quotedHeaderSync(reply: reply), isNull);
       await FakeRemoteTransport.pump();
       await FakeRemoteTransport.pump();
 
