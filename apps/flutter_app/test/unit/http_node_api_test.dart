@@ -1206,5 +1206,33 @@ void main() {
         hasLength(1),
       );
     });
+
+    test('formatTimeHhmmSync retries warmup after a failed request', () async {
+      final fake = FakeRemoteTransport();
+      var calls = 0;
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'formatTimeHhmm') {
+          calls += 1;
+          if (calls == 1) {
+            fake.respondError(request, 'boom');
+          } else {
+            fake.respond(request, ok: '10:00');
+          }
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.formatTimeHhmmSync(dt: '2026-01-01 10:00:00'), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+      // Failed warmup must not poison the key.
+      expect(api.formatTimeHhmmSync(dt: '2026-01-01 10:00:00'), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.formatTimeHhmmSync(dt: '2026-01-01 10:00:00'), '10:00');
+      expect(calls, 2);
+    });
   });
 }
