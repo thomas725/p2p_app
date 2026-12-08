@@ -241,5 +241,8 @@ mod tests {
         // domain types would silently turn a name mismatch into empty shares.
         assert!(serde_json::from_value::<ShareOfferJson>(json!({"name": "Photos"})).is_err());
         assert!(serde_json::from_value::<ShareManifestJson>(json!({"shareId": "s"})).is_err());
+        assert!(
+            serde_json::from_value::<DiscoveredShareJson>(json!({"peerId": "peer-a"})).is_err()
+        );
     }
 }
