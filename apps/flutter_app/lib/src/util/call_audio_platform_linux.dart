@@ -80,22 +80,24 @@ class LinuxCallAudio implements CallAudioAdapter {
     );
 
     // If the process exits immediately (missing device / bad args), surface it.
-    unawaited(_record!.exitCode.then((int code) {
-      if (_stopping || code == 0) return;
-      _captureError ??= 'Microphone capture exited (code $code)';
-    }));
+    unawaited(
+      _record!.exitCode.then((int code) {
+        if (_stopping || code == 0) return;
+        _captureError ??= 'Microphone capture exited (code $code)';
+      }),
+    );
   }
 
   static List<String> _pwArgs() => const <String>[
-        '--rate',
-        '16000',
-        '--channels',
-        '1',
-        '--format',
-        's16',
-        '--raw',
-        '-',
-      ];
+    '--rate',
+    '16000',
+    '--channels',
+    '1',
+    '--format',
+    's16',
+    '--raw',
+    '-',
+  ];
 
   void _onCaptureChunk(List<int> chunk, void Function(List<int> pcm) onPcm) {
     if (_stopping) return;

@@ -38,66 +38,72 @@ void main() {
       return file.path;
     }
 
-    test('captures 320-sample frames and plays pcm to the playback process',
-        () async {
-      // Emit exactly two 20 ms frames (320 samples * 2 bytes * 2 = 1280 bytes)
-      // of silence, then exit.
-      final record = await writeScript('fake_record.sh', '''#!/bin/sh
+    test(
+      'captures 320-sample frames and plays pcm to the playback process',
+      () async {
+        // Emit exactly two 20 ms frames (320 samples * 2 bytes * 2 = 1280 bytes)
+        // of silence, then exit.
+        final record = await writeScript('fake_record.sh', '''#!/bin/sh
 dd if=/dev/zero bs=1280 count=1 2>/dev/null
 ''');
-      // Copy stdin to a file so the test can inspect what was played.
-      final playedPath = '${tempDir.path}/played.raw';
-      final play = await writeScript('fake_play.sh', '''#!/bin/sh
+        // Copy stdin to a file so the test can inspect what was played.
+        final playedPath = '${tempDir.path}/played.raw';
+        final play = await writeScript('fake_play.sh', '''#!/bin/sh
 cat > "$playedPath"
 ''');
 
-      linuxPwRecordCommand = record;
-      linuxPwPlayCommand = play;
+        linuxPwRecordCommand = record;
+        linuxPwPlayCommand = play;
 
-      final adapter = LinuxCallAudio();
-      final frames = <List<int>>[];
-      final done = Completer<void>();
-      await adapter.start(onPcm: (List<int> pcm) {
-        frames.add(List<int>.from(pcm));
-        if (frames.length >= 2 && !done.isCompleted) {
-          done.complete();
-        }
-      });
+        final adapter = LinuxCallAudio();
+        final frames = <List<int>>[];
+        final done = Completer<void>();
+        await adapter.start(
+          onPcm: (List<int> pcm) {
+            frames.add(List<int>.from(pcm));
+            if (frames.length >= 2 && !done.isCompleted) {
+              done.complete();
+            }
+          },
+        );
 
-      adapter.play(List<int>.filled(callAudioFrameSamples, 1000));
-      await done.future.timeout(const Duration(seconds: 2));
-      await adapter.stop();
+        adapter.play(List<int>.filled(callAudioFrameSamples, 1000));
+        await done.future.timeout(const Duration(seconds: 2));
+        await adapter.stop();
 
-      expect(frames.length, greaterThanOrEqualTo(2));
-      expect(frames[0].length, callAudioFrameSamples);
-      expect(frames[1].length, callAudioFrameSamples);
-      expect(frames[0].every((int s) => s == 0), isTrue);
+        expect(frames.length, greaterThanOrEqualTo(2));
+        expect(frames[0].length, callAudioFrameSamples);
+        expect(frames[1].length, callAudioFrameSamples);
+        expect(frames[0].every((int s) => s == 0), isTrue);
 
-      final played = File(playedPath);
-      expect(played.existsSync(), isTrue);
-      final bytes = await played.readAsBytes();
-      expect(bytes.length, callAudioFrameSamples * 2);
-      // 1000 in little-endian s16 is e8 03.
-      expect(bytes[0], 0xe8);
-      expect(bytes[1], 0x03);
-    });
+        final played = File(playedPath);
+        expect(played.existsSync(), isTrue);
+        final bytes = await played.readAsBytes();
+        expect(bytes.length, callAudioFrameSamples * 2);
+        // 1000 in little-endian s16 is e8 03.
+        expect(bytes[0], 0xe8);
+        expect(bytes[1], 0x03);
+      },
+    );
 
-    test('reports a capture error when the record command is missing',
-        () async {
-      final play = await writeScript('fake_play.sh', '''#!/bin/sh
+    test(
+      'reports a capture error when the record command is missing',
+      () async {
+        final play = await writeScript('fake_play.sh', '''#!/bin/sh
 cat >/dev/null
 ''');
-      linuxPwRecordCommand = '${tempDir.path}/no_such_pw_record';
-      linuxPwPlayCommand = play;
+        linuxPwRecordCommand = '${tempDir.path}/no_such_pw_record';
+        linuxPwPlayCommand = play;
 
-      final adapter = LinuxCallAudio();
-      await adapter.start(onPcm: (_) {});
+        final adapter = LinuxCallAudio();
+        await adapter.start(onPcm: (_) {});
 
-      expect(adapter.captureError, isNotNull);
-      expect(adapter.captureError, contains('Microphone unavailable'));
+        expect(adapter.captureError, isNotNull);
+        expect(adapter.captureError, contains('Microphone unavailable'));
 
-      await adapter.stop();
-    });
+        await adapter.stop();
+      },
+    );
 
     test('stop is safe before start and safe to call twice', () async {
       final adapter = LinuxCallAudio();
