@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       447 |
 | Avg Chars/Rust File   |    17,119 |
 | Total Dart Files      |        68 |
-| Total Dart Lines      |    31,899 |
-| Total Dart Chars      | 1,019,588 |
+| Total Dart Lines      |    31,907 |
+| Total Dart Chars      | 1,019,801 |
 | Avg Lines/Dart File   |       469 |
-| Avg Chars/Dart File   |    14,993 |
+| Avg Chars/Dart File   |    14,997 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 187 files, 84,011 lines, 3,010,927 characters
+**Grand Total:** 187 files, 84,019 lines, 3,011,140 characters
 
 ## Rust Source Files
 
@@ -266,7 +266,7 @@
 | lib          | location_share.dart              |    10 | 13598 |   422 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3493 |   123 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    14 | 49979 |  1528 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    14 | 50192 |  1536 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    13 | 65114 |  2019 |        - |       - | Settings screen                  |
@@ -301,7 +301,7 @@
 | lib          | ui_utils.dart                    |     3 |  2544 |    65 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 68 files, 31,899 lines, 1,019,588 characters
+**Total:** 68 files, 31,907 lines, 1,019,801 characters
 
 ## Dart Test Files
 

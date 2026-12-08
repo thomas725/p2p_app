@@ -290,13 +290,18 @@ Future<int> _copyMessages(
   final buf = StringBuffer();
   for (var i = 0; i < sorted.length; i++) {
     final msg = messages[sorted[i]];
+    final isOwn = msg.peerId == null;
     final peerName =
         nodeApi.messageSenderLabelSync(
           senderNickname: msg.senderNickname,
           peerId: msg.peerId,
-          isOwn: msg.peerId == null,
+          isOwn: isOwn,
         ) ??
-        messageSenderLabel(msg);
+        messageSenderLabelFromParts(
+          senderNickname: msg.senderNickname,
+          peerId: msg.peerId,
+          isOwn: isOwn,
+        );
     final time =
         msg.sentAt ??
         nodeApi.formatTimeHhmmSync(dt: msg.createdAt) ??
