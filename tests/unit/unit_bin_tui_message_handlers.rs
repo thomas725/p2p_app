@@ -578,6 +578,11 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
         assert!(!popup.contains("may already have reached"), "{popup}");
         assert_eq!(state.chat_input.lines().join("\n"), "hello");
         assert!(state.messages.is_empty());
+        let msgs = p2p_app::messages::load_messages(&state.topic_str, 50).unwrap();
+        assert!(
+            msgs.is_empty(),
+            "queue failure must not persist a broadcast row"
+        );
     });
     p2p_app::db::reset_db_url();
 }
@@ -664,6 +669,11 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
                 .group_messages
                 .get(group_id)
                 .is_none_or(VecDeque::is_empty)
+        );
+        let msgs = p2p_app::api::load_group_messages(group_id.to_string(), 50).unwrap();
+        assert!(
+            msgs.is_empty(),
+            "queue failure must not persist a group row"
         );
     });
     p2p_app::db::reset_db_url();
