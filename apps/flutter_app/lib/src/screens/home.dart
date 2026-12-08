@@ -224,6 +224,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<List<DiscoveredShare>> _discoveredShares = ValueNotifier(
     const [],
   );
+  Future<void> _discoveredMergeQueue = Future<void>.value();
 
   /// The canonical connected-peer set for share actions, broadcast to any open
   /// network/publish/discovery picker. A notifier lets a picker follow a peer
@@ -735,15 +736,21 @@ class _HomeScreenState extends State<HomeScreen> {
   /// Keep the Rust-built offer from a `share_offered` event in the discovery
   /// notifier. Rust parses the wire advertisement into a typed DTO and owns the
   /// merge/dedup policy; Dart only keeps the resulting list as UI state.
-  Future<void> _recordDiscoveredOffer(SwarmEventJson event) async {
+  ///
+  /// Merges are serialized so two rapid offers cannot read the same stale rows.
+  void _recordDiscoveredOffer(SwarmEventJson event) {
     final offer = event.shareOffer;
     final peerId = event.peerId;
     if (offer == null || peerId == null) return;
-    _discoveredShares.value = await nodeApi.mergeDiscoveredShareRows(
-      rows: _discoveredShares.value,
-      peerId: peerId,
-      offer: offer,
-    );
+    _discoveredMergeQueue = _discoveredMergeQueue.catchError((_) {}).then((
+      _,
+    ) async {
+      _discoveredShares.value = await nodeApi.mergeDiscoveredShareRows(
+        rows: _discoveredShares.value,
+        peerId: peerId,
+        offer: offer,
+      );
+    });
   }
 
   Future<void> _createGroup(String name) async {
@@ -926,7 +933,7 @@ class _HomeScreenState extends State<HomeScreen> {
       // rendered in Rust and shown verbatim by an open File shares route.
       case 'share_offered':
         _recordShareNotice(event);
-        unawaited(_recordDiscoveredOffer(event));
+        _recordDiscoveredOffer(event);
         _refreshShares();
         break;
       case 'share_updated':
