@@ -156,4 +156,80 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('live incoming'), findsOneWidget);
   });
+
+  testWidgets(
+    'dm session: incoming while scrolled up shows the unread banner and jumping clears it',
+    (tester) async {
+      final history = [
+        for (var i = 0; i < 40; i++)
+          _message(
+            i + 1,
+            'history $i',
+            msgId: 'dm-$i',
+            peerId: 'peer-1',
+            sender: 'Alice',
+          ),
+      ];
+      final fake = FakeNodeApi();
+      fake.loadDmMessagesOverride = (_, _) => history;
+      fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+      fake.saveIncomingMessageOverride =
+          (
+            content,
+            peerId,
+            isDirect,
+            nickname,
+            latency,
+            msgId,
+            replyTo,
+            encrypted,
+            attachment,
+          ) => _message(
+            99,
+            content,
+            peerId: peerId,
+            msgId: msgId,
+            sender: nickname,
+          );
+      nodeApi = fake;
+      startEventPolling();
+      addTearDown(stopEventPolling);
+
+      await tester.pumpWidget(
+        MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.drag(
+        find.byType(SingleChildScrollView).last,
+        const Offset(0, 600),
+      );
+      await tester.pumpAndSettle();
+
+      history.add(
+        _message(
+          41,
+          'while away',
+          msgId: 'dm-40',
+          peerId: 'peer-1',
+          sender: 'Alice',
+        ),
+      );
+      fake.deliverEvent(
+        const SwarmEventJson(
+          eventType: 'dm',
+          peerId: 'peer-1',
+          content: 'while away',
+          encrypted: false,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('1 new'), findsOneWidget);
+
+      await tester.tap(find.text('1 new'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 new'), findsNothing);
+      expect(find.text('while away'), findsOneWidget);
+    },
+  );
 }

@@ -215,7 +215,7 @@
 | unit   | unit_relay.rs                      |    51 |  1450 |     2 | Test file                             |
 | unit   | unit_reply.rs                      |   230 |  8222 |     3 | Test file                             |
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
-| unit   | unit_shares.rs                     |  2136 | 77614 |     6 | shares module tests                   |
+| unit   | unit_shares.rs                     |  2146 | 77974 |     6 | shares module tests                   |
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
 | unit   | unit_swarm_handler.rs              |   580 | 19352 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_transcript.rs                 |   120 |  3371 |     3 | Test file                             |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1507 | 52480 |     9 | Test file                             |
 
-**Total:** 78 test files, 45,374 lines, 1,551,955 characters
+**Total:** 78 test files, 45,384 lines, 1,552,315 characters
 
 ## Dart Source Files
 
@@ -324,7 +324,7 @@
 | widget  | call_screen_test.dart            |   737 | 22466 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart           |   938 | 30854 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart         |    71 |  1965 |     3 | Device-binding prompt tests           |
-| widget  | dm_chat_session_test.dart        |   159 |  4331 |     5 | Dart test file                        |
+| widget  | dm_chat_session_test.dart        |   235 |  6303 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart         |   288 |  9088 |     6 | Dart test file                        |
 | widget  | group_chat_session_test.dart     |   251 |  7472 |     5 | Dart test file                        |
 | widget  | group_list_test.dart             |   233 |  7295 |     5 | Group list widget tests               |
@@ -350,7 +350,7 @@
 | widget  | share_upload_test.dart           |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                 |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 43 test files, 16,146 lines, 502,848 characters
+**Total:** 43 test files, 16,222 lines, 504,820 characters
 
 ## Kotlin Source Files
 
