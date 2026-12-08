@@ -370,4 +370,55 @@ void main() {
     );
     expect(find.textContaining('fake.txt'), findsNothing);
   });
+
+  testWidgets('group attachment send failure keeps reply draft', (
+    tester,
+  ) async {
+    final previousPick = pickFileOverride;
+    pickFileOverride = () async =>
+        const PickedAttachment(path: '/tmp/fake.txt', name: 'fake.txt');
+    addTearDown(() => pickFileOverride = previousPick);
+
+    final fake = FakeNodeApi()
+      ..loadGroupMessagesOverride = (_, _) => [
+        _message(
+          1,
+          'hello',
+          msgId: 'wire-1',
+          peerId: 'group-peer',
+          sender: 'Alice',
+        ),
+      ];
+    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+        ReplyRef(
+          msgId: msgId ?? 'wire-1',
+          sender: sender ?? 'Alice',
+          preview: content,
+        );
+    fake.saveOutgoingGroupOverride = (_, _, _) {
+      throw Exception('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Failed to send group attachment: Exception: boom'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+    expect(find.textContaining('fake.txt'), findsNothing);
+  });
 }
