@@ -12,24 +12,33 @@ import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
-/// Canonical sender label for a message row: the Rust-resolved nickname (our
-/// own rows carry the installed self nickname; others the announced/petname
-/// label) or the short peer id tail (`shortIdTail`, the same last-8 rule as
-/// Rust's `fmt::short_peer_id` and the TUI transcript tag), with `Me` only as
-/// a last-resort own-row label. Shared by the bubble header and the
-/// copy-to-clipboard transcript, and mirrored by `mobile_api::reply_sender_label`
-/// for the frozen quote.
+/// Canonical sender label from message fields. Mirrors Rust
+/// `mobile_api::message_sender_label` (nickname > Me(for own) > peer-id tail
+/// > Unknown). Kept as the single Dart fallback for FRB-less tests / cold web
+/// misses; live paths prefer the Rust-backed sync NodeApi method.
+String messageSenderLabelFromParts({
+  String? senderNickname,
+  String? peerId,
+  required bool isOwn,
+}) {
+  if (senderNickname != null) return senderNickname;
+  if (isOwn) return 'Me';
+  if (peerId == null) return 'Unknown';
+  return shortIdTail(peerId);
+}
+
+/// Canonical sender label for a message row. Delegates to
+/// [messageSenderLabelFromParts] (single Dart fallback rule).
 ///
 /// [isOwn] defaults to the wire rule (`peerId == null`) but can be supplied by
 /// widgets that track ownership separately (e.g. `MessageBubble`).
 String messageSenderLabel(ChatMessage message, {bool? isOwn}) {
   final own = isOwn ?? message.peerId == null;
-  final nickname = message.senderNickname;
-  if (nickname != null) return nickname;
-  if (own) return 'Me';
-  final peerId = message.peerId;
-  if (peerId == null) return 'Unknown';
-  return shortIdTail(peerId);
+  return messageSenderLabelFromParts(
+    senderNickname: message.senderNickname,
+    peerId: message.peerId,
+    isOwn: own,
+  );
 }
 
 /// Mirrors Rust `reply::preview_line`: collapses whitespace to one bounded line.

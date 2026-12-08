@@ -168,13 +168,11 @@ class FakeNodeApi implements NodeApi {
     String? senderNickname,
     String? peerId,
     required bool isOwn,
-  }) {
-    if (senderNickname != null) return senderNickname;
-    if (isOwn) return 'Me';
-    if (peerId == null) return 'Unknown';
-    if (peerId.length <= 8) return peerId;
-    return peerId.substring(peerId.length - 8);
-  }
+  }) => reply_util.messageSenderLabelFromParts(
+    senderNickname: senderNickname,
+    peerId: peerId,
+    isOwn: isOwn,
+  );
 
   @override
   Future<String> quotedHeader({required ReplyRef reply}) async {
