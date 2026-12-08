@@ -48,4 +48,18 @@ void main() {
     expect(origin.label, 'Local nickname');
     expect(origin.detail, 'You set this nickname for the peer.');
   });
+
+  test('FakeNodeApi.nameOriginSync mirrors canonical fallback', () {
+    final api = FakeNodeApi();
+    final origin = api.nameOriginSync(
+      localNickname: null,
+      receivedNickname: 'Remote',
+    );
+    expect(origin, isNotNull);
+    expect(origin!.label, 'Received nickname');
+    expect(
+      origin.detail,
+      'Announced by the peer. (Receipt time is not tracked.)',
+    );
+  });
 }

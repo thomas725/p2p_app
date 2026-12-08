@@ -34,6 +34,7 @@ class PeerInfoScreen extends StatefulWidget {
     this.onLinkDevice,
     this.peerRows,
     this.contactRows,
+    this.nameOriginResolver = nameOrigin,
   });
   final MobilePeerRecord peer;
   final bool serviceRunning;
@@ -90,6 +91,12 @@ class PeerInfoScreen extends StatefulWidget {
   /// fallback for standalone embeds and synthesized message senders.
   final ValueListenable<List<MobilePeerRecord>>? peerRows;
   final ValueListenable<List<MobileContactRow>>? contactRows;
+
+  /// Resolves name-origin from local/received nicknames. Defaults to the Dart
+  /// mirror so FRB-less tests still render; Home passes the Rust-backed sync
+  /// resolver so the real screen uses the canonical source.
+  final NameOrigin Function({String? localNickname, String? receivedNickname})
+  nameOriginResolver;
 
   @override
   State<PeerInfoScreen> createState() => _PeerInfoScreenState();
@@ -249,10 +256,13 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
 
   // Where the displayed name came from: local nickname > received > generated.
   // Mirrors Rust `nickname::name_origin` (the canonical source).
-  static NameOrigin _origin({
+  NameOrigin _origin({
     required String? localNickname,
     required String? nickname,
-  }) => nameOrigin(localNickname: localNickname, receivedNickname: nickname);
+  }) => widget.nameOriginResolver(
+    localNickname: localNickname,
+    receivedNickname: nickname,
+  );
 
   Future<void> _editNickname(MobilePeerRecord peer) async {
     final save = widget.onEditLocalNickname;

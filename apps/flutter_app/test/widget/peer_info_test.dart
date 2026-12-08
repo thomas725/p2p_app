@@ -13,6 +13,7 @@ import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/screens/peer_info.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
 PeerQuality quality({
   String peerId = 'peer-abc',
@@ -157,6 +158,24 @@ void main() {
       find.text('Announced by the peer. (Receipt time is not tracked.)'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('uses injected nameOriginResolver (Rust-backed seam)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PeerInfoScreen(
+          peer: peer(),
+          serviceRunning: true,
+          nameOriginResolver:
+              ({String? localNickname, String? receivedNickname}) =>
+                  const NameOrigin(label: 'Rust origin', detail: 'From Rust.'),
+        ),
+      ),
+    );
+    expect(find.text('Rust origin'), findsOneWidget);
+    expect(find.text('From Rust.'), findsOneWidget);
   });
 
   testWidgets('editing the local nickname persists and updates the page', (

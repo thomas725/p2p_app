@@ -17,7 +17,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         ReviseShareManifestForDeletionParams;
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareManifest;
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
-import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart' hide nameOrigin;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
@@ -1421,6 +1421,19 @@ class _HomeScreenState extends State<HomeScreen> {
     return null;
   }
 
+  NameOrigin _resolveNameOrigin({
+    String? localNickname,
+    String? receivedNickname,
+  }) =>
+      nodeApi.nameOriginSync(
+        localNickname: localNickname,
+        receivedNickname: receivedNickname,
+      ) ??
+      nameOrigin(
+        localNickname: localNickname,
+        receivedNickname: receivedNickname,
+      );
+
   /// Contact rows pass their best device ([MobileContactRow.deviceRows] is
   /// sorted by the canonical model, so the first device is the newest); device
   /// sub-rows pass the exact device the row represents.
@@ -1443,6 +1456,7 @@ class _HomeScreenState extends State<HomeScreen> {
           onLinkDevice: (p) => _sendIntroToPeer(p.peerId, p.displayName),
           peerRows: _peerRows,
           contactRows: _contactRows,
+          nameOriginResolver: _resolveNameOrigin,
         ),
       ),
     );
@@ -1793,6 +1807,7 @@ class _HomeScreenState extends State<HomeScreen> {
           toggleBlock: _togglePeerBlock,
           onOpenPeerInfo: _openPeerInfoForPeerId,
           onLinkDevice: (p) => _sendIntroToPeer(p.peerId, p.displayName),
+          nameOriginResolver: _resolveNameOrigin,
           peerRows: _peerRows,
           contactRows: _contactRows,
         ),

@@ -78,6 +78,7 @@ class HttpNodeApi implements NodeApi {
   /// pure, so a memo hit is exactly Rust's answer (see
   /// [formatTimeHhmmSync]).
   final Map<String, String> _timeFormatCache = {};
+  final Map<String, ui.NameOrigin> _nameOriginCache = {};
 
   @override
   bool get isRemoteTransport => true;
@@ -1488,6 +1489,15 @@ class HttpNodeApi implements NodeApi {
     });
   }
 
+  String _nameOriginCacheKey(String? localNickname, String? receivedNickname) =>
+      '${localNickname ?? ''}\u0000${receivedNickname ?? ''}';
+
+  @override
+  ui.NameOrigin? nameOriginSync({
+    String? localNickname,
+    String? receivedNickname,
+  }) => _nameOriginCache[_nameOriginCacheKey(localNickname, receivedNickname)];
+
   @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
@@ -1499,10 +1509,13 @@ class HttpNodeApi implements NodeApi {
               'receivedNickname': receivedNickname,
             })
             as Map;
-    return ui.NameOrigin(
+    final value = ui.NameOrigin(
       label: raw['label'] as String,
       detail: raw['detail'] as String,
     );
+    _nameOriginCache[_nameOriginCacheKey(localNickname, receivedNickname)] =
+        value;
+    return value;
   }
 
   @override

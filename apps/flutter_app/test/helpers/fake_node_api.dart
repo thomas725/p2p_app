@@ -134,7 +134,16 @@ class FakeNodeApi implements NodeApi {
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,
-  }) async => ui.nameOrigin(
+  }) async => nameOriginSync(
+    localNickname: localNickname,
+    receivedNickname: receivedNickname,
+  )!;
+
+  @override
+  ui.NameOrigin? nameOriginSync({
+    String? localNickname,
+    String? receivedNickname,
+  }) => ui.nameOrigin(
     localNickname: localNickname,
     receivedNickname: receivedNickname,
   );

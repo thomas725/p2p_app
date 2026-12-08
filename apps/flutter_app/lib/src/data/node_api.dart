@@ -594,8 +594,16 @@ abstract class NodeApi {
   String? formatTimeHhmmSync({required String dt});
 
   /// Canonical name-origin classification (local > received > generated).
-  /// Web uses Rust; native uses the same canonical local rule until FRB regen.
   Future<ui.NameOrigin> nameOrigin({
+    String? localNickname,
+    String? receivedNickname,
+  });
+
+  /// Synchronous variant of [nameOrigin] for render paths. The in-process
+  /// transport answers from Rust sync; the remote transport returns a memoized
+  /// Rust answer, or `null` on a cold miss. Callers must fall back to a local
+  /// rule (or await [nameOrigin]) on `null`.
+  ui.NameOrigin? nameOriginSync({
     String? localNickname,
     String? receivedNickname,
   });

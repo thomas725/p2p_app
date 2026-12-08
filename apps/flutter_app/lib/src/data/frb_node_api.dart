@@ -744,7 +744,16 @@ class FrbNodeApi implements NodeApi {
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,
-  }) async {
+  }) async => nameOriginSync(
+    localNickname: localNickname,
+    receivedNickname: receivedNickname,
+  )!;
+
+  @override
+  ui.NameOrigin? nameOriginSync({
+    String? localNickname,
+    String? receivedNickname,
+  }) {
     final origin = mobile.nameOrigin(
       localNickname: localNickname,
       receivedNickname: receivedNickname,
