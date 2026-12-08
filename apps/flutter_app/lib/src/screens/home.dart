@@ -218,9 +218,9 @@ class _HomeScreenState extends State<HomeScreen> {
   /// File shares route so it matches the TUI Shares tab.
   final ValueNotifier<String?> _shareNotice = ValueNotifier(null);
 
-  /// Offers announced by peers, keyed by peer/share id in
-  /// [mergeDiscoveredShares]. A notifier lets an open discovery route see new
-  /// `share_offered` events without being rebuilt.
+  /// Offers announced by peers. Rust owns merge/dedup policy
+  /// (`mergeDiscoveredShareRows`); this notifier only holds the resulting rows
+  /// so an open discovery route sees new `share_offered` events without rebuild.
   final ValueNotifier<List<DiscoveredShare>> _discoveredShares = ValueNotifier(
     const [],
   );
@@ -733,17 +733,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   /// Keep the Rust-built offer from a `share_offered` event in the discovery
-  /// notifier. Rust parses the wire advertisement into a typed DTO, so no
-  /// frontend re-decodes JSON; only the merge stays here because the notifier
-  /// is Dart state.
-  void _recordDiscoveredOffer(SwarmEventJson event) {
+  /// notifier. Rust parses the wire advertisement into a typed DTO and owns the
+  /// merge/dedup policy; Dart only keeps the resulting list as UI state.
+  Future<void> _recordDiscoveredOffer(SwarmEventJson event) async {
     final offer = event.shareOffer;
     final peerId = event.peerId;
     if (offer == null || peerId == null) return;
-    _discoveredShares.value = mergeDiscoveredShares(
-      _discoveredShares.value,
-      peerId,
-      offer,
+    _discoveredShares.value = await nodeApi.mergeDiscoveredShareRows(
+      rows: _discoveredShares.value,
+      peerId: peerId,
+      offer: offer,
     );
   }
 
@@ -927,7 +926,7 @@ class _HomeScreenState extends State<HomeScreen> {
       // rendered in Rust and shown verbatim by an open File shares route.
       case 'share_offered':
         _recordShareNotice(event);
-        _recordDiscoveredOffer(event);
+        unawaited(_recordDiscoveredOffer(event));
         _refreshShares();
         break;
       case 'share_updated':

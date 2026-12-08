@@ -647,6 +647,24 @@ class FrbNodeApi implements NodeApi {
   }) => bridge.acceptShareOffer(offer: offer);
 
   @override
+  Future<List<({String peerId, shares.ShareOffer offer})>>
+  mergeDiscoveredShareRows({
+    required List<({String peerId, shares.ShareOffer offer})> rows,
+    required String peerId,
+    required shares.ShareOffer offer,
+  }) async {
+    final merged = await bridge.mergeDiscoveredShareRows(
+      rows: [
+        for (final row in rows)
+          bridge.MobileDiscoveredShare(peerId: row.peerId, offer: row.offer),
+      ],
+      peerId: peerId,
+      offer: offer,
+    );
+    return [for (final row in merged) (peerId: row.peerId, offer: row.offer)];
+  }
+
+  @override
   Future<shares.ShareManifest> snapshotShare({
     required String shareId,
     required String root,

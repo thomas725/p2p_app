@@ -172,6 +172,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MobileDeviceInfo> dco_decode_list_mobile_device_info(dynamic raw);
 
   @protected
+  List<MobileDiscoveredShare> dco_decode_list_mobile_discovered_share(
+    dynamic raw,
+  );
+
+  @protected
   List<MobileGroup> dco_decode_list_mobile_group(dynamic raw);
 
   @protected
@@ -241,6 +246,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MobileDeviceInfo dco_decode_mobile_device_info(dynamic raw);
+
+  @protected
+  MobileDiscoveredShare dco_decode_mobile_discovered_share(dynamic raw);
 
   @protected
   MobileGroup dco_decode_mobile_group(dynamic raw);
@@ -559,6 +567,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<MobileDiscoveredShare> sse_decode_list_mobile_discovered_share(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<MobileGroup> sse_decode_list_mobile_group(SseDeserializer deserializer);
 
   @protected
@@ -646,6 +659,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MobileDeviceInfo sse_decode_mobile_device_info(SseDeserializer deserializer);
+
+  @protected
+  MobileDiscoveredShare sse_decode_mobile_discovered_share(
+    SseDeserializer deserializer,
+  );
 
   @protected
   MobileGroup sse_decode_mobile_group(SseDeserializer deserializer);
@@ -1029,6 +1047,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_mobile_discovered_share(
+    List<MobileDiscoveredShare> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_mobile_group(
     List<MobileGroup> self,
     SseSerializer serializer,
@@ -1160,6 +1184,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_mobile_device_info(
     MobileDeviceInfo self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_mobile_discovered_share(
+    MobileDiscoveredShare self,
     SseSerializer serializer,
   );
 

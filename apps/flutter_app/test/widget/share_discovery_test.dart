@@ -9,6 +9,8 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareKind, ShareOffer;
 import 'package:p2p_app_flutter/src/screens/share_discovery.dart';
 
+import '../helpers/fake_node_api.dart';
+
 ShareOffer offer(String id, String name) => ShareOffer(
   shareId: id,
   name: name,
@@ -139,15 +141,16 @@ void main() {
     );
   });
 
-  testWidgets('merge deduplicates retransmits but keeps peers separate', (
-    tester,
-  ) async {
+  test('merge deduplicates retransmits but keeps peers separate', () async {
     final first = offer('share-a', 'Docs');
     final renamed = offer('share-a', 'Renamed');
-    final merged = mergeDiscoveredShares(
-      [(peerId: 'peer-1', offer: first), (peerId: 'peer-2', offer: first)],
-      'peer-1',
-      renamed,
+    final merged = await FakeNodeApi().mergeDiscoveredShareRows(
+      rows: [
+        (peerId: 'peer-1', offer: first),
+        (peerId: 'peer-2', offer: first),
+      ],
+      peerId: 'peer-1',
+      offer: renamed,
     );
 
     expect(merged, hasLength(2));
@@ -156,28 +159,39 @@ void main() {
     expect(merged.last.offer.name, 'Docs');
   });
 
-  test('merge ignores an offer without a share id, like Rust', () {
+  test('merge ignores an offer without a share id, like Rust', () async {
     final existing = [(peerId: 'peer-1', offer: offer('share-a', 'Docs'))];
     expect(
-      mergeDiscoveredShares(existing, 'peer-1', offer('', 'Unusable')),
+      await FakeNodeApi().mergeDiscoveredShareRows(
+        rows: existing,
+        peerId: 'peer-1',
+        offer: offer('', 'Unusable'),
+      ),
       same(existing),
     );
     expect(
-      mergeDiscoveredShares(const [], 'peer-1', offer('', 'Unusable')),
+      await FakeNodeApi().mergeDiscoveredShareRows(
+        rows: const [],
+        peerId: 'peer-1',
+        offer: offer('', 'Unusable'),
+      ),
       isEmpty,
     );
   });
 
-  test('merge keeps same peer different share ids separate, like Rust', () {
-    final merged = mergeDiscoveredShares(
-      [(peerId: 'peer-1', offer: offer('share-a', 'Docs'))],
-      'peer-1',
-      offer('share-b', 'Photos'),
-    );
-    expect(merged, hasLength(2));
-    expect(merged[0].offer.shareId, 'share-a');
-    expect(merged[1].offer.shareId, 'share-b');
-  });
+  test(
+    'merge keeps same peer different share ids separate, like Rust',
+    () async {
+      final merged = await FakeNodeApi().mergeDiscoveredShareRows(
+        rows: [(peerId: 'peer-1', offer: offer('share-a', 'Docs'))],
+        peerId: 'peer-1',
+        offer: offer('share-b', 'Photos'),
+      );
+      expect(merged, hasLength(2));
+      expect(merged[0].offer.shareId, 'share-a');
+      expect(merged[1].offer.shareId, 'share-b');
+    },
+  );
 
   testWidgets('discovery failure shows an inline error', (tester) async {
     final offers = ValueNotifier<List<DiscoveredShare>>(const []);

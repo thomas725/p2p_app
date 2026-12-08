@@ -1,12 +1,15 @@
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
+import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareOffer;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
-import 'package:p2p_app_flutter/src/util/share_discovery_merge.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
 
-export 'package:p2p_app_flutter/src/util/share_discovery_merge.dart';
+/// One advertised share together with the connection peer that sent it. Peer
+/// identity matters: the same share id from two peers is two separate offers,
+/// and only the connection peer can serve its manifest.
+typedef DiscoveredShare = ({String peerId, ShareOffer offer});
 
 /// Ask a connected peer what it shares, then add an advertised share to this
 /// install's local list. Adding is explicit: an offer is untrusted metadata,

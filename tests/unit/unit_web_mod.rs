@@ -286,6 +286,7 @@ fn documented_params_methods_are_routed() {
         "loadShareManifest",
         "saveShareManifest",
         "acceptShareOffer",
+        "mergeDiscoveredShareRows",
         "snapshotShare",
         "requestPeerShares",
         "requestShareManifest",

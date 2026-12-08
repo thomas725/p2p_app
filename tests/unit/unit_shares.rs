@@ -2109,3 +2109,28 @@ fn merge_discovered_share_ignores_offers_without_an_id() {
     assert_eq!(discovered.len(), 1);
     assert_eq!(discovered[0].offer.name, "Keep me");
 }
+
+#[test]
+fn merge_discovered_share_rows_uses_canonical_policy() {
+    let rows = vec![crate::api::MobileDiscoveredShare {
+        peer_id: "peer-a".to_string(),
+        offer: discovered_offer("share-1", "Old name", 1),
+    }];
+    let merged = crate::api::merge_discovered_share_rows(
+        rows,
+        "peer-a".to_string(),
+        discovered_offer("share-1", "New name", 2),
+    );
+    assert_eq!(merged.len(), 1);
+    assert_eq!(merged[0].peer_id, "peer-a");
+    assert_eq!(merged[0].offer.name, "New name");
+    assert_eq!(merged[0].offer.revision, 2);
+
+    // invalid empty share_id is ignored
+    let merged2 = crate::api::merge_discovered_share_rows(
+        merged.clone(),
+        "peer-a".to_string(),
+        discovered_offer("", "bad", 9),
+    );
+    assert_eq!(merged2, merged);
+}

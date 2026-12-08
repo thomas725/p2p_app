@@ -522,6 +522,13 @@ abstract class NodeApi {
 
   Future<MobileShare> acceptShareOffer({required ShareOffer offer});
 
+  /// Merge a discovered share offer into rows (canonical Rust policy).
+  Future<List<({String peerId, ShareOffer offer})>> mergeDiscoveredShareRows({
+    required List<({String peerId, ShareOffer offer})> rows,
+    required String peerId,
+    required ShareOffer offer,
+  });
+
   /// Native-only: the web transport rejects a server-local [root].
   Future<ShareManifest> snapshotShare({
     required String shareId,

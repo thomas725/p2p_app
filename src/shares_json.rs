@@ -126,6 +126,34 @@ impl From<ShareOfferJson> for ShareOffer {
     }
 }
 
+/// Browser view of a discovered share row (peer + advertised offer).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DiscoveredShareJson {
+    /// Peer that advertised the share.
+    pub peer_id: String,
+    /// The advertised offer.
+    pub offer: ShareOfferJson,
+}
+
+impl From<&crate::shares::DiscoveredShare> for DiscoveredShareJson {
+    fn from(row: &crate::shares::DiscoveredShare) -> Self {
+        Self {
+            peer_id: row.peer_id.clone(),
+            offer: ShareOfferJson::from(&row.offer),
+        }
+    }
+}
+
+impl From<DiscoveredShareJson> for crate::shares::DiscoveredShare {
+    fn from(row: DiscoveredShareJson) -> Self {
+        Self {
+            peer_id: row.peer_id,
+            offer: ShareOffer::from(row.offer),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

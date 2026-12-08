@@ -21,15 +21,16 @@ use super::params::{
     DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DialParams,
     EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
     GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    LanOnlyParams, LimitParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
-    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
-    PeerLimitParams, PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams,
-    PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
-    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
-    SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
-    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, StartCallMediaParams,
-    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
-    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
+    LanOnlyParams, LimitParams, MergeDiscoveredShareRowsParams, MessageSenderLabelParams,
+    MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
+    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PublicDhtAddressesParams,
+    PublicDhtEnabledParams, PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams,
+    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
+    SendCallMediaParams, SendDmParams, SendGroupParams, SendParams, ShareGrantParams,
+    ShareIdParams, ShareVisibilityParams, SnapshotShareParams, SortContactsParams,
+    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
+    WebCreateShareParams, WebRenameShareManifestEntryParams,
+    WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -132,6 +133,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "reviseShareManifestForRename"
         | "saveShareManifest"
         | "acceptShareOffer"
+        | "mergeDiscoveredShareRows"
         | "snapshotShare"
         | "addFilesToShare"
         | "addUploadedFileToShare"
@@ -291,6 +293,29 @@ fn add_uploaded_file_to_share_arm(params: Value) -> Result<Value, String> {
     ))
 }
 
+fn merge_discovered_share_rows(params: Value) -> Result<Value, String> {
+    let p: MergeDiscoveredShareRowsParams = parse(params)?;
+    let rows = p
+        .rows
+        .into_iter()
+        .map(|row| api::MobileDiscoveredShare {
+            peer_id: row.peer_id,
+            offer: crate::shares::ShareOffer::from(row.offer),
+        })
+        .collect();
+    let merged =
+        api::merge_discovered_share_rows(rows, p.peer_id, crate::shares::ShareOffer::from(p.offer));
+    let out: Vec<crate::shares_json::DiscoveredShareJson> = merged
+        .into_iter()
+        .map(|row| {
+            crate::shares_json::DiscoveredShareJson::from(&crate::shares::DiscoveredShare::from(
+                row,
+            ))
+        })
+        .collect();
+    json(Ok(out))
+}
+
 fn shares(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "createShare" => {
@@ -353,6 +378,7 @@ fn shares(method: &str, params: Value) -> Result<Value, String> {
                 p.offer,
             )))
         }
+        "mergeDiscoveredShareRows" => merge_discovered_share_rows(params),
         "snapshotShare" => {
             let _root = parse::<SnapshotShareParams>(params)?.root;
             Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())

@@ -1386,6 +1386,23 @@ class FakeNodeApi implements NodeApi {
       throw UnimplementedError();
 
   @override
+  Future<List<({String peerId, ShareOffer offer})>> mergeDiscoveredShareRows({
+    required List<({String peerId, ShareOffer offer})> rows,
+    required String peerId,
+    required ShareOffer offer,
+  }) async {
+    if (offer.shareId.isEmpty) return rows;
+    final index = rows.indexWhere(
+      (r) => r.peerId == peerId && r.offer.shareId == offer.shareId,
+    );
+    if (index < 0) return [...rows, (peerId: peerId, offer: offer)];
+    return [
+      for (var i = 0; i < rows.length; i++)
+        if (i == index) (peerId: peerId, offer: offer) else rows[i],
+    ];
+  }
+
+  @override
   Future<ShareManifest> snapshotShare({
     required String shareId,
     required String root,

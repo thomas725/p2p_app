@@ -1364,6 +1364,31 @@ class HttpNodeApi implements NodeApi {
       );
 
   @override
+  Future<List<({String peerId, ShareOffer offer})>> mergeDiscoveredShareRows({
+    required List<({String peerId, ShareOffer offer})> rows,
+    required String peerId,
+    required ShareOffer offer,
+  }) async {
+    final raw =
+        await _call('mergeDiscoveredShareRows', {
+              'rows': [
+                for (final row in rows)
+                  {'peerId': row.peerId, 'offer': shareOfferToJson(row.offer)},
+              ],
+              'peerId': peerId,
+              'offer': shareOfferToJson(offer),
+            })
+            as List;
+    return [
+      for (final row in raw.cast<Map>())
+        (
+          peerId: row['peerId'] as String,
+          offer: shareOfferFromJson(row['offer'] as Map<String, dynamic>),
+        ),
+    ];
+  }
+
+  @override
   Future<ShareManifest> snapshotShare({
     required String shareId,
     required String root,

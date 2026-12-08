@@ -1349,6 +1349,48 @@ pub fn readvertise_share(share_id: &str, peer_id: &str) -> Result<(), String> {
     })
 }
 
+/// One discovered share row (a peer's advertisement). Pairs a connection peer
+/// with the offer it announced; the same share id from different peers is two
+/// rows.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct MobileDiscoveredShare {
+    pub peer_id: String,
+    pub offer: crate::shares::ShareOffer,
+}
+
+impl From<MobileDiscoveredShare> for crate::shares::DiscoveredShare {
+    fn from(v: MobileDiscoveredShare) -> Self {
+        Self {
+            peer_id: v.peer_id,
+            offer: v.offer,
+        }
+    }
+}
+
+impl From<crate::shares::DiscoveredShare> for MobileDiscoveredShare {
+    fn from(v: crate::shares::DiscoveredShare) -> Self {
+        Self {
+            peer_id: v.peer_id,
+            offer: v.offer,
+        }
+    }
+}
+
+/// Merge one discovered share offer into rows using Rust's canonical policy.
+///
+/// Empty `share_id` offers are ignored. An existing `(peer_id, share_id)` row
+/// is replaced by the newer offer.
+#[must_use]
+pub fn merge_discovered_share_rows(
+    rows: Vec<MobileDiscoveredShare>,
+    peer_id: String,
+    offer: crate::shares::ShareOffer,
+) -> Vec<MobileDiscoveredShare> {
+    let mut inner: Vec<crate::shares::DiscoveredShare> = rows.into_iter().map(Into::into).collect();
+    crate::shares::merge_discovered_share(&mut inner, peer_id, offer);
+    inner.into_iter().map(Into::into).collect()
+}
+
 /// Submit a new snapshot based on a specific revision. The owner rejects stale
 /// writes so the caller must refresh and retry.
 ///

@@ -20,7 +20,7 @@ import 'shares.dart';
 import 'theme.dart';
 
 // These functions are ignored because they are not marked as `pub`: `local_share_owner`, `parse_share_kind`, `parse_share_mode`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `get_db_encryption_mode`, `set_db_encryption_mode`
 
 /// Initialize the mobile database at the given path and return peer info.
@@ -1059,6 +1059,20 @@ Future<void> readvertiseShare({
   peerId: peerId,
 );
 
+/// Merge one discovered share offer into rows using Rust's canonical policy.
+///
+/// Empty `share_id` offers are ignored. An existing `(peer_id, share_id)` row
+/// is replaced by the newer offer.
+Future<List<MobileDiscoveredShare>> mergeDiscoveredShareRows({
+  required List<MobileDiscoveredShare> rows,
+  required String peerId,
+  required ShareOffer offer,
+}) => RustLib.instance.api.crateApiMergeDiscoveredShareRows(
+  rows: rows,
+  peerId: peerId,
+  offer: offer,
+);
+
 /// Submit a new snapshot based on a specific revision. The owner rejects stale
 /// writes so the caller must refresh and retry.
 ///
@@ -1132,6 +1146,27 @@ class CreateShareParams {
           kind == other.kind &&
           publicWrite == other.publicWrite &&
           localRoot == other.localRoot;
+}
+
+/// One discovered share row (a peer's advertisement). Pairs a connection peer
+/// with the offer it announced; the same share id from different peers is two
+/// rows.
+class MobileDiscoveredShare {
+  final String peerId;
+  final ShareOffer offer;
+
+  const MobileDiscoveredShare({required this.peerId, required this.offer});
+
+  @override
+  int get hashCode => peerId.hashCode ^ offer.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MobileDiscoveredShare &&
+          runtimeType == other.runtimeType &&
+          peerId == other.peerId &&
+          offer == other.offer;
 }
 
 /// One share as both frontends see it. The domain type is deliberately not

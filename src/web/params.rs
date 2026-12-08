@@ -541,6 +541,14 @@ pub struct AcceptShareOfferParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct MergeDiscoveredShareRowsParams {
+    pub rows: Vec<crate::shares_json::DiscoveredShareJson>,
+    pub peer_id: String,
+    pub offer: crate::shares_json::ShareOfferJson,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SnapshotShareParams {
     pub root: String,
 }
