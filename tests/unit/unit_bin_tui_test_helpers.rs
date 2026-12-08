@@ -10,7 +10,7 @@
     clippy::significant_drop_tightening
 )]
 
-use crate::tui::event_source::InputEvent;
+use crate::tui::main_loop::InputEvent;
 use crate::tui::main_loop::RenderEvent;
 use crate::tui::state::{AppState, SharedState};
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers, MouseEvent};

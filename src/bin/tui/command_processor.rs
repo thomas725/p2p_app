@@ -6,8 +6,8 @@
 //! owns the loop, so it stays a thin orchestrator.
 
 use super::command_events::process_swarm_event;
-use super::event_source::InputEvent;
 use super::input_processor::process_input_event;
+use super::main_loop::InputEvent;
 use super::main_loop::RenderEvent;
 use super::state::SharedState;
 use p2p_app::{SwarmCommand, SwarmEvent, p2plog_debug};

@@ -1674,7 +1674,7 @@ async fn test_command_processor_stops_on_input_exit() {
 
     // Send Ctrl+Q (exit signal)
     input_tx
-        .send(crate::tui::event_source::InputEvent::Key(
+        .send(crate::tui::main_loop::InputEvent::Key(
             crossterm::event::KeyEvent::new(
                 crossterm::event::KeyCode::Char('q'),
                 crossterm::event::KeyModifiers::CONTROL,

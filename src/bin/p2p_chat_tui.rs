@@ -74,7 +74,6 @@ mod tui {
     pub mod contact_actions;
     pub mod early_out;
     pub mod event_appliers;
-    pub mod event_source;
     pub mod group_actions;
     pub mod input_processor;
     pub mod key_probe;

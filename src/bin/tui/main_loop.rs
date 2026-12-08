@@ -1,4 +1,6 @@
 use super::state::CHANNEL_CAPACITY;
+use super::state::FRAME_TIME_MS;
+use crossterm::event::{Event, KeyEvent, MouseEvent, poll, read};
 use p2p_app::generated::models_queryable::{MessageReceipt, Peer};
 use p2p_app::p2plog_debug;
 use p2p_app::peers::KnownPeer;
@@ -8,6 +10,7 @@ use ratatui::backend::CrosstermBackend;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::io::Write;
 use std::sync::Arc;
+use std::time::Duration;
 use tokio::sync::Mutex;
 use tokio::sync::mpsc;
 
@@ -15,6 +18,39 @@ use tokio::sync::mpsc;
 // Type aliases for organized receipt data
 type BroadcastReceipts = HashMap<String, HashMap<String, f64>>;
 type DmReceipts = HashMap<String, (String, f64)>;
+
+/// Terminal input event consumed by the command processor.
+#[derive(Debug)]
+pub enum InputEvent {
+    Key(KeyEvent),
+    Mouse(MouseEvent),
+}
+
+pub(super) const fn crossterm_event_to_input_event(event: &Event) -> Option<InputEvent> {
+    match event {
+        Event::Key(key) => Some(InputEvent::Key(*key)),
+        Event::Mouse(mouse) => Some(InputEvent::Mouse(*mouse)),
+        _ => None,
+    }
+}
+
+/// Polls terminal events and forwards them to the command processor.
+pub(super) fn spawn_input_handler(
+    input_tx: mpsc::Sender<InputEvent>,
+) -> tokio::task::JoinHandle<()> {
+    tokio::spawn(async move {
+        loop {
+            if poll(Duration::ZERO).ok() == Some(true)
+                && let Ok(event) = read()
+                && let Some(input) = crossterm_event_to_input_event(&event)
+            {
+                let _ = input_tx.send(input).await;
+            } else {
+                tokio::time::sleep(Duration::from_millis(FRAME_TIME_MS)).await;
+            }
+        }
+    })
+}
 
 fn extract_nickname_maps(
     peers: &[Peer],
@@ -359,7 +395,7 @@ pub async fn run_new_tui() -> color_eyre::Result<()> {
     }
 
     // EventSource sends InputEvent to this channel
-    let event_source = super::event_source::spawn_input_handler(input_tx);
+    let event_source = spawn_input_handler(input_tx);
 
     // CommandProcessor receives both InputEvent and SwarmEvent, sends RenderEvent and SwarmCommand
     let (command_processor, _) = super::command_processor::spawn_command_processor(

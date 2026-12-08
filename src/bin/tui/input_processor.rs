@@ -7,8 +7,8 @@ use super::early_out::{
     dismiss_popup, handle_close_dm_tab, handle_esc_key, is_shortcuts_help_key,
     popup_dismissal_feeds_editor,
 };
-use super::event_source::InputEvent;
 use super::group_actions::create_or_join_group;
+use super::main_loop::InputEvent;
 use super::main_loop::RenderEvent;
 use super::message_actions::{confirm_edit_message, confirm_reaction, handle_quick_reaction_key};
 use super::navigation_actions::{
