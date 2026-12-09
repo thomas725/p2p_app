@@ -6,45 +6,20 @@
 #endif
 
 #include "flutter/generated_plugin_registrant.h"
+#include "tray_controller.h"
 
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
-  GtkWindow* main_window;
-  GtkStatusIcon* tray_icon;
-  gboolean quitting;
+  P2pTrayController tray;
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
-static void show_main_window(MyApplication* self) {
-  if (self->main_window == nullptr) {
-    return;
-  }
-  gtk_widget_show(GTK_WIDGET(self->main_window));
-  gtk_window_present(self->main_window);
-}
-
-static void hide_main_window(MyApplication* self) {
-  if (self->main_window == nullptr) {
-    return;
-  }
-  gtk_widget_hide(GTK_WIDGET(self->main_window));
-}
-
-static void toggle_main_window(MyApplication* self) {
-  if (self->main_window == nullptr) {
-    return;
-  }
-  if (gtk_widget_get_visible(GTK_WIDGET(self->main_window))) {
-    hide_main_window(self);
-  } else {
-    show_main_window(self);
-  }
-}
+static void toggle_main_window(MyApplication* self) { p2p_tray_toggle_window(&self->tray); }
 
 static void quit_application(MyApplication* self) {
-  self->quitting = TRUE;
+  p2p_tray_request_quit(&self->tray);
   g_application_quit(G_APPLICATION(self));
 }
 
@@ -56,14 +31,8 @@ static void first_frame_cb(MyApplication* self, FlView* view) {
 static gboolean on_window_delete_event(GtkWidget* /*widget*/, GdkEvent* /*event*/,
                                        gpointer user_data) {
   MyApplication* self = MY_APPLICATION(user_data);
-  if (self->quitting) {
-    return FALSE;
-  }
-  // Minimize to tray instead of exiting so the node keeps running. Only when
-  // a tray icon exists; otherwise closing the window would strand a headless
-  // process with no way to restore it.
-  if (self->tray_icon != nullptr) {
-    hide_main_window(self);
+  if (p2p_tray_should_hide_on_close(&self->tray)) {
+    p2p_tray_hide_window(&self->tray);
     return TRUE;
   }
   return FALSE;
@@ -78,9 +47,7 @@ static void on_tray_popup_menu(GtkStatusIcon* status_icon, guint button,
   MyApplication* self = MY_APPLICATION(user_data);
   GtkWidget* menu = gtk_menu_new();
 
-  const gboolean visible =
-      self->main_window != nullptr &&
-      gtk_widget_get_visible(GTK_WIDGET(self->main_window));
+  const gboolean visible = p2p_tray_window_is_visible(&self->tray);
   GtkWidget* toggle_item =
       gtk_menu_item_new_with_label(visible ? "Hide window" : "Show window");
   g_signal_connect_swapped(toggle_item, "activate", G_CALLBACK(toggle_main_window),
@@ -109,18 +76,18 @@ static void setup_tray_icon(MyApplication* self) {
   // window close button behaves normally.
   // Suppress deprecation warnings: the project builds with -Wall -Werror.
 G_GNUC_BEGIN_IGNORE_DEPRECATIONS
-  self->tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new-symbolic");
-  if (self->tray_icon == nullptr) {
-    self->tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new");
+  self->tray.tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new-symbolic");
+  if (self->tray.tray_icon == nullptr) {
+    self->tray.tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new");
   }
-  if (self->tray_icon == nullptr) {
+  if (self->tray.tray_icon == nullptr) {
     return;
   }
-  gtk_status_icon_set_tooltip_text(self->tray_icon, "P2P-Chat");
-  gtk_status_icon_set_visible(self->tray_icon, TRUE);
-  g_signal_connect(self->tray_icon, "activate", G_CALLBACK(on_tray_activate),
+  gtk_status_icon_set_tooltip_text(self->tray.tray_icon, "P2P-Chat");
+  gtk_status_icon_set_visible(self->tray.tray_icon, TRUE);
+  g_signal_connect(self->tray.tray_icon, "activate", G_CALLBACK(on_tray_activate),
                    self);
-  g_signal_connect(self->tray_icon, "popup-menu",
+  g_signal_connect(self->tray.tray_icon, "popup-menu",
                    G_CALLBACK(on_tray_popup_menu), self);
 G_GNUC_END_IGNORE_DEPRECATIONS
 }
@@ -130,7 +97,7 @@ static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
   GtkWindow* window =
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
-  self->main_window = window;
+  self->tray.main_window = window;
 
   // Use a header bar when running in GNOME as this is the common style used
   // by applications and is the setup most users will be using (e.g. Ubuntu
@@ -232,7 +199,7 @@ static void my_application_shutdown(GApplication* application) {
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
-  g_clear_object(&self->tray_icon);
+  g_clear_object(&self->tray.tray_icon);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
 }
 
@@ -246,9 +213,7 @@ static void my_application_class_init(MyApplicationClass* klass) {
 }
 
 static void my_application_init(MyApplication* self) {
-  self->main_window = nullptr;
-  self->tray_icon = nullptr;
-  self->quitting = FALSE;
+  p2p_tray_init(&self->tray);
 }
 
 MyApplication* my_application_new() {
