@@ -601,3 +601,22 @@ fn parse_location_interval_trims_and_rejects_garbage() {
     assert_eq!(parse_location_interval("abc"), -1);
     assert_eq!(parse_location_interval(""), -1);
 }
+
+#[test]
+fn preview_line_collapses_whitespace_and_bounds() {
+    assert_eq!(preview_line("  a   b  "), "a b");
+    let long = "x".repeat(100);
+    let out = preview_line(&long);
+    assert_eq!(out.chars().count(), 81); // 80 + ellipsis
+    assert!(out.ends_with('…'));
+}
+
+
+#[test]
+fn preview_line_collapses_and_bounds() {
+    assert_eq!(preview_line("  a   b  "), "a b");
+    let long = "x".repeat(100);
+    let out = preview_line(&long);
+    assert_eq!(out.chars().count(), 81);
+    assert!(out.ends_with('…'));
+}

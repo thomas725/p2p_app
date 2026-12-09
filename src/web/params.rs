@@ -231,6 +231,12 @@ pub struct IdParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct PreviewLineParams {
+    pub value: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct LanOnlyParams {
     pub enabled: bool,
 }

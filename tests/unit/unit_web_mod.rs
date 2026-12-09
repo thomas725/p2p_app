@@ -297,6 +297,7 @@ fn documented_params_methods_are_routed() {
         "publishShareSnapshot",
         "formatTimeHhmm",
         "isAtBottom",
+        "previewLine",
         "parseLocationInterval",
         "messageSenderLabel",
         "nameOrigin",

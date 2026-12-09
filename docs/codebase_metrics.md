@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       116 |
-| Total Rust Lines      |    51,493 |
-| Total Rust Chars      | 1,967,768 |
-| Avg Lines/Rust File   |       443 |
-| Avg Chars/Rust File   |    16,963 |
+| Total Rust Lines      |    51,538 |
+| Total Rust Chars      | 1,969,700 |
+| Avg Lines/Rust File   |       444 |
+| Avg Chars/Rust File   |    16,980 |
 | Total Dart Files      |        69 |
-| Total Dart Lines      |    32,413 |
-| Total Dart Chars      | 1,036,097 |
-| Avg Lines/Dart File   |       469 |
-| Avg Chars/Dart File   |    15,015 |
+| Total Dart Lines      |    32,444 |
+| Total Dart Chars      | 1,037,210 |
+| Avg Lines/Dart File   |       470 |
+| Avg Chars/Dart File   |    15,032 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 190 files, 84,972 lines, 3,043,621 characters
+**Grand Total:** 190 files, 85,048 lines, 3,046,666 characters
 
 ## Rust Source Files
 
@@ -42,7 +42,7 @@
 | src                     | file_transfer.rs       |     5 | 20140 |   507 |        - |       - | Source file                                        |
 | src                     | files.rs               |     6 | 31264 |   813 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                 |     4 |  7423 |   222 |        - |       - | Formatting & display utilities                     |
-| src                     | frb_generated.rs       |     6 | 325845 |  7858 |        - |       - | flutter_rust_bridge codegen                        |
+| src                     | frb_generated.rs       |     6 | 327176 |  7889 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 32890 |   863 |        - |       - | Users, account keys & device bindings              |
@@ -50,7 +50,7 @@
 | src                     | location.rs            |     5 | 31067 |   842 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
-| src                     | mobile_api.rs          |     5 | 21799 |   587 |        - |       - | Mobile FRB API surface                             |
+| src                     | mobile_api.rs          |     5 | 22133 |   596 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs         |     5 | 50655 |  1260 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | net_diag.rs            |     4 | 22750 |   632 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
@@ -139,11 +139,11 @@
 | src/tui_render          | settings.rs            |     5 | 21496 |   614 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8601 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 38294 |  1016 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 38439 |  1015 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
-| src/web                 | params.rs              |     3 | 16042 |   613 |        - |       - | Source file                                        |
+| src/web                 | params.rs              |     3 | 16164 |   619 |        - |       - | Source file                                        |
 
-**Total:** 116 files, 51,493 lines, 1,967,768 characters
+**Total:** 116 files, 51,538 lines, 1,969,700 characters
 
 ## Rust Test Files
 
@@ -205,7 +205,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   603 | 19050 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   622 | 19565 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    51 |  1650 |     2 | Unit tests for network module         |
@@ -225,9 +225,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1511 | 52585 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1512 | 52608 |     9 | Test file                             |
 
-**Total:** 77 test files, 45,802 lines, 1,567,427 characters
+**Total:** 77 test files, 45,822 lines, 1,567,965 characters
 
 ## Dart Source Files
 
@@ -245,11 +245,11 @@
 | lib/src/rust | api.dart                         |     5 | 44190 |  1237 |        - |       - | FRB API bindings (generated)     |
 | lib/src/rust | connected.dart                   |     5 |  1431 |    43 |        - |       - | Dart source file                 |
 | lib/src/rust | direct_invite.dart               |     5 |  2420 |    83 |        - |       - | Dart source file                 |
-| lib/src/rust | frb_generated.dart               |     6 | 255874 |  8173 |        - |       - | flutter_rust_bridge codegen      |
+| lib/src/rust | frb_generated.dart               |     6 | 256671 |  8198 |        - |       - | flutter_rust_bridge codegen      |
 | lib/src/rust | frb_generated.io.dart            |     3 | 34518 |  1438 |        - |       - | FRB IO bindings (generated)      |
 | lib/src/rust | frb_generated.web.dart           |     2 | 34438 |  1438 |        - |       - | FRB web bindings (generated)     |
 | lib/src/rust | location.dart                    |     5 |  6216 |   198 |        - |       - | Dart source file                 |
-| lib/src/rust | mobile_api.dart                  |     5 | 18637 |   556 |        - |       - | Mobile API bindings (generated)  |
+| lib/src/rust | mobile_api.dart                  |     5 | 18953 |   562 |        - |       - | Mobile API bindings (generated)  |
 | lib/src/rust | mobile_node.dart                 |     5 | 17139 |   538 |        - |       - | Mobile node bindings (generated) |
 | lib/src/rust | net_diag.dart                    |     5 |  7968 |   256 |        - |       - | Dart source file                 |
 | lib/src/rust | network_config.dart              |     5 |  1182 |    43 |        - |       - | Dart source file                 |
@@ -303,7 +303,7 @@
 | lib          | ui_utils.dart                    |     3 |  2544 |    65 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 69 files, 32,413 lines, 1,036,097 characters
+**Total:** 69 files, 32,444 lines, 1,037,210 characters
 
 ## Dart Test Files
 

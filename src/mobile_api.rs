@@ -582,6 +582,15 @@ pub fn parse_location_interval(text: &str) -> i64 {
     text.trim().parse::<i64>().unwrap_or(-1)
 }
 
+/// Canonical quote preview: collapse whitespace and bound to 80 chars.
+/// Mirrors Rust `reply::preview_line`; exposed so Flutter's quoted-header
+/// fallback cannot drift from the TUI/web transcript.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn preview_line(value: &str) -> String {
+    crate::reply::preview_line(value)
+}
+
 #[cfg(test)]
 #[path = "../tests/unit/unit_mobile_api.rs"]
 mod tests;

@@ -24,13 +24,13 @@ use super::params::{
     IdParams, IsAtBottomParams, LanOnlyParams, LimitParams, MergeDiscoveredShareRowsParams,
     MessageSenderLabelParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
     NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
-    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
-    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
-    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
-    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
-    SnapshotShareParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
-    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
-    WebCreateShareParams, WebRenameShareManifestEntryParams,
+    PreviewLineParams, PublicDhtAddressesParams, PublicDhtEnabledParams,
+    PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
+    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
+    SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
+    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, SortDevicesParams,
+    SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams,
+    UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
     WebReviseShareManifestForDeletionParams, parse,
 };
 
@@ -77,8 +77,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "directInviteCandidates"
         | "generateDirectInvite"
         | "acceptDirectInvite") => node_state(m, params),
-        m @ ("loadBroadcastMessages"
-        | "loadDmMessages"
+        m @ ("loadBroadcastMessages" | "previewLine" | "loadDmMessages"
         | "deleteMessage"
         | "editMessage"
         | "sendTyping"
@@ -90,17 +89,10 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "saveIncomingMessage") => messages(m, params),
         m @ ("createGroup" | "listGroups" | "loadGroupMessages" | "saveOutgoingGroup"
         | "acceptGroupInvite" | "deleteGroup") => groups(m, params),
-        m @ ("setSelfNickname"
-        | "setPeerLocalNickname"
-        | "setContactNickname"
-        | "validateNickname"
-        | "networkSizeLabel"
-        | "getMyUserId"
-        | "sendDeviceBindingIntro"
-        | "acceptDeviceBinding"
-        | "getUserDevices"
-        | "sendFriendRequest"
-        | "respondFriendRequest") => identity(m, params),
+        m @ ("setSelfNickname" | "setPeerLocalNickname" | "setContactNickname"
+        | "validateNickname" | "networkSizeLabel" | "getMyUserId"
+        | "sendDeviceBindingIntro" | "acceptDeviceBinding" | "getUserDevices"
+        | "sendFriendRequest" | "respondFriendRequest") => identity(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -145,7 +137,10 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "requestShareManifest"
         | "readvertiseShare"
         | "publishShareSnapshot") => shares(m, params),
-        m @ ("buildLocationMessage" | "parseLocationInterval" | "locationMessageUrl" | "locationSessionActive"
+        m @ ("buildLocationMessage"
+        | "parseLocationInterval"
+        | "locationMessageUrl"
+        | "locationSessionActive"
         | "locationSendDue"
         | "locationQueryDue"
         | "loadLocationTrack"
@@ -452,6 +447,10 @@ fn messages(method: &str, params: Value) -> Result<Value, String> {
         "loadBroadcastMessages" => {
             let p: LimitParams = parse(params)?;
             json(api::load_broadcast_messages(p.limit))
+        }
+        "previewLine" => {
+            let p: PreviewLineParams = parse(params)?;
+            ok(crate::mobile_api::preview_line(&p.value))
         }
         "loadDmMessages" => {
             let p: PeerLimitParams = parse(params)?;

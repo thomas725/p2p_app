@@ -145,6 +145,12 @@ List<ContactFilterInput> filterContacts({
 PlatformInt64 parseLocationInterval({required String text}) =>
     RustLib.instance.api.crateMobileApiParseLocationInterval(text: text);
 
+/// Canonical quote preview: collapse whitespace and bound to 80 chars.
+/// Mirrors Rust `reply::preview_line`; exposed so Flutter's quoted-header
+/// fallback cannot drift from the TUI/web transcript.
+String previewLine({required String value}) =>
+    RustLib.instance.api.crateMobileApiPreviewLine(value: value);
+
 /// One contact's searchable identity, as exposed to Flutter for filtering.
 class ContactFilterInput {
   /// Stable contact (user) id.
