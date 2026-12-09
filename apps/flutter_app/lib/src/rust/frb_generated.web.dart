@@ -113,6 +113,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ChatMessageOrigin dco_decode_chat_message_origin(dynamic raw);
 
   @protected
+  ContactFilterInput dco_decode_contact_filter_input(dynamic raw);
+
+  @protected
   ContactSortInput dco_decode_contact_sort_input(dynamic raw);
 
   @protected
@@ -147,6 +150,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ChatMessage> dco_decode_list_chat_message(dynamic raw);
+
+  @protected
+  List<ContactFilterInput> dco_decode_list_contact_filter_input(dynamic raw);
 
   @protected
   List<ContactSortInput> dco_decode_list_contact_sort_input(dynamic raw);
@@ -488,6 +494,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  ContactFilterInput sse_decode_contact_filter_input(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   ContactSortInput sse_decode_contact_sort_input(SseDeserializer deserializer);
 
   @protected
@@ -530,6 +541,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ChatMessage> sse_decode_list_chat_message(SseDeserializer deserializer);
+
+  @protected
+  List<ContactFilterInput> sse_decode_list_contact_filter_input(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<ContactSortInput> sse_decode_list_contact_sort_input(
@@ -948,6 +964,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_contact_filter_input(
+    ContactFilterInput self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_contact_sort_input(
     ContactSortInput self,
     SseSerializer serializer,
@@ -1001,6 +1023,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_chat_message(
     List<ChatMessage> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_contact_filter_input(
+    List<ContactFilterInput> self,
     SseSerializer serializer,
   );
 
