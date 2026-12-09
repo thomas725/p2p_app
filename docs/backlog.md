@@ -260,6 +260,10 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Settings sort helpers moved to Rust (peer IDs + bound devices) | 2026-12-09 | `f9a15255` |
+| Contact-match filter moved to Rust | 2026-12-09 | `7e19c7da` |
+| Flutter sync helpers made exception-safe with Dart fallback | 2026-12-09 | `30522c8f`, `8ccd69cd` |
+| TUI group peer-id slot restore on queue failure | 2026-12-09 | `23aee337` |
 | Share manifest rename revision is Rust-owned (`reviseShareManifestForRename`); Dart no longer rebuilds the manifest | 2026-12-08 | this commit |
 | TUI share-entry rename (`R`) reuses the same Rust revision builder and publish command as Flutter | 2026-12-08 | this commit |
 | FRB codegen unblocked on the `UnavailableKeychain` unit struct (empty braced struct) | 2026-12-08 | this commit |
