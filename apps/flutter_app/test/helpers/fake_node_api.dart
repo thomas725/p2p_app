@@ -275,6 +275,9 @@ class FakeNodeApi implements NodeApi {
   /// Returned by [getPeerQuality] when set; otherwise the call throws.
   PeerQuality? peerQuality;
 
+  /// Returned by [getLogs] when set; otherwise an empty list.
+  List<String> Function()? getLogsOverride;
+
   @override
   Future<String> startNode({required String dbPath}) =>
       throw UnimplementedError();
@@ -286,7 +289,7 @@ class FakeNodeApi implements NodeApi {
   Future<void> stopNode() => throw UnimplementedError();
 
   @override
-  Future<List<String>> getLogs() => throw UnimplementedError();
+  Future<List<String>> getLogs() async => getLogsOverride?.call() ?? const [];
 
   @override
   Future<void> clearLogs() => throw UnimplementedError();
