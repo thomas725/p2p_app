@@ -480,6 +480,18 @@ pub struct SortContactsParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct SortPeerIdsParams {
+    pub peer_ids: Vec<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SortDevicesParams {
+    pub devices: Vec<mobile_api::MobileDeviceInfo>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ShareIdParams {
     pub share_id: String,
 }

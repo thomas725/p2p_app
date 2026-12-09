@@ -41,25 +41,32 @@ class LiveStatus {
   final LastConnection? lastConnection;
 }
 
-/// Peer IDs in the same lexicographic order as the TUI's Settings rows.
-///
-/// Peer IDs are ASCII, so Dart's [String.compareTo] matches Rust's `str::sort`.
-/// Sorting here keeps event-arrival order out of the UI without an FFI round
-/// trip for a plain list of strings.
-List<String> _sortedPeerIds(Iterable<String> peerIds) {
-  final sorted = peerIds.toList();
-  sorted.sort();
-  return sorted;
+
+/// Rust-owned device ordering (peer ID, then bound-at), with the original
+/// Dart mirror as a fallback when the in-process bridge is unavailable
+/// (e.g. web/widget tests).
+List<MobileDeviceInfo> _rustSortDevices(Iterable<MobileDeviceInfo> devices) {
+  final list = devices.toList();
+  try {
+    return sortDevices(devices: list);
+  } catch (_) {
+    list.sort((a, b) {
+      final byPeer = a.peerId.compareTo(b.peerId);
+      return byPeer != 0 ? byPeer : a.boundAt.compareTo(b.boundAt);
+    });
+    return list;
+  }
 }
 
-/// Bound devices in TUI order: peer ID, then bound-at as a stable tiebreak.
-List<MobileDeviceInfo> _sortedDevices(Iterable<MobileDeviceInfo> devices) {
-  final sorted = devices.toList();
-  sorted.sort((a, b) {
-    final byPeer = a.peerId.compareTo(b.peerId);
-    return byPeer != 0 ? byPeer : a.boundAt.compareTo(b.boundAt);
-  });
-  return sorted;
+/// Rust-owned peer-ID ordering, with the original Dart mirror as a fallback.
+List<String> _rustSortPeerIds(Iterable<String> peerIds) {
+  final list = peerIds.toList();
+  try {
+    return sortPeerIds(peerIds: list);
+  } catch (_) {
+    list.sort();
+    return list;
+  }
 }
 
 /// Honest controls reference for the touch-first Flutter/Web UI.
@@ -596,7 +603,7 @@ class _SettingsState extends State<Settings> {
 
   List<Widget> _identitySection(BuildContext context) {
     final status = _statusData;
-    final devices = _sortedDevices(widget.devices);
+    final devices = _rustSortDevices(widget.devices);
     return [
       _nicknameCard(context),
       const SizedBox(height: 8),
@@ -1461,7 +1468,7 @@ class _SettingsState extends State<Settings> {
 
   List<Widget> _connectedPeerRows() {
     return [
-      for (final id in _sortedPeerIds(_live.connectedPeerIds))
+      for (final id in _rustSortPeerIds(_live.connectedPeerIds))
         InkWell(
           onTap: () => widget.onOpenPeerInfo(id),
           child: Padding(

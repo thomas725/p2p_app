@@ -510,3 +510,43 @@ fn get_contacts_with_stats_collapses_user_devices() {
     assert_eq!(row.broadcast_sent_to_peer, 1);
     assert_eq!(row.device_rows.len(), 2);
 }
+
+
+#[test]
+fn sort_peer_ids_is_lexicographic() {
+    let ids = vec!["zeta".to_string(), "alpha".to_string(), "mu".to_string()];
+    let sorted = sort_peer_ids(ids);
+    assert_eq!(sorted, vec!["alpha", "mu", "zeta"]);
+}
+
+#[test]
+fn sort_devices_orders_by_peer_then_bound_at() {
+    let make = |peer: &str, bound: &str| MobileDeviceInfo {
+        claim_id: format!("claim-{peer}"),
+        user_id: "user-1".to_string(),
+        peer_id: peer.to_string(),
+        display_name: peer.to_string(),
+        device_pubkey: vec![],
+        bound_at: bound.to_string(),
+    };
+    let devices = vec![
+        make("peer-b", "2024-01-02 00:00:00"),
+        make("peer-a", "2024-01-03 00:00:00"),
+        make("peer-a", "2024-01-01 00:00:00"),
+        make("peer-b", "2024-01-01 00:00:00"),
+    ];
+    let sorted = sort_devices(devices);
+    let keys: Vec<(&str, &str)> = sorted
+        .iter()
+        .map(|d| (d.peer_id.as_str(), d.bound_at.as_str()))
+        .collect();
+    assert_eq!(
+        keys,
+        vec![
+            ("peer-a", "2024-01-01 00:00:00"),
+            ("peer-a", "2024-01-03 00:00:00"),
+            ("peer-b", "2024-01-01 00:00:00"),
+            ("peer-b", "2024-01-02 00:00:00"),
+        ]
+    );
+}

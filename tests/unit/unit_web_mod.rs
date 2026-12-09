@@ -257,6 +257,8 @@ fn documented_params_methods_are_routed() {
         "sendFriendRequest",
         "respondFriendRequest",
         "sortContacts",
+        "sortPeerIds",
+        "sortDevices",
         "startCall",
         "sendCallSignal",
         "startCallMedia",

@@ -114,6 +114,18 @@ List<ContactSortInput> sortContacts({
   ascending: ascending,
 );
 
+/// Sort a list of peer IDs in the canonical ASCII order the TUI's Settings
+/// rows use (lexicographic, which is what `str::sort` gives for ASCII ids).
+List<String> sortPeerIds({required List<String> peerIds}) =>
+    RustLib.instance.api.crateMobileApiSortPeerIds(peerIds: peerIds);
+
+/// Sort bound devices the way the TUI does: peer ID first, then `bound_at`
+/// as a stable tie-break. Both keys are compared as strings (peer IDs are
+/// ASCII and `bound_at` is a canonical `%Y-%m-%d %H:%M:%S` timestamp, so
+/// lexicographic order matches chronological order).
+List<MobileDeviceInfo> sortDevices({required List<MobileDeviceInfo> devices}) =>
+    RustLib.instance.api.crateMobileApiSortDevices(devices: devices);
+
 /// One contact row of the Contacts tab, as fed to [`sort_contacts`].
 ///
 /// Flutter rebuilds this from `MobileContactRow`s; the sort only needs the

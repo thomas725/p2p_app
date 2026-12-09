@@ -333,8 +333,35 @@ pub fn sort_contacts(
     crate::sort::sort_rows_by_column(contacts, sort_column, ascending)
 }
 
+/// Sort a list of peer IDs in the canonical ASCII order the TUI's Settings
+/// rows use (lexicographic, which is what `str::sort` gives for ASCII ids).
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn sort_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
+    let mut sorted = peer_ids;
+    sorted.sort();
+    sorted
+}
+
+/// Sort bound devices the way the TUI does: peer ID first, then `bound_at`
+/// as a stable tie-break. Both keys are compared as strings (peer IDs are
+/// ASCII and `bound_at` is a canonical `%Y-%m-%d %H:%M:%S` timestamp, so
+/// lexicographic order matches chronological order).
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn sort_devices(mut devices: Vec<MobileDeviceInfo>) -> Vec<MobileDeviceInfo> {
+    devices.sort_by(|a, b| {
+        let by_peer = a.peer_id.cmp(&b.peer_id);
+        if by_peer != std::cmp::Ordering::Equal {
+            return by_peer;
+        }
+        a.bound_at.cmp(&b.bound_at)
+    });
+    devices
+}
+
 /// A device bound into a user's device-set, as exposed to Flutter.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MobileDeviceInfo {
     /// Unique identifier of the signed device→user claim

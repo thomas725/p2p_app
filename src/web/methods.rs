@@ -28,8 +28,8 @@ use super::params::{
     ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
     SendCallMediaParams, SendDmParams, SendGroupParams, SendParams, ShareGrantParams,
     ShareIdParams, ShareVisibilityParams, SnapshotShareParams, SortContactsParams,
-    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
-    WebCreateShareParams, WebRenameShareManifestEntryParams,
+    SortDevicesParams, SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
+    TypingParams, UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
     WebReviseShareManifestForDeletionParams, parse,
 };
 
@@ -101,7 +101,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "sendFriendRequest"
         | "respondFriendRequest") => identity(m, params),
         m @ ("getContactsWithStats"
-        | "sortContacts"
+        | "sortContacts" | "sortPeerIds" | "sortDevices"
         | "startCall"
         | "sendCallSignal"
         | "startCallMedia"
@@ -610,6 +610,14 @@ fn contacts_calls(method: &str, params: Value) -> Result<Value, String> {
                 p.sort_column,
                 p.ascending,
             ))
+        }
+        "sortPeerIds" => {
+            let p: SortPeerIdsParams = parse(params)?;
+            ok(mobile_api::sort_peer_ids(p.peer_ids))
+        }
+        "sortDevices" => {
+            let p: SortDevicesParams = parse(params)?;
+            ok(mobile_api::sort_devices(p.devices))
         }
         "startCall" => {
             let p: PeerIdParams = parse(params)?;
