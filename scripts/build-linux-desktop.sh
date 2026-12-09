@@ -70,6 +70,13 @@ if [[ ! -d "$bundle_dir" ]]; then
     # Flutter may place debug bundles under debug/; fall back to release layout.
     bundle_dir="apps/flutter_app/build/linux/x64/release/bundle"
 fi
+
+# Belt-and-suspenders: ensure the Rust cdylib is present in the bundle.
+# CMake installs it from target/release/libp2p_app.so, but copy it explicitly
+# so a stale/missing CMake install can't produce a bundle that fails at runtime
+# with "Failed to load dynamic library 'libp2p_app.so'".
+mkdir -p "${bundle_dir}/lib"
+cp -f target/release/libp2p_app.so "${bundle_dir}/lib/libp2p_app.so" 
 printf '\nBuilt Flutter Linux desktop bundle:\n'
 printf '  %s/%s/p2p_app_flutter\n' "$repo_root" "$bundle_dir"
 printf '\nRun it (from the repo root so the default DB path resolves as usual):\n'
