@@ -23,6 +23,7 @@ Future<void> platformBeep() async {
       '0.4',
       '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga',
     ],
+    <String>['paplay', '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga'],
   ];
   for (final cmd in candidates) {
     try {
@@ -34,16 +35,43 @@ Future<void> platformBeep() async {
   }
 }
 
-/// Best-effort Linux desktop notification via `notify-send` (libnotify).
-/// Fails silently when the tool is missing so a headless/CI run is unaffected.
-/// No-op on non-Linux native targets.
+/// Best-effort Linux desktop notification.
+///
+/// Tries `notify-send` first, then a direct `gdbus` call to the freedesktop
+/// Notifications service (works on systems without notify-send, e.g. NixOS
+/// minimal desktops). Fails silently when no notification daemon/tool is
+/// available so a headless/CI run is unaffected. No-op on non-Linux native
+/// targets.
 Future<void> platformShowNotification(String title, String body) async {
   if (!isLinux) return;
   try {
-    await Process.run('notify-send', <String>[
+    final result = await Process.run('notify-send', <String>[
       '--app-name=P2P-Chat',
       title,
       body,
+    ]);
+    if (result.exitCode == 0) return;
+  } on Object {
+    // Fall through to gdbus.
+  }
+  try {
+    await Process.run('gdbus', <String>[
+      'call',
+      '--session',
+      '--dest',
+      'org.freedesktop.Notifications',
+      '--object-path',
+      '/org/freedesktop/Notifications',
+      '--method',
+      'org.freedesktop.Notifications.Notify',
+      'P2P-Chat',
+      '0',
+      '',
+      title,
+      body,
+      '[]',
+      '{}',
+      '5000',
     ]);
   } on Object {
     // No notification daemon/tool available; best effort.

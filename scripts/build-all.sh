@@ -20,6 +20,7 @@
 #   scripts/build-all.sh --debug          # fast debug build
 #   scripts/build-all.sh --tui-only       # only the TUI binary
 #   scripts/build-all.sh --web-only       # only the server binary + web bundle
+#   scripts/build-all.sh --linux-desktop  # also build Flutter Linux desktop bundle
 #   scripts/build-all.sh --tui-audio      # TUI with microphone/speaker support
 #                                         (needs ALSA headers on Linux)
 #
@@ -36,6 +37,7 @@ cargo_flags=(--release)
 flutter_flags=()
 build_tui=1
 build_web=1
+build_linux_desktop=0
 tui_audio=0
 
 usage() {
@@ -61,6 +63,9 @@ while [[ $# -gt 0 ]]; do
             ;;
         --web-only)
             build_tui=0
+            ;;
+        --linux-desktop)
+            build_linux_desktop=1
             ;;
         --tui-audio)
             tui_audio=1
@@ -120,6 +125,28 @@ if [[ $build_web -eq 1 ]]; then
     (cd apps/flutter_app && flutter build web "${flutter_flags[@]}" --no-wasm-dry-run)
 fi
 
+# ---- Flutter: the Linux desktop (GTK) bundle ------------------------------
+# The native Linux bundle loads libp2p_app.so from target/release (see
+# apps/flutter_app/linux/CMakeLists.txt). Build the cdylib at that path, then
+# the GTK bundle.
+if [[ $build_linux_desktop -eq 1 ]]; then
+    if [[ $profile == release ]]; then
+        printf '==> cargo build --lib --release (libp2p_app.so for Linux desktop)\n'
+        cargo build --lib --release
+    else
+        printf '==> cargo build --lib (debug libp2p_app.so for Linux desktop)\n'
+        cargo build --lib
+        # CMake installs from target/release/libp2p_app.so; copy the debug build
+        # there so the bundle is runnable without a second release build.
+        mkdir -p target/release
+        cp -f target/debug/libp2p_app.so target/release/libp2p_app.so
+    fi
+    printf '==> flutter pub get (linux desktop)\n'
+    (cd apps/flutter_app && flutter pub get)
+    printf '==> flutter build linux (%s)\n' "$profile"
+    (cd apps/flutter_app && flutter build linux "${flutter_flags[@]}")
+fi
+
 # ---- Summary ---------------------------------------------------------------
 printf '\nBuilt:\n'
 if [[ $build_tui -eq 1 ]]; then
@@ -132,6 +159,9 @@ fi
 if [[ $build_web -eq 1 ]]; then
     printf '  node   : %s/target/%s/p2p_chat_server\n' "$repo_root" "$profile"
     printf '  assets : %s/apps/flutter_app/build/web\n' "$repo_root"
+fi
+if [[ $build_linux_desktop -eq 1 ]]; then
+    printf '  linux  : %s/apps/flutter_app/build/linux/x64/release/bundle/p2p_app_flutter\n' "$repo_root"
 fi
 
 if [[ $build_tui -eq 1 ]]; then

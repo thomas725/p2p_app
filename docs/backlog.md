@@ -63,6 +63,21 @@ Deferred until the project moves to a PR flow:
 - pin the CI toolchain to the dev toolchain, or the stable/nightly clippy drift
   will produce false reds the moment the check becomes required.
 
+### Flutter Linux desktop app (package + notifications + tray) — **in progress**
+
+The Flutter app already has a Linux desktop target (`apps/flutter_app/linux`, GTK) and CI builds it, but there is no one-command local build/package script and no desktop tray integration.
+
+Scope:
+- [x] Record the work and current gap here.
+- [ ] Add a local build/package script for the Flutter Linux desktop bundle (`flutter build linux` + bundled `libp2p_app.so`), and wire it into `scripts/build-all.sh` as an opt-in mode.
+- [ ] Make Linux desktop notifications reliable in the native Flutter build (keep best-effort sound; add a D-Bus/libnotify fallback path that works when `notify-send` is absent).
+- [ ] Add close/minimize-to-tray behavior on Linux desktop (tray icon with Show/Hide/Quit; closing the window hides to tray instead of exiting; quitting fully stops the node).
+- [ ] Keep web/Android behavior unchanged; gate Linux-only code behind `isLinux` / native desktop checks.
+
+Notes:
+- Flutter Linux desktop is a native GTK build, so the Rust `libp2p_app.so` must be built and placed where `apps/flutter_app/linux/CMakeLists.txt` expects it (`target/release/libp2p_app.so`).
+- System notifications on Linux should remain best effort (no hard dependency on a desktop daemon in CI/headless runs).
+
 ### Call media transport — **transport shipped; browser + Android + Linux desktop + TUI adapters shipped; iOS/macOS/Windows waived**
 
 The transport half of US-044 shipped: G.711 μ-law voice frames over a dedicated
@@ -234,7 +249,7 @@ here so they are not mistaken for unfinished work.
 | At-rest DB encryption (full) | Steps 1-6 shipped (key management, SQLCipher wiring, migration, TUI toggle, Flutter web selector, passphrase startup wiring, OS keychain wiring) but the feature stays opt-in. Enabling by default is a product decision; OS keychain mode depends on platform keychain availability. Identity-derived and passphrase modes work today. See the P1 item. |
 | `cargo outdated` reports five direct rows | Informational (exit 0 by default); none is a security advisory. Two deliberate pins, `base64` held on libp2p's line, and two semver-incompatible majors — see the dependency lane above. |
 | Calls have no device audio on iOS / macOS / Windows | The media transport ships (μ-law frames over the calls lane); Flutter web, Android and Linux desktop (PipeWire `pw-record`/`pw-play`) have real mic/speaker adapters, and the TUI has an opt-in `cpal` adapter (`tui-audio`). iOS/macOS/Windows native Flutter targets still have transport only (see US-044 above). |
-| Native Flutter desktop builds have only best-effort Linux notifications | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The Flutter Linux desktop build now attempts system notifications via `notify-send` and sound via `canberra-gtk-play`/PipeWire sound files (best effort, no permission prompt); other native desktop targets still have no notification adapter. TUI users get bell/OSC 777. |
+| Native Flutter desktop builds have only best-effort Linux notifications | The primary desktop path is the browser frontend, which delivers both channels through the WebAudio/`Notification` adapters. Android uses the MethodChannel. The Flutter Linux desktop build now attempts system notifications via `notify-send` and sound via `canberra-gtk-play`/PipeWire sound files (best effort, no permission prompt); other native desktop targets still have no notification adapter. TUI users get bell/OSC 777. Linux desktop packaging/tray integration is tracked in P1. |
 
 ---
 
