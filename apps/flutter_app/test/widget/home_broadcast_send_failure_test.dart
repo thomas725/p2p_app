@@ -14,7 +14,24 @@ import 'package:p2p_app_flutter/src/util/attachments.dart';
 
 import '../helpers/fake_node_api.dart';
 
-FakeNodeApi _fake() {
+ChatMessage _broadcastMessage() => ChatMessage(
+  id: 1,
+  content: 'hello from peer',
+  msgId: 'b1',
+  peerId: 'peer-1',
+  senderNickname: 'Alice',
+  origin: const ChatMessageOrigin(isBroadcast: true, sent: false),
+  edited: false,
+  replyTo: null,
+  createdAt: '2026-01-01 10:00:00',
+  attachment: null,
+  reactions: const [],
+  confirmed: false,
+  encrypted: false,
+  latency: null,
+);
+
+FakeNodeApi _fake({List<ChatMessage> broadcast = const []}) {
   final fake = FakeNodeApi(isRemoteTransport: true);
   fake.mobilePeerStatus = const MobilePeerStatus(
     databaseUrl: ':memory:',
@@ -23,8 +40,25 @@ FakeNodeApi _fake() {
   fake.getPeersWithStatsOverride = () async => const <PeerWithStats>[];
   fake.getContactsWithStatsOverride = () async => const <MobileContactRow>[];
   fake.networkSizeLabelOverride = (_) async => 'Small';
-  fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+  fake.loadBroadcastMessagesOverride = (_) => broadcast;
+  fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+      ReplyRef(
+        msgId: msgId ?? 'b1',
+        sender: sender ?? 'Alice',
+        preview: content,
+      );
   return fake;
+}
+
+Future<void> _replyToFirstMessage(WidgetTester tester) async {
+  await tester.tap(find.text('hello from peer'));
+  await tester.pump(const Duration(milliseconds: 50));
+  await tester.tap(find.text('hello from peer'));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const Key('reply-action')), findsOneWidget);
+  await tester.tap(find.byKey(const Key('reply-action')));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const Key('reply-draft')), findsOneWidget);
 }
 
 void main() {
@@ -64,35 +98,9 @@ void main() {
     tester,
   ) async {
     final previousNodeApi = nodeApi;
-    addTearDown(() {
-      nodeApi = previousNodeApi;
-    });
+    addTearDown(() => nodeApi = previousNodeApi);
 
-    final fake = _fake();
-    fake.loadBroadcastMessagesOverride = (_) => [
-      ChatMessage(
-        id: 1,
-        content: 'hello from peer',
-        msgId: 'b1',
-        peerId: 'peer-1',
-        senderNickname: 'Alice',
-        origin: const ChatMessageOrigin(isBroadcast: true, sent: false),
-        edited: false,
-        replyTo: null,
-        createdAt: '2026-01-01 10:00:00',
-        attachment: null,
-        reactions: const [],
-        confirmed: false,
-        encrypted: false,
-        latency: null,
-      ),
-    ];
-    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
-        ReplyRef(
-          msgId: msgId ?? 'b1',
-          sender: sender ?? 'Alice',
-          preview: content,
-        );
+    final fake = _fake(broadcast: [_broadcastMessage()]);
     fake.saveOutgoingBroadcastOverride = (_, _) {
       throw Exception('boom');
     };
@@ -102,15 +110,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // Reply to a message, then fail to send: both draft and text must remain.
-    await tester.tap(find.text('hello from peer'));
-    await tester.pump(const Duration(milliseconds: 50));
-    await tester.tap(find.text('hello from peer'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('reply-action')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('reply-action')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
-
+    await _replyToFirstMessage(tester);
     await tester.enterText(find.byType(TextField).first, 'unsent');
     await tester.tap(find.byIcon(Icons.send));
     await tester.pump();
@@ -136,31 +136,7 @@ void main() {
       nodeApi = previousNodeApi;
     });
 
-    final fake = _fake();
-    fake.loadBroadcastMessagesOverride = (_) => [
-      ChatMessage(
-        id: 1,
-        content: 'hello from peer',
-        msgId: 'b1',
-        peerId: 'peer-1',
-        senderNickname: 'Alice',
-        origin: const ChatMessageOrigin(isBroadcast: true, sent: false),
-        edited: false,
-        replyTo: null,
-        createdAt: '2026-01-01 10:00:00',
-        attachment: null,
-        reactions: const [],
-        confirmed: false,
-        encrypted: false,
-        latency: null,
-      ),
-    ];
-    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
-        ReplyRef(
-          msgId: msgId ?? 'b1',
-          sender: sender ?? 'Alice',
-          preview: content,
-        );
+    final fake = _fake(broadcast: [_broadcastMessage()]);
     fake.saveOutgoingBroadcastOverride = (_, _) {
       throw Exception('boom');
     };
@@ -170,16 +146,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('hello from peer'), findsOneWidget);
-
-    // Enter selection mode by double-tapping the message, then tap Reply.
-    await tester.tap(find.text('hello from peer'));
-    await tester.pump(const Duration(milliseconds: 50));
-    await tester.tap(find.text('hello from peer'));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('reply-action')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('reply-action')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+    await _replyToFirstMessage(tester);
 
     await tester.tap(find.byIcon(Icons.attach_file));
     await tester.pump();
