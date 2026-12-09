@@ -6,7 +6,7 @@
 |:----------------------|:----------|
 | Total Rust Files      |       109 |
 | Total Rust Lines      |    51,068 |
-| Total Rust Chars      | 1,952,326 |
+| Total Rust Chars      | 1,952,302 |
 | Avg Lines/Rust File   |       468 |
 | Avg Chars/Rust File   |    17,911 |
 | Total Dart Files      |        68 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 182 files, 84,045 lines, 3,011,599 characters
+**Grand Total:** 182 files, 84,045 lines, 3,011,575 characters
 
 ## Rust Source Files
 
@@ -94,7 +94,7 @@
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
 | src/bin/tui             | main_loop.rs           |     6 | 16853 |   433 |        - |       - | Task orchestration & async                         |
 | src/bin/tui             | message_actions.rs     |     5 | 11292 |   280 |        - |       - | Source file                                        |
-| src/bin/tui             | message_handlers.rs    |     5 | 22704 |   686 |        - |       - | Message sending logic                              |
+| src/bin/tui             | message_handlers.rs    |     5 | 22680 |   686 |        - |       - | Message sending logic                              |
 | src/bin/tui             | navigation_actions.rs  |     5 | 12615 |   307 |        - |       - | Source file                                        |
 | src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5076 |   136 |        - |       - | Source file                                        |
@@ -136,7 +136,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 15450 |   588 |        - |       - | Source file                                        |
 
-**Total:** 109 files, 51,068 lines, 1,952,326 characters
+**Total:** 109 files, 51,068 lines, 1,952,302 characters
 
 ## Rust Test Files
 
@@ -301,13 +301,14 @@
 
 | Folder  | File                                  | Lines | Chars | Depth | Description                           |
 |:--------|:--------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                    |  1511 | 47284 |     4 | In-memory node fake                   |
+| helpers | fake_node_api.dart                    |  1514 | 47407 |     4 | In-memory node fake                   |
 | unit    | api_test.dart                         |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                 |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                   |    47 |  1429 |     4 | Dart test file                        |
 | unit    | call_audio_android_test.dart          |   187 |  5583 |     6 | Dart test file                        |
 | unit    | call_audio_linux_test.dart            |   114 |  3732 |     7 | Dart test file                        |
 | unit    | call_audio_test.dart                  |    96 |  3495 |     5 | Dart test file                        |
+| unit    | fake_node_api_test.dart               |    15 |   439 |     2 | Dart test file                        |
 | unit    | http_node_api_test.dart               |  1253 | 41058 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart            |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart                    |   186 |  6323 |     6 | Dart test file                        |
@@ -325,7 +326,7 @@
 | widget  | friend_request_test.dart              |   288 |  9088 |     6 | Dart test file                        |
 | widget  | group_chat_session_test.dart          |   424 | 12727 |     5 | Dart test file                        |
 | widget  | group_list_test.dart                  |   233 |  7295 |     5 | Group list widget tests               |
-| widget  | home_broadcast_send_failure_test.dart |   159 |  5125 |     5 | Dart test file                        |
+| widget  | home_broadcast_send_failure_test.dart |   194 |  6402 |     5 | Dart test file                        |
 | widget  | home_contact_nickname_test.dart       |   101 |  3475 |     5 | Dart test file                        |
 | widget  | home_last_connection_test.dart        |   108 |  3735 |     5 | Dart test file                        |
 | widget  | home_roster_refresh_test.dart         |   388 | 11052 |     6 | Dart test file                        |
@@ -348,7 +349,7 @@
 | widget  | share_upload_test.dart                |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                      |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 46 test files, 17,369 lines, 540,538 characters
+**Total:** 47 test files, 17,422 lines, 542,377 characters
 
 ## Kotlin Source Files
 

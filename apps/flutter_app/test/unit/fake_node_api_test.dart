@@ -1,0 +1,15 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import '../helpers/fake_node_api.dart';
+
+void main() {
+  test('FakeNodeApi.getLogs defaults to empty list', () async {
+    final api = FakeNodeApi();
+    expect(await api.getLogs(), isEmpty);
+  });
+
+  test('FakeNodeApi.getLogs uses override when set', () async {
+    final api = FakeNodeApi()..getLogsOverride = () => const ['a', 'b'];
+    expect(await api.getLogs(), ['a', 'b']);
+  });
+}
