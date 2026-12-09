@@ -3,14 +3,35 @@
 // The web build selects `notifications_platform_web.dart` via the conditional
 // import in `notifications.dart`; on native targets this file is used. Android
 // sound/system notifications are delivered through the MethodChannel in
-// `notifications.dart`. Linux desktop gets a best-effort `notify-send` / sound
-// command; other native desktop builds remain no-ops (the browser frontend is
+// `notifications.dart`. Linux desktop gets best-effort sound/notification
+// commands; other native desktop builds remain no-ops (the browser frontend is
 // the primary desktop path and delivers both channels through the web
 // implementation).
 
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import 'ui_utils.dart' show isLinux;
+
+/// Process runner seam for tests. Defaults to [Process.run].
+@visibleForTesting
+typedef ProcessRunner = Future<ProcessResult> Function(
+  String executable,
+  List<String> arguments,
+);
+
+ProcessRunner _processRunner = Process.run;
+
+/// Override the process runner in tests.
+@visibleForTesting
+void setProcessRunnerForTest(ProcessRunner? runner) {
+  _processRunner = runner ?? Process.run;
+}
+
+Future<ProcessResult> _run(String executable, List<String> arguments) {
+  return _processRunner(executable, arguments);
+}
 
 /// Best-effort desktop notification sound. No-op on non-Linux native targets.
 Future<void> platformBeep() async {
@@ -27,7 +48,7 @@ Future<void> platformBeep() async {
   ];
   for (final cmd in candidates) {
     try {
-      final result = await Process.run(cmd.first, cmd.sublist(1));
+      final result = await _run(cmd.first, cmd.sublist(1));
       if (result.exitCode == 0) return;
     } on Object {
       // Try next candidate.
@@ -45,7 +66,7 @@ Future<void> platformBeep() async {
 Future<void> platformShowNotification(String title, String body) async {
   if (!isLinux) return;
   try {
-    final result = await Process.run('notify-send', <String>[
+    final result = await _run('notify-send', <String>[
       '--app-name=P2P-Chat',
       title,
       body,
@@ -55,7 +76,7 @@ Future<void> platformShowNotification(String title, String body) async {
     // Fall through to gdbus.
   }
   try {
-    await Process.run('gdbus', <String>[
+    await _run('gdbus', <String>[
       'call',
       '--session',
       '--dest',

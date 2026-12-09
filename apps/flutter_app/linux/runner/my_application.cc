@@ -108,13 +108,12 @@ static void setup_tray_icon(MyApplication* self) {
   // appindicator libraries. This is best-effort: if no tray is available the
   // window close button behaves normally.
   // Suppress deprecation warnings: the project builds with -Wall -Werror.
-  G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
   self->tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new-symbolic");
   if (self->tray_icon == nullptr) {
     self->tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new");
   }
   if (self->tray_icon == nullptr) {
-    G_GNUC_END_IGNORE_DEPRECATIONS
     return;
   }
   gtk_status_icon_set_tooltip_text(self->tray_icon, "P2P-Chat");
@@ -123,7 +122,7 @@ static void setup_tray_icon(MyApplication* self) {
                    self);
   g_signal_connect(self->tray_icon, "popup-menu",
                    G_CALLBACK(on_tray_popup_menu), self);
-  G_GNUC_END_IGNORE_DEPRECATIONS
+G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 // Implements GApplication::activate.

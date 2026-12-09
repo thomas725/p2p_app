@@ -65,7 +65,12 @@ printf '==> flutter pub get\n'
 printf '==> flutter build linux (%s)\n' "$profile"
 (cd apps/flutter_app && flutter build linux "${flutter_flags[@]}")
 
+bundle_dir="apps/flutter_app/build/linux/x64/${profile}/bundle"
+if [[ ! -d "$bundle_dir" ]]; then
+    # Flutter may place debug bundles under debug/; fall back to release layout.
+    bundle_dir="apps/flutter_app/build/linux/x64/release/bundle"
+fi
 printf '\nBuilt Flutter Linux desktop bundle:\n'
-printf '  %s/apps/flutter_app/build/linux/x64/release/bundle/p2p_app_flutter\n' "$repo_root"
+printf '  %s/%s/p2p_app_flutter\n' "$repo_root" "$bundle_dir"
 printf '\nRun it (from the repo root so the default DB path resolves as usual):\n'
-printf '  ./apps/flutter_app/build/linux/x64/release/bundle/p2p_app_flutter\n'
+printf '  ./%s/p2p_app_flutter\n' "$bundle_dir" 
