@@ -713,6 +713,14 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
 }
 
 #[test]
+fn test_restore_chat_input_places_cursor_at_end() {
+    let mut state = test_app_state();
+    restore_chat_input(&mut state, "hello\nworld");
+    assert_eq!(state.chat_input.lines(), ["hello", "world"]);
+    assert_eq!(state.chat_input.cursor(), (1, 5));
+}
+
+#[test]
 fn test_send_typing_throttles_starts_and_always_sends_stops() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
