@@ -6,7 +6,8 @@
 //! [`super::command_events`] own the locking and command sends. Keeping the
 //! mutations separate makes them directly testable without a runtime.
 
-use super::state::{AppState, MAX_DM_HISTORY, MAX_MESSAGE_HISTORY, trim_history};
+use super::state::{AppState, trim_history};
+use p2p_app::types::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
 use p2p_app::{DisplayMessage, PeerRecord, p2plog_debug};
 use std::collections::HashMap;
 

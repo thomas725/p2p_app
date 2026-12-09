@@ -13,10 +13,6 @@ mod transcript;
 
 /// Channel capacity for inter-task communication (events per task)
 pub const CHANNEL_CAPACITY: usize = 100;
-/// Maximum direct messages to keep per peer conversation.
-pub use p2p_app::types::MAX_DM_HISTORY;
-/// Maximum messages to keep in memory (older messages are dropped).
-pub use p2p_app::types::MAX_MESSAGE_HISTORY;
 /// Input poll interval in milliseconds
 pub const FRAME_TIME_MS: u64 = 16;
 /// How long a received "is typing" signal stays visible without a refresh.

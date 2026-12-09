@@ -22,7 +22,8 @@ use crate::tui::event_appliers::{
     apply_receipt_to_state, handle_incoming_message, is_dm_receipt, queue_notification,
     sort_peers_by_last_seen, upsert_peer_last_seen,
 };
-use crate::tui::state::{AppState, MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
+use crate::tui::state::AppState;
+use p2p_app::types::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
 use crate::tui::test_helpers::{KeySession, test_app_state};
 use crossterm::event::KeyCode;
 use diesel::{ExpressionMethods, QueryDsl, RunQueryDsl as _};

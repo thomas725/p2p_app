@@ -207,7 +207,7 @@ fn initialize_state(
     let (initial_messages, initial_message_ids, initial_message_db_ids) =
         super::state::load_and_format_messages(
             topic_str,
-            super::state::MAX_MESSAGE_HISTORY,
+            p2p_app::types::MAX_MESSAGE_HISTORY,
             &local_nicknames,
             &received_nicknames,
             &own_nickname,

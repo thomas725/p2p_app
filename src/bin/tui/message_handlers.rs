@@ -1,5 +1,5 @@
-use super::state::AppState;
-use super::state::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY, trim_history};
+use super::state::{AppState, trim_history};
+use p2p_app::types::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
 use p2p_app::{DisplayMessage, SwarmCommand, p2plog_debug};
 use std::collections::VecDeque;
 use tokio::sync::mpsc;

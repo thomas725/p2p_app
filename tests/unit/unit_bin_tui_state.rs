@@ -1,4 +1,5 @@
 use super::*;
+use p2p_app::types::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
 use crate::tui::test_helpers::test_app_state;
 use chrono::NaiveDateTime;
 use p2p_app::generated::models_queryable::Message;

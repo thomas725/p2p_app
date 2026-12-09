@@ -1,5 +1,6 @@
 use super::state::AppState;
-use super::state::{MAX_DM_HISTORY, trim_history};
+use super::state::trim_history;
+use p2p_app::types::MAX_DM_HISTORY;
 use p2p_app::p2plog_debug;
 use std::collections::{HashMap, HashSet, VecDeque};
 
