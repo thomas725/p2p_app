@@ -315,8 +315,10 @@ pub fn send_typing(
 }
 
 fn restore_chat_input(state: &mut AppState, text: &str) {
-    state.chat_input =
-        ratatui_textarea::TextArea::new(text.split('\n').map(String::from).collect());
+    let mut input = ratatui_textarea::TextArea::new(text.split('\n').map(String::from).collect());
+    input.move_cursor(ratatui_textarea::CursorMove::Bottom);
+    input.move_cursor(ratatui_textarea::CursorMove::End);
+    state.chat_input = input;
 }
 
 fn restore_unsent_dm(state: &mut AppState, peer_id: &str, text: &str) {
