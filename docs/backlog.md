@@ -63,20 +63,22 @@ Deferred until the project moves to a PR flow:
 - pin the CI toolchain to the dev toolchain, or the stable/nightly clippy drift
   will produce false reds the moment the check becomes required.
 
-### Flutter Linux desktop app (package + notifications + tray) — **in progress**
+### Flutter Linux desktop app (package + notifications + tray) — **done (desktop-session tray click still manual)**
 
-The Flutter app already has a Linux desktop target (`apps/flutter_app/linux`, GTK) and CI builds it, but there is no one-command local build/package script and no desktop tray integration.
+The Flutter app already had a Linux desktop target (`apps/flutter_app/linux`, GTK) and CI builds it. Local build/package, notification fallback, and tray/minimize behavior are now implemented.
 
 Scope:
 - [x] Record the work and current gap here.
-- [ ] Add a local build/package script for the Flutter Linux desktop bundle (`flutter build linux` + bundled `libp2p_app.so`), and wire it into `scripts/build-all.sh` as an opt-in mode.
-- [ ] Make Linux desktop notifications reliable in the native Flutter build (keep best-effort sound; add a D-Bus/libnotify fallback path that works when `notify-send` is absent).
-- [ ] Add close/minimize-to-tray behavior on Linux desktop (tray icon with Show/Hide/Quit; closing the window hides to tray instead of exiting; quitting fully stops the node).
-- [ ] Keep web/Android behavior unchanged; gate Linux-only code behind `isLinux` / native desktop checks.
+- [x] Add a local build/package script for the Flutter Linux desktop bundle (`flutter build linux` + bundled `libp2p_app.so`), and wire it into `scripts/build-all.sh` as an opt-in mode.
+- [x] Make Linux desktop notifications reliable in the native Flutter build (keep best-effort sound; add a D-Bus/libnotify fallback path that works when `notify-send` is absent).
+- [x] Add close/minimize-to-tray behavior on Linux desktop (tray icon with Show/Hide/Quit; closing the window hides to tray instead of exiting; quitting fully stops the node). Compile-verified in the GTK bundle; real tray click needs a desktop session.
+- [x] Keep web/Android behavior unchanged; gate Linux-only code behind `isLinux` / native desktop checks.
+- [x] Automated integration tests on Linux host for notification delivery/fallback (`apps/flutter_app/test/util/notifications_platform_linux_test.dart`, `linux_desktop_integration_test.dart`, `notifications_delivery_linux_test.dart`).
 
 Notes:
 - Flutter Linux desktop is a native GTK build, so the Rust `libp2p_app.so` must be built and placed where `apps/flutter_app/linux/CMakeLists.txt` expects it (`target/release/libp2p_app.so`).
-- System notifications on Linux should remain best effort (no hard dependency on a desktop daemon in CI/headless runs).
+- System notifications on Linux remain best effort (no hard dependency on a desktop daemon in CI/headless runs).
+- `scripts/build-linux-desktop.sh` builds the bundle; `scripts/build-all.sh --linux-desktop` includes it in the combined desktop build.
 
 ### Call media transport — **transport shipped; browser + Android + Linux desktop + TUI adapters shipped; iOS/macOS/Windows waived**
 
