@@ -413,7 +413,7 @@ async fn send_dm_message(
                 reply,
             );
         }
-        restore_unsent_dm(state, &peer_id, text.clone());
+        restore_unsent_dm(state, &peer_id, text);
         state.popup = Some(
             "Failed to queue outgoing DM (node not running); the message was not sent.".to_string(),
         );
@@ -524,7 +524,7 @@ async fn send_group_message(
                 reply,
             );
         }
-        restore_unsent_group(state, &group_id, text.clone());
+        restore_unsent_group(state, &group_id, text);
         state.popup = Some(
             "Failed to queue outgoing group message (node not running); it was not sent."
                 .to_string(),
@@ -611,7 +611,7 @@ async fn send_broadcast_message(
         if let Some(reply) = reply_to.clone() {
             state.restore_reply_draft(&p2p_app::tui_tabs::TabContent::Chat, reply);
         }
-        restore_unsent_broadcast(state, text.clone());
+        restore_unsent_broadcast(state, text);
         state.popup = Some(
             "Failed to queue outgoing broadcast (node not running); the message was not sent."
                 .to_string(),
