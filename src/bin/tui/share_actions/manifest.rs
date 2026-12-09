@@ -278,4 +278,3 @@ pub fn select_share_by_id(s: &mut super::super::state::AppState, share_id: &str)
         .unwrap_or(fallback);
     s.select_share(position);
 }
-

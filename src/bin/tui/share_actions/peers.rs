@@ -57,7 +57,10 @@ pub fn request_share_manifest(
 
 /// Re-advertise the highlighted share to the selected peer. The offer is built
 /// in Rust so no frontend can hand-build or spoof an ownership claim.
-pub fn readvertise_share(s: &mut super::super::state::AppState, swarm_cmd_tx: &mpsc::Sender<SwarmCommand>) {
+pub fn readvertise_share(
+    s: &mut super::super::state::AppState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+) {
     let Some((share_id, peer_id)) = share_action_target(s) else {
         s.popup = Some("Select a share and a connected peer".to_string());
         return;
@@ -85,4 +88,3 @@ pub fn readvertise_share(s: &mut super::super::state::AppState, swarm_cmd_tx: &m
         }
     }
 }
-

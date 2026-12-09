@@ -7,6 +7,7 @@
 // ignore_for_file: argument_type_not_assignable
 
 import 'api.dart';
+import 'api/location.dart';
 import 'connected.dart';
 import 'dart:async';
 import 'dart:convert';

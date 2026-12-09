@@ -206,4 +206,3 @@ pub fn confirm_share_binding(s: &mut super::super::state::AppState) {
         }
     }
 }
-

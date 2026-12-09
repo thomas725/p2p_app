@@ -102,7 +102,10 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "sendFriendRequest"
         | "respondFriendRequest") => identity(m, params),
         m @ ("getContactsWithStats"
-        | "sortContacts" | "sortPeerIds" | "sortDevices" | "filterContacts"
+        | "sortContacts"
+        | "sortPeerIds"
+        | "sortDevices"
+        | "filterContacts"
         | "startCall"
         | "sendCallSignal"
         | "startCallMedia"
@@ -142,8 +145,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "requestShareManifest"
         | "readvertiseShare"
         | "publishShareSnapshot") => shares(m, params),
-        m @ ("buildLocationMessage" | "parseLocationInterval" | "locationMessageUrl"
-        | "locationSessionActive"
+        m @ ("buildLocationMessage" | "parseLocationInterval" | "locationMessageUrl" | "locationSessionActive"
         | "locationSendDue"
         | "locationQueryDue"
         | "loadLocationTrack"

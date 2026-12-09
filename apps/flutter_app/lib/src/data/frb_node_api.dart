@@ -15,6 +15,7 @@ import 'package:p2p_app_flutter/src/rust/api.dart' as bridge;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
+import 'package:p2p_app_flutter/src/rust/frb_generated.dart';
 import 'package:p2p_app_flutter/src/rust/location.dart'
     show LocationRecipient, LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' as ui;
@@ -408,7 +409,7 @@ class FrbNodeApi implements NodeApi {
   @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
-  }) => bridge.buildLocationMessage(input: input);
+  }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);
 
   @override
   Future<bool> locationSessionActive({
@@ -416,7 +417,7 @@ class FrbNodeApi implements NodeApi {
     required String mode,
     int? durationSecs,
     required double now,
-  }) => bridge.locationSessionActive(
+  }) => RustLib.instance.api.crateApiLocationLocationSessionActive(
     startedAt: startedAt,
     mode: mode,
     durationSecs: durationSecs,
@@ -428,7 +429,7 @@ class FrbNodeApi implements NodeApi {
     double? lastSentAt,
     required double now,
     required int intervalSecs,
-  }) => bridge.locationSendDue(
+  }) => RustLib.instance.api.crateApiLocationLocationSendDue(
     lastSentAt: lastSentAt,
     now: now,
     intervalSecs: intervalSecs,
@@ -436,14 +437,14 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String?> locationMessageUrl({required String content}) =>
-      bridge.locationMessageUrl(content: content);
+      RustLib.instance.api.crateApiLocationLocationMessageUrl(content: content);
 
   @override
   Future<bool> locationQueryDue({
     double? lastQueryAt,
     required double now,
     required int intervalSecs,
-  }) => bridge.locationQueryDue(
+  }) => RustLib.instance.api.crateApiLocationLocationQueryDue(
     lastQueryAt: lastQueryAt,
     now: now,
     intervalSecs: intervalSecs,
@@ -451,18 +452,18 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<LocationDefaults> getLocationDefaults() =>
-      bridge.getLocationDefaults();
+      RustLib.instance.api.crateApiLocationGetLocationDefaults();
 
   @override
   Future<void> setLocationDefaults({required LocationDefaults input}) =>
-      bridge.setLocationDefaults(input: input);
+      RustLib.instance.api.crateApiLocationSetLocationDefaults(input: input);
 
   @override
   Future<List<LocationTrackPoint>> loadLocationTrack({
     required String peerId,
     String? fromText,
     String? toText,
-  }) => bridge.loadLocationTrack(
+  }) => RustLib.instance.api.crateApiLocationLoadLocationTrack(
     peerId: peerId,
     fromText: fromText,
     toText: toText,
@@ -472,28 +473,28 @@ class FrbNodeApi implements NodeApi {
   Future<String> locationGpx({
     required List<LocationTrackPoint> points,
     required String deviceLabel,
-  }) => bridge.locationGpx(points: points, deviceLabel: deviceLabel);
+  }) => RustLib.instance.api.crateApiLocationLocationGpx(points: points, deviceLabel: deviceLabel);
 
   @override
   Future<String?> locationTrackUrl({
     required List<LocationTrackPoint> points,
-  }) => bridge.locationTrackUrl(points: points);
+  }) => RustLib.instance.api.crateApiLocationLocationTrackUrl(points: points);
 
   @override
   Future<List<LocationTrackPointRow>> locationTrackPointRows({
     required List<LocationTrackPoint> points,
-  }) => bridge.locationTrackPointRows(points: points);
+  }) => RustLib.instance.api.crateApiLocationLocationTrackPointRows(points: points);
 
   @override
   Future<List<LocationRecipient>> listLocationRecipients() =>
-      bridge.listLocationRecipients();
+      RustLib.instance.api.crateApiLocationListLocationRecipients();
 
   @override
   Future<List<String>> sendLocationToDevices({
     required List<String> selectedPeerIds,
     required bool allDevices,
     required String body,
-  }) => bridge.sendLocationToDevices(
+  }) => RustLib.instance.api.crateApiLocationSendLocationToDevices(
     selectedPeerIds: selectedPeerIds,
     allDevices: allDevices,
     body: body,

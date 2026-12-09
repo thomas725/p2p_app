@@ -199,4 +199,3 @@ pub fn confirm_share_grant(s: &mut super::super::state::AppState) {
         }
     }
 }
-

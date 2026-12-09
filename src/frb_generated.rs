@@ -43,7 +43,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 364650348;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1452143105;
 
 // Section: executor
 
@@ -398,7 +398,7 @@ fn wire__crate__api__block_peer_impl(
         },
     )
 }
-fn wire__crate__api__build_location_message_impl(
+fn wire__crate__api__location__build_location_message_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -424,7 +424,7 @@ fn wire__crate__api__build_location_message_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::build_location_message(api_input)?;
+                    let output_ok = crate::api::location::build_location_message(api_input)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -990,7 +990,7 @@ fn wire__crate__api__get_last_connection_impl(
         },
     )
 }
-fn wire__crate__api__get_location_defaults_impl(
+fn wire__crate__api__location__get_location_defaults_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1015,7 +1015,7 @@ fn wire__crate__api__get_location_defaults_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::get_location_defaults())?;
+                    let output_ok = Ok::<_, ()>(crate::api::location::get_location_defaults())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1608,7 +1608,7 @@ fn wire__crate__api__list_groups_impl(
         },
     )
 }
-fn wire__crate__api__list_location_recipients_impl(
+fn wire__crate__api__location__list_location_recipients_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1633,7 +1633,7 @@ fn wire__crate__api__list_location_recipients_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::list_location_recipients()?;
+                    let output_ok = crate::api::location::list_location_recipients()?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1838,7 +1838,7 @@ fn wire__crate__api__load_group_messages_impl(
         },
     )
 }
-fn wire__crate__api__load_location_track_impl(
+fn wire__crate__api__location__load_location_track_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1866,8 +1866,11 @@ fn wire__crate__api__load_location_track_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok =
-                        crate::api::load_location_track(api_peer_id, api_from_text, api_to_text)?;
+                    let output_ok = crate::api::location::load_location_track(
+                        api_peer_id,
+                        api_from_text,
+                        api_to_text,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1907,7 +1910,7 @@ fn wire__crate__api__load_share_manifest_impl(
         },
     )
 }
-fn wire__crate__api__location_gpx_impl(
+fn wire__crate__api__location__location_gpx_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1935,15 +1938,17 @@ fn wire__crate__api__location_gpx_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::location_gpx(api_points, api_device_label))?;
+                    let output_ok = Ok::<_, ()>(crate::api::location::location_gpx(
+                        api_points,
+                        api_device_label,
+                    ))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__location_message_url_impl(
+fn wire__crate__api__location__location_message_url_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1969,14 +1974,15 @@ fn wire__crate__api__location_message_url_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::location_message_url(&api_content))?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::location::location_message_url(&api_content))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__location_query_due_impl(
+fn wire__crate__api__location__location_query_due_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -2004,7 +2010,7 @@ fn wire__crate__api__location_query_due_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::location_query_due(
+                    let output_ok = Ok::<_, ()>(crate::api::location::location_query_due(
                         api_last_query_at,
                         api_now,
                         api_interval_secs,
@@ -2015,7 +2021,7 @@ fn wire__crate__api__location_query_due_impl(
         },
     )
 }
-fn wire__crate__api__location_send_due_impl(
+fn wire__crate__api__location__location_send_due_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -2043,7 +2049,7 @@ fn wire__crate__api__location_send_due_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::location_send_due(
+                    let output_ok = Ok::<_, ()>(crate::api::location::location_send_due(
                         api_last_sent_at,
                         api_now,
                         api_interval_secs,
@@ -2054,7 +2060,7 @@ fn wire__crate__api__location_send_due_impl(
         },
     )
 }
-fn wire__crate__api__location_session_active_impl(
+fn wire__crate__api__location__location_session_active_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -2083,7 +2089,7 @@ fn wire__crate__api__location_session_active_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::location_session_active(
+                    let output_ok = crate::api::location::location_session_active(
                         api_started_at,
                         &api_mode,
                         api_duration_secs,
@@ -2095,7 +2101,7 @@ fn wire__crate__api__location_session_active_impl(
         },
     )
 }
-fn wire__crate__api__location_track_point_rows_impl(
+fn wire__crate__api__location__location_track_point_rows_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -2122,14 +2128,15 @@ fn wire__crate__api__location_track_point_rows_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::location_track_point_rows(api_points))?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::location::location_track_point_rows(api_points))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__location_track_url_impl(
+fn wire__crate__api__location__location_track_url_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -2156,7 +2163,8 @@ fn wire__crate__api__location_track_url_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::location_track_url(api_points))?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::location::location_track_url(api_points))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -3174,7 +3182,7 @@ fn wire__crate__api__send_friend_request_impl(
         },
     )
 }
-fn wire__crate__api__send_location_to_devices_impl(
+fn wire__crate__api__location__send_location_to_devices_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3202,7 +3210,7 @@ fn wire__crate__api__send_location_to_devices_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::send_location_to_devices(
+                    let output_ok = crate::api::location::send_location_to_devices(
                         api_selected_peer_ids,
                         api_all_devices,
                         &api_body,
@@ -3348,7 +3356,7 @@ fn wire__crate__api__set_lan_only_impl(
         },
     )
 }
-fn wire__crate__api__set_location_defaults_impl(
+fn wire__crate__api__location__set_location_defaults_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3374,7 +3382,7 @@ fn wire__crate__api__set_location_defaults_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, String>((move || {
-                    let output_ok = crate::api::set_location_defaults(api_input)?;
+                    let output_ok = crate::api::location::set_location_defaults(api_input)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -5562,7 +5570,12 @@ fn pde_ffi_dispatcher_primary_impl(
         8 => wire__crate__mobile_node__attachment_file_path_impl(port, ptr, rust_vec_len, data_len),
         9 => wire__crate__api__bind_share_impl(port, ptr, rust_vec_len, data_len),
         10 => wire__crate__api__block_peer_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__build_location_message_impl(port, ptr, rust_vec_len, data_len),
+        11 => wire__crate__api__location__build_location_message_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         12 => wire__crate__api__clear_logs_impl(port, ptr, rust_vec_len, data_len),
         13 => wire__crate__api__create_group_impl(port, ptr, rust_vec_len, data_len),
         14 => wire__crate__api__create_share_impl(port, ptr, rust_vec_len, data_len),
@@ -5578,7 +5591,12 @@ fn pde_ffi_dispatcher_primary_impl(
         26 => wire__crate__api__get_known_peers_impl(port, ptr, rust_vec_len, data_len),
         27 => wire__crate__api__get_lan_only_impl(port, ptr, rust_vec_len, data_len),
         28 => wire__crate__api__get_last_connection_impl(port, ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__get_location_defaults_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__location__get_location_defaults_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         30 => wire__crate__api__get_logs_impl(port, ptr, rust_vec_len, data_len),
         31 => wire__crate__api__get_mobile_peer_status_impl(port, ptr, rust_vec_len, data_len),
         32 => wire__crate__api__get_my_user_id_impl(port, ptr, rust_vec_len, data_len),
@@ -5596,22 +5614,45 @@ fn pde_ffi_dispatcher_primary_impl(
         45 => wire__crate__api__is_peer_blocked_impl(port, ptr, rust_vec_len, data_len),
         46 => wire__crate__api__list_blocked_peers_impl(port, ptr, rust_vec_len, data_len),
         47 => wire__crate__api__list_groups_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__crate__api__list_location_recipients_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__crate__api__location__list_location_recipients_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         49 => wire__crate__api__list_network_peers_impl(port, ptr, rust_vec_len, data_len),
         50 => wire__crate__api__list_share_grants_impl(port, ptr, rust_vec_len, data_len),
         51 => wire__crate__api__list_shares_impl(port, ptr, rust_vec_len, data_len),
         52 => wire__crate__api__load_broadcast_messages_impl(port, ptr, rust_vec_len, data_len),
         53 => wire__crate__api__load_dm_messages_impl(port, ptr, rust_vec_len, data_len),
         54 => wire__crate__api__load_group_messages_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__crate__api__load_location_track_impl(port, ptr, rust_vec_len, data_len),
+        55 => {
+            wire__crate__api__location__load_location_track_impl(port, ptr, rust_vec_len, data_len)
+        }
         56 => wire__crate__api__load_share_manifest_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__crate__api__location_gpx_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__location_message_url_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__crate__api__location_query_due_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__crate__api__location_send_due_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__crate__api__location_session_active_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__crate__api__location_track_point_rows_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__crate__api__location_track_url_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__location__location_gpx_impl(port, ptr, rust_vec_len, data_len),
+        58 => {
+            wire__crate__api__location__location_message_url_impl(port, ptr, rust_vec_len, data_len)
+        }
+        59 => {
+            wire__crate__api__location__location_query_due_impl(port, ptr, rust_vec_len, data_len)
+        }
+        60 => wire__crate__api__location__location_send_due_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__location__location_session_active_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        62 => wire__crate__api__location__location_track_point_rows_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        63 => {
+            wire__crate__api__location__location_track_url_impl(port, ptr, rust_vec_len, data_len)
+        }
         64 => wire__crate__api__lookup_peer_impl(port, ptr, rust_vec_len, data_len),
         65 => wire__crate__api__mark_broadcast_viewed_impl(port, ptr, rust_vec_len, data_len),
         66 => wire__crate__api__merge_discovered_share_rows_impl(port, ptr, rust_vec_len, data_len),
@@ -5646,12 +5687,22 @@ fn pde_ffi_dispatcher_primary_impl(
         90 => wire__crate__api__send_call_signal_impl(port, ptr, rust_vec_len, data_len),
         91 => wire__crate__api__send_device_binding_intro_impl(port, ptr, rust_vec_len, data_len),
         92 => wire__crate__api__send_friend_request_impl(port, ptr, rust_vec_len, data_len),
-        93 => wire__crate__api__send_location_to_devices_impl(port, ptr, rust_vec_len, data_len),
+        93 => wire__crate__api__location__send_location_to_devices_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         94 => wire__crate__api__send_typing_impl(port, ptr, rust_vec_len, data_len),
         95 => wire__crate__api__set_call_media_mute_impl(port, ptr, rust_vec_len, data_len),
         96 => wire__crate__api__set_contact_nickname_impl(port, ptr, rust_vec_len, data_len),
         97 => wire__crate__api__set_lan_only_impl(port, ptr, rust_vec_len, data_len),
-        98 => wire__crate__api__set_location_defaults_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__location__set_location_defaults_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         99 => wire__crate__api__set_notification_settings_impl(port, ptr, rust_vec_len, data_len),
         100 => wire__crate__api__set_peer_local_nickname_impl(port, ptr, rust_vec_len, data_len),
         101 => wire__crate__api__set_public_dht_addresses_impl(port, ptr, rust_vec_len, data_len),

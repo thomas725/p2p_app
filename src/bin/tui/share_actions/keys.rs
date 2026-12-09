@@ -29,7 +29,8 @@ pub fn handle_shares_tab_keys(
     if super::discovery::handle_share_discovery_cursor_key(key_event, is_ctrl, tab, s) {
         return true;
     }
-    if super::discovery::handle_share_discovery_action_key(key_event, is_ctrl, tab, s, swarm_cmd_tx) {
+    if super::discovery::handle_share_discovery_action_key(key_event, is_ctrl, tab, s, swarm_cmd_tx)
+    {
         return true;
     }
     super::peers::handle_share_peer_selection_key(key_event, s, tab)

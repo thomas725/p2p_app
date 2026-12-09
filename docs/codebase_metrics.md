@@ -4,23 +4,23 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       115 |
-| Total Rust Lines      |    51,434 |
-| Total Rust Chars      | 1,966,539 |
-| Avg Lines/Rust File   |       447 |
-| Avg Chars/Rust File   |    17,100 |
-| Total Dart Files      |        68 |
-| Total Dart Lines      |    32,389 |
-| Total Dart Chars      | 1,034,582 |
-| Avg Lines/Dart File   |       476 |
-| Avg Chars/Dart File   |    15,214 |
+| Total Rust Files      |       116 |
+| Total Rust Lines      |    51,493 |
+| Total Rust Chars      | 1,967,768 |
+| Avg Lines/Rust File   |       443 |
+| Avg Chars/Rust File   |    16,963 |
+| Total Dart Files      |        69 |
+| Total Dart Lines      |    32,413 |
+| Total Dart Chars      | 1,036,097 |
+| Avg Lines/Dart File   |       469 |
+| Avg Chars/Dart File   |    15,015 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 188 files, 84,889 lines, 3,040,877 characters
+**Grand Total:** 190 files, 84,972 lines, 3,043,621 characters
 
 ## Rust Source Files
 
@@ -42,7 +42,7 @@
 | src                     | file_transfer.rs       |     5 | 20140 |   507 |        - |       - | Source file                                        |
 | src                     | files.rs               |     6 | 31264 |   813 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                 |     4 |  7423 |   222 |        - |       - | Formatting & display utilities                     |
-| src                     | frb_generated.rs       |     6 | 324758 |  7807 |        - |       - | flutter_rust_bridge codegen                        |
+| src                     | frb_generated.rs       |     6 | 325845 |  7858 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 32890 |   863 |        - |       - | Users, account keys & device bindings              |
@@ -73,7 +73,8 @@
 | src                     | tui_render_state.rs    |     4 | 32394 |   834 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26547 |   677 |        - |       - | Event & command type defs                          |
-| src/api                 | mod.rs                 |     3 | 52855 |  1464 |        - |       - | FRB API surface                                    |
+| src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
+| src/api                 | mod.rs                 |     3 | 47552 |  1323 |        - |       - | FRB API surface                                    |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14415 |   401 |        - |       - | Main TUI application entry point                   |
@@ -84,20 +85,20 @@
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     6 |  8259 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | contacts.rs            |     8 | 12986 |   309 |        - |       - | Canonical contacts-roster model                    |
-| src/bin/tui             | creation.rs            |     4 |  7939 |   209 |        - |       - | Source file                                        |
-| src/bin/tui             | discovery.rs           |     4 |  3788 |   104 |        - |       - | Source file                                        |
+| src/bin/tui             | creation.rs            |     4 |  7938 |   208 |        - |       - | Source file                                        |
+| src/bin/tui             | discovery.rs           |     4 |  3798 |   106 |        - |       - | Source file                                        |
 | src/bin/tui             | early_out.rs           |     3 |  6331 |   157 |        - |       - | Source file                                        |
 | src/bin/tui             | editing.rs             |     6 |  6325 |   149 |        - |       - | Source file                                        |
 | src/bin/tui             | event_appliers.rs      |     4 | 15777 |   452 |        - |       - | Source file                                        |
-| src/bin/tui             | grants.rs              |     5 |  7202 |   202 |        - |       - | Source file                                        |
+| src/bin/tui             | grants.rs              |     5 |  7201 |   201 |        - |       - | Source file                                        |
 | src/bin/tui             | group_actions.rs       |     5 |  2759 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | init.rs                |     4 |  4274 |   124 |        - |       - | Source file                                        |
 | src/bin/tui             | input_processor.rs     |     7 | 20577 |   515 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
-| src/bin/tui             | keys.rs                |     3 |  3730 |   107 |        - |       - | Source file                                        |
+| src/bin/tui             | keys.rs                |     3 |  3734 |   108 |        - |       - | Source file                                        |
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
 | src/bin/tui             | main_loop.rs           |     6 | 16855 |   433 |        - |       - | Task orchestration & async                         |
-| src/bin/tui             | manifest.rs            |     4 | 10246 |   281 |        - |       - | Source file                                        |
+| src/bin/tui             | manifest.rs            |     4 | 10245 |   280 |        - |       - | Source file                                        |
 | src/bin/tui             | message_actions.rs     |     5 | 11292 |   280 |        - |       - | Source file                                        |
 | src/bin/tui             | message_handlers.rs    |     5 | 23015 |   696 |        - |       - | Message sending logic                              |
 | src/bin/tui             | mod.rs                 |     0 |   230 |    13 |        - |       - | Module declarations                                |
@@ -105,7 +106,7 @@
 | src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5076 |   136 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_trust_actions.rs  |     5 |  6806 |   173 |        - |       - | Source file                                        |
-| src/bin/tui             | peers.rs               |     5 |  3085 |    88 |        - |       - | Peer management & tracking                         |
+| src/bin/tui             | peers.rs               |     5 |  3095 |    90 |        - |       - | Peer management & tracking                         |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7712 |   219 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 18144 |   469 |        - |       - | Source file                                        |
 | src/bin/tui             | scroll_handlers.rs     |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
@@ -138,11 +139,11 @@
 | src/tui_render          | settings.rs            |     5 | 21496 |   614 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8601 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 38278 |  1014 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 38294 |  1016 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 16042 |   613 |        - |       - | Source file                                        |
 
-**Total:** 115 files, 51,434 lines, 1,966,539 characters
+**Total:** 116 files, 51,493 lines, 1,967,768 characters
 
 ## Rust Test Files
 
@@ -234,18 +235,19 @@
 |:-------------|:---------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
 | lib          | main.dart                        |     5 |  3163 |   108 |        - |       - | Flutter app entry point          |
 | lib          | chat_message_ext.dart            |     3 |  2342 |    60 |        - |       - | Hand-written message helpers     |
-| lib          | frb_node_api.dart                |     5 | 24255 |   836 |        - |       - | In-process FRB transport         |
+| lib          | frb_node_api.dart                |     5 | 24707 |   837 |        - |       - | In-process FRB transport         |
 | lib          | http_node_api.dart               |     8 | 54287 |  1723 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart               |     5 |  2270 |    59 |        - |       - | Dart source file                 |
 | lib          | node_api.dart                    |     4 | 23622 |   656 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart              |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
 | lib          | shares_json.dart                 |     5 |  3822 |   106 |        - |       - | Dart source file                 |
-| lib/src/rust | api.dart                         |     5 | 49371 |  1379 |        - |       - | FRB API bindings (generated)     |
+| lib/src/rust | location.dart                    |     2 |  5607 |   150 |        - |       - | Dart source file                 |
+| lib/src/rust | api.dart                         |     5 | 44190 |  1237 |        - |       - | FRB API bindings (generated)     |
 | lib/src/rust | connected.dart                   |     5 |  1431 |    43 |        - |       - | Dart source file                 |
 | lib/src/rust | direct_invite.dart               |     5 |  2420 |    83 |        - |       - | Dart source file                 |
-| lib/src/rust | frb_generated.dart               |     6 | 255293 |  8160 |        - |       - | flutter_rust_bridge codegen      |
-| lib/src/rust | frb_generated.io.dart            |     3 | 34490 |  1437 |        - |       - | FRB IO bindings (generated)      |
-| lib/src/rust | frb_generated.web.dart           |     2 | 34410 |  1437 |        - |       - | FRB web bindings (generated)     |
+| lib/src/rust | frb_generated.dart               |     6 | 255874 |  8173 |        - |       - | flutter_rust_bridge codegen      |
+| lib/src/rust | frb_generated.io.dart            |     3 | 34518 |  1438 |        - |       - | FRB IO bindings (generated)      |
+| lib/src/rust | frb_generated.web.dart           |     2 | 34438 |  1438 |        - |       - | FRB web bindings (generated)     |
 | lib/src/rust | location.dart                    |     5 |  6216 |   198 |        - |       - | Dart source file                 |
 | lib/src/rust | mobile_api.dart                  |     5 | 18637 |   556 |        - |       - | Mobile API bindings (generated)  |
 | lib/src/rust | mobile_node.dart                 |     5 | 17139 |   538 |        - |       - | Mobile node bindings (generated) |
@@ -301,7 +303,7 @@
 | lib          | ui_utils.dart                    |     3 |  2544 |    65 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 68 files, 32,389 lines, 1,034,582 characters
+**Total:** 69 files, 32,413 lines, 1,036,097 characters
 
 ## Dart Test Files
 

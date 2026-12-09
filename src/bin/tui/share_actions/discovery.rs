@@ -57,7 +57,10 @@ pub fn handle_share_discovery_action_key(
 }
 
 /// Queue `ListShares` for the canonical connected-peer target.
-pub fn discover_peer_shares(s: &mut super::super::state::AppState, swarm_cmd_tx: &mpsc::Sender<SwarmCommand>) {
+pub fn discover_peer_shares(
+    s: &mut super::super::state::AppState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+) {
     let Some(peer_id) = s.selected_share_peer_id() else {
         s.popup = Some("Connect a peer before discovering shares".to_string());
         return;
@@ -101,4 +104,3 @@ pub fn accept_discovered_share(s: &mut super::super::state::AppState) {
         }
     }
 }
-

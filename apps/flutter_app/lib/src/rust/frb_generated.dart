@@ -4,6 +4,7 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api.dart';
+import 'api/location.dart';
 import 'connected.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -77,7 +78,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 364650348;
+  int get rustContentHash => -1452143105;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -126,7 +127,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<bool> crateApiBlockPeer({required String peerId});
 
-  Future<String> crateApiBuildLocationMessage({
+  Future<String> crateApiLocationBuildLocationMessage({
     required LocationShareInput input,
   });
 
@@ -177,7 +178,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<LastConnection?> crateApiGetLastConnection();
 
-  Future<LocationDefaults> crateApiGetLocationDefaults();
+  Future<LocationDefaults> crateApiLocationGetLocationDefaults();
 
   Future<List<String>> crateApiGetLogs();
 
@@ -221,7 +222,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<List<MobileGroup>> crateApiListGroups();
 
-  Future<List<LocationRecipient>> crateApiListLocationRecipients();
+  Future<List<LocationRecipient>> crateApiLocationListLocationRecipients();
 
   Future<List<NetworkPeer>> crateApiListNetworkPeers();
 
@@ -245,7 +246,7 @@ abstract class RustLibApi extends BaseApi {
     required PlatformInt64 limit,
   });
 
-  Future<List<LocationTrackPoint>> crateApiLoadLocationTrack({
+  Future<List<LocationTrackPoint>> crateApiLocationLoadLocationTrack({
     required String peerId,
     String? fromText,
     String? toText,
@@ -253,37 +254,37 @@ abstract class RustLibApi extends BaseApi {
 
   Future<ShareManifest?> crateApiLoadShareManifest({required String shareId});
 
-  Future<String> crateApiLocationGpx({
+  Future<String> crateApiLocationLocationGpx({
     required List<LocationTrackPoint> points,
     required String deviceLabel,
   });
 
-  Future<String?> crateApiLocationMessageUrl({required String content});
+  Future<String?> crateApiLocationLocationMessageUrl({required String content});
 
-  Future<bool> crateApiLocationQueryDue({
+  Future<bool> crateApiLocationLocationQueryDue({
     double? lastQueryAt,
     required double now,
     required int intervalSecs,
   });
 
-  Future<bool> crateApiLocationSendDue({
+  Future<bool> crateApiLocationLocationSendDue({
     double? lastSentAt,
     required double now,
     required int intervalSecs,
   });
 
-  Future<bool> crateApiLocationSessionActive({
+  Future<bool> crateApiLocationLocationSessionActive({
     required double startedAt,
     required String mode,
     int? durationSecs,
     required double now,
   });
 
-  Future<List<LocationTrackPointRow>> crateApiLocationTrackPointRows({
+  Future<List<LocationTrackPointRow>> crateApiLocationLocationTrackPointRows({
     required List<LocationTrackPoint> points,
   });
 
-  Future<String?> crateApiLocationTrackUrl({
+  Future<String?> crateApiLocationLocationTrackUrl({
     required List<LocationTrackPoint> points,
   });
 
@@ -409,7 +410,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiSendFriendRequest({required String peerId});
 
-  Future<List<String>> crateApiSendLocationToDevices({
+  Future<List<String>> crateApiLocationSendLocationToDevices({
     required List<String> selectedPeerIds,
     required bool allDevices,
     required String body,
@@ -429,7 +430,9 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiSetLanOnly({required bool enabled});
 
-  Future<void> crateApiSetLocationDefaults({required LocationDefaults input});
+  Future<void> crateApiLocationSetLocationDefaults({
+    required LocationDefaults input,
+  });
 
   Future<void> crateApiSetNotificationSettings({
     required bool sound,
@@ -838,7 +841,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "block_peer", argNames: ["peerId"]);
 
   @override
-  Future<String> crateApiBuildLocationMessage({
+  Future<String> crateApiLocationBuildLocationMessage({
     required LocationShareInput input,
   }) {
     return handler.executeNormal(
@@ -857,14 +860,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_String,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiBuildLocationMessageConstMeta,
+        constMeta: kCrateApiLocationBuildLocationMessageConstMeta,
         argValues: [input],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiBuildLocationMessageConstMeta =>
+  TaskConstMeta get kCrateApiLocationBuildLocationMessageConstMeta =>
       const TaskConstMeta(
         debugName: "build_location_message",
         argNames: ["input"],
@@ -1361,7 +1364,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "get_last_connection", argNames: []);
 
   @override
-  Future<LocationDefaults> crateApiGetLocationDefaults() {
+  Future<LocationDefaults> crateApiLocationGetLocationDefaults() {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -1377,14 +1380,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_location_defaults,
           decodeErrorData: null,
         ),
-        constMeta: kCrateApiGetLocationDefaultsConstMeta,
+        constMeta: kCrateApiLocationGetLocationDefaultsConstMeta,
         argValues: [],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiGetLocationDefaultsConstMeta =>
+  TaskConstMeta get kCrateApiLocationGetLocationDefaultsConstMeta =>
       const TaskConstMeta(debugName: "get_location_defaults", argNames: []);
 
   @override
@@ -1890,7 +1893,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "list_groups", argNames: []);
 
   @override
-  Future<List<LocationRecipient>> crateApiListLocationRecipients() {
+  Future<List<LocationRecipient>> crateApiLocationListLocationRecipients() {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -1906,14 +1909,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_list_location_recipient,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiListLocationRecipientsConstMeta,
+        constMeta: kCrateApiLocationListLocationRecipientsConstMeta,
         argValues: [],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiListLocationRecipientsConstMeta =>
+  TaskConstMeta get kCrateApiLocationListLocationRecipientsConstMeta =>
       const TaskConstMeta(debugName: "list_location_recipients", argNames: []);
 
   @override
@@ -2104,7 +2107,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<List<LocationTrackPoint>> crateApiLoadLocationTrack({
+  Future<List<LocationTrackPoint>> crateApiLocationLoadLocationTrack({
     required String peerId,
     String? fromText,
     String? toText,
@@ -2127,17 +2130,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_list_location_track_point,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiLoadLocationTrackConstMeta,
+        constMeta: kCrateApiLocationLoadLocationTrackConstMeta,
         argValues: [peerId, fromText, toText],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLoadLocationTrackConstMeta => const TaskConstMeta(
-    debugName: "load_location_track",
-    argNames: ["peerId", "fromText", "toText"],
-  );
+  TaskConstMeta get kCrateApiLocationLoadLocationTrackConstMeta =>
+      const TaskConstMeta(
+        debugName: "load_location_track",
+        argNames: ["peerId", "fromText", "toText"],
+      );
 
   @override
   Future<ShareManifest?> crateApiLoadShareManifest({required String shareId}) {
@@ -2170,7 +2174,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<String> crateApiLocationGpx({
+  Future<String> crateApiLocationLocationGpx({
     required List<LocationTrackPoint> points,
     required String deviceLabel,
   }) {
@@ -2191,20 +2195,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
-        constMeta: kCrateApiLocationGpxConstMeta,
+        constMeta: kCrateApiLocationLocationGpxConstMeta,
         argValues: [points, deviceLabel],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLocationGpxConstMeta => const TaskConstMeta(
-    debugName: "location_gpx",
-    argNames: ["points", "deviceLabel"],
-  );
+  TaskConstMeta get kCrateApiLocationLocationGpxConstMeta =>
+      const TaskConstMeta(
+        debugName: "location_gpx",
+        argNames: ["points", "deviceLabel"],
+      );
 
   @override
-  Future<String?> crateApiLocationMessageUrl({required String content}) {
+  Future<String?> crateApiLocationLocationMessageUrl({
+    required String content,
+  }) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -2221,20 +2228,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_opt_String,
           decodeErrorData: null,
         ),
-        constMeta: kCrateApiLocationMessageUrlConstMeta,
+        constMeta: kCrateApiLocationLocationMessageUrlConstMeta,
         argValues: [content],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLocationMessageUrlConstMeta => const TaskConstMeta(
-    debugName: "location_message_url",
-    argNames: ["content"],
-  );
+  TaskConstMeta get kCrateApiLocationLocationMessageUrlConstMeta =>
+      const TaskConstMeta(
+        debugName: "location_message_url",
+        argNames: ["content"],
+      );
 
   @override
-  Future<bool> crateApiLocationQueryDue({
+  Future<bool> crateApiLocationLocationQueryDue({
     double? lastQueryAt,
     required double now,
     required int intervalSecs,
@@ -2257,20 +2265,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_bool,
           decodeErrorData: null,
         ),
-        constMeta: kCrateApiLocationQueryDueConstMeta,
+        constMeta: kCrateApiLocationLocationQueryDueConstMeta,
         argValues: [lastQueryAt, now, intervalSecs],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLocationQueryDueConstMeta => const TaskConstMeta(
-    debugName: "location_query_due",
-    argNames: ["lastQueryAt", "now", "intervalSecs"],
-  );
+  TaskConstMeta get kCrateApiLocationLocationQueryDueConstMeta =>
+      const TaskConstMeta(
+        debugName: "location_query_due",
+        argNames: ["lastQueryAt", "now", "intervalSecs"],
+      );
 
   @override
-  Future<bool> crateApiLocationSendDue({
+  Future<bool> crateApiLocationLocationSendDue({
     double? lastSentAt,
     required double now,
     required int intervalSecs,
@@ -2293,20 +2302,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_bool,
           decodeErrorData: null,
         ),
-        constMeta: kCrateApiLocationSendDueConstMeta,
+        constMeta: kCrateApiLocationLocationSendDueConstMeta,
         argValues: [lastSentAt, now, intervalSecs],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLocationSendDueConstMeta => const TaskConstMeta(
-    debugName: "location_send_due",
-    argNames: ["lastSentAt", "now", "intervalSecs"],
-  );
+  TaskConstMeta get kCrateApiLocationLocationSendDueConstMeta =>
+      const TaskConstMeta(
+        debugName: "location_send_due",
+        argNames: ["lastSentAt", "now", "intervalSecs"],
+      );
 
   @override
-  Future<bool> crateApiLocationSessionActive({
+  Future<bool> crateApiLocationLocationSessionActive({
     required double startedAt,
     required String mode,
     int? durationSecs,
@@ -2331,21 +2341,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_bool,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiLocationSessionActiveConstMeta,
+        constMeta: kCrateApiLocationLocationSessionActiveConstMeta,
         argValues: [startedAt, mode, durationSecs, now],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLocationSessionActiveConstMeta =>
+  TaskConstMeta get kCrateApiLocationLocationSessionActiveConstMeta =>
       const TaskConstMeta(
         debugName: "location_session_active",
         argNames: ["startedAt", "mode", "durationSecs", "now"],
       );
 
   @override
-  Future<List<LocationTrackPointRow>> crateApiLocationTrackPointRows({
+  Future<List<LocationTrackPointRow>> crateApiLocationLocationTrackPointRows({
     required List<LocationTrackPoint> points,
   }) {
     return handler.executeNormal(
@@ -2364,21 +2374,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_list_location_track_point_row,
           decodeErrorData: null,
         ),
-        constMeta: kCrateApiLocationTrackPointRowsConstMeta,
+        constMeta: kCrateApiLocationLocationTrackPointRowsConstMeta,
         argValues: [points],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLocationTrackPointRowsConstMeta =>
+  TaskConstMeta get kCrateApiLocationLocationTrackPointRowsConstMeta =>
       const TaskConstMeta(
         debugName: "location_track_point_rows",
         argNames: ["points"],
       );
 
   @override
-  Future<String?> crateApiLocationTrackUrl({
+  Future<String?> crateApiLocationLocationTrackUrl({
     required List<LocationTrackPoint> points,
   }) {
     return handler.executeNormal(
@@ -2397,17 +2407,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_opt_String,
           decodeErrorData: null,
         ),
-        constMeta: kCrateApiLocationTrackUrlConstMeta,
+        constMeta: kCrateApiLocationLocationTrackUrlConstMeta,
         argValues: [points],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiLocationTrackUrlConstMeta => const TaskConstMeta(
-    debugName: "location_track_url",
-    argNames: ["points"],
-  );
+  TaskConstMeta get kCrateApiLocationLocationTrackUrlConstMeta =>
+      const TaskConstMeta(
+        debugName: "location_track_url",
+        argNames: ["points"],
+      );
 
   @override
   Future<void> crateApiLookupPeer({required String peerId}) {
@@ -3352,7 +3363,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<List<String>> crateApiSendLocationToDevices({
+  Future<List<String>> crateApiLocationSendLocationToDevices({
     required List<String> selectedPeerIds,
     required bool allDevices,
     required String body,
@@ -3375,14 +3386,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_list_String,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiSendLocationToDevicesConstMeta,
+        constMeta: kCrateApiLocationSendLocationToDevicesConstMeta,
         argValues: [selectedPeerIds, allDevices, body],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiSendLocationToDevicesConstMeta =>
+  TaskConstMeta get kCrateApiLocationSendLocationToDevicesConstMeta =>
       const TaskConstMeta(
         debugName: "send_location_to_devices",
         argNames: ["selectedPeerIds", "allDevices", "body"],
@@ -3515,7 +3526,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "set_lan_only", argNames: ["enabled"]);
 
   @override
-  Future<void> crateApiSetLocationDefaults({required LocationDefaults input}) {
+  Future<void> crateApiLocationSetLocationDefaults({
+    required LocationDefaults input,
+  }) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -3532,14 +3545,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_unit,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiSetLocationDefaultsConstMeta,
+        constMeta: kCrateApiLocationSetLocationDefaultsConstMeta,
         argValues: [input],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiSetLocationDefaultsConstMeta =>
+  TaskConstMeta get kCrateApiLocationSetLocationDefaultsConstMeta =>
       const TaskConstMeta(
         debugName: "set_location_defaults",
         argNames: ["input"],
