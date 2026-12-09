@@ -679,7 +679,7 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
         send_message(
             &mut state,
             &swarm_cmd_tx,
-            "hello group".to_string(),
+            "hello\ngroup".to_string(),
             None,
             p2p_app::tui_tabs::TabContent::GroupChat(group_id.to_string()),
         )
@@ -692,7 +692,7 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
         );
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
-        assert_eq!(state.chat_input.lines().join("\n"), "hello group");
+        assert_eq!(state.chat_input.lines(), ["hello", "group"]);
         assert!(
             state
                 .group_messages
