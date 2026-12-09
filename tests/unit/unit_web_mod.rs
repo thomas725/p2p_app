@@ -259,6 +259,7 @@ fn documented_params_methods_are_routed() {
         "sortContacts",
         "sortPeerIds",
         "sortDevices",
+        "filterContacts",
         "startCall",
         "sendCallSignal",
         "startCallMedia",

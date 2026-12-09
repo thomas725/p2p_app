@@ -9,7 +9,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'reply.dart';
 
 // These functions are ignored because they are not marked as `pub`: `contact_device_from`, `contact_row_from`, `device_info_from`, `reply_sender_label`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `broadcasts_sent`, `display_name`, `dm_count`, `first_seen`, `get_contacts_with_stats`, `get_last_connection`, `get_mobile_peer_status`, `get_my_user_id`, `get_network_details`, `get_peer_quality`, `get_user_devices`, `init_mobile_database`, `last_seen`, `stable_id`
 
 /// Format an ISO timestamp string ("YYYY-MM-DD HH:MM:SS") to "HH:MM".
@@ -125,6 +125,57 @@ List<String> sortPeerIds({required List<String> peerIds}) =>
 /// lexicographic order matches chronological order).
 List<MobileDeviceInfo> sortDevices({required List<MobileDeviceInfo> devices}) =>
     RustLib.instance.api.crateMobileApiSortDevices(devices: devices);
+
+/// Filter a Contacts-tab roster by a (case-insensitive) substring query,
+/// mirroring `state::contact_matches`: a contact matches when the query is a
+/// substring of its id, its display name, or any bound device's peer id or
+/// display name. An empty/whitespace query returns every row unchanged.
+List<ContactFilterInput> filterContacts({
+  required List<ContactFilterInput> contacts,
+  required String query,
+}) => RustLib.instance.api.crateMobileApiFilterContacts(
+  contacts: contacts,
+  query: query,
+);
+
+/// One contact's searchable identity, as exposed to Flutter for filtering.
+class ContactFilterInput {
+  /// Stable contact (user) id.
+  final String contactId;
+
+  /// Display name of the contact.
+  final String contactDisplayName;
+
+  /// Peer IDs of the bound devices.
+  final List<String> devicePeerIds;
+
+  /// Display names of the bound devices.
+  final List<String> deviceDisplayNames;
+
+  const ContactFilterInput({
+    required this.contactId,
+    required this.contactDisplayName,
+    required this.devicePeerIds,
+    required this.deviceDisplayNames,
+  });
+
+  @override
+  int get hashCode =>
+      contactId.hashCode ^
+      contactDisplayName.hashCode ^
+      devicePeerIds.hashCode ^
+      deviceDisplayNames.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ContactFilterInput &&
+          runtimeType == other.runtimeType &&
+          contactId == other.contactId &&
+          contactDisplayName == other.contactDisplayName &&
+          devicePeerIds == other.devicePeerIds &&
+          deviceDisplayNames == other.deviceDisplayNames;
+}
 
 /// One contact row of the Contacts tab, as fed to [`sort_contacts`].
 ///

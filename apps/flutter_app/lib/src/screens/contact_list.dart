@@ -108,16 +108,33 @@ class ContactListState extends State<ContactList> {
   /// Rust sort, which stays the single ordering authority.
   List<MobileContactRow> _visibleRows() {
     if (_query.isEmpty) return widget.rows;
-    final q = _query.toLowerCase();
-    bool has(String s) => s.toLowerCase().contains(q);
-    return widget.rows
-        .where(
-          (c) =>
-              has(c.contactId) ||
-              has(c.displayName) ||
-              c.deviceRows.any((d) => has(d.peerId) || has(d.displayName)),
-        )
-        .toList();
+    // Rust owns the matching rule; fall back to the Dart mirror when the
+    // in-process bridge is unavailable (web/widget tests).
+    final inputs = [
+      for (final c in widget.rows)
+        ContactFilterInput(
+          contactId: c.contactId,
+          contactDisplayName: c.displayName,
+          devicePeerIds: [for (final d in c.deviceRows) d.peerId],
+          deviceDisplayNames: [for (final d in c.deviceRows) d.displayName],
+        ),
+    ];
+    try {
+      final filtered = filterContacts(contacts: inputs, query: _query);
+      final keep = {for (final f in filtered) f.contactId};
+      return widget.rows.where((c) => keep.contains(c.contactId)).toList();
+    } catch (_) {
+      final q = _query.toLowerCase();
+      bool has(String s) => s.toLowerCase().contains(q);
+      return widget.rows
+          .where(
+            (c) =>
+                has(c.contactId) ||
+                has(c.displayName) ||
+                c.deviceRows.any((d) => has(d.peerId) || has(d.displayName)),
+          )
+          .toList();
+    }
   }
 
   /// Display name, with a ` ×N` device-count suffix when the contact spans

@@ -19,17 +19,18 @@ use super::params::{
     AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
     AddUploadedFileToShareParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
     DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DialParams,
-    EditMessageParams, EmojiParams, FormatTimeParams, FriendRequestDecisionParams,
-    GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    LanOnlyParams, LimitParams, MergeDiscoveredShareRowsParams, MessageSenderLabelParams,
-    MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
-    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PublicDhtAddressesParams,
-    PublicDhtEnabledParams, PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams,
-    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
-    SendCallMediaParams, SendDmParams, SendGroupParams, SendParams, ShareGrantParams,
-    ShareIdParams, ShareVisibilityParams, SnapshotShareParams, SortContactsParams,
-    SortDevicesParams, SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
-    TypingParams, UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
+    EditMessageParams, EmojiParams, FilterContactsParams, FormatTimeParams,
+    FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams, GroupLimitParams,
+    IdParams, IsAtBottomParams, LanOnlyParams, LimitParams, MergeDiscoveredShareRowsParams,
+    MessageSenderLabelParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
+    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
+    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
+    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
+    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
+    SnapshotShareParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
+    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
+    WebCreateShareParams, WebRenameShareManifestEntryParams,
     WebReviseShareManifestForDeletionParams, parse,
 };
 
@@ -101,7 +102,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "sendFriendRequest"
         | "respondFriendRequest") => identity(m, params),
         m @ ("getContactsWithStats"
-        | "sortContacts" | "sortPeerIds" | "sortDevices"
+        | "sortContacts" | "sortPeerIds" | "sortDevices" | "filterContacts"
         | "startCall"
         | "sendCallSignal"
         | "startCallMedia"
@@ -618,6 +619,10 @@ fn contacts_calls(method: &str, params: Value) -> Result<Value, String> {
         "sortDevices" => {
             let p: SortDevicesParams = parse(params)?;
             ok(mobile_api::sort_devices(p.devices))
+        }
+        "filterContacts" => {
+            let p: FilterContactsParams = parse(params)?;
+            ok(mobile_api::filter_contacts(p.contacts, p.query))
         }
         "startCall" => {
             let p: PeerIdParams = parse(params)?;

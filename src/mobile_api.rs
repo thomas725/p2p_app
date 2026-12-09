@@ -360,6 +360,53 @@ pub fn sort_devices(mut devices: Vec<MobileDeviceInfo>) -> Vec<MobileDeviceInfo>
     devices
 }
 
+/// One contact's searchable identity, as exposed to Flutter for filtering.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ContactFilterInput {
+    /// Stable contact (user) id.
+    pub contact_id: String,
+    /// Display name of the contact.
+    pub contact_display_name: String,
+    /// Peer IDs of the bound devices.
+    pub device_peer_ids: Vec<String>,
+    /// Display names of the bound devices.
+    pub device_display_names: Vec<String>,
+}
+
+/// Filter a Contacts-tab roster by a (case-insensitive) substring query,
+/// mirroring `state::contact_matches`: a contact matches when the query is a
+/// substring of its id, its display name, or any bound device's peer id or
+/// display name. An empty/whitespace query returns every row unchanged.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn filter_contacts(
+    contacts: Vec<ContactFilterInput>,
+    query: String,
+) -> Vec<ContactFilterInput> {
+    let needle = query.trim().to_lowercase();
+    if needle.is_empty() {
+        return contacts;
+    }
+    contacts
+        .into_iter()
+        .filter(|c| {
+            if c.contact_id.to_lowercase().contains(&needle) {
+                return true;
+            }
+            if c.contact_display_name.to_lowercase().contains(&needle) {
+                return true;
+            }
+            c.device_peer_ids
+                .iter()
+                .any(|p| p.to_lowercase().contains(&needle))
+                || c.device_display_names
+                    .iter()
+                    .any(|n| n.to_lowercase().contains(&needle))
+        })
+        .collect()
+}
+
 /// A device bound into a user's device-set, as exposed to Flutter.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

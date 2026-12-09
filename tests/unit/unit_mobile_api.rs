@@ -511,7 +511,6 @@ fn get_contacts_with_stats_collapses_user_devices() {
     assert_eq!(row.device_rows.len(), 2);
 }
 
-
 #[test]
 fn sort_peer_ids_is_lexicographic() {
     let ids = vec!["zeta".to_string(), "alpha".to_string(), "mu".to_string()];
@@ -549,4 +548,49 @@ fn sort_devices_orders_by_peer_then_bound_at() {
             ("peer-b", "2024-01-02 00:00:00"),
         ]
     );
+}
+
+#[test]
+fn filter_contacts_empty_query_returns_all() {
+    let c = vec![ContactFilterInput {
+        contact_id: "u1".to_string(),
+        contact_display_name: "Alice".to_string(),
+        device_peer_ids: vec!["p1".to_string()],
+        device_display_names: vec!["Phone A".to_string()],
+    }];
+    let out = filter_contacts(c.clone(), "   ".to_string());
+    assert_eq!(out, c);
+}
+
+#[test]
+fn filter_contacts_matches_any_field_case_insensitive() {
+    let c = vec![
+        ContactFilterInput {
+            contact_id: "u1".to_string(),
+            contact_display_name: "Alice".to_string(),
+            device_peer_ids: vec!["peer-abc".to_string()],
+            device_display_names: vec!["Phone A".to_string()],
+        },
+        ContactFilterInput {
+            contact_id: "u2".to_string(),
+            contact_display_name: "Bob".to_string(),
+            device_peer_ids: vec!["peer-xyz".to_string()],
+            device_display_names: vec!["Tablet".to_string()],
+        },
+    ];
+    // match by device display name
+    let out = filter_contacts(c.clone(), "tablet".to_string());
+    assert_eq!(out.len(), 1);
+    assert_eq!(out[0].contact_id, "u2");
+    // match by peer id
+    let out = filter_contacts(c.clone(), "ABC".to_string());
+    assert_eq!(out.len(), 1);
+    assert_eq!(out[0].contact_id, "u1");
+    // match by contact display name
+    let out = filter_contacts(c.clone(), "ali".to_string());
+    assert_eq!(out.len(), 1);
+    assert_eq!(out[0].contact_id, "u1");
+    // no match
+    let out = filter_contacts(c, "zzz".to_string());
+    assert!(out.is_empty());
 }

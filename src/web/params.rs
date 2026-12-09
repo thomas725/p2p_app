@@ -492,6 +492,13 @@ pub struct SortDevicesParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct FilterContactsParams {
+    pub contacts: Vec<mobile_api::ContactFilterInput>,
+    pub query: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ShareIdParams {
     pub share_id: String,
 }
