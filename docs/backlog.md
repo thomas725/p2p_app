@@ -74,6 +74,7 @@ Scope:
 - [x] Add close/minimize-to-tray behavior on Linux desktop (tray icon with Show/Hide/Quit; closing the window hides to tray instead of exiting; quitting fully stops the node). Compile-verified in the GTK bundle; real tray click needs a desktop session.
 - [x] Keep web/Android behavior unchanged; gate Linux-only code behind `isLinux` / native desktop checks.
 - [x] Automated integration tests on Linux host for notification delivery/fallback (`apps/flutter_app/test/util/notifications_platform_linux_test.dart`, `linux_desktop_integration_test.dart`, `notifications_delivery_linux_test.dart`).
+- [x] Automated tray smoke/integration test on Linux host (`scripts/test-linux-tray-smoke.sh`, headless Xvfb + GTK harness reusing `apps/flutter_app/linux/runner/tray_controller.h`) covering hide/minimize-to-tray, restore, close-to-tray, and quit.
 
 Notes:
 - Flutter Linux desktop is a native GTK build, so the Rust `libp2p_app.so` must be built and placed where `apps/flutter_app/linux/CMakeLists.txt` expects it (`target/release/libp2p_app.so`).
