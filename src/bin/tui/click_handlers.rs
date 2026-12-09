@@ -1,7 +1,7 @@
 use super::state::AppState;
 use super::state::trim_history;
-use p2p_app::types::MAX_DM_HISTORY;
 use p2p_app::p2plog_debug;
+use p2p_app::types::MAX_DM_HISTORY;
 use std::collections::{HashMap, HashSet, VecDeque};
 
 /// Handles tab bar clicks and close button.

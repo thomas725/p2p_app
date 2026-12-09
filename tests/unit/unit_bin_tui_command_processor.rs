@@ -23,10 +23,10 @@ use crate::tui::event_appliers::{
     sort_peers_by_last_seen, upsert_peer_last_seen,
 };
 use crate::tui::state::AppState;
-use p2p_app::types::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
 use crate::tui::test_helpers::{KeySession, test_app_state};
 use crossterm::event::KeyCode;
 use diesel::{ExpressionMethods, QueryDsl, RunQueryDsl as _};
+use p2p_app::types::{MAX_DM_HISTORY, MAX_MESSAGE_HISTORY};
 use p2p_app::{CallSignalKind, DisplayMessage, MessageEvent, PeerRecord, SwarmEvent};
 use serial_test::serial;
 use std::collections::VecDeque;
