@@ -346,6 +346,9 @@ fn restore_unsent_group(state: &mut AppState, group_id: &str, text: &str) {
         ids.pop_back();
         db_ids.pop_back();
     }
+    if let Some(peer_ids) = state.group_message_peer_ids.get_mut(group_id) {
+        peer_ids.pop_back();
+    }
     state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::GroupChat(
         group_id.to_string(),
     ));

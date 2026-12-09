@@ -702,6 +702,13 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
                 .get(group_id)
                 .is_none_or(VecDeque::is_empty)
         );
+        assert!(
+            state
+                .group_message_peer_ids
+                .get(group_id)
+                .is_none_or(VecDeque::is_empty),
+            "queue failure must drop the group peer-id slot too"
+        );
         let msgs = p2p_app::api::load_group_messages(group_id.to_string(), 50).unwrap();
         assert!(
             msgs.is_empty(),
