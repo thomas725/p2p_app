@@ -1432,15 +1432,22 @@ class _HomeScreenState extends State<HomeScreen> {
   NameOrigin _resolveNameOrigin({
     String? localNickname,
     String? receivedNickname,
-  }) =>
-      nodeApi.nameOriginSync(
-        localNickname: localNickname,
-        receivedNickname: receivedNickname,
-      ) ??
-      nameOrigin(
+  }) {
+    try {
+      final rust = nodeApi.nameOriginSync(
         localNickname: localNickname,
         receivedNickname: receivedNickname,
       );
+      if (rust != null) return rust;
+    } catch (_) {
+      // RustLib may be unavailable (e.g. widget tests); fall back to the
+      // canonical Dart mirror of the rule.
+    }
+    return nameOrigin(
+      localNickname: localNickname,
+      receivedNickname: receivedNickname,
+    );
+  }
 
   /// Contact rows pass their best device ([MobileContactRow.deviceRows] is
   /// sorted by the canonical model, so the first device is the newest); device
