@@ -95,8 +95,16 @@ fn test_reply_draft_capture_clear_and_consume() {
     assert!(s.reply_draft(&tab).is_none());
 
     let again = s.begin_reply(&tab).expect("row remains replyable");
-    assert_eq!(s.take_reply(&tab), Some(again));
+    let taken = s.take_reply(&tab).expect("draft consumed");
+    assert_eq!(taken, again);
     assert!(s.reply_draft(&tab).is_none(), "sending consumes the draft");
+
+    s.restore_reply_draft(&tab, taken.clone());
+    assert_eq!(
+        s.reply_draft(&tab),
+        Some(&taken),
+        "queue failure can restore draft"
+    );
 }
 
 #[test]
