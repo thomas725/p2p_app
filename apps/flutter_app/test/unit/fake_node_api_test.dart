@@ -12,4 +12,9 @@ void main() {
     final api = FakeNodeApi()..getLogsOverride = () => const ['a', 'b'];
     expect(await api.getLogs(), ['a', 'b']);
   });
+
+  test('FakeNodeApi.clearLogs completes by default', () async {
+    final api = FakeNodeApi();
+    await api.clearLogs();
+  });
 }

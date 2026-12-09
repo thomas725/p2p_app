@@ -292,7 +292,7 @@ class FakeNodeApi implements NodeApi {
   Future<List<String>> getLogs() async => getLogsOverride?.call() ?? const [];
 
   @override
-  Future<void> clearLogs() => throw UnimplementedError();
+  Future<void> clearLogs() async {}
 
   @override
   Future<List<ChatMessage>> loadBroadcastMessages({required int limit}) async {
