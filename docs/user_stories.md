@@ -19,9 +19,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   local copies, react, and see delivery/typing state. (`messages_test.dart`,
   `dm_chat_session_test.dart`, TUI DM/message handler tests)
 - **Send failure feedback:** As a user, when sending fails I see an error and my
-  draft is kept so I can retry. (Flutter DM/group/broadcast send-failure and
-  reply-draft-preserved widget/HomeScreen tests; TUI queue-failure restores
-  composer+reply draft and removes the unsent row; TUI save-failure popup tests)
+  draft is kept so I can retry. (Flutter DM/group/broadcast text+attachment
+  send-failure and reply-draft-preserved widget/HomeScreen tests; TUI
+  queue-failure restores composer+reply draft and removes the unsent row; TUI
+  save-failure popup tests)
 - **Group chat:** As a user, I can create/join a group, receive invites, send
   and receive group messages, and keep group history in sync.
   (`group_chat_session_test.dart`, TUI/group tests)
