@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       109 |
-| Total Rust Lines      |    51,403 |
-| Total Rust Chars      | 1,965,630 |
-| Avg Lines/Rust File   |       471 |
-| Avg Chars/Rust File   |    18,033 |
+| Total Rust Files      |       115 |
+| Total Rust Lines      |    51,434 |
+| Total Rust Chars      | 1,966,539 |
+| Avg Lines/Rust File   |       447 |
+| Avg Chars/Rust File   |    17,100 |
 | Total Dart Files      |        68 |
 | Total Dart Lines      |    32,389 |
 | Total Dart Chars      | 1,034,582 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 182 files, 84,858 lines, 3,039,968 characters
+**Grand Total:** 188 files, 84,889 lines, 3,040,877 characters
 
 ## Rust Source Files
 
@@ -84,26 +84,32 @@
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     6 |  8259 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | contacts.rs            |     8 | 12986 |   309 |        - |       - | Canonical contacts-roster model                    |
+| src/bin/tui             | creation.rs            |     4 |  7939 |   209 |        - |       - | Source file                                        |
+| src/bin/tui             | discovery.rs           |     4 |  3788 |   104 |        - |       - | Source file                                        |
 | src/bin/tui             | early_out.rs           |     3 |  6331 |   157 |        - |       - | Source file                                        |
 | src/bin/tui             | editing.rs             |     6 |  6325 |   149 |        - |       - | Source file                                        |
 | src/bin/tui             | event_appliers.rs      |     4 | 15777 |   452 |        - |       - | Source file                                        |
+| src/bin/tui             | grants.rs              |     5 |  7202 |   202 |        - |       - | Source file                                        |
 | src/bin/tui             | group_actions.rs       |     5 |  2759 |    66 |        - |       - | Source file                                        |
 | src/bin/tui             | init.rs                |     4 |  4274 |   124 |        - |       - | Source file                                        |
 | src/bin/tui             | input_processor.rs     |     7 | 20577 |   515 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
+| src/bin/tui             | keys.rs                |     3 |  3730 |   107 |        - |       - | Source file                                        |
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
 | src/bin/tui             | main_loop.rs           |     6 | 16855 |   433 |        - |       - | Task orchestration & async                         |
+| src/bin/tui             | manifest.rs            |     4 | 10246 |   281 |        - |       - | Source file                                        |
 | src/bin/tui             | message_actions.rs     |     5 | 11292 |   280 |        - |       - | Source file                                        |
 | src/bin/tui             | message_handlers.rs    |     5 | 23015 |   696 |        - |       - | Message sending logic                              |
+| src/bin/tui             | mod.rs                 |     0 |   230 |    13 |        - |       - | Module declarations                                |
 | src/bin/tui             | navigation_actions.rs  |     5 | 12615 |   307 |        - |       - | Source file                                        |
 | src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5076 |   136 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_trust_actions.rs  |     5 |  6806 |   173 |        - |       - | Source file                                        |
+| src/bin/tui             | peers.rs               |     5 |  3085 |    88 |        - |       - | Peer management & tracking                         |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7712 |   219 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 18144 |   469 |        - |       - | Source file                                        |
 | src/bin/tui             | scroll_handlers.rs     |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | settings_actions.rs    |     4 |  8272 |   195 |        - |       - | Source file                                        |
-| src/bin/tui             | share_actions.rs       |     5 | 35311 |   973 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/bin/tui             | state.rs               |     4 | 35111 |   773 |        - |       - | Shared application state                           |
 | src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
@@ -136,7 +142,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 16042 |   613 |        - |       - | Source file                                        |
 
-**Total:** 109 files, 51,403 lines, 1,965,630 characters
+**Total:** 115 files, 51,434 lines, 1,966,539 characters
 
 ## Rust Test Files
 
