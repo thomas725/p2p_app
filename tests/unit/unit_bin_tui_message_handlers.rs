@@ -724,6 +724,14 @@ fn test_restore_chat_input_places_cursor_at_end() {
 }
 
 #[test]
+fn test_restore_chat_input_empty_places_cursor_at_origin() {
+    let mut state = test_app_state();
+    restore_chat_input(&mut state, "");
+    assert_eq!(state.chat_input.lines(), [""]);
+    assert_eq!(state.chat_input.cursor(), (0, 0));
+}
+
+#[test]
 fn test_send_typing_throttles_starts_and_always_sends_stops() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
