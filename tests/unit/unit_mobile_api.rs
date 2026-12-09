@@ -594,3 +594,10 @@ fn filter_contacts_matches_any_field_case_insensitive() {
     let out = filter_contacts(c, "zzz".to_string());
     assert!(out.is_empty());
 }
+
+#[test]
+fn parse_location_interval_trims_and_rejects_garbage() {
+    assert_eq!(parse_location_interval("  42  "), 42);
+    assert_eq!(parse_location_interval("abc"), -1);
+    assert_eq!(parse_location_interval(""), -1);
+}

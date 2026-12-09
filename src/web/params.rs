@@ -277,6 +277,12 @@ pub struct IsLocationMessageParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ParseLocationIntervalParams {
+    pub text: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct LocationSessionParams {
     pub started_at: f64,
     pub mode: String,

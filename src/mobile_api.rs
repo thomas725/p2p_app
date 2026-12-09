@@ -572,6 +572,16 @@ pub fn get_last_connection() -> Option<crate::connected::LastConnection> {
         })
 }
 
+/// Parse a location-sharing interval string the way the TUI does: trim and
+/// parse as `i64`; an unparseable value becomes `-1` so Rust's validator
+/// rejects it with the same message a TUI user sees. Rust owns the grammar so
+/// the two frontends cannot drift on what counts as a number.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn parse_location_interval(text: &str) -> i64 {
+    text.trim().parse::<i64>().unwrap_or(-1)
+}
+
 #[cfg(test)]
 #[path = "../tests/unit/unit_mobile_api.rs"]
 mod tests;

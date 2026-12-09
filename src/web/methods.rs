@@ -142,8 +142,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "requestShareManifest"
         | "readvertiseShare"
         | "publishShareSnapshot") => shares(m, params),
-        m @ ("buildLocationMessage"
-        | "locationMessageUrl"
+        m @ ("buildLocationMessage" | "parseLocationInterval" | "locationMessageUrl"
         | "locationSessionActive"
         | "locationSendDue"
         | "locationQueryDue"

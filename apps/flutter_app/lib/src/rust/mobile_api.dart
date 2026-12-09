@@ -138,6 +138,13 @@ List<ContactFilterInput> filterContacts({
   query: query,
 );
 
+/// Parse a location-sharing interval string the way the TUI does: trim and
+/// parse as `i64`; an unparseable value becomes `-1` so Rust's validator
+/// rejects it with the same message a TUI user sees. Rust owns the grammar so
+/// the two frontends cannot drift on what counts as a number.
+PlatformInt64 parseLocationInterval({required String text}) =>
+    RustLib.instance.api.crateMobileApiParseLocationInterval(text: text);
+
 /// One contact's searchable identity, as exposed to Flutter for filtering.
 class ContactFilterInput {
   /// Stable contact (user) id.

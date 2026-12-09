@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/location.dart' show LocationRecipient;
 import 'package:p2p_app_flutter/src/rust/settings.dart' show LocationDefaults;
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/util/location.dart'
     show LocationAdapter, locationDeviceUnavailableReason;
 import 'package:p2p_app_flutter/src/util/location_session.dart'
@@ -109,7 +110,13 @@ class _LocationShareDialogState extends State<LocationShareDialog> {
 
   /// Bounds and grammar are Rust's. A value we cannot parse is sent to Rust as
   /// an out-of-range sentinel so it gets the same rejection a TUI user sees.
-  int _interval(String text) => int.tryParse(text.trim()) ?? -1;
+  int _interval(String text) {
+    try {
+      return parseLocationInterval(text: text).toInt();
+    } catch (_) {
+      return int.tryParse(text.trim()) ?? -1;
+    }
+  }
 
   String get _mode => _defaults?.mode ?? 'once';
 
