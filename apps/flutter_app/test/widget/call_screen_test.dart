@@ -484,6 +484,7 @@ void main() {
               displayName: 'Alice',
               callId: callId,
               initialPhase: CallScreenPhase.inCall,
+              audioAdapter: FakeCallAudio(),
               mediaOverrides: CallMediaOverrides(audio: audio.add),
             ),
           ),

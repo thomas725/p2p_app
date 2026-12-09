@@ -29,20 +29,35 @@ String _senderLabel({
   String? senderNickname,
   String? peerId,
   required bool isOwn,
-}) =>
-    nodeApi.messageSenderLabelSync(
-      senderNickname: senderNickname,
-      peerId: peerId,
-      isOwn: isOwn,
-    ) ??
-    messageSenderLabelFromParts(
+}) {
+  try {
+    final rust = nodeApi.messageSenderLabelSync(
       senderNickname: senderNickname,
       peerId: peerId,
       isOwn: isOwn,
     );
+    if (rust != null) return rust;
+  } catch (_) {
+    // RustLib may be unavailable (e.g. widget tests); fall back to the
+    // canonical Dart mirror of the rule.
+  }
+  return messageSenderLabelFromParts(
+    senderNickname: senderNickname,
+    peerId: peerId,
+    isOwn: isOwn,
+  );
+}
 
-String _quotedHeader(ReplyRef reply) =>
-    nodeApi.quotedHeaderSync(reply: reply) ?? quotedHeader(reply);
+String _quotedHeader(ReplyRef reply) {
+  try {
+    final rust = nodeApi.quotedHeaderSync(reply: reply);
+    if (rust != null) return rust;
+  } catch (_) {
+    // RustLib may be unavailable (e.g. widget tests); fall back to the
+    // canonical Dart mirror.
+  }
+  return quotedHeader(reply);
+}
 
 /// Selection + at-bottom + unread state shared by the full-screen DM and group
 /// chat tabs. The broadcast tab (_HomeScreenState) owns equivalent state so it

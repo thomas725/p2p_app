@@ -81,10 +81,14 @@ class HttpNodeApi implements NodeApi {
   final Map<String, ui.NameOrigin> _nameOriginCache = {};
   final Map<String, String> _senderLabelCache = {};
   final Map<String, String> _quotedHeaderCache = {};
-  final Set<String> _timeFormatInFlight = {};
-  final Set<String> _nameOriginInFlight = {};
-  final Set<String> _senderLabelInFlight = {};
-  final Set<String> _quotedHeaderInFlight = {};
+  final Set<String> _timeFormatWarmupKeys = {};
+  final Set<String> _nameOriginWarmupKeys = {};
+  final Set<String> _senderLabelWarmupKeys = {};
+  final Set<String> _quotedHeaderWarmupKeys = {};
+  final Map<String, Future<String>> _timeFormatInFlight = {};
+  final Map<String, Future<ui.NameOrigin>> _nameOriginInFlight = {};
+  final Map<String, Future<String>> _senderLabelInFlight = {};
+  final Map<String, Future<String>> _quotedHeaderInFlight = {};
 
   void _warmSyncCache<T>(
     String key,
@@ -1491,15 +1495,27 @@ class HttpNodeApi implements NodeApi {
   String? formatTimeHhmmSync({required String dt}) {
     final cached = _timeFormatCache[dt];
     if (cached != null) return cached;
-    _warmSyncCache(dt, _timeFormatInFlight, () => formatTimeHhmm(dt: dt));
+    _warmSyncCache(dt, _timeFormatWarmupKeys, () => formatTimeHhmm(dt: dt));
     return null;
   }
 
   @override
   Future<String> formatTimeHhmm({required String dt}) async {
-    final value = await _call('formatTimeHhmm', {'dt': dt}) as String;
-    _timeFormatCache[dt] = value;
-    return value;
+    final cached = _timeFormatCache[dt];
+    if (cached != null) return cached;
+    final existing = _timeFormatInFlight[dt];
+    if (existing != null) return await existing;
+    final future = _call('formatTimeHhmm', {'dt': dt}).then((raw) {
+      final value = raw as String;
+      _timeFormatCache[dt] = value;
+      return value;
+    });
+    _timeFormatInFlight[dt] = future;
+    try {
+      return await future;
+    } finally {
+      _timeFormatInFlight.remove(dt);
+    }
   }
 
   @override
@@ -1530,7 +1546,7 @@ class HttpNodeApi implements NodeApi {
     if (cached != null) return cached;
     _warmSyncCache(
       key,
-      _nameOriginInFlight,
+      _nameOriginWarmupKeys,
       () => nameOrigin(
         localNickname: localNickname,
         receivedNickname: receivedNickname,
@@ -1544,19 +1560,29 @@ class HttpNodeApi implements NodeApi {
     String? localNickname,
     String? receivedNickname,
   }) async {
-    final raw =
-        await _call('nameOrigin', {
-              'localNickname': localNickname,
-              'receivedNickname': receivedNickname,
-            })
-            as Map;
-    final value = ui.NameOrigin(
-      label: raw['label'] as String,
-      detail: raw['detail'] as String,
-    );
-    _nameOriginCache[_nameOriginCacheKey(localNickname, receivedNickname)] =
-        value;
-    return value;
+    final key = _nameOriginCacheKey(localNickname, receivedNickname);
+    final cached = _nameOriginCache[key];
+    if (cached != null) return cached;
+    final existing = _nameOriginInFlight[key];
+    if (existing != null) return await existing;
+    final future = _call('nameOrigin', {
+          'localNickname': localNickname,
+          'receivedNickname': receivedNickname,
+        }).then((raw) {
+      final map = raw as Map;
+      final value = ui.NameOrigin(
+        label: map['label'] as String,
+        detail: map['detail'] as String,
+      );
+      _nameOriginCache[key] = value;
+      return value;
+    });
+    _nameOriginInFlight[key] = future;
+    try {
+      return await future;
+    } finally {
+      _nameOriginInFlight.remove(key);
+    }
   }
 
   String _senderLabelCacheKey(
@@ -1576,7 +1602,7 @@ class HttpNodeApi implements NodeApi {
     if (cached != null) return cached;
     _warmSyncCache(
       key,
-      _senderLabelInFlight,
+      _senderLabelWarmupKeys,
       () => messageSenderLabel(
         senderNickname: senderNickname,
         peerId: peerId,
@@ -1592,16 +1618,26 @@ class HttpNodeApi implements NodeApi {
     String? peerId,
     required bool isOwn,
   }) async {
-    final value =
-        await _call('messageSenderLabel', {
-              'senderNickname': senderNickname,
-              'peerId': peerId,
-              'isOwn': isOwn,
-            })
-            as String;
-    _senderLabelCache[_senderLabelCacheKey(senderNickname, peerId, isOwn)] =
-        value;
-    return value;
+    final key = _senderLabelCacheKey(senderNickname, peerId, isOwn);
+    final cached = _senderLabelCache[key];
+    if (cached != null) return cached;
+    final existing = _senderLabelInFlight[key];
+    if (existing != null) return await existing;
+    final future = _call('messageSenderLabel', {
+          'senderNickname': senderNickname,
+          'peerId': peerId,
+          'isOwn': isOwn,
+        }).then((raw) {
+      final value = raw as String;
+      _senderLabelCache[key] = value;
+      return value;
+    });
+    _senderLabelInFlight[key] = future;
+    try {
+      return await future;
+    } finally {
+      _senderLabelInFlight.remove(key);
+    }
   }
 
   String _quotedHeaderCacheKey(ReplyRef reply) =>
@@ -1614,7 +1650,7 @@ class HttpNodeApi implements NodeApi {
     if (cached != null) return cached;
     _warmSyncCache(
       key,
-      _quotedHeaderInFlight,
+      _quotedHeaderWarmupKeys,
       () => quotedHeader(reply: reply),
     );
     return null;
@@ -1622,10 +1658,24 @@ class HttpNodeApi implements NodeApi {
 
   @override
   Future<String> quotedHeader({required ReplyRef reply}) async {
-    final value =
-        await _call('quotedHeader', {'reply': replyToJson(reply)}) as String;
-    _quotedHeaderCache[_quotedHeaderCacheKey(reply)] = value;
-    return value;
+    final key = _quotedHeaderCacheKey(reply);
+    final cached = _quotedHeaderCache[key];
+    if (cached != null) return cached;
+    final existing = _quotedHeaderInFlight[key];
+    if (existing != null) return await existing;
+    final future = _call('quotedHeader', {'reply': replyToJson(reply)}).then((
+      raw,
+    ) {
+      final value = raw as String;
+      _quotedHeaderCache[key] = value;
+      return value;
+    });
+    _quotedHeaderInFlight[key] = future;
+    try {
+      return await future;
+    } finally {
+      _quotedHeaderInFlight.remove(key);
+    }
   }
 
   @override
