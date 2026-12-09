@@ -611,7 +611,6 @@ fn preview_line_collapses_whitespace_and_bounds() {
     assert!(out.ends_with('…'));
 }
 
-
 #[test]
 fn preview_line_collapses_and_bounds() {
     assert_eq!(preview_line("  a   b  "), "a b");
@@ -619,4 +618,10 @@ fn preview_line_collapses_and_bounds() {
     let out = preview_line(&long);
     assert_eq!(out.chars().count(), 81);
     assert!(out.ends_with('…'));
+}
+
+#[test]
+fn short_id_tail_matches_fmt_rule() {
+    assert_eq!(short_id_tail("12D3KooWHashABCD1234", 8), "BCD1234");
+    assert_eq!(short_id_tail("abc", 8), "abc");
 }

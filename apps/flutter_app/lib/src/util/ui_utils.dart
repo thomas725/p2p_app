@@ -1,3 +1,4 @@
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart' as mobile;
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -22,8 +23,13 @@ final bool isLinux = kIsWeb ? false : Platform.isLinux;
 /// marker in both frontends instead of a prefix here and a suffix there. Ids in
 /// this codebase are ASCII (base58/multibase, hex, UUID), so UTF-16 indexing is
 /// safe.
-String shortIdTail(String id, {int max = 8}) =>
-    id.length <= max ? id : id.substring(id.length - max);
+String shortIdTail(String id, {int max = 8}) {
+  try {
+    return mobile.shortIdTail(id: id, max: BigInt.from(max));
+  } catch (_) {
+    return id.length <= max ? id : id.substring(id.length - max);
+  }
+}
 
 /// Canonical label/details for where a peer's displayed name came from.
 ///

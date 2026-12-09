@@ -298,6 +298,7 @@ fn documented_params_methods_are_routed() {
         "formatTimeHhmm",
         "isAtBottom",
         "previewLine",
+        "shortIdTail",
         "parseLocationInterval",
         "messageSenderLabel",
         "nameOrigin",

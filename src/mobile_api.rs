@@ -591,6 +591,15 @@ pub fn preview_line(value: &str) -> String {
     crate::reply::preview_line(value)
 }
 
+/// Canonical short-id tail (last `max` chars, or the whole id when shorter).
+/// Mirrors Rust `fmt::short_id_tail`; exposed so Flutter's `shortIdTail`
+/// helper cannot drift from the TUI's compact id labels.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn short_id_tail(id: &str, max: usize) -> String {
+    crate::fmt::short_id_tail(id, max)
+}
+
 #[cfg(test)]
 #[path = "../tests/unit/unit_mobile_api.rs"]
 mod tests;

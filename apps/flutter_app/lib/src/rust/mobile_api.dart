@@ -151,6 +151,12 @@ PlatformInt64 parseLocationInterval({required String text}) =>
 String previewLine({required String value}) =>
     RustLib.instance.api.crateMobileApiPreviewLine(value: value);
 
+/// Canonical short-id tail (last `max` chars, or the whole id when shorter).
+/// Mirrors Rust `fmt::short_id_tail`; exposed so Flutter's `shortIdTail`
+/// helper cannot drift from the TUI's compact id labels.
+String shortIdTail({required String id, required BigInt max}) =>
+    RustLib.instance.api.crateMobileApiShortIdTail(id: id, max: max);
+
 /// One contact's searchable identity, as exposed to Flutter for filtering.
 class ContactFilterInput {
   /// Stable contact (user) id.

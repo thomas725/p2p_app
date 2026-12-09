@@ -231,6 +231,13 @@ pub struct IdParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ShortIdTailParams {
+    pub id: String,
+    pub max: usize,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct PreviewLineParams {
     pub value: String,
 }

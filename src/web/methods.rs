@@ -28,9 +28,9 @@ use super::params::{
     PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
     RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
     SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
-    ShareVisibilityParams, SnapshotShareParams, SortContactsParams, SortDevicesParams,
-    SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams,
-    UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
+    ShareVisibilityParams, ShortIdTailParams, SnapshotShareParams, SortContactsParams,
+    SortDevicesParams, SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
+    TypingParams, UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
     WebReviseShareManifestForDeletionParams, parse,
 };
 
@@ -77,8 +77,7 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "directInviteCandidates"
         | "generateDirectInvite"
         | "acceptDirectInvite") => node_state(m, params),
-        m @ ("loadBroadcastMessages" | "previewLine" | "loadDmMessages"
-        | "deleteMessage"
+        m @ ("loadBroadcastMessages" | "previewLine" | "loadDmMessages" | "deleteMessage"
         | "editMessage"
         | "sendTyping"
         | "toggleReaction"
@@ -89,15 +88,19 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "saveIncomingMessage") => messages(m, params),
         m @ ("createGroup" | "listGroups" | "loadGroupMessages" | "saveOutgoingGroup"
         | "acceptGroupInvite" | "deleteGroup") => groups(m, params),
-        m @ ("setSelfNickname" | "setPeerLocalNickname" | "setContactNickname"
-        | "validateNickname" | "networkSizeLabel" | "getMyUserId"
-        | "sendDeviceBindingIntro" | "acceptDeviceBinding" | "getUserDevices"
-        | "sendFriendRequest" | "respondFriendRequest") => identity(m, params),
+        m @ ("setSelfNickname"
+        | "setPeerLocalNickname"
+        | "setContactNickname"
+        | "validateNickname"
+        | "networkSizeLabel"
+        | "getMyUserId"
+        | "sendDeviceBindingIntro"
+        | "acceptDeviceBinding"
+        | "getUserDevices"
+        | "sendFriendRequest"
+        | "respondFriendRequest") => identity(m, params),
         m @ ("getContactsWithStats"
-        | "sortContacts"
-        | "sortPeerIds"
-        | "sortDevices"
-        | "filterContacts"
+        | "sortContacts" | "sortPeerIds" | "sortDevices" | "filterContacts"
         | "startCall"
         | "sendCallSignal"
         | "startCallMedia"
@@ -451,6 +454,10 @@ fn messages(method: &str, params: Value) -> Result<Value, String> {
         "previewLine" => {
             let p: PreviewLineParams = parse(params)?;
             ok(crate::mobile_api::preview_line(&p.value))
+        }
+        "shortIdTail" => {
+            let p: ShortIdTailParams = parse(params)?;
+            ok(crate::mobile_api::short_id_tail(&p.id, p.max))
         }
         "loadDmMessages" => {
             let p: PeerLimitParams = parse(params)?;
