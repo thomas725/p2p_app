@@ -314,7 +314,12 @@ pub fn send_typing(
     });
 }
 
-fn restore_unsent_dm(state: &mut AppState, peer_id: &str, text: String) {
+fn restore_chat_input(state: &mut AppState, text: &str) {
+    state.chat_input =
+        ratatui_textarea::TextArea::new(text.split('\n').map(String::from).collect());
+}
+
+fn restore_unsent_dm(state: &mut AppState, peer_id: &str, text: &str) {
     if let Some(messages) = state.dm_messages.get_mut(peer_id) {
         messages.pop_back();
     }
@@ -326,10 +331,10 @@ fn restore_unsent_dm(state: &mut AppState, peer_id: &str, text: String) {
     }
     state
         .invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Direct(peer_id.to_string()));
-    state.chat_input = ratatui_textarea::TextArea::new(vec![text]);
+    restore_chat_input(state, text);
 }
 
-fn restore_unsent_group(state: &mut AppState, group_id: &str, text: String) {
+fn restore_unsent_group(state: &mut AppState, group_id: &str, text: &str) {
     if let Some(messages) = state.group_messages.get_mut(group_id) {
         messages.pop_back();
     }
@@ -342,15 +347,15 @@ fn restore_unsent_group(state: &mut AppState, group_id: &str, text: String) {
     state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::GroupChat(
         group_id.to_string(),
     ));
-    state.chat_input = ratatui_textarea::TextArea::new(vec![text]);
+    restore_chat_input(state, text);
 }
 
-fn restore_unsent_broadcast(state: &mut AppState, text: String) {
+fn restore_unsent_broadcast(state: &mut AppState, text: &str) {
     state.messages.pop_back();
     state.message_ids.pop_back();
     state.message_db_ids.pop_back();
     state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::Chat);
-    state.chat_input = ratatui_textarea::TextArea::new(vec![text]);
+    restore_chat_input(state, text);
 }
 
 /// Send a direct message: push to the DM chat state, dispatch over the swarm,
@@ -413,7 +418,7 @@ async fn send_dm_message(
                 reply,
             );
         }
-        restore_unsent_dm(state, &peer_id, text);
+        restore_unsent_dm(state, &peer_id, &text);
         state.popup = Some(
             "Failed to queue outgoing DM (node not running); the message was not sent.".to_string(),
         );
@@ -524,7 +529,7 @@ async fn send_group_message(
                 reply,
             );
         }
-        restore_unsent_group(state, &group_id, text);
+        restore_unsent_group(state, &group_id, &text);
         state.popup = Some(
             "Failed to queue outgoing group message (node not running); it was not sent."
                 .to_string(),
@@ -611,7 +616,7 @@ async fn send_broadcast_message(
         if let Some(reply) = reply_to.clone() {
             state.restore_reply_draft(&p2p_app::tui_tabs::TabContent::Chat, reply);
         }
-        restore_unsent_broadcast(state, text);
+        restore_unsent_broadcast(state, &text);
         state.popup = Some(
             "Failed to queue outgoing broadcast (node not running); the message was not sent."
                 .to_string(),

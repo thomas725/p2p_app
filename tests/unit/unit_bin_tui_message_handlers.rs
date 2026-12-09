@@ -572,7 +572,7 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
         send_message(
             &mut state,
             &swarm_cmd_tx,
-            "hello".to_string(),
+            "hello\nworld".to_string(),
             None,
             p2p_app::tui_tabs::TabContent::Chat,
         )
@@ -585,7 +585,7 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
         );
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
-        assert_eq!(state.chat_input.lines().join("\n"), "hello");
+        assert_eq!(state.chat_input.lines(), ["hello", "world"]);
         assert!(state.messages.is_empty());
         let msgs = p2p_app::messages::load_messages(&state.topic_str, 50).unwrap();
         assert!(
