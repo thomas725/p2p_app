@@ -625,7 +625,7 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
         send_message(
             &mut state,
             &swarm_cmd_tx,
-            "secret".to_string(),
+            "secret\nline2".to_string(),
             None,
             p2p_app::tui_tabs::TabContent::Direct(peer_id.to_string()),
         )
@@ -635,7 +635,7 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
         assert!(popup.contains("Failed to queue outgoing DM"), "{popup}");
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
-        assert_eq!(state.chat_input.lines().join("\n"), "secret");
+        assert_eq!(state.chat_input.lines(), ["secret", "line2"]);
         assert!(
             state
                 .dm_messages
