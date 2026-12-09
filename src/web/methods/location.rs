@@ -6,7 +6,8 @@
 use super::super::params::{
     BuildLocationMessageParams, IsLocationMessageParams, LoadLocationTrackParams,
     LocationGpxParams, LocationQueryDueParams, LocationSendDueParams, LocationSessionParams,
-    LocationTrackPointRowsParams, LocationTrackUrlParams, SendLocationParams, parse,
+    LocationTrackPointRowsParams, LocationTrackUrlParams, ParseLocationIntervalParams,
+    SendLocationParams, parse,
 };
 use super::{json, ok};
 use crate::api;
@@ -22,6 +23,10 @@ pub(super) fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         "buildLocationMessage" => {
             let p: BuildLocationMessageParams = parse(params)?;
             json(api::build_location_message(p.into()))
+        }
+        "parseLocationInterval" => {
+            let p: ParseLocationIntervalParams = parse(params)?;
+            ok(crate::mobile_api::parse_location_interval(&p.text))
         }
         "locationMessageUrl" => {
             let p: IsLocationMessageParams = parse(params)?;
