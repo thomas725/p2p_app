@@ -586,6 +586,7 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
         assert_eq!(state.chat_input.lines(), ["hello", "world"]);
+        assert_eq!(state.chat_input.cursor(), (1, 5));
         assert!(state.messages.is_empty());
         let msgs = p2p_app::messages::load_messages(&state.topic_str, 50).unwrap();
         assert!(
@@ -636,6 +637,7 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
         assert_eq!(state.chat_input.lines(), ["secret", "line2"]);
+        assert_eq!(state.chat_input.cursor(), (1, 5));
         assert!(
             state
                 .dm_messages
@@ -693,6 +695,7 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
         assert!(popup.contains("not sent"), "{popup}");
         assert!(!popup.contains("may already have reached"), "{popup}");
         assert_eq!(state.chat_input.lines(), ["hello", "group"]);
+        assert_eq!(state.chat_input.cursor(), (1, 5));
         assert!(
             state
                 .group_messages
