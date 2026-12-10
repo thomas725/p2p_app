@@ -145,6 +145,19 @@ if [[ $build_linux_desktop -eq 1 ]]; then
     (cd apps/flutter_app && flutter pub get)
     printf '==> flutter build linux (%s)\n' "$profile"
     (cd apps/flutter_app && flutter build linux "${flutter_flags[@]}")
+
+    linux_bundle_dir="apps/flutter_app/build/linux/x64/${profile}/bundle"
+    mkdir -p "${linux_bundle_dir}/lib"
+    cp -f target/release/libp2p_app.so "${linux_bundle_dir}/lib/libp2p_app.so"
+    linux_launcher="${linux_bundle_dir}/run-p2p-chat.sh"
+    cat > "${linux_launcher}" <<'LAUNCH'
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export LD_LIBRARY_PATH="${here}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "${here}/p2p_app_flutter" "$@"
+LAUNCH
+    chmod +x "${linux_launcher}"
 fi
 
 # ---- Summary ---------------------------------------------------------------
