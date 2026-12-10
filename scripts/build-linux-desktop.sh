@@ -6,12 +6,13 @@
 # this script builds that cdylib first, then runs `flutter build linux`.
 #
 # Usage:
-#   scripts/build-linux-desktop.sh            # release bundle
-#   scripts/build-linux-desktop.sh --debug    # debug bundle (still needs the
-#                                             # release cdylib unless you copy it)
+#   scripts/build-linux-desktop.sh              # release bundle (rebuilds Rust lib)
+#   scripts/build-linux-desktop.sh --debug      # debug bundle
+#   scripts/build-linux-desktop.sh --reuse-lib  # skip cargo build (faster, but
+#                                                # risky if Rust code changed)
 #
 # Output:
-#   apps/flutter_app/build/linux/x64/release/bundle/
+#   apps/flutter_app/build/linux/x64/<profile>/bundle/
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -19,6 +20,7 @@ cd "$repo_root"
 
 profile=release
 flutter_flags=()
+reuse_lib=0
 
 usage() {
     awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "${BASH_SOURCE[0]}"
@@ -33,6 +35,9 @@ while [[ $# -gt 0 ]]; do
         --release)
             profile=release
             flutter_flags=()
+            ;;
+        --reuse-lib)
+            reuse_lib=1
             ;;
         -h | --help)
             usage
@@ -50,13 +55,14 @@ done
 command -v cargo >/dev/null 2>&1 || { printf 'error: cargo not found in PATH\n' >&2; exit 1; }
 command -v flutter >/dev/null 2>&1 || { printf 'error: flutter not found in PATH\n' >&2; exit 1; }
 
-# The GTK bundle always loads libp2p_app.so from target/release (CMake installs
-# it from that fixed location). Build the release cdylib unless it already exists.
-if [[ ! -f target/release/libp2p_app.so ]]; then
+# The GTK bundle loads libp2p_app.so (FRB stem "p2p_app") via dlopen.
+# Always rebuild by default so the .so cannot be stale relative to the Dart
+# FRB bindings (a stale .so causes "Content hash ... different from Rust side").
+if [[ $reuse_lib -eq 1 && -f target/release/libp2p_app.so ]]; then
+    printf '==> reusing existing target/release/libp2p_app.so (--reuse-lib; risky if Rust changed)\n'
+else
     printf '==> cargo build --lib --release (libp2p_app.so for the Flutter Linux bundle)\n'
     cargo build --lib --release
-else
-    printf '==> reusing existing target/release/libp2p_app.so (rebuild with: cargo build --lib --release)\n'
 fi
 
 printf '==> flutter pub get\n'
@@ -76,8 +82,23 @@ fi
 # so a stale/missing CMake install can't produce a bundle that fails at runtime
 # with "Failed to load dynamic library 'libp2p_app.so'".
 mkdir -p "${bundle_dir}/lib"
-cp -f target/release/libp2p_app.so "${bundle_dir}/lib/libp2p_app.so" 
+cp -f target/release/libp2p_app.so "${bundle_dir}/lib/libp2p_app.so"
+
+# The Dart FFI (dlopen) resolves libp2p_app.so via the loader search path.
+# Some Flutter engine builds do not include $ORIGIN/lib in their dlopen search
+# context, so provide a small launcher that sets LD_LIBRARY_PATH.
+launcher="${bundle_dir}/run-p2p-chat.sh"
+cat > "${launcher}" <<'LAUNCH'
+#!/usr/bin/env bash
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export LD_LIBRARY_PATH="${here}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "${here}/p2p_app_flutter" "$@"
+LAUNCH
+chmod +x "${launcher}"
 printf '\nBuilt Flutter Linux desktop bundle:\n'
 printf '  %s/%s/p2p_app_flutter\n' "$repo_root" "$bundle_dir"
-printf '\nRun it (from the repo root so the default DB path resolves as usual):\n'
-printf '  ./%s/p2p_app_flutter\n' "$bundle_dir" 
+printf '\nRun it (recommended launcher sets LD_LIBRARY_PATH for libp2p_app.so):\n'
+printf '  ./%s/run-p2p-chat.sh\n' "$bundle_dir"
+printf '\nOr run the binary directly (from repo root) with the lib on the path:\n'
+printf '  LD_LIBRARY_PATH=%s/%s/lib ./%s/p2p_app_flutter\n' "$repo_root" "$bundle_dir" "$bundle_dir" 
