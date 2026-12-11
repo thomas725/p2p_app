@@ -43,15 +43,19 @@ void main() {
       expect(result.stdout as String, contains('org.freedesktop.DBus'));
     });
 
-    test('notification fallback issues real gdbus call (best effort)', () async {
-      // Exercise the real platformShowNotification path end-to-end. We force the
-      // fallback by making notify-send "missing" via a runner that only
-      // delegates gdbus to the real process.
+    test('notification fallback builds real gdbus command without posting', () async {
+      // Exercise the real platformShowNotification fallback path end-to-end, but
+      // do NOT post an actual desktop notification (that would spam the host).
+      // We prove gdbus is executable on this host, and prove the fallback passes
+      // the expected Notify command shape.
+      // gdbus presence is asserted by the dedicated test above.
+
       final calls = <List<String>>[];
       setProcessRunnerForTest((exe, args) async {
         calls.add(<String>[exe, ...args]);
         if (exe == 'gdbus') {
-          return Process.run(exe, args);
+          // Simulate successful notification delivery without calling Notify.
+          return ProcessResult(0, 0, '(uint32 1,)', '');
         }
         // Simulate missing notify-send / sound tools.
         return ProcessResult(0, 127, '', 'not found');
@@ -61,10 +65,10 @@ void main() {
       await platformShowNotification('P2P-Chat test', 'linux desktop integration');
 
       expect(calls.any((c) => c.first == 'notify-send'), isTrue);
-      expect(calls.any((c) => c.first == 'gdbus'), isTrue);
       final gdbusCall = calls.lastWhere((c) => c.first == 'gdbus');
       expect(gdbusCall, contains('org.freedesktop.Notifications.Notify'));
       expect(gdbusCall, contains('P2P-Chat test'));
+      expect(gdbusCall, contains('linux desktop integration'));
     });
 
     test('sound fallback probes real commands without throwing', () async {
