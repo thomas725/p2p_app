@@ -769,3 +769,63 @@ fn test_send_typing_throttles_starts_and_always_sends_stops() {
         assert!(swarm_cmd_rx.try_recv().is_err(), "repeats are throttled");
     });
 }
+
+#[test]
+fn test_restore_unsent_broadcast_restores_draft_and_removes_unsent_row() {
+    let mut state = test_app_state();
+    push_outgoing_broadcast_to_state(&mut state, "12:00", "Me", "hello", None, "m1".into(), None);
+    state.chat_input = ratatui_textarea::TextArea::default();
+    restore_unsent_broadcast(&mut state, "hello");
+    assert!(state.messages.is_empty());
+    assert!(state.message_ids.is_empty());
+    assert!(state.message_db_ids.is_empty());
+    assert_eq!(state.chat_input.lines().join("\n"), "hello");
+}
+
+#[test]
+fn test_restore_unsent_dm_restores_draft_and_removes_unsent_row() {
+    let mut state = test_app_state();
+    push_outgoing_dm_to_state(
+        &mut state,
+        OutgoingDm {
+            peer_id: "peer-1",
+            ts: "12:00",
+            self_nickname: "Me",
+            content: "secret",
+            attachment: None,
+            msg_id: "dm1".into(),
+            reply_to: None,
+            encrypted: false,
+        },
+    );
+    state.chat_input = ratatui_textarea::TextArea::default();
+    restore_unsent_dm(&mut state, "peer-1", "secret");
+    assert!(state.dm_messages["peer-1"].is_empty());
+    assert!(state.dm_message_ids["peer-1"].is_empty());
+    assert!(state.dm_message_db_ids["peer-1"].is_empty());
+    assert_eq!(state.chat_input.lines().join("\n"), "secret");
+}
+
+#[test]
+fn test_restore_unsent_group_restores_draft_and_removes_unsent_row() {
+    let mut state = test_app_state();
+    push_outgoing_group_message_to_state(
+        &mut state,
+        OutgoingGroup {
+            group_id: "grp-1",
+            ts: "12:00",
+            own_nickname: "Me",
+            content: "group msg",
+            attachment: None,
+            msg_id: "g1".into(),
+            reply_to: None,
+        },
+    );
+    state.chat_input = ratatui_textarea::TextArea::default();
+    restore_unsent_group(&mut state, "grp-1", "group msg");
+    assert!(state.group_messages["grp-1"].is_empty());
+    assert!(state.group_message_ids["grp-1"].is_empty());
+    assert!(state.group_message_db_ids["grp-1"].is_empty());
+    assert!(state.group_message_peer_ids["grp-1"].is_empty());
+    assert_eq!(state.chat_input.lines().join("\n"), "group msg");
+}
