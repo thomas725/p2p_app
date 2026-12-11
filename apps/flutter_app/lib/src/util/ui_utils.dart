@@ -41,8 +41,28 @@ class NameOrigin {
 }
 
 /// Classify peer-name origin: local nickname > received nickname > generated.
-/// Mirrors Rust `nickname::name_origin`.
+///
+/// Prefers the Rust-owned rule (same as TUI/web); falls back to the local
+/// mirror when RustLib is unavailable (e.g. widget tests).
 NameOrigin nameOrigin({String? localNickname, String? receivedNickname}) {
+  try {
+    final origin = mobile.nameOrigin(
+      localNickname: localNickname,
+      receivedNickname: receivedNickname,
+    );
+    return NameOrigin(label: origin.label, detail: origin.detail);
+  } catch (_) {
+    return _nameOriginFallback(
+      localNickname: localNickname,
+      receivedNickname: receivedNickname,
+    );
+  }
+}
+
+NameOrigin _nameOriginFallback({
+  String? localNickname,
+  String? receivedNickname,
+}) {
   if (localNickname != null) {
     return const NameOrigin(
       label: 'Local nickname',
