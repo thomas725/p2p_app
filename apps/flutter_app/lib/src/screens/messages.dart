@@ -329,25 +329,15 @@ Future<int> _copyMessages(
         msg.sentAt ??
         nodeApi.formatTimeHhmmSync(dt: msg.createdAt) ??
         await nodeApi.formatTimeHhmm(dt: msg.createdAt);
-    final block =
-        nodeApi.formatClipboardMessageSync(
-          senderNickname: msg.senderNickname,
-          peerId: msg.peerId,
-          isOwn: isOwn,
-          content: msg.content,
-          edited: msg.edited,
-          timestamp: time,
-          reply: msg.replyTo,
-        ) ??
-        await nodeApi.formatClipboardMessage(
-          senderNickname: msg.senderNickname,
-          peerId: msg.peerId,
-          isOwn: isOwn,
-          content: msg.content,
-          edited: msg.edited,
-          timestamp: time,
-          reply: msg.replyTo,
-        );
+    final block = await nodeApi.formatClipboardMessage(
+      senderNickname: msg.senderNickname,
+      peerId: msg.peerId,
+      isOwn: isOwn,
+      content: msg.content,
+      edited: msg.edited,
+      timestamp: time,
+      reply: msg.replyTo,
+    );
     buf.writeln(block);
     if (i < sorted.length - 1) buf.writeln();
   }
