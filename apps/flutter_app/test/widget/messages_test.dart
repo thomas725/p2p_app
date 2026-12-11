@@ -1549,6 +1549,39 @@ void main() {
     expect(find.text('group mine'), findsNothing);
   });
 
+  testWidgets('cancelling local group delete keeps the message', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi()
+      ..loadGroupMessagesOverride = (_, _) => [
+        MobileGroupMessage(
+          id: 12,
+          content: 'keep group msg',
+          sent: true,
+          edited: false,
+          createdAt: '2026-01-01 10:00:00',
+          reactions: const [],
+        ),
+      ];
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: GroupChatScreen(group: groupRecord(), serviceRunning: true),
+      ),
+    );
+    await tester.pumpAndSettle();
+    _selectMessage(tester, GroupChatScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.delete_outline));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
+    expect(find.text('keep group msg'), findsOneWidget);
+  });
+
   testWidgets('a group send during a reload survives the stale snapshot', (
     tester,
   ) async {
