@@ -500,4 +500,30 @@ void main() {
 
     expect(find.byKey(const Key('peer-typing')), findsNothing);
   });
+
+  testWidgets('dm session: attach and send file adds message', (tester) async {
+    final previousPick = pickFileOverride;
+    pickFileOverride = () async =>
+        const PickedAttachment(path: '/tmp/fake.txt', name: 'fake.txt');
+    addTearDown(() => pickFileOverride = previousPick);
+
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => const <ChatMessage>[];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.saveOutgoingDmOverride = (peerId, content, replyTo) =>
+        _message(1, content, sent: true, msgId: 'dm-file-1', peerId: peerId);
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pumpAndSettle();
+
+    expect(fake.dmSends, hasLength(1));
+    expect(fake.dmSends.single.peerId, 'peer-1');
+    expect(find.textContaining('Failed to send DM attachment'), findsNothing);
+  });
 }
