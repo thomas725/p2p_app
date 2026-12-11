@@ -279,6 +279,52 @@ void main() {
     expect(find.byTooltip('Copy'), findsNothing);
   });
 
+  testWidgets('group session: copy includes reply quote', (tester) async {
+    final copied = <String>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied.add((call.arguments as Map)['text'] as String);
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    final history = <MobileGroupMessage>[
+      _message(
+        1,
+        'reply body',
+        sent: true,
+        msgId: 'grp-copy-reply',
+        peerId: 'self',
+        sender: 'Me',
+        replyTo: const ReplyRef(msgId: 'm0', sender: 'Alice', preview: 'hi'),
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadGroupMessagesOverride = (_, _) =>
+        List<MobileGroupMessage>.from(history);
+    fake.formatTimeHhmmOverride = (_) => '10:00';
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(copied, hasLength(1));
+    expect(copied.single, contains('↳ Alice: hi'));
+    expect(copied.single, contains('reply body'));
+  });
+
   testWidgets('group session: incoming while scrolled up shows the unread '
       'banner and jumping clears it', (tester) async {
     final history = [
