@@ -18,6 +18,8 @@ use tokio::sync::mpsc;
 /// The popup to render, highest precedence first: device-binding intro, friend
 /// request, group leave, message deletion, share deletion, live call overlay,
 /// then ad-hoc `state.popup` text.
+const PROMPT_CONFIRM_HINT: &str = "Confirm with y/Enter \u{b7} cancel with n/Esc";
+
 fn render_popup_text(state: &AppState) -> Option<String> {
     state
         .device_binding_prompt
@@ -45,8 +47,9 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                     "Leave group \"{}\"?\n\
                      \nThis deletes the group and its history from this device. \
                      Other members keep their copy.\n\
-                     \nConfirm with y/Enter \u{b7} cancel with n/Esc",
-                    p.display_name
+                     \n{hint}",
+                    p.display_name,
+                    hint = PROMPT_CONFIRM_HINT,
                 )
             })
         })
@@ -56,8 +59,9 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                     "Delete this sent message from this device?\n\
                      \n{}\n\
                      \nOnly this device loses the message; other peers keep their copy.\n\
-                     \nConfirm with y/Enter \u{b7} cancel with n/Esc",
-                    p.preview
+                     \n{hint}",
+                    p.preview,
+                    hint = PROMPT_CONFIRM_HINT,
                 )
             })
         })
@@ -68,8 +72,9 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                      \nThis removes the share, its entries and grants from this device. \
                      Files in the bound folder and stored blobs are kept; peers that \
                      already accepted the share keep their copy.\n\
-                     \nConfirm with 'y' or Enter \u{b7} cancel with Esc",
-                    p.name
+                     \n{hint}",
+                    p.name,
+                    hint = PROMPT_CONFIRM_HINT,
                 )
             })
         })
@@ -80,8 +85,9 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                      \n{}\n\
                      \nThe selected path may read bytes from outside the apparent folder. \
                      Only continue if you trust this path.\n\
-                     \nConfirm with 'y' or Enter \u{b7} cancel with Esc",
-                    p.source
+                     \n{hint}",
+                    p.source,
+                    hint = PROMPT_CONFIRM_HINT,
                 )
             })
         })

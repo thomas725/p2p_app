@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       116 |
-| Total Rust Lines      |    51,612 |
-| Total Rust Chars      | 1,972,343 |
+| Total Rust Lines      |    51,618 |
+| Total Rust Chars      | 1,972,461 |
 | Avg Lines/Rust File   |       444 |
-| Avg Chars/Rust File   |    17,002 |
+| Avg Chars/Rust File   |    17,003 |
 | Total Dart Files      |        69 |
 | Total Dart Lines      |    32,702 |
 | Total Dart Chars      | 1,045,519 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 190 files, 85,380 lines, 3,057,618 characters
+**Grand Total:** 190 files, 85,386 lines, 3,057,736 characters
 
 ## Rust Source Files
 
@@ -115,7 +115,7 @@
 | src/bin/tui             | state.rs               |     4 | 35111 |   773 |        - |       - | Shared application state                           |
 | src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5260 |   132 |        - |       - | UI layout component rendering                      |
-| src/bin/tui/render_loop | mod.rs                 |     6 | 18703 |   467 |        - |       - | Render loop orchestration (60 FPS)                 |
+| src/bin/tui/render_loop | mod.rs                 |     6 | 18821 |   473 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs                 |     0 |   488 |    11 |        - |       - | Module declarations                                |
 | src/generated           | models_insertable.rs   |     1 | 11215 |   317 |        - |       - | Insertable data models                             |
@@ -143,7 +143,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 16303 |   626 |        - |       - | Source file                                        |
 
-**Total:** 116 files, 51,612 lines, 1,972,343 characters
+**Total:** 116 files, 51,618 lines, 1,972,461 characters
 
 ## Rust Test Files
 
@@ -183,7 +183,7 @@
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30014 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
-| unit   | unit_bin_tui_render_loop_mod.rs    |   595 | 21153 |     4 | Unit tests for TUI render loop        |
+| unit   | unit_bin_tui_render_loop_mod.rs    |   596 | 21190 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
 | unit   | unit_bin_tui_state.rs              |  1988 | 67303 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8612 |     5 | Unit tests for TUI test helpers       |
@@ -227,7 +227,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1627 | 56539 |     9 | Test file                             |
 
-**Total:** 77 test files, 47,913 lines, 1,640,574 characters
+**Total:** 77 test files, 47,914 lines, 1,640,611 characters
 
 ## Dart Source Files
 
