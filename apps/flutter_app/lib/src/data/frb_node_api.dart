@@ -798,6 +798,12 @@ class FrbNodeApi implements NodeApi {
       mobile.quotedHeader(reply: reply);
 
   @override
+  Future<String> editedMarker() async => editedMarkerSync()!;
+
+  @override
+  String? editedMarkerSync() => mobile.editedMarker();
+
+  @override
   Future<String> formatClipboardMessage({
     String? senderNickname,
     String? peerId,

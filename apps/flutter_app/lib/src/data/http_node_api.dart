@@ -1681,6 +1681,15 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  String? editedMarkerSync() => null;
+
+  @override
+  Future<String> editedMarker() async {
+    final raw = await _call('editedMarker');
+    return raw as String;
+  }
+
+  @override
   String? formatClipboardMessageSync({
     String? senderNickname,
     String? peerId,

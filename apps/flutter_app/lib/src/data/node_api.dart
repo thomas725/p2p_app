@@ -628,6 +628,10 @@ abstract class NodeApi {
   /// Synchronous variant of [quotedHeader] for render paths.
   String? quotedHeaderSync({required ReplyRef reply});
 
+  /// Canonical local-edit marker label.
+  Future<String> editedMarker();
+  String? editedMarkerSync();
+
   /// Format one copied message block for the clipboard.
   Future<String> formatClipboardMessage({
     String? senderNickname,

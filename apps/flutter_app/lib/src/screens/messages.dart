@@ -1352,10 +1352,10 @@ class MessageBubble extends StatelessWidget {
           // Local-edit marker (US-005). The TUI appends the same canonical text
           // to the transcript line.
           if (message.edited) ...[
-            const Text(
-              '(edited)',
-              key: Key('edited-marker'),
-              style: TextStyle(fontSize: 11),
+            Text(
+              nodeApi.editedMarkerSync() ?? '(edited)',
+              key: const Key('edited-marker'),
+              style: const TextStyle(fontSize: 11),
             ),
             const SizedBox(width: 6),
           ],

@@ -45,6 +45,7 @@ fn is_ui_helper(method: &str) -> bool {
             | "nameOrigin"
             | "quotedHeader"
             | "formatClipboardMessage"
+            | "editedMarker"
             | "replyDraft"
             | "setTheme"
             | "setNotificationSettings"
@@ -720,6 +721,7 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
                 p.reply,
             ))
         }
+        "editedMarker" => ok(mobile_api::edited_marker()),
         "replyDraft" => {
             let p: ReplyDraftParams = parse(params)?;
             ok(mobile_api::reply_draft(

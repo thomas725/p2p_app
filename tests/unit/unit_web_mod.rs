@@ -485,6 +485,10 @@ fn documented_params_methods_are_routed() {
         json!("Small")
     );
     assert_eq!(
+        methods::dispatch("editedMarker", Value::Null).expect("editedMarker"),
+        json!("(edited)")
+    );
+    assert_eq!(
         methods::dispatch("networkSizeLabel", json!({"peerCount": 4})).expect("networkSizeLabel"),
         json!("Medium")
     );
@@ -1057,6 +1061,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getLocationDefaults",
         "getDbEncryptionMode",
         "listLocationRecipients",
+        "editedMarker",
     ] {
         assert!(
             source.contains(&format!("\"{method}\"")),

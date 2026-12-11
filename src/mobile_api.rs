@@ -89,6 +89,13 @@ pub fn message_sender_label(
     "Unknown".to_string()
 }
 
+/// Canonical edited-marker label shown by chat UIs.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn edited_marker() -> String {
+    crate::fmt::EDITED_MARKER_SUFFIX.trim_start().to_owned()
+}
+
 /// Format one copied message block for the clipboard.
 ///
 /// Centralizes the sender/quote/body/edited/timestamp composition that Flutter

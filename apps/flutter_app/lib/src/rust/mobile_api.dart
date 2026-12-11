@@ -64,6 +64,9 @@ String messageSenderLabel({
   isOwn: isOwn,
 );
 
+/// Canonical edited-marker label shown by chat UIs.
+String editedMarker() => RustLib.instance.api.crateMobileApiEditedMarker();
+
 /// Format one copied message block for the clipboard.
 ///
 /// Centralizes the sender/quote/body/edited/timestamp composition that Flutter

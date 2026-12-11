@@ -185,6 +185,12 @@ class FakeNodeApi implements NodeApi {
       reply_util.quotedHeader(reply);
 
   @override
+  Future<String> editedMarker() async => editedMarkerSync()!;
+
+  @override
+  String? editedMarkerSync() => '(edited)';
+
+  @override
   Future<String> formatClipboardMessage({
     String? senderNickname,
     String? peerId,
@@ -218,7 +224,7 @@ class FakeNodeApi implements NodeApi {
       peerId: peerId,
       isOwn: isOwn,
     )!;
-    final body = edited ? '$content (edited)' : content;
+    final body = edited ? '$content ${editedMarkerSync()!}' : content;
     final out = StringBuffer()..writeln(sender);
     if (reply != null) {
       out.writeln(quotedHeaderSync(reply: reply)!);
