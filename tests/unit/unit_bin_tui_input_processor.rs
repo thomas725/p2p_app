@@ -4073,6 +4073,64 @@ fn test_delete_confirmation_tombstones_group_row_and_removes_line() {
 }
 
 #[test]
+fn test_delete_confirmation_tombstones_dm_row_and_removes_line() {
+    with_local_delete_db(|| {
+        let rt = tokio::runtime::Runtime::new().expect("runtime");
+        rt.block_on(async {
+            let saved = p2p_app::save_message_with_meta(
+                "dm delete me",
+                Some("peer-dm-del"),
+                "test-net",
+                true,
+                Some("peer-dm-del"),
+                saved_broadcast_meta(),
+            )
+            .expect("save dm message");
+            p2p_app::messages::mark_message_sent(saved.id).expect("mark sent");
+
+            let mut s = test_app_state();
+            let tab = s.dynamic_tabs.add_dm_tab("peer-dm-del".to_string());
+            s.active_tab = tab;
+            s.dm_messages.insert(
+                "peer-dm-del".to_string(),
+                std::collections::VecDeque::from(["dm delete me".to_string()]),
+            );
+            s.dm_message_ids.insert(
+                "peer-dm-del".to_string(),
+                std::collections::VecDeque::from([Some("dm-wire".to_string())]),
+            );
+            s.dm_message_db_ids.insert(
+                "peer-dm-del".to_string(),
+                std::collections::VecDeque::from([Some(saved.id)]),
+            );
+            s.begin_delete_message(
+                saved.id,
+                false,
+                "dm delete me".into(),
+                TabContent::Direct("peer-dm-del".into()),
+            );
+            let state = Arc::new(Mutex::new(s));
+            let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(4);
+            let (render_tx, _) = mpsc::channel(4);
+
+            let _ = process_key_event(confirm_key(), &state, &swarm_cmd_tx, &render_tx).await;
+
+            assert!(
+                p2p_app::mobile_node::load_dm_messages("peer-dm-del".to_string(), 10)
+                    .expect("reload")
+                    .is_empty(),
+                "DM history loader must skip the tombstone"
+            );
+            assert!(swarm_cmd_rx.try_recv().is_err(), "delete is local-only");
+            let s = state.lock().await;
+            assert_eq!(s.dm_messages["peer-dm-del"].len(), 0);
+            assert_eq!(s.dm_message_db_ids["peer-dm-del"].len(), 0);
+            assert!(s.delete_message_prompt.is_none());
+        });
+    });
+}
+
+#[test]
 #[serial]
 fn test_delete_confirmation_failure_surfaces_popup_and_keeps_line() {
     with_local_delete_db(|| {
