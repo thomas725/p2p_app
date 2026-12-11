@@ -4701,6 +4701,57 @@ async fn test_c_clears_logs_on_log_tab() {
 
 #[tokio::test]
 #[serial]
+async fn test_log_tab_copy_then_clear_flow() {
+    p2p_app::init_logging();
+    let mut s = test_app_state();
+    p2p_app::clear_tui_logs();
+    p2p_app::p2plog_info("first flow line");
+    p2p_app::p2plog_error("second flow line");
+
+    s.active_tab = 3; // Log (no dynamic tabs)
+    assert!(matches!(
+        s.dynamic_tabs.tab_index_to_content(s.active_tab),
+        TabContent::Log
+    ));
+    s.log_scroll_offset = 4;
+    s.auto_scroll.log = false;
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    assert!(!exited);
+    let pending = state.lock().await.pending_clipboard.clone();
+    assert_eq!(pending.len(), 1, "{pending:?}");
+    assert!(pending[0].contains("first flow line"), "{pending:?}");
+    assert!(pending[0].contains("second flow line"), "{pending:?}");
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::NONE),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    assert!(!exited);
+    let logs = p2p_app::get_tui_logs();
+    assert!(
+        !logs.iter().any(|l| l.contains("first flow line")),
+        "logs should be cleared: {logs:?}"
+    );
+    let st = state.lock().await;
+    assert_eq!(st.log_scroll_offset, 0);
+    assert!(st.auto_scroll.log);
+}
+
+#[tokio::test]
+#[serial]
 async fn test_c_clears_logs_on_log_tab_when_already_empty() {
     p2p_app::init_logging();
     let mut s = test_app_state();
