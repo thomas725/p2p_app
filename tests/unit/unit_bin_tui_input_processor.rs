@@ -3695,6 +3695,25 @@ async fn test_delete_key_on_chat_arms_confirmation_for_newest_sent() {
 }
 
 #[tokio::test]
+async fn test_delete_key_without_sent_message_on_dm_tab_shows_noop_popup() {
+    let mut s = test_app_state();
+    let tab = s.dynamic_tabs.add_dm_tab("peer-empty".to_string());
+    s.active_tab = tab;
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+
+    let s = state.lock().await;
+    assert!(s.delete_message_prompt.is_none());
+    assert_eq!(
+        s.popup.as_deref(),
+        Some("No sent message to delete in this conversation")
+    );
+}
+
+#[tokio::test]
 async fn test_delete_key_without_sent_message_on_group_tab_shows_noop_popup() {
     let mut s = test_app_state();
     let tab = s
