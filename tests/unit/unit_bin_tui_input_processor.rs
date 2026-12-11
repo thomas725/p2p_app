@@ -4661,6 +4661,39 @@ async fn test_ctrl_c_with_empty_logs_queues_nothing() {
     assert_eq!(state.lock().await.pending_clipboard, Vec::<String>::new());
 }
 
+#[tokio::test]
+#[serial]
+async fn test_c_clears_logs_on_log_tab() {
+    p2p_app::init_logging();
+    let mut s = test_app_state();
+    p2p_app::clear_tui_logs();
+    p2p_app::p2plog_info("line to clear");
+
+    s.active_tab = 3; // Log (no dynamic tabs)
+    assert!(matches!(
+        s.dynamic_tabs.tab_index_to_content(s.active_tab),
+        TabContent::Log
+    ));
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::NONE),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let logs = p2p_app::get_tui_logs();
+    assert!(
+        !logs.iter().any(|l| l.contains("line to clear")),
+        "logs should be cleared: {logs:?}"
+    );
+}
+
 // ── Reaction editor (US-008) ────────────────────────────────────────────
 //
 // These drive the real interactive key path (`process_key_event`), mirroring
