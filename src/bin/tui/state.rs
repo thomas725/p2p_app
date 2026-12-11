@@ -366,21 +366,21 @@ pub struct AppState {
     /// tab's `Ctrl+F` to send a signed invite without re-parsing user text.
     pub last_peer_lookup: Option<String>,
 
-    /// Group the user asked to leave, awaiting confirmation ('y'/Enter
-    /// confirms, any other key or Esc cancels). Single-slot like the
-    /// device-binding prompt; leaving is local-only (the group row, its
-    /// messages and the membership are deleted here, other members keep their
-    /// copy), mirroring Flutter's "Leave group" dialog.
+    /// Group the user asked to leave, awaiting confirmation (y/Enter confirms;
+    /// any other key cancels). Single-slot like the device-binding prompt;
+    /// leaving is local-only (the group row, its messages and the membership
+    /// are deleted here, other members keep their copy), mirroring Flutter's
+    /// "Leave group" dialog.
     pub group_leave_prompt: Option<GroupLeavePrompt>,
 
     /// A sent message the user asked to hide locally, awaiting confirmation
-    /// ('y'/Enter confirms; any other key or Esc cancels). Single-slot like the
-    /// other prompts: deletion is local-only, so no swarm command is queued.
+    /// (y/Enter confirms; any other key cancels). Single-slot like the other
+    /// prompts: deletion is local-only, so no swarm command is queued.
     pub delete_message_prompt: Option<DeleteMessagePrompt>,
 
     /// A share the user asked to delete locally, awaiting confirmation
-    /// ('y'/Enter confirms; any other key or Esc cancels). Single-slot like the
-    /// other prompts: the share id is captured when the prompt opens, and Rust
+    /// (y/Enter confirms; any other key cancels). Single-slot like the other
+    /// prompts: the share id is captured when the prompt opens, and Rust
     /// removes only the share metadata while keeping files and blobs.
     pub share_delete_prompt: Option<ShareDeletePrompt>,
 
