@@ -612,6 +612,11 @@ fn preview_line_collapses_whitespace_and_bounds() {
 }
 
 #[test]
+fn preview_line_collapses_unicode_whitespace() {
+    assert_eq!(preview_line("  café   world  "), "café world");
+}
+
+#[test]
 fn short_id_tail_matches_fmt_rule() {
     assert_eq!(short_id_tail("12D3KooWHashABCD1234", 8), "ABCD1234");
     assert_eq!(short_id_tail("abc", 8), "abc");
