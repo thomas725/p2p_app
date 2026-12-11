@@ -4064,6 +4064,32 @@ async fn test_delete_prompt_n_cancels_without_deleting() {
 }
 
 #[tokio::test]
+async fn test_delete_key_then_esc_cancels_without_deleting() {
+    let s = sent_broadcast_state(5);
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+    assert!(state.lock().await.delete_message_prompt.is_some());
+
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Esc, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(s.delete_message_prompt.is_none());
+    assert_eq!(
+        s.message_db_ids,
+        std::collections::VecDeque::from([Some(5)])
+    );
+}
+
+#[tokio::test]
 async fn test_delete_prompt_esc_cancels_without_leaving_tab() {
     let mut s = sent_broadcast_state(5);
     let dm_tab = s.dynamic_tabs.add_dm_tab("peer-dm".to_string());
