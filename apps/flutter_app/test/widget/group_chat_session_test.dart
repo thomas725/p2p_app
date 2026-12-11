@@ -576,4 +576,38 @@ void main() {
     expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
     expect(find.text('keep group'), findsOneWidget);
   });
+
+  testWidgets('group session: incoming-only selection cannot delete', (
+    tester,
+  ) async {
+    final history = <MobileGroupMessage>[
+      _message(
+        1,
+        'incoming group only',
+        sent: false,
+        msgId: 'grp-incoming-1',
+        peerId: 'peer-remote',
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadGroupMessagesOverride = (_, _) =>
+        List<MobileGroupMessage>.from(history);
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+
+    final deleteButton = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.delete_outline),
+    );
+    expect(deleteButton.onPressed, isNull);
+    expect(find.text('Delete sent message?'), findsNothing);
+    expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
+    expect(find.text('incoming group only'), findsOneWidget);
+  });
 }
