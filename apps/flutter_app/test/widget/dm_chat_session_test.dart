@@ -694,4 +694,38 @@ void main() {
     expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
     expect(find.text('keep me'), findsOneWidget);
   });
+
+  testWidgets('dm session: incoming-only selection cannot delete', (
+    tester,
+  ) async {
+    final history = <ChatMessage>[
+      _message(
+        1,
+        'incoming only',
+        sent: false,
+        msgId: 'dm-incoming-1',
+        peerId: 'peer-1',
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => List<ChatMessage>.from(history);
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+
+    final deleteButton = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.delete_outline),
+    );
+    expect(deleteButton.onPressed, isNull);
+    expect(find.text('Delete sent message?'), findsNothing);
+    expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
+    expect(find.text('incoming only'), findsOneWidget);
+  });
 }
