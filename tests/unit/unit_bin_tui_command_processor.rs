@@ -1338,6 +1338,34 @@ async fn test_process_swarm_event_typing_is_tracked_per_peer() {
 }
 
 #[tokio::test]
+async fn test_process_swarm_event_peer_disconnected_clears_only_that_peer_typing() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.concurrent_peers = 2;
+        s.typing_peers
+            .insert("peer-a".to_string(), std::time::Instant::now());
+        s.typing_peers
+            .insert("peer-b".to_string(), std::time::Instant::now());
+    }
+
+    process_swarm_event(
+        SwarmEvent::PeerDisconnected {
+            peer_id: "peer-a".to_string(),
+            at: 1_700_000_000.0,
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(!s.typing_peers.contains_key("peer-a"));
+    assert!(s.typing_peers.contains_key("peer-b"));
+}
+
+#[tokio::test]
 async fn test_process_swarm_event_peer_disconnected_clears_typing_indicator() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
