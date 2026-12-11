@@ -325,6 +325,64 @@ void main() {
     expect(copied.single, contains('reply body'));
   });
 
+  testWidgets(
+    'group session: copy failure shows snackbar and clears selection',
+    (tester) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async => null,
+      );
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+
+      final history = <MobileGroupMessage>[
+        _message(
+          1,
+          'hello group',
+          sent: true,
+          msgId: 'grp-copy-1',
+          peerId: 'self',
+          sender: 'Me',
+        ),
+      ];
+      final fake = FakeNodeApi();
+      fake.loadGroupMessagesOverride = (_, _) =>
+          List<MobileGroupMessage>.from(history);
+      fake.formatTimeHhmmOverride = (_) => '10:00';
+      fake.formatClipboardMessageOverride =
+          ({
+            String? senderNickname,
+            String? peerId,
+            required bool isOwn,
+            required String content,
+            required bool edited,
+            required String timestamp,
+            ReplyRef? reply,
+            String? attachmentName,
+            int? attachmentSize,
+          }) async => throw StateError('boom');
+      nodeApi = fake;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: GroupChatScreen(group: _group(), serviceRunning: true),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      _selectMessage(tester, 0);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Copy'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Failed to copy messages'), findsOneWidget);
+      expect(find.byTooltip('Copy'), findsNothing);
+    },
+  );
+
   testWidgets('group session: incoming while scrolled up shows the unread '
       'banner and jumping clears it', (tester) async {
     final history = [

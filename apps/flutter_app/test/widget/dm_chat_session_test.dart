@@ -285,6 +285,56 @@ void main() {
     expect(copied.single, contains('reply body'));
   });
 
+  testWidgets('dm session: copy failure shows snackbar and clears selection', (
+    tester,
+  ) async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        return null;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    final history = [
+      _message(1, 'hello dm', sent: true, msgId: 'dm-copy-1', peerId: 'peer-1'),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => history;
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.formatTimeHhmmOverride = (_) => '10:00';
+    fake.formatClipboardMessageOverride =
+        ({
+          String? senderNickname,
+          String? peerId,
+          required bool isOwn,
+          required String content,
+          required bool edited,
+          required String timestamp,
+          ReplyRef? reply,
+          String? attachmentName,
+          int? attachmentSize,
+        }) async => throw StateError('boom');
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Failed to copy messages'), findsOneWidget);
+    expect(find.byTooltip('Copy'), findsNothing);
+  });
+
   testWidgets(
     'dm session: incoming while scrolled up shows the unread banner and jumping clears it',
     (tester) async {
