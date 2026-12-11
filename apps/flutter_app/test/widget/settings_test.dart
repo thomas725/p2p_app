@@ -9,7 +9,9 @@ import 'package:p2p_app_flutter/src/rust/connected.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
+import 'package:p2p_app_flutter/src/rust/notifications.dart' as rust_notifications;
 import 'package:p2p_app_flutter/src/screens/settings.dart';
+import 'package:p2p_app_flutter/src/util/notifications.dart';
 
 import '../helpers/fake_node_api.dart';
 
@@ -29,19 +31,21 @@ Widget _app({
   List<MobilePeerRecord> peers = const [],
 }) {
   return MaterialApp(
-    home: Settings(
-      liveStatus: liveStatusNotifier ?? ValueNotifier(liveStatus),
-      status: ValueNotifier<MobilePeerStatus?>(null),
-      serviceRunning: false,
-      onToggleService: () {},
-      onShareApk: () {},
-      isAndroid: false,
-      peers: peers,
-      networkName: 'test',
-      onOpenPeerInfo: (id) => peerInfoOpened.add(id),
-      userId: userId,
-      devices: devices,
-      networkDetails: networkDetails,
+    home: Scaffold(
+      body: Settings(
+        liveStatus: liveStatusNotifier ?? ValueNotifier(liveStatus),
+        status: ValueNotifier<MobilePeerStatus?>(null),
+        serviceRunning: false,
+        onToggleService: () {},
+        onShareApk: () {},
+        isAndroid: false,
+        peers: peers,
+        networkName: 'test',
+        onOpenPeerInfo: (id) => peerInfoOpened.add(id),
+        userId: userId,
+        devices: devices,
+        networkDetails: networkDetails,
+      ),
     ),
   );
 }
@@ -530,6 +534,48 @@ void main() {
       );
     },
   );
+
+  testWidgets('Test notification button sends enabled channels', (tester) async {
+    _useTallSurface(tester);
+    final fake = FakeNodeApi();
+    nodeApi = fake;
+    final previousSound = soundDelivery;
+    final previousSystem = systemDelivery;
+    addTearDown(() {
+      soundDelivery = previousSound;
+      systemDelivery = previousSystem;
+    });
+
+    var soundCount = 0;
+    String? gotTitle;
+    String? gotBody;
+    soundDelivery = () async {
+      soundCount++;
+    };
+    systemDelivery = ({required String title, required String body}) async {
+      gotTitle = title;
+      gotBody = body;
+    };
+
+    await tester.pumpWidget(_app(userId: 'user-abc', devices: const []));
+    await tester.pumpAndSettle();
+
+    // Default: sound on, desktop off -> only sound is sent.
+    await tester.tap(find.byKey(const Key('notification-test-button')));
+    await tester.pumpAndSettle();
+    expect(soundCount, 1);
+    expect(gotTitle, isNull);
+    expect(find.text('Test notification sent.'), findsOneWidget);
+
+    // Enable desktop, then test -> both channels.
+    await tester.tap(find.byKey(const Key('notification-desktop-toggle')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('notification-test-button')));
+    await tester.pumpAndSettle();
+    expect(soundCount, 2);
+    expect(gotTitle, 'P2P-Chat');
+    expect(gotBody, 'Test notification from P2P-Chat.');
+  });
 
   testWidgets('Network size follows the live connected peer count', (
     tester,

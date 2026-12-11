@@ -13,7 +13,7 @@ import 'package:p2p_app_flutter/src/rust/network_config.dart';
 import 'package:p2p_app_flutter/src/rust/notifications.dart';
 import 'package:p2p_app_flutter/src/rust/theme.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
-    show requestNotificationPermission;
+    show requestNotificationPermission, sendTestNotification;
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 import 'package:p2p_app_flutter/src/util/theme.dart';
 
@@ -1024,6 +1024,50 @@ class _SettingsState extends State<Settings> {
               value: _notifications.desktop,
               onChanged: (v) =>
                   _setNotifications(sound: _notifications.sound, desktop: v),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  key: const Key('notification-test-button'),
+                  icon: const Icon(Icons.notifications_active_outlined),
+                  label: const Text('Send test notification'),
+                  onPressed: () async {
+                    final messenger = ScaffoldMessenger.maybeOf(context);
+                    if (!_notifications.sound && !_notifications.desktop) {
+                      messenger?.showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Enable sound or system notifications first.',
+                          ),
+                        ),
+                      );
+                      return;
+                    }
+                    try {
+                      if (_notifications.desktop) {
+                        await requestNotificationPermission();
+                      }
+                      await sendTestNotification(
+                        sound: _notifications.sound,
+                        desktop: _notifications.desktop,
+                      );
+                      messenger?.showSnackBar(
+                        const SnackBar(
+                          content: Text('Test notification sent.'),
+                        ),
+                      );
+                    } catch (e) {
+                      messenger?.showSnackBar(
+                        SnackBar(
+                          content: Text('Test notification failed: $e'),
+                        ),
+                      );
+                    }
+                  },
+                ),
+              ),
             ),
           ],
         ),

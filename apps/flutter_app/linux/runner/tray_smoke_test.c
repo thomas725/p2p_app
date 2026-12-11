@@ -67,8 +67,26 @@ int main(int argc, char** argv) {
   // present tray icon (the actual runner does the same). In headless Xvfb this
   // may or may not be embedded, but the object exists.
 G_GNUC_BEGIN_IGNORE_DEPRECATIONS
-  app.tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new");
+  static const char* icon_xpm[] = {
+      "16 16 2 1", "  c None", ". c #2E7D32",
+      "                ", "  ............  ", " .            . ",
+      " .            . ", " .  ..    ..  . ", " .  ..    ..  . ",
+      " .            . ", " .            . ", " .  ........  . ",
+      " .   ......   . ", " .            . ", " .            . ",
+      "  ............  ", "      ..        ", "     .          ",
+      "                ",
+  };
+  GdkPixbuf* pixbuf = gdk_pixbuf_new_from_xpm_data(icon_xpm);
+  if (pixbuf != NULL) {
+    app.tray_icon = gtk_status_icon_new_from_pixbuf(pixbuf);
+    g_object_unref(pixbuf);
+  }
+  if (app.tray_icon == NULL) {
+    app.tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new");
+  }
   if (app.tray_icon != NULL) {
+    gtk_status_icon_set_title(app.tray_icon, "P2P-Chat");
+    gtk_status_icon_set_tooltip_text(app.tray_icon, "P2P-Chat");
     gtk_status_icon_set_visible(app.tray_icon, TRUE);
   }
 G_GNUC_END_IGNORE_DEPRECATIONS

@@ -161,3 +161,20 @@ Future<void> _deliverSystem({
 /// grant is handled when the foreground service is created; the web browser
 /// prompt is triggered here. Linux uses best-effort `notify-send` (no prompt).
 Future<void> requestNotificationPermission() => platformRequestPermission();
+
+/// Send a test notification regardless of focus/conversation suppression.
+/// Used by Settings so the user can confirm the desktop channel works.
+Future<void> sendTestNotification({
+  bool sound = true,
+  bool desktop = true,
+}) async {
+  if (sound) {
+    await soundDelivery();
+  }
+  if (desktop) {
+    await systemDelivery(
+      title: 'P2P-Chat',
+      body: 'Test notification from P2P-Chat.',
+    );
+  }
+}

@@ -70,19 +70,47 @@ static void on_tray_popup_menu(GtkStatusIcon* status_icon, guint button,
   G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
+static const char* k_tray_icon_xpm[] = {
+    "16 16 3 1",
+    "  c None",
+    ". c #2E7D32",
+    "o c #A5D6A7",
+    "                ",
+    "  ............  ",
+    " .oooooooooooo. ",
+    " .oooooooooooo. ",
+    " .oo..oooo..oo. ",
+    " .oo..oooo..oo. ",
+    " .oooooooooooo. ",
+    " .oooooooooooo. ",
+    " .oo........oo. ",
+    " .ooo......ooo. ",
+    " .oooooooooooo. ",
+    " .oooooooooooo. ",
+    "  ............  ",
+    "      ..        ",
+    "     .          ",
+    "                ",
+};
+
 static void setup_tray_icon(MyApplication* self) {
   // GtkStatusIcon is deprecated but available in GTK3 and works without extra
   // appindicator libraries. This is best-effort: if no tray is available the
   // window close button behaves normally.
   // Suppress deprecation warnings: the project builds with -Wall -Werror.
 G_GNUC_BEGIN_IGNORE_DEPRECATIONS
-  self->tray.tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new-symbolic");
+  GdkPixbuf* pixbuf = gdk_pixbuf_new_from_xpm_data(k_tray_icon_xpm);
+  if (pixbuf != nullptr) {
+    self->tray.tray_icon = gtk_status_icon_new_from_pixbuf(pixbuf);
+    g_object_unref(pixbuf);
+  }
   if (self->tray.tray_icon == nullptr) {
     self->tray.tray_icon = gtk_status_icon_new_from_icon_name("mail-message-new");
   }
   if (self->tray.tray_icon == nullptr) {
     return;
   }
+  gtk_status_icon_set_title(self->tray.tray_icon, "P2P-Chat");
   gtk_status_icon_set_tooltip_text(self->tray.tray_icon, "P2P-Chat");
   gtk_status_icon_set_visible(self->tray.tray_icon, TRUE);
   g_signal_connect(self->tray.tray_icon, "activate", G_CALLBACK(on_tray_activate),
