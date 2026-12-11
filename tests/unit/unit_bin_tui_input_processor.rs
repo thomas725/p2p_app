@@ -6343,6 +6343,34 @@ async fn test_ctrl_c_copies_selected_message_when_cursor_is_armed() {
 }
 
 #[tokio::test]
+async fn test_ctrl_c_copies_attachment_message_line() {
+    let mut s = test_app_state();
+    s.messages.push_back(p2p_app::DisplayMessage {
+        text: "12:00 [Alice] [file] notes.txt (2 KiB)".to_string(),
+        sender_peer_id: Some("peer-a".to_string()),
+    });
+    s.message_ids.push_back(Some("id-file".to_string()));
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    assert_eq!(
+        s.pending_clipboard,
+        vec!["12:00 [Alice] [file] notes.txt (2 KiB)".to_string()]
+    );
+}
+
+#[tokio::test]
 async fn test_ctrl_c_without_messages_queues_nothing() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(4);

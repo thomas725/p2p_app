@@ -11,16 +11,16 @@
 | Avg Chars/Rust File   |    17,129 |
 | Total Dart Files      |        69 |
 | Total Dart Lines      |    33,241 |
-| Total Dart Chars      | 1,061,389 |
+| Total Dart Chars      | 1,061,351 |
 | Avg Lines/Dart File   |       481 |
-| Avg Chars/Dart File   |    15,382 |
+| Avg Chars/Dart File   |    15,381 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 190 files, 86,297 lines, 3,088,158 characters
+**Grand Total:** 190 files, 86,297 lines, 3,088,120 characters
 
 ## Rust Source Files
 
@@ -178,7 +178,7 @@
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2477 | 83721 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 10673 | 381611 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 10701 | 382440 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30014 |     5 | Unit tests for TUI message handlers   |
@@ -205,7 +205,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   678 | 21570 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   691 | 22040 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
@@ -225,9 +225,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1704 | 58894 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1722 | 59485 |     9 | Test file                             |
 
-**Total:** 77 test files, 48,450 lines, 1,659,942 characters
+**Total:** 77 test files, 48,509 lines, 1,661,832 characters
 
 ## Dart Source Files
 
@@ -268,7 +268,7 @@
 | lib          | location_share.dart              |    10 | 13763 |   429 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  3578 |   125 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    13 | 53498 |  1650 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    13 | 53460 |  1650 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    14 | 67006 |  2070 |        - |       - | Settings screen                  |
@@ -303,7 +303,7 @@
 | lib          | ui_utils.dart                    |     3 |  3237 |    91 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 69 files, 33,241 lines, 1,061,389 characters
+**Total:** 69 files, 33,241 lines, 1,061,351 characters
 
 ## Dart Test Files
 
@@ -327,7 +327,7 @@
 | util    | name_origin_test.dart                  |    65 |  2027 |     4 | Dart test file                        |
 | util    | notifications_delivery_linux_test.dart |   120 |  3787 |     7 | Dart test file                        |
 | util    | notifications_platform_linux_test.dart |   118 |  3955 |     5 | Dart test file                        |
-| util    | reply_test.dart                        |   321 |  8480 |     7 | Dart test file                        |
+| util    | reply_test.dart                        |   339 |  8978 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart              |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | broadcast_chat_test.dart               |   261 |  8181 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                  |   738 | 22511 |    12 | Call screen widget tests              |
@@ -362,7 +362,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 52 test files, 19,181 lines, 598,719 characters
+**Total:** 52 test files, 19,199 lines, 599,217 characters
 
 ## Kotlin Source Files
 
