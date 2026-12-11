@@ -709,3 +709,20 @@ fn test_tui_contacts_search_sort_peerinfo_simulation() {
         p2p_app::tui_tabs::TabContent::Shares
     );
 }
+
+#[test]
+fn test_tui_reply_transcript_includes_sender_quote_and_body() {
+    // Simulates the user story "Copy transcript includes sender, quoted reply..."
+    // using the same canonical formatter the TUI uses for live and reloaded rows.
+    let local: HashMap<String, String> = HashMap::new();
+    let received = HashMap::from([("peer-1".to_string(), "Alice".to_string())]);
+    let sender = p2p_app::transcript::sender_tag(None, Some("peer-1"), &local, &received, "Me");
+    let reply =
+        p2p_app::reply::ReplyRef::new("m-old".to_string(), "Me".to_string(), "original line");
+    let line = p2p_app::transcript::render("12:00", None, &sender, "reply body", Some(&reply));
+
+    assert_eq!(line, "↳ Me: original line\n12:00 [Alice] reply body");
+    // Idempotent: rendering the same inputs yields the same transcript.
+    let line2 = p2p_app::transcript::render("12:00", None, &sender, "reply body", Some(&reply));
+    assert_eq!(line, line2);
+}
