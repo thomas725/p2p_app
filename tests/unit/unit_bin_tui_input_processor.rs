@@ -6476,6 +6476,41 @@ async fn test_ctrl_c_copies_newest_dm_message_without_selection() {
 }
 
 #[tokio::test]
+async fn test_ctrl_c_copies_newest_group_message_without_selection() {
+    let mut s = test_app_state();
+    let group_tab = s
+        .dynamic_tabs
+        .add_group_tab("g-1".to_string(), "Group".to_string());
+    s.active_tab = group_tab;
+    s.group_messages.insert(
+        "g-1".to_string(),
+        std::collections::VecDeque::from([
+            "12:00 [Alice] hi".to_string(),
+            "12:01 [Bob] latest".to_string(),
+        ]),
+    );
+    s.group_message_ids.insert(
+        "g-1".to_string(),
+        std::collections::VecDeque::from([Some("gid-1".to_string()), Some("gid-2".to_string())]),
+    );
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    assert_eq!(s.pending_clipboard, vec!["12:01 [Bob] latest".to_string()]);
+}
+
+#[tokio::test]
 async fn test_ctrl_c_without_messages_queues_nothing() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(4);
