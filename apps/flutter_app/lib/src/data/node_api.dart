@@ -641,6 +641,8 @@ abstract class NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   });
 
   /// Synchronous variant of [formatClipboardMessage] for render paths.
@@ -652,6 +654,8 @@ abstract class NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   });
 
   /// Freeze a chat row into the immutable reply snapshot sent on the wire.

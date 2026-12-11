@@ -337,6 +337,8 @@ Future<int> _copyMessages(
       edited: msg.edited,
       timestamp: time,
       reply: msg.replyTo,
+      attachmentName: msg.attachment?.name,
+      attachmentSize: msg.attachment?.size.toInt(),
     );
     buf.writeln(block);
     if (i < sorted.length - 1) buf.writeln();

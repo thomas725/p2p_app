@@ -96,38 +96,55 @@ pub fn edited_marker() -> String {
     crate::fmt::EDITED_MARKER_SUFFIX.trim_start().to_owned()
 }
 
+/// Parameters for [`format_clipboard_message`].
+#[derive(Debug, Clone, Default)]
+pub struct FormatClipboardMessageParams {
+    pub sender_nickname: Option<String>,
+    pub peer_id: Option<String>,
+    pub is_own: bool,
+    pub content: String,
+    pub edited: bool,
+    pub timestamp: String,
+    pub reply: Option<crate::ReplyRef>,
+    pub attachment_name: Option<String>,
+    pub attachment_size: Option<u64>,
+}
+
 /// Format one copied message block for the clipboard.
 ///
 /// Centralizes the sender/quote/body/edited/timestamp composition that Flutter
-/// used to build inline, so frontends share the same rule. The returned block
-/// has no trailing blank separator line; callers join multiple blocks.
+/// used to build inline, so frontends share the same rule. The body includes
+/// the canonical attachment chip when present (matching TUI transcript copy).
+/// The returned block has no trailing blank separator line; callers join
+/// multiple blocks.
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
-pub fn format_clipboard_message(
-    sender_nickname: Option<String>,
-    peer_id: Option<String>,
-    is_own: bool,
-    content: String,
-    edited: bool,
-    timestamp: String,
-    reply: Option<crate::ReplyRef>,
-) -> String {
-    let sender = message_sender_label(sender_nickname, peer_id, is_own);
-    let body = if edited {
-        crate::fmt::with_edited_marker(&content)
+pub fn format_clipboard_message(params: FormatClipboardMessageParams) -> String {
+    let sender = message_sender_label(params.sender_nickname, params.peer_id, params.is_own);
+    let attachment = params
+        .attachment_name
+        .map(|name| crate::files::MessageAttachment {
+            file_id: String::new(),
+            name,
+            size: params.attachment_size.unwrap_or(0),
+            mime: None,
+        });
+    let body = crate::files::render_message_body(&params.content, attachment.as_ref());
+    let body = if params.edited {
+        crate::fmt::with_edited_marker(&body)
     } else {
-        content
+        body
     };
     let mut out = String::new();
     out.push_str(&sender);
     out.push('\n');
-    if let Some(r) = reply {
+    if let Some(r) = params.reply {
         out.push_str(&quoted_header(r));
         out.push('\n');
     }
     out.push_str(&body);
     out.push('\n');
-    out.push_str(&timestamp);
+    out.push_str(&params.timestamp);
     out
 }
 

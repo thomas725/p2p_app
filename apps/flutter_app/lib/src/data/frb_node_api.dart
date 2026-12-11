@@ -812,6 +812,8 @@ class FrbNodeApi implements NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   }) async => formatClipboardMessageSync(
     senderNickname: senderNickname,
     peerId: peerId,
@@ -820,6 +822,8 @@ class FrbNodeApi implements NodeApi {
     edited: edited,
     timestamp: timestamp,
     reply: reply,
+    attachmentName: attachmentName,
+    attachmentSize: attachmentSize,
   )!;
 
   @override
@@ -831,14 +835,22 @@ class FrbNodeApi implements NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   }) => mobile.formatClipboardMessage(
-    senderNickname: senderNickname,
-    peerId: peerId,
-    isOwn: isOwn,
-    content: content,
-    edited: edited,
-    timestamp: timestamp,
-    reply: reply,
+    params: mobile.FormatClipboardMessageParams(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+      content: content,
+      edited: edited,
+      timestamp: timestamp,
+      reply: reply,
+      attachmentName: attachmentName,
+      attachmentSize: attachmentSize == null
+          ? null
+          : BigInt.from(attachmentSize),
+    ),
   );
 
   @override

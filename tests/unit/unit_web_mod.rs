@@ -481,6 +481,24 @@ fn documented_params_methods_are_routed() {
         json!("Unknown\nhi\n09:00")
     );
     assert_eq!(
+        methods::dispatch(
+            "formatClipboardMessage",
+            json!({
+                "senderNickname": "Alice",
+                "peerId": null,
+                "isOwn": false,
+                "content": "",
+                "edited": false,
+                "timestamp": "12:37",
+                "reply": null,
+                "attachmentName": "notes.txt",
+                "attachmentSize": 2048
+            })
+        )
+        .expect("formatClipboardMessage attachment"),
+        json!("Alice\n[file] notes.txt (2 KiB)\n12:37")
+    );
+    assert_eq!(
         methods::dispatch("networkSizeLabel", json!({"peerCount": 0})).expect("networkSizeLabel"),
         json!("Small")
     );
@@ -930,9 +948,14 @@ fn delete_message_frame_reaches_the_local_delete_helper() {
 /// The web server owns node startup and event pushing, so Flutter's
 /// bootstrap/poll have no browser equivalent. Browser
 /// attachment downloads go through `GET /api/files/{file_id}` instead of a
-/// local filesystem path.
-const NATIVE_ONLY_WEB_EXEMPTIONS: [&str; 3] =
-    ["initMobileDatabase", "pollEvent", "attachmentFilePath"];
+/// local filesystem path. The generated params-default constructor is a Dart
+/// FRB helper with no web client use.
+const NATIVE_ONLY_WEB_EXEMPTIONS: [&str; 4] = [
+    "initMobileDatabase",
+    "pollEvent",
+    "attachmentFilePath",
+    "formatClipboardMessageParamsDefault",
+];
 
 /// Convert an FRB wire function's `snake_case` name to its Dart method name.
 fn snake_case_to_camel_case(name: &str) -> String {

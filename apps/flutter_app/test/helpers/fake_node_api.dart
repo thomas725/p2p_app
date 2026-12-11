@@ -199,6 +199,8 @@ class FakeNodeApi implements NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   }) async => formatClipboardMessageSync(
     senderNickname: senderNickname,
     peerId: peerId,
@@ -207,6 +209,8 @@ class FakeNodeApi implements NodeApi {
     edited: edited,
     timestamp: timestamp,
     reply: reply,
+    attachmentName: attachmentName,
+    attachmentSize: attachmentSize,
   )!;
 
   @override
@@ -218,13 +222,21 @@ class FakeNodeApi implements NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   }) {
     final sender = messageSenderLabelSync(
       senderNickname: senderNickname,
       peerId: peerId,
       isOwn: isOwn,
     )!;
-    final body = edited ? '$content ${editedMarkerSync()!}' : content;
+    var body = content;
+    if (attachmentName != null) {
+      final chip =
+          '[file] $attachmentName (${_fakeSizeLabel(attachmentSize ?? 0)})';
+      body = content.trim().isEmpty ? chip : '$content $chip';
+    }
+    if (edited) body = '$body ${editedMarkerSync()!}';
     final out = StringBuffer()..writeln(sender);
     if (reply != null) {
       out.writeln(quotedHeaderSync(reply: reply)!);
@@ -233,6 +245,26 @@ class FakeNodeApi implements NodeApi {
       ..writeln(body)
       ..write(timestamp);
     return out.toString();
+  }
+
+  static String _fakeSizeLabel(int bytes) {
+    const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
+    if (bytes < 1024) return '$bytes B';
+    var unit = 1;
+    var divisor = 1024;
+    while (true) {
+      final tenths = ((bytes * 10) + (divisor ~/ 2)) ~/ divisor;
+      final next = unit + 1;
+      if (tenths >= 10240 && next < units.length) {
+        unit = next;
+        divisor *= 1024;
+        continue;
+      }
+      final whole = tenths ~/ 10;
+      final frac = tenths % 10;
+      final suffix = units[unit];
+      return frac == 0 ? '$whole $suffix' : '$whole.$frac $suffix';
+    }
   }
 
   @override

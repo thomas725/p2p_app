@@ -712,13 +712,17 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
         "formatClipboardMessage" => {
             let p: FormatClipboardMessageParams = parse(params)?;
             ok(mobile_api::format_clipboard_message(
-                p.sender_nickname,
-                p.peer_id,
-                p.is_own,
-                p.content,
-                p.edited,
-                p.timestamp,
-                p.reply,
+                mobile_api::FormatClipboardMessageParams {
+                    sender_nickname: p.sender_nickname,
+                    peer_id: p.peer_id,
+                    is_own: p.is_own,
+                    content: p.content,
+                    edited: p.edited,
+                    timestamp: p.timestamp,
+                    reply: p.reply,
+                    attachment_name: p.attachment_name,
+                    attachment_size: p.attachment_size,
+                },
             ))
         }
         "editedMarker" => ok(mobile_api::edited_marker()),

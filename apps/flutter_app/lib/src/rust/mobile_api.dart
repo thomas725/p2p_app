@@ -9,7 +9,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'reply.dart';
 
 // These functions are ignored because they are not marked as `pub`: `contact_device_from`, `contact_row_from`, `device_info_from`, `reply_sender_label`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `broadcasts_sent`, `display_name`, `dm_count`, `first_seen`, `get_contacts_with_stats`, `get_last_connection`, `get_mobile_peer_status`, `get_my_user_id`, `get_network_details`, `get_peer_quality`, `get_user_devices`, `init_mobile_database`, `last_seen`, `stable_id`
 
 /// Format an ISO timestamp string ("YYYY-MM-DD HH:MM:SS") to "HH:MM".
@@ -70,25 +70,12 @@ String editedMarker() => RustLib.instance.api.crateMobileApiEditedMarker();
 /// Format one copied message block for the clipboard.
 ///
 /// Centralizes the sender/quote/body/edited/timestamp composition that Flutter
-/// used to build inline, so frontends share the same rule. The returned block
-/// has no trailing blank separator line; callers join multiple blocks.
-String formatClipboardMessage({
-  String? senderNickname,
-  String? peerId,
-  required bool isOwn,
-  required String content,
-  required bool edited,
-  required String timestamp,
-  ReplyRef? reply,
-}) => RustLib.instance.api.crateMobileApiFormatClipboardMessage(
-  senderNickname: senderNickname,
-  peerId: peerId,
-  isOwn: isOwn,
-  content: content,
-  edited: edited,
-  timestamp: timestamp,
-  reply: reply,
-);
+/// used to build inline, so frontends share the same rule. The body includes
+/// the canonical attachment chip when present (matching TUI transcript copy).
+/// The returned block has no trailing blank separator line; callers join
+/// multiple blocks.
+String formatClipboardMessage({required FormatClipboardMessageParams params}) =>
+    RustLib.instance.api.crateMobileApiFormatClipboardMessage(params: params);
 
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
@@ -274,6 +261,61 @@ class ContactSortInput {
           firstSeen == other.firstSeen &&
           dmCount == other.dmCount &&
           broadcastSentToPeer == other.broadcastSentToPeer;
+}
+
+/// Parameters for [`format_clipboard_message`].
+class FormatClipboardMessageParams {
+  final String? senderNickname;
+  final String? peerId;
+  final bool isOwn;
+  final String content;
+  final bool edited;
+  final String timestamp;
+  final ReplyRef? reply;
+  final String? attachmentName;
+  final BigInt? attachmentSize;
+
+  const FormatClipboardMessageParams({
+    this.senderNickname,
+    this.peerId,
+    required this.isOwn,
+    required this.content,
+    required this.edited,
+    required this.timestamp,
+    this.reply,
+    this.attachmentName,
+    this.attachmentSize,
+  });
+
+  static Future<FormatClipboardMessageParams> default_() =>
+      RustLib.instance.api.crateMobileApiFormatClipboardMessageParamsDefault();
+
+  @override
+  int get hashCode =>
+      senderNickname.hashCode ^
+      peerId.hashCode ^
+      isOwn.hashCode ^
+      content.hashCode ^
+      edited.hashCode ^
+      timestamp.hashCode ^
+      reply.hashCode ^
+      attachmentName.hashCode ^
+      attachmentSize.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FormatClipboardMessageParams &&
+          runtimeType == other.runtimeType &&
+          senderNickname == other.senderNickname &&
+          peerId == other.peerId &&
+          isOwn == other.isOwn &&
+          content == other.content &&
+          edited == other.edited &&
+          timestamp == other.timestamp &&
+          reply == other.reply &&
+          attachmentName == other.attachmentName &&
+          attachmentSize == other.attachmentSize;
 }
 
 /// One device row inside a contact's roster entry.

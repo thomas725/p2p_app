@@ -629,48 +629,50 @@ fn edited_marker_matches_canonical_label() {
 
 #[test]
 fn format_clipboard_message_uses_sender_quote_edited_and_timestamp() {
-    let plain = format_clipboard_message(
-        Some("Alice".to_string()),
-        Some("peer-1".to_string()),
-        false,
-        "hello".to_string(),
-        false,
-        "12:34".to_string(),
-        None,
-    );
+    let plain = format_clipboard_message(FormatClipboardMessageParams {
+        sender_nickname: Some("Alice".to_string()),
+        peer_id: Some("peer-1".to_string()),
+        content: "hello".to_string(),
+        timestamp: "12:34".to_string(),
+        ..Default::default()
+    });
     assert_eq!(plain, "Alice\nhello\n12:34");
 
     let reply = crate::ReplyRef::new("m1".to_string(), "Bob".to_string(), "hi");
-    let edited = format_clipboard_message(
-        None,
-        Some("peer-1".to_string()),
-        true,
-        "updated".to_string(),
-        true,
-        "12:35".to_string(),
-        Some(reply),
-    );
+    let edited = format_clipboard_message(FormatClipboardMessageParams {
+        peer_id: Some("peer-1".to_string()),
+        is_own: true,
+        content: "updated".to_string(),
+        edited: true,
+        timestamp: "12:35".to_string(),
+        reply: Some(reply),
+        ..Default::default()
+    });
     assert_eq!(edited, "Me\n↳ Bob: hi\nupdated (edited)\n12:35");
 
-    let unknown = format_clipboard_message(
-        None,
-        None,
-        false,
-        "hi".to_string(),
-        false,
-        "09:00".to_string(),
-        None,
-    );
+    let unknown = format_clipboard_message(FormatClipboardMessageParams {
+        content: "hi".to_string(),
+        timestamp: "09:00".to_string(),
+        ..Default::default()
+    });
     assert_eq!(unknown, "Unknown\nhi\n09:00");
 
-    let already_marked = format_clipboard_message(
-        Some("Alice".to_string()),
-        None,
-        false,
-        "hello (edited)".to_string(),
-        true,
-        "12:36".to_string(),
-        None,
-    );
+    let already_marked = format_clipboard_message(FormatClipboardMessageParams {
+        sender_nickname: Some("Alice".to_string()),
+        content: "hello (edited)".to_string(),
+        edited: true,
+        timestamp: "12:36".to_string(),
+        ..Default::default()
+    });
     assert_eq!(already_marked, "Alice\nhello (edited)\n12:36");
+
+    let with_attachment = format_clipboard_message(FormatClipboardMessageParams {
+        sender_nickname: Some("Alice".to_string()),
+        content: String::new(),
+        timestamp: "12:37".to_string(),
+        attachment_name: Some("notes.txt".to_string()),
+        attachment_size: Some(2048),
+        ..Default::default()
+    });
+    assert_eq!(with_attachment, "Alice\n[file] notes.txt (2 KiB)\n12:37");
 }

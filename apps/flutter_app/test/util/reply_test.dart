@@ -299,5 +299,23 @@ void main() {
         'Unknown\nhi\n09:00',
       );
     });
+
+    test('formats attachment-only message block', () {
+      final api = FakeNodeApi();
+      expect(
+        api.formatClipboardMessageSync(
+          senderNickname: 'Alice',
+          peerId: null,
+          isOwn: false,
+          content: '',
+          edited: false,
+          timestamp: '12:37',
+          reply: null,
+          attachmentName: 'notes.txt',
+          attachmentSize: 2048,
+        ),
+        'Alice\n[file] notes.txt (2 KiB)\n12:37',
+      );
+    });
   });
 }

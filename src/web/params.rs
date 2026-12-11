@@ -502,6 +502,10 @@ pub struct FormatClipboardMessageParams {
     pub timestamp: String,
     #[serde(default)]
     pub reply: Option<crate::reply::ReplyRef>,
+    #[serde(default)]
+    pub attachment_name: Option<String>,
+    #[serde(default)]
+    pub attachment_size: Option<u64>,
 }
 
 /// Sort request for the contacts table.

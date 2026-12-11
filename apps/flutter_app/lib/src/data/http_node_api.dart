@@ -1698,6 +1698,8 @@ class HttpNodeApi implements NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   }) => null;
 
   @override
@@ -1709,6 +1711,8 @@ class HttpNodeApi implements NodeApi {
     required bool edited,
     required String timestamp,
     ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
   }) async {
     final raw = await _call('formatClipboardMessage', {
       'senderNickname': senderNickname,
@@ -1718,6 +1722,8 @@ class HttpNodeApi implements NodeApi {
       'edited': edited,
       'timestamp': timestamp,
       'reply': reply == null ? null : replyToJson(reply),
+      'attachmentName': attachmentName,
+      'attachmentSize': attachmentSize,
     });
     return raw as String;
   }
