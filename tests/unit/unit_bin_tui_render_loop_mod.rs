@@ -411,6 +411,20 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
 }
 
 #[test]
+fn test_share_delete_prompt_renders_cancel_hint() {
+    let mut state = app_state();
+    state.share_delete_prompt = Some(crate::tui::state::ShareDeletePrompt {
+        share_id: "share-1".to_string(),
+        name: "Docs".to_string(),
+    });
+
+    let text = render_popup_text(&state).expect("share delete prompt text");
+    assert!(text.contains("Delete share \"Docs\"?"));
+    assert!(text.contains("Confirm with y/Enter"));
+    assert!(text.contains("n/Esc"));
+}
+
+#[test]
 fn test_share_symlink_override_prompt_renders_cancel_hint() {
     let mut state = app_state();
     state.share_symlink_override_prompt = Some(crate::tui::state::ShareSymlinkOverridePrompt {
