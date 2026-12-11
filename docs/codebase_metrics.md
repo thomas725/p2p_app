@@ -178,7 +178,7 @@
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2477 | 83721 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    |  9179 | 326802 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    |  9197 | 327435 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30014 |     5 | Unit tests for TUI message handlers   |
@@ -225,9 +225,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1643 | 56834 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1646 | 57011 |     9 | Test file                             |
 
-**Total:** 77 test files, 46,780 lines, 1,598,797 characters
+**Total:** 77 test files, 46,801 lines, 1,599,607 characters
 
 ## Dart Source Files
 

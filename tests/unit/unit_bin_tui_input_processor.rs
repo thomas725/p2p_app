@@ -1308,6 +1308,24 @@ async fn test_ctrl_w_closes_peer_info_tab() {
 }
 
 #[tokio::test]
+async fn test_ctrl_w_closes_dm_tab() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    {
+        let mut s = state.lock().await;
+        s.active_tab = s.dynamic_tabs.add_dm_tab("peer-dm-1".to_string());
+    }
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _render_rx) = mpsc::channel(1);
+
+    let key = KeyEvent::new(KeyCode::Char('w'), KeyModifiers::CONTROL);
+    let _ = process_key_event(key, &state, &swarm_cmd_tx, &render_tx).await;
+
+    let s = state.lock().await;
+    assert_eq!(s.dynamic_tabs.dm_tab_count(), 0);
+    assert!(s.active_tab < s.dynamic_tabs.total_tab_count());
+}
+
+#[tokio::test]
 async fn test_i_key_in_peers_tab_opens_peer_info() {
     let state = Arc::new(Mutex::new(app_state_with_peers(3)));
     state.lock().await.active_tab = 1; // Contacts tab
