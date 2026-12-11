@@ -332,6 +332,20 @@ fn documented_params_methods_are_routed() {
         json!("abc")
     );
     assert_eq!(
+        methods::dispatch("previewLine", json!({"value": "  a   b  "})).expect("previewLine"),
+        json!("a b")
+    );
+    assert_eq!(
+        methods::dispatch("parseLocationInterval", json!({"text": "  42  "}))
+            .expect("parseLocationInterval"),
+        json!(42)
+    );
+    assert_eq!(
+        methods::dispatch("parseLocationInterval", json!({"text": "abc"}))
+            .expect("parseLocationInterval invalid"),
+        json!(-1)
+    );
+    assert_eq!(
         methods::dispatch(
             "nameOrigin",
             json!({"localNickname": "Alice", "receivedNickname": "Remote"}),
