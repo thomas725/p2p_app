@@ -3355,4 +3355,39 @@ void main() {
     expect(copied, isNotEmpty);
     expect(copied.single, contains('old broadcast'));
   });
+
+  testWidgets(
+    'Broadcast chat session: delete selected sent message removes it locally',
+    (tester) async {
+      final fake = FakeNodeApi(isRemoteTransport: true)
+        ..mobilePeerStatus = const MobilePeerStatus(
+          databaseUrl: ':memory:',
+          localPeerId: 'me',
+        );
+      fake.loadBroadcastMessagesOverride = (_) => [
+        chatMessage(id: 7, content: 'bc mine', msgId: 'bc-7'),
+      ];
+      nodeApi = fake;
+
+      await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('bc mine'), findsOneWidget);
+
+      _selectMessage(tester, HomeScreen, 0);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Delete sent messages on this device'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+
+      final calls = fake.calls
+          .where((c) => c.method == 'deleteMessage')
+          .toList();
+      expect(calls, hasLength(1));
+      expect(calls.single.argument, (messageId: 7, isGroup: false));
+      expect(find.text('bc mine'), findsNothing);
+    },
+  );
 }
