@@ -854,3 +854,29 @@ async fn test_send_broadcast_queue_failure_restores_draft() {
             .contains("Failed to queue outgoing broadcast")
     );
 }
+
+#[tokio::test]
+async fn test_send_dm_queue_failure_restores_draft() {
+    let mut state = test_app_state();
+    let (tx, rx) = tokio::sync::mpsc::channel::<p2p_app::SwarmCommand>(1);
+    drop(rx);
+    send_dm_message(
+        &mut state,
+        &tx,
+        "peer-1".to_string(),
+        "hello".to_string(),
+        None,
+        "Me".to_string(),
+        None,
+    )
+    .await;
+    assert!(state.dm_messages["peer-1"].is_empty());
+    assert_eq!(state.chat_input.lines().join("\n"), "hello");
+    assert!(
+        state
+            .popup
+            .as_deref()
+            .unwrap_or("")
+            .contains("Failed to queue outgoing DM")
+    );
+}
