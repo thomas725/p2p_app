@@ -3904,6 +3904,68 @@ fn test_delete_confirmation_tombstones_db_and_removes_broadcast_line() {
 }
 
 #[test]
+fn test_delete_confirmation_accepts_enter_key_for_dm() {
+    with_local_delete_db(|| {
+        let rt = tokio::runtime::Runtime::new().expect("runtime");
+        rt.block_on(async {
+            let saved = p2p_app::save_message_with_meta(
+                "dm enter delete",
+                Some("peer-enter-dm"),
+                "test-net",
+                true,
+                Some("peer-enter-dm"),
+                saved_broadcast_meta(),
+            )
+            .expect("save dm message");
+            p2p_app::messages::mark_message_sent(saved.id).expect("mark sent");
+
+            let mut s = test_app_state();
+            let tab = s.dynamic_tabs.add_dm_tab("peer-enter-dm".to_string());
+            s.active_tab = tab;
+            s.dm_messages.insert(
+                "peer-enter-dm".to_string(),
+                std::collections::VecDeque::from(["dm enter delete".to_string()]),
+            );
+            s.dm_message_ids.insert(
+                "peer-enter-dm".to_string(),
+                std::collections::VecDeque::from([Some("dm-enter-wire".to_string())]),
+            );
+            s.dm_message_db_ids.insert(
+                "peer-enter-dm".to_string(),
+                std::collections::VecDeque::from([Some(saved.id)]),
+            );
+            s.begin_delete_message(
+                saved.id,
+                false,
+                "dm enter delete".into(),
+                TabContent::Direct("peer-enter-dm".into()),
+            );
+            let state = Arc::new(Mutex::new(s));
+            let (swarm_cmd_tx, _) = mpsc::channel(4);
+            let (render_tx, _) = mpsc::channel(4);
+
+            let _ = process_key_event(
+                KeyEvent::new(KeyCode::Enter, KeyModifiers::empty()),
+                &state,
+                &swarm_cmd_tx,
+                &render_tx,
+            )
+            .await;
+
+            assert!(
+                p2p_app::mobile_node::load_dm_messages("peer-enter-dm".to_string(), 10)
+                    .expect("reload")
+                    .is_empty(),
+                "Enter should confirm DM local delete"
+            );
+            let s = state.lock().await;
+            assert!(s.delete_message_prompt.is_none());
+            assert_eq!(s.dm_messages["peer-enter-dm"].len(), 0);
+        });
+    });
+}
+
+#[test]
 fn test_delete_confirmation_accepts_enter_key_for_group() {
     with_local_delete_db(|| {
         let rt = tokio::runtime::Runtime::new().expect("runtime");
