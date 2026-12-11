@@ -64,6 +64,29 @@ String messageSenderLabel({
   isOwn: isOwn,
 );
 
+/// Format one copied message block for the clipboard.
+///
+/// Centralizes the sender/quote/body/edited/timestamp composition that Flutter
+/// used to build inline, so frontends share the same rule. The returned block
+/// has no trailing blank separator line; callers join multiple blocks.
+String formatClipboardMessage({
+  String? senderNickname,
+  String? peerId,
+  required bool isOwn,
+  required String content,
+  required bool edited,
+  required String timestamp,
+  ReplyRef? reply,
+}) => RustLib.instance.api.crateMobileApiFormatClipboardMessage(
+  senderNickname: senderNickname,
+  peerId: peerId,
+  isOwn: isOwn,
+  content: content,
+  edited: edited,
+  timestamp: timestamp,
+  reply: reply,
+);
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment

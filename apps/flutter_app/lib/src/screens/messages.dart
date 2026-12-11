@@ -325,22 +325,30 @@ Future<int> _copyMessages(
   for (var i = 0; i < sorted.length; i++) {
     final msg = messages[sorted[i]];
     final isOwn = msg.peerId == null;
-    final peerName = _senderLabel(
-      senderNickname: msg.senderNickname,
-      peerId: msg.peerId,
-      isOwn: isOwn,
-    );
     final time =
         msg.sentAt ??
         nodeApi.formatTimeHhmmSync(dt: msg.createdAt) ??
         await nodeApi.formatTimeHhmm(dt: msg.createdAt);
-    buf.writeln(peerName);
-    final reply = msg.replyTo;
-    if (reply != null) {
-      buf.writeln(_quotedHeader(reply));
-    }
-    buf.writeln(msg.edited ? '${msg.content} (edited)' : msg.content);
-    buf.writeln(time);
+    final block =
+        nodeApi.formatClipboardMessageSync(
+          senderNickname: msg.senderNickname,
+          peerId: msg.peerId,
+          isOwn: isOwn,
+          content: msg.content,
+          edited: msg.edited,
+          timestamp: time,
+          reply: msg.replyTo,
+        ) ??
+        await nodeApi.formatClipboardMessage(
+          senderNickname: msg.senderNickname,
+          peerId: msg.peerId,
+          isOwn: isOwn,
+          content: msg.content,
+          edited: msg.edited,
+          timestamp: time,
+          reply: msg.replyTo,
+        );
+    buf.writeln(block);
     if (i < sorted.length - 1) buf.writeln();
   }
   Clipboard.setData(ClipboardData(text: buf.toString()));
@@ -815,8 +823,9 @@ class _MessageInputBarState extends State<MessageInputBar> {
                     tooltip: 'Attach a file',
                   ),
                 IconButton.filled(
-                  onPressed:
-                      widget.enabled && !widget.sending ? widget.onSend : null,
+                  onPressed: widget.enabled && !widget.sending
+                      ? widget.onSend
+                      : null,
                   icon: const Icon(Icons.send),
                 ),
               ],

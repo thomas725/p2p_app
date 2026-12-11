@@ -1565,18 +1565,19 @@ class HttpNodeApi implements NodeApi {
     if (cached != null) return cached;
     final existing = _nameOriginInFlight[key];
     if (existing != null) return await existing;
-    final future = _call('nameOrigin', {
+    final future =
+        _call('nameOrigin', {
           'localNickname': localNickname,
           'receivedNickname': receivedNickname,
         }).then((raw) {
-      final map = raw as Map;
-      final value = ui.NameOrigin(
-        label: map['label'] as String,
-        detail: map['detail'] as String,
-      );
-      _nameOriginCache[key] = value;
-      return value;
-    });
+          final map = raw as Map;
+          final value = ui.NameOrigin(
+            label: map['label'] as String,
+            detail: map['detail'] as String,
+          );
+          _nameOriginCache[key] = value;
+          return value;
+        });
     _nameOriginInFlight[key] = future;
     try {
       return await future;
@@ -1623,15 +1624,16 @@ class HttpNodeApi implements NodeApi {
     if (cached != null) return cached;
     final existing = _senderLabelInFlight[key];
     if (existing != null) return await existing;
-    final future = _call('messageSenderLabel', {
+    final future =
+        _call('messageSenderLabel', {
           'senderNickname': senderNickname,
           'peerId': peerId,
           'isOwn': isOwn,
         }).then((raw) {
-      final value = raw as String;
-      _senderLabelCache[key] = value;
-      return value;
-    });
+          final value = raw as String;
+          _senderLabelCache[key] = value;
+          return value;
+        });
     _senderLabelInFlight[key] = future;
     try {
       return await future;
@@ -1676,6 +1678,39 @@ class HttpNodeApi implements NodeApi {
     } finally {
       _quotedHeaderInFlight.remove(key);
     }
+  }
+
+  @override
+  String? formatClipboardMessageSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  }) => null;
+
+  @override
+  Future<String> formatClipboardMessage({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  }) async {
+    final raw = await _call('formatClipboardMessage', {
+      'senderNickname': senderNickname,
+      'peerId': peerId,
+      'isOwn': isOwn,
+      'content': content,
+      'edited': edited,
+      'timestamp': timestamp,
+      'reply': reply == null ? null : replyToJson(reply),
+    });
+    return raw as String;
   }
 
   @override

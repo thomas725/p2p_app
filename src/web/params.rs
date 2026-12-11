@@ -488,6 +488,22 @@ pub struct MessageSenderLabelParams {
     pub is_own: bool,
 }
 
+/// Format one copied message block for the clipboard.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FormatClipboardMessageParams {
+    pub sender_nickname: Option<String>,
+    pub peer_id: Option<String>,
+    #[serde(default)]
+    pub is_own: bool,
+    pub content: String,
+    #[serde(default)]
+    pub edited: bool,
+    pub timestamp: String,
+    #[serde(default)]
+    pub reply: Option<crate::reply::ReplyRef>,
+}
+
 /// Sort request for the contacts table.
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

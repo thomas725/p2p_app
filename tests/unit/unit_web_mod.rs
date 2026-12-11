@@ -319,6 +319,7 @@ fn documented_params_methods_are_routed() {
         "messageSenderLabel",
         "nameOrigin",
         "quotedHeader",
+        "formatClipboardMessage",
         "replyDraft",
     ] {
         let err =
@@ -430,6 +431,38 @@ fn documented_params_methods_are_routed() {
         )
         .expect("quotedHeader"),
         json!("↳ Alice: hello there")
+    );
+    assert_eq!(
+        methods::dispatch(
+            "formatClipboardMessage",
+            json!({
+                "senderNickname": "Alice",
+                "peerId": "peer-1",
+                "isOwn": false,
+                "content": "hello",
+                "edited": false,
+                "timestamp": "12:34",
+                "reply": null
+            })
+        )
+        .expect("formatClipboardMessage"),
+        json!("Alice\nhello\n12:34")
+    );
+    assert_eq!(
+        methods::dispatch(
+            "formatClipboardMessage",
+            json!({
+                "senderNickname": null,
+                "peerId": "peer-1",
+                "isOwn": true,
+                "content": "updated",
+                "edited": true,
+                "timestamp": "12:35",
+                "reply": {"msgId":"m1","sender":"Bob","preview":"hi"}
+            })
+        )
+        .expect("formatClipboardMessage edited reply"),
+        json!("Me\n↳ Bob: hi\nupdated (edited)\n12:35")
     );
     assert_eq!(
         methods::dispatch("networkSizeLabel", json!({"peerCount": 0})).expect("networkSizeLabel"),

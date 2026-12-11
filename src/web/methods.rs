@@ -19,19 +19,19 @@ use super::params::{
     AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
     AddUploadedFileToShareParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
     DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DialParams,
-    EditMessageParams, EmojiParams, FilterContactsParams, FormatTimeParams,
-    FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams, GroupLimitParams,
-    IdParams, IsAtBottomParams, LanOnlyParams, LimitParams, MergeDiscoveredShareRowsParams,
-    MessageSenderLabelParams, MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams,
-    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams,
-    PreviewLineParams, PublicDhtAddressesParams, PublicDhtEnabledParams,
-    PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
-    RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams,
-    SendDmParams, SendGroupParams, SendParams, ShareGrantParams, ShareIdParams,
-    ShareVisibilityParams, ShortIdTailParams, SnapshotShareParams, SortContactsParams,
-    SortDevicesParams, SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
-    TypingParams, UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
-    WebReviseShareManifestForDeletionParams, parse,
+    EditMessageParams, EmojiParams, FilterContactsParams, FormatClipboardMessageParams,
+    FormatTimeParams, FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams,
+    GroupLimitParams, IdParams, IsAtBottomParams, LanOnlyParams, LimitParams,
+    MergeDiscoveredShareRowsParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
+    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
+    PeerLimitParams, PeerNickParams, PreviewLineParams, PublicDhtAddressesParams,
+    PublicDhtEnabledParams, PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams,
+    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
+    SendCallMediaParams, SendDmParams, SendGroupParams, SendParams, ShareGrantParams,
+    ShareIdParams, ShareVisibilityParams, ShortIdTailParams, SnapshotShareParams,
+    SortContactsParams, SortDevicesParams, SortPeerIdsParams, StartCallMediaParams,
+    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
+    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -44,6 +44,7 @@ fn is_ui_helper(method: &str) -> bool {
             | "messageSenderLabel"
             | "nameOrigin"
             | "quotedHeader"
+            | "formatClipboardMessage"
             | "replyDraft"
             | "setTheme"
             | "setNotificationSettings"
@@ -706,6 +707,18 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
         "quotedHeader" => {
             let p: QuotedHeaderParams = parse(params)?;
             ok(mobile_api::quoted_header(p.reply))
+        }
+        "formatClipboardMessage" => {
+            let p: FormatClipboardMessageParams = parse(params)?;
+            ok(mobile_api::format_clipboard_message(
+                p.sender_nickname,
+                p.peer_id,
+                p.is_own,
+                p.content,
+                p.edited,
+                p.timestamp,
+                p.reply,
+            ))
         }
         "replyDraft" => {
             let p: ReplyDraftParams = parse(params)?;

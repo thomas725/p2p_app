@@ -89,6 +89,41 @@ pub fn message_sender_label(
     "Unknown".to_string()
 }
 
+/// Format one copied message block for the clipboard.
+///
+/// Centralizes the sender/quote/body/edited/timestamp composition that Flutter
+/// used to build inline, so frontends share the same rule. The returned block
+/// has no trailing blank separator line; callers join multiple blocks.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn format_clipboard_message(
+    sender_nickname: Option<String>,
+    peer_id: Option<String>,
+    is_own: bool,
+    content: String,
+    edited: bool,
+    timestamp: String,
+    reply: Option<crate::ReplyRef>,
+) -> String {
+    let sender = message_sender_label(sender_nickname, peer_id, is_own);
+    let body = if edited {
+        format!("{content} (edited)")
+    } else {
+        content
+    };
+    let mut out = String::new();
+    out.push_str(&sender);
+    out.push('\n');
+    if let Some(r) = reply {
+        out.push_str(&quoted_header(r));
+        out.push('\n');
+    }
+    out.push_str(&body);
+    out.push('\n');
+    out.push_str(&timestamp);
+    out
+}
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment

@@ -473,7 +473,10 @@ class FrbNodeApi implements NodeApi {
   Future<String> locationGpx({
     required List<LocationTrackPoint> points,
     required String deviceLabel,
-  }) => RustLib.instance.api.crateApiLocationLocationGpx(points: points, deviceLabel: deviceLabel);
+  }) => RustLib.instance.api.crateApiLocationLocationGpx(
+    points: points,
+    deviceLabel: deviceLabel,
+  );
 
   @override
   Future<String?> locationTrackUrl({
@@ -483,7 +486,9 @@ class FrbNodeApi implements NodeApi {
   @override
   Future<List<LocationTrackPointRow>> locationTrackPointRows({
     required List<LocationTrackPoint> points,
-  }) => RustLib.instance.api.crateApiLocationLocationTrackPointRows(points: points);
+  }) => RustLib.instance.api.crateApiLocationLocationTrackPointRows(
+    points: points,
+  );
 
   @override
   Future<List<LocationRecipient>> listLocationRecipients() =>
@@ -791,6 +796,44 @@ class FrbNodeApi implements NodeApi {
   @override
   String? quotedHeaderSync({required ReplyRef reply}) =>
       mobile.quotedHeader(reply: reply);
+
+  @override
+  Future<String> formatClipboardMessage({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  }) async => formatClipboardMessageSync(
+    senderNickname: senderNickname,
+    peerId: peerId,
+    isOwn: isOwn,
+    content: content,
+    edited: edited,
+    timestamp: timestamp,
+    reply: reply,
+  )!;
+
+  @override
+  String? formatClipboardMessageSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  }) => mobile.formatClipboardMessage(
+    senderNickname: senderNickname,
+    peerId: peerId,
+    isOwn: isOwn,
+    content: content,
+    edited: edited,
+    timestamp: timestamp,
+    reply: reply,
+  );
 
   @override
   Future<ReplyRef?> replyDraft({

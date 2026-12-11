@@ -185,6 +185,51 @@ class FakeNodeApi implements NodeApi {
       reply_util.quotedHeader(reply);
 
   @override
+  Future<String> formatClipboardMessage({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  }) async => formatClipboardMessageSync(
+    senderNickname: senderNickname,
+    peerId: peerId,
+    isOwn: isOwn,
+    content: content,
+    edited: edited,
+    timestamp: timestamp,
+    reply: reply,
+  )!;
+
+  @override
+  String? formatClipboardMessageSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  }) {
+    final sender = messageSenderLabelSync(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+    )!;
+    final body = edited ? '$content (edited)' : content;
+    final out = StringBuffer()..writeln(sender);
+    if (reply != null) {
+      out.writeln(quotedHeaderSync(reply: reply)!);
+    }
+    out
+      ..writeln(body)
+      ..write(timestamp);
+    return out.toString();
+  }
+
+  @override
   Future<ReplyRef?> replyDraft({
     String? msgId,
     String? senderNickname,

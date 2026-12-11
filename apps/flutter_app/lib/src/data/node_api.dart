@@ -628,6 +628,28 @@ abstract class NodeApi {
   /// Synchronous variant of [quotedHeader] for render paths.
   String? quotedHeaderSync({required ReplyRef reply});
 
+  /// Format one copied message block for the clipboard.
+  Future<String> formatClipboardMessage({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  });
+
+  /// Synchronous variant of [formatClipboardMessage] for render paths.
+  String? formatClipboardMessageSync({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+  });
+
   /// Freeze a chat row into the immutable reply snapshot sent on the wire.
   ///
   /// Rust owns the sender-label, attachment-chip and bounded-preview rules, so

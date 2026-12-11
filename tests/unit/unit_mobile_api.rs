@@ -621,3 +621,29 @@ fn short_id_tail_matches_fmt_rule() {
     assert_eq!(short_id_tail("12D3KooWHashABCD1234", 8), "ABCD1234");
     assert_eq!(short_id_tail("abc", 8), "abc");
 }
+
+#[test]
+fn format_clipboard_message_uses_sender_quote_edited_and_timestamp() {
+    let plain = format_clipboard_message(
+        Some("Alice".to_string()),
+        Some("peer-1".to_string()),
+        false,
+        "hello".to_string(),
+        false,
+        "12:34".to_string(),
+        None,
+    );
+    assert_eq!(plain, "Alice\nhello\n12:34");
+
+    let reply = crate::ReplyRef::new("m1".to_string(), "Bob".to_string(), "hi");
+    let edited = format_clipboard_message(
+        None,
+        Some("peer-1".to_string()),
+        true,
+        "updated".to_string(),
+        true,
+        "12:35".to_string(),
+        Some(reply),
+    );
+    assert_eq!(edited, "Me\n↳ Bob: hi\nupdated (edited)\n12:35");
+}
