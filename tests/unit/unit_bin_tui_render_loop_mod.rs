@@ -393,7 +393,7 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
     // The confirmation outranks an ad-hoc popup and spells out the stakes.
     let text = render_popup_text(&state).expect("leave prompt text");
     assert!(text.contains("Leave group \"Team Rocket\"?"));
-    assert!(text.contains("Confirm with 'y' or Enter"));
+    assert!(text.contains("Confirm with y/Enter"));
     assert!(!text.contains("ad-hoc"));
     // app_state_to_render_state surfaces the same prompt text.
     let rs = app_state_to_render_state(&state);
@@ -426,7 +426,7 @@ fn test_delete_prompt_renders_and_ranks_below_group_leave() {
     assert!(text.contains("Delete this sent message from this device?"));
     assert!(text.contains("delete me"));
     assert!(text.contains("other peers keep their copy"));
-    assert!(text.contains("Confirm with 'y' or Enter"));
+    assert!(text.contains("Confirm with y/Enter"));
     assert!(!text.contains("Incoming call from"));
     assert!(!text.contains("ad-hoc"));
     let rs = app_state_to_render_state(&state);

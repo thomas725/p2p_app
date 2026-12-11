@@ -45,7 +45,7 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                     "Leave group \"{}\"?\n\
                      \nThis deletes the group and its history from this device. \
                      Other members keep their copy.\n\
-                     \nConfirm with 'y' or Enter \u{b7} cancel with Esc",
+                     \nConfirm with y/Enter \u{b7} cancel with n/Esc",
                     p.display_name
                 )
             })
@@ -56,7 +56,7 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                     "Delete this sent message from this device?\n\
                      \n{}\n\
                      \nOnly this device loses the message; other peers keep their copy.\n\
-                     \nConfirm with 'y' or Enter \u{b7} cancel with Esc",
+                     \nConfirm with y/Enter \u{b7} cancel with n/Esc",
                     p.preview
                 )
             })
