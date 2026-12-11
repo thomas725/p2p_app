@@ -1397,6 +1397,40 @@ void main() {
     expect(copied.single, 'Me\n↳ Alice: hi\nreply body\n10:00\n');
   });
 
+  testWidgets('broadcast selection copy includes reply quote header', (
+    tester,
+  ) async {
+    final copied = _mockClipboard(tester);
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      );
+    fake.formatTimeHhmmOverride = (_) => '12:00';
+    fake.loadBroadcastMessagesOverride = (_) => [
+      chatMessage(
+        id: 1,
+        msgId: 'bc-1',
+        content: 'reply body',
+        replyTo: const ReplyRef(msgId: 'm0', sender: 'Alice', preview: 'hi'),
+      ),
+    ];
+    nodeApi = fake;
+    startEventPolling();
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, HomeScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(copied, hasLength(1));
+    expect(copied.single, contains('↳ Alice: hi'));
+    expect(copied.single, contains('reply body'));
+  });
+
   testWidgets('selection copy includes edited marker', (tester) async {
     final copied = _mockClipboard(tester);
     final fake = FakeNodeApi()
