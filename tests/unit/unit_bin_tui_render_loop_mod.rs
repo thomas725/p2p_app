@@ -394,6 +394,7 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
     let text = render_popup_text(&state).expect("leave prompt text");
     assert!(text.contains("Leave group \"Team Rocket\"?"));
     assert!(text.contains("Confirm with y/Enter"));
+    assert!(text.contains("n/Esc"));
     assert!(!text.contains("ad-hoc"));
     // app_state_to_render_state surfaces the same prompt text.
     let rs = app_state_to_render_state(&state);
