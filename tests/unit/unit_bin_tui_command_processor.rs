@@ -1266,6 +1266,31 @@ async fn test_process_swarm_event_peer_disconnected_decrements() {
 }
 
 #[tokio::test]
+async fn test_process_swarm_event_peer_disconnected_clears_typing_indicator() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    {
+        let mut s = state.lock().await;
+        s.concurrent_peers = 1;
+        s.typing_peers
+            .insert("peer-x".to_string(), std::time::Instant::now());
+    }
+
+    process_swarm_event(
+        SwarmEvent::PeerDisconnected {
+            peer_id: "peer-x".to_string(),
+            at: 1_700_000_000.0,
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(!s.typing_peers.contains_key("peer-x"));
+}
+
+#[tokio::test]
 async fn test_peer_lookup_failure_reopens_prompt_with_submitted_id() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
