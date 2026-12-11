@@ -11,7 +11,8 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Broadcast chat:** As a user, I can send a message to connected peers and see
   broadcast history, sender labels, replies, edits, reactions, delivery ticks,
   unread state, and attachments. (Flutter broadcast/chat widget tests incl.
-  session simulation; TUI transcript/render tests)
+  session send/receive/receipt and select-copy/delete/cancel-delete
+  simulations; TUI transcript/render tests)
 - **Copy transcript:** As a user, copied chat selections include sender, quoted
   reply (when present), message body, edited marker, and timestamp.
   (Flutter copy-selection tests; TUI transcript/copy tests)
@@ -23,8 +24,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   draft is kept so I can retry. (Flutter DM/group/broadcast text+attachment
   send-failure and reply-draft-preserved tests; TUI queue/save failure tests)
 - **Group chat:** As a user, I can create/join a group, receive invites, send
-  and receive group messages, and keep group history in sync.
-  (`group_chat_session_test.dart`, TUI/group tests)
+  and receive group messages, keep group history in sync, and copy/delete my
+  own local copies. (`group_chat_session_test.dart` incl. select-copy/delete
+  simulations, TUI/group tests)
 
 ## Identity, contacts & safety
 - **Identity/account:** As a user, my install has a local identity and can be
