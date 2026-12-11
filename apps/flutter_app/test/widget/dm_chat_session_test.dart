@@ -159,6 +159,46 @@ void main() {
     expect(find.text('live incoming'), findsOneWidget);
   });
 
+  testWidgets('dm session: cancelling reply clears the draft', (tester) async {
+    final history = [
+      _message(
+        1,
+        'hello from peer',
+        msgId: 'dm-1',
+        peerId: 'peer-1',
+        sender: 'Alice',
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => history;
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.replyDraftOverride = (msgId, sender, peerId, content, attachment) =>
+        ReplyRef(
+          msgId: msgId ?? 'dm-1',
+          sender: sender ?? 'Alice',
+          preview: content,
+        );
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reply-action')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reply-draft')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('reply-cancel')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('reply-draft')), findsNothing);
+    expect(fake.dmSends, isEmpty);
+  });
+
   testWidgets(
     'dm session: incoming while scrolled up shows the unread banner and jumping clears it',
     (tester) async {
