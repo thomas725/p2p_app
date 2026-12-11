@@ -3919,6 +3919,29 @@ async fn test_delete_key_without_sent_message_shows_noop_popup() {
 }
 
 #[tokio::test]
+async fn test_delete_key_with_only_incoming_message_shows_noop_popup() {
+    let mut s = test_app_state();
+    s.messages.push_back(p2p_app::DisplayMessage {
+        text: "12:00 [Peer] incoming only".to_string(),
+        sender_peer_id: Some("peer-remote".to_string()),
+    });
+    s.message_ids.push_back(Some("incoming-wire".to_string()));
+    s.message_db_ids.push_back(None);
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+
+    let s = state.lock().await;
+    assert!(s.delete_message_prompt.is_none());
+    assert_eq!(
+        s.popup.as_deref(),
+        Some("No sent message to delete in this conversation")
+    );
+}
+
+#[tokio::test]
 async fn test_delete_key_arms_prompt_on_dm_and_group_tabs() {
     let mut s = sent_broadcast_state(7);
     let dm_tab = s.dynamic_tabs.add_dm_tab("peer-dm".to_string());
