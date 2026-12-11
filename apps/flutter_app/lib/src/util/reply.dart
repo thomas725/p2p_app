@@ -37,16 +37,22 @@ String messageSenderLabelFromParts({
 }
 
 /// Mirrors Rust `reply::preview_line`: collapses whitespace to one bounded line.
+///
+/// Prefers the Rust-owned rule; kept as fallback when RustLib is unavailable.
 String _previewLine(String value) {
-  final flat = value
-      .trim()
-      .split(RegExp(r'\s+'))
-      .where((p) => p.isNotEmpty)
-      .join(' ');
-  final chars = flat.runes.toList(growable: false);
-  const max = 80;
-  if (chars.length <= max) return flat;
-  return '${String.fromCharCodes(chars.take(max))}…';
+  try {
+    return mobile.previewLine(value: value);
+  } catch (_) {
+    final flat = value
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .join(' ');
+    final chars = flat.runes.toList(growable: false);
+    const max = 80;
+    if (chars.length <= max) return flat;
+    return '${String.fromCharCodes(chars.take(max))}…';
+  }
 }
 
 /// The canonical quoted header Rust prepends to a transcript line.
