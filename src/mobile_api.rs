@@ -130,11 +130,7 @@ pub fn format_clipboard_message(params: FormatClipboardMessageParams) -> String 
             mime: None,
         });
     let body = crate::files::render_message_body(&params.content, attachment.as_ref());
-    let body = if params.edited {
-        crate::fmt::with_edited_marker(&body)
-    } else {
-        body
-    };
+    let body = crate::fmt::with_edited_marker_if(params.edited, &body);
     let mut out = String::new();
     out.push_str(&sender);
     out.push('\n');
