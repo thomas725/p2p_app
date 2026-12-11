@@ -724,6 +724,7 @@ void main() {
       find.widgetWithIcon(IconButton, Icons.delete_outline),
     );
     expect(deleteButton.onPressed, isNull);
+    expect(find.byKey(const Key('edit-action')), findsNothing);
     expect(find.text('Delete sent message?'), findsNothing);
     expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
     expect(find.text('incoming only'), findsOneWidget);
