@@ -211,6 +211,11 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 112, "method": "validateNickname", "params": {"name": "   "}}"#).await;
     assert_eq!(response, json!({"id": 112, "ok": false}));
+    let response = frame(
+        r#"{"id": 113, "method": "validateNickname", "params": {"name": "abcdefghijklmnopqrstu"}}"#,
+    )
+    .await;
+    assert_eq!(response, json!({"id": 113, "ok": false}));
 
     // Reply drafts use the same canonical rules on the web transport.
     let response = frame(
