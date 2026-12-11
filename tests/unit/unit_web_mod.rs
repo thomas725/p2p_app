@@ -347,6 +347,30 @@ fn documented_params_methods_are_routed() {
     );
     assert_eq!(
         methods::dispatch(
+            "messageSenderLabel",
+            json!({"senderNickname": "Alice", "peerId": "peer-1", "isOwn": false})
+        )
+        .expect("messageSenderLabel nickname"),
+        json!("Alice")
+    );
+    assert_eq!(
+        methods::dispatch(
+            "messageSenderLabel",
+            json!({"senderNickname": null, "peerId": "12D3KooWHashABCD1234", "isOwn": true})
+        )
+        .expect("messageSenderLabel own"),
+        json!("Me")
+    );
+    assert_eq!(
+        methods::dispatch(
+            "messageSenderLabel",
+            json!({"senderNickname": null, "peerId": "12D3KooWHashABCD1234", "isOwn": false})
+        )
+        .expect("messageSenderLabel peer tail"),
+        json!("ABCD1234")
+    );
+    assert_eq!(
+        methods::dispatch(
             "nameOrigin",
             json!({"localNickname": "Alice", "receivedNickname": "Remote"}),
         )
