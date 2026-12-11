@@ -113,6 +113,17 @@ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
   gtk_status_icon_set_title(self->tray.tray_icon, "P2P-Chat");
   gtk_status_icon_set_tooltip_text(self->tray.tray_icon, "P2P-Chat");
   gtk_status_icon_set_visible(self->tray.tray_icon, TRUE);
+  // Only treat the tray as usable when the host actually embeds it. This
+  // avoids hiding the window with no restore path on desktops that don't show
+  // legacy XEmbed status icons (common on Wayland).
+  self->tray.tray_icon_embedded = gtk_status_icon_is_embedded(self->tray.tray_icon);
+  g_signal_connect(self->tray.tray_icon, "notify::embedded",
+                   G_CALLBACK(+[](GObject* obj, GParamSpec*, gpointer data) {
+                     auto* self = static_cast<MyApplication*>(data);
+                     self->tray.tray_icon_embedded =
+                         gtk_status_icon_is_embedded(GTK_STATUS_ICON(obj));
+                   }),
+                   self);
   g_signal_connect(self->tray.tray_icon, "activate", G_CALLBACK(on_tray_activate),
                    self);
   g_signal_connect(self->tray.tray_icon, "popup-menu",

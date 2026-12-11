@@ -65,6 +65,7 @@ cat "$out"
 
 # Assert the expected state transitions.
 grep -q '^TRAY=yes$' "$out" || { echo 'FAIL: tray icon not created' >&2; exit 1; }
+grep -q '^TRAY_EMBEDDED=yes$' "$out" || { echo 'FAIL: tray icon not marked embedded for smoke test' >&2; exit 1; }
 grep -q '^READY$' "$out" || { echo 'FAIL: harness not ready' >&2; exit 1; }
 grep -q '^WINDOW_VISIBLE=1$' "$out" || { echo 'FAIL: window never shown' >&2; exit 1; }
 grep -q '^WINDOW_VISIBLE=0$' "$out" || { echo 'FAIL: window never hidden (minimize-to-tray)' >&2; exit 1; }

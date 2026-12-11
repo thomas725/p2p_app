@@ -11,12 +11,16 @@ typedef struct {
   GtkWindow* main_window;
   GtkStatusIcon* tray_icon;
   gboolean quitting;
+  // TRUE when a tray icon is actually available to restore the window
+  // (embedded/usable). Prevents hiding the window with no way back.
+  gboolean tray_icon_embedded;
 } P2pTrayController;
 
 static inline void p2p_tray_init(P2pTrayController* self) {
   self->main_window = NULL;
   self->tray_icon = NULL;
   self->quitting = FALSE;
+  self->tray_icon_embedded = FALSE;
 }
 
 static inline void p2p_tray_show_window(P2pTrayController* self) {
@@ -53,7 +57,7 @@ static inline gboolean p2p_tray_window_is_visible(const P2pTrayController* self)
 // Returns TRUE when the window-close event should be suppressed (window hidden
 // to tray) and FALSE when the close should proceed normally.
 static inline gboolean p2p_tray_should_hide_on_close(const P2pTrayController* self) {
-  return !self->quitting && self->tray_icon != NULL;
+  return !self->quitting && self->tray_icon != NULL && self->tray_icon_embedded;
 }
 
 static inline void p2p_tray_request_quit(P2pTrayController* self) {

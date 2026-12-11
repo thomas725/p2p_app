@@ -88,10 +88,14 @@ G_GNUC_BEGIN_IGNORE_DEPRECATIONS
     gtk_status_icon_set_title(app.tray_icon, "P2P-Chat");
     gtk_status_icon_set_tooltip_text(app.tray_icon, "P2P-Chat");
     gtk_status_icon_set_visible(app.tray_icon, TRUE);
+    // Xvfb has no system tray manager, so embedding is not reported. Force the
+    // controller flag to exercise the close-to-tray state machine.
+    app.tray_icon_embedded = TRUE;
   }
 G_GNUC_END_IGNORE_DEPRECATIONS
 
   printf("TRAY=%s\n", app.tray_icon != NULL ? "yes" : "no");
+  printf("TRAY_EMBEDDED=%s\n", app.tray_icon_embedded ? "yes" : "no");
   printf("READY\n");
   fflush(stdout);
 
