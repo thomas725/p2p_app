@@ -803,7 +803,7 @@ async fn handle_connection_established(
         .send(SwarmEvent::PeerConnected(peer_id.to_string()))
         .await;
     #[cfg(feature = "kad")]
-    if !crate::settings::lan_only() {
+    if !crate::settings::lan_only() && !bootstrap_addrs().is_empty() {
         match swarm.behaviour_mut().kad.bootstrap() {
             Ok(_) => {}
             Err(e) => {
