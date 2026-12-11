@@ -3325,4 +3325,34 @@ void main() {
 
     expect(find.byIcon(Icons.done_all), findsOneWidget);
   });
+
+  testWidgets('Broadcast chat session: select and copy message to clipboard', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      );
+    fake.formatTimeHhmmOverride = (_) => '12:00';
+    fake.loadBroadcastMessagesOverride = (_) => [
+      chatMessage(id: 1, msgId: 'old', content: 'old broadcast'),
+    ];
+    nodeApi = fake;
+    final copied = _mockClipboard(tester);
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('old broadcast'), findsOneWidget);
+
+    _selectMessage(tester, HomeScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(copied, isNotEmpty);
+    expect(copied.single, contains('old broadcast'));
+  });
 }
