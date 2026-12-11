@@ -5426,6 +5426,39 @@ fn test_ctrl_e_and_enter_replace_db_body_without_swarm_traffic() {
     });
 }
 
+#[tokio::test]
+async fn test_esc_cancels_message_edit_without_mutating_state() {
+    let mut s = sent_broadcast_state(5);
+    s.select_message(&TabContent::Chat, 0);
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let edit_key = KeyEvent::new(KeyCode::Char('e'), KeyModifiers::CONTROL);
+    assert!(!process_key_event(edit_key, &state, &swarm_cmd_tx, &render_tx).await);
+    {
+        let s = state.lock().await;
+        assert!(s.is_editing_message());
+        assert_eq!(s.chat_input.lines(), ["delete me"]);
+    }
+
+    let exited = process_input_event(
+        InputEvent::Key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE)),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    assert!(!s.is_editing_message());
+    assert_eq!(s.input_mode, p2p_app::InputMode::Chat);
+    assert_eq!(s.chat_input.lines().join(""), "");
+    assert_eq!(s.messages[0].text, "12:00 [TestUser] delete me");
+    assert!(swarm_cmd_rx.try_recv().is_err(), "cancel is local-only");
+}
+
 #[test]
 #[serial]
 fn test_ctrl_e_and_enter_replace_dm_db_body_without_swarm_traffic() {
