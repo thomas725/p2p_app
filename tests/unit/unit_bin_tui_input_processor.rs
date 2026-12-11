@@ -4777,7 +4777,7 @@ async fn test_c_clears_logs_on_log_tab_when_already_empty() {
     .await;
 
     assert!(!exited);
-    assert!(p2p_app::get_tui_logs().is_empty());
+    assert_eq!(p2p_app::get_tui_logs(), Vec::<String>::new());
     let st = state.lock().await;
     assert_eq!(st.log_scroll_offset, 0);
     assert!(st.auto_scroll.log);
