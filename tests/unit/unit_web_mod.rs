@@ -356,6 +356,22 @@ fn documented_params_methods_are_routed() {
     );
     assert_eq!(
         methods::dispatch(
+            "isAtBottom",
+            json!({"scrollOffset": 100, "total": 120, "visible": 30})
+        )
+        .expect("isAtBottom true"),
+        json!(true)
+    );
+    assert_eq!(
+        methods::dispatch(
+            "isAtBottom",
+            json!({"scrollOffset": 10, "total": 120, "visible": 30})
+        )
+        .expect("isAtBottom false"),
+        json!(false)
+    );
+    assert_eq!(
+        methods::dispatch(
             "messageSenderLabel",
             json!({"senderNickname": "Alice", "peerId": "peer-1", "isOwn": false})
         )
