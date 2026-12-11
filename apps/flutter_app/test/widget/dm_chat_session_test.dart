@@ -239,6 +239,52 @@ void main() {
     expect(find.byTooltip('Copy'), findsNothing);
   });
 
+  testWidgets('dm session: copy includes reply quote', (tester) async {
+    final copied = <String>[];
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied.add((call.arguments as Map)['text'] as String);
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    final history = [
+      _message(
+        1,
+        'reply body',
+        sent: true,
+        msgId: 'dm-copy-reply',
+        peerId: 'peer-1',
+        sender: 'Me',
+        replyTo: const ReplyRef(msgId: 'm0', sender: 'Alice', preview: 'hi'),
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => history;
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.formatTimeHhmmOverride = (_) => '10:00';
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(copied, hasLength(1));
+    expect(copied.single, contains('↳ Alice: hi'));
+    expect(copied.single, contains('reply body'));
+  });
+
   testWidgets(
     'dm session: incoming while scrolled up shows the unread banner and jumping clears it',
     (tester) async {
@@ -672,45 +718,6 @@ void main() {
     );
     await tester.pump();
     expect(find.byKey(const Key('peer-typing')), findsNothing);
-  });
-
-  testWidgets('dm session: select and copy message to clipboard', (
-    tester,
-  ) async {
-    final fake = FakeNodeApi();
-    fake.loadDmMessagesOverride = (_, _) => [
-      _message(1, 'hello from peer', msgId: 'dm-1', peerId: 'peer-1'),
-    ];
-    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
-    fake.formatTimeHhmmOverride = (_) => '12:00';
-    nodeApi = fake;
-
-    String? clipboardText;
-    final messenger =
-        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.setData') {
-        final args = call.arguments as Map;
-        clipboardText = args['text'] as String?;
-      }
-      return null;
-    });
-    addTearDown(
-      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
-    );
-
-    await tester.pumpWidget(
-      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
-    );
-    await tester.pumpAndSettle();
-
-    _selectMessage(tester, 0);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Copy'));
-    await tester.pumpAndSettle();
-
-    expect(clipboardText, isNotNull);
-    expect(clipboardText, contains('hello from peer'));
   });
 
   testWidgets('dm session: delete selected sent message removes it locally', (
