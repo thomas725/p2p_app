@@ -729,4 +729,41 @@ void main() {
     expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
     expect(find.text('incoming only'), findsOneWidget);
   });
+
+  testWidgets('dm session: edit selected sent message updates it locally', (
+    tester,
+  ) async {
+    final history = <ChatMessage>[
+      _message(1, 'original', sent: true, msgId: 'dm-edit-1', peerId: 'peer-1'),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => List<ChatMessage>.from(history);
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.editMessageOverride = (messageId, isGroup, content) async {
+      expect(messageId, 1);
+      expect(isGroup, isFalse);
+      expect(content, 'fixed');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('edit-action')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('edit-message-field')),
+      'fixed',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(fake.calls.where((c) => c.method == 'editMessage'), hasLength(1));
+    expect(find.text('fixed'), findsOneWidget);
+    expect(find.text('original'), findsNothing);
+  });
 }
