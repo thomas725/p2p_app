@@ -50,10 +50,16 @@ String _previewLine(String value) {
 }
 
 /// The canonical quoted header Rust prepends to a transcript line.
-/// Mirrors Rust `reply::quoted_header` so multiline/unbounded input cannot
-/// drift from the TUI/web transcript.
-String quotedHeader(ReplyRef reply) =>
-    '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';
+///
+/// Prefers the Rust-owned rule; falls back to the local mirror when RustLib is
+/// unavailable (e.g. widget tests).
+String quotedHeader(ReplyRef reply) {
+  try {
+    return mobile.quotedHeader(reply: reply);
+  } catch (_) {
+    return '↳ ${_previewLine(reply.sender)}: ${_previewLine(reply.preview)}';
+  }
+}
 
 /// Freeze [message] into an immutable reply draft. The construction rules live
 /// in Rust and run through [NodeApi] on both transports, so no frontend can
