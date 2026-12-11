@@ -1431,6 +1431,46 @@ void main() {
     expect(copied.single, contains('reply body'));
   });
 
+  testWidgets('broadcast copy failure shows snackbar and clears selection', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      );
+    fake.formatTimeHhmmOverride = (_) => '12:00';
+    fake.loadBroadcastMessagesOverride = (_) => [
+      chatMessage(id: 1, msgId: 'old', content: 'old broadcast'),
+    ];
+    fake.formatClipboardMessageOverride =
+        ({
+          String? senderNickname,
+          String? peerId,
+          required bool isOwn,
+          required String content,
+          required bool edited,
+          required String timestamp,
+          ReplyRef? reply,
+          String? attachmentName,
+          int? attachmentSize,
+        }) async => throw StateError('boom');
+    nodeApi = fake;
+    _mockClipboard(tester);
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    _selectMessage(tester, HomeScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Failed to copy messages'), findsOneWidget);
+    expect(find.byTooltip('Copy'), findsNothing);
+  });
+
   testWidgets('selection copy includes edited marker', (tester) async {
     final copied = _mockClipboard(tester);
     final fake = FakeNodeApi()

@@ -320,39 +320,46 @@ Future<int> _copyMessages(
 ) async {
   // Capture before the awaits below (context must not cross async gaps).
   final messenger = ScaffoldMessenger.of(context);
-  final sorted = selectedIndices.toList()..sort();
-  final buf = StringBuffer();
-  for (var i = 0; i < sorted.length; i++) {
-    final msg = messages[sorted[i]];
-    final isOwn = msg.peerId == null;
-    final time =
-        msg.sentAt ??
-        nodeApi.formatTimeHhmmSync(dt: msg.createdAt) ??
-        await nodeApi.formatTimeHhmm(dt: msg.createdAt);
-    final block = await nodeApi.formatClipboardMessage(
-      senderNickname: msg.senderNickname,
-      peerId: msg.peerId,
-      isOwn: isOwn,
-      content: msg.content,
-      edited: msg.edited,
-      timestamp: time,
-      reply: msg.replyTo,
-      attachmentName: msg.attachment?.name,
-      attachmentSize: msg.attachment?.size.toInt(),
-    );
-    buf.writeln(block);
-    if (i < sorted.length - 1) buf.writeln();
-  }
-  Clipboard.setData(ClipboardData(text: buf.toString()));
-  messenger.showSnackBar(
-    SnackBar(
-      content: Text(
-        '${sorted.length} message${sorted.length > 1 ? 's' : ''} copied',
+  try {
+    final sorted = selectedIndices.toList()..sort();
+    final buf = StringBuffer();
+    for (var i = 0; i < sorted.length; i++) {
+      final msg = messages[sorted[i]];
+      final isOwn = msg.peerId == null;
+      final time =
+          msg.sentAt ??
+          nodeApi.formatTimeHhmmSync(dt: msg.createdAt) ??
+          await nodeApi.formatTimeHhmm(dt: msg.createdAt);
+      final block = await nodeApi.formatClipboardMessage(
+        senderNickname: msg.senderNickname,
+        peerId: msg.peerId,
+        isOwn: isOwn,
+        content: msg.content,
+        edited: msg.edited,
+        timestamp: time,
+        reply: msg.replyTo,
+        attachmentName: msg.attachment?.name,
+        attachmentSize: msg.attachment?.size.toInt(),
+      );
+      buf.writeln(block);
+      if (i < sorted.length - 1) buf.writeln();
+    }
+    Clipboard.setData(ClipboardData(text: buf.toString()));
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          '${sorted.length} message${sorted.length > 1 ? 's' : ''} copied',
+        ),
+        duration: const Duration(seconds: 2),
       ),
-      duration: const Duration(seconds: 2),
-    ),
-  );
-  return sorted.length;
+    );
+    return sorted.length;
+  } catch (_) {
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Failed to copy messages')),
+    );
+    return 0;
+  }
 }
 
 // ────────────────────────────────────────────────────────────────────────────

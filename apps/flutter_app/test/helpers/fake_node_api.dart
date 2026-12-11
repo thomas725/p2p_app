@@ -190,6 +190,19 @@ class FakeNodeApi implements NodeApi {
   @override
   String? editedMarkerSync() => '(edited)';
 
+  Future<String> Function({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
+  })?
+  formatClipboardMessageOverride;
+
   @override
   Future<String> formatClipboardMessage({
     String? senderNickname,
@@ -201,17 +214,33 @@ class FakeNodeApi implements NodeApi {
     ReplyRef? reply,
     String? attachmentName,
     int? attachmentSize,
-  }) async => formatClipboardMessageSync(
-    senderNickname: senderNickname,
-    peerId: peerId,
-    isOwn: isOwn,
-    content: content,
-    edited: edited,
-    timestamp: timestamp,
-    reply: reply,
-    attachmentName: attachmentName,
-    attachmentSize: attachmentSize,
-  )!;
+  }) async {
+    final override = formatClipboardMessageOverride;
+    if (override != null) {
+      return override(
+        senderNickname: senderNickname,
+        peerId: peerId,
+        isOwn: isOwn,
+        content: content,
+        edited: edited,
+        timestamp: timestamp,
+        reply: reply,
+        attachmentName: attachmentName,
+        attachmentSize: attachmentSize,
+      );
+    }
+    return formatClipboardMessageSync(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+      content: content,
+      edited: edited,
+      timestamp: timestamp,
+      reply: reply,
+      attachmentName: attachmentName,
+      attachmentSize: attachmentSize,
+    )!;
+  }
 
   @override
   String? formatClipboardMessageSync({
