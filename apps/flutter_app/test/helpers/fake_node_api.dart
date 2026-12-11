@@ -278,6 +278,9 @@ class FakeNodeApi implements NodeApi {
   /// Returned by [getLogs] when set; otherwise an empty list.
   List<String> Function()? getLogsOverride;
 
+  /// Optional clear-logs hook for tests.
+  Future<void> Function()? clearLogsOverride;
+
   @override
   Future<String> startNode({required String dbPath}) =>
       throw UnimplementedError();
@@ -292,7 +295,9 @@ class FakeNodeApi implements NodeApi {
   Future<List<String>> getLogs() async => getLogsOverride?.call() ?? const [];
 
   @override
-  Future<void> clearLogs() async {}
+  Future<void> clearLogs() async {
+    await clearLogsOverride?.call();
+  }
 
   @override
   Future<List<ChatMessage>> loadBroadcastMessages({required int limit}) async {
