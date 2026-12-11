@@ -796,4 +796,37 @@ void main() {
     expect(fake.calls.where((c) => c.method == 'editMessage'), isEmpty);
     expect(find.text('original'), findsOneWidget);
   });
+
+  testWidgets('dm session: cancelling edit keeps the original message', (
+    tester,
+  ) async {
+    final history = <ChatMessage>[
+      _message(1, 'original', sent: true, msgId: 'dm-edit-3', peerId: 'peer-1'),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => List<ChatMessage>.from(history);
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('edit-action')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('edit-message-field')),
+      'changed',
+    );
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('edit-message-field')), findsNothing);
+    expect(fake.calls.where((c) => c.method == 'editMessage'), isEmpty);
+    expect(find.text('original'), findsOneWidget);
+    expect(find.text('changed'), findsNothing);
+  });
 }
