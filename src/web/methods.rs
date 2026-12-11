@@ -130,7 +130,6 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "setLanOnly"
         | "setPublicDhtEnabled"
         | "setPublicDhtAddresses"
-        | "getDbEncryptionMode"
         | "setDbEncryptionMode") => network_config(m, params),
         m @ ("isPeerBlocked" | "blockPeer" | "unblockPeer" | "listBlockedPeers") => {
             blocklist(m, params)
