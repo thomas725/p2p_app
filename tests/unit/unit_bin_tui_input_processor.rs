@@ -4040,6 +4040,26 @@ async fn test_delete_key_then_n_cancels_without_deleting() {
 }
 
 #[tokio::test]
+async fn test_delete_key_while_prompt_active_cancels_without_deleting() {
+    let s = sent_broadcast_state(5);
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+    assert!(state.lock().await.delete_message_prompt.is_some());
+
+    let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+
+    let s = state.lock().await;
+    assert!(s.delete_message_prompt.is_none());
+    assert_eq!(
+        s.message_db_ids,
+        std::collections::VecDeque::from([Some(5)])
+    );
+}
+
+#[tokio::test]
 async fn test_delete_prompt_n_cancels_without_deleting() {
     let mut s = sent_broadcast_state(5);
     s.begin_delete_message(5, false, "delete me".into(), TabContent::Chat);
