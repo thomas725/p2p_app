@@ -667,4 +667,31 @@ void main() {
     expect(find.text('delete me'), findsNothing);
     expect(fake.calls.where((c) => c.method == 'deleteMessage'), hasLength(1));
   });
+
+  testWidgets('dm session: cancelling delete keeps the message', (
+    tester,
+  ) async {
+    final history = <ChatMessage>[
+      _message(1, 'keep me', sent: true, msgId: 'dm-keep-1', peerId: 'peer-1'),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => List<ChatMessage>.from(history);
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete sent messages on this device'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
+    expect(find.text('keep me'), findsOneWidget);
+  });
 }
