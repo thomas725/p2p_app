@@ -219,4 +219,43 @@ void main() {
 
     expect(jumped, isTrue);
   });
+
+  testWidgets('broadcast attach button invokes file picker callback', (
+    tester,
+  ) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    var picked = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: BroadcastChat(
+            messages: const [],
+            scrollController: controller,
+            serviceRunning: true,
+            onSend: (_) async => true,
+            onPickFile: () async {
+              picked = true;
+            },
+            unreadCount: 0,
+            onJumpToBottom: () {},
+            selectionMode: false,
+            selectedIndices: const {},
+            onBubbleDoubleTap: (_) {},
+            onBubbleTap: (_) {},
+            onCancelSelection: () {},
+            onCopySelected: () {},
+            onDeleteSelected: () {},
+            onOpenPeerInfo: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pump();
+
+    expect(picked, isTrue);
+  });
 }
