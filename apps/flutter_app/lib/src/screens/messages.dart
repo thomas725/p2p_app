@@ -644,7 +644,7 @@ class SelectionToolbar extends StatelessWidget {
 }
 
 /// The bottom message-input row shared by every chat view.
-class MessageInputBar extends StatelessWidget {
+class MessageInputBar extends StatefulWidget {
   const MessageInputBar({
     super.key,
     required this.controller,
@@ -677,6 +677,69 @@ class MessageInputBar extends StatelessWidget {
   final VoidCallback? onCancelReply;
 
   @override
+  State<MessageInputBar> createState() => _MessageInputBarState();
+}
+
+class _MessageInputBarState extends State<MessageInputBar> {
+  late final FocusNode _focusNode = FocusNode(onKeyEvent: _onKeyEvent);
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  KeyEventResult _onKeyEvent(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
+      return KeyEventResult.ignored;
+    }
+    final key = event.logicalKey;
+    if (key != LogicalKeyboardKey.enter &&
+        key != LogicalKeyboardKey.numpadEnter) {
+      return KeyEventResult.ignored;
+    }
+    final pressed = HardwareKeyboard.instance;
+    final shift = pressed.isShiftPressed;
+    final ctrl = pressed.isControlPressed || pressed.isMetaPressed;
+
+    if (ctrl) {
+      _trySend();
+      return KeyEventResult.handled;
+    }
+    if (shift) {
+      _insertNewline();
+      return KeyEventResult.handled;
+    }
+    // Plain Enter: send a single-line draft, but insert a newline when the
+    // composer already contains multiple lines.
+    if (widget.controller.text.contains('\n')) {
+      _insertNewline();
+      return KeyEventResult.handled;
+    }
+    _trySend();
+    return KeyEventResult.handled;
+  }
+
+  void _trySend() {
+    if (!widget.enabled || widget.sending) return;
+    widget.onSend();
+  }
+
+  void _insertNewline() {
+    final controller = widget.controller;
+    final selection = controller.selection;
+    final text = controller.text;
+    final start = selection.start >= 0 ? selection.start : text.length;
+    final end = selection.end >= 0 ? selection.end : text.length;
+    final newText = text.replaceRange(start, end, '\n');
+    controller.value = TextEditingValue(
+      text: newText,
+      selection: TextSelection.collapsed(offset: start + 1),
+    );
+    widget.onChanged?.call(newText);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return SafeArea(
@@ -685,7 +748,7 @@ class MessageInputBar extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (replyTo != null)
+            if (widget.replyTo != null)
               Container(
                 key: const Key('reply-draft'),
                 margin: const EdgeInsets.only(bottom: 6),
@@ -701,7 +764,7 @@ class MessageInputBar extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        _quotedHeader(replyTo!),
+                        _quotedHeader(widget.replyTo!),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -712,7 +775,7 @@ class MessageInputBar extends StatelessWidget {
                     ),
                     IconButton(
                       key: const Key('reply-cancel'),
-                      onPressed: onCancelReply,
+                      onPressed: widget.onCancelReply,
                       icon: const Icon(Icons.close, size: 16),
                       tooltip: 'Cancel reply',
                       visualDensity: VisualDensity.compact,
@@ -723,35 +786,37 @@ class MessageInputBar extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  // Multiline like the TUI composer (Shift+Enter there): the
-                  // return key inserts a line break, and the filled send button
-                  // below is the only send affordance. A single-line field with
-                  // `onSubmitted` would silently truncate every body at its
-                  // first newline.
+                  // Multiline composer. Enter sends a single-line draft;
+                  // Shift+Enter inserts a newline; Ctrl/Cmd+Enter always sends;
+                  // plain Enter inserts a newline once the draft is multiline.
                   child: TextField(
-                    controller: controller,
+                    controller: widget.controller,
+                    focusNode: _focusNode,
                     keyboardType: TextInputType.multiline,
                     textInputAction: TextInputAction.newline,
                     minLines: 1,
                     maxLines: null,
                     decoration: InputDecoration(
-                      hintText: hintText,
+                      hintText: widget.hintText,
                       border: const OutlineInputBorder(),
                       isDense: true,
-                      enabled: enabled,
+                      enabled: widget.enabled,
                     ),
-                    onChanged: onChanged,
+                    onChanged: widget.onChanged,
                   ),
                 ),
                 const SizedBox(width: 8),
-                if (onPickFile != null)
+                if (widget.onPickFile != null)
                   IconButton(
-                    onPressed: enabled && !sending ? onPickFile : null,
+                    onPressed: widget.enabled && !widget.sending
+                        ? widget.onPickFile
+                        : null,
                     icon: const Icon(Icons.attach_file),
                     tooltip: 'Attach a file',
                   ),
                 IconButton.filled(
-                  onPressed: enabled && !sending ? onSend : null,
+                  onPressed:
+                      widget.enabled && !widget.sending ? widget.onSend : null,
                   icon: const Icon(Icons.send),
                 ),
               ],
