@@ -3,9 +3,9 @@
 // Rust owns the wire snapshot (`ReplyRef`), the canonical quoted header and all
 // the rules that freeze a draft (sender label, attachment body and bounded
 // preview). Dart asks the node for a draft via [replyDraftFor] when the user
-// picks Reply and renders the frozen strings later. The two remaining helpers
-// here are display-only fallbacks for FRB-less tests / cold web cache misses;
-// live render paths prefer the Rust-backed sync NodeApi methods.
+// picks Reply and renders the frozen strings later. The remaining helpers here
+// prefer the Rust-owned FRB rules first and keep local mirrors only as
+// fallbacks for FRB-less tests / cold web cache misses.
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' as mobile;
