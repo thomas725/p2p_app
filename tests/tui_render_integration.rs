@@ -442,6 +442,39 @@ mod render_tests {
         assert!(text.contains("typing…"), "buffer: {text}");
     }
 
+    #[test]
+    fn test_render_dm_content_typing_indicator_clears_on_stop() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::with_sample_data();
+        state.add_dm_message("Alice", "<Alice> Hello!");
+        state.typing_peer_ids.insert("Alice".to_string());
+
+        terminal
+            .draw(|f| render_dm_content(f, f.area(), "Alice", &mut state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("typing…"), "buffer: {text}");
+
+        state.typing_peer_ids.remove("Alice");
+        terminal
+            .draw(|f| render_dm_content(f, f.area(), "Alice", &mut state))
+            .unwrap();
+        let text_after: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(!text_after.contains("typing…"), "buffer: {text_after}");
+    }
+
     /// A location share arrives as an ordinary sealed DM: Rust builds the
     /// canonical `[Location]` body (including the public OSM URL), and the TUI
     /// renders that body verbatim. There is no inline hyperlink widget yet.
