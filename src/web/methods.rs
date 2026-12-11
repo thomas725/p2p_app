@@ -60,6 +60,10 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
     if let Some(result) = no_param_helpers(method) {
         return result;
     }
+    dispatch_routed(method, params)
+}
+
+fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
     match method {
         m @ ("getMobilePeerStatus"
         | "startNode"
@@ -114,6 +118,12 @@ pub fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         | "stopCallMedia"
         | "sendCallMedia"
         | "setCallMediaMute") => contacts_calls(m, params),
+        _ => dispatch_routed_tail(method, params),
+    }
+}
+
+fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
+    match method {
         m @ ("listNetworkPeers"
         | "addNetworkPeer"
         | "removeNetworkPeer"
