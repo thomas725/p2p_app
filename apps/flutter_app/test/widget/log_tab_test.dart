@@ -83,6 +83,8 @@ void main() {
 
     expect(find.text('No logs yet'), findsOneWidget);
     expect(find.byTooltip('Copy All'), findsNothing);
-    expect(find.byTooltip('Clear'), findsOneWidget);
+    final clearFinder = find.widgetWithIcon(IconButton, Icons.clear);
+    expect(clearFinder, findsOneWidget);
+    expect(tester.widget<IconButton>(clearFinder).onPressed, isNull);
   });
 }

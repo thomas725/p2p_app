@@ -66,6 +66,7 @@ class _LogTabState extends State<LogTab> {
   }
 
   Future<void> _clear() async {
+    if (_logs.isEmpty) return;
     setState(() => _logs = []);
     try {
       await nodeApi.clearLogs();
@@ -88,7 +89,7 @@ class _LogTabState extends State<LogTab> {
             ),
           IconButton(
             icon: const Icon(Icons.clear),
-            onPressed: _clear,
+            onPressed: _logs.isEmpty ? null : _clear,
             tooltip: 'Clear',
           ),
         ],
