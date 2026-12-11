@@ -6244,6 +6244,38 @@ async fn test_ctrl_c_copies_newest_message_in_chat() {
 }
 
 #[tokio::test]
+async fn test_ctrl_c_copies_selected_message_when_cursor_is_armed() {
+    let mut s = test_app_state();
+    s.messages.push_back(p2p_app::DisplayMessage {
+        text: "12:00 [Alice] first".to_string(),
+        sender_peer_id: Some("peer-a".to_string()),
+    });
+    s.message_ids.push_back(Some("id-1".to_string()));
+    s.messages.push_back(p2p_app::DisplayMessage {
+        text: "12:01 [Bob] second".to_string(),
+        sender_peer_id: Some("peer-b".to_string()),
+    });
+    s.message_ids.push_back(Some("id-2".to_string()));
+    assert!(s.select_message(&TabContent::Chat, 0));
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    assert_eq!(s.pending_clipboard, vec!["12:00 [Alice] first".to_string()]);
+    assert_eq!(s.chat_input.lines().join(""), "");
+}
+
+#[tokio::test]
 async fn test_ctrl_c_without_messages_queues_nothing() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(4);
