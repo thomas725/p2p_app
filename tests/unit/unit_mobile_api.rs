@@ -646,4 +646,15 @@ fn format_clipboard_message_uses_sender_quote_edited_and_timestamp() {
         Some(reply),
     );
     assert_eq!(edited, "Me\n↳ Bob: hi\nupdated (edited)\n12:35");
+
+    let unknown = format_clipboard_message(
+        None,
+        None,
+        false,
+        "hi".to_string(),
+        false,
+        "09:00".to_string(),
+        None,
+    );
+    assert_eq!(unknown, "Unknown\nhi\n09:00");
 }

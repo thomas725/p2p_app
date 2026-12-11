@@ -465,6 +465,22 @@ fn documented_params_methods_are_routed() {
         json!("Me\n↳ Bob: hi\nupdated (edited)\n12:35")
     );
     assert_eq!(
+        methods::dispatch(
+            "formatClipboardMessage",
+            json!({
+                "senderNickname": null,
+                "peerId": null,
+                "isOwn": false,
+                "content": "hi",
+                "edited": false,
+                "timestamp": "09:00",
+                "reply": null
+            })
+        )
+        .expect("formatClipboardMessage unknown sender"),
+        json!("Unknown\nhi\n09:00")
+    );
+    assert_eq!(
         methods::dispatch("networkSizeLabel", json!({"peerCount": 0})).expect("networkSizeLabel"),
         json!("Small")
     );
