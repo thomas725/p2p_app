@@ -1513,7 +1513,7 @@ class _AttachmentChip extends StatelessWidget {
             const SizedBox(width: 6),
             Flexible(
               child: Text(
-                '[file] ${attachment.name} (${attachment.sizeLabel})',
+                attachment.chip,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 12,
