@@ -6499,6 +6499,31 @@ async fn test_ctrl_c_on_empty_dm_does_not_queue_clipboard() {
 }
 
 #[tokio::test]
+async fn test_ctrl_c_on_empty_group_does_not_queue_clipboard() {
+    let mut s = test_app_state();
+    let group_tab = s
+        .dynamic_tabs
+        .add_group_tab("g-1".to_string(), "Group".to_string());
+    s.active_tab = group_tab;
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    assert_eq!(s.pending_clipboard, Vec::<String>::new());
+    assert_eq!(s.chat_input.lines().join(""), "");
+}
+
+#[tokio::test]
 async fn test_ctrl_c_copies_newest_group_message_without_selection() {
     let mut s = test_app_state();
     let group_tab = s
