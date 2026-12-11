@@ -271,6 +271,8 @@ pub(super) fn handle_tab_specific_shortcut(
         // pane is visibly empty (matching Flutter's "No logs yet" state).
         crossterm::event::KeyCode::Char('c') if matches!(tab, TabContent::Log) => {
             p2p_app::clear_tui_logs();
+            s.log_scroll_offset = 0;
+            s.auto_scroll.log = true;
             true
         }
         _ => false,

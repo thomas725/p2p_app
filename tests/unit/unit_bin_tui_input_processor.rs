@@ -4674,6 +4674,8 @@ async fn test_c_clears_logs_on_log_tab() {
         s.dynamic_tabs.tab_index_to_content(s.active_tab),
         TabContent::Log
     ));
+    s.log_scroll_offset = 5;
+    s.auto_scroll.log = false;
     let state = Arc::new(Mutex::new(s));
     let (swarm_cmd_tx, _) = mpsc::channel(4);
     let (render_tx, _) = mpsc::channel(4);
@@ -4692,6 +4694,9 @@ async fn test_c_clears_logs_on_log_tab() {
         !logs.iter().any(|l| l.contains("line to clear")),
         "logs should be cleared: {logs:?}"
     );
+    let st = state.lock().await;
+    assert_eq!(st.log_scroll_offset, 0);
+    assert!(st.auto_scroll.log);
 }
 
 // ── Reaction editor (US-008) ────────────────────────────────────────────
