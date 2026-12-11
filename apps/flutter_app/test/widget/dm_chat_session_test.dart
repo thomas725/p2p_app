@@ -554,4 +554,42 @@ void main() {
 
     expect(find.byKey(const Key('peer-typing')), findsNothing);
   });
+
+  testWidgets('dm session: typing indicator clears on peer disconnect', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => const <ChatMessage>[];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'typing',
+        peerId: 'peer-1',
+        content: 'start',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    expect(find.byKey(const Key('peer-typing')), findsOneWidget);
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'peer_disconnected',
+        peerId: 'peer-1',
+        content: 'disconnected',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+    expect(find.byKey(const Key('peer-typing')), findsNothing);
+  });
 }
