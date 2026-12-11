@@ -74,6 +74,50 @@ void main() {
     expect(tester.widget<IconButton>(clearFinder).onPressed, isNull);
   });
 
+  testWidgets('Log tab supports copy then clear flow', (tester) async {
+    var logs = <String>['line 1', 'line 2'];
+    var cleared = false;
+    final fake = FakeNodeApi();
+    fake.getLogsOverride = () => List<String>.from(logs);
+    fake.clearLogsOverride = () async {
+      cleared = true;
+      logs = <String>[];
+    };
+    nodeApi = fake;
+
+    String? clipboardText;
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        final args = call.arguments as Map;
+        clipboardText = args['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    await tester.pumpWidget(const MaterialApp(home: LogTab()));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+
+    expect(find.text('line 1\nline 2'), findsOneWidget);
+    await tester.tap(find.byTooltip('Copy All'));
+    await tester.pump();
+    expect(clipboardText, 'line 1\nline 2');
+
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.clear));
+    await tester.pump();
+
+    expect(cleared, isTrue);
+    expect(find.text('No logs yet'), findsOneWidget);
+    expect(find.byTooltip('Copy All'), findsNothing);
+    final clearFinder = find.widgetWithIcon(IconButton, Icons.clear);
+    expect(tester.widget<IconButton>(clearFinder).onPressed, isNull);
+  });
+
   testWidgets('Log tab hides copy action when there are no logs', (
     tester,
   ) async {
