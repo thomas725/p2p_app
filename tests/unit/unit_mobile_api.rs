@@ -623,6 +623,11 @@ fn short_id_tail_matches_fmt_rule() {
 }
 
 #[test]
+fn edited_marker_matches_canonical_label() {
+    assert_eq!(edited_marker(), "(edited)");
+}
+
+#[test]
 fn format_clipboard_message_uses_sender_quote_edited_and_timestamp() {
     let plain = format_clipboard_message(
         Some("Alice".to_string()),
