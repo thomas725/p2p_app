@@ -8,23 +8,32 @@
 // live render paths prefer the Rust-backed sync NodeApi methods.
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart' as mobile;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 /// Canonical sender label from message fields. Mirrors Rust
 /// `mobile_api::message_sender_label` (nickname > Me(for own) > peer-id tail
-/// > Unknown). Kept as the single Dart fallback for FRB-less tests / cold web
-/// misses; live paths prefer the Rust-backed sync NodeApi method.
+/// > Unknown). Prefers the Rust-owned rule; kept as fallback for FRB-less tests
+/// / cold web misses.
 String messageSenderLabelFromParts({
   String? senderNickname,
   String? peerId,
   required bool isOwn,
 }) {
-  if (senderNickname != null) return senderNickname;
-  if (isOwn) return 'Me';
-  if (peerId == null) return 'Unknown';
-  return shortIdTail(peerId);
+  try {
+    return mobile.messageSenderLabel(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+    );
+  } catch (_) {
+    if (senderNickname != null) return senderNickname;
+    if (isOwn) return 'Me';
+    if (peerId == null) return 'Unknown';
+    return shortIdTail(peerId);
+  }
 }
 
 /// Mirrors Rust `reply::preview_line`: collapses whitespace to one bounded line.
