@@ -58,3 +58,13 @@ fn from_peer_count_uses_historical_average_boundaries() {
     assert_eq!(NetworkSize::from_peer_count(15.9), NetworkSize::Medium);
     assert_eq!(NetworkSize::from_peer_count(16.0), NetworkSize::Large);
 }
+
+#[test]
+#[serial(db)]
+fn get_network_size_uses_average_peer_count() {
+    with_test_db(|| {
+        crate::peers::record_peer_session(10).expect("record session");
+        let size = get_network_size().expect("network size");
+        assert_eq!(size, NetworkSize::Medium);
+    });
+}
