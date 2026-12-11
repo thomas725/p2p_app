@@ -6443,6 +6443,39 @@ async fn test_ctrl_c_copies_selected_group_message() {
 }
 
 #[tokio::test]
+async fn test_ctrl_c_copies_newest_dm_message_without_selection() {
+    let mut s = test_app_state();
+    s.dynamic_tabs.add_dm_tab("peer-dm".to_string());
+    s.active_tab = p2p_app::tui_tabs::FIXED_TAB_COUNT;
+    s.dm_messages.insert(
+        "peer-dm".to_string(),
+        std::collections::VecDeque::from([
+            "12:00 [Alice] hi".to_string(),
+            "12:01 [Bob] latest".to_string(),
+        ]),
+    );
+    s.dm_message_ids.insert(
+        "peer-dm".to_string(),
+        std::collections::VecDeque::from([Some("id-1".to_string()), Some("id-2".to_string())]),
+    );
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    assert_eq!(s.pending_clipboard, vec!["12:01 [Bob] latest".to_string()]);
+}
+
+#[tokio::test]
 async fn test_ctrl_c_without_messages_queues_nothing() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(4);
