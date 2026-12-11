@@ -4810,6 +4810,38 @@ async fn test_log_tab_copy_then_clear_flow() {
 
 #[tokio::test]
 #[serial]
+async fn test_ctrl_c_on_empty_log_tab_does_not_queue_clipboard() {
+    p2p_app::init_logging();
+    let mut s = test_app_state();
+    p2p_app::clear_tui_logs();
+
+    s.active_tab = 3; // Log (no dynamic tabs)
+    assert!(matches!(
+        s.dynamic_tabs.tab_index_to_content(s.active_tab),
+        TabContent::Log
+    ));
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let pending = state.lock().await.pending_clipboard.clone();
+    assert!(
+        pending.is_empty(),
+        "no logs means nothing to copy: {pending:?}"
+    );
+}
+
+#[tokio::test]
+#[serial]
 async fn test_c_clears_logs_on_log_tab_when_already_empty() {
     p2p_app::init_logging();
     let mut s = test_app_state();
