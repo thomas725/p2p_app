@@ -28,6 +28,19 @@ const MethodChannel _channel = MethodChannel(
   'com.example.p2p_app_flutter/notifications',
 );
 
+const MethodChannel _trayChannel = MethodChannel('p2p_app_flutter/tray');
+
+/// Best-effort tray attention indicator (Linux desktop). No-op on other
+/// platforms.
+Future<void> setTrayAttention(bool attention) async {
+  if (kIsWeb || !isLinux) return;
+  try {
+    await _trayChannel.invokeMethod<void>('setAttention', attention);
+  } catch (_) {
+    // Tray not available (non-desktop build or no tray).
+  }
+}
+
 /// Injectable sound delivery. Replaced in tests.
 typedef SoundDelivery = Future<void> Function();
 
@@ -101,7 +114,14 @@ void _releaseFocus(int token) {
 
 /// Track foreground state so background messages notify even for the last
 /// focused conversation (US-028).
-void setAppInForeground(bool value) => _inForeground = value;
+void setAppInForeground(bool value) {
+  _inForeground = value;
+  if (value) {
+    // Clear tray "needs attention" when the app returns to foreground.
+    // ignore: discarded_futures
+    setTrayAttention(false);
+  }
+}
 
 /// Deliver a Rust-built notification, applying the single suppression rule:
 /// skip when the app is foregrounded *and* that exact conversation is visible.
@@ -126,6 +146,8 @@ Future<void> deliverNotification(MessageNotification? notification) async {
       debugPrint('system notification failed: $e');
     }
   }
+  // Signal unread/attention on the desktop tray when a notification was shown.
+  await setTrayAttention(true);
 }
 
 // --- Default platform adapters ---

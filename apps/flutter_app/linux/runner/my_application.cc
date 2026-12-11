@@ -33,9 +33,49 @@ static void on_sni_quit(gpointer user_data) {
   quit_application(MY_APPLICATION(user_data));
 }
 
+static void tray_channel_method_cb(FlMethodChannel* channel,
+                                   FlMethodCall* method_call,
+                                   gpointer user_data) {
+  (void)channel;
+  MyApplication* self = MY_APPLICATION(user_data);
+  const gchar* method = fl_method_call_get_name(method_call);
+  if (g_strcmp0(method, "setAttention") == 0) {
+    FlValue* args = fl_method_call_get_args(method_call);
+    gboolean attention = FALSE;
+    if (args != nullptr && fl_value_get_type(args) == FL_VALUE_TYPE_BOOL) {
+      attention = fl_value_get_bool(args);
+    }
+    p2p_tray_sni_set_attention(&self->sni, attention);
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    if (self->tray.tray_icon != nullptr) {
+      gtk_status_icon_set_tooltip_text(self->tray.tray_icon,
+                                       attention ? "P2P-Chat (new messages)"
+                                                 : "P2P-Chat");
+    }
+G_GNUC_END_IGNORE_DEPRECATIONS
+    g_autoptr(FlMethodResponse) response =
+        FL_METHOD_RESPONSE(fl_method_success_response_new(nullptr));
+    fl_method_call_respond(method_call, response, nullptr);
+    return;
+  }
+  g_autoptr(FlMethodResponse) response =
+      FL_METHOD_RESPONSE(fl_method_not_implemented_response_new());
+  fl_method_call_respond(method_call, response, nullptr);
+}
+
 // Called when first Flutter frame received.
 static void first_frame_cb(MyApplication* self, FlView* view) {
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
+}
+
+static void on_window_show(GtkWidget* /*widget*/, gpointer user_data) {
+  MyApplication* self = MY_APPLICATION(user_data);
+  p2p_tray_sni_set_attention(&self->sni, FALSE);
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+  if (self->tray.tray_icon != nullptr) {
+    gtk_status_icon_set_tooltip_text(self->tray.tray_icon, "P2P-Chat");
+  }
+G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
 static gboolean on_window_delete_event(GtkWidget* /*widget*/, GdkEvent* /*event*/,
@@ -185,6 +225,7 @@ static void my_application_activate(GApplication* application) {
   gtk_window_set_default_size(window, 1280, 720);
   g_signal_connect(window, "delete-event", G_CALLBACK(on_window_delete_event),
                    self);
+  g_signal_connect(window, "show", G_CALLBACK(on_window_show), self);
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(
@@ -206,6 +247,13 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
+
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  FlMethodChannel* tray_channel = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)),
+      "p2p_app_flutter/tray", FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(tray_channel, tray_channel_method_cb,
+                                            g_object_ref(self), g_object_unref);
 
   setup_tray_icon(self);
   p2p_tray_sni_start(&self->sni, on_sni_activate, on_sni_quit, self);
