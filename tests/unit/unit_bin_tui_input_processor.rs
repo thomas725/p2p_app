@@ -1407,6 +1407,29 @@ async fn test_ctrl_w_does_not_close_log_tab() {
 }
 
 #[tokio::test]
+async fn test_ctrl_w_does_not_close_contacts_tab() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let contacts_tab = {
+        let mut s = state.lock().await;
+        let idx = (0..s.dynamic_tabs.total_tab_count())
+            .find(|&i| matches!(s.dynamic_tabs.tab_index_to_content(i), TabContent::Contacts))
+            .expect("contacts tab");
+        s.active_tab = idx;
+        idx
+    };
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _render_rx) = mpsc::channel(1);
+    let before = state.lock().await.dynamic_tabs.total_tab_count();
+
+    let key = KeyEvent::new(KeyCode::Char('w'), KeyModifiers::CONTROL);
+    let _ = process_key_event(key, &state, &swarm_cmd_tx, &render_tx).await;
+
+    let s = state.lock().await;
+    assert_eq!(s.dynamic_tabs.total_tab_count(), before);
+    assert_eq!(s.active_tab, contacts_tab);
+}
+
+#[tokio::test]
 async fn test_i_key_in_peers_tab_opens_peer_info() {
     let state = Arc::new(Mutex::new(app_state_with_peers(3)));
     state.lock().await.active_tab = 1; // Contacts tab
