@@ -92,6 +92,7 @@
             ninja
             jdk
             gradle
+            gh
           ];
 
           RUST_BACKTRACE = "1";
