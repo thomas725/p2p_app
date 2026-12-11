@@ -3904,6 +3904,76 @@ fn test_delete_confirmation_tombstones_db_and_removes_broadcast_line() {
 }
 
 #[test]
+fn test_delete_confirmation_accepts_enter_key_for_group() {
+    with_local_delete_db(|| {
+        let rt = tokio::runtime::Runtime::new().expect("runtime");
+        rt.block_on(async {
+            let saved = p2p_app::groups::save_outgoing_group_message(
+                "g-enter",
+                "group enter delete",
+                p2p_app::groups::GroupMessageMeta {
+                    sender_nickname: Some("TestUser".to_string()),
+                    msg_id: Some("group-enter-wire".to_string()),
+                    sent_at: Some(p2p_app::current_timestamp()),
+                    attachment: None,
+                    reply_to: None,
+                },
+            )
+            .expect("save group message");
+
+            let mut s = test_app_state();
+            let tab = s
+                .dynamic_tabs
+                .add_group_tab("g-enter".to_string(), "Group".to_string());
+            s.active_tab = tab;
+            s.group_messages.insert(
+                "g-enter".to_string(),
+                std::collections::VecDeque::from(["group enter delete".to_string()]),
+            );
+            s.group_message_ids.insert(
+                "g-enter".to_string(),
+                std::collections::VecDeque::from([Some("group-enter-wire".to_string())]),
+            );
+            s.group_message_db_ids.insert(
+                "g-enter".to_string(),
+                std::collections::VecDeque::from([Some(saved.id)]),
+            );
+            s.group_message_peer_ids.insert(
+                "g-enter".to_string(),
+                std::collections::VecDeque::from([None]),
+            );
+            s.begin_delete_message(
+                saved.id,
+                true,
+                "group enter delete".into(),
+                TabContent::GroupChat("g-enter".into()),
+            );
+            let state = Arc::new(Mutex::new(s));
+            let (swarm_cmd_tx, _) = mpsc::channel(4);
+            let (render_tx, _) = mpsc::channel(4);
+
+            let _ = process_key_event(
+                KeyEvent::new(KeyCode::Enter, KeyModifiers::empty()),
+                &state,
+                &swarm_cmd_tx,
+                &render_tx,
+            )
+            .await;
+
+            assert!(
+                p2p_app::groups::load_group_messages("g-enter", 10)
+                    .expect("reload")
+                    .is_empty(),
+                "Enter should confirm group local delete"
+            );
+            let s = state.lock().await;
+            assert!(s.delete_message_prompt.is_none());
+            assert_eq!(s.group_messages["g-enter"].len(), 0);
+        });
+    });
+}
+
+#[test]
 fn test_delete_confirmation_accepts_enter_key() {
     with_local_delete_db(|| {
         let rt = tokio::runtime::Runtime::new().expect("runtime");
