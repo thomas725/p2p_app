@@ -161,8 +161,19 @@ async fn handle_kad_query(
     swarm: &mut Swarm<AppBehaviour>,
 ) {
     match result {
-        libp2p::kad::QueryResult::Bootstrap(Ok(_)) => crate::net_diag::record_dht_bootstrap(true),
-        libp2p::kad::QueryResult::Bootstrap(Err(_)) => crate::net_diag::record_dht_bootstrap(false),
+        libp2p::kad::QueryResult::Bootstrap(Ok(ok)) => {
+            crate::net_diag::record_dht_bootstrap(true);
+            p2plog_debug(format!(
+                "DHT bootstrap completed (peer={}, remaining={})",
+                ok.peer, ok.num_remaining
+            ));
+        }
+        libp2p::kad::QueryResult::Bootstrap(Err(e)) => {
+            crate::net_diag::record_dht_bootstrap(false);
+            p2plog_debug(format!(
+                "DHT bootstrap query failed (bootstrap peers may be unreachable): {e}"
+            ));
+        }
         libp2p::kad::QueryResult::PutRecord(Ok(_)) => {
             crate::net_diag::record_dht_announce_result(true, "Announced to the DHT");
         }
@@ -757,6 +768,16 @@ async fn handle_connection_event(
         Libp2pSwarmEvent::ListenerError { listener_id, error } => {
             relays.on_listener_closed(listener_id, &error.to_string());
         }
+        Libp2pSwarmEvent::OutgoingConnectionError { peer_id, error, .. } => {
+            handle_outgoing_connection_error(peer_id, &error);
+        }
+        Libp2pSwarmEvent::IncomingConnectionError {
+            send_back_addr,
+            error,
+            ..
+        } => {
+            handle_incoming_connection_error(&send_back_addr, &error);
+        }
         _ => {}
     }
 }
@@ -783,7 +804,14 @@ async fn handle_connection_established(
         .await;
     #[cfg(feature = "kad")]
     if !crate::settings::lan_only() {
-        let _ = swarm.behaviour_mut().kad.bootstrap();
+        match swarm.behaviour_mut().kad.bootstrap() {
+            Ok(_) => {}
+            Err(e) => {
+                p2plog_debug(format!(
+                    "DHT bootstrap could not start (no known peers/addresses yet): {e}"
+                ));
+            }
+        }
         refresh_dht_routing(swarm);
     }
     relays.request_reservation(peer_id, swarm);
@@ -1317,6 +1345,47 @@ fn disconnect_peer(peer_id: &str, swarm: &mut Swarm<AppBehaviour>) {
     }
 }
 
+fn classify_dial_error_text(msg: &str) -> &'static str {
+    let lower = msg.to_lowercase();
+    if lower.contains("denied") || lower.contains("not permitted") || lower.contains("permission") {
+        "denied"
+    } else if lower.contains("timed out")
+        || lower.contains("timeout")
+        || lower.contains("deadline has elapsed")
+    {
+        "timeout"
+    } else if lower.contains("connection refused") {
+        "connection refused"
+    } else if lower.contains("no addresses") || lower.contains("no route") {
+        "unreachable"
+    } else {
+        "other"
+    }
+}
+
+fn handle_outgoing_connection_error(
+    peer_id: Option<libp2p::PeerId>,
+    error: &impl std::fmt::Display,
+) {
+    let msg = error.to_string();
+    let kind = classify_dial_error_text(&msg);
+    let peer = peer_id.map_or_else(|| "unknown peer".to_string(), |p| p.to_string());
+    p2plog_debug(format!(
+        "Outgoing connection failed ({kind}) to {peer}: {msg}"
+    ));
+}
+
+fn handle_incoming_connection_error(
+    send_back_addr: &libp2p::Multiaddr,
+    error: &impl std::fmt::Display,
+) {
+    let msg = error.to_string();
+    let kind = classify_dial_error_text(&msg);
+    p2plog_debug(format!(
+        "Incoming connection failed ({kind}) from {send_back_addr}: {msg}"
+    ));
+}
+
 /// Dial a peer by multiaddr (manual peer address entry, US-053).
 fn dial_peer(address: &str, swarm: &mut Swarm<AppBehaviour>) {
     match address.trim().parse::<libp2p::Multiaddr>() {
@@ -1525,8 +1594,21 @@ pub fn spawn_swarm_handler(
         // records.
         #[cfg(feature = "kad")]
         {
-            for addr in bootstrap_addrs() {
-                let _ = swarm.dial(addr);
+            let addrs = bootstrap_addrs();
+            if crate::settings::lan_only() {
+                p2plog_debug("DHT bootstrap disabled: LAN-only mode is enabled".to_string());
+            } else if addrs.is_empty() {
+                p2plog_debug(
+                    "DHT bootstrap disabled: no bootstrap peers configured (enable Public DHT/global peer discovery or add bootstrap peers)".to_string(),
+                );
+            } else {
+                p2plog_debug(format!("Dialing {} DHT bootstrap peer(s)", addrs.len()));
+                for addr in addrs {
+                    p2plog_debug(format!("Dialing bootstrap peer: {addr}"));
+                    if let Err(e) = swarm.dial(addr.clone()) {
+                        p2plog_debug(format!("Failed to dial bootstrap peer {addr}: {e}"));
+                    }
+                }
             }
         }
         // Circuit-relay reservations (US-050 follow-up 2): listen on the
