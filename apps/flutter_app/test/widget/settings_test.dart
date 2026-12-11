@@ -9,7 +9,6 @@ import 'package:p2p_app_flutter/src/rust/connected.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
-import 'package:p2p_app_flutter/src/rust/notifications.dart' as rust_notifications;
 import 'package:p2p_app_flutter/src/screens/settings.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart';
 
