@@ -35,6 +35,7 @@ fn network_size_label_uses_live_connected_count_boundaries() {
     assert_eq!(network_size_label(4), "Medium");
     assert_eq!(network_size_label(15), "Medium");
     assert_eq!(network_size_label(16), "Large");
+    assert_eq!(network_size_label(-1), "Large");
     assert_eq!(network_size_label(i64::MAX), "Large");
     // FRB/web callers can pass a negative count; the historical boundary rule
     // treats it as "Large" rather than panicking.

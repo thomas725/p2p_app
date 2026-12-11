@@ -415,6 +415,11 @@ fn documented_params_methods_are_routed() {
         json!("Large")
     );
     assert_eq!(
+        methods::dispatch("networkSizeLabel", json!({"peerCount": -1}))
+            .expect("networkSizeLabel negative"),
+        json!("Large")
+    );
+    assert_eq!(
         methods::dispatch(
             "nameOrigin",
             json!({"localNickname": "Alice", "receivedNickname": "Remote"}),
