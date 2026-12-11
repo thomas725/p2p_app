@@ -114,6 +114,7 @@ class _LogTabState extends State<LogTab> {
   }
 
   void _copyAll() {
+    if (_logs.isEmpty) return;
     final text = _logs.join('\n');
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(

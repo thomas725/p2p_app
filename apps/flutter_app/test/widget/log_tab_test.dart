@@ -70,4 +70,19 @@ void main() {
     expect(cleared, isTrue);
     expect(find.text('No logs yet'), findsOneWidget);
   });
+
+  testWidgets('Log tab hides copy action when there are no logs', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi()..getLogsOverride = () => const <String>[];
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: LogTab()));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+
+    expect(find.text('No logs yet'), findsOneWidget);
+    expect(find.byTooltip('Copy All'), findsNothing);
+    expect(find.byTooltip('Clear'), findsOneWidget);
+  });
 }
