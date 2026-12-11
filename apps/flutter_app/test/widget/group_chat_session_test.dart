@@ -543,4 +543,37 @@ void main() {
     expect(clipboardText, isNotNull);
     expect(clipboardText, contains('hello group'));
   });
+
+  testWidgets('group session: cancelling delete keeps the message', (
+    tester,
+  ) async {
+    final history = <MobileGroupMessage>[
+      _message(
+        1,
+        'keep group',
+        sent: true,
+        msgId: 'grp-keep-1',
+        peerId: 'self',
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadGroupMessagesOverride = (_, _) =>
+        List<MobileGroupMessage>.from(history);
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete sent messages on this device'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
+    expect(find.text('keep group'), findsOneWidget);
+  });
 }
