@@ -4483,6 +4483,67 @@ fn test_delete_confirmation_accepts_enter_key_for_dm() {
 }
 
 #[test]
+fn test_delete_key_then_n_cancels_group_delete() {
+    with_local_delete_db(|| {
+        let rt = tokio::runtime::Runtime::new().expect("runtime");
+        rt.block_on(async {
+            let saved = p2p_app::groups::save_outgoing_group_message(
+                "g-n",
+                "group n delete",
+                p2p_app::groups::GroupMessageMeta {
+                    sender_nickname: Some("TestUser".to_string()),
+                    msg_id: Some("group-n-wire".to_string()),
+                    sent_at: Some(p2p_app::current_timestamp()),
+                    attachment: None,
+                    reply_to: None,
+                },
+            )
+            .expect("save group message");
+
+            let mut s = test_app_state();
+            let tab = s
+                .dynamic_tabs
+                .add_group_tab("g-n".to_string(), "Group".to_string());
+            s.active_tab = tab;
+            s.group_messages.insert(
+                "g-n".to_string(),
+                std::collections::VecDeque::from(["group n delete".to_string()]),
+            );
+            s.group_message_ids.insert(
+                "g-n".to_string(),
+                std::collections::VecDeque::from([Some("group-n-wire".to_string())]),
+            );
+            s.group_message_db_ids.insert(
+                "g-n".to_string(),
+                std::collections::VecDeque::from([Some(saved.id)]),
+            );
+            s.group_message_peer_ids
+                .insert("g-n".to_string(), std::collections::VecDeque::from([None]));
+            let state = Arc::new(Mutex::new(s));
+            let (swarm_cmd_tx, _) = mpsc::channel(4);
+            let (render_tx, _) = mpsc::channel(4);
+
+            let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+            assert!(state.lock().await.delete_message_prompt.is_some());
+
+            let _ = process_key_event(
+                KeyEvent::new(KeyCode::Char('n'), KeyModifiers::empty()),
+                &state,
+                &swarm_cmd_tx,
+                &render_tx,
+            )
+            .await;
+
+            let loaded = p2p_app::groups::load_group_messages("g-n", 10).expect("reload");
+            assert_eq!(loaded.len(), 1, "n should cancel group delete");
+            let s = state.lock().await;
+            assert!(s.delete_message_prompt.is_none());
+            assert_eq!(s.group_messages["g-n"].len(), 1);
+        });
+    });
+}
+
+#[test]
 fn test_delete_key_then_esc_cancels_group_delete() {
     with_local_delete_db(|| {
         let rt = tokio::runtime::Runtime::new().expect("runtime");
