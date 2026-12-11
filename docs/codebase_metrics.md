@@ -155,7 +155,7 @@
 | tests  | behavior.rs                        |   252 |  7228 |     5 | behavior module tests                 |
 | tests  | db.rs                              |   263 |  8079 |     4 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
-| tests  | fmt.rs                             |   360 | 10092 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   367 | 10345 |     2 | fmt module tests                      |
 | tests  | location_integration.rs            |   379 | 13038 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   572 | 18456 |     5 | messages module tests                 |
@@ -227,7 +227,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1635 | 56504 |     9 | Test file                             |
 
-**Total:** 77 test files, 46,584 lines, 1,593,199 characters
+**Total:** 77 test files, 46,591 lines, 1,593,452 characters
 
 ## Dart Source Files
 
@@ -329,7 +329,7 @@
 | util    | notifications_platform_linux_test.dart |   118 |  3955 |     5 | Dart test file                        |
 | util    | reply_test.dart                        |   252 |  6723 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart              |    91 |  2630 |     7 | Attachment chip widget tests          |
-| widget  | broadcast_chat_test.dart               |   261 |  8181 |    12 | Dart test file                        |
+| widget  | broadcast_chat_test.dart               |   330 | 10509 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                  |   738 | 22511 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart                 |   938 | 30854 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart               |    71 |  1965 |     3 | Device-binding prompt tests           |
@@ -362,7 +362,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 52 test files, 18,651 lines, 582,225 characters
+**Total:** 52 test files, 18,720 lines, 584,553 characters
 
 ## Kotlin Source Files
 

@@ -358,3 +358,10 @@ fn test_parse_last_seen_ms_space_and_t() {
     assert_eq!(parse_last_seen_ms("not-a-date"), 0);
     assert_eq!(parse_last_seen_ms(""), 0);
 }
+
+#[test]
+fn test_short_id_tail_preserves_unicode_chars() {
+    assert_eq!(p2p_app::fmt::short_id_tail("café1234", 4), "1234");
+    assert_eq!(p2p_app::fmt::short_id_tail("🙂🙃🙂🙂", 2), "🙂🙂");
+    assert_eq!(p2p_app::fmt::short_id_tail("abc", 8), "abc");
+}
