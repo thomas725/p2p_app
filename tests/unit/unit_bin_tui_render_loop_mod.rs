@@ -427,6 +427,7 @@ fn test_delete_prompt_renders_and_ranks_below_group_leave() {
     assert!(text.contains("delete me"));
     assert!(text.contains("other peers keep their copy"));
     assert!(text.contains("Confirm with y/Enter"));
+    assert!(text.contains("n/Esc"));
     assert!(!text.contains("Incoming call from"));
     assert!(!text.contains("ad-hoc"));
     let rs = app_state_to_render_state(&state);
