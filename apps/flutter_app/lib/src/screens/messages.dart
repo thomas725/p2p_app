@@ -345,19 +345,23 @@ Future<int> _copyMessages(
       if (i < sorted.length - 1) buf.writeln();
     }
     Clipboard.setData(ClipboardData(text: buf.toString()));
-    messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          '${sorted.length} message${sorted.length > 1 ? 's' : ''} copied',
+    if (messenger.mounted) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            '${sorted.length} message${sorted.length > 1 ? 's' : ''} copied',
+          ),
+          duration: const Duration(seconds: 2),
         ),
-        duration: const Duration(seconds: 2),
-      ),
-    );
+      );
+    }
     return sorted.length;
   } catch (_) {
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Failed to copy messages')),
-    );
+    if (messenger.mounted) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Failed to copy messages')),
+      );
+    }
     return 0;
   }
 }
