@@ -336,6 +336,11 @@ fn documented_params_methods_are_routed() {
         json!("a b")
     );
     assert_eq!(
+        methods::dispatch("previewLine", json!({"value": "  café   world  "}))
+            .expect("previewLine unicode"),
+        json!("café world")
+    );
+    assert_eq!(
         methods::dispatch("parseLocationInterval", json!({"text": "  42  "}))
             .expect("parseLocationInterval"),
         json!(42)
