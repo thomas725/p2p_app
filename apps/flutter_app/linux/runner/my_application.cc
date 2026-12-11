@@ -7,11 +7,13 @@
 
 #include "flutter/generated_plugin_registrant.h"
 #include "tray_controller.h"
+#include "tray_sni.h"
 
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
   P2pTrayController tray;
+  P2pTraySni sni;
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
@@ -23,6 +25,33 @@ static void quit_application(MyApplication* self) {
   g_application_quit(G_APPLICATION(self));
 }
 
+static void on_sni_activate(gpointer user_data) {
+  toggle_main_window(MY_APPLICATION(user_data));
+}
+
+static void on_sni_context_menu(gpointer user_data) {
+  // No DBusMenu implementation; show the GTK popup as a best-effort fallback.
+  // Position is arbitrary because SNI ContextMenu provides no GTK coordinates.
+  MyApplication* self = MY_APPLICATION(user_data);
+  GtkWidget* menu = gtk_menu_new();
+  const gboolean visible = p2p_tray_window_is_visible(&self->tray);
+  GtkWidget* toggle_item =
+      gtk_menu_item_new_with_label(visible ? "Hide window" : "Show window");
+  g_signal_connect_swapped(toggle_item, "activate", G_CALLBACK(toggle_main_window),
+                           self);
+  gtk_menu_shell_append(GTK_MENU_SHELL(menu), toggle_item);
+  GtkWidget* sep = gtk_separator_menu_item_new();
+  gtk_menu_shell_append(GTK_MENU_SHELL(menu), sep);
+  GtkWidget* quit_item = gtk_menu_item_new_with_label("Quit");
+  g_signal_connect_swapped(quit_item, "activate", G_CALLBACK(quit_application),
+                           self);
+  gtk_menu_shell_append(GTK_MENU_SHELL(menu), quit_item);
+  gtk_widget_show_all(menu);
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+  gtk_menu_popup_at_pointer(GTK_MENU(menu), nullptr);
+G_GNUC_END_IGNORE_DEPRECATIONS
+}
+
 // Called when first Flutter frame received.
 static void first_frame_cb(MyApplication* self, FlView* view) {
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
@@ -31,7 +60,8 @@ static void first_frame_cb(MyApplication* self, FlView* view) {
 static gboolean on_window_delete_event(GtkWidget* /*widget*/, GdkEvent* /*event*/,
                                        gpointer user_data) {
   MyApplication* self = MY_APPLICATION(user_data);
-  if (p2p_tray_should_hide_on_close(&self->tray)) {
+  if (p2p_tray_should_hide_on_close(&self->tray) ||
+      (!self->tray.quitting && self->sni.registered)) {
     p2p_tray_hide_window(&self->tray);
     return TRUE;
   }
@@ -191,6 +221,7 @@ static void my_application_activate(GApplication* application) {
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 
   setup_tray_icon(self);
+  p2p_tray_sni_start(&self->sni, on_sni_activate, on_sni_context_menu, self);
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
@@ -237,6 +268,7 @@ static void my_application_shutdown(GApplication* application) {
 // Implements GObject::dispose.
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
+  p2p_tray_sni_stop(&self->sni);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
   g_clear_object(&self->tray.tray_icon);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
@@ -253,6 +285,7 @@ static void my_application_class_init(MyApplicationClass* klass) {
 
 static void my_application_init(MyApplication* self) {
   p2p_tray_init(&self->tray);
+  p2p_tray_sni_init(&self->sni);
 }
 
 MyApplication* my_application_new() {
