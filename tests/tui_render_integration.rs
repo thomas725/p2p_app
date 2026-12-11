@@ -546,6 +546,7 @@ mod render_tests {
             .iter()
             .map(ratatui::buffer::Cell::symbol)
             .collect();
+        assert!(text.contains("Logs"), "buffer: {text}");
         assert!(text.contains("No logs yet"), "buffer: {text}");
     }
 
