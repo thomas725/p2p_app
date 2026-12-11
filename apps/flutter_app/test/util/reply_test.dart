@@ -249,4 +249,55 @@ void main() {
       );
     });
   });
+
+  group('formatClipboardMessage', () {
+    test('formats plain message block', () {
+      final api = FakeNodeApi();
+      expect(
+        api.formatClipboardMessageSync(
+          senderNickname: 'Alice',
+          peerId: 'peer-1',
+          isOwn: false,
+          content: 'hello',
+          edited: false,
+          timestamp: '12:34',
+          reply: null,
+        ),
+        'Alice\nhello\n12:34',
+      );
+    });
+
+    test('formats edited reply message block', () {
+      final api = FakeNodeApi();
+      const reply = ReplyRef(msgId: 'm1', sender: 'Bob', preview: 'hi');
+      expect(
+        api.formatClipboardMessageSync(
+          senderNickname: null,
+          peerId: 'peer-1',
+          isOwn: true,
+          content: 'updated',
+          edited: true,
+          timestamp: '12:35',
+          reply: reply,
+        ),
+        'Me\n↳ Bob: hi\nupdated (edited)\n12:35',
+      );
+    });
+
+    test('formats unknown sender', () {
+      final api = FakeNodeApi();
+      expect(
+        api.formatClipboardMessageSync(
+          senderNickname: null,
+          peerId: null,
+          isOwn: false,
+          content: 'hi',
+          edited: false,
+          timestamp: '09:00',
+          reply: null,
+        ),
+        'Unknown\nhi\n09:00',
+      );
+    });
+  });
 }

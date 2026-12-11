@@ -327,7 +327,7 @@
 | util    | name_origin_test.dart                  |    65 |  2027 |     4 | Dart test file                        |
 | util    | notifications_delivery_linux_test.dart |   120 |  3787 |     7 | Dart test file                        |
 | util    | notifications_platform_linux_test.dart |   118 |  3955 |     5 | Dart test file                        |
-| util    | reply_test.dart                        |   252 |  6723 |     7 | Dart test file                        |
+| util    | reply_test.dart                        |   303 |  8004 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart              |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | broadcast_chat_test.dart               |   261 |  8181 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                  |   738 | 22511 |    12 | Call screen widget tests              |
@@ -362,7 +362,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 52 test files, 18,840 lines, 588,002 characters
+**Total:** 52 test files, 18,891 lines, 589,283 characters
 
 ## Kotlin Source Files
 
