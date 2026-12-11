@@ -411,6 +411,21 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
 }
 
 #[test]
+fn test_share_symlink_override_prompt_renders_cancel_hint() {
+    let mut state = app_state();
+    state.share_symlink_override_prompt = Some(crate::tui::state::ShareSymlinkOverridePrompt {
+        share_id: "share-1".to_string(),
+        source: "/tmp/link.txt".to_string(),
+    });
+
+    let text = render_popup_text(&state).expect("symlink prompt text");
+    assert!(text.contains("Allow symlinks for this file?"));
+    assert!(text.contains("/tmp/link.txt"));
+    assert!(text.contains("Confirm with y/Enter"));
+    assert!(text.contains("n/Esc"));
+}
+
+#[test]
 fn test_delete_prompt_renders_and_ranks_below_group_leave() {
     let mut state = app_state();
     state.popup = Some("ad-hoc".to_string());
