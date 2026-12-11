@@ -727,8 +727,8 @@ class _DmChatScreenState extends State<DmChatScreen>
             onBubbleDoubleTap: onBubbleDoubleTap,
             onBubbleTap: onBubbleTap,
             onCancelSelection: cancelSelection,
-            onCopySelected: () {
-              copySelection(_messages);
+            onCopySelected: () async {
+              await copySelection(_messages);
               cancelSelection();
             },
             onDeleteSelected: () => deleteSelection(_messages, isGroup: false),
