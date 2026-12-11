@@ -69,6 +69,9 @@ void main() {
 
     expect(cleared, isTrue);
     expect(find.text('No logs yet'), findsOneWidget);
+    final clearFinder = find.widgetWithIcon(IconButton, Icons.clear);
+    expect(clearFinder, findsOneWidget);
+    expect(tester.widget<IconButton>(clearFinder).onPressed, isNull);
   });
 
   testWidgets('Log tab hides copy action when there are no logs', (
