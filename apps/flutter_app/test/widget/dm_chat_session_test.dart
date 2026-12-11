@@ -766,4 +766,34 @@ void main() {
     expect(find.text('fixed'), findsOneWidget);
     expect(find.text('original'), findsNothing);
   });
+
+  testWidgets('dm session: empty local edit is rejected with a notice', (
+    tester,
+  ) async {
+    final history = <ChatMessage>[
+      _message(1, 'original', sent: true, msgId: 'dm-edit-2', peerId: 'peer-1'),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => List<ChatMessage>.from(history);
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('edit-action')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('edit-message-field')), '');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('edit-message-field')), findsNothing);
+    expect(find.text('Message body cannot be empty'), findsOneWidget);
+    expect(fake.calls.where((c) => c.method == 'editMessage'), isEmpty);
+    expect(find.text('original'), findsOneWidget);
+  });
 }

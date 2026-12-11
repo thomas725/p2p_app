@@ -648,4 +648,34 @@ void main() {
     expect(find.text('fixed'), findsOneWidget);
     expect(find.text('original'), findsNothing);
   });
+
+  testWidgets('group session: empty local edit is rejected with a notice', (
+    tester,
+  ) async {
+    final history = <MobileGroupMessage>[
+      _message(1, 'original', sent: true, msgId: 'grp-edit-2', peerId: 'self'),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadGroupMessagesOverride = (_, _) =>
+        List<MobileGroupMessage>.from(history);
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('edit-action')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('edit-message-field')), '');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('edit-message-field')), findsNothing);
+    expect(find.text('Message body cannot be empty'), findsOneWidget);
+    expect(fake.calls.where((c) => c.method == 'editMessage'), isEmpty);
+    expect(find.text('original'), findsOneWidget);
+  });
 }
