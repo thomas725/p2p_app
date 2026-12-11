@@ -3782,6 +3782,30 @@ async fn test_delete_key_is_noop_outside_chat_tabs() {
 }
 
 #[tokio::test]
+async fn test_delete_prompt_unrelated_key_cancels_without_deleting() {
+    let mut s = sent_broadcast_state(5);
+    s.begin_delete_message(5, false, "delete me".into(), TabContent::Chat);
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Char('x'), KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(s.delete_message_prompt.is_none());
+    assert_eq!(
+        s.message_db_ids,
+        std::collections::VecDeque::from([Some(5)])
+    );
+}
+
+#[tokio::test]
 async fn test_delete_prompt_esc_cancels_without_leaving_tab() {
     let mut s = sent_broadcast_state(5);
     let dm_tab = s.dynamic_tabs.add_dm_tab("peer-dm".to_string());
