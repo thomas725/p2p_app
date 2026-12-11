@@ -1690,6 +1690,15 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  String? formatLogsForCopySync({required List<String> logs}) => null;
+
+  @override
+  Future<String?> formatLogsForCopy({required List<String> logs}) async {
+    final raw = await _call('formatLogsForCopy', {'logs': logs});
+    return raw as String?;
+  }
+
+  @override
   String? formatClipboardMessageSync({
     String? senderNickname,
     String? peerId,

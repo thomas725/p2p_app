@@ -804,6 +804,14 @@ class FrbNodeApi implements NodeApi {
   String? editedMarkerSync() => mobile.editedMarker();
 
   @override
+  Future<String?> formatLogsForCopy({required List<String> logs}) async =>
+      formatLogsForCopySync(logs: logs);
+
+  @override
+  String? formatLogsForCopySync({required List<String> logs}) =>
+      mobile.formatLogsForCopy(logs: logs);
+
+  @override
   Future<String> formatClipboardMessage({
     String? senderNickname,
     String? peerId,

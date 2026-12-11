@@ -77,6 +77,11 @@ String editedMarker() => RustLib.instance.api.crateMobileApiEditedMarker();
 String formatClipboardMessage({required FormatClipboardMessageParams params}) =>
     RustLib.instance.api.crateMobileApiFormatClipboardMessage(params: params);
 
+/// Join log lines for clipboard/export using the same rule as the TUI
+/// "Copy All" action. Returns `None` for an empty buffer.
+String? formatLogsForCopy({required List<String> logs}) =>
+    RustLib.instance.api.crateMobileApiFormatLogsForCopy(logs: logs);
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment

@@ -20,18 +20,19 @@ use super::params::{
     AddUploadedFileToShareParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
     DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DialParams,
     EditMessageParams, EmojiParams, FilterContactsParams, FormatClipboardMessageParams,
-    FormatTimeParams, FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams,
-    GroupLimitParams, IdParams, IsAtBottomParams, LanOnlyParams, LimitParams,
-    MergeDiscoveredShareRowsParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
-    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
-    PeerLimitParams, PeerNickParams, PreviewLineParams, PublicDhtAddressesParams,
-    PublicDhtEnabledParams, PublishShareSnapshotParams, QuotedHeaderParams, ReactionParams,
-    ReplyDraftParams, RequestShareManifestParams, SaveIncomingParams, SaveShareManifestParams,
-    SendCallMediaParams, SendDmParams, SendGroupParams, SendParams, ShareGrantParams,
-    ShareIdParams, ShareVisibilityParams, ShortIdTailParams, SnapshotShareParams,
-    SortContactsParams, SortDevicesParams, SortPeerIdsParams, StartCallMediaParams,
-    StartNodeParams, ThemeParams, TypingParams, UserIdParams, WebCreateShareParams,
-    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
+    FormatLogsForCopyParams, FormatTimeParams, FriendRequestDecisionParams,
+    GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
+    LanOnlyParams, LimitParams, MergeDiscoveredShareRowsParams, MessageSenderLabelParams,
+    MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
+    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PreviewLineParams,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
+    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
+    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
+    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
+    ShortIdTailParams, SnapshotShareParams, SortContactsParams, SortDevicesParams,
+    SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams,
+    UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
+    WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -45,6 +46,7 @@ fn is_ui_helper(method: &str) -> bool {
             | "nameOrigin"
             | "quotedHeader"
             | "formatClipboardMessage"
+            | "formatLogsForCopy"
             | "editedMarker"
             | "replyDraft"
             | "setTheme"
@@ -724,6 +726,10 @@ fn ui_helpers(method: &str, params: Value) -> Result<Value, String> {
                     attachment_size: p.attachment_size,
                 },
             ))
+        }
+        "formatLogsForCopy" => {
+            let p: FormatLogsForCopyParams = parse(params)?;
+            ok(mobile_api::format_logs_for_copy(p.logs))
         }
         "editedMarker" => ok(mobile_api::edited_marker()),
         "replyDraft" => {

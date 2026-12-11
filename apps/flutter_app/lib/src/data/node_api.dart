@@ -632,6 +632,10 @@ abstract class NodeApi {
   Future<String> editedMarker();
   String? editedMarkerSync();
 
+  /// Join log lines for clipboard/export. Returns null for an empty buffer.
+  Future<String?> formatLogsForCopy({required List<String> logs});
+  String? formatLogsForCopySync({required List<String> logs});
+
   /// Format one copied message block for the clipboard.
   Future<String> formatClipboardMessage({
     String? senderNickname,

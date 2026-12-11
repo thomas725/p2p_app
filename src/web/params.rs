@@ -508,6 +508,14 @@ pub struct FormatClipboardMessageParams {
     pub attachment_size: Option<u64>,
 }
 
+/// Join log lines for clipboard/export.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct FormatLogsForCopyParams {
+    #[serde(default)]
+    pub logs: Vec<String>,
+}
+
 /// Sort request for the contacts table.
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

@@ -144,6 +144,14 @@ pub fn format_clipboard_message(params: FormatClipboardMessageParams) -> String 
     out
 }
 
+/// Join log lines for clipboard/export using the same rule as the TUI
+/// "Copy All" action. Returns `None` for an empty buffer.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn format_logs_for_copy(logs: Vec<String>) -> Option<String> {
+    crate::clipboard::copy_all_logs(&logs)
+}
+
 /// Freeze a Flutter chat row into the immutable reply snapshot sent on the wire.
 ///
 /// Dart used to assemble this itself, duplicating the sender-label, attachment

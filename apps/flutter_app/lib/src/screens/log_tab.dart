@@ -114,10 +114,11 @@ class _LogTabState extends State<LogTab> {
     );
   }
 
-  void _copyAll() {
-    if (_logs.isEmpty) return;
-    final text = _logs.join('\n');
-    Clipboard.setData(ClipboardData(text: text));
+  Future<void> _copyAll() async {
+    final text = await nodeApi.formatLogsForCopy(logs: _logs);
+    if (text == null || !mounted) return;
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(const SnackBar(content: Text('Logs copied to clipboard')));

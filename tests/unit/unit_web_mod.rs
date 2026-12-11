@@ -320,6 +320,7 @@ fn documented_params_methods_are_routed() {
         "nameOrigin",
         "quotedHeader",
         "formatClipboardMessage",
+        "formatLogsForCopy",
         "replyDraft",
     ] {
         let err =
@@ -447,6 +448,19 @@ fn documented_params_methods_are_routed() {
         )
         .expect("formatClipboardMessage"),
         json!("Alice\nhello\n12:34")
+    );
+
+    let err = methods::dispatch("formatLogsForCopy", serde_json::Value::Null).unwrap_err();
+    assert!(err.contains("invalid params:"), "{err}");
+    assert_eq!(
+        methods::dispatch("formatLogsForCopy", json!({"logs": ["a", "b"]}))
+            .expect("formatLogsForCopy"),
+        json!("a\nb")
+    );
+    assert_eq!(
+        methods::dispatch("formatLogsForCopy", json!({"logs": []}))
+            .expect("formatLogsForCopy empty"),
+        serde_json::Value::Null
     );
     assert_eq!(
         methods::dispatch(

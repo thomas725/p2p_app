@@ -628,6 +628,15 @@ fn edited_marker_matches_canonical_label() {
 }
 
 #[test]
+fn format_logs_for_copy_joins_lines_and_skips_empty_buffer() {
+    assert_eq!(format_logs_for_copy(Vec::new()), None);
+    assert_eq!(
+        format_logs_for_copy(vec!["a".to_string(), "b".to_string()]).as_deref(),
+        Some("a\nb")
+    );
+}
+
+#[test]
 fn format_clipboard_message_uses_sender_quote_edited_and_timestamp() {
     let plain = format_clipboard_message(FormatClipboardMessageParams {
         sender_nickname: Some("Alice".to_string()),
