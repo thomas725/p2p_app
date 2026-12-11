@@ -5,6 +5,7 @@
 // FakeNodeApi, so no FFI or network is involved.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
@@ -591,5 +592,44 @@ void main() {
     );
     await tester.pump();
     expect(find.byKey(const Key('peer-typing')), findsNothing);
+  });
+
+  testWidgets('dm session: select and copy message to clipboard', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => [
+      _message(1, 'hello from peer', msgId: 'dm-1', peerId: 'peer-1'),
+    ];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.formatTimeHhmmOverride = (_) => '12:00';
+    nodeApi = fake;
+
+    String? clipboardText;
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        final args = call.arguments as Map;
+        clipboardText = args['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(clipboardText, isNotNull);
+    expect(clipboardText, contains('hello from peer'));
   });
 }
