@@ -371,6 +371,14 @@ fn documented_params_methods_are_routed() {
     );
     assert_eq!(
         methods::dispatch(
+            "quotedHeader",
+            json!({"reply": {"msgId":"m1","sender":"Alice","preview":"hello there"}})
+        )
+        .expect("quotedHeader"),
+        json!("↳ Alice: hello there")
+    );
+    assert_eq!(
+        methods::dispatch(
             "nameOrigin",
             json!({"localNickname": "Alice", "receivedNickname": "Remote"}),
         )
