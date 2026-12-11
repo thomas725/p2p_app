@@ -1266,6 +1266,34 @@ async fn test_process_swarm_event_peer_disconnected_decrements() {
 }
 
 #[tokio::test]
+async fn test_process_swarm_event_typing_start_and_stop() {
+    let state = Arc::new(Mutex::new(test_app_state()));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+
+    process_swarm_event(
+        SwarmEvent::Typing {
+            peer_id: "peer-t".to_string(),
+            is_typing: true,
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+    assert!(state.lock().await.typing_peers.contains_key("peer-t"));
+
+    process_swarm_event(
+        SwarmEvent::Typing {
+            peer_id: "peer-t".to_string(),
+            is_typing: false,
+        },
+        &state,
+        &swarm_cmd_tx,
+    )
+    .await;
+    assert!(!state.lock().await.typing_peers.contains_key("peer-t"));
+}
+
+#[tokio::test]
 async fn test_process_swarm_event_peer_disconnected_clears_typing_indicator() {
     let state = Arc::new(Mutex::new(test_app_state()));
     let (swarm_cmd_tx, _) = mpsc::channel(1);
