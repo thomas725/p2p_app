@@ -374,3 +374,9 @@ fn test_short_peer_id_uses_last_eight_chars() {
     );
     assert_eq!(p2p_app::fmt::short_peer_id("abc"), "abc");
 }
+
+#[test]
+fn test_peer_id_suffix_uses_last_three_chars() {
+    assert_eq!(p2p_app::fmt::peer_id_suffix("12D3KooWHashABCD1234"), "234");
+    assert_eq!(p2p_app::fmt::peer_id_suffix("ab"), "ab");
+}
