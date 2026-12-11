@@ -870,7 +870,7 @@ mod render_tests {
             "b block / unblock",
             "s sound",
             "o desktop alert",
-            "c create | b bind/clear folder | A add file | s snapshot | u publish | p private/public | w anon writes",
+            "c create | b bind/clear folder | A add file | R rename | s snapshot | u publish | p private/public | w anon writes",
             "/file <path>",
             "Ctrl+Q",
             "KEYBOARD_SHORTCUTS.md",
