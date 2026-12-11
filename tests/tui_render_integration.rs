@@ -531,6 +531,25 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_log_content_empty_shows_placeholder() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::with_sample_data();
+        state.log_messages.clear();
+
+        terminal
+            .draw(|f| render_log_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("No logs yet"), "buffer: {text}");
+    }
+
+    #[test]
     fn test_render_input_section_library() {
         let mut terminal = create_test_terminal();
         let state = TuiRenderState::with_sample_data();

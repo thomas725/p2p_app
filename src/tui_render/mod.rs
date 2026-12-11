@@ -139,13 +139,17 @@ pub fn render_log_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderS
         usable_height,
     );
 
-    let visible_logs: Vec<ListItem> = state
-        .log_messages
-        .iter()
-        .skip(effective_offset)
-        .take(visible)
-        .map(|line| ListItem::new(line.as_str()))
-        .collect();
+    let visible_logs: Vec<ListItem> = if state.log_messages.is_empty() {
+        vec![ListItem::new("No logs yet")]
+    } else {
+        state
+            .log_messages
+            .iter()
+            .skip(effective_offset)
+            .take(visible)
+            .map(|line| ListItem::new(line.as_str()))
+            .collect()
+    };
 
     let log_list =
         List::new(visible_logs).block(Block::default().title("Logs").borders(Borders::ALL));
