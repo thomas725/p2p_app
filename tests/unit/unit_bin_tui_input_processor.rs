@@ -3903,6 +3903,49 @@ fn test_delete_confirmation_tombstones_db_and_removes_broadcast_line() {
     });
 }
 
+#[test]
+fn test_delete_confirmation_accepts_enter_key() {
+    with_local_delete_db(|| {
+        let rt = tokio::runtime::Runtime::new().expect("runtime");
+        rt.block_on(async {
+            let saved = p2p_app::save_message_with_meta(
+                "delete me",
+                None,
+                "test-net",
+                false,
+                None,
+                saved_broadcast_meta(),
+            )
+            .expect("save message");
+            p2p_app::messages::mark_message_sent(saved.id).expect("mark sent");
+
+            let mut s = sent_broadcast_state(saved.id);
+            s.begin_delete_message(saved.id, false, "delete me".into(), TabContent::Chat);
+            let state = Arc::new(Mutex::new(s));
+            let (swarm_cmd_tx, _) = mpsc::channel(4);
+            let (render_tx, _) = mpsc::channel(4);
+
+            let _ = process_key_event(
+                KeyEvent::new(KeyCode::Enter, KeyModifiers::empty()),
+                &state,
+                &swarm_cmd_tx,
+                &render_tx,
+            )
+            .await;
+
+            assert!(
+                p2p_app::load_messages("test-net", 10)
+                    .expect("reload")
+                    .is_empty(),
+                "Enter should confirm local delete"
+            );
+            let s = state.lock().await;
+            assert!(s.delete_message_prompt.is_none());
+            assert_eq!(s.messages.len(), 0);
+        });
+    });
+}
+
 #[tokio::test]
 async fn test_bare_e_still_types_in_the_chat_composer() {
     let state = Arc::new(Mutex::new(sent_broadcast_state(5)));
