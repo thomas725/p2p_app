@@ -632,4 +632,39 @@ void main() {
     expect(clipboardText, isNotNull);
     expect(clipboardText, contains('hello from peer'));
   });
+
+  testWidgets('dm session: delete selected sent message removes it locally', (
+    tester,
+  ) async {
+    final history = <ChatMessage>[
+      _message(1, 'delete me', sent: true, msgId: 'dm-del-1', peerId: 'peer-1'),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => List<ChatMessage>.from(history);
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.deleteMessageOverride = (messageId, isGroup) async {
+      expect(messageId, 1);
+      expect(isGroup, isFalse);
+      history.removeWhere((m) => m.id == messageId);
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('delete me'), findsOneWidget);
+
+    _selectMessage(tester, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete sent messages on this device'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete sent message?'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('delete me'), findsNothing);
+    expect(fake.calls.where((c) => c.method == 'deleteMessage'), hasLength(1));
+  });
 }
