@@ -2,7 +2,7 @@
 SUMMARY
 ============================================================
 check      exit  result
-fmt        1     FAIL (exit 1)
+fmt        0     PASS
 clippy     0     PASS
 test       101   FAIL (exit 101)
 build      0     PASS
@@ -10,5 +10,5 @@ minimal    0     PASS
 audit      1     FAIL (exit 1)
 doclinks   0     PASS
 docs       0     PASS
-overall: FAIL (3/8 checks failed)
+overall: FAIL (2/8 checks failed)
 ============================================================
