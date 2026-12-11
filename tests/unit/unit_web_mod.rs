@@ -499,6 +499,24 @@ fn documented_params_methods_are_routed() {
         json!("Alice\n[file] notes.txt (2 KiB)\n12:37")
     );
     assert_eq!(
+        methods::dispatch(
+            "formatClipboardMessage",
+            json!({
+                "senderNickname": "Alice",
+                "peerId": null,
+                "isOwn": false,
+                "content": "see this",
+                "edited": false,
+                "timestamp": "12:38",
+                "reply": null,
+                "attachmentName": "notes.txt",
+                "attachmentSize": 2048
+            })
+        )
+        .expect("formatClipboardMessage text+attachment"),
+        json!("Alice\nsee this [file] notes.txt (2 KiB)\n12:38")
+    );
+    assert_eq!(
         methods::dispatch("networkSizeLabel", json!({"peerCount": 0})).expect("networkSizeLabel"),
         json!("Small")
     );

@@ -317,5 +317,23 @@ void main() {
         'Alice\n[file] notes.txt (2 KiB)\n12:37',
       );
     });
+
+    test('formats text plus attachment message block', () {
+      final api = FakeNodeApi();
+      expect(
+        api.formatClipboardMessageSync(
+          senderNickname: 'Alice',
+          peerId: null,
+          isOwn: false,
+          content: 'see this',
+          edited: false,
+          timestamp: '12:38',
+          reply: null,
+          attachmentName: 'notes.txt',
+          attachmentSize: 2048,
+        ),
+        'Alice\nsee this [file] notes.txt (2 KiB)\n12:38',
+      );
+    });
   });
 }

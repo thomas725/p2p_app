@@ -675,4 +675,17 @@ fn format_clipboard_message_uses_sender_quote_edited_and_timestamp() {
         ..Default::default()
     });
     assert_eq!(with_attachment, "Alice\n[file] notes.txt (2 KiB)\n12:37");
+
+    let with_text_and_attachment = format_clipboard_message(FormatClipboardMessageParams {
+        sender_nickname: Some("Alice".to_string()),
+        content: "see this".to_string(),
+        timestamp: "12:38".to_string(),
+        attachment_name: Some("notes.txt".to_string()),
+        attachment_size: Some(2048),
+        ..Default::default()
+    });
+    assert_eq!(
+        with_text_and_attachment,
+        "Alice\nsee this [file] notes.txt (2 KiB)\n12:38"
+    );
 }
