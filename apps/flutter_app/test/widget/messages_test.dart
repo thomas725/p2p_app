@@ -3390,4 +3390,33 @@ void main() {
       expect(find.text('bc mine'), findsNothing);
     },
   );
+
+  testWidgets(
+    'Broadcast chat session: cancelling local delete keeps the message',
+    (tester) async {
+      final fake = FakeNodeApi(isRemoteTransport: true)
+        ..mobilePeerStatus = const MobilePeerStatus(
+          databaseUrl: ':memory:',
+          localPeerId: 'me',
+        );
+      fake.loadBroadcastMessagesOverride = (_) => [
+        chatMessage(id: 8, content: 'keep bc', msgId: 'bc-8'),
+      ];
+      nodeApi = fake;
+
+      await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+      await tester.pump();
+      await tester.pump();
+
+      _selectMessage(tester, HomeScreen, 0);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Delete sent messages on this device'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+
+      expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
+      expect(find.text('keep bc'), findsOneWidget);
+    },
+  );
 }
