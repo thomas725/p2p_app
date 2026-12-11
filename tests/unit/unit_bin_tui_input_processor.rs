@@ -3973,6 +3973,43 @@ async fn test_delete_key_on_dm_with_only_incoming_message_shows_noop_popup() {
 }
 
 #[tokio::test]
+async fn test_delete_key_on_group_with_only_incoming_message_shows_noop_popup() {
+    let mut s = test_app_state();
+    let tab = s
+        .dynamic_tabs
+        .add_group_tab("g-incoming".to_string(), "Group".to_string());
+    s.active_tab = tab;
+    s.group_messages.insert(
+        "g-incoming".to_string(),
+        std::collections::VecDeque::from(["12:00 [Peer] incoming only".to_string()]),
+    );
+    s.group_message_ids.insert(
+        "g-incoming".to_string(),
+        std::collections::VecDeque::from([Some("group-incoming-wire".to_string())]),
+    );
+    s.group_message_db_ids.insert(
+        "g-incoming".to_string(),
+        std::collections::VecDeque::from([None]),
+    );
+    s.group_message_peer_ids.insert(
+        "g-incoming".to_string(),
+        std::collections::VecDeque::from([Some("peer-remote".to_string())]),
+    );
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+
+    let s = state.lock().await;
+    assert!(s.delete_message_prompt.is_none());
+    assert_eq!(
+        s.popup.as_deref(),
+        Some("No sent message to delete in this conversation")
+    );
+}
+
+#[tokio::test]
 async fn test_delete_key_arms_prompt_on_dm_and_group_tabs() {
     let mut s = sent_broadcast_state(7);
     let dm_tab = s.dynamic_tabs.add_dm_tab("peer-dm".to_string());
