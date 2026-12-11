@@ -1106,13 +1106,14 @@ class MessageBubble extends StatelessWidget {
   /// three chat screens duplicating a menu.
   Future<void> _pickReaction(
     BuildContext context,
+    RelativeRect position,
     void Function(String) react,
   ) async {
     final palette = await nodeApi.quickReactions();
     if (!context.mounted) return;
     final choice = await showMenu<String>(
       context: context,
-      position: const RelativeRect.fromLTRB(0, 0, 0, 0),
+      position: position,
       items: [
         for (final token in palette)
           PopupMenuItem<String>(
@@ -1243,24 +1244,48 @@ class MessageBubble extends StatelessWidget {
   }
 
   Widget _addReactionButton(BuildContext context, Color fg) {
-    return InkWell(
-      key: const Key('add-reaction'),
-      onTap: () => _pickReaction(context, onReact!),
-      borderRadius: BorderRadius.circular(10),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-        decoration: BoxDecoration(
-          color: fg.withAlpha(18),
+    return Builder(
+      builder: (buttonContext) {
+        return InkWell(
+          key: const Key('add-reaction'),
+          onTap: () {
+            final box = buttonContext.findRenderObject() as RenderBox?;
+            final overlay =
+                Overlay.of(context).context.findRenderObject() as RenderBox?;
+            final RelativeRect position;
+            if (box != null && overlay != null) {
+              final anchor = box.localToGlobal(Offset.zero, ancestor: overlay);
+              position = RelativeRect.fromRect(
+                Rect.fromLTWH(
+                  anchor.dx,
+                  anchor.dy,
+                  box.size.width,
+                  box.size.height,
+                ),
+                Offset.zero & overlay.size,
+              );
+            } else {
+              position = const RelativeRect.fromLTRB(0, 0, 0, 0);
+            }
+            _pickReaction(context, position, onReact!);
+          },
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: fg.withAlpha(70)),
-        ),
-        child: Icon(
-          Icons.add_reaction_outlined,
-          size: 14,
-          color: fg.withAlpha(160),
-          semanticLabel: 'Add reaction',
-        ),
-      ),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: fg.withAlpha(18),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: fg.withAlpha(70)),
+            ),
+            child: Icon(
+              Icons.add_reaction_outlined,
+              size: 14,
+              color: fg.withAlpha(160),
+              semanticLabel: 'Add reaction',
+            ),
+          ),
+        );
+      },
     );
   }
 
