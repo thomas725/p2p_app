@@ -346,6 +346,15 @@ fn documented_params_methods_are_routed() {
         json!(-1)
     );
     assert_eq!(
+        methods::dispatch("formatTimeHhmm", json!({"dt": "2026-01-02 03:04:05"}))
+            .expect("formatTimeHhmm"),
+        json!("03:04")
+    );
+    assert_eq!(
+        methods::dispatch("formatTimeHhmm", json!({"dt": "short"})).expect("formatTimeHhmm short"),
+        json!("short")
+    );
+    assert_eq!(
         methods::dispatch(
             "messageSenderLabel",
             json!({"senderNickname": "Alice", "peerId": "peer-1", "isOwn": false})
