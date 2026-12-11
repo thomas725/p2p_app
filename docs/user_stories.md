@@ -64,6 +64,11 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   relevant activity with focus-suppression and configurable settings.
   (notifications tests; platform adapters)
 
+## Diagnostics & logs
+- **Logs:** As a user, I can inspect recent logs and copy/clear them from both
+  frontends. (TUI Log tab + `Ctrl+C` copy-all; Flutter Log tab copy/clear widget
+  tests)
+
 ## Quality expectations
 - TUI and Flutter expose the same core behavior where platform-appropriate; Rust
   owns protocol/policy/formatting/validation rules.
