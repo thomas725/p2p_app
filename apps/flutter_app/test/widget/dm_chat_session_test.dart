@@ -526,4 +526,32 @@ void main() {
     expect(fake.dmSends.single.peerId, 'peer-1');
     expect(find.textContaining('Failed to send DM attachment'), findsNothing);
   });
+
+  testWidgets('dm session: typing from another peer is ignored', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => const <ChatMessage>[];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'typing',
+        peerId: 'peer-OTHER',
+        content: 'start',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('peer-typing')), findsNothing);
+  });
 }
