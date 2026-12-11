@@ -657,4 +657,15 @@ fn format_clipboard_message_uses_sender_quote_edited_and_timestamp() {
         None,
     );
     assert_eq!(unknown, "Unknown\nhi\n09:00");
+
+    let already_marked = format_clipboard_message(
+        Some("Alice".to_string()),
+        None,
+        false,
+        "hello (edited)".to_string(),
+        true,
+        "12:36".to_string(),
+        None,
+    );
+    assert_eq!(already_marked, "Alice\nhello (edited)\n12:36");
 }

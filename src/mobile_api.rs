@@ -107,7 +107,7 @@ pub fn format_clipboard_message(
 ) -> String {
     let sender = message_sender_label(sender_nickname, peer_id, is_own);
     let body = if edited {
-        format!("{content} (edited)")
+        crate::fmt::with_edited_marker(&content)
     } else {
         content
     };
