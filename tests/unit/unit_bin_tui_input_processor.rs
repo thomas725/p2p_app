@@ -5428,6 +5428,159 @@ fn test_ctrl_e_and_enter_replace_db_body_without_swarm_traffic() {
 
 #[test]
 #[serial]
+fn test_ctrl_e_and_enter_replace_dm_db_body_without_swarm_traffic() {
+    with_local_delete_db(|| {
+        let rt = tokio::runtime::Runtime::new().expect("runtime");
+        rt.block_on(async {
+            let saved = p2p_app::save_message_with_meta(
+                "dm original",
+                Some("peer-edit-dm"),
+                "test-net",
+                true,
+                Some("peer-edit-dm"),
+                saved_broadcast_meta(),
+            )
+            .expect("save dm message");
+            p2p_app::messages::mark_message_sent(saved.id).expect("mark sent");
+
+            let mut s = test_app_state();
+            let tab = s.dynamic_tabs.add_dm_tab("peer-edit-dm".to_string());
+            s.active_tab = tab;
+            s.dm_messages.insert(
+                "peer-edit-dm".to_string(),
+                std::collections::VecDeque::from(["12:00 [TestUser] dm original".to_string()]),
+            );
+            s.dm_message_ids.insert(
+                "peer-edit-dm".to_string(),
+                std::collections::VecDeque::from([Some("dm-edit-wire".to_string())]),
+            );
+            s.dm_message_db_ids.insert(
+                "peer-edit-dm".to_string(),
+                std::collections::VecDeque::from([Some(saved.id)]),
+            );
+            let state = Arc::new(Mutex::new(s));
+            let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(4);
+            let (render_tx, _) = mpsc::channel(4);
+
+            let edit_key = KeyEvent::new(KeyCode::Char('e'), KeyModifiers::CONTROL);
+            assert!(!process_key_event(edit_key, &state, &swarm_cmd_tx, &render_tx).await);
+            {
+                let s = state.lock().await;
+                assert!(s.is_editing_message());
+                assert_eq!(s.chat_input.lines(), ["dm original"]);
+            }
+
+            {
+                let mut s = state.lock().await;
+                s.begin_edit_message(
+                    saved.id,
+                    false,
+                    "dm edited".to_string(),
+                    TabContent::Direct("peer-edit-dm".to_string()),
+                );
+            }
+            let enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::empty());
+            assert!(!process_key_event(enter, &state, &swarm_cmd_tx, &render_tx).await);
+
+            let loaded = p2p_app::mobile_node::load_dm_messages("peer-edit-dm".to_string(), 10)
+                .expect("reload");
+            assert_eq!(loaded.len(), 1);
+            assert_eq!(loaded[0].content, "dm edited");
+            assert!(swarm_cmd_rx.try_recv().is_err(), "edit is local-only");
+
+            let s = state.lock().await;
+            assert!(!s.is_editing_message());
+            assert_eq!(s.input_mode, p2p_app::InputMode::Chat);
+            assert_eq!(
+                s.dm_messages["peer-edit-dm"][0],
+                "12:00 [TestUser] dm edited (edited)"
+            );
+        });
+    });
+}
+
+#[test]
+#[serial]
+fn test_ctrl_e_and_enter_replace_group_db_body_without_swarm_traffic() {
+    with_local_delete_db(|| {
+        let rt = tokio::runtime::Runtime::new().expect("runtime");
+        rt.block_on(async {
+            let saved = p2p_app::groups::save_outgoing_group_message(
+                "g-edit",
+                "group original",
+                p2p_app::groups::GroupMessageMeta {
+                    sender_nickname: Some("TestUser".to_string()),
+                    msg_id: Some("group-edit-wire".to_string()),
+                    sent_at: Some(p2p_app::current_timestamp()),
+                    attachment: None,
+                    reply_to: None,
+                },
+            )
+            .expect("save group message");
+
+            let mut s = test_app_state();
+            let tab = s
+                .dynamic_tabs
+                .add_group_tab("g-edit".to_string(), "Group".to_string());
+            s.active_tab = tab;
+            s.group_messages.insert(
+                "g-edit".to_string(),
+                std::collections::VecDeque::from(["12:00 [TestUser] group original".to_string()]),
+            );
+            s.group_message_ids.insert(
+                "g-edit".to_string(),
+                std::collections::VecDeque::from([Some("group-edit-wire".to_string())]),
+            );
+            s.group_message_db_ids.insert(
+                "g-edit".to_string(),
+                std::collections::VecDeque::from([Some(saved.id)]),
+            );
+            s.group_message_peer_ids.insert(
+                "g-edit".to_string(),
+                std::collections::VecDeque::from([None]),
+            );
+            let state = Arc::new(Mutex::new(s));
+            let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(4);
+            let (render_tx, _) = mpsc::channel(4);
+
+            let edit_key = KeyEvent::new(KeyCode::Char('e'), KeyModifiers::CONTROL);
+            assert!(!process_key_event(edit_key, &state, &swarm_cmd_tx, &render_tx).await);
+            {
+                let s = state.lock().await;
+                assert!(s.is_editing_message());
+                assert_eq!(s.chat_input.lines(), ["group original"]);
+            }
+
+            {
+                let mut s = state.lock().await;
+                s.begin_edit_message(
+                    saved.id,
+                    true,
+                    "group edited".to_string(),
+                    TabContent::GroupChat("g-edit".to_string()),
+                );
+            }
+            let enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::empty());
+            assert!(!process_key_event(enter, &state, &swarm_cmd_tx, &render_tx).await);
+
+            let loaded = p2p_app::groups::load_group_messages("g-edit", 10).expect("reload");
+            assert_eq!(loaded.len(), 1);
+            assert_eq!(loaded[0].content, "group edited");
+            assert!(swarm_cmd_rx.try_recv().is_err(), "edit is local-only");
+
+            let s = state.lock().await;
+            assert!(!s.is_editing_message());
+            assert_eq!(s.input_mode, p2p_app::InputMode::Chat);
+            assert_eq!(
+                s.group_messages["g-edit"][0],
+                "12:00 [TestUser] group edited (edited)"
+            );
+        });
+    });
+}
+
+#[test]
+#[serial]
 fn test_edit_attachment_message_keeps_one_chip_and_a_clean_prefill() {
     with_local_delete_db(|| {
         let rt = tokio::runtime::Runtime::new().expect("runtime");
