@@ -236,6 +236,7 @@ void main() {
 
     expect(copied, hasLength(1));
     expect(copied.single, contains('hello dm'));
+    expect(find.byTooltip('Copy'), findsNothing);
   });
 
   testWidgets(

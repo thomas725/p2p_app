@@ -219,6 +219,7 @@ void main() {
 
     expect(copied, hasLength(1));
     expect(copied.single, contains('hello group'));
+    expect(find.byTooltip('Copy'), findsNothing);
   });
 
   testWidgets('group session: copy includes attachment chip', (tester) async {
@@ -275,6 +276,7 @@ void main() {
 
     expect(copied, hasLength(1));
     expect(copied.single, contains('[file] notes.txt (2 KiB)'));
+    expect(find.byTooltip('Copy'), findsNothing);
   });
 
   testWidgets('group session: incoming while scrolled up shows the unread '
