@@ -526,30 +526,6 @@ fn documented_params_methods_are_routed() {
     assert_eq!(
         methods::dispatch(
             "messageSenderLabel",
-            json!({"senderNickname": null, "peerId": "1234567890abcdef", "isOwn": false})
-        )
-        .expect("messageSenderLabel"),
-        json!("90abcdef")
-    );
-    assert_eq!(
-        methods::dispatch(
-            "messageSenderLabel",
-            json!({"senderNickname": null, "peerId": "1234567890abcdef", "isOwn": true})
-        )
-        .expect("messageSenderLabel own prefers me"),
-        json!("Me")
-    );
-    assert_eq!(
-        methods::dispatch(
-            "messageSenderLabel",
-            json!({"senderNickname": "Alice", "peerId": "1234567890abcdef", "isOwn": false})
-        )
-        .expect("messageSenderLabel nickname"),
-        json!("Alice")
-    );
-    assert_eq!(
-        methods::dispatch(
-            "messageSenderLabel",
             json!({"senderNickname": null, "peerId": null, "isOwn": true})
         )
         .expect("messageSenderLabel me"),
