@@ -421,4 +421,34 @@ void main() {
     expect(find.byKey(const Key('reply-draft')), findsOneWidget);
     expect(find.textContaining('fake.txt'), findsNothing);
   });
+
+  testWidgets('group session: attach and send file adds message', (
+    tester,
+  ) async {
+    final previousPick = pickFileOverride;
+    pickFileOverride = () async =>
+        const PickedAttachment(path: '/tmp/fake.txt', name: 'fake.txt');
+    addTearDown(() => pickFileOverride = previousPick);
+
+    final fake = FakeNodeApi()
+      ..loadGroupMessagesOverride = (_, _) => const <MobileGroupMessage>[];
+    fake.saveOutgoingGroupOverride = (groupId, content, replyTo) =>
+        _message(1, content, sent: true, msgId: 'grp-file-1', peerId: 'self');
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: GroupChatScreen(group: _group(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.attach_file));
+    await tester.pumpAndSettle();
+
+    expect(fake.groupSends, hasLength(1));
+    expect(fake.groupSends.single.groupId, 'group-1');
+    expect(
+      find.textContaining('Failed to send group attachment'),
+      findsNothing,
+    );
+  });
 }
