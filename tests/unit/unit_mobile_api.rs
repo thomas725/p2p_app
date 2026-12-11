@@ -622,6 +622,6 @@ fn preview_line_collapses_and_bounds() {
 
 #[test]
 fn short_id_tail_matches_fmt_rule() {
-    assert_eq!(short_id_tail("12D3KooWHashABCD1234", 8), "BCD1234");
+    assert_eq!(short_id_tail("12D3KooWHashABCD1234", 8), "ABCD1234");
     assert_eq!(short_id_tail("abc", 8), "abc");
 }
