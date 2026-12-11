@@ -121,14 +121,16 @@ jobs:
       - name: Build APK
         if: steps.skip-check.outputs.skip != 'true'
         working-directory: apps/flutter_app
-        run: flutter build apk --release
+        run: flutter build apk --release --split-per-abi
 
       - name: Prepare artifact
         if: steps.skip-check.outputs.skip != 'true'
         run: |
           cd apps/flutter_app/build/app/outputs/flutter-apk
-          cp app-release.apk p2p_app.apk
-          sha256sum p2p_app.apk > p2p_app.apk.sha256
+          cp app-arm64-v8a-release.apk p2p_app-arm64-v8a.apk
+          cp app-armeabi-v7a-release.apk p2p_app-armeabi-v7a.apk
+          cp app-x86_64-release.apk p2p_app-x86_64.apk
+          sha256sum p2p_app-arm64-v8a.apk p2p_app-armeabi-v7a.apk p2p_app-x86_64.apk > p2p_app.apk.sha256
           ls -la
 
       - name: Set nightly tag
@@ -145,11 +147,14 @@ jobs:
           prerelease: true
           make_latest: false
           files: |
-            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app.apk
+            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app-arm64-v8a.apk
+            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app-armeabi-v7a.apk
+            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app-x86_64.apk
             apps/flutter_app/build/app/outputs/flutter-apk/p2p_app.apk.sha256
           body: |
             Automated nightly APK build from `${{ github.sha }}` (${{ github.ref_name }}).
-            Built at ${{ github.event.repository.updated_at }}.
+
+            Download the APK for your device ABI (most Android phones: **arm64-v8a**).
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -185,10 +190,13 @@ jobs:
           # from the previous run (the action's default, stated explicitly).
           overwrite_files: true
           files: |
-            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app.apk
+            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app-arm64-v8a.apk
+            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app-armeabi-v7a.apk
+            apps/flutter_app/build/app/outputs/flutter-apk/p2p_app-x86_64.apk
             apps/flutter_app/build/app/outputs/flutter-apk/p2p_app.apk.sha256
           body: |
             Always points at the most recent nightly build (`${{ github.sha }}`).
+            Download the APK for your device ABI (most Android phones: **arm64-v8a**).
             For earlier builds (up to 15 retained), see the other `nightly-*` releases.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
