@@ -178,7 +178,7 @@
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2477 | 83721 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 10639 | 380557 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 10673 | 381611 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30014 |     5 | Unit tests for TUI message handlers   |
@@ -205,7 +205,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   671 | 20827 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   676 | 20928 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
@@ -227,7 +227,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1681 | 58181 |     9 | Test file                             |
 
-**Total:** 77 test files, 48,386 lines, 1,657,432 characters
+**Total:** 77 test files, 48,425 lines, 1,658,587 characters
 
 ## Dart Source Files
 
@@ -333,9 +333,9 @@
 | widget  | call_screen_test.dart                  |   738 | 22511 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart                 |   938 | 30854 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart               |    71 |  1965 |     3 | Device-binding prompt tests           |
-| widget  | dm_chat_session_test.dart              |   832 | 25855 |     6 | Dart test file                        |
+| widget  | dm_chat_session_test.dart              |   872 | 27119 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart               |   288 |  9088 |     6 | Dart test file                        |
-| widget  | group_chat_session_test.dart           |   714 | 21979 |     5 | Dart test file                        |
+| widget  | group_chat_session_test.dart           |   754 | 23195 |     5 | Dart test file                        |
 | widget  | group_list_test.dart                   |   233 |  7295 |     5 | Group list widget tests               |
 | widget  | home_broadcast_send_failure_test.dart  |   161 |  5272 |     4 | Dart test file                        |
 | widget  | home_contact_nickname_test.dart        |   101 |  3475 |     5 | Dart test file                        |
@@ -362,7 +362,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 52 test files, 19,023 lines, 593,977 characters
+**Total:** 52 test files, 19,103 lines, 596,457 characters
 
 ## Kotlin Source Files
 

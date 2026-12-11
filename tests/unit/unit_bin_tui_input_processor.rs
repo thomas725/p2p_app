@@ -3824,6 +3824,40 @@ async fn test_esc_clears_a_reply_draft_before_returning_to_chat() {
     assert_eq!(s.active_tab, p2p_app::tui_tabs::FIXED_TAB_COUNT);
 }
 
+#[tokio::test]
+async fn test_esc_clears_a_reply_draft_on_group_tab() {
+    let mut s = test_app_state();
+    let group_tab = s
+        .dynamic_tabs
+        .add_group_tab("g-1".to_string(), "Group".to_string());
+    s.active_tab = group_tab;
+    let group = TabContent::GroupChat("g-1".to_string());
+    s.group_messages.insert(
+        "g-1".to_string(),
+        std::collections::VecDeque::from(["12:01 [Bob] group line".to_string()]),
+    );
+    s.group_message_ids.insert(
+        "g-1".to_string(),
+        std::collections::VecDeque::from([Some("grp-wire".to_string())]),
+    );
+    assert!(s.begin_reply(&group).is_some());
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Esc, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert!(s.reply_draft(&group).is_none());
+    assert_eq!(s.active_tab, group_tab);
+}
+
 // ── local-only sent-message deletion (Del key + confirmation) ────────────
 
 fn delete_key() -> KeyEvent {
