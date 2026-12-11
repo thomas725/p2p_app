@@ -448,6 +448,14 @@ fn documented_params_methods_are_routed() {
         .expect("nameOrigin generated"),
         json!({"label": "Generated petname", "detail": "No nickname was known, so a petname was assigned locally."})
     );
+    assert_eq!(
+        methods::dispatch(
+            "nameOrigin",
+            json!({"localNickname": "", "receivedNickname": null})
+        )
+        .expect("nameOrigin empty string is present"),
+        json!({"label": "Local nickname", "detail": "You set this nickname for the peer."})
+    );
     // Empty string is an explicit (present) value, not "no nickname".
     assert_eq!(
         methods::dispatch(
