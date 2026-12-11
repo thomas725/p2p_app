@@ -19,14 +19,14 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Direct messages (DM):** As a user, I can open a DM with a contact/device,
   send/receive direct messages, see history, reply/quote, edit/delete my own
   local copies, react, and see delivery/typing state. (`messages_test.dart`,
-  `dm_chat_session_test.dart`, TUI DM/message handler tests)
+  `dm_chat_session_test.dart`, TUI DM/message handler + delete-flow usage-simulation tests)
 - **Send failure feedback:** As a user, when sending fails I see an error and my
   draft is kept so I can retry. (Flutter DM/group/broadcast text+attachment
   send-failure and reply-draft-preserved tests; TUI queue/save failure tests)
 - **Group chat:** As a user, I can create/join a group, receive invites, send
   and receive group messages, keep group history in sync, and copy/delete my
   own local copies. (`group_chat_session_test.dart` incl. select-copy/delete
-  simulations, TUI/group tests)
+  simulations, TUI group + delete-flow usage-simulation tests)
 
 ## Identity, contacts & safety
 - **Identity/account:** As a user, my install has a local identity and can be
