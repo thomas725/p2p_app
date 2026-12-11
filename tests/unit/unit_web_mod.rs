@@ -320,6 +320,19 @@ fn documented_params_methods_are_routed() {
     );
     assert_eq!(
         methods::dispatch(
+            "shortIdTail",
+            json!({"id": "12D3KooWHashABCD1234", "max": 8})
+        )
+        .expect("shortIdTail"),
+        json!("ABCD1234")
+    );
+    assert_eq!(
+        methods::dispatch("shortIdTail", json!({"id": "abc", "max": 8}))
+            .expect("shortIdTail short"),
+        json!("abc")
+    );
+    assert_eq!(
+        methods::dispatch(
             "nameOrigin",
             json!({"localNickname": "Alice", "receivedNickname": "Remote"}),
         )
