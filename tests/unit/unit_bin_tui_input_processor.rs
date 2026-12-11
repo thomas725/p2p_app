@@ -4699,6 +4699,39 @@ async fn test_c_clears_logs_on_log_tab() {
     assert!(st.auto_scroll.log);
 }
 
+#[tokio::test]
+#[serial]
+async fn test_c_clears_logs_on_log_tab_when_already_empty() {
+    p2p_app::init_logging();
+    let mut s = test_app_state();
+    p2p_app::clear_tui_logs();
+
+    s.active_tab = 3; // Log (no dynamic tabs)
+    assert!(matches!(
+        s.dynamic_tabs.tab_index_to_content(s.active_tab),
+        TabContent::Log
+    ));
+    s.log_scroll_offset = 3;
+    s.auto_scroll.log = false;
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::NONE),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    assert!(p2p_app::get_tui_logs().is_empty());
+    let st = state.lock().await;
+    assert_eq!(st.log_scroll_offset, 0);
+    assert!(st.auto_scroll.log);
+}
+
 // ── Reaction editor (US-008) ────────────────────────────────────────────
 //
 // These drive the real interactive key path (`process_key_event`), mirroring
