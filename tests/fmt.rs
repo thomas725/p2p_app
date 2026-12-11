@@ -365,3 +365,12 @@ fn test_short_id_tail_preserves_unicode_chars() {
     assert_eq!(p2p_app::fmt::short_id_tail("🙂🙃🙂🙂", 2), "🙂🙂");
     assert_eq!(p2p_app::fmt::short_id_tail("abc", 8), "abc");
 }
+
+#[test]
+fn test_short_peer_id_uses_last_eight_chars() {
+    assert_eq!(
+        p2p_app::fmt::short_peer_id("12D3KooWHashABCD1234"),
+        "ABCD1234"
+    );
+    assert_eq!(p2p_app::fmt::short_peer_id("abc"), "abc");
+}
