@@ -420,8 +420,11 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             onBubbleTap: onBubbleTap,
             onCancelSelection: cancelSelection,
             onCopySelected: () async {
-              await copySelection(_messages);
-              cancelSelection();
+              try {
+                await copySelection(_messages);
+              } finally {
+                cancelSelection();
+              }
             },
             onDeleteSelected: () => deleteSelection(_messages, isGroup: true),
             onReply: _onReply,

@@ -450,8 +450,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _copySelected() async {
-    await copySelectedMessages(context, _messages, _selectedIndices);
-    _cancelSelection();
+    try {
+      await copySelectedMessages(context, _messages, _selectedIndices);
+    } finally {
+      _cancelSelection();
+    }
   }
 
   Future<void> _editSelected() async {
