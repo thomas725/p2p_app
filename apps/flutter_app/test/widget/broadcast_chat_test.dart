@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/screens/messages.dart';
 
@@ -95,5 +96,73 @@ void main() {
     expect(find.widgetWithText(TextField, 'unsent reply'), findsOneWidget);
     expect(find.byKey(const Key('reply-draft')), findsOneWidget);
     expect(find.text('unsent reply'), findsOneWidget);
+  });
+
+  testWidgets('broadcast session sends message and shows it in history', (
+    tester,
+  ) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    final messages = <ChatMessage>[];
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, setState) => BroadcastChat(
+              messages: List<ChatMessage>.from(messages),
+              scrollController: controller,
+              serviceRunning: true,
+              onSend: (text) async {
+                setState(() {
+                  messages.add(
+                    ChatMessage(
+                      id: messages.length + 1,
+                      content: text,
+                      msgId: 'm-${messages.length + 1}',
+                      peerId: null,
+                      senderNickname: 'Me',
+                      origin: const ChatMessageOrigin(
+                        isBroadcast: true,
+                        sent: true,
+                      ),
+                      edited: false,
+                      replyTo: null,
+                      createdAt: '2026-01-01 10:00:00',
+                      attachment: null,
+                      reactions: const [],
+                      confirmed: false,
+                      encrypted: false,
+                      latency: null,
+                    ),
+                  );
+                });
+                return true;
+              },
+              unreadCount: 0,
+              onJumpToBottom: () {},
+              selectionMode: false,
+              selectedIndices: const {},
+              onBubbleDoubleTap: (_) {},
+              onBubbleTap: (_) {},
+              onCancelSelection: () {},
+              onCopySelected: () {},
+              onDeleteSelected: () {},
+              onOpenPeerInfo: (_) {},
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('hello broadcast'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'hello broadcast');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
+
+    // Message appears in the rendered history and composer is cleared.
+    expect(find.text('hello broadcast'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'hello broadcast'), findsNothing);
   });
 }
