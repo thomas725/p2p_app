@@ -458,4 +458,46 @@ void main() {
     expect(find.byKey(const Key('reply-draft')), findsOneWidget);
     expect(find.textContaining('fake.txt'), findsNothing);
   });
+
+  testWidgets('dm session: typing indicator appears and clears on stop', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => const <ChatMessage>[];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('peer-typing')), findsNothing);
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'typing',
+        peerId: 'peer-1',
+        content: 'start',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('peer-typing')), findsOneWidget);
+
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'typing',
+        peerId: 'peer-1',
+        content: 'stop',
+        encrypted: false,
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('peer-typing')), findsNothing);
+  });
 }
