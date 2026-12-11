@@ -829,3 +829,28 @@ fn test_restore_unsent_group_restores_draft_and_removes_unsent_row() {
     assert!(state.group_message_peer_ids["grp-1"].is_empty());
     assert_eq!(state.chat_input.lines().join("\n"), "group msg");
 }
+
+#[tokio::test]
+async fn test_send_broadcast_queue_failure_restores_draft() {
+    let mut state = test_app_state();
+    let (tx, rx) = tokio::sync::mpsc::channel::<p2p_app::SwarmCommand>(1);
+    drop(rx);
+    send_broadcast_message(
+        &mut state,
+        &tx,
+        "hello".to_string(),
+        None,
+        "Me".to_string(),
+        None,
+    )
+    .await;
+    assert!(state.messages.is_empty());
+    assert_eq!(state.chat_input.lines().join("\n"), "hello");
+    assert!(
+        state
+            .popup
+            .as_deref()
+            .unwrap_or("")
+            .contains("Failed to queue outgoing broadcast")
+    );
+}
