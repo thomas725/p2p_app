@@ -49,3 +49,12 @@ fn get_network_size_defaults_small_when_no_sessions() {
         assert_eq!(size, NetworkSize::Small);
     });
 }
+
+#[test]
+fn from_peer_count_uses_historical_average_boundaries() {
+    assert_eq!(NetworkSize::from_peer_count(0.0), NetworkSize::Small);
+    assert_eq!(NetworkSize::from_peer_count(3.9), NetworkSize::Small);
+    assert_eq!(NetworkSize::from_peer_count(4.0), NetworkSize::Medium);
+    assert_eq!(NetworkSize::from_peer_count(15.9), NetworkSize::Medium);
+    assert_eq!(NetworkSize::from_peer_count(16.0), NetworkSize::Large);
+}
