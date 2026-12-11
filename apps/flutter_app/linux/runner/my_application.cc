@@ -29,27 +29,8 @@ static void on_sni_activate(gpointer user_data) {
   toggle_main_window(MY_APPLICATION(user_data));
 }
 
-static void on_sni_context_menu(gpointer user_data) {
-  // No DBusMenu implementation; show the GTK popup as a best-effort fallback.
-  // Position is arbitrary because SNI ContextMenu provides no GTK coordinates.
-  MyApplication* self = MY_APPLICATION(user_data);
-  GtkWidget* menu = gtk_menu_new();
-  const gboolean visible = p2p_tray_window_is_visible(&self->tray);
-  GtkWidget* toggle_item =
-      gtk_menu_item_new_with_label(visible ? "Hide window" : "Show window");
-  g_signal_connect_swapped(toggle_item, "activate", G_CALLBACK(toggle_main_window),
-                           self);
-  gtk_menu_shell_append(GTK_MENU_SHELL(menu), toggle_item);
-  GtkWidget* sep = gtk_separator_menu_item_new();
-  gtk_menu_shell_append(GTK_MENU_SHELL(menu), sep);
-  GtkWidget* quit_item = gtk_menu_item_new_with_label("Quit");
-  g_signal_connect_swapped(quit_item, "activate", G_CALLBACK(quit_application),
-                           self);
-  gtk_menu_shell_append(GTK_MENU_SHELL(menu), quit_item);
-  gtk_widget_show_all(menu);
-G_GNUC_BEGIN_IGNORE_DEPRECATIONS
-  gtk_menu_popup_at_pointer(GTK_MENU(menu), nullptr);
-G_GNUC_END_IGNORE_DEPRECATIONS
+static void on_sni_quit(gpointer user_data) {
+  quit_application(MY_APPLICATION(user_data));
 }
 
 // Called when first Flutter frame received.
@@ -100,6 +81,8 @@ static void on_tray_popup_menu(GtkStatusIcon* status_icon, guint button,
   G_GNUC_END_IGNORE_DEPRECATIONS
 }
 
+// Simple chat-bubble tray icon (16x16). Kept inline so it does not depend on
+// icon theme availability.
 static const char* k_tray_icon_xpm[] = {
     "16 16 3 1",
     "  c None",
@@ -108,18 +91,18 @@ static const char* k_tray_icon_xpm[] = {
     "                ",
     "  ............  ",
     " .oooooooooooo. ",
-    " .oooooooooooo. ",
-    " .oo..oooo..oo. ",
-    " .oo..oooo..oo. ",
-    " .oooooooooooo. ",
-    " .oooooooooooo. ",
     " .oo........oo. ",
-    " .ooo......ooo. ",
+    " .oo.oo..oo.oo. ",
+    " .oo........oo. ",
+    " .oo.oo..oo.oo. ",
+    " .oo........oo. ",
     " .oooooooooooo. ",
-    " .oooooooooooo. ",
-    "  ............  ",
-    "      ..        ",
-    "     .          ",
+    "  ...oooooo...  ",
+    "    .oooo..     ",
+    "    .oo..       ",
+    "    ..          ",
+    "                ",
+    "                ",
     "                ",
 };
 
@@ -168,23 +151,27 @@ static void my_application_activate(GApplication* application) {
       GTK_WINDOW(gtk_application_window_new(GTK_APPLICATION(application)));
   self->tray.main_window = window;
 
-  // Use a header bar when running in GNOME as this is the common style used
-  // by applications and is the setup most users will be using (e.g. Ubuntu
-  // desktop).
-  // If running on X and not using GNOME then just use a traditional title bar
-  // in case the window manager does more exotic layout, e.g. tiling.
-  // If running on Wayland assume the header bar will work (may need changing
-  // if future cases occur).
-  gboolean use_header_bar = TRUE;
+  // Use a header bar only on GNOME, where CSD is expected. On KDE/other
+  // desktops (including Wayland) prefer native/server-side decorations so the
+  // window gets the normal minimize/maximize/close buttons.
+  gboolean use_header_bar = FALSE;
 #ifdef GDK_WINDOWING_X11
   GdkScreen* screen = gtk_window_get_screen(window);
   if (GDK_IS_X11_SCREEN(screen)) {
     const gchar* wm_name = gdk_x11_screen_get_window_manager_name(screen);
-    if (g_strcmp0(wm_name, "GNOME Shell") != 0) {
-      use_header_bar = FALSE;
+    if (g_strcmp0(wm_name, "GNOME Shell") == 0) {
+      use_header_bar = TRUE;
     }
-  }
+  } else
 #endif
+  {
+    const char* desktop = g_getenv("XDG_CURRENT_DESKTOP");
+    const char* session = g_getenv("XDG_SESSION_DESKTOP");
+    const gboolean is_gnome =
+        (desktop != NULL && g_strrstr(desktop, "GNOME") != NULL) ||
+        (session != NULL && g_strrstr(session, "GNOME") != NULL);
+    use_header_bar = is_gnome;
+  }
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
     gtk_widget_show(GTK_WIDGET(header_bar));
@@ -221,7 +208,7 @@ static void my_application_activate(GApplication* application) {
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 
   setup_tray_icon(self);
-  p2p_tray_sni_start(&self->sni, on_sni_activate, on_sni_context_menu, self);
+  p2p_tray_sni_start(&self->sni, on_sni_activate, on_sni_quit, self);
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
