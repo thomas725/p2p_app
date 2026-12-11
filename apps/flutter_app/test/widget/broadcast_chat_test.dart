@@ -165,4 +165,58 @@ void main() {
     expect(find.text('hello broadcast'), findsOneWidget);
     expect(find.widgetWithText(TextField, 'hello broadcast'), findsNothing);
   });
+
+  testWidgets('broadcast unread banner jumps to bottom when tapped', (
+    tester,
+  ) async {
+    final controller = ScrollController();
+    addTearDown(controller.dispose);
+    var jumped = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: BroadcastChat(
+            messages: [
+              ChatMessage(
+                id: 1,
+                content: 'earlier',
+                msgId: 'm1',
+                peerId: null,
+                senderNickname: 'Alice',
+                origin: const ChatMessageOrigin(isBroadcast: true, sent: false),
+                edited: false,
+                replyTo: null,
+                createdAt: '2026-01-01 10:00:00',
+                attachment: null,
+                reactions: const [],
+                confirmed: false,
+                encrypted: false,
+                latency: null,
+              ),
+            ],
+            scrollController: controller,
+            serviceRunning: true,
+            onSend: (_) async => true,
+            unreadCount: 2,
+            onJumpToBottom: () => jumped = true,
+            selectionMode: false,
+            selectedIndices: const {},
+            onBubbleDoubleTap: (_) {},
+            onBubbleTap: (_) {},
+            onCancelSelection: () {},
+            onCopySelected: () {},
+            onDeleteSelected: () {},
+            onOpenPeerInfo: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('2 new messages'), findsOneWidget);
+    await tester.tap(find.text('2 new messages'));
+    await tester.pump();
+
+    expect(jumped, isTrue);
+  });
 }
