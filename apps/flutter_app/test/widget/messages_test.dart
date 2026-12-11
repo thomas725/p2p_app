@@ -3382,6 +3382,7 @@ void main() {
 
     expect(copied, isNotEmpty);
     expect(copied.single, contains('old broadcast'));
+    expect(find.byTooltip('Copy'), findsNothing);
   });
 
   testWidgets(
