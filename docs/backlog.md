@@ -260,6 +260,9 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Web `shortIdTail` routed in top-level dispatch; wrong expectation fixed + value regression test | 2026-12-11 | `ae537a14`, `415568fa` |
+| TUI share shortcut-help test aligned with real `R rename` binding | 2026-12-11 | `3528b68a` |
+| Flutter settings widget-test unused import removed (`flutter analyze` clean) | 2026-12-11 | `e1cb6d0a` |
 | Settings sort helpers moved to Rust (peer IDs + bound devices) | 2026-12-09 | `f9a15255` |
 | Contact-match filter moved to Rust | 2026-12-09 | `7e19c7da` |
 | Flutter sync helpers made exception-safe with Dart fallback | 2026-12-09 | `30522c8f`, `8ccd69cd` |
