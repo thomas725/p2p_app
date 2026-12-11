@@ -5005,6 +5005,7 @@ async fn test_log_tab_copy_then_clear_flow() {
     let st = state.lock().await;
     assert_eq!(st.log_scroll_offset, 0);
     assert!(st.auto_scroll.log);
+    p2p_app::clear_tui_logs();
 }
 
 #[tokio::test]
