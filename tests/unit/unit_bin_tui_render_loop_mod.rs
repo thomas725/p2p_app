@@ -440,6 +440,35 @@ fn test_share_symlink_override_prompt_renders_cancel_hint() {
 }
 
 #[test]
+fn test_share_delete_prompt_ranks_below_delete_message_prompt() {
+    let mut state = app_state();
+    state.share_delete_prompt = Some(crate::tui::state::ShareDeletePrompt {
+        share_id: "share-1".to_string(),
+        name: "Docs".to_string(),
+    });
+    state.share_symlink_override_prompt = Some(crate::tui::state::ShareSymlinkOverridePrompt {
+        share_id: "share-2".to_string(),
+        source: "/tmp/link.txt".to_string(),
+    });
+
+    // Share delete outranks the symlink override prompt.
+    let text = render_popup_text(&state).expect("share delete prompt text");
+    assert!(text.contains("Delete share \"Docs\"?"));
+    assert!(!text.contains("Allow symlinks for this file?"));
+
+    // A local message delete prompt still outranks share deletion.
+    state.delete_message_prompt = Some(crate::tui::state::DeleteMessagePrompt {
+        message_id: 7,
+        is_group: false,
+        preview: "delete me".to_string(),
+        tab_content: p2p_app::tui_tabs::TabContent::Chat,
+    });
+    let text = render_popup_text(&state).expect("delete prompt wins");
+    assert!(text.contains("Delete this sent message from this device?"));
+    assert!(!text.contains("Delete share \"Docs\"?"));
+}
+
+#[test]
 fn test_delete_prompt_renders_and_ranks_below_group_leave() {
     let mut state = app_state();
     state.popup = Some("ad-hoc".to_string());
