@@ -75,6 +75,25 @@ void main() {
     expect(find.text('Failed to copy logs'), findsOneWidget);
   });
 
+  testWidgets('Log tab shows snackbar when clear fails', (tester) async {
+    final fake = FakeNodeApi()
+      ..getLogsOverride = () => const ['line 1', 'line 2'];
+    fake.clearLogsOverride = () async {
+      throw StateError('boom');
+    };
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: LogTab()));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Clear'));
+    await tester.pump();
+
+    expect(find.text('Failed to clear logs'), findsOneWidget);
+    expect(find.text('line 1\nline 2'), findsOneWidget);
+  });
+
   testWidgets('Log tab clear removes visible logs', (tester) async {
     var logs = <String>['line 1', 'line 2'];
     var cleared = false;

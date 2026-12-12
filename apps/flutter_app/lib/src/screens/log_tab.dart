@@ -67,11 +67,16 @@ class _LogTabState extends State<LogTab> {
 
   Future<void> _clear() async {
     if (_logs.isEmpty) return;
-    setState(() => _logs = []);
     try {
       await nodeApi.clearLogs();
+      if (!mounted) return;
+      setState(() => _logs = []);
     } catch (e) {
       debugPrint('Failed to clear logs: $e');
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Failed to clear logs')));
     }
   }
 
