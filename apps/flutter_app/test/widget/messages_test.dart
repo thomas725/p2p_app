@@ -1431,6 +1431,47 @@ void main() {
     expect(copied.single, contains('reply body'));
   });
 
+  testWidgets('broadcast selection copy includes attachment chip', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi(isRemoteTransport: true)
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      );
+    fake.formatTimeHhmmOverride = (_) => '12:00';
+    fake.loadBroadcastMessagesOverride = (_) => [
+      chatMessage(
+        id: 1,
+        msgId: 'bc-att',
+        content: '',
+        attachment: const MobileAttachment(
+          fileId: 'abc123',
+          name: 'notes.txt',
+          size: 2048,
+          sizeLabel: '2 KiB',
+          chip: '[file] notes.txt (2 KiB)',
+          mime: 'text/plain',
+        ),
+      ),
+    ];
+    nodeApi = fake;
+    final copied = _mockClipboard(tester);
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    _selectMessage(tester, HomeScreen, 0);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Copy'));
+    await tester.pumpAndSettle();
+
+    expect(copied, hasLength(1));
+    expect(copied.single, contains('[file] notes.txt (2 KiB)'));
+    expect(find.byTooltip('Copy'), findsNothing);
+  });
+
   testWidgets('broadcast copy failure shows snackbar and clears selection', (
     tester,
   ) async {
