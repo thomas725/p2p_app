@@ -21,3 +21,9 @@ Status: shipped (foundation).
   nodes as contacts.
 - End-to-end DHT discovery behavior still depends on live network/bootstrap
   conditions; tests cover the DB/cache behavior.
+
+## Follow-up (2026-12-12)
+
+- Both frontends now show the cached public-DHT routing-hint count in the
+  network details (TUI Settings/Info network pane, Flutter Network Details),
+  backed by the shared Rust `net_diag` snapshot / `getDhtRoutingCacheCount` API.
