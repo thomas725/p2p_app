@@ -562,6 +562,24 @@ class HttpNodeApi implements NodeApi {
     'broadcastSentToPeer': row.broadcastSentToPeer.toInt(),
   };
 
+  static Map<String, dynamic> contactFilterToJson(ContactFilterInput row) => {
+    'contactId': row.contactId,
+    'contactDisplayName': row.contactDisplayName,
+    'devicePeerIds': row.devicePeerIds,
+    'deviceDisplayNames': row.deviceDisplayNames,
+  };
+
+  static ContactFilterInput contactFilterFromJson(dynamic raw) {
+    final m = raw as Map<String, dynamic>;
+    return ContactFilterInput(
+      contactId: m['contactId'] as String,
+      contactDisplayName: m['contactDisplayName'] as String,
+      devicePeerIds: (m['devicePeerIds'] as List<dynamic>).cast<String>(),
+      deviceDisplayNames: (m['deviceDisplayNames'] as List<dynamic>)
+          .cast<String>(),
+    );
+  }
+
   static SwarmEventJson eventFromJson(dynamic raw) {
     final m = raw as Map<String, dynamic>;
     final pubkey = m['devicePubkey'];
@@ -1222,6 +1240,18 @@ class HttpNodeApi implements NodeApi {
       'ascending': ascending,
     }),
     contactSortFromJson,
+  );
+
+  @override
+  Future<List<ContactFilterInput>> filterContacts({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  }) async => _list(
+    await _call('filterContacts', {
+      'contacts': [for (final row in contacts) contactFilterToJson(row)],
+      'query': query,
+    }),
+    contactFilterFromJson,
   );
 
   // ── Calls ─────────────────────────────────────────────────────────────────

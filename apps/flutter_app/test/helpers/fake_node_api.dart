@@ -1361,6 +1361,35 @@ class FakeNodeApi implements NodeApi {
   sortContactsOverride;
 
   @override
+  Future<List<ContactFilterInput>> filterContacts({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  }) async {
+    _record('filterContacts', contacts.length);
+    final override = filterContactsOverride;
+    if (override != null) return override(contacts, query);
+    final q = query.toLowerCase();
+    if (q.isEmpty) return contacts;
+    bool has(String s) => s.toLowerCase().contains(q);
+    return contacts
+        .where(
+          (c) =>
+              has(c.contactId) ||
+              has(c.contactDisplayName) ||
+              c.devicePeerIds.any(has) ||
+              c.deviceDisplayNames.any(has),
+        )
+        .toList();
+  }
+
+  /// Replaces Rust's canonical contact filtering in [filterContacts] when set.
+  List<ContactFilterInput> Function(
+    List<ContactFilterInput> contacts,
+    String query,
+  )?
+  filterContactsOverride;
+
+  @override
   Future<String> startCall({required String peerId}) {
     final override = startCallOverride;
     return override != null

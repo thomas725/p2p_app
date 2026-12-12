@@ -545,6 +545,12 @@ class FrbNodeApi implements NodeApi {
     ascending: ascending,
   );
 
+  @override
+  Future<List<ContactFilterInput>> filterContacts({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  }) async => mobile.filterContacts(contacts: contacts, query: query);
+
   // ── Calls ─────────────────────────────────────────────────────────────────
 
   @override

@@ -445,6 +445,11 @@ abstract class NodeApi {
     required bool ascending,
   });
 
+  Future<List<ContactFilterInput>> filterContacts({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  });
+
   // --- Calls (signaling + Rust-owned media transport) ---
 
   Future<String> startCall({required String peerId});

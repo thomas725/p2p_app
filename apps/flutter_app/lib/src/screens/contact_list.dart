@@ -97,16 +97,29 @@ class ContactListState extends State<ContactList> {
   int _dmCount(MobileContactRow c) => c.dmCount.toInt();
   int _broadcastCount(MobileContactRow c) => c.broadcastSentToPeer.toInt();
 
+  /// Local mirror of Rust's contact-match rule, used only as a synchronous
+  /// fallback before the async Rust-backed filter resolves.
+  List<MobileContactRow> _visibleRowsLocal() {
+    if (_query.isEmpty) return widget.rows;
+    final q = _query.toLowerCase();
+    bool has(String s) => s.toLowerCase().contains(q);
+    return widget.rows
+        .where(
+          (c) =>
+              has(c.contactId) ||
+              has(c.displayName) ||
+              c.deviceRows.any((d) => has(d.peerId) || has(d.displayName)),
+        )
+        .toList();
+  }
+
   /// Contacts matching the active query (empty = no filter).
   ///
-  /// Case-insensitive substring match over the contact/device ids and display
-  /// names, mirroring the TUI's `contact_matches` so searching a peer id finds
-  /// a contact shown by its grouped user name. Filtering happens before the
-  /// Rust sort, which stays the single ordering authority.
-  List<MobileContactRow> _visibleRows() {
+  /// Rust owns the matching rule via `nodeApi.filterContacts` (FRB/web). The
+  /// local mirror is used only when the Rust call is unavailable. Filtering
+  /// happens before the Rust sort, which stays the single ordering authority.
+  Future<List<MobileContactRow>> _visibleRows() async {
     if (_query.isEmpty) return widget.rows;
-    // Rust owns the matching rule; fall back to the Dart mirror when the
-    // in-process bridge is unavailable (web/widget tests).
     final inputs = [
       for (final c in widget.rows)
         ContactFilterInput(
@@ -117,20 +130,14 @@ class ContactListState extends State<ContactList> {
         ),
     ];
     try {
-      final filtered = filterContacts(contacts: inputs, query: _query);
+      final filtered = await nodeApi.filterContacts(
+        contacts: inputs,
+        query: _query,
+      );
       final keep = {for (final f in filtered) f.contactId};
       return widget.rows.where((c) => keep.contains(c.contactId)).toList();
     } catch (_) {
-      final q = _query.toLowerCase();
-      bool has(String s) => s.toLowerCase().contains(q);
-      return widget.rows
-          .where(
-            (c) =>
-                has(c.contactId) ||
-                has(c.displayName) ||
-                c.deviceRows.any((d) => has(d.peerId) || has(d.displayName)),
-          )
-          .toList();
+      return _visibleRowsLocal();
     }
   }
 
@@ -339,7 +346,7 @@ class ContactListState extends State<ContactList> {
       '$_query:$_sortColumn:$_ascending';
 
   Future<List<MobileContactRow>> _computeSorted() async {
-    final visible = _visibleRows();
+    final visible = await _visibleRows();
     final rows = visible
         .map(
           (c) => ContactSortInput(
@@ -401,7 +408,7 @@ class ContactListState extends State<ContactList> {
 
   @override
   Widget build(BuildContext context) {
-    final sorted = _sortedCache ?? _visibleRows();
+    final sorted = _sortedCache ?? _visibleRowsLocal();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
