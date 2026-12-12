@@ -1733,6 +1733,12 @@ pub fn spawn_swarm_handler(
             // and dial them to warm routing across restarts/cold starts.
             if public_dht_effectively_enabled() {
                 dial_cached_dht_hints(&mut swarm);
+            } else if let Ok(mut conn) = crate::db::sqlite_connect()
+                && let Ok(total) = crate::dht_routing_cache::count(&mut conn)
+            {
+                crate::net_diag::record_dht_routing_cache_hints(
+                    u32::try_from(total).unwrap_or(u32::MAX),
+                );
             }
         }
         // Circuit-relay reservations (US-050 follow-up 2): listen on the
