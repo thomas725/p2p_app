@@ -306,3 +306,34 @@ fn network_details_dht_status_summary_formats_live_values() {
         "connected (Server, 7 routing peers, 3 cached hints; bootstrap 2 ok / 1 failed)"
     );
 }
+
+#[test]
+fn clear_resets_cached_hint_count_in_net_diag() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("tempdir");
+    let db = dir.path().join("dht-cache-clear.db");
+    p2p_app::db::set_db_url(db.to_str().expect("db path"));
+    p2p_app::db::init_database().expect("init db");
+
+    let mut conn = p2p_app::db::sqlite_connect().expect("conn");
+    let peer = PeerId::random();
+    let addr: Multiaddr = "/ip4/10.0.0.11/tcp/4001".parse().unwrap();
+    upsert_peer(
+        &mut conn,
+        &peer,
+        std::slice::from_ref(&addr),
+        "public_dht",
+        false,
+    )
+    .unwrap();
+    assert_eq!(p2p_app::net_diag::snapshot().dht_routing_cache_hints, 1);
+
+    let removed = p2p_app::dht_routing_cache::clear(&mut conn).unwrap();
+    assert_eq!(removed, 1);
+    assert_eq!(p2p_app::net_diag::snapshot().dht_routing_cache_hints, 0);
+    assert_eq!(p2p_app::mobile_api::get_dht_routing_cache_count(), 0);
+
+    p2p_app::db::reset_db_url();
+}
