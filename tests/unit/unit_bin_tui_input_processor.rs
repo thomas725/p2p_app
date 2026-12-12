@@ -11169,3 +11169,46 @@ fn test_contact_nickname_editor_corrects_invalid_name_then_saves() {
         });
     });
 }
+
+#[tokio::test]
+#[serial]
+async fn test_log_tab_c_clears_logs_and_resets_scroll() {
+    p2p_app::logging::clear_tui_logs();
+    p2p_app::logging::push_log("line 1");
+    p2p_app::logging::push_log("line 2");
+
+    let mut app = test_app_state();
+    let log_tab = (0..app.dynamic_tabs.total_tab_count())
+        .find(|i| matches!(app.dynamic_tabs.tab_index_to_content(*i), TabContent::Log))
+        .expect("Log tab exists");
+    app.switch_to_tab(log_tab);
+    app.log_scroll_offset = 5;
+    app.auto_scroll.log = false;
+
+    let state = Arc::new(Mutex::new(app));
+    let (swarm_cmd_tx, _swarm_cmd_rx) = mpsc::channel(1);
+    let (render_tx, mut render_rx) = mpsc::channel(1);
+
+    let exited = process_input_event(
+        InputEvent::Key(KeyEvent::new(KeyCode::Char('c'), KeyModifiers::NONE)),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    let logs = p2p_app::logging::get_tui_logs();
+    assert!(
+        !logs
+            .iter()
+            .any(|l| l.contains("line 1") || l.contains("line 2")),
+        "cleared logs still contained test lines: {logs:?}"
+    );
+    assert_eq!(s.log_scroll_offset, 0);
+    assert!(s.auto_scroll.log);
+    drop(s);
+    assert!(render_rx.try_recv().is_ok());
+    p2p_app::logging::clear_tui_logs();
+}
