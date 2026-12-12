@@ -38,7 +38,7 @@ pub struct NetworkInterfaceInfo {
 }
 
 /// Everything the "network details" views show.
-#[derive(Debug, Clone, Default, PartialEq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct NetworkDetails {
     /// OS interfaces with MAC/IPv4/IPv6.
@@ -79,6 +79,8 @@ pub struct NetworkDetails {
     pub dht_bootstrap_failures: u32,
     /// Cached public-DHT routing hints stored locally for startup warmup.
     pub dht_routing_cache_hints: u32,
+    /// Canonical DHT status summary shown by frontends.
+    pub dht_status: String,
     /// Whether our peer record was published to the DHT.
     pub dht_announced: bool,
     /// Last DHT announcement status line.
@@ -87,7 +89,57 @@ pub struct NetworkDetails {
     pub dht_announce_at: Option<f64>,
 }
 
+impl Default for NetworkDetails {
+    fn default() -> Self {
+        let mut value = Self {
+            interfaces: Vec::new(),
+            listen_addrs: Vec::new(),
+            external_addrs: Vec::new(),
+            external_candidates: Vec::new(),
+            reachability: String::new(),
+            nat_status: String::new(),
+            nat_public_addr: None,
+            nat_probe_successes: 0,
+            nat_probe_failures: 0,
+            hole_punch_attempts: 0,
+            hole_punch_successes: 0,
+            relay_reservations: Vec::new(),
+            relay_status: String::new(),
+            dht_mode: String::new(),
+            dht_connected: false,
+            dht_routing_peers: 0,
+            dht_bootstrap_successes: 0,
+            dht_bootstrap_failures: 0,
+            dht_routing_cache_hints: 0,
+            dht_status: String::new(),
+            dht_announced: false,
+            dht_announce_status: String::new(),
+            dht_announce_at: None,
+        };
+        value.dht_status = value.dht_status_summary();
+        value
+    }
+}
+
 impl NetworkDetails {
+    /// Canonical DHT status summary shown by both frontends.
+    #[must_use]
+    pub fn dht_status_summary(&self) -> String {
+        let state = if self.dht_connected {
+            "connected"
+        } else {
+            "not connected"
+        };
+        format!(
+            "{state} ({}, {} routing peers, {} cached hints; bootstrap {} ok / {} failed)",
+            self.dht_mode,
+            self.dht_routing_peers,
+            self.dht_routing_cache_hints,
+            self.dht_bootstrap_successes,
+            self.dht_bootstrap_failures
+        )
+    }
+
     /// Addresses a remote peer could use to reach us, best first.
     #[must_use]
     pub fn reachable_addresses(&self) -> Vec<String> {
@@ -219,31 +271,37 @@ struct PeerQualityEntry {
 /// `INTERFACE_CACHE_TTL_SECS`) so it can be called from a render loop.
 #[must_use]
 pub fn snapshot() -> NetworkDetails {
-    let live = live_state().lock().unwrap_or_else(PoisonError::into_inner);
-    NetworkDetails {
-        interfaces: cached_interfaces(),
-        listen_addrs: live.listen_addrs.clone(),
-        external_addrs: live.external_addrs.clone(),
-        external_candidates: live.external_candidates.clone(),
-        reachability: reachability_label(&live),
-        nat_status: live.nat_status.clone(),
-        nat_public_addr: live.nat_public_addr.clone(),
-        nat_probe_successes: live.nat_probe_successes,
-        nat_probe_failures: live.nat_probe_failures,
-        hole_punch_attempts: live.hole_punch_attempts,
-        hole_punch_successes: live.hole_punch_successes,
-        relay_reservations: live.relay_reservations.clone(),
-        relay_status: live.relay_status.clone(),
-        dht_mode: live.dht_mode.clone(),
-        dht_connected: live.dht_connected,
-        dht_routing_peers: live.dht_routing_peers,
-        dht_bootstrap_successes: live.dht_bootstrap_successes,
-        dht_bootstrap_failures: live.dht_bootstrap_failures,
-        dht_routing_cache_hints: live.dht_routing_cache_hints,
-        dht_announced: live.dht_announced,
-        dht_announce_status: live.dht_announce_status.clone(),
-        dht_announce_at: live.dht_announce_at,
-    }
+    let mut details = {
+        let live = live_state().lock().unwrap_or_else(PoisonError::into_inner);
+        NetworkDetails {
+            interfaces: Vec::new(),
+            listen_addrs: live.listen_addrs.clone(),
+            external_addrs: live.external_addrs.clone(),
+            external_candidates: live.external_candidates.clone(),
+            reachability: reachability_label(&live),
+            nat_status: live.nat_status.clone(),
+            nat_public_addr: live.nat_public_addr.clone(),
+            nat_probe_successes: live.nat_probe_successes,
+            nat_probe_failures: live.nat_probe_failures,
+            hole_punch_attempts: live.hole_punch_attempts,
+            hole_punch_successes: live.hole_punch_successes,
+            relay_reservations: live.relay_reservations.clone(),
+            relay_status: live.relay_status.clone(),
+            dht_mode: live.dht_mode.clone(),
+            dht_connected: live.dht_connected,
+            dht_routing_peers: live.dht_routing_peers,
+            dht_bootstrap_successes: live.dht_bootstrap_successes,
+            dht_bootstrap_failures: live.dht_bootstrap_failures,
+            dht_routing_cache_hints: live.dht_routing_cache_hints,
+            dht_status: String::new(),
+            dht_announced: live.dht_announced,
+            dht_announce_status: live.dht_announce_status.clone(),
+            dht_announce_at: live.dht_announce_at,
+        }
+    };
+    details.interfaces = cached_interfaces();
+    details.dht_status = details.dht_status_summary();
+    details
 }
 
 /// Clear the live state (node stop / test isolation). Interfaces keep their

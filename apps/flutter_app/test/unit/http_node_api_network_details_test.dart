@@ -23,6 +23,8 @@ void main() {
       'dhtBootstrapSuccesses': 1,
       'dhtBootstrapFailures': 0,
       'dhtRoutingCacheHints': 7,
+      'dhtStatus':
+          'connected (Server, 4 routing peers, 7 cached hints; bootstrap 1 ok / 0 failed)',
       'dhtAnnounced': false,
       'dhtAnnounceStatus': 'Not announced yet',
       'dhtAnnounceAt': null,
@@ -30,6 +32,10 @@ void main() {
 
     expect(details.dhtRoutingPeers, 4);
     expect(details.dhtRoutingCacheHints, 7);
+    expect(
+      details.dhtStatus,
+      'connected (Server, 4 routing peers, 7 cached hints; bootstrap 1 ok / 0 failed)',
+    );
   });
 
   test('networkDetailsFromJson defaults missing cached hint count to zero', () {
@@ -58,5 +64,6 @@ void main() {
     });
 
     expect(details.dhtRoutingCacheHints, 0);
+    expect(details.dhtStatus, '');
   });
 }

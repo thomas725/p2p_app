@@ -403,6 +403,7 @@ class HttpNodeApi implements NodeApi {
       dhtBootstrapSuccesses: m['dhtBootstrapSuccesses'] as int,
       dhtBootstrapFailures: m['dhtBootstrapFailures'] as int,
       dhtRoutingCacheHints: (m['dhtRoutingCacheHints'] as num?)?.toInt() ?? 0,
+      dhtStatus: m['dhtStatus'] as String? ?? '',
       dhtAnnounced: m['dhtAnnounced'] as bool,
       dhtAnnounceStatus: m['dhtAnnounceStatus'] as String,
       dhtAnnounceAt: (m['dhtAnnounceAt'] as num?)?.toDouble(),

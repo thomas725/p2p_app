@@ -65,6 +65,9 @@ class NetworkDetails {
   /// Cached public-DHT routing hints stored locally for startup warmup.
   final int dhtRoutingCacheHints;
 
+  /// Canonical DHT status summary shown by frontends.
+  final String dhtStatus;
+
   /// Whether our peer record was published to the DHT.
   final bool dhtAnnounced;
 
@@ -94,6 +97,7 @@ class NetworkDetails {
     required this.dhtBootstrapSuccesses,
     required this.dhtBootstrapFailures,
     required this.dhtRoutingCacheHints,
+    required this.dhtStatus,
     required this.dhtAnnounced,
     required this.dhtAnnounceStatus,
     this.dhtAnnounceAt,
@@ -120,6 +124,7 @@ class NetworkDetails {
       dhtBootstrapSuccesses.hashCode ^
       dhtBootstrapFailures.hashCode ^
       dhtRoutingCacheHints.hashCode ^
+      dhtStatus.hashCode ^
       dhtAnnounced.hashCode ^
       dhtAnnounceStatus.hashCode ^
       dhtAnnounceAt.hashCode;
@@ -148,6 +153,7 @@ class NetworkDetails {
           dhtBootstrapSuccesses == other.dhtBootstrapSuccesses &&
           dhtBootstrapFailures == other.dhtBootstrapFailures &&
           dhtRoutingCacheHints == other.dhtRoutingCacheHints &&
+          dhtStatus == other.dhtStatus &&
           dhtAnnounced == other.dhtAnnounced &&
           dhtAnnounceStatus == other.dhtAnnounceStatus &&
           dhtAnnounceAt == other.dhtAnnounceAt;

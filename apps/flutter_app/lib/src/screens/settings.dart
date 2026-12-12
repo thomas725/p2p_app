@@ -1347,7 +1347,6 @@ class _SettingsState extends State<Settings> {
   }
 
   Widget _networkDetailsCard(NetworkDetails net) {
-    final dhtState = net.dhtConnected ? 'connected' : 'not connected';
     final nat = net.natPublicAddr == null
         ? net.natStatus
         : '${net.natStatus} (${net.natPublicAddr})';
@@ -1394,11 +1393,7 @@ class _SettingsState extends State<Settings> {
             _statusRow(
               Icons.hub,
               'DHT',
-              '$dhtState (${net.dhtMode}, '
-                  '${net.dhtRoutingPeers} routing peers, '
-                  '${net.dhtRoutingCacheHints} cached hints; bootstrap '
-                  '${net.dhtBootstrapSuccesses} ok / '
-                  '${net.dhtBootstrapFailures} failed)',
+              net.dhtStatus,
               key: const Key('network-dht'),
             ),
             _statusRow(

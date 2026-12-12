@@ -84,6 +84,8 @@ final _network = NetworkDetails(
   dhtBootstrapSuccesses: 2,
   dhtBootstrapFailures: 0,
   dhtRoutingCacheHints: 3,
+  dhtStatus:
+      'connected (Server, 7 routing peers, 3 cached hints; bootstrap 2 ok / 0 failed)',
   dhtAnnounced: true,
   dhtAnnounceStatus: 'Published to DHT',
   dhtAnnounceAt: 1700000000,
@@ -110,6 +112,7 @@ NetworkDetails _networkWithListenAddrs(List<String> listenAddrs) {
     dhtBootstrapSuccesses: _network.dhtBootstrapSuccesses,
     dhtBootstrapFailures: _network.dhtBootstrapFailures,
     dhtRoutingCacheHints: _network.dhtRoutingCacheHints,
+    dhtStatus: _network.dhtStatus,
     dhtAnnounced: _network.dhtAnnounced,
     dhtAnnounceStatus: _network.dhtAnnounceStatus,
     dhtAnnounceAt: _network.dhtAnnounceAt,

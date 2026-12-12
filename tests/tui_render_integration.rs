@@ -1346,7 +1346,7 @@ mod render_tests {
     fn test_render_settings_content_network_details() {
         let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
         let mut state = TuiRenderState::new();
-        state.network = p2p_app::net_diag::NetworkDetails {
+        let mut network = p2p_app::net_diag::NetworkDetails {
             interfaces: vec![p2p_app::net_diag::NetworkInterfaceInfo {
                 name: "eth0".to_string(),
                 mac: Some("aa:bb:cc:dd:ee:ff".to_string()),
@@ -1375,6 +1375,8 @@ mod render_tests {
             dht_announce_status: "Announced to the DHT".to_string(),
             ..p2p_app::net_diag::NetworkDetails::default()
         };
+        network.dht_status = network.dht_status_summary();
+        state.network = network;
 
         terminal
             .draw(|f| render_settings_content(f, f.area(), &state))
