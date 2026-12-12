@@ -50,10 +50,10 @@ impl AppState {
     /// [`Self::resort_peers`]. `previous` is the contact id selected before the
     /// list changed; callers that re-sort must capture it before rebuilding.
     fn apply_contact_search_with(&mut self, previous: Option<String>) {
-        if self.contact_search.is_empty() {
+        let query = self.contact_search.clone();
+        if query.trim().is_empty() {
             self.contacts.clone_from(&self.contacts_all);
         } else {
-            let query = self.contact_search.to_lowercase();
             self.contacts = self
                 .contacts_all
                 .iter()
