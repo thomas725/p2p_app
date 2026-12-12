@@ -1637,11 +1637,15 @@ fn dial_cached_dht_hints(swarm: &mut Swarm<AppBehaviour>) {
             return;
         }
     };
+    let local_peer = *swarm.local_peer_id();
     let mut dialed = 0_usize;
     for hint in hints {
         let Ok(peer_id) = hint.peer_id.parse::<libp2p::PeerId>() else {
             continue;
         };
+        if peer_id == local_peer || crate::blocklist::is_blocked(&peer_id.to_string()) {
+            continue;
+        }
         for addr in hint.addresses {
             let Ok(mut ma) = addr.parse::<libp2p::Multiaddr>() else {
                 continue;
