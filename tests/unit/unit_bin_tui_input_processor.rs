@@ -3196,6 +3196,49 @@ fn test_c_key_on_log_tab_clears_logs() {
     );
 }
 
+#[test]
+#[serial(logging)]
+fn test_ctrl_c_on_log_tab_copies_all_logs() {
+    p2p_app::init_logging();
+    p2p_app::clear_tui_logs();
+    p2p_app::push_log("[INFO] alpha".to_string());
+    p2p_app::push_log("[ERROR] beta".to_string());
+
+    let mut state = test_app_state();
+    state.active_tab = p2p_app::tui_tabs::FIXED_TAB_COUNT;
+    assert_eq!(
+        state.dynamic_tabs.tab_index_to_content(state.active_tab),
+        TabContent::Log
+    );
+    let state = Arc::new(Mutex::new(state));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let _ = process_key_event(
+            KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+
+        let guard = state.lock().await;
+        let payload = guard
+            .pending_clipboard
+            .last()
+            .expect("clipboard payload queued");
+        assert!(payload.contains("[INFO] alpha"), "{payload}");
+        assert!(payload.contains("[ERROR] beta"), "{payload}");
+        let alpha = payload.find("[INFO] alpha").expect("alpha position");
+        let beta = payload.find("[ERROR] beta").expect("beta position");
+        assert!(alpha < beta, "logs should preserve order: {payload}");
+    });
+
+    p2p_app::clear_tui_logs();
+}
+
 // ── call overlay (start / accept / decline / cancel / hang up) ─────────────
 
 fn call_state(peer: &str, state: p2p_app::CallState) -> AppState {
