@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       448 |
 | Avg Chars/Rust File   |    17,145 |
 | Total Dart Files      |        69 |
-| Total Dart Lines      |    33,334 |
-| Total Dart Chars      | 1,064,288 |
+| Total Dart Lines      |    33,328 |
+| Total Dart Chars      | 1,064,055 |
 | Avg Lines/Dart File   |       483 |
-| Avg Chars/Dart File   |    15,424 |
+| Avg Chars/Dart File   |    15,421 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 190 files, 86,433 lines, 3,092,874 characters
+**Grand Total:** 190 files, 86,427 lines, 3,092,641 characters
 
 ## Rust Source Files
 
@@ -177,7 +177,7 @@
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2477 | 83721 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11056 | 393245 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 11099 | 394676 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30014 |     5 | Unit tests for TUI message handlers   |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1736 | 59996 |     9 | Test file                             |
 
-**Total:** 76 test files, 48,601 lines, 1,665,056 characters
+**Total:** 76 test files, 48,644 lines, 1,666,487 characters
 
 ## Dart Source Files
 
@@ -258,12 +258,12 @@
 | lib/src/rust | settings.dart                    |     5 |  1838 |    56 |        - |       - | Settings screen                  |
 | lib/src/rust | shares.dart                      |     5 |  4405 |   159 |        - |       - | Dart source file                 |
 | lib/src/rust | theme.dart                       |     5 |  1851 |    68 |        - |       - | Dart source file                 |
-| lib          | call_screen.dart                 |     9 | 16568 |   513 |        - |       - | Call overlay screen              |
-| lib          | contact_list.dart                |    10 | 20398 |   619 |        - |       - | Contacts roster screen           |
+| lib          | call_screen.dart                 |     9 | 16054 |   499 |        - |       - | Call overlay screen              |
+| lib          | contact_list.dart                |    10 | 20259 |   616 |        - |       - | Contacts roster screen           |
 | lib          | dm_chat.dart                     |     8 | 30274 |   851 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 15787 |   456 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |     9 |  7448 |   247 |        - |       - | Group list screen                |
-| lib          | home.dart                        |    10 | 69557 |  1943 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                        |    10 | 69482 |  1941 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    10 | 13763 |   429 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  4040 |   138 |        - |       - | Log tab screen                   |
@@ -284,7 +284,7 @@
 | lib          | call_audio_platform_android.dart |     4 |  3895 |   102 |        - |       - | Dart source file                 |
 | lib          | call_audio_platform_linux.dart   |     4 |  5524 |   191 |        - |       - | Dart source file                 |
 | lib          | call_audio_platform_web.dart     |     5 |  7096 |   192 |        - |       - | Dart source file                 |
-| lib          | event_bus.dart                   |     2 |  1813 |    45 |        - |       - | Node event fan-out               |
+| lib          | event_bus.dart                   |     1 |  2058 |    51 |        - |       - | Node event fan-out               |
 | lib          | location.dart                    |     3 |  4274 |   117 |        - |       - | Dart source file                 |
 | lib          | location_device.dart             |     2 |   795 |    17 |        - |       - | Dart source file                 |
 | lib          | location_device_io.dart          |     5 |  4064 |   119 |        - |       - | Dart source file                 |
@@ -292,8 +292,8 @@
 | lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
 | lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
 | lib          | notifications.dart               |     3 |  7050 |   202 |        - |       - | Dart source file                 |
-| lib          | notifications_platform.dart      |     3 |  3190 |   105 |        - |       - | Dart source file                 |
-| lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
+| lib          | notifications_platform.dart      |     3 |  3158 |   103 |        - |       - | Dart source file                 |
+| lib          | notifications_platform_web.dart  |     3 |  3024 |    74 |        - |       - | Dart source file                 |
 | lib          | reply.dart                       |     4 |  2991 |    80 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart               |     1 |  1171 |    29 |        - |       - | Dart source file                 |
 | lib          | share_peers.dart                 |     3 |  1893 |    47 |        - |       - | Dart source file                 |
@@ -302,7 +302,7 @@
 | lib          | ui_utils.dart                    |     3 |  3237 |    91 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 69 files, 33,334 lines, 1,064,288 characters
+**Total:** 69 files, 33,328 lines, 1,064,055 characters
 
 ## Dart Test Files
 
@@ -322,15 +322,15 @@
 | unit    | notifications_test.dart                |   117 |  4343 |     5 | Dart test file                        |
 | unit    | shares_json_test.dart                  |    29 |   966 |     3 | Dart test file                        |
 | unit    | ui_utils_test.dart                     |    40 |  1442 |     4 | Dart test file                        |
-| util    | linux_desktop_integration_test.dart    |    93 |  3624 |     5 | Dart test file                        |
+| util    | linux_desktop_integration_test.dart    |   101 |  3594 |     6 | Dart test file                        |
 | util    | name_origin_test.dart                  |    65 |  2027 |     4 | Dart test file                        |
-| util    | notifications_delivery_linux_test.dart |   120 |  3787 |     7 | Dart test file                        |
-| util    | notifications_platform_linux_test.dart |   118 |  3955 |     5 | Dart test file                        |
+| util    | notifications_delivery_linux_test.dart |   135 |  4481 |     6 | Dart test file                        |
+| util    | notifications_platform_linux_test.dart |   122 |  3820 |     5 | Dart test file                        |
 | util    | reply_test.dart                        |   339 |  8978 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart              |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | broadcast_chat_test.dart               |   261 |  8181 |    12 | Dart test file                        |
-| widget  | call_screen_test.dart                  |   738 | 22511 |    12 | Call screen widget tests              |
-| widget  | contact_list_test.dart                 |   938 | 30854 |     7 | Contacts roster widget tests          |
+| widget  | call_screen_test.dart                  |   741 | 22445 |    12 | Call screen widget tests              |
+| widget  | contact_list_test.dart                 |   938 | 30848 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart               |    71 |  1965 |     3 | Device-binding prompt tests           |
 | widget  | dm_chat_session_test.dart              |   969 | 30256 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart               |   288 |  9088 |     6 | Dart test file                        |
@@ -361,7 +361,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 52 test files, 19,710 lines, 614,964 characters
+**Total:** 52 test files, 19,740 lines, 615,421 characters
 
 ## Kotlin Source Files
 
