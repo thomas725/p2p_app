@@ -6,9 +6,9 @@
 #![allow(clippy::all)]
 
 use crate::generated::schema::{
-    app_settings, blocked_peers, contacts, device_bindings, dm_outbox, files, group_members,
-    group_messages, groups, identities, message_reactions, message_receipts, messages,
-    network_peers, peer_sessions, peers, share_entries, share_grants, shares, users,
+    app_settings, blocked_peers, contacts, device_bindings, dht_routing_cache, dm_outbox, files,
+    group_members, group_messages, groups, identities, message_reactions, message_receipts,
+    messages, network_peers, peer_sessions, peers, share_entries, share_grants, shares, users,
 };
 
 use chrono::NaiveDateTime;
@@ -394,4 +394,20 @@ pub struct ShareEntryRow {
     pub size: i64,
     /// Best-effort MIME type hint
     pub mime: Option<String>,
+}
+
+/// Queryable struct for the `dht_routing_cache` table (public-DHT startup hints)
+#[derive(Queryable, Selectable, Debug, Clone)]
+#[diesel(table_name = dht_routing_cache)]
+pub struct DhtRoutingCacheRow {
+    /// Remote peer id (libp2p base58)
+    pub peer_id: String,
+    /// JSON array of multiaddr strings
+    pub addresses_json: String,
+    /// Last time this peer was seen on the public DHT
+    pub last_seen: NaiveDateTime,
+    /// Last time we successfully connected/dialed
+    pub last_success: Option<NaiveDateTime>,
+    /// Discovery source (e.g. "`public_dht`")
+    pub source: String,
 }

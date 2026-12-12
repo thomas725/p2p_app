@@ -6,9 +6,10 @@
 #![allow(clippy::all)]
 
 use crate::generated::schema::{
-    app_settings, blocked_peers, broadcast_recipients, contacts, device_bindings, dm_outbox, files,
-    group_members, group_messages, groups, identities, message_reactions, message_receipts,
-    messages, network_peers, peer_sessions, peers, share_entries, share_grants, shares, users,
+    app_settings, blocked_peers, broadcast_recipients, contacts, device_bindings,
+    dht_routing_cache, dm_outbox, files, group_members, group_messages, groups, identities,
+    message_reactions, message_receipts, messages, network_peers, peer_sessions, peers,
+    share_entries, share_grants, shares, users,
 };
 use diesel::Insertable;
 
@@ -314,4 +315,15 @@ pub struct NewShareEntry {
     pub size: i64,
     /// Best-effort MIME type hint
     pub mime: Option<String>,
+}
+
+/// Insertable struct for the `dht_routing_cache` table
+#[derive(Insertable, Debug, Clone)]
+#[diesel(table_name = dht_routing_cache)]
+pub struct NewDhtRoutingCacheEntry<'a> {
+    pub peer_id: &'a str,
+    pub addresses_json: &'a str,
+    pub last_seen: NaiveDateTime,
+    pub last_success: Option<NaiveDateTime>,
+    pub source: &'a str,
 }

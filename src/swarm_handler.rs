@@ -229,6 +229,28 @@ async fn handle_kad_query(
 }
 
 #[cfg(feature = "kad")]
+fn cache_dht_peer_hints(entries: &[(libp2p::PeerId, Vec<libp2p::Multiaddr>)]) {
+    if !public_dht_effectively_enabled() {
+        return;
+    }
+    let Ok(mut conn) = crate::db::sqlite_connect() else {
+        return;
+    };
+    for (peer_id, addrs) in entries {
+        if addrs.is_empty() || crate::blocklist::is_blocked(&peer_id.to_string()) {
+            continue;
+        }
+        if let Err(e) =
+            crate::dht_routing_cache::upsert_peer(&mut conn, peer_id, addrs, "public_dht", false)
+        {
+            p2plog_debug(format!(
+                "Failed to cache DHT routing hint for {peer_id}: {e}"
+            ));
+        }
+    }
+}
+
+#[cfg(feature = "kad")]
 async fn finish_peer_lookup(
     id: libp2p::kad::QueryId,
     result: Result<Vec<libp2p::kad::PeerInfo>, String>,
@@ -254,6 +276,7 @@ async fn finish_peer_lookup(
                 .into_iter()
                 .map(|info| (info.peer_id, info.addrs))
                 .collect::<Vec<_>>();
+            cache_dht_peer_hints(&entries);
             let addresses = crate::peer_lookup::dial_addresses_for_peer(&peer, entries);
             if let Some(first) = addresses.first() {
                 dial_peer(first, swarm);
@@ -771,6 +794,9 @@ async fn handle_connection_event(
         Libp2pSwarmEvent::ConnectionEstablished { peer_id, .. } => {
             let peer_id_str = peer_id.to_string();
             handle_connection_established(peer_id, event_tx, swarm, relays, announced).await;
+            if let Ok(mut conn) = crate::db::sqlite_connect() {
+                let _ = crate::dht_routing_cache::mark_success(&mut conn, &peer_id);
+            }
             // Store-and-forward: retry any sealed DMs addressed to this peer
             // that were parked while it was offline.
             match crate::dm_outbox::pending_for(&peer_id_str) {
@@ -1588,6 +1614,54 @@ fn bootstrap_addrs() -> Vec<libp2p::Multiaddr> {
     Vec::new()
 }
 
+#[cfg(feature = "kad")]
+fn public_dht_effectively_enabled() -> bool {
+    if crate::settings::lan_only() {
+        return false;
+    }
+    crate::settings::public_dht_env_override().unwrap_or_else(crate::settings::public_dht_enabled)
+}
+
+#[cfg(feature = "kad")]
+fn dial_cached_dht_hints(swarm: &mut Swarm<AppBehaviour>) {
+    let Ok(mut conn) = crate::db::sqlite_connect() else {
+        return;
+    };
+    let hints = match crate::dht_routing_cache::load_startup_hints(
+        &mut conn,
+        crate::dht_routing_cache::DEFAULT_HINT_LIMIT,
+    ) {
+        Ok(hints) => hints,
+        Err(e) => {
+            p2plog_debug(format!("Failed to load DHT routing cache: {e}"));
+            return;
+        }
+    };
+    let mut dialed = 0_usize;
+    for hint in hints {
+        let Ok(peer_id) = hint.peer_id.parse::<libp2p::PeerId>() else {
+            continue;
+        };
+        for addr in hint.addresses {
+            let Ok(mut ma) = addr.parse::<libp2p::Multiaddr>() else {
+                continue;
+            };
+            if !addr.ends_with(&format!("/p2p/{peer_id}")) {
+                ma.push(libp2p::multiaddr::Protocol::P2p(peer_id));
+            }
+            if swarm.dial(ma.clone()).is_ok() {
+                dialed = dialed.saturating_add(1);
+            }
+            swarm.behaviour_mut().kad.add_address(&peer_id, ma);
+        }
+    }
+    if dialed > 0 {
+        p2plog_debug(format!(
+            "Dialed {dialed} cached DHT routing hint address(es)"
+        ));
+    }
+}
+
 /// Parse a comma-separated bootstrap list, dropping entries that do not parse.
 #[cfg(feature = "kad")]
 fn parse_bootstrap_addrs(list: &str) -> Vec<libp2p::Multiaddr> {
@@ -1647,6 +1721,11 @@ pub fn spawn_swarm_handler(
                         p2plog_debug(format!("Failed to dial bootstrap peer {addr}: {e}"));
                     }
                 }
+            }
+            // Load cached public-DHT routing hints (separate from contacts/peers)
+            // and dial them to warm routing across restarts/cold starts.
+            if public_dht_effectively_enabled() {
+                dial_cached_dht_hints(&mut swarm);
             }
         }
         // Circuit-relay reservations (US-050 follow-up 2): listen on the

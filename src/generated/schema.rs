@@ -284,6 +284,16 @@ diesel::table! {
 }
 
 diesel::table! {
+    dht_routing_cache (peer_id) {
+        peer_id -> Text,
+        addresses_json -> Text,
+        last_seen -> Timestamp,
+        last_success -> Nullable<Timestamp>,
+        source -> Text,
+    }
+}
+
+diesel::table! {
     share_grants (id) {
         id -> Integer,
         share_id -> Text,
@@ -326,5 +336,6 @@ diesel::allow_tables_to_appear_in_same_query!(
     share_entries,
     share_grants,
     shares,
+    dht_routing_cache,
     users,
 );

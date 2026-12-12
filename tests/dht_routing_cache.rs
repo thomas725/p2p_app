@@ -1,0 +1,51 @@
+use diesel::Connection;
+use diesel_migrations::MigrationHarness;
+use libp2p::{Multiaddr, PeerId};
+use p2p_app::dht_routing_cache::{
+    DEFAULT_MAX_AGE_DAYS, clear, load_startup_hints, mark_success, prune, upsert_peer,
+};
+
+fn test_conn() -> diesel::SqliteConnection {
+    let mut conn = diesel::SqliteConnection::establish(":memory:").expect("in-memory sqlite");
+    conn.run_pending_migrations(p2p_app::MIGRATIONS)
+        .expect("migrations");
+    conn
+}
+
+#[test]
+fn upsert_load_and_prune_routing_hints() {
+    let mut conn = test_conn();
+    let peer = PeerId::random();
+    let addr: Multiaddr = "/ip4/127.0.0.1/tcp/4001".parse().unwrap();
+
+    upsert_peer(
+        &mut conn,
+        &peer,
+        std::slice::from_ref(&addr),
+        "public_dht",
+        false,
+    )
+    .unwrap();
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(hints.len(), 1);
+    assert_eq!(hints[0].peer_id, peer.to_string());
+    assert!(hints[0].addresses.iter().any(|a| a.contains("127.0.0.1")));
+
+    mark_success(&mut conn, &peer).unwrap();
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert!(hints[0].last_success.is_some());
+
+    let removed = prune(&mut conn, 0, DEFAULT_MAX_AGE_DAYS).unwrap();
+    assert!(removed >= 1);
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(hints.len(), 0);
+}
+
+#[test]
+fn clear_removes_rows() {
+    let mut conn = test_conn();
+    let peer = PeerId::random();
+    let addr: Multiaddr = "/ip4/1.2.3.4/tcp/1".parse().unwrap();
+    upsert_peer(&mut conn, &peer, &[addr], "public_dht", false).unwrap();
+    assert_eq!(clear(&mut conn).unwrap(), 1);
+}

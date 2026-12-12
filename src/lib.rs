@@ -66,6 +66,7 @@ pub mod connected;
 pub mod contacts;
 pub mod db;
 pub mod db_encryption;
+pub mod dht_routing_cache;
 pub mod direct_invite;
 pub mod dm_outbox;
 pub mod e2e;

@@ -244,7 +244,7 @@ fn test_build_swarm_supports_dnsaddr_bootstrap_multiaddrs() {
                 .parse()
                 .expect("dnsaddr multiaddr should parse");
 
-        match swarm.dial(addr.clone()) {
+        match swarm.dial(addr) {
             Ok(()) => {}
             Err(e) => {
                 let msg = e.to_string();
