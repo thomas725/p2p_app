@@ -1370,6 +1370,7 @@ mod render_tests {
             dht_routing_peers: 7,
             dht_bootstrap_successes: 2,
             dht_bootstrap_failures: 0,
+            dht_routing_cache_hints: 3,
             dht_announced: true,
             dht_announce_status: "Announced to the DHT".to_string(),
             ..p2p_app::net_diag::NetworkDetails::default()
@@ -1403,8 +1404,8 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("DHT: connected (Server, 7 routing peers; bootstrap 2 ok / 0")
-                && text.contains("failed)"),
+            text.contains("DHT: connected (Server, 7 routing peers, 3 cached hints;")
+                && text.contains("bootstrap 2 ok / 0 failed)"),
             "got: {text:?}"
         );
         assert!(
