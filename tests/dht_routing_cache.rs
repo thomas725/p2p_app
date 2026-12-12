@@ -289,3 +289,20 @@ fn network_details_default_dht_status_is_consistent() {
     );
     assert_eq!(details.dht_status_summary(), details.dht_status);
 }
+
+#[test]
+fn network_details_dht_status_summary_formats_live_values() {
+    let details = p2p_app::net_diag::NetworkDetails {
+        dht_mode: "Server".to_string(),
+        dht_connected: true,
+        dht_routing_peers: 7,
+        dht_bootstrap_successes: 2,
+        dht_bootstrap_failures: 1,
+        dht_routing_cache_hints: 3,
+        ..p2p_app::net_diag::NetworkDetails::default()
+    };
+    assert_eq!(
+        details.dht_status_summary(),
+        "connected (Server, 7 routing peers, 3 cached hints; bootstrap 2 ok / 1 failed)"
+    );
+}
