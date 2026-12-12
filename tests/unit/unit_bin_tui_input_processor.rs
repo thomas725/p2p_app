@@ -6499,6 +6499,41 @@ async fn test_ctrl_c_on_empty_dm_does_not_queue_clipboard() {
 }
 
 #[tokio::test]
+async fn test_ctrl_c_copies_selected_edited_dm_message() {
+    let mut s = test_app_state();
+    s.dynamic_tabs.add_dm_tab("peer-dm".to_string());
+    s.active_tab = p2p_app::tui_tabs::FIXED_TAB_COUNT;
+    let dm = TabContent::Direct("peer-dm".to_string());
+    s.dm_messages.insert(
+        "peer-dm".to_string(),
+        std::collections::VecDeque::from(["12:00 [Alice] hello (edited)".to_string()]),
+    );
+    s.dm_message_ids.insert(
+        "peer-dm".to_string(),
+        std::collections::VecDeque::from([Some("id-1".to_string())]),
+    );
+    assert!(s.select_message(&dm, 0));
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let s = state.lock().await;
+    assert_eq!(
+        s.pending_clipboard,
+        vec!["12:00 [Alice] hello (edited)".to_string()]
+    );
+}
+
+#[tokio::test]
 async fn test_ctrl_c_on_empty_group_does_not_queue_clipboard() {
     let mut s = test_app_state();
     let group_tab = s
