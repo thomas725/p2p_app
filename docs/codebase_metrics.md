@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       448 |
 | Avg Chars/Rust File   |    17,146 |
 | Total Dart Files      |        69 |
-| Total Dart Lines      |    33,328 |
-| Total Dart Chars      | 1,064,163 |
+| Total Dart Lines      |    33,334 |
+| Total Dart Chars      | 1,064,288 |
 | Avg Lines/Dart File   |       483 |
-| Avg Chars/Dart File   |    15,422 |
+| Avg Chars/Dart File   |    15,424 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 190 files, 86,433 lines, 3,092,964 characters
+**Grand Total:** 190 files, 86,439 lines, 3,093,089 characters
 
 ## Rust Source Files
 
@@ -178,7 +178,7 @@
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2477 | 83721 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 10924 | 389331 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 10956 | 390258 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30014 |     5 | Unit tests for TUI message handlers   |
@@ -227,7 +227,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1736 | 59996 |     9 | Test file                             |
 
-**Total:** 77 test files, 48,755 lines, 1,669,489 characters
+**Total:** 77 test files, 48,787 lines, 1,670,416 characters
 
 ## Dart Source Files
 
@@ -268,7 +268,7 @@
 | lib          | location_share.dart              |    10 | 13763 |   429 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  4040 |   138 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                    |    13 | 53759 |  1661 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                    |    13 | 53884 |  1667 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                    |    14 | 67006 |  2070 |        - |       - | Settings screen                  |
@@ -303,7 +303,7 @@
 | lib          | ui_utils.dart                    |     3 |  3237 |    91 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 69 files, 33,328 lines, 1,064,163 characters
+**Total:** 69 files, 33,334 lines, 1,064,288 characters
 
 ## Dart Test Files
 
@@ -347,7 +347,7 @@
 | widget  | location_track_test.dart               |   169 |  5347 |     4 | Dart test file                        |
 | widget  | log_tab_test.dart                      |   184 |  6120 |     4 | Dart test file                        |
 | widget  | message_input_bar_test.dart            |    58 |  1893 |     6 | Dart test file                        |
-| widget  | messages_test.dart                     |  3525 | 106878 |    10 | Chat widget tests                     |
+| widget  | messages_test.dart                     |  3566 | 108076 |    10 | Chat widget tests                     |
 | widget  | peer_info_test.dart                    |   534 | 16075 |     9 | Peer Info widget tests                |
 | widget  | public_dht_test.dart                   |   193 |  5472 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart           |   105 |  3379 |     3 | Dart test file                        |
@@ -362,7 +362,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 52 test files, 19,669 lines, 613,766 characters
+**Total:** 52 test files, 19,710 lines, 614,964 characters
 
 ## Kotlin Source Files
 

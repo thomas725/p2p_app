@@ -6795,6 +6795,38 @@ async fn test_log_tab_copy_then_clear_flow() {
 
 #[tokio::test]
 #[serial]
+async fn test_c_on_chat_tab_types_input_and_does_not_clear_logs() {
+    p2p_app::init_logging();
+    let mut s = test_app_state();
+    p2p_app::clear_tui_logs();
+    p2p_app::p2plog_info("keep me");
+    s.active_tab = 0; // Chat
+    assert!(matches!(
+        s.dynamic_tabs.tab_index_to_content(s.active_tab),
+        TabContent::Chat
+    ));
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(4);
+
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Char('c'), KeyModifiers::NONE),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    assert!(!exited);
+    let logs = p2p_app::get_tui_logs();
+    assert!(logs.iter().any(|l| l.contains("keep me")), "{logs:?}");
+    let st = state.lock().await;
+    assert_eq!(st.chat_input.lines().join(""), "c");
+    p2p_app::clear_tui_logs();
+}
+
+#[tokio::test]
+#[serial]
 async fn test_ctrl_c_on_empty_log_tab_does_not_queue_clipboard() {
     p2p_app::init_logging();
     let mut s = test_app_state();
