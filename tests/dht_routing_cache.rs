@@ -274,3 +274,18 @@ fn net_diag_reset_preserves_cached_hint_count() {
 
     p2p_app::db::reset_db_url();
 }
+
+#[test]
+fn network_details_default_dht_status_is_consistent() {
+    let details = p2p_app::net_diag::NetworkDetails::default();
+    assert_eq!(details.reachability, "Unknown");
+    assert_eq!(details.nat_status, "Unknown");
+    assert_eq!(details.relay_status, "No relay reservation");
+    assert_eq!(details.dht_mode, "Unknown");
+    assert_eq!(details.dht_announce_status, "Not announced yet");
+    assert_eq!(
+        details.dht_status,
+        "not connected (Unknown, 0 routing peers, 0 cached hints; bootstrap 0 ok / 0 failed)"
+    );
+    assert_eq!(details.dht_status_summary(), details.dht_status);
+}
