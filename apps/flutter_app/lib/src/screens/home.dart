@@ -50,9 +50,8 @@ import 'package:p2p_app_flutter/src/util/share_peers.dart'
 /// peer's `device_binding_intro` arrives; accepting mints a signed claim that
 /// adds that peer's device to our user's device-set.
 ///
-/// Test-only seam: [accept] replaces the FFI-backed `acceptDeviceBinding` call
-/// so widget tests can exercise the flow without a loaded Rust library.
-@visibleForTesting
+/// [accept] performs the bind (defaults to the FFI-backed `acceptDeviceBinding`
+/// in production; injectable for widget tests).
 Future<void> promptDeviceBinding(
   BuildContext context, {
   required String peerId,
@@ -89,11 +88,10 @@ Future<void> promptDeviceBinding(
 /// matches it against the stored invite's sender before signing the decision.
 /// It is deliberately not this install's own peer id.
 ///
-/// Test-only seam: [respond] replaces the FFI-backed `respondFriendRequest`
-/// call so widget tests can exercise the dialog without a loaded Rust library.
+/// [respond] performs the signed decision (defaults to the FFI-backed
+/// `respondFriendRequest` in production; injectable for widget tests).
 /// [activeDismissers] lets the caller dismiss a stale dialog when Rust resolves
 /// the same request id out of band.
-@visibleForTesting
 Future<bool?> promptFriendRequest(
   BuildContext context, {
   required String requestId,

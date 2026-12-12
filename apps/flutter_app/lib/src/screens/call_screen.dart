@@ -91,18 +91,15 @@ class CallScreen extends StatefulWidget {
   /// The main-tab index to mark active in the bottom nav.
   final int currentTab;
 
-  /// Test-only seam replacing the FFI-backed `sendCallSignal` call.
-  @visibleForTesting
+  /// Optional send implementation; defaults to the Rust-backed `nodeApi.sendCallSignal`.
   final SendCallSignalOverride? sendSignalOverride;
 
-  /// Test-only seams for the media session and its audio callbacks.
-  @visibleForTesting
+  /// Optional media-session callbacks; defaults to Rust-backed media commands.
   final CallMediaOverrides? mediaOverrides;
 
   /// Device microphone/speaker adapter. Defaults to the platform
-  /// implementation (browser Web Audio on web, a no-op on native); tests
-  /// inject a fake so no audio device is touched.
-  @visibleForTesting
+  /// implementation (browser Web Audio on web, a no-op on native); injectable
+  /// for tests or alternate audio backends.
   final CallAudioAdapter? audioAdapter;
 
   @override
