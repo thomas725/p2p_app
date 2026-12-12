@@ -52,4 +52,19 @@ void main() {
     publishEvent(event);
     expect(a, hasLength(1));
   });
+
+  test('publishEvent is safe when no sink is installed', () {
+    soundDelivery = () async {};
+    systemDelivery = ({required String title, required String body}) async {};
+    setEventSink(null);
+
+    final event = SwarmEventJson(
+      eventType: 'message',
+      peerId: 'peer-3',
+      content: 'ignored',
+      encrypted: false,
+    );
+
+    expect(() => publishEvent(event), returnsNormally);
+  });
 }
