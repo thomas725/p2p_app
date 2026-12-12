@@ -5,10 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 
-/// Test-only seam for [ContactListState]: replaces the FFI-backed `sortContacts`
-/// call so widget tests can exercise sorting without a loaded Rust library.
-@visibleForTesting
-typedef SortContactsOverride =
+/// Sorts contact rows for display. Defaults to the Rust-backed
+/// `nodeApi.sortContacts`; injectable for tests and alternate frontends.
+typedef SortContactsFn =
     List<ContactSortInput> Function(
       List<ContactSortInput> rows,
       int column,
@@ -64,10 +63,8 @@ class ContactList extends StatefulWidget {
   /// Muted contacts stay listed; existing history is kept.
   final Set<String> blockedPeerIds;
 
-  /// Test-only seam: when set, replaces the FFI-backed `sortContacts` call so
-  /// widget tests can exercise sorting without a loaded Rust library.
-  @visibleForTesting
-  final SortContactsOverride? sortOverride;
+  /// Optional sort implementation; defaults to Rust-backed `nodeApi.sortContacts`.
+  final SortContactsFn? sortOverride;
 
   @override
   State<ContactList> createState() => ContactListState();

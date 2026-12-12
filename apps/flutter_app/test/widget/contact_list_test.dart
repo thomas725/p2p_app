@@ -92,7 +92,7 @@ List<ContactSortInput> _sortLikeRust(
 
 Widget _app({
   required List<MobileContactRow> rows,
-  SortContactsOverride? sortOverride,
+  SortContactsFn? sortOverride,
   void Function(MobileContactRow, MobileContactDevice)? onOpenInfo,
   void Function(MobileContactRow, MobileContactDevice)? onOpenDm,
   void Function(MobileContactDevice)? onLinkDevice,
