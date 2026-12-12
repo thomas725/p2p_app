@@ -442,3 +442,49 @@ fn build_contact_rows_is_pure_and_groups_live_inputs() {
         .collect();
     assert_eq!(ids, vec!["dev-C", "alice"], "name desc via display names");
 }
+
+#[test]
+fn contact_matches_fields_is_case_insensitive_and_checks_all_fields() {
+    assert!(crate::contacts::contact_matches_fields(
+        "   ",
+        "id",
+        "Name",
+        std::iter::empty(),
+        std::iter::empty(),
+    ));
+    assert!(crate::contacts::contact_matches_fields(
+        "ABC",
+        "xxABCyy",
+        "Name",
+        std::iter::empty(),
+        std::iter::empty(),
+    ));
+    assert!(crate::contacts::contact_matches_fields(
+        "ali",
+        "id",
+        "Alice",
+        std::iter::empty(),
+        std::iter::empty(),
+    ));
+    assert!(crate::contacts::contact_matches_fields(
+        "peer-42",
+        "id",
+        "Name",
+        ["peer-42"].into_iter(),
+        ["Laptop"].into_iter(),
+    ));
+    assert!(crate::contacts::contact_matches_fields(
+        "lap",
+        "id",
+        "Name",
+        ["peer-42"].into_iter(),
+        ["Laptop"].into_iter(),
+    ));
+    assert!(!crate::contacts::contact_matches_fields(
+        "zzz",
+        "id",
+        "Alice",
+        ["peer-1"].into_iter(),
+        ["Laptop"].into_iter(),
+    ));
+}

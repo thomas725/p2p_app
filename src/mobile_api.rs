@@ -437,35 +437,31 @@ pub struct ContactFilterInput {
     pub device_display_names: Vec<String>,
 }
 
-/// Filter a Contacts-tab roster by a (case-insensitive) substring query,
-/// mirroring `state::contact_matches`: a contact matches when the query is a
-/// substring of its id, its display name, or any bound device's peer id or
-/// display name. An empty/whitespace query returns every row unchanged.
+/// Filter a Contacts-tab roster by a (case-insensitive) substring query.
+///
+/// Uses the canonical `contacts::contact_matches_fields` rule so TUI and
+/// mobile/web filtering cannot drift. An empty/whitespace query returns every
+/// row unchanged.
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn filter_contacts(
     contacts: Vec<ContactFilterInput>,
     query: String,
 ) -> Vec<ContactFilterInput> {
-    let needle = query.trim().to_lowercase();
+    let needle = query.trim();
     if needle.is_empty() {
         return contacts;
     }
     contacts
         .into_iter()
         .filter(|c| {
-            if c.contact_id.to_lowercase().contains(&needle) {
-                return true;
-            }
-            if c.contact_display_name.to_lowercase().contains(&needle) {
-                return true;
-            }
-            c.device_peer_ids
-                .iter()
-                .any(|p| p.to_lowercase().contains(&needle))
-                || c.device_display_names
-                    .iter()
-                    .any(|n| n.to_lowercase().contains(&needle))
+            crate::contacts::contact_matches_fields(
+                needle,
+                &c.contact_id,
+                &c.contact_display_name,
+                c.device_peer_ids.iter().map(String::as_str),
+                c.device_display_names.iter().map(String::as_str),
+            )
         })
         .collect()
 }

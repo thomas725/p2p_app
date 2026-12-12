@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       116 |
-| Total Rust Lines      |    52,033 |
-| Total Rust Chars      | 1,988,830 |
+| Total Rust Lines      |    52,063 |
+| Total Rust Chars      | 1,989,641 |
 | Avg Lines/Rust File   |       448 |
-| Avg Chars/Rust File   |    17,145 |
+| Avg Chars/Rust File   |    17,152 |
 | Total Dart Files      |        70 |
 | Total Dart Lines      |    33,411 |
 | Total Dart Chars      | 1,066,753 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 191 files, 86,510 lines, 3,095,339 characters
+**Grand Total:** 191 files, 86,540 lines, 3,096,150 characters
 
 ## Rust Source Files
 
@@ -33,7 +33,7 @@
 | src                     | calls.rs               |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
 | src                     | connected.rs           |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
-| src                     | contacts.rs            |     4 | 14254 |   399 |        - |       - | Canonical contacts-roster model                    |
+| src                     | contacts.rs            |     4 | 15648 |   438 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db.rs                  |     5 | 30259 |   759 |        - |       - | Database connection & identity mgmt                |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
@@ -50,7 +50,7 @@
 | src                     | location.rs            |     5 | 31067 |   842 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
-| src                     | mobile_api.rs          |     5 | 24694 |   668 |        - |       - | Mobile FRB API surface                             |
+| src                     | mobile_api.rs          |     4 | 24448 |   664 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs         |     5 | 50655 |  1260 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | net_diag.rs            |     4 | 22750 |   632 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
@@ -84,7 +84,7 @@
 | src/bin/tui             | command_events.rs      |     5 | 21366 |   542 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     6 |  8259 |   220 |        - |       - | Source file                                        |
-| src/bin/tui             | contacts.rs            |     8 | 12986 |   309 |        - |       - | Canonical contacts-roster model                    |
+| src/bin/tui             | contacts.rs            |     8 | 12649 |   304 |        - |       - | Canonical contacts-roster model                    |
 | src/bin/tui             | creation.rs            |     4 |  7938 |   208 |        - |       - | Source file                                        |
 | src/bin/tui             | discovery.rs           |     4 |  3798 |   106 |        - |       - | Source file                                        |
 | src/bin/tui             | early_out.rs           |     3 |  6331 |   157 |        - |       - | Source file                                        |
@@ -143,7 +143,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 116 files, 52,033 lines, 1,988,830 characters
+**Total:** 116 files, 52,063 lines, 1,989,641 characters
 
 ## Rust Test Files
 
@@ -155,7 +155,7 @@
 | tests  | behavior.rs                        |   252 |  7228 |     5 | behavior module tests                 |
 | tests  | db.rs                              |   263 |  8079 |     4 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
-| tests  | fmt.rs                             |   382 | 10761 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   389 | 11014 |     2 | fmt module tests                      |
 | tests  | location_integration.rs            |   379 | 13038 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   572 | 18456 |     5 | messages module tests                 |
@@ -190,7 +190,7 @@
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
 | unit   | unit_connected.rs                  |   160 |  5112 |     3 | Unit tests for connected module       |
-| unit   | unit_contacts.rs                   |   444 | 15109 |     4 | contacts module tests                 |
+| unit   | unit_contacts.rs                   |   490 | 16202 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 | 10040 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
@@ -204,7 +204,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   700 | 22295 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   726 | 23002 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1736 | 59996 |     9 | Test file                             |
 
-**Total:** 76 test files, 48,644 lines, 1,666,487 characters
+**Total:** 76 test files, 48,723 lines, 1,668,540 characters
 
 ## Dart Source Files
 
@@ -324,16 +324,16 @@
 | unit    | shares_json_test.dart                  |    29 |   966 |     3 | Dart test file                        |
 | unit    | ui_utils_test.dart                     |    40 |  1442 |     4 | Dart test file                        |
 | util    | contact_filter_test.dart               |    81 |  1980 |     5 | Dart test file                        |
-| util    | event_bus_test.dart                    |    55 |  1486 |     3 | Dart test file                        |
+| util    | event_bus_test.dart                    |    70 |  1892 |     3 | Dart test file                        |
 | util    | linux_desktop_integration_test.dart    |   101 |  3594 |     6 | Dart test file                        |
 | util    | name_origin_test.dart                  |    65 |  2027 |     4 | Dart test file                        |
 | util    | notifications_delivery_linux_test.dart |   135 |  4481 |     6 | Dart test file                        |
 | util    | notifications_platform_linux_test.dart |   122 |  3820 |     5 | Dart test file                        |
 | util    | reply_test.dart                        |   339 |  8978 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart              |    91 |  2630 |     7 | Attachment chip widget tests          |
-| widget  | broadcast_chat_test.dart               |   261 |  8181 |    12 | Dart test file                        |
+| widget  | broadcast_chat_test.dart               |   330 | 10509 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                  |   741 | 22445 |    12 | Call screen widget tests              |
-| widget  | contact_list_test.dart                 |   938 | 30848 |     7 | Contacts roster widget tests          |
+| widget  | contact_list_test.dart                 |   966 | 31641 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart               |    71 |  1965 |     3 | Device-binding prompt tests           |
 | widget  | dm_chat_session_test.dart              |   969 | 30256 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart               |   288 |  9088 |     6 | Dart test file                        |
@@ -364,7 +364,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 54 test files, 19,906 lines, 619,844 characters
+**Total:** 54 test files, 20,018 lines, 623,371 characters
 
 ## Kotlin Source Files
 

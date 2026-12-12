@@ -102,6 +102,45 @@ impl ContactRow {
     pub fn best_device_peer_id(&self) -> Option<&str> {
         self.device_rows.first().map(|d| d.peer_id.as_str())
     }
+
+    /// Whether this contact matches the (case-insensitive, trimmed) query.
+    ///
+    /// Canonical Contacts-tab match rule shared by the TUI and the FRB/web
+    /// filter API: match on contact id, display name, or any bound device's
+    /// peer id / display name.
+    #[must_use]
+    pub fn matches_query(&self, query: &str) -> bool {
+        contact_matches_fields(
+            query,
+            &self.contact_id,
+            &self.display_name,
+            self.device_rows.iter().map(|d| d.peer_id.as_str()),
+            self.device_rows.iter().map(|d| d.display_name.as_str()),
+        )
+    }
+}
+
+/// Canonical contact-search match rule (case-insensitive substring).
+///
+/// An empty/whitespace query matches everything. Used by both the TUI roster
+/// and `mobile_api::filter_contacts` so the frontends cannot drift.
+#[must_use]
+pub fn contact_matches_fields<'a>(
+    query: &str,
+    contact_id: &str,
+    contact_display_name: &str,
+    device_peer_ids: impl IntoIterator<Item = &'a str>,
+    device_display_names: impl IntoIterator<Item = &'a str>,
+) -> bool {
+    let needle = query.trim().to_lowercase();
+    if needle.is_empty() {
+        return true;
+    }
+    let has = |s: &str| s.to_lowercase().contains(&needle);
+    has(contact_id)
+        || has(contact_display_name)
+        || device_peer_ids.into_iter().any(has)
+        || device_display_names.into_iter().any(has)
 }
 
 impl SortableRow for ContactRow {
