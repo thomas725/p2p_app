@@ -23,8 +23,9 @@ void main() {
       'dhtBootstrapSuccesses': 1,
       'dhtBootstrapFailures': 0,
       'dhtRoutingCacheHints': 7,
-      'dhtStatus':
-          'connected (Server, 4 routing peers, 7 cached hints; bootstrap 1 ok / 0 failed)',
+      'dhtStatus': 'connected (Server, 4 routing peers, 7 cached hints; bootstrap 1 ok / 0 failed)',
+      'autonatStatus':
+          'Public (/ip4/203.0.113.7/tcp/4001) — probes 1 ok / 0 failed',
       'dhtAnnounced': false,
       'dhtAnnounceStatus': 'Not announced yet',
       'dhtAnnounceAt': null,
@@ -35,6 +36,10 @@ void main() {
     expect(
       details.dhtStatus,
       'connected (Server, 4 routing peers, 7 cached hints; bootstrap 1 ok / 0 failed)',
+    );
+    expect(
+      details.autonatStatus,
+      'Public (/ip4/203.0.113.7/tcp/4001) — probes 1 ok / 0 failed',
     );
   });
 
@@ -65,5 +70,6 @@ void main() {
 
     expect(details.dhtRoutingCacheHints, 0);
     expect(details.dhtStatus, '');
+    expect(details.autonatStatus, '');
   });
 }

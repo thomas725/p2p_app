@@ -404,6 +404,7 @@ class HttpNodeApi implements NodeApi {
       dhtBootstrapFailures: m['dhtBootstrapFailures'] as int,
       dhtRoutingCacheHints: (m['dhtRoutingCacheHints'] as num?)?.toInt() ?? 0,
       dhtStatus: m['dhtStatus'] as String? ?? '',
+      autonatStatus: m['autonatStatus'] as String? ?? '',
       dhtAnnounced: m['dhtAnnounced'] as bool,
       dhtAnnounceStatus: m['dhtAnnounceStatus'] as String,
       dhtAnnounceAt: (m['dhtAnnounceAt'] as num?)?.toDouble(),
@@ -1058,21 +1059,19 @@ class HttpNodeApi implements NodeApi {
   @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
-  }) async =>
-      await _call('buildLocationMessage', {
-            'latitude': input.latitude,
-            'longitude': input.longitude,
-            'accuracy': input.accuracy,
-            'mode': input.mode,
-            'durationSecs': input.durationSecs,
-            'sensorIntervalSecs': input.sensorIntervalSecs,
-            'sendIntervalSecs': input.sendIntervalSecs,
-            'motionGate': input.motionGate,
-            'sessionId': input.sessionId,
-            'sequence': input.sequence,
-            'isFinal': input.isFinal,
-          })
-          as String;
+  }) async => await _call('buildLocationMessage', {
+    'latitude': input.latitude,
+    'longitude': input.longitude,
+    'accuracy': input.accuracy,
+    'mode': input.mode,
+    'durationSecs': input.durationSecs,
+    'sensorIntervalSecs': input.sensorIntervalSecs,
+    'sendIntervalSecs': input.sendIntervalSecs,
+    'motionGate': input.motionGate,
+    'sessionId': input.sessionId,
+    'sequence': input.sequence,
+    'isFinal': input.isFinal,
+  }) as String;
 
   @override
   Future<bool> locationSessionActive({
@@ -1080,27 +1079,23 @@ class HttpNodeApi implements NodeApi {
     required String mode,
     int? durationSecs,
     required double now,
-  }) async =>
-      await _call('locationSessionActive', {
-            'startedAt': startedAt,
-            'mode': mode,
-            'durationSecs': durationSecs,
-            'now': now,
-          })
-          as bool;
+  }) async => await _call('locationSessionActive', {
+    'startedAt': startedAt,
+    'mode': mode,
+    'durationSecs': durationSecs,
+    'now': now,
+  }) as bool;
 
   @override
   Future<bool> locationSendDue({
     double? lastSentAt,
     required double now,
     required int intervalSecs,
-  }) async =>
-      await _call('locationSendDue', {
-            'lastSentAt': lastSentAt,
-            'now': now,
-            'intervalSecs': intervalSecs,
-          })
-          as bool;
+  }) async => await _call('locationSendDue', {
+    'lastSentAt': lastSentAt,
+    'now': now,
+    'intervalSecs': intervalSecs,
+  }) as bool;
 
   @override
   Future<String?> locationMessageUrl({required String content}) async =>
@@ -1111,13 +1106,11 @@ class HttpNodeApi implements NodeApi {
     double? lastQueryAt,
     required double now,
     required int intervalSecs,
-  }) async =>
-      await _call('locationQueryDue', {
-            'lastQueryAt': lastQueryAt,
-            'now': now,
-            'intervalSecs': intervalSecs,
-          })
-          as bool;
+  }) async => await _call('locationQueryDue', {
+    'lastQueryAt': lastQueryAt,
+    'now': now,
+    'intervalSecs': intervalSecs,
+  }) as bool;
 
   @override
   Future<LocationDefaults> getLocationDefaults() async =>
@@ -1148,25 +1141,17 @@ class HttpNodeApi implements NodeApi {
   Future<String> locationGpx({
     required List<LocationTrackPoint> points,
     required String deviceLabel,
-  }) async =>
-      await _call('locationGpx', {
-            'points': [
-              for (final point in points) locationTrackPointToJson(point),
-            ],
-            'deviceLabel': deviceLabel,
-          })
-          as String;
+  }) async => await _call('locationGpx', {
+    'points': [for (final point in points) locationTrackPointToJson(point)],
+    'deviceLabel': deviceLabel,
+  }) as String;
 
   @override
   Future<String?> locationTrackUrl({
     required List<LocationTrackPoint> points,
-  }) async =>
-      await _call('locationTrackUrl', {
-            'points': [
-              for (final point in points) locationTrackPointToJson(point),
-            ],
-          })
-          as String?;
+  }) async => await _call('locationTrackUrl', {
+    'points': [for (final point in points) locationTrackPointToJson(point)],
+  }) as String?;
 
   @override
   Future<List<LocationTrackPointRow>> locationTrackPointRows({
@@ -1189,14 +1174,11 @@ class HttpNodeApi implements NodeApi {
     required List<String> selectedPeerIds,
     required bool allDevices,
     required String body,
-  }) async =>
-      (await _call('sendLocationToDevices', {
-                'selectedPeerIds': selectedPeerIds,
-                'allDevices': allDevices,
-                'body': body,
-              })
-              as List<dynamic>)
-          .cast<String>();
+  }) async => (await _call('sendLocationToDevices', {
+    'selectedPeerIds': selectedPeerIds,
+    'allDevices': allDevices,
+    'body': body,
+  }) as List<dynamic>).cast<String>();
 
   // ── Identity / device binding ─────────────────────────────────────────────
 
@@ -1341,11 +1323,10 @@ class HttpNodeApi implements NodeApi {
     required bool publicWrite,
   }) async => mobileShareFromJson(
     (await _call('setShareVisibility', {
-          'shareId': shareId,
-          'kind': kind,
-          'publicWrite': publicWrite,
-        })
-        as Map<String, dynamic>),
+      'shareId': shareId,
+      'kind': kind,
+      'publicWrite': publicWrite,
+    }) as Map<String, dynamic>),
   );
 
   @override
@@ -1391,10 +1372,9 @@ class HttpNodeApi implements NodeApi {
     required ReviseShareManifestForDeletionParams params,
   }) async => shareManifestFromJson(
     (await _call('reviseShareManifestForDeletion', {
-          'shareId': params.shareId,
-          'removedPaths': params.removedPaths,
-        }))
-        as Map<String, dynamic>,
+      'shareId': params.shareId,
+      'removedPaths': params.removedPaths,
+    })) as Map<String, dynamic>,
   );
 
   @override
@@ -1402,11 +1382,10 @@ class HttpNodeApi implements NodeApi {
     required RenameShareManifestEntryParams params,
   }) async => shareManifestFromJson(
     (await _call('reviseShareManifestForRename', {
-          'shareId': params.shareId,
-          'oldPath': params.oldPath,
-          'newPath': params.newPath,
-        }))
-        as Map<String, dynamic>,
+      'shareId': params.shareId,
+      'oldPath': params.oldPath,
+      'newPath': params.newPath,
+    })) as Map<String, dynamic>,
   );
 
   @override
@@ -1433,13 +1412,11 @@ class HttpNodeApi implements NodeApi {
     required String peerId,
     required ShareOffer offer,
   }) async {
-    final raw =
-        await _call('mergeDiscoveredShareRows', {
-              'rows': [for (final row in rows) discoveredShareToJson(row)],
-              'peerId': peerId,
-              'offer': shareOfferToJson(offer),
-            })
-            as List;
+    final raw = await _call('mergeDiscoveredShareRows', {
+      'rows': [for (final row in rows) discoveredShareToJson(row)],
+      'peerId': peerId,
+      'offer': shareOfferToJson(offer),
+    }) as List;
     return [
       for (final row in raw.cast<Map>())
         discoveredShareFromJson(row.cast<String, dynamic>()),
@@ -1462,11 +1439,10 @@ class HttpNodeApi implements NodeApi {
     bool allowSymlinks = false,
   }) async => shareManifestFromJson(
     (await _call('addFilesToShare', {
-          'shareId': shareId,
-          'paths': paths,
-          'allowSymlinks': allowSymlinks,
-        })
-        as Map<String, dynamic>),
+      'shareId': shareId,
+      'paths': paths,
+      'allowSymlinks': allowSymlinks,
+    }) as Map<String, dynamic>),
   );
 
   @override
@@ -1477,12 +1453,11 @@ class HttpNodeApi implements NodeApi {
     String? mime,
   }) async => shareManifestFromJson(
     (await _call('addUploadedFileToShare', {
-          'shareId': shareId,
-          'fileId': fileId,
-          'path': path,
-          'mime': ?mime,
-        })
-        as Map<String, dynamic>),
+      'shareId': shareId,
+      'fileId': fileId,
+      'path': path,
+      'mime': ?mime,
+    }) as Map<String, dynamic>),
   );
 
   @override
@@ -1796,13 +1771,11 @@ class HttpNodeApi implements NodeApi {
     required int scrollOffset,
     required int total,
     required int visible,
-  }) async =>
-      await _call('isAtBottom', {
-            'scrollOffset': scrollOffset,
-            'total': total,
-            'visible': visible,
-          })
-          as bool;
+  }) async => await _call('isAtBottom', {
+    'scrollOffset': scrollOffset,
+    'total': total,
+    'visible': visible,
+  }) as bool;
 
   // ── Attachments ───────────────────────────────────────────────────────────
 

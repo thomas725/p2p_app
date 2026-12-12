@@ -4,6 +4,7 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'frb_generated.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Everything the "network details" views show.
@@ -68,6 +69,9 @@ class NetworkDetails {
   /// Canonical DHT status summary shown by frontends.
   final String dhtStatus;
 
+  /// Canonical AutoNAT status summary shown by frontends.
+  final String autonatStatus;
+
   /// Whether our peer record was published to the DHT.
   final bool dhtAnnounced;
 
@@ -98,6 +102,7 @@ class NetworkDetails {
     required this.dhtBootstrapFailures,
     required this.dhtRoutingCacheHints,
     required this.dhtStatus,
+    required this.autonatStatus,
     required this.dhtAnnounced,
     required this.dhtAnnounceStatus,
     this.dhtAnnounceAt,
@@ -125,6 +130,7 @@ class NetworkDetails {
       dhtBootstrapFailures.hashCode ^
       dhtRoutingCacheHints.hashCode ^
       dhtStatus.hashCode ^
+      autonatStatus.hashCode ^
       dhtAnnounced.hashCode ^
       dhtAnnounceStatus.hashCode ^
       dhtAnnounceAt.hashCode;
@@ -154,6 +160,7 @@ class NetworkDetails {
           dhtBootstrapFailures == other.dhtBootstrapFailures &&
           dhtRoutingCacheHints == other.dhtRoutingCacheHints &&
           dhtStatus == other.dhtStatus &&
+          autonatStatus == other.autonatStatus &&
           dhtAnnounced == other.dhtAnnounced &&
           dhtAnnounceStatus == other.dhtAnnounceStatus &&
           dhtAnnounceAt == other.dhtAnnounceAt;

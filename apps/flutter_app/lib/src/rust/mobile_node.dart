@@ -6,7 +6,9 @@
 import 'connected.dart';
 import 'frb_generated.dart';
 import 'notifications.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+
 import 'reactions.dart';
 import 'reply.dart';
 import 'shares.dart';

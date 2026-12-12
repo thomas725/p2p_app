@@ -5308,6 +5308,7 @@ impl SseDecode for crate::net_diag::NetworkDetails {
         let mut var_dhtBootstrapFailures = <u32>::sse_decode(deserializer);
         let mut var_dhtRoutingCacheHints = <u32>::sse_decode(deserializer);
         let mut var_dhtStatus = <String>::sse_decode(deserializer);
+        let mut var_autonatStatus = <String>::sse_decode(deserializer);
         let mut var_dhtAnnounced = <bool>::sse_decode(deserializer);
         let mut var_dhtAnnounceStatus = <String>::sse_decode(deserializer);
         let mut var_dhtAnnounceAt = <Option<f64>>::sse_decode(deserializer);
@@ -5332,6 +5333,7 @@ impl SseDecode for crate::net_diag::NetworkDetails {
             dht_bootstrap_failures: var_dhtBootstrapFailures,
             dht_routing_cache_hints: var_dhtRoutingCacheHints,
             dht_status: var_dhtStatus,
+            autonat_status: var_autonatStatus,
             dht_announced: var_dhtAnnounced,
             dht_announce_status: var_dhtAnnounceStatus,
             dht_announce_at: var_dhtAnnounceAt,
@@ -6776,6 +6778,7 @@ impl flutter_rust_bridge::IntoDart for crate::net_diag::NetworkDetails {
             self.dht_bootstrap_failures.into_into_dart().into_dart(),
             self.dht_routing_cache_hints.into_into_dart().into_dart(),
             self.dht_status.into_into_dart().into_dart(),
+            self.autonat_status.into_into_dart().into_dart(),
             self.dht_announced.into_into_dart().into_dart(),
             self.dht_announce_status.into_into_dart().into_dart(),
             self.dht_announce_at.into_into_dart().into_dart(),
@@ -7798,6 +7801,7 @@ impl SseEncode for crate::net_diag::NetworkDetails {
         <u32>::sse_encode(self.dht_bootstrap_failures, serializer);
         <u32>::sse_encode(self.dht_routing_cache_hints, serializer);
         <String>::sse_encode(self.dht_status, serializer);
+        <String>::sse_encode(self.autonat_status, serializer);
         <bool>::sse_encode(self.dht_announced, serializer);
         <String>::sse_encode(self.dht_announce_status, serializer);
         <Option<f64>>::sse_encode(self.dht_announce_at, serializer);

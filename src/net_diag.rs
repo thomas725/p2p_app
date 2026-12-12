@@ -81,6 +81,8 @@ pub struct NetworkDetails {
     pub dht_routing_cache_hints: u32,
     /// Canonical DHT status summary shown by frontends.
     pub dht_status: String,
+    /// Canonical `AutoNAT` status summary shown by frontends.
+    pub autonat_status: String,
     /// Whether our peer record was published to the DHT.
     pub dht_announced: bool,
     /// Last DHT announcement status line.
@@ -112,11 +114,13 @@ impl Default for NetworkDetails {
             dht_bootstrap_failures: 0,
             dht_routing_cache_hints: 0,
             dht_status: String::new(),
+            autonat_status: String::new(),
             dht_announced: false,
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
         };
         value.dht_status = value.dht_status_summary();
+        value.autonat_status = value.autonat_status_summary();
         value
     }
 }
@@ -137,6 +141,19 @@ impl NetworkDetails {
             self.dht_routing_cache_hints,
             self.dht_bootstrap_successes,
             self.dht_bootstrap_failures
+        )
+    }
+
+    /// Canonical `AutoNAT` status summary shown by both frontends.
+    #[must_use]
+    pub fn autonat_status_summary(&self) -> String {
+        let nat = self.nat_public_addr.as_deref().map_or_else(
+            || self.nat_status.clone(),
+            |addr| format!("{} ({addr})", self.nat_status),
+        );
+        format!(
+            "{nat} — probes {} ok / {} failed",
+            self.nat_probe_successes, self.nat_probe_failures
         )
     }
 
@@ -294,6 +311,7 @@ pub fn snapshot() -> NetworkDetails {
             dht_bootstrap_failures: live.dht_bootstrap_failures,
             dht_routing_cache_hints: live.dht_routing_cache_hints,
             dht_status: String::new(),
+            autonat_status: String::new(),
             dht_announced: live.dht_announced,
             dht_announce_status: live.dht_announce_status.clone(),
             dht_announce_at: live.dht_announce_at,
@@ -301,6 +319,7 @@ pub fn snapshot() -> NetworkDetails {
     };
     details.interfaces = cached_interfaces();
     details.dht_status = details.dht_status_summary();
+    details.autonat_status = details.autonat_status_summary();
     details
 }
 

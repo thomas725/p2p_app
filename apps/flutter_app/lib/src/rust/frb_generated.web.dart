@@ -9,8 +9,10 @@
 import 'api.dart';
 import 'api/location.dart';
 import 'connected.dart';
+
 import 'dart:async';
 import 'dart:convert';
+
 import 'direct_invite.dart';
 import 'frb_generated.dart';
 import 'location.dart';
@@ -19,7 +21,9 @@ import 'mobile_node.dart';
 import 'net_diag.dart';
 import 'network_config.dart';
 import 'notifications.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
+
 import 'reactions.dart';
 import 'reply.dart';
 import 'settings.dart';

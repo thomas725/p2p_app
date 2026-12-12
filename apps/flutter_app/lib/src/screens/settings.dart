@@ -421,9 +421,8 @@ class _SettingsState extends State<Settings> {
   }) async {
     final error = await setTheme(dark: dark, accentName: accentName);
     if (error != null && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Theme not saved: $error')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Theme not saved: $error')));
     }
   }
 
@@ -1347,9 +1346,6 @@ class _SettingsState extends State<Settings> {
   }
 
   Widget _networkDetailsCard(NetworkDetails net) {
-    final nat = net.natPublicAddr == null
-        ? net.natStatus
-        : '${net.natStatus} (${net.natPublicAddr})';
     return Card(
       key: const Key('network-details-card'),
       child: Padding(
@@ -1371,8 +1367,7 @@ class _SettingsState extends State<Settings> {
             _statusRow(
               Icons.router,
               'AutoNAT',
-              '$nat — probes '
-                  '${net.natProbeSuccesses} ok / ${net.natProbeFailures} failed',
+              net.autonatStatus,
               key: const Key('network-autonat'),
             ),
             _statusRow(
@@ -1431,9 +1426,8 @@ class _SettingsState extends State<Settings> {
               Text(
                 '${iface.name} — ${iface.mac ?? 'no MAC'}'
                 '${iface.internal ? ' (loopback)' : ''}',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
               if (iface.ipv4.isNotEmpty) Text('IPv4: ${iface.ipv4.join(', ')}'),
               if (iface.ipv6.isNotEmpty) Text('IPv6: ${iface.ipv6.join(', ')}'),
@@ -1459,9 +1453,8 @@ class _SettingsState extends State<Settings> {
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: Theme.of(
-                context,
-              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -1544,14 +1537,12 @@ class _SettingsState extends State<Settings> {
     try {
       await nodeApi.dialPeer(address: address);
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Dialing $address…')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Dialing $address…')));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Could not dial $address: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Could not dial $address: $e')));
     }
   }
 
@@ -1567,14 +1558,12 @@ class _SettingsState extends State<Settings> {
       await nodeApi.lookupPeer(peerId: peerId);
       _peerLookupController.clear();
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Looking up $peerId…')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Looking up $peerId…')));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Peer lookup failed: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Peer lookup failed: $e')));
     }
   }
 
@@ -1649,9 +1638,8 @@ class _SettingsState extends State<Settings> {
       try {
         final result = await nodeApi.acceptDirectInvite(invite: invite);
         if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(result.notice)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(result.notice)));
         return;
       } catch (e) {
         if (!mounted) return;
@@ -1674,9 +1662,8 @@ class _SettingsState extends State<Settings> {
       ).showSnackBar(SnackBar(content: Text('Friend request sent to $peerId')));
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Friend request failed: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Friend request failed: $e')));
     }
   }
 

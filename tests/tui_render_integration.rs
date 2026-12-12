@@ -1376,6 +1376,7 @@ mod render_tests {
             ..p2p_app::net_diag::NetworkDetails::default()
         };
         network.dht_status = network.dht_status_summary();
+        network.autonat_status = network.autonat_status_summary();
         state.network = network;
 
         terminal

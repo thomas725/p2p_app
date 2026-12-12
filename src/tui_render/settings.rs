@@ -281,15 +281,9 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
         net.reachability
     )));
 
-    let mut nat = net.nat_status.clone();
-    if let Some(addr) = &net.nat_public_addr {
-        nat.push_str(" (");
-        nat.push_str(addr);
-        nat.push(')');
-    }
     lines.push(SettingsLine::plain(format!(
-        "  AutoNAT: {nat} — probes {} ok / {} failed",
-        net.nat_probe_successes, net.nat_probe_failures
+        "  AutoNAT: {}",
+        net.autonat_status
     )));
     lines.push(SettingsLine::plain(format!(
         "  Hole punching: {}/{} attempts succeeded",

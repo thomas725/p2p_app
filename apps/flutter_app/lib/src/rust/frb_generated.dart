@@ -6,8 +6,10 @@
 import 'api.dart';
 import 'api/location.dart';
 import 'connected.dart';
+
 import 'dart:async';
 import 'dart:convert';
+
 import 'direct_invite.dart';
 import 'frb_generated.dart';
 import 'frb_generated.io.dart'
@@ -18,7 +20,9 @@ import 'mobile_node.dart';
 import 'net_diag.dart';
 import 'network_config.dart';
 import 'notifications.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+
 import 'reactions.dart';
 import 'reply.dart';
 import 'settings.dart';
@@ -5274,8 +5278,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   NetworkDetails dco_decode_network_details(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 23)
-      throw Exception('unexpected arr length: expect 23 but see ${arr.length}');
+    if (arr.length != 24)
+      throw Exception('unexpected arr length: expect 24 but see ${arr.length}');
     return NetworkDetails(
       interfaces: dco_decode_list_network_interface_info(arr[0]),
       listenAddrs: dco_decode_list_String(arr[1]),
@@ -5297,9 +5301,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       dhtBootstrapFailures: dco_decode_u_32(arr[17]),
       dhtRoutingCacheHints: dco_decode_u_32(arr[18]),
       dhtStatus: dco_decode_String(arr[19]),
-      dhtAnnounced: dco_decode_bool(arr[20]),
-      dhtAnnounceStatus: dco_decode_String(arr[21]),
-      dhtAnnounceAt: dco_decode_opt_box_autoadd_f_64(arr[22]),
+      autonatStatus: dco_decode_String(arr[20]),
+      dhtAnnounced: dco_decode_bool(arr[21]),
+      dhtAnnounceStatus: dco_decode_String(arr[22]),
+      dhtAnnounceAt: dco_decode_opt_box_autoadd_f_64(arr[23]),
     );
   }
 
@@ -6724,6 +6729,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_dhtBootstrapFailures = sse_decode_u_32(deserializer);
     var var_dhtRoutingCacheHints = sse_decode_u_32(deserializer);
     var var_dhtStatus = sse_decode_String(deserializer);
+    var var_autonatStatus = sse_decode_String(deserializer);
     var var_dhtAnnounced = sse_decode_bool(deserializer);
     var var_dhtAnnounceStatus = sse_decode_String(deserializer);
     var var_dhtAnnounceAt = sse_decode_opt_box_autoadd_f_64(deserializer);
@@ -6748,6 +6754,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       dhtBootstrapFailures: var_dhtBootstrapFailures,
       dhtRoutingCacheHints: var_dhtRoutingCacheHints,
       dhtStatus: var_dhtStatus,
+      autonatStatus: var_autonatStatus,
       dhtAnnounced: var_dhtAnnounced,
       dhtAnnounceStatus: var_dhtAnnounceStatus,
       dhtAnnounceAt: var_dhtAnnounceAt,
@@ -8156,6 +8163,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_u_32(self.dhtBootstrapFailures, serializer);
     sse_encode_u_32(self.dhtRoutingCacheHints, serializer);
     sse_encode_String(self.dhtStatus, serializer);
+    sse_encode_String(self.autonatStatus, serializer);
     sse_encode_bool(self.dhtAnnounced, serializer);
     sse_encode_String(self.dhtAnnounceStatus, serializer);
     sse_encode_opt_box_autoadd_f_64(self.dhtAnnounceAt, serializer);
