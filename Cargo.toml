@@ -48,7 +48,7 @@ strip = false
 panic = 'unwind'
 
 [features]
-default = [ "mdns", "kad", "relay", "nat", "tracing", "quic", "tui", "attachment-gc", "web" ]
+default = [ "mdns", "kad", "relay", "nat", "tracing", "quic", "dns", "tui", "attachment-gc", "web" ]
 basic = [ "dep:libp2p" ]
 mdns = [ "dep:libp2p", "libp2p/mdns" ]
 kad = [ "dep:libp2p", "libp2p/kad", "libp2p/identify" ]
@@ -57,6 +57,7 @@ nat = [ "dep:libp2p", "libp2p/autonat", "libp2p/dcutr" ]
 sqlite_bundled = [ "dep:libp2p", "dep:libsqlite3-sys" ]
 db-encryption = [ "sqlite_bundled", "libsqlite3-sys/bundled-sqlcipher", "dep:keyring" ]
 quic = [ "dep:libp2p", "libp2p/quic" ]
+dns = [ "dep:libp2p", "libp2p/dns" ]
 tracing = [ "dep:libp2p", "dep:tracing", "dep:tracing-subscriber", "tracing-subscriber/env-filter" ]
 tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-width" ]
 # Desktop microphone/speaker adapter for the TUI calls overlay. Deliberately
@@ -64,7 +65,7 @@ tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-wid
 # (ALSA on Linux) that the headless server and the Android lib neither need nor
 # want. Without it the TUI compiles a no-op handle and keeps its frame counter.
 tui-audio = [ "dep:cpal" ]
-mobile = [ "basic", "sqlite_bundled", "quic", "kad", "relay", "nat", "flutter_rust_bridge", "attachment-gc" ]
+mobile = [ "basic", "sqlite_bundled", "quic", "dns", "kad", "relay", "nat", "flutter_rust_bridge", "attachment-gc" ]
 test-utils = []
 calls = []
 # Blob lifecycle (files lane §12): on-by-default switch for attachment GC —

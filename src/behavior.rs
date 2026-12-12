@@ -858,6 +858,9 @@ pub fn build_swarm(
     #[cfg(feature = "quic")]
     let base = base.with_quic();
 
+    #[cfg(feature = "dns")]
+    let base = base.with_dns()?;
+
     #[cfg(feature = "relay")]
     let swarm = base
         .with_relay_client(libp2p::noise::Config::new, libp2p::yamux::Config::default)?
