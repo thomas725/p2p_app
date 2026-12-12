@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
+import 'package:p2p_app_flutter/src/util/contact_filter.dart';
 
 /// Sorts contact rows for display. Defaults to the Rust-backed
 /// `nodeApi.sortContacts`; injectable for tests and alternate frontends.
@@ -101,14 +102,15 @@ class ContactListState extends State<ContactList> {
   /// fallback before the async Rust-backed filter resolves.
   List<MobileContactRow> _visibleRowsLocal() {
     if (_query.isEmpty) return widget.rows;
-    final q = _query.toLowerCase();
-    bool has(String s) => s.toLowerCase().contains(q);
     return widget.rows
         .where(
-          (c) =>
-              has(c.contactId) ||
-              has(c.displayName) ||
-              c.deviceRows.any((d) => has(d.peerId) || has(d.displayName)),
+          (c) => contactFilterMatches(
+            query: _query,
+            contactId: c.contactId,
+            contactDisplayName: c.displayName,
+            devicePeerIds: c.deviceRows.map((d) => d.peerId),
+            deviceDisplayNames: c.deviceRows.map((d) => d.displayName),
+          ),
         )
         .toList();
   }

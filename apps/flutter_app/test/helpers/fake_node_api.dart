@@ -28,6 +28,7 @@ import 'package:p2p_app_flutter/src/rust/location.dart'
         LocationTrackPoint,
         LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
+import 'package:p2p_app_flutter/src/util/contact_filter.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/rust/notifications.dart';
@@ -1368,16 +1369,16 @@ class FakeNodeApi implements NodeApi {
     _record('filterContacts', contacts.length);
     final override = filterContactsOverride;
     if (override != null) return override(contacts, query);
-    final q = query.toLowerCase();
-    if (q.isEmpty) return contacts;
-    bool has(String s) => s.toLowerCase().contains(q);
+    if (query.trim().isEmpty) return contacts;
     return contacts
         .where(
-          (c) =>
-              has(c.contactId) ||
-              has(c.contactDisplayName) ||
-              c.devicePeerIds.any(has) ||
-              c.deviceDisplayNames.any(has),
+          (c) => contactFilterMatches(
+            query: query,
+            contactId: c.contactId,
+            contactDisplayName: c.contactDisplayName,
+            devicePeerIds: c.devicePeerIds,
+            deviceDisplayNames: c.deviceDisplayNames,
+          ),
         )
         .toList();
   }
