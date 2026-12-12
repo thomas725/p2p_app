@@ -121,9 +121,7 @@ pub fn upsert_peer(
     }
 
     prune(conn, DEFAULT_MAX_ROWS, DEFAULT_MAX_AGE_DAYS)?;
-    if let Ok(total) = count(conn) {
-        crate::net_diag::record_dht_routing_cache_hints(u32::try_from(total).unwrap_or(u32::MAX));
-    }
+    refresh_net_diag_count(conn);
     Ok(())
 }
 
@@ -224,6 +222,15 @@ pub fn count(conn: &mut SqliteConnection) -> color_eyre::Result<i64> {
     Ok(t::dht_routing_cache.count().get_result(conn)?)
 }
 
+/// Refresh the live network-diagnostics routing-hint count from the DB.
+///
+/// Best-effort: a DB read failure leaves the previous live value.
+pub fn refresh_net_diag_count(conn: &mut SqliteConnection) {
+    if let Ok(total) = count(conn) {
+        crate::net_diag::record_dht_routing_cache_hints(u32::try_from(total).unwrap_or(u32::MAX));
+    }
+}
+
 /// Delete all cached routing hints.
 ///
 /// # Errors
@@ -231,7 +238,6 @@ pub fn count(conn: &mut SqliteConnection) -> color_eyre::Result<i64> {
 /// Returns an error if the database write fails.
 pub fn clear(conn: &mut SqliteConnection) -> color_eyre::Result<usize> {
     let removed = diesel::delete(t::dht_routing_cache).execute(conn)?;
-    let total = count(conn)?;
-    crate::net_diag::record_dht_routing_cache_hints(u32::try_from(total).unwrap_or(u32::MAX));
+    refresh_net_diag_count(conn);
     Ok(removed)
 }
