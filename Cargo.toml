@@ -146,7 +146,7 @@ tokio = { version = "1.53.1", features = [ "macros", "rt-multi-thread", "io-util
 # nice error handing
 color-eyre ={ version = "=0.6.5" }
 chrono = { version = "0.4.45", features = ["clock"] }
-libp2p-identity = "=0.3.0"
+libp2p-identity = { version = "=0.3.0", features = ["rsa"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 petname = { version = "3.0", default-features = false, features = ["default-rng", "default-words"] }

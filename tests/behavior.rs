@@ -240,7 +240,7 @@ fn test_build_swarm_supports_dnsaddr_bootstrap_multiaddrs() {
         // Without libp2p DNS support the transport rejects them as "Multiaddr is
         // not supported" before any network attempt, which broke public bootstrap.
         let addr: libp2p::Multiaddr =
-            "/dnsaddr/bootstrap.libp2p.io/p2p/QmNnooDu7bfu53Fn2A9xSfDMGcR6fYSdrNj4HgjCZNnTE5"
+            "/dnsaddr/bootstrap.libp2p.io/p2p/QmNnooDu7bfjPFoTZYxMNLWUQJyrVwtbZg5gBMjTezGAJN"
                 .parse()
                 .expect("dnsaddr multiaddr should parse");
 
