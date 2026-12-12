@@ -7,9 +7,9 @@ use crate::messages::MessageMeta;
 use crate::types::{SwarmCommand, SwarmEvent};
 use crate::{
     CHAT_TOPIC, build_swarm, current_timestamp, ensure_self_nickname, gen_msg_id,
-    get_local_peer_id, get_network_size, get_self_nickname, load_direct_messages, load_messages,
-    mark_message_sent, p2plog_debug, record_peer_received_name_change, save_message_with_meta,
-    save_peer, spawn_swarm_handler,
+    get_local_peer_id, get_network_size, load_direct_messages, load_messages, mark_message_sent,
+    p2plog_debug, record_peer_received_name_change, save_message_with_meta, save_peer,
+    spawn_swarm_handler,
 };
 use chrono::TimeZone;
 use libp2p::gossipsub;
@@ -450,24 +450,10 @@ fn process_event_for_mobile(ev: &SwarmEvent) -> Option<SwarmCommand> {
                 let _ =
                     crate::peers::record_peer_session(i32::try_from(set.len()).unwrap_or(i32::MAX));
             }
-            // Save peer to DB (like TUI does)
-            if let Err(e) = save_peer(peer_id, &[]) {
-                p2plog_debug(format!("Failed to save peer: {e}"));
-            }
-            // Send our nickname to the peer (nickname exchange). Return the
-            // command rather than sending it here: the async forwarder awaits
-            // the send, and sync FRB callers can use `blocking_send` safely.
-            let nickname = get_self_nickname().ok().flatten();
-            let msg_id = gen_msg_id();
-            Some(SwarmCommand::SendDm {
-                peer_id: peer_id.clone(),
-                content: String::new(),
-                nickname,
-                msg_id: Some(msg_id),
-                ack_for: None,
-                attachment: None,
-                reply_to: None,
-            })
+            // Don't save or greet on raw connect: on public DHT this fires for
+            // random IPFS/libp2p nodes. Confirmed p2p_app peers are saved and
+            // greeted by the swarm identify handler instead.
+            None
         }
         SwarmEvent::PeerDisconnected { peer_id, at } => {
             if let Ok(mut set) = CONNECTED_PEERS.lock() {

@@ -127,10 +127,11 @@ fn is_p2p_app_peer(info: &libp2p::identify::Info) -> bool {
 }
 
 #[cfg(feature = "kad")]
-fn handle_identify_received(
+async fn handle_identify_received(
     peer_id: libp2p::PeerId,
     info: &libp2p::identify::Info,
     swarm: &mut Swarm<AppBehaviour>,
+    event_tx: &mpsc::Sender<SwarmEvent>,
 ) {
     for addr in &info.listen_addrs {
         swarm
@@ -146,6 +147,37 @@ fn handle_identify_received(
         p2plog_debug(format!("Failed to save peer on identify: {e}"));
     }
     swarm.behaviour_mut().gossipsub.add_explicit_peer(&peer_id);
+
+    // Expose confirmed p2p_app peers to the frontends (they no longer save on
+    // PeerConnected, so random public-DHT nodes don't become contacts).
+    let _ = event_tx
+        .send(SwarmEvent::PeerDiscovered {
+            peer_id: peer_id.to_string(),
+            addresses: info.listen_addrs.clone(),
+        })
+        .await;
+
+    // Send our nickname to confirmed app peers (nickname exchange). This used
+    // to happen on PeerConnected in the frontends, which leaked greetings to
+    // random DHT peers.
+    let nickname = crate::nickname::get_self_nickname().ok().flatten();
+    let dm = crate::behavior::DirectMessage {
+        content: String::new(),
+        timestamp: chrono::Utc::now().timestamp(),
+        sent_at: None,
+        nickname,
+        msg_id: Some(crate::gen_msg_id()),
+        ack_for: None,
+        received_at: None,
+        group_id: None,
+        attachment: None,
+        reply_to: None,
+        encrypted: None,
+    };
+    swarm
+        .behaviour_mut()
+        .request_response
+        .send_request(&peer_id, dm);
 }
 
 /// Refresh the cached DHT routing-table size from Kademlia's k-buckets.
@@ -621,7 +653,7 @@ async fn handle_discovery_event(
             ..
         })) if !peer_is_blocked(&peer_id) => {
             // A blocked peer is not added to the DHT/roster either.
-            handle_identify_received(peer_id, &info, swarm);
+            handle_identify_received(peer_id, &info, swarm, event_tx).await;
         }
         #[cfg(feature = "kad")]
         Libp2pSwarmEvent::Behaviour(AppEv::Identify(_)) => {}

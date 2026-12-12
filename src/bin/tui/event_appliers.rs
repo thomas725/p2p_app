@@ -267,28 +267,6 @@ pub(super) const fn apply_peer_connected_count(state: &mut AppState) -> usize {
     state.concurrent_peers
 }
 
-/// State mutation on a peer connection: persist the peer with a fresh last-seen,
-/// add-or-refresh the in-memory list record, and mark it as currently connected.
-///
-/// The last-seen refresh matches Flutter, which reloads peers whenever a peer
-/// connects, so a stale DB timestamp is never shown as "last seen" after a
-/// reconnect to a peer that is already in the in-memory list.
-pub(super) fn apply_peer_connected_state(state: &mut AppState, peer_id: &str) {
-    let now = chrono::Utc::now().naive_utc();
-    if let Ok(peer) = p2p_app::save_peer(peer_id, &[]) {
-        if state.peers.iter().any(|p| p.peer_id == peer_id) {
-            upsert_peer_last_seen(state, peer_id, now);
-        } else {
-            let first_seen = p2p_app::format_peer_datetime(peer.first_seen);
-            let last_seen = p2p_app::format_peer_datetime(peer.last_seen);
-            add_peer_to_state_list(state, peer_id, &first_seen, &last_seen);
-        }
-        state.resort_peers();
-    }
-    state.connected.on_peer_connected(peer_id.to_string());
-    state.clamp_share_peer_selection();
-}
-
 /// State mutation: add peer to peer list and re-sort.
 ///
 /// This install's own device is never a row: its `peers` record exists only for

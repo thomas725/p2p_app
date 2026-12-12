@@ -7,9 +7,8 @@
 
 use super::event_appliers::{
     add_peer_to_state_list, apply_group_message_to_state, apply_peer_connected_count,
-    apply_peer_connected_state, apply_peer_disconnected_count, apply_receipt_to_state,
-    handle_incoming_message, note_received_nickname, queue_notification, resolve_receipt_is_dm,
-    upsert_peer_last_seen,
+    apply_peer_disconnected_count, apply_receipt_to_state, handle_incoming_message,
+    note_received_nickname, queue_notification, resolve_receipt_is_dm, upsert_peer_last_seen,
 };
 use super::state::{CallMediaStatus, SharedState};
 use p2p_app::{CallSignalKind, SwarmCommand, SwarmEvent, p2plog_debug, p2plog_error};
@@ -462,37 +461,28 @@ pub(super) async fn handle_receipt(state: &SharedState, peer_id: String, ack_for
     let _ = p2p_app::save_receipt(&ack_for, &peer_id, kind, at);
 }
 
-/// Freshly-connected peer: update state, announce our nickname over a DM, and
-/// feed the peer-session history used for `get_network_size()`.
+/// Freshly-connected peer: update connection bookkeeping and feed the
+/// peer-session history used for `get_network_size()`.
+///
+/// Confirmed p2p_app peers are saved/greeted by the swarm identify handler;
+/// raw PeerConnected also fires for random public-DHT nodes.
 async fn handle_peer_connected(
     state: &SharedState,
-    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+    _swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
     peer_id: String,
 ) {
-    let (own_nickname, count) = {
+    let count = {
         let mut s = state.lock().await;
         let count = apply_peer_connected_count(&mut s);
         p2plog_debug(format!("Peer connected: {peer_id} (total: {count})"));
-        apply_peer_connected_state(&mut s, &peer_id);
-        let own_nick = s.own_nickname.clone();
+        s.connected.on_peer_connected(peer_id);
+        s.clamp_share_peer_selection();
         drop(s);
-        (own_nick, count)
+        count
     };
 
     // Feed the peer-session history used for `get_network_size()`.
     let _ = p2p_app::peers::record_peer_session(i32::try_from(count).unwrap_or(i32::MAX));
-    let msg_id = p2p_app::gen_msg_id();
-    let _ = swarm_cmd_tx
-        .send(SwarmCommand::SendDm {
-            peer_id,
-            content: String::new(),
-            nickname: Some(own_nickname),
-            msg_id: Some(msg_id),
-            ack_for: None,
-            attachment: None,
-            reply_to: None,
-        })
-        .await;
 }
 
 /// Peer disconnect: count-down + connected-overlay bookkeeping, and feed the

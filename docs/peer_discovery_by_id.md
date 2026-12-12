@@ -76,19 +76,25 @@ unsigned address list, and the Noise handshake remains the identity authority.
 ## Identify contact gating (public DHT safety)
 
 Commits: `a4ca888d`, `ac26da53`, `95dd8bf8` (dnsaddr/test), `1623610a` (bootstrap
-IDs + RSA), `ea4bbdbb` (contact gating/log spam).
+IDs + RSA), `ea4bbdbb` (identify gating/log spam), `370000fb` (raw-connection
+contact/greeting fix).
 
 When public DHT is enabled we connect to public bootstrap nodes and Kademlia
-walks the IPFS DHT, so Identify sees many unrelated libp2p/IPFS peers. Before
-`ea4bbdbb`, `handle_identify_received` (`src/swarm_handler.rs`) added every
-identified peer's addresses to Kademlia (correct), but also saved the peer to
-the DB and added it as a gossipsub explicit peer (wrong for public DHT). That
-turned random IPFS nodes into p2p_app "contacts" with generated petnames.
+walks the IPFS DHT, so we also connect to many unrelated libp2p/IPFS peers.
+Two paths turned them into p2p_app "contacts":
 
-Fix (`ea4bbdbb`): keep `kad.add_address(...)` for routing, but only save the
-peer and add it as a gossipsub explicit peer when `info.protocols` advertises a
-`/p2p-chat/` protocol (`is_p2p_app_peer`). Real p2p_app peers still advertise
-those protocols; other app-level interactions can also create peer rows.
+- `handle_identify_received` (`src/swarm_handler.rs`) added every identified
+  peer's addresses to Kademlia (correct), but also saved the peer to the DB and
+  added it as a gossipsub explicit peer (wrong for public DHT) (`ea4bbdbb`).
+- `PeerConnected` handlers in `src/mobile_node.rs` and
+  `src/bin/tui/command_events.rs` saved/greeted every connected peer before
+  Identify proved it was a p2p_app node (`370000fb`).
+
+Fix: keep `kad.add_address(...)` for routing, but only save/announce/greet a
+peer after Identify confirms it advertises a `/p2p-chat/` protocol
+(`is_p2p_app_peer`). The swarm Identify handler now emits `PeerDiscovered` and
+sends the nickname greeting for confirmed app peers; raw `PeerConnected` only
+updates connection bookkeeping/session counts.
 
 Supporting bootstrap fixes: `ac26da53` enabled libp2p DNS (`dns` feature +
 `SwarmBuilder::with_dns()`) because the default bootstrap list uses
