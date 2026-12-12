@@ -469,16 +469,6 @@ pub fn record_dht_routing_cache_hints(count: u32) {
     with_live(|live| live.dht_routing_cache_hints = count);
 }
 
-/// Refresh cached public-DHT routing hint count from the database.
-pub fn refresh_dht_routing_cache_hints() {
-    let count = crate::db::sqlite_connect()
-        .ok()
-        .and_then(|mut conn| crate::dht_routing_cache::count(&mut conn).ok())
-        .and_then(|n| u32::try_from(n).ok())
-        .unwrap_or(0);
-    record_dht_routing_cache_hints(count);
-}
-
 /// Record one bootstrap query outcome.
 pub fn record_dht_bootstrap(success: bool) {
     with_live(|live| {
