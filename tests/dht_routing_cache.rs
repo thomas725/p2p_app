@@ -85,3 +85,34 @@ fn load_startup_hints_skips_unparseable_and_missing_peer() {
     let hints = load_startup_hints(&mut conn, 10).unwrap();
     assert_eq!(hints.len(), 0);
 }
+
+#[test]
+fn upsert_without_success_preserves_previous_success() {
+    let mut conn = test_conn();
+    let peer = PeerId::random();
+    let addr: Multiaddr = "/ip4/10.0.0.1/tcp/4001".parse().unwrap();
+
+    upsert_peer(
+        &mut conn,
+        &peer,
+        std::slice::from_ref(&addr),
+        "public_dht",
+        true,
+    )
+    .unwrap();
+    let before = load_startup_hints(&mut conn, 10).unwrap();
+    assert!(before[0].last_success.is_some());
+
+    // Rediscovery without a dial success must not erase last_success.
+    upsert_peer(
+        &mut conn,
+        &peer,
+        std::slice::from_ref(&addr),
+        "public_dht",
+        false,
+    )
+    .unwrap();
+    let after = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(after.len(), 1);
+    assert!(after[0].last_success.is_some());
+}

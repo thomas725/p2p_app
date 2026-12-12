@@ -92,17 +92,32 @@ pub fn upsert_peer(
         source,
     };
 
-    diesel::insert_into(t::dht_routing_cache)
-        .values(&row)
-        .on_conflict(t::peer_id)
-        .do_update()
-        .set((
-            t::addresses_json.eq(&addresses_json),
-            t::last_seen.eq(now),
-            t::last_success.eq(last_success),
-            t::source.eq(source),
-        ))
-        .execute(conn)?;
+    // Preserve an existing last_success when this sighting did not include a
+    // successful dial (e.g. DHT rediscovery).
+    if let Some(ts) = last_success {
+        diesel::insert_into(t::dht_routing_cache)
+            .values(&row)
+            .on_conflict(t::peer_id)
+            .do_update()
+            .set((
+                t::addresses_json.eq(&addresses_json),
+                t::last_seen.eq(now),
+                t::last_success.eq(Some(ts)),
+                t::source.eq(source),
+            ))
+            .execute(conn)?;
+    } else {
+        diesel::insert_into(t::dht_routing_cache)
+            .values(&row)
+            .on_conflict(t::peer_id)
+            .do_update()
+            .set((
+                t::addresses_json.eq(&addresses_json),
+                t::last_seen.eq(now),
+                t::source.eq(source),
+            ))
+            .execute(conn)?;
+    }
 
     prune(conn, DEFAULT_MAX_ROWS, DEFAULT_MAX_AGE_DAYS)?;
     Ok(())
