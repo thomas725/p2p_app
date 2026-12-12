@@ -35,17 +35,8 @@ Future<void> platformRequestPermission() async {
   await _JsNotification.requestPermission().toDart;
 }
 
-/// Runs a process and returns its exit code. Accepted for API parity with
-/// the native implementation; ignored on web.
-typedef ProcessRunner =
-    Future<int> Function(String executable, List<String> arguments);
-
 /// Post a browser notification, requesting permission if needed.
-Future<void> platformShowNotification(
-  String title,
-  String body, {
-  ProcessRunner? runProcess,
-}) async {
+Future<void> platformShowNotification(String title, String body) async {
   var permission = _JsNotification.permission.toDart;
   if (permission != 'granted' && permission != 'denied') {
     permission = (await _JsNotification.requestPermission().toDart).toDart;
@@ -58,7 +49,7 @@ Future<void> platformShowNotification(
 
 /// A short, low-volume two-tone beep. Browsers block audio until the user has
 /// interacted with the page; the caller swallows any failure.
-Future<void> platformBeep({ProcessRunner? runProcess}) async {
+Future<void> platformBeep() async {
   final ctx = WebAudioContext();
   if (ctx.isSuspended) await ctx.resume().toDart;
   final osc = ctx.createOscillator();
