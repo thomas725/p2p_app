@@ -20,20 +20,16 @@ enum CallScreenPhase {
   inCall,
 }
 
-/// Test-only seam for [CallScreen]: replaces the FFI-backed `sendCallSignal`
-/// call so widget tests can exercise the accept/decline/cancel/hang-up actions
-/// without a loaded Rust library.
-@visibleForTesting
+/// Sends a call signal (peerId, callId, kind). Defaults to the Rust-backed
+/// `nodeApi.sendCallSignal`; injectable for tests or alternate transports.
 typedef SendCallSignalOverride =
     FutureOr<void> Function(String peerId, String callId, String kind);
 
-/// Test/platform seams for the Rust-owned media session (calls lane, US-044).
+/// Optional overrides for the Rust-owned media session (calls lane, US-044).
 ///
 /// The commands normally go through [NodeApi] to Rust. The `audio` callback is
 /// an extra observer for decoded peer PCM: the real [CallAudioAdapter] always
-/// receives it too, so widget tests can assert the frames without a device.
-/// Tests install these so they never load the Rust library.
-@visibleForTesting
+/// receives it too, so tests can assert frames without a device.
 class CallMediaOverrides {
   const CallMediaOverrides({
     this.start,
