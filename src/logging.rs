@@ -436,11 +436,11 @@ pub fn p2plog_error(msg: impl Into<String>) {
     push_log(format!("[ERROR] {}", msg.into()));
 }
 
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 #[path = "../tests/shared/logging_test_utils.rs"]
 mod test_utils;
 
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 pub use test_utils::tracing_filter;
 
 #[cfg(test)]

@@ -3,7 +3,7 @@
 
 #[cfg(feature = "tui")]
 mod render_tests {
-    #[cfg(feature = "test-utils")]
+    #[cfg(test)]
     use p2p_app::tui_render::settings_visual_lines;
     use p2p_app::tui_render_state::get_tab_content;
     use p2p_app::{
@@ -19,9 +19,9 @@ mod render_tests {
     };
     use ratatui::layout::Rect;
     use ratatui::{Terminal, backend::TestBackend};
-    #[cfg(feature = "test-utils")]
+    #[cfg(test)]
     use std::collections::HashSet;
-    #[cfg(feature = "test-utils")]
+    #[cfg(test)]
     use tempfile::TempDir;
 
     fn create_test_terminal() -> Terminal<TestBackend> {
@@ -29,9 +29,9 @@ mod render_tests {
     }
 
     /// Isolate the DB-backed display-name lookups made by Settings rows.
-    #[cfg(feature = "test-utils")]
+    #[cfg(test)]
     fn with_settings_db<T>(f: impl FnOnce() -> T) -> T {
-        let _guard = p2p_app::db::shared_db_test_lock()
+        let _guard = p2p_app_test_support::test_db_lock()
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let dir = TempDir::new().unwrap();
@@ -1047,7 +1047,7 @@ mod render_tests {
     }
 
     #[test]
-    #[cfg(feature = "test-utils")]
+    #[cfg(test)]
     fn test_settings_visual_lines_orders_peer_rows_by_peer_id() {
         with_settings_db(|| {
             let mut state = TuiRenderState::new();
@@ -1082,7 +1082,7 @@ mod render_tests {
     }
 
     #[test]
-    #[cfg(feature = "test-utils")]
+    #[cfg(test)]
     fn test_settings_visual_lines_wrapped_peer_rows_keep_their_target() {
         with_settings_db(|| {
             let peer_id = "peer-wrap-target";
@@ -1116,7 +1116,7 @@ mod render_tests {
     }
 
     #[test]
-    #[cfg(feature = "test-utils")]
+    #[cfg(test)]
     fn test_settings_visual_lines_informational_rows_have_no_target() {
         with_settings_db(|| {
             let mut state = TuiRenderState::new();

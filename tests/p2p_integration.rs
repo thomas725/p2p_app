@@ -29,6 +29,9 @@ use tracing_subscriber::prelude::*;
 
 const TEST_TOPIC: &str = "test-integration";
 
+#[path = "shared/logging_test_utils.rs"]
+mod logging_test_utils;
+
 fn init_test_tracing() {
     let fmt_layer = tracing_subscriber::fmt::layer()
         .with_target(true)
@@ -36,7 +39,7 @@ fn init_test_tracing() {
         .compact();
     let _ = tracing_subscriber::registry()
         .with(fmt_layer)
-        .with(p2p_app::tracing_filter())
+        .with(logging_test_utils::tracing_filter())
         .try_init();
 }
 

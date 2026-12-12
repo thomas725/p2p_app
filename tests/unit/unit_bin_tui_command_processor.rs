@@ -358,7 +358,7 @@ fn test_group_message_ignored_for_closed_group() {
 
 #[test]
 fn test_handle_group_message_persists_received_nickname() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -401,7 +401,7 @@ fn test_handle_group_message_persists_received_nickname() {
 
 #[test]
 fn test_handle_group_message_nickname_only_returns_early() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -482,7 +482,7 @@ fn test_is_dm_receipt_false_for_broadcast_msg_id() {
 /// receipt kind stored on disk.
 #[test]
 fn test_handle_receipt_classifies_db_known_messages() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -650,7 +650,7 @@ fn test_add_peer_to_state_list_skips_local_peer() {
 /// the TUI half of the canonical focus-key rule (`conversation_key_for_tab`).
 #[test]
 fn test_queue_notification_suppresses_only_the_active_broadcast_chat() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -684,7 +684,7 @@ fn test_queue_notification_suppresses_only_the_active_broadcast_chat() {
 /// A dynamic DM tab owns the `dm:<peer>` focus key only while it is active.
 #[test]
 fn test_queue_notification_follows_the_active_dm_tab() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -718,7 +718,7 @@ fn test_queue_notification_follows_the_active_dm_tab() {
 
 #[test]
 fn test_handle_incoming_broadcast_adds_message() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -755,7 +755,7 @@ fn test_handle_incoming_broadcast_adds_message() {
 /// equivalent `getPeersWithStats` refresh on every message event).
 #[test]
 fn test_handle_incoming_message_refreshes_contacts_last_seen() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -805,7 +805,7 @@ fn test_handle_incoming_message_refreshes_contacts_last_seen() {
 
 #[test]
 fn test_handle_incoming_dm_adds_message_and_tab() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -840,7 +840,7 @@ fn test_handle_incoming_dm_adds_message_and_tab() {
 
 #[test]
 fn test_handle_incoming_empty_content_with_nickname_returns_early() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -881,7 +881,7 @@ fn test_handle_incoming_empty_content_with_nickname_returns_early() {
 
 #[test]
 fn test_handle_incoming_sets_received_nickname() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -921,7 +921,7 @@ fn test_handle_incoming_sets_received_nickname() {
 
 #[test]
 fn test_handle_incoming_updates_received_nickname_across_messages() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -974,7 +974,7 @@ fn test_handle_incoming_updates_received_nickname_across_messages() {
 
 #[test]
 fn test_handle_incoming_nickname_only_then_message_flow() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1029,7 +1029,7 @@ fn test_handle_incoming_nickname_only_then_message_flow() {
 
 #[test]
 fn test_handle_incoming_nickname_only_then_dm_message_flow() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1093,7 +1093,7 @@ fn test_handle_incoming_nickname_only_then_dm_message_flow() {
 
 #[test]
 fn test_handle_incoming_broadcast_with_latency() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1125,7 +1125,7 @@ fn test_handle_incoming_broadcast_with_latency() {
 
 #[test]
 fn test_handle_incoming_dm_with_nickname_and_latency() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1164,7 +1164,7 @@ fn test_handle_incoming_dm_with_nickname_and_latency() {
 
 #[test]
 fn test_process_swarm_event_broadcast_adds_message() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1202,7 +1202,7 @@ fn test_process_swarm_event_broadcast_adds_message() {
 
 #[test]
 fn test_process_swarm_event_dm_adds_message() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1623,7 +1623,7 @@ async fn test_friend_request_resolved_clears_matching_prompt_and_promotes_queue(
 
 #[test]
 fn test_process_swarm_event_share_peer_selection_clamps() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -1691,7 +1691,7 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
 
 #[test]
 fn test_process_swarm_event_receipt_stored_in_state() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1730,7 +1730,7 @@ fn test_process_swarm_event_receipt_stored_in_state() {
 
 #[test]
 fn test_command_processor_processes_swarm_events() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -1820,7 +1820,7 @@ async fn test_command_processor_stops_on_input_exit() {
 
 #[test]
 fn test_process_swarm_event_peer_connected_increments_and_sends_dm() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -2149,7 +2149,7 @@ async fn test_call_end_clears_session() {
 
 #[test]
 fn test_handle_group_invite_materializes_group_and_subscribes() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -2205,7 +2205,7 @@ fn test_handle_group_invite_materializes_group_and_subscribes() {
 
 #[test]
 fn test_handle_group_invite_keeps_an_existing_group_name() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = tempfile::TempDir::new().unwrap();
@@ -2324,7 +2324,7 @@ fn test_share_event_notice_fallback_never_panics() {
 #[test]
 #[serial]
 fn test_shares_tab_refresh_and_event_session() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -2436,7 +2436,7 @@ fn test_shares_tab_refresh_and_event_session() {
 #[test]
 #[serial]
 fn test_share_offered_event_records_discovery_without_persisting() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");

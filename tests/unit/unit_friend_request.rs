@@ -244,7 +244,7 @@ fn incoming_notice_without_account_hint_keeps_the_existing_wording() {
     assert!(notice.ends_with("\n\nAdd Alice to your contacts?"));
 }
 
-#[cfg(feature = "test-utils")]
+#[cfg(test)]
 #[test]
 #[serial(db)]
 fn incoming_invite_writes_no_contact_but_accept_does() {
@@ -285,7 +285,7 @@ fn incoming_invite_writes_no_contact_but_accept_does() {
     });
 }
 
-#[cfg(feature = "test-utils")]
+#[cfg(test)]
 #[test]
 #[serial(db)]
 fn accept_contact_updates_received_nickname() {
@@ -308,7 +308,7 @@ fn accept_contact_updates_received_nickname() {
     });
 }
 
-#[cfg(feature = "test-utils")]
+#[cfg(test)]
 #[test]
 #[serial(db)]
 fn accept_contact_ignores_invalid_display_label() {
@@ -331,7 +331,7 @@ fn accept_contact_ignores_invalid_display_label() {
     });
 }
 
-#[cfg(feature = "test-utils")]
+#[cfg(test)]
 #[test]
 #[serial(db)]
 fn declined_invite_leaves_no_contact() {
@@ -363,7 +363,7 @@ fn declined_invite_leaves_no_contact() {
     });
 }
 
-#[cfg(feature = "test-utils")]
+#[cfg(test)]
 #[test]
 #[serial(db)]
 fn accepted_contact_adds_owner_row_only_for_a_verified_device_mapping() {
@@ -408,7 +408,7 @@ fn accepted_contact_adds_owner_row_only_for_a_verified_device_mapping() {
     });
 }
 
-#[cfg(feature = "test-utils")]
+#[cfg(test)]
 #[test]
 #[serial(db)]
 fn account_proof_authorizes_owner_contact_without_a_local_binding() {
@@ -493,7 +493,7 @@ fn invalid_account_proof_is_rejected_even_with_a_valid_install_signature() {
     );
 }
 
-#[cfg(feature = "test-utils")]
+#[cfg(test)]
 #[test]
 #[serial(db)]
 fn repeated_verified_accept_is_idempotent_and_conflicting_mapping_is_rejected() {

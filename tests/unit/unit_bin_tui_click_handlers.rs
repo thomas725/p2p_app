@@ -262,7 +262,7 @@ fn test_tab_click_close_active_tab_moves_focus_left() {
 
 #[test]
 fn test_peer_row_click_opens_dm_tab() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -280,7 +280,7 @@ fn test_peer_row_click_opens_dm_tab() {
 
 #[test]
 fn test_peer_row_click_finalizes_contacts_search() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -310,7 +310,7 @@ fn test_peer_row_click_finalizes_contacts_search() {
 
 #[test]
 fn test_peer_row_click_selects_correct_peer() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -356,7 +356,7 @@ fn test_mouse_left_click_row_zero_routes_to_tab_click() {
 
 #[test]
 fn test_mouse_left_click_peers_tab_routes_to_peer_row_click() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut state = app_state_with_peers(3);
@@ -370,7 +370,7 @@ fn test_mouse_left_click_peers_tab_routes_to_peer_row_click() {
 
 #[test]
 fn test_mouse_left_click_peers_header_toggles_sort() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut state = app_state_with_peers(3);
@@ -390,7 +390,7 @@ fn test_mouse_left_click_peers_header_toggles_sort() {
 
 #[test]
 fn test_peer_header_click_maps_each_column() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut state = app_state_with_peers(3);
@@ -588,7 +588,7 @@ fn test_message_click_autoscroll_maps_to_first_visible_peer() {
 
 #[test]
 fn test_settings_click_opens_connected_peer_info() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let (_dir, mut state) = settings_click_state();
@@ -611,7 +611,7 @@ fn test_settings_click_opens_connected_peer_info() {
 
 #[test]
 fn test_settings_click_opens_bound_device_info() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let (_dir, mut state) = settings_click_state();
@@ -634,7 +634,7 @@ fn test_settings_click_opens_bound_device_info() {
 
 #[test]
 fn test_settings_click_on_wrapped_peer_row_opens_peer_info() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let (_dir, mut state) = settings_click_state();
@@ -657,7 +657,7 @@ fn test_settings_click_on_wrapped_peer_row_opens_peer_info() {
 
 #[test]
 fn test_settings_click_on_informational_row_is_noop() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let (_dir, mut state) = settings_click_state();
@@ -963,7 +963,7 @@ fn test_merge_dm_history_keeps_db_rows_and_appends_only_new_live_rows() {
 /// and merge the live one in exactly once.
 #[test]
 fn test_load_dm_messages_merges_persisted_history_with_live_rows() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();

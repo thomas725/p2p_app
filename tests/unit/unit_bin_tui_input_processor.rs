@@ -42,7 +42,7 @@ fn wheel_event(kind: MouseEventKind) -> MouseEvent {
 #[test]
 #[serial]
 fn test_dm_send_persistence_failure_is_visible_after_real_enter() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -432,7 +432,7 @@ async fn test_mouse_wheel_moves_shares_selection_through_real_dispatch() {
 #[test]
 #[serial]
 fn test_share_selection_resets_grant_cursor_through_real_mouse_input() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -932,7 +932,7 @@ fn test_parse_file_command_rejects_non_commands() {
 
 #[test]
 fn test_enter_key_in_peers_tab_opens_dm() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -964,7 +964,7 @@ fn test_enter_key_in_peers_tab_opens_dm() {
 
 #[test]
 fn test_blocklist_toggle_from_peer_info_tab() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -1017,7 +1017,7 @@ fn test_blocklist_toggle_from_peer_info_tab() {
 
 #[test]
 fn test_blocklist_toggle_reports_disconnect_queue_failure() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -1779,7 +1779,7 @@ async fn test_ctrl_p_on_settings_prefers_first_connected_peer() {
     // Settings has two peer-bearing sections. Ctrl+P targets the first
     // connected peer by ID, not the first bound device or a HashSet order.
     let initial = {
-        let _guard = p2p_app::db::shared_db_test_lock()
+        let _guard = p2p_app_test_support::test_db_lock()
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let dir = TempDir::new().unwrap();
@@ -1819,7 +1819,7 @@ async fn test_ctrl_p_on_settings_prefers_first_connected_peer() {
 #[tokio::test]
 async fn test_ctrl_p_on_settings_falls_back_to_bound_device() {
     let initial = {
-        let _guard = p2p_app::db::shared_db_test_lock()
+        let _guard = p2p_app_test_support::test_db_lock()
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let dir = TempDir::new().unwrap();
@@ -1856,7 +1856,7 @@ async fn test_ctrl_p_on_settings_falls_back_to_bound_device() {
 #[tokio::test]
 async fn test_ctrl_p_on_settings_without_targets_is_noop() {
     let initial = {
-        let _guard = p2p_app::db::shared_db_test_lock()
+        let _guard = p2p_app_test_support::test_db_lock()
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let dir = TempDir::new().unwrap();
@@ -2054,7 +2054,7 @@ async fn test_ctrl_tab_on_peers_tab_is_noop() {
 #[tokio::test]
 async fn test_enter_key_in_peer_info_tab_opens_dm() {
     {
-        let _guard = p2p_app::db::shared_db_test_lock()
+        let _guard = p2p_app_test_support::test_db_lock()
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
         let _dir = TempDir::new().unwrap();
@@ -2152,7 +2152,7 @@ async fn test_nickname_submission_empty_clears_edit() {
 
 #[test]
 fn test_nickname_submission_per_peer_sends_dm() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -2195,7 +2195,7 @@ fn test_nickname_submission_per_peer_sends_dm() {
 
 #[test]
 fn test_nickname_submission_global_updates_own_nickname() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -2389,7 +2389,7 @@ fn test_nickname_submission_rejects_invalid_and_keeps_open() {
 /// Flutter's `ctrl.text.trim()` at the FRB boundary.
 #[test]
 fn test_nickname_submission_trims_valid_input() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -2448,7 +2448,7 @@ fn test_local_nickname_submission_empty_cancels() {
 
 #[test]
 fn test_local_nickname_submission_persists_and_updates_maps() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -2484,7 +2484,7 @@ fn test_local_nickname_submission_persists_and_updates_maps() {
 #[test]
 #[serial]
 fn test_local_nickname_persistence_failure_keeps_editor_open() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -2574,7 +2574,7 @@ async fn test_esc_cancels_nickname_edit() {
 
 #[test]
 fn test_enter_during_nickname_edit_submits_nickname() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = TempDir::new().unwrap();
@@ -2851,7 +2851,7 @@ async fn test_device_binding_esc_declines_prompt() {
 #[test]
 #[serial]
 fn test_device_binding_accept_mints_and_queues_claim() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -2986,7 +2986,7 @@ async fn test_friend_request_d_key_declines_and_queues_decision() {
 #[test]
 #[serial]
 fn test_friend_request_a_key_accepts_persists_and_queues_decision() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -3079,7 +3079,7 @@ async fn test_ctrl_f_without_a_lookup_queues_nothing() {
 #[test]
 #[serial]
 fn test_ctrl_f_sends_a_signed_request_to_the_last_lookup() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -3130,7 +3130,7 @@ fn test_ctrl_f_sends_a_signed_request_to_the_last_lookup() {
 #[test]
 #[serial]
 fn test_d_key_on_contacts_sends_device_intro() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -3190,7 +3190,7 @@ fn test_d_key_on_contacts_sends_device_intro() {
 #[test]
 #[serial]
 fn test_d_key_on_peer_info_sends_device_intro() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -3747,7 +3747,7 @@ async fn test_group_leave_esc_cancels_without_returning_to_chat() {
 #[test]
 #[serial]
 fn test_group_leave_confirmation_deletes_and_unsubscribes() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -3820,7 +3820,7 @@ fn test_group_leave_confirmation_deletes_and_unsubscribes() {
 #[test]
 #[serial]
 fn test_group_leave_failure_keeps_confirmation_for_retry() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -4471,7 +4471,7 @@ async fn test_delete_prompt_esc_cancels_without_leaving_tab() {
 }
 
 fn with_local_delete_db(f: impl FnOnce()) {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -6021,7 +6021,7 @@ fn test_network_peer_submission_ignores_empty_input() {
 #[test]
 #[serial]
 fn test_network_peer_submission_persists_and_removes() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -6065,7 +6065,7 @@ fn test_network_peer_submission_persists_and_removes() {
 #[test]
 #[serial]
 fn test_network_peer_submission_reports_validation_errors() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -7208,7 +7208,7 @@ async fn test_esc_cancels_the_reaction_editor() {
 #[test]
 #[serial]
 fn test_enter_persists_reaction_and_refreshes_chips() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -7295,7 +7295,7 @@ fn test_enter_persists_reaction_and_refreshes_chips() {
 #[test]
 #[serial]
 fn test_quick_reaction_digits_apply_the_rust_palette() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -7412,7 +7412,7 @@ async fn test_digit_outside_the_reaction_editor_types_normally() {
 #[test]
 #[serial]
 fn test_reapplying_reaction_toggles_off_and_signals_remove() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -7494,7 +7494,7 @@ fn test_reapplying_reaction_toggles_off_and_signals_remove() {
 #[test]
 #[serial]
 fn test_enter_rejects_invalid_reaction_and_keeps_editor() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");
@@ -7793,7 +7793,7 @@ async fn session_edit_then_delete(session: &mut KeySession, db_id: i32) {
 #[test]
 #[serial]
 fn test_dm_session_reply_reaction_edit_delete_through_real_keys() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let (_dir, local_peer) = seed_dm_session_db();
@@ -7827,7 +7827,7 @@ fn seed_contacts_db() -> TempDir {
 #[test]
 #[serial]
 fn test_contacts_search_peer_info_local_nickname_session() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = seed_contacts_db();
@@ -7935,7 +7935,7 @@ fn seed_group_session_db() -> TempDir {
 #[test]
 #[serial]
 fn test_group_create_message_leave_session_through_real_keys() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = seed_group_session_db();
@@ -8091,7 +8091,7 @@ fn seed_settings_session_db() -> TempDir {
 #[test]
 #[serial]
 fn test_settings_dial_and_network_peer_session_through_real_keys() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let _dir = seed_settings_session_db();
@@ -8631,7 +8631,7 @@ fn grant_mode(share_id: &str, user_id: &str) -> Option<p2p_app::shares::ShareMod
 #[test]
 #[serial]
 fn test_share_grant_add_through_real_keys_persists_and_reloads() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -8703,7 +8703,7 @@ fn test_share_grant_add_through_real_keys_persists_and_reloads() {
 #[test]
 #[serial]
 fn test_share_grant_revoke_uses_highlighted_grant_not_typed_text() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -8781,7 +8781,7 @@ fn test_share_grant_revoke_uses_highlighted_grant_not_typed_text() {
 #[test]
 #[serial]
 fn test_share_grant_add_rejects_empty_user_id_without_writing() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -8812,7 +8812,7 @@ fn test_share_grant_add_rejects_empty_user_id_without_writing() {
 #[test]
 #[serial]
 fn test_share_grant_actions_refuse_public_shares_and_missing_grants() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -8846,7 +8846,7 @@ fn test_share_grant_actions_refuse_public_shares_and_missing_grants() {
 #[test]
 #[serial]
 fn test_share_grant_revoke_without_selected_grant_shows_hint() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -8873,7 +8873,7 @@ fn test_share_grant_revoke_without_selected_grant_shows_hint() {
 #[test]
 #[serial]
 fn test_share_grant_editor_owns_tab_and_mouse_until_cancelled() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -8930,7 +8930,7 @@ fn test_share_grant_editor_owns_tab_and_mouse_until_cancelled() {
 #[test]
 #[serial]
 fn test_share_creation_through_real_keys_persists_and_selects() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -8998,7 +8998,7 @@ fn test_share_creation_through_real_keys_persists_and_selects() {
 #[test]
 #[serial]
 fn test_share_creation_validation_and_cancel_leave_store_untouched() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9062,7 +9062,7 @@ fn test_share_creation_validation_and_cancel_leave_store_untouched() {
 #[test]
 #[serial]
 fn test_share_creation_requires_a_provisioned_owner() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9088,7 +9088,7 @@ fn test_share_creation_requires_a_provisioned_owner() {
 #[test]
 #[serial]
 fn test_share_delete_key_arms_confirmation_and_captures_the_share() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9129,7 +9129,7 @@ fn test_share_delete_key_arms_confirmation_and_captures_the_share() {
 #[test]
 #[serial]
 fn test_share_delete_confirmation_removes_row_grants_and_reloads() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9174,7 +9174,7 @@ fn test_share_delete_confirmation_removes_row_grants_and_reloads() {
 #[test]
 #[serial]
 fn test_share_delete_failure_keeps_confirmation_for_retry() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9212,7 +9212,7 @@ fn test_share_delete_failure_keeps_confirmation_for_retry() {
 #[test]
 #[serial]
 fn test_share_delete_cancel_and_esc_leave_the_store_untouched() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9252,7 +9252,7 @@ fn test_share_delete_cancel_and_esc_leave_the_store_untouched() {
 #[test]
 #[serial]
 fn test_share_delete_prompt_swallows_wheel_and_tab_click() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9277,7 +9277,7 @@ fn test_share_delete_prompt_swallows_wheel_and_tab_click() {
 #[test]
 #[serial]
 fn test_share_visibility_keys_persist_and_reload() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9343,7 +9343,7 @@ fn test_share_visibility_keys_persist_and_reload() {
 #[test]
 #[serial]
 fn test_share_visibility_keys_refuse_foreign_shares_and_private_writes() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9387,7 +9387,7 @@ fn test_share_visibility_keys_refuse_foreign_shares_and_private_writes() {
 #[test]
 #[serial]
 fn test_share_network_keys_select_peer_and_queue_canonical_commands() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9457,7 +9457,7 @@ fn test_share_network_keys_select_peer_and_queue_canonical_commands() {
 #[test]
 #[serial]
 fn test_share_network_actions_require_share_and_connected_peer() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9509,7 +9509,7 @@ fn test_share_network_actions_require_share_and_connected_peer() {
 #[test]
 #[serial]
 fn test_share_network_keys_are_inert_while_grant_editor_is_open() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9551,7 +9551,7 @@ fn test_share_network_keys_are_inert_while_grant_editor_is_open() {
 #[test]
 #[serial]
 fn test_share_manifest_deletion_publishes_canonical_revision_through_real_keys() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9635,7 +9635,7 @@ fn test_share_manifest_deletion_publishes_canonical_revision_through_real_keys()
 #[test]
 #[serial]
 fn test_share_manifest_deletion_draft_resets_when_a_new_revision_is_reloaded() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9674,7 +9674,7 @@ fn test_share_manifest_deletion_draft_resets_when_a_new_revision_is_reloaded() {
 #[test]
 #[serial]
 fn test_share_manifest_deletion_refuses_publish_when_the_store_moved_after_the_view_loaded() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9706,7 +9706,7 @@ fn test_share_manifest_deletion_refuses_publish_when_the_store_moved_after_the_v
 #[test]
 #[serial]
 fn test_share_manifest_deletion_keys_are_inert_while_a_modal_prompt_is_open() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9740,7 +9740,7 @@ fn test_share_manifest_deletion_keys_are_inert_while_a_modal_prompt_is_open() {
 #[test]
 #[serial]
 fn test_share_manifest_rename_prompt_publishes_a_rust_built_revision() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9824,7 +9824,7 @@ async fn test_share_manifest_rename_requires_selected_share() {
 
 #[test]
 fn test_share_manifest_rename_requires_selected_manifest_entry() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9845,7 +9845,7 @@ fn test_share_manifest_rename_requires_selected_manifest_entry() {
 
 #[test]
 fn test_share_manifest_rename_prompt_rejects_empty_path() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9874,7 +9874,7 @@ fn test_share_manifest_rename_prompt_rejects_empty_path() {
 
 #[test]
 fn test_share_manifest_rename_prompt_requires_selected_peer() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -9910,7 +9910,7 @@ fn test_share_manifest_rename_prompt_requires_selected_peer() {
 
 #[test]
 fn test_share_manifest_rename_prompt_keeps_text_on_invalid_rename() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10103,7 +10103,7 @@ async fn test_share_discovery_keys_are_inert_while_a_modal_editor_is_open() {
 #[test]
 #[serial]
 fn test_share_discovery_enter_accepts_offer_through_the_canonical_store() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10147,7 +10147,7 @@ fn test_share_discovery_enter_accepts_offer_through_the_canonical_store() {
 #[test]
 #[serial]
 fn test_share_discovery_enter_without_offer_does_not_accept_any_share() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10174,7 +10174,7 @@ fn test_share_discovery_enter_without_offer_does_not_accept_any_share() {
 #[test]
 #[serial]
 fn test_share_bind_snapshot_and_publish_through_real_keys() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10309,7 +10309,7 @@ fn test_share_bind_snapshot_and_publish_through_real_keys() {
 #[test]
 #[serial]
 fn test_share_binding_keeps_captured_target_after_reload_and_rejects_bad_root() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10423,7 +10423,7 @@ fn test_share_binding_keeps_captured_target_after_reload_and_rejects_bad_root() 
 #[test]
 #[serial]
 fn test_share_add_files_through_real_keys_keeps_target_and_error_text() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10602,7 +10602,7 @@ fn test_share_add_files_through_real_keys_keeps_target_and_error_text() {
 #[test]
 #[serial]
 fn test_share_add_files_symlink_requires_explicit_confirmation() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10703,7 +10703,7 @@ fn test_share_add_files_symlink_requires_explicit_confirmation() {
 #[test]
 #[serial]
 fn test_share_bind_snapshot_and_publish_keys_are_inert_while_a_prompt_is_open() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().expect("runtime");
@@ -10782,7 +10782,7 @@ fn user_contact_row(
 /// Isolated DB with this install provisioned and one foreign user bound to a
 /// device, so `resort_peers` sees the same rows the running app would.
 fn with_contact_nickname_db(f: impl FnOnce()) {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().expect("tempdir");

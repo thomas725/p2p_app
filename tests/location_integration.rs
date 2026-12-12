@@ -17,7 +17,7 @@
     clippy::unimplemented
 )]
 
-mod test_utils;
+use p2p_app_test_support as test_utils;
 
 use chrono::DateTime;
 use diesel::prelude::{ExpressionMethods, QueryDsl, RunQueryDsl};

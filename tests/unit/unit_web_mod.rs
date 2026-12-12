@@ -87,7 +87,7 @@ fn init_test_db(dir: &tempfile::TempDir) -> String {
 }
 
 fn db_lock() -> std::sync::MutexGuard<'static, ()> {
-    crate::db::shared_db_test_lock()
+    p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner)
 }

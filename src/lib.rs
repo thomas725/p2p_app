@@ -32,8 +32,7 @@
 //! | `tracing` | structured logging (default) |
 //! | `quic` | QUIC transport (default) |
 //! | `mobile` | Flutter/Rust bridge (not in default) |
-//! | `test-utils` | test helpers (not in default) |
-//!
+//! //!
 //! ## Core modules
 //!
 //! - [`behavior`] - libp2p `NetworkBehaviour`, message protocols
@@ -129,7 +128,7 @@ pub use behavior::{
     GroupBackfillRequest, GroupMessage, build_behaviour, build_swarm,
 };
 pub use calls::{CallSession, CallState};
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 pub use db::reset_db_url;
 pub use db::{
     get_database_url, get_libp2p_identity, get_local_peer_id, init_database, release_db_lock,
@@ -144,8 +143,6 @@ pub use fmt::{
     current_timestamp, format_latency, format_now, format_peer_datetime, format_system_time,
     gen_msg_id, now_timestamp, parse_last_seen_ms, peer_display_name, short_peer_id,
 };
-#[cfg(any(test, feature = "test-utils"))]
-pub use logging::tracing_filter;
 pub use logging::{
     clear_tui_logs, disable_console_logging, get_tui_logs, init_logging, p2plog_debug,
     p2plog_error, p2plog_info, push_log, register_log_callback, request_tui_redraw,

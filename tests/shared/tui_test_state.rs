@@ -1,5 +1,5 @@
 //! TUI test state and mouse event handling
-// This module is a test-utils helper compiled under `feature = "test-utils"` or `#[cfg(test)]`
+// Test helper module for TUI binary tests.
 // but is not auto-recognized by clippy as test code, so the lints normally relaxed in tests
 // must be explicitly allowed here.
 #![allow(

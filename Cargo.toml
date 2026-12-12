@@ -1,3 +1,7 @@
+[workspace]
+members = [".", "crates/test-support"]
+resolver = "2"
+
 [package]
 name = "p2p_app"
 version = "0.1.0"
@@ -66,7 +70,6 @@ tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-wid
 # want. Without it the TUI compiles a no-op handle and keeps its frame counter.
 tui-audio = [ "dep:cpal" ]
 mobile = [ "basic", "sqlite_bundled", "quic", "dns", "kad", "relay", "nat", "flutter_rust_bridge", "attachment-gc" ]
-test-utils = []
 calls = []
 # Blob lifecycle (files lane §12): on-by-default switch for attachment GC —
 # remove stale `.part` partials (incomplete pulls) and orphaned blobs/rows
@@ -189,6 +192,7 @@ base64 = { version = "0.22", optional = true }
 subtle = { version = "2", optional = true }
 
 [dev-dependencies]
+p2p-app-test-support = { path = "crates/test-support" }
 tempfile = "3"
 serial_test = "4"
 # Web-server tests: a WebSocket client for the end-to-end frame-protocol test

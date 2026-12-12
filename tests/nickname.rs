@@ -11,8 +11,8 @@
     clippy::unimplemented
 )]
 
-mod test_utils;
 use diesel::RunQueryDsl as _;
+use p2p_app_test_support as test_utils;
 use serial_test::serial;
 use test_utils::with_test_db;
 

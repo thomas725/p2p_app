@@ -771,7 +771,7 @@ fn test_contact_search_mode_begin_and_end() {
 /// different peer (the regression this guards).
 #[test]
 fn test_resort_peers_keeps_selected_contact_across_sort_flip() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().unwrap();
@@ -819,7 +819,7 @@ fn test_resort_peers_keeps_selected_contact_across_sort_flip() {
 /// path feeds `rebuild_contacts` the whole deque through `.iter()`.
 #[test]
 fn test_resort_peers_keeps_all_peers_when_deque_wraps() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().unwrap();
@@ -932,7 +932,7 @@ fn selected_contact_helpers_resolve_device_rows() {
 
 #[test]
 fn test_load_and_format_messages_db_failure_returns_empty() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().unwrap();
@@ -1152,7 +1152,7 @@ fn test_active_conversation_key_tracks_the_visible_chat() {
 fn test_target_attachment_path_resolves_broadcast_and_group() {
     use p2p_app::tui_tabs::TabContent;
 
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().unwrap();
@@ -1619,7 +1619,7 @@ fn test_rendered_anchor_is_invalidated_when_history_cap_keeps_deque_length() {
 fn test_group_leave_drops_the_group_selection_and_reply_draft() {
     use p2p_app::tui_tabs::TabContent;
 
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().expect("tempdir");
@@ -1877,7 +1877,7 @@ fn test_open_dm_tab_initializes_both_scroll_panes() {
 
 #[test]
 fn test_close_dynamic_tab_forgets_typing_and_focuses_left() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut s = test_app_state();
@@ -1905,7 +1905,7 @@ fn test_close_dynamic_tab_forgets_typing_and_focuses_left() {
 fn test_close_dynamic_tab_drops_only_that_conversations_transient_state() {
     use p2p_app::tui_tabs::TabContent;
 
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let mut s = test_app_state();

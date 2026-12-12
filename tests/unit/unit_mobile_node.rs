@@ -86,7 +86,7 @@ fn test_event_to_json_peer_disconnected() {
     // The disconnect event carries the canonical Rust DTO, so isolate the DB
     // and clear the global name cache for a deterministic assertion (resolution
     // can persist a generated name).
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -510,7 +510,7 @@ fn test_message_to_chat_broadcast() {
 fn test_message_to_chat_dm() {
     // Isolate DB state so the resolved display name is deterministic and
     // not contaminated by other tests running in parallel.
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -740,7 +740,7 @@ fn test_process_event_broadcast_with_nickname() {
 #[test]
 #[serial(db)]
 fn test_process_event_persists_valid_and_ignores_invalid_received_nickname() {
-    let guard = crate::db::shared_db_test_lock()
+    let guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -870,7 +870,7 @@ async fn test_forward_swarm_events_sends_greeting_without_blocking() {
     // implementation called `blocking_send` for the nickname greeting,
     // which panics ("Cannot block the current thread from within a
     // runtime") and killed the whole event pipeline on first connect.
-    let guard = crate::db::shared_db_test_lock()
+    let guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -1062,7 +1062,7 @@ fn test_poll_event_without_start_fails() {
 #[test]
 #[serial(db)]
 fn test_load_broadcast_messages_empty_db() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -1078,7 +1078,7 @@ fn test_load_broadcast_messages_empty_db() {
 #[test]
 #[serial(db)]
 fn test_load_dm_messages_empty_db() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -1113,7 +1113,7 @@ fn save_outgoing_with_msg_id(content: &str, msg_id: &str, is_direct: bool, targe
 #[test]
 #[serial(db)]
 fn test_load_broadcast_messages_marks_confirmed_receipts() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -1187,7 +1187,7 @@ fn test_load_broadcast_messages_marks_confirmed_receipts() {
 #[test]
 #[serial(db)]
 fn test_load_dm_messages_marks_confirmed_receipts() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -1210,7 +1210,7 @@ fn test_load_dm_messages_marks_confirmed_receipts() {
 #[test]
 #[serial(db)]
 fn test_save_outgoing_dm_errors_when_node_not_running() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -1236,7 +1236,7 @@ fn test_save_outgoing_dm_errors_when_node_not_running() {
 #[test]
 #[serial(db)]
 fn test_save_outgoing_broadcast_errors_when_node_not_running() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -1262,7 +1262,7 @@ fn test_save_outgoing_broadcast_errors_when_node_not_running() {
 #[test]
 #[serial(db)]
 fn test_save_outgoing_group_errors_when_node_not_running() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");

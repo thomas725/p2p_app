@@ -219,7 +219,7 @@ fn test_send_file_failure_surfaces_popup_and_keeps_composer() {
 
 #[test]
 fn test_send_broadcast_updates_state_and_sends_command() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().unwrap();
@@ -255,7 +255,7 @@ fn test_send_broadcast_updates_state_and_sends_command() {
 
 #[test]
 fn test_send_broadcast_consumes_reply_draft_into_wire_command() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().unwrap();
@@ -303,7 +303,7 @@ fn test_send_broadcast_consumes_reply_draft_into_wire_command() {
 
 #[test]
 fn test_send_dm_updates_state_and_sends_command() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::TempDir::new().unwrap();
@@ -361,7 +361,7 @@ fn test_send_dm_updates_state_and_sends_command() {
 
 #[test]
 fn test_outgoing_send_save_failures_are_visible_for_broadcast_group_and_dm() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let rt = tokio::runtime::Runtime::new().unwrap();
@@ -429,7 +429,7 @@ fn test_outgoing_send_save_failures_are_visible_for_broadcast_group_and_dm() {
 }
 
 fn with_test_db(f: impl FnOnce(mpsc::Sender<p2p_app::SwarmCommand>)) {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -548,7 +548,7 @@ fn test_send_group_saves_sent_row_and_db_id() {
 
 #[test]
 fn test_send_message_reports_queue_failure_when_node_channel_closed() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -600,7 +600,7 @@ fn test_send_message_reports_queue_failure_when_node_channel_closed() {
 
 #[test]
 fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();
@@ -653,7 +653,7 @@ fn test_send_dm_reports_queue_failure_when_node_channel_closed() {
 
 #[test]
 fn test_send_group_reports_queue_failure_when_node_channel_closed() {
-    let _guard = p2p_app::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = TempDir::new().unwrap();

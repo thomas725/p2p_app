@@ -426,7 +426,6 @@ API sets the path per thread with `db::set_db_url`.
 | `relay` | circuit-relay v2 server + client |
 | `nat` | AutoNAT reachability detection + DCUtR hole punching |
 | `calls` | **empty placeholder** reserved for future media dependencies (codecs/device adapters). Call signaling *and* μ-law media transport are un-gated and ship in the default build. |
-| `test-utils` | test-only helpers |
 
 Note that `default` includes `web`, which includes `mobile` — so the default
 build compiles the FRB bridge and the whole axum server. That is deliberate:

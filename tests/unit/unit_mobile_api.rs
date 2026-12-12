@@ -183,7 +183,7 @@ fn reply_draft_requires_a_stable_wire_id() {
 #[test]
 #[serial(db)]
 fn device_info_from_uses_canonical_display_name() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -218,7 +218,7 @@ fn device_info_from_uses_canonical_display_name() {
 #[test]
 #[serial(db)]
 fn init_mobile_database_uses_supplied_path() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -235,7 +235,7 @@ fn init_mobile_database_uses_supplied_path() {
 #[test]
 #[serial(db)]
 fn init_mobile_database_creates_missing_parent_dirs() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -252,7 +252,7 @@ fn init_mobile_database_creates_missing_parent_dirs() {
 #[test]
 #[serial(db)]
 fn get_mobile_peer_status_returns_current_state() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -430,7 +430,7 @@ fn sort_contacts_count_columns_unchanged_by_unrelated_columns() {
 #[test]
 #[serial(db)]
 fn get_peers_with_stats_returns_peers_and_counts() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");
@@ -460,7 +460,7 @@ fn get_peers_with_stats_returns_peers_and_counts() {
 #[test]
 #[serial(db)]
 fn get_contacts_with_stats_collapses_user_devices() {
-    let _guard = crate::db::shared_db_test_lock()
+    let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     let dir = tempfile::tempdir().expect("tempdir");

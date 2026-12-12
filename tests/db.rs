@@ -11,7 +11,7 @@
     clippy::unimplemented
 )]
 
-mod test_utils;
+use p2p_app_test_support as test_utils;
 use serial_test::serial;
 use test_utils::{test_db_lock, with_test_db};
 
@@ -190,7 +190,7 @@ fn test_sqlite_connect_fails_with_bad_path() {
 
 #[serial]
 #[test]
-fn test_db_path_is_stable_and_isolated_per_thread() {
+fn test_db_path_is_stable_when_auto_selected() {
     let _guard = test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -199,27 +199,18 @@ fn test_db_path_is_stable_and_isolated_per_thread() {
     std::env::set_current_dir(dir.path()).unwrap();
     p2p_app::db::reset_db_url();
     p2p_app::logging::clear_tui_logs();
-    // No set URL -> the per-thread test database is auto-selected.
+    // No set URL -> production auto-selection picks a local db file.
     p2p_app::db::init_database().expect("auto-selected init should succeed");
     let url = p2p_app::db::get_database_url();
     let _ = std::env::set_current_dir(&old_cwd);
-    // The path is stable across calls on this thread...
     assert_eq!(url, p2p_app::db::get_database_url());
-    // ...lives in the system temp dir (never the working directory)...
-    assert!(
-        std::path::Path::new(&url).starts_with(std::env::temp_dir()),
-        "auto-selected DB should live in the temp dir, got {url}"
-    );
-    // ...and embeds this process id so other test processes can never share it.
-    assert!(
-        url.contains(&std::process::id().to_string()),
-        "auto-selected DB should embed the pid, got {url}"
-    );
+    assert!(std::path::Path::new(&url).file_name().is_some());
+    p2p_app::db::reset_db_url();
 }
 
 #[serial]
 #[test]
-fn test_concurrent_init_uses_isolated_databases() {
+fn test_concurrent_init_shares_primary_database() {
     let _guard = test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -228,9 +219,8 @@ fn test_concurrent_init_uses_isolated_databases() {
     std::env::set_current_dir(dir.path()).unwrap();
     p2p_app::db::reset_db_url();
     p2p_app::logging::clear_tui_logs();
-
-    // Each thread auto-selects its own process+thread-keyed temp database, so
-    // concurrent init_database calls never share a SQLite file or lock.
+    p2p_app::db::init_database().expect("init should succeed");
+    let expected = p2p_app::db::get_database_url();
     let mut handles = Vec::new();
     for _ in 0..4 {
         handles.push(std::thread::spawn(|| {
@@ -248,16 +238,8 @@ fn test_concurrent_init_uses_isolated_databases() {
     }
     let _ = std::env::set_current_dir(&old_cwd);
     assert!(all_ok, "all concurrent init_database calls should succeed");
-    for (i, a) in urls.iter().enumerate() {
-        for b in &urls[..i] {
-            assert_ne!(
-                a, b,
-                "each concurrent thread should get its own database, got {urls:?}"
-            );
-        }
-        assert!(
-            std::path::Path::new(a).starts_with(std::env::temp_dir()),
-            "auto-selected DB should live in the temp dir, got {a}"
-        );
+    for url in &urls {
+        assert_eq!(url, &expected);
     }
+    p2p_app::db::reset_db_url();
 }

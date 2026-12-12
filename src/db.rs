@@ -32,7 +32,7 @@ thread_local! {
     /// Per-thread directory owning every auto-selected test database file.
     /// Dropped when the test thread ends, so repeated `cargo test` runs do not
     /// accumulate thousands of orphaned `.db` files in the system temp dir.
-    #[cfg(any(test, feature = "test-utils"))]
+    #[cfg(test)]
     static TEST_DB_DIR: RefCell<Option<TestDbDir>> = const { RefCell::new(None) };
 }
 
@@ -43,10 +43,10 @@ thread_local! {
 /// removes that directory and all of its files. The isolation scheme (pid +
 /// thread id in the name, and a per-selection counter) is unchanged; this only
 /// adds cleanup so test runs are idempotent on disk.
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 struct TestDbDir(std::path::PathBuf);
 
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 impl Drop for TestDbDir {
     fn drop(&mut self) {
         // Best-effort: a crashed process leaves the dir for the OS temp cleaner,
@@ -62,11 +62,11 @@ impl Drop for TestDbDir {
 /// thread-local URL alone would force every thread to independently re-run DB
 /// selection and lock its own `sqlite_N.db`. We cache the selected URL here so the
 /// application reuses a single database across all threads.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 static PRIMARY_DB_URL: OnceLock<std::sync::Mutex<Option<String>>> = OnceLock::new();
 
 /// The process-wide primary database URL, if one has been selected.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 fn primary_db_url() -> Option<String> {
     PRIMARY_DB_URL
         .get()
@@ -74,12 +74,12 @@ fn primary_db_url() -> Option<String> {
 }
 
 /// The process-wide primary database URL is not tracked in test builds.
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 const fn primary_db_url() -> Option<String> {
     None
 }
 
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 fn set_primary_db_url(url: String) {
     let slot = PRIMARY_DB_URL.get_or_init(|| std::sync::Mutex::new(None));
     if let Ok(mut g) = slot.lock() {
@@ -91,7 +91,7 @@ fn set_primary_db_url(url: String) {
 ///
 /// Preferred over any global/env mechanism: it cannot race with other threads
 /// and keeps tests independent of each other.
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 pub fn set_db_url(url: &str) {
     DB_URL.with(|u| *u.borrow_mut() = Some(url.to_string()));
     crate::nickname::clear_display_names();
@@ -104,7 +104,7 @@ pub fn set_db_url(url: &str) {
 /// already owns it, diverges to a process-unique variant) so two app instances
 /// — e.g. the Flutter desktop app and the TUI — never open the same database,
 /// share one identity/peer id, or contend on the same SQLite file.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 pub fn set_db_url(url: &str) {
     let actual = claim_db_url_with_lock(url);
     DB_URL.with(|u| *u.borrow_mut() = Some(actual.clone()));
@@ -113,7 +113,7 @@ pub fn set_db_url(url: &str) {
 }
 
 /// Test-only reset: drop the thread-local URL and clear cached display names.
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 pub fn reset_db_url() {
     DB_URL.with(|u| *u.borrow_mut() = None);
     crate::nickname::clear_display_names();
@@ -121,26 +121,24 @@ pub fn reset_db_url() {
 
 /// Production (non-test) reset: drop the thread-local URL and release the
 /// lock file so another instance may reclaim the database.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 pub fn reset_db_url() {
     if let Some(url) = DB_URL.with(|u| u.borrow().clone()) {
         let _ = std::fs::remove_file(format!("{url}.lock"));
     }
     DB_URL.with(|u| *u.borrow_mut() = None);
+    if let Some(slot) = PRIMARY_DB_URL.get()
+        && let Ok(mut g) = slot.lock()
+    {
+        *g = None;
+    }
     crate::nickname::clear_display_names();
-}
-
-/// Shared lock for serialising test DB setup/teardown.
-#[cfg(any(test, feature = "test-utils"))]
-pub fn shared_db_test_lock() -> &'static std::sync::Mutex<()> {
-    static LOCK: std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
-    LOCK.get_or_init(|| std::sync::Mutex::new(()))
 }
 
 thread_local! {
     /// Per-thread count of test-DB auto-selections, so each selection (after a
     /// `reset_db_url`) yields a fresh file rather than reusing stale data.
-    #[cfg(any(test, feature = "test-utils"))]
+    #[cfg(test)]
     static TEST_DB_SELECTION_COUNTER: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
 }
 
@@ -160,7 +158,7 @@ thread_local! {
 /// thread ends. The old flat-file layout leaked thousands of databases into the
 /// system temp dir (enough to fill a disk after a few full test runs); the guard
 /// makes repeated runs idempotent without changing the isolation guarantees.
-#[cfg(any(test, feature = "test-utils"))]
+#[cfg(test)]
 fn unique_test_db_path() -> String {
     let pid = std::process::id();
     let tid = format!("{:?}", std::thread::current().id());
@@ -347,10 +345,10 @@ fn ensure_columns(conn: &mut SqliteConnection) {
 ///
 /// Production selection below scans the working directory for available
 /// `SQLite` files; tests instead auto-select per-thread temp databases. With
-/// `test-utils` enabled the scanner is compiled out entirely (its unit tests
+/// the test build compiles this scanner out (its unit tests
 /// are equally gated); otherwise it stays compiled so the unit tests can
 /// exercise it directly.
-#[cfg(not(feature = "test-utils"))]
+#[cfg(not(test))]
 fn is_db_locked(lock_path: &std::path::Path) -> bool {
     use std::fs;
 
@@ -387,7 +385,7 @@ fn is_db_locked(lock_path: &std::path::Path) -> bool {
 }
 
 /// Tries to acquire the lock file for a database. Returns Ok if successful.
-#[cfg(not(feature = "test-utils"))]
+#[cfg(not(test))]
 fn try_acquire_lock(lock_path: &std::path::Path, pid: u32) -> Result<(), ()> {
     use std::fs;
     use std::io::Write;
@@ -406,7 +404,7 @@ fn try_acquire_lock(lock_path: &std::path::Path, pid: u32) -> Result<(), ()> {
 /// the lock is stale (dead/zero/garbage PID), or the lock is already held by
 /// this same process. Acquires the lock (or reclaims a stale one) as a side
 /// effect when it returns `true`.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 fn can_own_lock(lock_path: &std::path::Path, pid: u32) -> bool {
     if !lock_path.exists() {
         return try_acquire_lock(lock_path, pid).is_ok();
@@ -435,7 +433,7 @@ fn can_own_lock(lock_path: &std::path::Path, pid: u32) -> bool {
 }
 
 /// Best-effort check for whether a PID is still running.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 fn is_pid_alive(pid: u32) -> bool {
     #[cfg(target_os = "linux")]
     {
@@ -454,7 +452,7 @@ fn is_pid_alive(pid: u32) -> bool {
 /// `/dir/p2p.db` -> `/dir/p2p-<pid>.db`. Used when the requested database is
 /// already owned by another live process so the two instances keep distinct
 /// identities (peer ids) and never contend on the same `SQLite` file.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 fn unique_db_variant(url: &str) -> String {
     let path = std::path::Path::new(url);
     let parent = path.parent().map(|p| p.to_string_lossy().into_owned());
@@ -478,7 +476,7 @@ fn unique_db_variant(url: &str) -> String {
 /// the TUI scanning the working directory) skips this database. If another
 /// live process already owns `url`, returns a process-unique variant instead so
 /// the two instances never share the same identity/peer id.
-#[cfg(not(any(test, feature = "test-utils")))]
+#[cfg(not(test))]
 fn claim_db_url_with_lock(url: &str) -> String {
     let pid = std::process::id();
     let lock_path = format!("{url}.lock");
@@ -492,7 +490,7 @@ fn claim_db_url_with_lock(url: &str) -> String {
 
 /// Finds the first unused `SQLite` database in the current working directory using lock files.
 /// If none is available, creates a new database with the next sequential name.
-#[cfg(not(feature = "test-utils"))]
+#[cfg(not(test))]
 fn find_or_create_unused_db() -> color_eyre::Result<String> {
     use crate::logging::p2plog_debug;
     use std::fs;
@@ -551,7 +549,7 @@ fn find_or_create_unused_db() -> color_eyre::Result<String> {
     Ok(create_new_db(&db_files, &cwd, pid))
 }
 
-#[cfg(not(feature = "test-utils"))]
+#[cfg(not(test))]
 fn create_new_db(db_files: &[String], cwd: &std::path::Path, pid: u32) -> String {
     use std::fs;
     use std::io::Write;
@@ -603,14 +601,14 @@ pub fn get_database_url() -> String {
     // targets under `cargo test --all-features` stay independent. Production
     // reuses the single primary database shared across all threads (set via
     // `set_db_url` or on first selection).
-    #[cfg(any(test, feature = "test-utils"))]
+    #[cfg(test)]
     {
         let url = unique_test_db_path();
         DB_URL.with(|u| *u.borrow_mut() = Some(url.clone()));
         url
     }
 
-    #[cfg(not(any(test, feature = "test-utils")))]
+    #[cfg(not(test))]
     {
         if let Some(url) = primary_db_url() {
             return url;

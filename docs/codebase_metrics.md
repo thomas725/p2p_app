@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       116 |
-| Total Rust Lines      |    52,054 |
-| Total Rust Chars      | 1,989,313 |
+| Total Rust Lines      |    52,049 |
+| Total Rust Chars      | 1,988,272 |
 | Avg Lines/Rust File   |       448 |
-| Avg Chars/Rust File   |    17,149 |
+| Avg Chars/Rust File   |    17,140 |
 | Total Dart Files      |        70 |
 | Total Dart Lines      |    33,411 |
 | Total Dart Chars      | 1,066,753 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 191 files, 86,531 lines, 3,095,822 characters
+**Grand Total:** 191 files, 86,526 lines, 3,094,781 characters
 
 ## Rust Source Files
 
@@ -34,7 +34,7 @@
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
 | src                     | connected.rs           |     3 |  4305 |   125 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 15648 |   438 |        - |       - | Canonical contacts-roster model                    |
-| src                     | db.rs                  |     5 | 30259 |   759 |        - |       - | Database connection & identity mgmt                |
+| src                     | db.rs                  |     5 | 29429 |   757 |        - |       - | Database connection & identity mgmt                |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
@@ -46,9 +46,9 @@
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 32890 |   863 |        - |       - | Users, account keys & device bindings              |
-| src                     | lib.rs                 |     1 |  7510 |   204 |        - |       - | Module declarations & re-exports                   |
+| src                     | lib.rs                 |     1 |  7357 |   201 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs            |     5 | 31067 |   842 |        - |       - | Source file                                        |
-| src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
+| src                     | logging.rs             |     5 | 15034 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs          |     4 | 24448 |   664 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs         |     5 | 50655 |  1260 |        - |       - | Mobile node lifecycle & swarm                      |
@@ -143,69 +143,68 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 116 files, 52,054 lines, 1,989,313 characters
+**Total:** 116 files, 52,049 lines, 1,988,272 characters
 
 ## Rust Test Files
 
 | Folder | File                               | Lines | Chars | Depth | Description                           |
 |:-------|:-----------------------------------|------:|------:|------:|--------------------------------------:|
 | shared | logging_test_utils.rs              |    18 |   877 |     2 | Logging test helpers                  |
-| shared | tui_test_state.rs                  |   251 |  7393 |     6 | TUI test state builders               |
+| shared | tui_test_state.rs                  |   251 |  7341 |     6 | TUI test state builders               |
 | tests  | additional_coverage.rs             |   149 |  4558 |     2 | Additional coverage tests             |
-| tests  | behavior.rs                        |   252 |  7228 |     5 | behavior module tests                 |
-| tests  | db.rs                              |   263 |  8079 |     4 | database module tests                 |
+| tests  | behavior.rs                        |   252 |  7252 |     5 | behavior module tests                 |
+| tests  | db.rs                              |   263 |  8103 |     4 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | fmt.rs                             |   382 | 10761 |     2 | fmt module tests                      |
-| tests  | location_integration.rs            |   379 | 13038 |     4 | Test file                             |
+| tests  | location_integration.rs            |   379 | 13062 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
-| tests  | messages.rs                        |   572 | 18456 |     5 | messages module tests                 |
+| tests  | messages.rs                        |   572 | 18480 |     5 | messages module tests                 |
 | tests  | network.rs                         |    49 |  1638 |     1 | network module tests                  |
-| tests  | nickname.rs                        |   448 | 14657 |     5 | nickname module tests                 |
-| tests  | p2p_integration.rs                 |  1099 | 39671 |    10 | P2P integration tests                 |
-| tests  | peers.rs                           |   317 |  9240 |     4 | peers module tests                    |
+| tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
+| tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
+| tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
-| tests  | test_utils.rs                      |    53 |  1864 |     2 | Test utilities                        |
 | tests  | tui_binary_integration.rs          |   311 |  9739 |     3 | TUI binary integration tests          |
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
-| tests  | tui_render_integration.rs          |  2459 | 87723 |     6 | TUI render integration tests          |
+| tests  | tui_render_integration.rs          |  2459 | 87599 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| unit   | unit_api.rs                        |   269 |  8562 |     4 | Test file                             |
+| unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
-| unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40694 |     4 | Unit tests for TUI click handlers     |
-| unit   | unit_bin_tui_command_processor.rs  |  2477 | 83721 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11099 | 394676 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40716 |     4 | Unit tests for TUI click handlers     |
+| unit   | unit_bin_tui_command_processor.rs  |  2477 | 83771 |     5 | Unit tests for TUI command processor  |
+| unit   | unit_bin_tui_input_processor.rs    | 11171 | 397505 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
-| unit   | unit_bin_tui_message_handlers.rs   |   908 | 30014 |     5 | Unit tests for TUI message handlers   |
+| unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   654 | 23444 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
-| unit   | unit_bin_tui_state.rs              |  1988 | 67219 |     3 | Unit tests for TUI state              |
+| unit   | unit_bin_tui_state.rs              |  1988 | 67233 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8612 |     5 | Unit tests for TUI test helpers       |
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
 | unit   | unit_connected.rs                  |   160 |  5112 |     3 | Unit tests for connected module       |
 | unit   | unit_contacts.rs                   |   512 | 17025 |     4 | contacts module tests                 |
-| unit   | unit_db.rs                         |   312 | 10040 |     3 | Unit tests for database module        |
+| unit   | unit_db.rs                         |   312 |  9860 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
 | unit   | unit_e2e.rs                        |   353 | 13250 |     3 | Test file                             |
 | unit   | unit_file_transfer.rs              |   276 |  9628 |     4 | Test file                             |
 | unit   | unit_files.rs                      |   603 | 22666 |     4 | files module tests                    |
-| unit   | unit_friend_request.rs             |   571 | 20603 |     4 | Test file                             |
+| unit   | unit_friend_request.rs             |   571 | 20477 |     4 | Test file                             |
 | unit   | unit_groups.rs                     |   649 | 23459 |     5 | Unit tests for groups module          |
 | unit   | unit_identity.rs                   |   747 | 29217 |     4 | identity module tests                 |
 | unit   | unit_lib.rs                        |   298 |  8790 |     3 | Unit tests for library re-exports/api |
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   700 | 22295 |     3 | Test file                             |
-| unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   700 | 22319 |     3 | Test file                             |
+| unit   | unit_mobile_node.rs                |  1286 | 41263 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
 | unit   | unit_network_config.rs             |   167 |  5564 |     4 | Test file                             |
@@ -224,9 +223,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3111 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  1736 | 59996 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  1736 | 60000 |     9 | Test file                             |
 
-**Total:** 76 test files, 48,712 lines, 1,668,319 characters
+**Total:** 75 test files, 48,734 lines, 1,669,201 characters
 
 ## Dart Source Files
 

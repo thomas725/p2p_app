@@ -10,9 +10,9 @@ The sweep is complete only when **all** of the following hold AND at least one
 backlog feature has been implemented per iteration (a turn that only refactors
 or triages without landing a feature does not count as progress):
 
-1. `cargo clippy --all-targets --features test-utils,web,mobile -- -D warnings` exits 0.
-2. `cargo test --features test-utils,web,mobile --lib` passes.
-3. `cargo test --features test-utils,web,mobile --bin p2p_chat_tui` passes.
+1. `cargo clippy --all-targets --features web,mobile -- -D warnings` exits 0.
+2. `cargo test --features web,mobile --lib` passes.
+3. `cargo test --features web,mobile --bin p2p_chat_tui` passes.
 4. `flutter analyze` (in `apps/flutter_app`) reports no issues.
 5. `python3 scripts/check_docs_links.py` passes.
 6. `docs/codebase_metrics.md` is regenerated after the last meaningful change.
