@@ -82,6 +82,14 @@ routing-only: it is never surfaced as a contact/peer row and is only warmed when
 public DHT is enabled and LAN-only mode is off. Empty/invalid hints are ignored,
 rows expire/are capped, and successful connections refresh `last_success`.
 
+Both frontends show the current cached-hint count in Network details (shared
+Rust `net_diag` snapshot / `getDhtRoutingCacheCount` API/web method).
+
+User story: as a user with public DHT enabled, after restarting the app I want
+recently seen DHT peers to be dialed again automatically so discovery can
+recover faster without manual dialing; I can also see how many routing hints are
+cached in network diagnostics.
+
 ## Identify contact gating (public DHT safety)
 
 Commits: `a4ca888d`, `ac26da53`, `95dd8bf8` (dnsaddr/test), `1623610a` (bootstrap
