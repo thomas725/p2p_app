@@ -206,6 +206,13 @@ fn count_tracks_rows() {
     assert_eq!(p2p_app::dht_routing_cache::count(&mut conn).unwrap(), 0);
     let peer = PeerId::random();
     let addr: Multiaddr = "/ip4/10.0.0.8/tcp/4001".parse().unwrap();
-    upsert_peer(&mut conn, &peer, std::slice::from_ref(&addr), "public_dht", false).unwrap();
+    upsert_peer(
+        &mut conn,
+        &peer,
+        std::slice::from_ref(&addr),
+        "public_dht",
+        false,
+    )
+    .unwrap();
     assert_eq!(p2p_app::dht_routing_cache::count(&mut conn).unwrap(), 1);
 }
