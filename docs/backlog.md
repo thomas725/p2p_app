@@ -38,6 +38,17 @@ None. (Dioxus frontend was replaced by Flutter and must not be added back; TUI +
 
 ## P1 — planned work
 
+### DHT routing cache (public DHT) — open
+
+- [ ] Persist discovered public-DHT peers in a separate routing-cache table (not
+  `peers`/contacts): e.g. peer_id, addresses, last_seen, source, last_success.
+  Use it as startup dial/routing hints only when public DHT is enabled and
+  LAN-only is off; cap/expire rows; never surface in Contacts/DM/group pickers
+  or treat as p2p_app contacts. Motivation: `ea4bbdbb` stopped saving random
+  IPFS nodes as contacts, but Kademlia's in-memory address book is lost on
+  restart. See `docs/peer_discovery_by_id.md` ("Identify contact gating (public
+  DHT safety)").
+
 ### Gate CI properly (CI lane) — **deferred, report-then-fail shipped**
 
 **Decision (2026-11-01): keep CI advisory for now.** The project is early-stage

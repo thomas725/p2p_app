@@ -73,6 +73,33 @@ the Go/JS standard, but Identify 0.48 does not expose them. Treat public-IPFS
 interop as best-effort: if servers ignore the record they fall back to the
 unsigned address list, and the Noise handshake remains the identity authority.
 
+## Identify contact gating (public DHT safety)
+
+Commits: `a4ca888d`, `ac26da53`, `95dd8bf8` (dnsaddr/test), `1623610a` (bootstrap
+IDs + RSA), `ea4bbdbb` (contact gating/log spam).
+
+When public DHT is enabled we connect to public bootstrap nodes and Kademlia
+walks the IPFS DHT, so Identify sees many unrelated libp2p/IPFS peers. Before
+`ea4bbdbb`, `handle_identify_received` (`src/swarm_handler.rs`) added every
+identified peer's addresses to Kademlia (correct), but also saved the peer to
+the DB and added it as a gossipsub explicit peer (wrong for public DHT). That
+turned random IPFS nodes into p2p_app "contacts" with generated petnames.
+
+Fix (`ea4bbdbb`): keep `kad.add_address(...)` for routing, but only save the
+peer and add it as a gossipsub explicit peer when `info.protocols` advertises a
+`/p2p-chat/` protocol (`is_p2p_app_peer`). Real p2p_app peers still advertise
+those protocols; other app-level interactions can also create peer rows.
+
+Supporting bootstrap fixes: `ac26da53` enabled libp2p DNS (`dns` feature +
+`SwarmBuilder::with_dns()`) because the default bootstrap list uses
+`/dnsaddr/bootstrap.libp2p.io/...` addresses; `1623610a` refreshed two stale
+bootstrap peer IDs against current `_dnsaddr.bootstrap.libp2p.io` records and
+enabled `libp2p-identity` `rsa` so RSA-keyed bootstrap peers can complete the
+handshake. `a4ca888d` made bootstrap/connection-failure logs distinguish
+disabled/not-configured, timeout, denied, refused, unreachable, and other
+errors; noisy per-event "DHT bootstrap completed" progress logs were removed in
+`ea4bbdbb`.
+
 ## Public DHT opt-in
 
 Joining the public DHT is the privacy decision and must stay explicit. Default
