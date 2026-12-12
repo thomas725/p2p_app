@@ -534,7 +534,9 @@ void main() {
     },
   );
 
-  testWidgets('Test notification button sends enabled channels', (tester) async {
+  testWidgets('Test notification button sends enabled channels', (
+    tester,
+  ) async {
     _useTallSurface(tester);
     final fake = FakeNodeApi();
     nodeApi = fake;

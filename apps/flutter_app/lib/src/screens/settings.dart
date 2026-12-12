@@ -41,7 +41,6 @@ class LiveStatus {
   final LastConnection? lastConnection;
 }
 
-
 /// Rust-owned device ordering (peer ID, then bound-at), with the original
 /// Dart mirror as a fallback when the in-process bridge is unavailable
 /// (e.g. web/widget tests).
@@ -1060,9 +1059,7 @@ class _SettingsState extends State<Settings> {
                       );
                     } catch (e) {
                       messenger?.showSnackBar(
-                        SnackBar(
-                          content: Text('Test notification failed: $e'),
-                        ),
+                        SnackBar(content: Text('Test notification failed: $e')),
                       );
                     }
                   },
