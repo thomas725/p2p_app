@@ -31,9 +31,12 @@ pub struct LastConnection {
 
 impl LastConnection {
     /// Build from a peer ID and an already-formatted timestamp string.
+    ///
+    /// Uses a non-creating name lookup so rendering a disconnect event for a
+    /// random public-DHT peer never inserts a contact row.
     #[must_use]
     pub fn new(peer_id: &str, timestamp: String) -> Self {
-        let label = crate::nickname::get_peer_display_name_or_short(peer_id);
+        let label = crate::nickname::get_peer_display_name_if_known_or_short(peer_id);
         let display = if timestamp.is_empty() {
             label.clone()
         } else {

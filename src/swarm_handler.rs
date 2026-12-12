@@ -1433,6 +1433,11 @@ fn handle_outgoing_connection_error(
 ) {
     let msg = error.to_string();
     let kind = classify_dial_error_text(&msg);
+    // Public DHT walks dial many peers with incompatible transports; logging
+    // every refusal/mismatch floods the log. Keep denied attempts visible.
+    if kind != "denied" {
+        return;
+    }
     let peer = peer_id.map_or_else(|| "unknown peer".to_string(), |p| p.to_string());
     p2plog_debug(format!(
         "Outgoing connection failed ({kind}) to {peer}: {msg}"
@@ -1445,6 +1450,9 @@ fn handle_incoming_connection_error(
 ) {
     let msg = error.to_string();
     let kind = classify_dial_error_text(&msg);
+    if kind != "denied" {
+        return;
+    }
     p2plog_debug(format!(
         "Incoming connection failed ({kind}) from {send_back_addr}: {msg}"
     ));

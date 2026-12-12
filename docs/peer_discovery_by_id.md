@@ -98,7 +98,7 @@ contact/greeting fix).
 
 When public DHT is enabled we connect to public bootstrap nodes and Kademlia
 walks the IPFS DHT, so we also connect to many unrelated libp2p/IPFS peers.
-Two paths turned them into p2p_app "contacts":
+Several paths turned them into p2p_app "contacts":
 
 - `handle_identify_received` (`src/swarm_handler.rs`) added every identified
   peer's addresses to Kademlia (correct), but also saved the peer to the DB and
@@ -106,12 +106,16 @@ Two paths turned them into p2p_app "contacts":
 - `PeerConnected` handlers in `src/mobile_node.rs` and
   `src/bin/tui/command_events.rs` saved/greeted every connected peer before
   Identify proved it was a p2p_app node (`370000fb`).
+- Disconnect event rendering resolved display names via `get_peer_display_name`,
+  which created peer rows/petnames for unknown DHT peers (fixed by non-creating
+  display-name lookups in `src/nickname.rs` / `src/connected.rs`).
 
 Fix: keep `kad.add_address(...)` for routing, but only save/announce/greet a
 peer after Identify confirms it advertises a `/p2p-chat/` protocol
 (`is_p2p_app_peer`). The swarm Identify handler now emits `PeerDiscovered` and
 sends the nickname greeting for confirmed app peers; raw `PeerConnected` only
-updates connection bookkeeping/session counts.
+updates connection bookkeeping/session counts. Display-name lookups must not
+create peer rows for unknown peers.
 
 Supporting bootstrap fixes: `ac26da53` enabled libp2p DNS (`dns` feature +
 `SwarmBuilder::with_dns()`) because the default bootstrap list uses

@@ -1,6 +1,5 @@
 //! Nickname management for peers and local identity
 
-use crate::generated::models_insertable::NewPeer;
 use crate::logging::{p2plog_debug, p2plog_info};
 use crate::sqlite_connect;
 use diesel::{
@@ -283,39 +282,23 @@ pub fn validate_nickname(nick: &str) -> bool {
         && nick.chars().all(|c| c.is_alphanumeric() || c == '-')
 }
 
-/// Ensure a silent peer has a stable generated petname, assigning and storing
-/// one on first use. Returns the petname. This is what makes silent peers show
-/// a name instead of a raw ID even for peers discovered before this feature or
-/// loaded from history before they reconnect this session.
+/// Ensure a known peer row has a stable generated petname, assigning and
+/// storing one on first use. Unknown peers are not inserted (random public-DHT
+/// nodes must not become contacts just because a label was rendered).
 fn ensure_generated_nickname(peer_id: &str) -> color_eyre::Result<String> {
     if let Some(existing) = get_peer_field(peer_id, |p| p.generated_nickname)? {
         return Ok(existing);
     }
-    let name = generate_self_nickname();
     let conn = &mut sqlite_connect()?;
-    // Make sure a row exists so the UPDATE has a row to match.
     let exists = crate::generated::schema::peers::table
         .filter(crate::generated::schema::peers::peer_id.eq(peer_id))
         .count()
         .get_result::<i64>(conn)?
         > 0;
     if !exists {
-        let now = chrono::Utc::now().naive_utc();
-        let _ = diesel::insert_into(crate::generated::schema::peers::table)
-            .values(NewPeer {
-                peer_id: peer_id.to_string(),
-                addresses: String::new(),
-                first_seen: now,
-                last_seen: now,
-                peer_local_nickname: None,
-                self_nickname_for_peer: None,
-                received_nickname: None,
-                generated_nickname: None,
-            })
-            .on_conflict(crate::generated::schema::peers::peer_id)
-            .do_nothing()
-            .execute(conn);
+        return Ok(crate::fmt::short_peer_id(peer_id));
     }
+    let name = generate_self_nickname();
     diesel::update(crate::generated::schema::peers::table)
         .filter(crate::generated::schema::peers::peer_id.eq(peer_id))
         .set(crate::generated::schema::peers::generated_nickname.eq(&name))
@@ -395,11 +378,23 @@ pub fn get_peer_display_name(peer_id: &str) -> color_eyre::Result<String> {
         format!("{local_nick} ({suffix})")
     } else if let Some(received_nick) = get_peer_received_nickname(peer_id)? {
         format!("{received_nick} ({suffix})")
-    } else {
-        // Silent peer: assign a stable petname on demand (and persist it) so it
-        // shows a name instead of the raw ID across sessions and reloading.
-        let generated = ensure_generated_nickname(peer_id)?;
+    } else if let Some(generated) = get_peer_field(peer_id, |p| p.generated_nickname)? {
         format!("{generated} ({suffix})")
+    } else {
+        // Distinguish "known row, missing petname" from "unknown peer".
+        let conn = &mut sqlite_connect()?;
+        let exists = crate::generated::schema::peers::table
+            .filter(crate::generated::schema::peers::peer_id.eq(peer_id))
+            .count()
+            .get_result::<i64>(conn)?
+            > 0;
+        if exists {
+            let generated = ensure_generated_nickname(peer_id)?;
+            format!("{generated} ({suffix})")
+        } else {
+            // Random public-DHT node: do not create a contact row.
+            crate::fmt::short_peer_id(peer_id)
+        }
     };
     cache.insert(peer_id.to_string(), display.clone());
     drop(cache);
@@ -411,6 +406,39 @@ pub fn get_peer_display_name(peer_id: &str) -> color_eyre::Result<String> {
 #[must_use]
 pub fn get_peer_display_name_or_short(peer_id: &str) -> String {
     get_peer_display_name(peer_id).unwrap_or_else(|_| crate::fmt::short_peer_id(peer_id))
+}
+
+/// Resolve a peer's display name only when the peer is already known locally.
+///
+/// Unlike [`get_peer_display_name`], this never creates a peer row or assigns a
+/// petname. Random DHT peers that were never saved as app contacts therefore do
+/// not get persisted just because we rendered a label for them.
+#[must_use]
+pub fn get_peer_display_name_if_known_or_short(peer_id: &str) -> String {
+    let mut cache = display_cache();
+    if let Some(cached) = cache.get(peer_id) {
+        return cached.clone();
+    }
+    let suffix = crate::fmt::peer_id_suffix(peer_id);
+    let display = match get_peer_local_nickname(peer_id) {
+        Ok(Some(local_nick)) => Some(format!("{local_nick} ({suffix})")),
+        Ok(None) => match get_peer_received_nickname(peer_id) {
+            Ok(Some(received_nick)) => Some(format!("{received_nick} ({suffix})")),
+            Ok(None) => match get_peer_field(peer_id, |p| p.generated_nickname) {
+                Ok(Some(generated)) => Some(format!("{generated} ({suffix})")),
+                Ok(None) | Err(_) => None,
+            },
+            Err(_) => None,
+        },
+        Err(_) => None,
+    };
+    if let Some(name) = display {
+        cache.insert(peer_id.to_string(), name.clone());
+        drop(cache);
+        return name;
+    }
+    drop(cache);
+    crate::fmt::short_peer_id(peer_id)
 }
 
 #[cfg(test)]
