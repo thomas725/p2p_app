@@ -1631,13 +1631,16 @@ fn dial_cached_dht_hints(swarm: &mut Swarm<AppBehaviour>) {
         &mut conn,
         crate::dht_routing_cache::DEFAULT_HINT_LIMIT,
     ) {
-        Ok(hints) => hints,
+        Ok(hints) => {
+            crate::dht_routing_cache::refresh_net_diag_count(&mut conn);
+            hints
+        }
         Err(e) => {
+            crate::dht_routing_cache::refresh_net_diag_count(&mut conn);
             p2plog_debug(format!("Failed to load DHT routing cache: {e}"));
             return;
         }
     };
-    crate::dht_routing_cache::refresh_net_diag_count(&mut conn);
     let local_peer = *swarm.local_peer_id();
     let mut dialed = 0_usize;
     for hint in hints {
