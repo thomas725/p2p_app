@@ -1,0 +1,62 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:p2p_app_flutter/src/data/http_node_api.dart';
+
+void main() {
+  test('networkDetailsFromJson reads cached DHT routing hint count', () {
+    final details = HttpNodeApi.networkDetailsFromJson({
+      'interfaces': const [],
+      'listenAddrs': const ['/ip4/127.0.0.1/tcp/1'],
+      'externalAddrs': const [],
+      'externalCandidates': const [],
+      'reachability': 'Unknown',
+      'natStatus': 'Unknown',
+      'natPublicAddr': null,
+      'natProbeSuccesses': 0,
+      'natProbeFailures': 0,
+      'holePunchAttempts': 0,
+      'holePunchSuccesses': 0,
+      'relayReservations': const [],
+      'relayStatus': 'No relay reservation',
+      'dhtMode': 'Server',
+      'dhtConnected': true,
+      'dhtRoutingPeers': 4,
+      'dhtBootstrapSuccesses': 1,
+      'dhtBootstrapFailures': 0,
+      'dhtRoutingCacheHints': 7,
+      'dhtAnnounced': false,
+      'dhtAnnounceStatus': 'Not announced yet',
+      'dhtAnnounceAt': null,
+    });
+
+    expect(details.dhtRoutingPeers, 4);
+    expect(details.dhtRoutingCacheHints, 7);
+  });
+
+  test('networkDetailsFromJson defaults missing cached hint count to zero', () {
+    final details = HttpNodeApi.networkDetailsFromJson({
+      'interfaces': const [],
+      'listenAddrs': const [],
+      'externalAddrs': const [],
+      'externalCandidates': const [],
+      'reachability': 'Unknown',
+      'natStatus': 'Unknown',
+      'natPublicAddr': null,
+      'natProbeSuccesses': 0,
+      'natProbeFailures': 0,
+      'holePunchAttempts': 0,
+      'holePunchSuccesses': 0,
+      'relayReservations': const [],
+      'relayStatus': 'No relay reservation',
+      'dhtMode': 'Client',
+      'dhtConnected': false,
+      'dhtRoutingPeers': 0,
+      'dhtBootstrapSuccesses': 0,
+      'dhtBootstrapFailures': 0,
+      'dhtAnnounced': false,
+      'dhtAnnounceStatus': 'Not announced yet',
+      'dhtAnnounceAt': null,
+    });
+
+    expect(details.dhtRoutingCacheHints, 0);
+  });
+}
