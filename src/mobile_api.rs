@@ -593,10 +593,12 @@ pub fn get_dht_routing_cache_count() -> u32 {
     let count = crate::db::sqlite_connect()
         .ok()
         .and_then(|mut conn| crate::dht_routing_cache::count(&mut conn).ok())
-        .and_then(|n| u32::try_from(n).ok())
-        .unwrap_or(0);
-    crate::net_diag::record_dht_routing_cache_hints(count);
-    count
+        .and_then(|n| u32::try_from(n).ok());
+    if let Some(value) = count {
+        crate::net_diag::record_dht_routing_cache_hints(value);
+        return value;
+    }
+    0
 }
 
 /// Live network diagnostics (interfaces, reachability, relay + DHT state).

@@ -254,9 +254,10 @@ pub fn reset() {
     let count = crate::db::sqlite_connect()
         .ok()
         .and_then(|mut conn| crate::dht_routing_cache::count(&mut conn).ok())
-        .and_then(|n| u32::try_from(n).ok())
-        .unwrap_or(0);
-    record_dht_routing_cache_hints(count);
+        .and_then(|n| u32::try_from(n).ok());
+    if let Some(value) = count {
+        record_dht_routing_cache_hints(value);
+    }
 }
 
 // --- Live state -------------------------------------------------------------
