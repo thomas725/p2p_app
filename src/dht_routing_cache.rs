@@ -63,11 +63,9 @@ fn valid_peer_id(peer_id: &str) -> Option<PeerId> {
     PeerId::from_str(peer_id).ok()
 }
 
-fn valid_addrs(addrs: &[Multiaddr]) -> Vec<Multiaddr> {
-    addrs.to_vec()
-}
-
 /// Insert or update a public-DHT routing hint for `peer_id`.
+///
+/// Empty address lists are ignored (they add no routing value).
 ///
 /// # Errors
 ///
@@ -79,9 +77,12 @@ pub fn upsert_peer(
     source: &str,
     dial_succeeded: bool,
 ) -> color_eyre::Result<()> {
+    let addrs: Vec<Multiaddr> = addresses.to_vec();
+    if addrs.is_empty() {
+        return Ok(());
+    }
     let peer = peer_id.to_string();
     let now = now_naive();
-    let addrs = valid_addrs(addresses);
     let addresses_json = encode_addresses(&addrs);
     let last_success = if dial_succeeded { Some(now) } else { None };
     let row = NewDhtRoutingCacheEntry {

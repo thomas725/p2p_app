@@ -157,3 +157,26 @@ fn load_startup_hints_respects_limit_and_expiry() {
     let hints = load_startup_hints(&mut conn, 10).unwrap();
     assert!(hints.iter().all(|h| h.peer_id != old_peer.to_string()));
 }
+
+#[test]
+fn upsert_empty_addresses_is_ignored() {
+    let mut conn = test_conn();
+    let peer = PeerId::random();
+    upsert_peer(&mut conn, &peer, &[], "public_dht", false).unwrap();
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(hints.len(), 0);
+
+    let addr: Multiaddr = "/ip4/10.0.0.9/tcp/4001".parse().unwrap();
+    upsert_peer(
+        &mut conn,
+        &peer,
+        std::slice::from_ref(&addr),
+        "public_dht",
+        false,
+    )
+    .unwrap();
+    upsert_peer(&mut conn, &peer, &[], "public_dht", false).unwrap();
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(hints.len(), 1);
+    assert_eq!(hints[0].addresses.len(), 1);
+}
