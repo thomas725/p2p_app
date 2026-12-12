@@ -248,12 +248,14 @@ Future<List<int>> deleteSelectedMessages(
 
   final noun = deleted.length == 1 ? 'message' : 'messages';
   final summary = 'Deleted ${deleted.length} sent $noun on this device';
-  messenger.showSnackBar(
-    SnackBar(
-      content: Text(failed == 0 ? summary : '$summary; $failed failed'),
-      duration: const Duration(seconds: 3),
-    ),
-  );
+  if (messenger.mounted) {
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(failed == 0 ? summary : '$summary; $failed failed'),
+        duration: const Duration(seconds: 3),
+      ),
+    );
+  }
   return deleted;
 }
 
@@ -293,9 +295,11 @@ Future<ChatMessage?> editSelectedMessage(
   );
   if (content == null) return null;
   if (content.isEmpty) {
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Message body cannot be empty')),
-    );
+    if (messenger.mounted) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Message body cannot be empty')),
+      );
+    }
     return null;
   }
   try {
@@ -306,9 +310,11 @@ Future<ChatMessage?> editSelectedMessage(
     );
     return original.withEditedBody(content);
   } catch (_) {
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Could not edit message')),
-    );
+    if (messenger.mounted) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Could not edit message')),
+      );
+    }
     return null;
   }
 }
