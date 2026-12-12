@@ -222,12 +222,16 @@ pub fn count(conn: &mut SqliteConnection) -> color_eyre::Result<i64> {
     Ok(t::dht_routing_cache.count().get_result(conn)?)
 }
 
+pub(crate) fn count_u32(conn: &mut SqliteConnection) -> Option<u32> {
+    count(conn).ok().and_then(|n| u32::try_from(n).ok())
+}
+
 /// Refresh the live network-diagnostics routing-hint count from the DB.
 ///
 /// Best-effort: a DB read failure leaves the previous live value.
 pub fn refresh_net_diag_count(conn: &mut SqliteConnection) {
-    if let Ok(total) = count(conn) {
-        crate::net_diag::record_dht_routing_cache_hints(u32::try_from(total).unwrap_or(u32::MAX));
+    if let Some(total) = count_u32(conn) {
+        crate::net_diag::record_dht_routing_cache_hints(total);
     }
 }
 
