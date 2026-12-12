@@ -190,7 +190,7 @@
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
 | unit   | unit_connected.rs                  |   160 |  5112 |     3 | Unit tests for connected module       |
-| unit   | unit_contacts.rs                   |   490 | 16202 |     4 | contacts module tests                 |
+| unit   | unit_contacts.rs                   |   512 | 17025 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 | 10040 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1736 | 59996 |     9 | Test file                             |
 
-**Total:** 76 test files, 48,690 lines, 1,667,496 characters
+**Total:** 76 test files, 48,712 lines, 1,668,319 characters
 
 ## Dart Source Files
 
