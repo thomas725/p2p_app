@@ -116,3 +116,44 @@ fn upsert_without_success_preserves_previous_success() {
     assert_eq!(after.len(), 1);
     assert!(after[0].last_success.is_some());
 }
+
+#[test]
+fn load_startup_hints_respects_limit_and_expiry() {
+    let mut conn = test_conn();
+    let old_peer = PeerId::random();
+    let fresh_peer = PeerId::random();
+    let addr: Multiaddr = "/ip4/10.0.0.2/tcp/4001".parse().unwrap();
+
+    upsert_peer(
+        &mut conn,
+        &fresh_peer,
+        std::slice::from_ref(&addr),
+        "public_dht",
+        false,
+    )
+    .unwrap();
+
+    // Insert an expired row directly.
+    diesel::insert_into(p2p_app::generated::schema::dht_routing_cache::table)
+        .values((
+            p2p_app::generated::schema::dht_routing_cache::peer_id.eq(old_peer.to_string()),
+            p2p_app::generated::schema::dht_routing_cache::addresses_json
+                .eq("[\"/ip4/10.0.0.3/tcp/4001\"]"),
+            p2p_app::generated::schema::dht_routing_cache::last_seen
+                .eq(chrono::Utc::now().naive_utc()
+                    - chrono::Duration::days(DEFAULT_MAX_AGE_DAYS + 1)),
+            p2p_app::generated::schema::dht_routing_cache::last_success
+                .eq(None::<chrono::NaiveDateTime>),
+            p2p_app::generated::schema::dht_routing_cache::source.eq("public_dht"),
+        ))
+        .execute(&mut conn)
+        .unwrap();
+
+    let hints = load_startup_hints(&mut conn, 1).unwrap();
+    assert_eq!(hints.len(), 1);
+    assert_eq!(hints[0].peer_id, fresh_peer.to_string());
+
+    // Expired row is filtered out.
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert!(hints.iter().all(|h| h.peer_id != old_peer.to_string()));
+}
