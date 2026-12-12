@@ -131,6 +131,7 @@ libp2p = { version = "=0.57.1", features = [
     "json",
     "cbor",
     "ping",
+    "memory-connection-limits",
 ], optional = true }
 
 # FFI bridge for Flutter mobile app
