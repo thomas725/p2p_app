@@ -10,32 +10,22 @@
 
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
-
 import 'ui_utils.dart' show isLinux;
 
-/// Process runner seam for tests. Defaults to [Process.run].
-@visibleForTesting
-typedef ProcessRunner = Future<ProcessResult> Function(
-  String executable,
-  List<String> arguments,
-);
+/// Runs a process and returns its exit code. Used as an injection seam for
+/// desktop notification commands (defaults to [Process.run]).
+typedef ProcessRunner =
+    Future<int> Function(String executable, List<String> arguments);
 
-ProcessRunner _processRunner = Process.run;
-
-/// Override the process runner in tests.
-@visibleForTesting
-void setProcessRunnerForTest(ProcessRunner? runner) {
-  _processRunner = runner ?? Process.run;
-}
-
-Future<ProcessResult> _run(String executable, List<String> arguments) {
-  return _processRunner(executable, arguments);
+Future<int> _defaultRun(String executable, List<String> arguments) async {
+  final result = await Process.run(executable, arguments);
+  return result.exitCode;
 }
 
 /// Best-effort desktop notification sound. No-op on non-Linux native targets.
-Future<void> platformBeep() async {
+Future<void> platformBeep({ProcessRunner? runProcess}) async {
   if (!isLinux) return;
+  final run = runProcess ?? _defaultRun;
   const candidates = <List<String>>[
     <String>['canberra-gtk-play', '-i', 'message-new-instant'],
     <String>[
@@ -44,12 +34,15 @@ Future<void> platformBeep() async {
       '0.4',
       '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga',
     ],
-    <String>['paplay', '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga'],
+    <String>[
+      'paplay',
+      '/usr/share/sounds/freedesktop/stereo/message-new-instant.oga',
+    ],
   ];
   for (final cmd in candidates) {
     try {
-      final result = await _run(cmd.first, cmd.sublist(1));
-      if (result.exitCode == 0) return;
+      final exitCode = await run(cmd.first, cmd.sublist(1));
+      if (exitCode == 0) return;
     } on Object {
       // Try next candidate.
     }
@@ -63,20 +56,25 @@ Future<void> platformBeep() async {
 /// minimal desktops). Fails silently when no notification daemon/tool is
 /// available so a headless/CI run is unaffected. No-op on non-Linux native
 /// targets.
-Future<void> platformShowNotification(String title, String body) async {
+Future<void> platformShowNotification(
+  String title,
+  String body, {
+  ProcessRunner? runProcess,
+}) async {
   if (!isLinux) return;
+  final run = runProcess ?? _defaultRun;
   try {
-    final result = await _run('notify-send', <String>[
+    final exitCode = await run('notify-send', <String>[
       '--app-name=P2P-Chat',
       title,
       body,
     ]);
-    if (result.exitCode == 0) return;
+    if (exitCode == 0) return;
   } on Object {
     // Fall through to gdbus.
   }
   try {
-    await _run('gdbus', <String>[
+    await run('gdbus', <String>[
       'call',
       '--session',
       '--dest',

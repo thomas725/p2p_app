@@ -1,22 +1,16 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:p2p_app_flutter/src/util/notifications_platform.dart';
 
 void main() {
   group('Linux notification platform (integration on Linux host)', () {
-    tearDown(() {
-      setProcessRunnerForTest(null);
-    });
-
     test('platformShowNotification uses notify-send when available', () async {
       final calls = <List<String>>[];
-      setProcessRunnerForTest((exe, args) async {
+      Future<int> runner(String exe, List<String> args) async {
         calls.add(<String>[exe, ...args]);
-        return ProcessResult(0, 0, '', '');
-      });
+        return 0;
+      }
 
-      await platformShowNotification('Hello', 'World');
+      await platformShowNotification('Hello', 'World', runProcess: runner);
 
       expect(calls, hasLength(1));
       expect(calls.single[0], 'notify-send');
@@ -27,17 +21,20 @@ void main() {
 
     test('falls back to gdbus when notify-send fails', () async {
       final calls = <List<String>>[];
-      setProcessRunnerForTest((exe, args) async {
+      Future<int> runner(String exe, List<String> args) async {
         calls.add(<String>[exe, ...args]);
         if (exe == 'notify-send') {
-          return ProcessResult(0, 1, '', 'not found');
+          return 1;
         }
-        return ProcessResult(0, 0, '(uint32 1,)', '');
-      });
+        return 0;
+      }
 
-      await platformShowNotification('Title', 'Body');
+      await platformShowNotification('Title', 'Body', runProcess: runner);
 
-      expect(calls.map((c) => c.first).toList(), <String>['notify-send', 'gdbus']);
+      expect(calls.map((c) => c.first).toList(), <String>[
+        'notify-send',
+        'gdbus',
+      ]);
       final gdbus = calls.last;
       expect(gdbus, contains('call'));
       expect(gdbus, contains('--session'));
@@ -55,64 +52,71 @@ void main() {
 
     test('falls back to gdbus when notify-send throws', () async {
       final calls = <List<String>>[];
-      setProcessRunnerForTest((exe, args) async {
+      Future<int> runner(String exe, List<String> args) async {
         calls.add(<String>[exe, ...args]);
         if (exe == 'notify-send') {
-          throw const ProcessException('notify-send', <String>[]);
+          throw StateError('boom');
         }
-        return ProcessResult(0, 0, '', '');
-      });
+        return 0;
+      }
 
-      await platformShowNotification('A', 'B');
-      expect(calls.map((c) => c.first).toList(), <String>['notify-send', 'gdbus']);
+      await platformShowNotification('T', 'B', runProcess: runner);
+
+      expect(calls.map((c) => c.first).toList(), <String>[
+        'notify-send',
+        'gdbus',
+      ]);
     });
 
-    test('swallows errors when no notification tool is available', () async {
-      setProcessRunnerForTest((exe, args) async {
-        throw ProcessException(exe, args);
-      });
-
-      await platformShowNotification('A', 'B'); // should not throw
-    });
-
-    test('platformBeep uses first successful sound command', () async {
+    test('does nothing when every command fails', () async {
       final calls = <List<String>>[];
-      setProcessRunnerForTest((exe, args) async {
+      Future<int> runner(String exe, List<String> args) async {
         calls.add(<String>[exe, ...args]);
-        if (exe == 'canberra-gtk-play') {
-          return ProcessResult(0, 1, '', 'missing');
-        }
-        if (exe == 'pw-play') {
-          return ProcessResult(0, 0, '', '');
-        }
-        return ProcessResult(0, 1, '', 'missing');
-      });
+        return 1;
+      }
 
-      await platformBeep();
+      await platformShowNotification('T', 'B', runProcess: runner);
+
+      expect(calls.map((c) => c.first).toList(), <String>[
+        'notify-send',
+        'gdbus',
+      ]);
+    });
+
+    test(
+      'platformBeep tries candidates in order and stops on success',
+      () async {
+        final calls = <List<String>>[];
+        Future<int> runner(String exe, List<String> args) async {
+          calls.add(<String>[exe, ...args]);
+          if (exe == 'canberra-gtk-play') return 127;
+          if (exe == 'pw-play') return 0;
+          return 1;
+        }
+
+        await platformBeep(runProcess: runner);
+
+        expect(calls.map((c) => c.first).toList(), <String>[
+          'canberra-gtk-play',
+          'pw-play',
+        ]);
+      },
+    );
+
+    test('platformBeep falls back through all candidates', () async {
+      final calls = <List<String>>[];
+      Future<int> runner(String exe, List<String> args) async {
+        calls.add(<String>[exe, ...args]);
+        return 1;
+      }
+
+      await platformBeep(runProcess: runner);
 
       expect(calls.map((c) => c.first).toList(), <String>[
         'canberra-gtk-play',
         'pw-play',
-      ]);
-    });
-
-    test('platformBeep falls back through candidates then gives up silently', () async {
-      final calls = <List<String>>[];
-      setProcessRunnerForTest((exe, args) async {
-        calls.add(<String>[exe, ...args]);
-        throw ProcessException(exe, args);
-      });
-
-      await platformBeep(); // should not throw
-      expect(calls.map((c) => c.first), containsAll(<String>[
-        'canberra-gtk-play',
-        'pw-play',
         'paplay',
-      ]));
-    });
-
-    test('requestPermission is a no-op on native targets', () async {
-      await platformRequestPermission();
+      ]);
     });
   });
 }

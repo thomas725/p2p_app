@@ -38,50 +38,58 @@ void main() {
         '--method',
         'org.freedesktop.DBus.ListNames',
       ]);
-      expect(result.exitCode, 0,
-          reason: 'session bus call failed: ${result.stderr}');
+      expect(
+        result.exitCode,
+        0,
+        reason: 'session bus call failed: ${result.stderr}',
+      );
       expect(result.stdout as String, contains('org.freedesktop.DBus'));
     });
 
-    test('notification fallback builds real gdbus command without posting', () async {
-      // Exercise the real platformShowNotification fallback path end-to-end, but
-      // do NOT post an actual desktop notification (that would spam the host).
-      // We prove gdbus is executable on this host, and prove the fallback passes
-      // the expected Notify command shape.
-      // gdbus presence is asserted by the dedicated test above.
+    test(
+      'notification fallback builds real gdbus command without posting',
+      () async {
+        // Exercise the real platformShowNotification fallback path end-to-end, but
+        // do NOT post an actual desktop notification (that would spam the host).
+        // We prove gdbus is executable on this host, and prove the fallback passes
+        // the expected Notify command shape.
+        // gdbus presence is asserted by the dedicated test above.
 
-      final calls = <List<String>>[];
-      setProcessRunnerForTest((exe, args) async {
-        calls.add(<String>[exe, ...args]);
-        if (exe == 'gdbus') {
-          // Simulate successful notification delivery without calling Notify.
-          return ProcessResult(0, 0, '(uint32 1,)', '');
+        final calls = <List<String>>[];
+        Future<int> runner(String exe, List<String> args) async {
+          calls.add(<String>[exe, ...args]);
+          if (exe == 'gdbus') {
+            // Simulate successful notification delivery without calling Notify.
+            return 0;
+          }
+          // Simulate missing notify-send / sound tools.
+          return 127;
         }
-        // Simulate missing notify-send / sound tools.
-        return ProcessResult(0, 127, '', 'not found');
-      });
-      addTearDown(() => setProcessRunnerForTest(null));
 
-      await platformShowNotification('P2P-Chat test', 'linux desktop integration');
+        await platformShowNotification(
+          'P2P-Chat test',
+          'linux desktop integration',
+          runProcess: runner,
+        );
 
-      expect(calls.any((c) => c.first == 'notify-send'), isTrue);
-      final gdbusCall = calls.lastWhere((c) => c.first == 'gdbus');
-      expect(gdbusCall, contains('org.freedesktop.Notifications.Notify'));
-      expect(gdbusCall, contains('P2P-Chat test'));
-      expect(gdbusCall, contains('linux desktop integration'));
-    });
+        expect(calls.any((c) => c.first == 'notify-send'), isTrue);
+        final gdbusCall = calls.lastWhere((c) => c.first == 'gdbus');
+        expect(gdbusCall, contains('org.freedesktop.Notifications.Notify'));
+        expect(gdbusCall, contains('P2P-Chat test'));
+        expect(gdbusCall, contains('linux desktop integration'));
+      },
+    );
 
     test('sound fallback probes real commands without throwing', () async {
       final calls = <List<String>>[];
-      setProcessRunnerForTest((exe, args) async {
+      Future<int> runner(String exe, List<String> args) async {
         calls.add(<String>[exe, ...args]);
         // Don't actually play sound in test; report "not found" so we exercise
         // the full fallback chain deterministically.
-        return ProcessResult(0, 127, '', 'not found');
-      });
-      addTearDown(() => setProcessRunnerForTest(null));
+        return 127;
+      }
 
-      await platformBeep();
+      await platformBeep(runProcess: runner);
 
       expect(calls.map((c) => c.first).toList(), <String>[
         'canberra-gtk-play',
