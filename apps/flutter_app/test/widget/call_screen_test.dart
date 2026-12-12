@@ -3,8 +3,8 @@
 // The real send path calls the Rust `sendCallSignal` FFI function, which is
 // not loaded in a `flutter test` harness. The widget therefore exposes a
 // `@visibleForTesting` `sendSignalOverride` seam that replaces the FFI call
-// (mirroring `ContactList.sortOverride`), and a `deliverEvent` seam that
-// drives the exact event-sink handler installed by the poll loop. Sessions are
+// (mirroring `ContactList.sortOverride`). Events flow through the same
+// event-bus sink the poll loop installs, so tests publish via `publishEvent`. Sessions are
 // pushed as a route and their end/decline actions assert the pop.
 
 import 'dart:async';
@@ -17,6 +17,8 @@ import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/screens/call_screen.dart';
 import 'package:p2p_app_flutter/src/util/call_audio.dart';
+import 'package:p2p_app_flutter/src/util/event_bus.dart';
+import 'package:p2p_app_flutter/src/util/notifications.dart';
 
 import '../helpers/fake_node_api.dart';
 
@@ -96,6 +98,17 @@ SwarmEventJson mediaEvent(String peerId, String callId, List<int> pcm) =>
     );
 
 void main() {
+  setUp(() {
+    soundDelivery = () async {};
+    systemDelivery = ({required String title, required String body}) async {};
+  });
+  tearDown(() {
+    soundDelivery = () async {};
+    systemDelivery = ({required String title, required String body}) async {};
+    setFocusedConversation(null);
+    setAppInForeground(true);
+  });
+
   const peerId = 'peer-abc';
   const callId = 'call-123';
 
@@ -275,10 +288,7 @@ void main() {
         ),
       ),
     );
-    final state = tester.state<CallScreenState>(find.byType(CallScreen));
-    state.deliverEvent(
-      callEvent('call_accepted', peerId: peerId, callId: callId),
-    );
+    publishEvent(callEvent('call_accepted', peerId: peerId, callId: callId));
     await tester.pumpAndSettle();
     expect(find.text('In call'), findsOneWidget);
     expect(find.text('Hang up'), findsOneWidget);
@@ -313,10 +323,7 @@ void main() {
     await tester.tap(find.byKey(const Key('open')));
     await tester.pumpAndSettle();
 
-    final state = tester.state<CallScreenState>(find.byType(CallScreen));
-    state.deliverEvent(
-      callEvent('call_rejected', peerId: peerId, callId: callId),
-    );
+    publishEvent(callEvent('call_rejected', peerId: peerId, callId: callId));
     await tester.pumpAndSettle();
     expect(find.byType(CallScreen), findsNothing);
   });
@@ -341,10 +348,9 @@ void main() {
         ),
       ),
     );
-    final state = tester.state<CallScreenState>(find.byType(CallScreen));
     final foreignId = 'call-other';
     // A second caller rings while we're already in a session: auto-decline.
-    state.deliverEvent(
+    publishEvent(
       callEvent('call_invite', peerId: 'peer-zzz', callId: foreignId),
     );
     await tester.pumpAndSettle();
@@ -353,7 +359,7 @@ void main() {
     expect(find.text('Incoming call'), findsOneWidget);
 
     // A session event for the other call also does not touch our state.
-    state.deliverEvent(
+    publishEvent(
       callEvent('call_accepted', peerId: 'peer-zzz', callId: foreignId),
     );
     await tester.pumpAndSettle();
@@ -377,7 +383,6 @@ void main() {
         ),
       ),
     );
-    final state = tester.state<CallScreenState>(find.byType(CallScreen));
     final dm = SwarmEventJson(
       eventType: 'dm',
       peerId: peerId,
@@ -386,7 +391,7 @@ void main() {
     );
     // No previous sink is installed in the harness, so a DM reaching the
     // screen must not crash or mutate call state.
-    state.deliverEvent(dm);
+    publishEvent(dm);
     await tester.pumpAndSettle();
     expect(find.text('Incoming call'), findsOneWidget);
     expect(forwarded, isEmpty);
@@ -490,15 +495,14 @@ void main() {
           ),
         ),
       );
-      final state = tester.state<CallScreenState>(find.byType(CallScreen));
 
-      state.deliverEvent(mediaEvent('other-peer', callId, [1, 2, 3]));
-      state.deliverEvent(mediaEvent(peerId, 'other-call', [4, 5, 6]));
+      publishEvent(mediaEvent('other-peer', callId, [1, 2, 3]));
+      publishEvent(mediaEvent(peerId, 'other-call', [4, 5, 6]));
       await tester.pump();
       expect(audio, isEmpty);
 
       final pcm = List<int>.filled(320, 7);
-      state.deliverEvent(mediaEvent(peerId, callId, pcm));
+      publishEvent(mediaEvent(peerId, callId, pcm));
       await tester.pump();
       expect(audio, hasLength(1));
       expect(audio.single, pcm);
@@ -606,9 +610,8 @@ void main() {
         ),
       ),
     );
-    final state = tester.state<CallScreenState>(find.byType(CallScreen));
 
-    state.deliverEvent(mediaEvent(peerId, callId, [1, 2, 3]));
+    publishEvent(mediaEvent(peerId, callId, [1, 2, 3]));
     await tester.pump();
     expect(audio.played, hasLength(1));
     expect(audio.played.single, [1, 2, 3]);

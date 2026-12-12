@@ -24,18 +24,24 @@ void Function(SwarmEventJson)? pushEventSink(
   return previous;
 }
 
+/// Deliver [event] to the current sink after applying notification policy.
+///
+/// Used by the node event pump and by tests that exercise screen event
+/// handling through the same sink path the real app uses.
+void publishEvent(SwarmEventJson event) {
+  // Delivery policy is Rust-owned; here we only hand the payload to the
+  // platform adapter (which applies focus suppression). Never let a
+  // notification failure interrupt the message event reaching the screen.
+  deliverNotification(event.notification);
+  _onEvent?.call(event);
+}
+
 /// Start delivering node events to the installed sink. The in-process
 /// transport polls `pollEvent()` every 200ms; the remote transport receives
 /// server-pushed frames — both funnel through [NodeApi.startEventPump], so
 /// screens never care which one is active.
 void startEventPolling() {
-  nodeApi.startEventPump((event) {
-    // Delivery policy is Rust-owned; here we only hand the payload to the
-    // platform adapter (which applies focus suppression). Never let a
-    // notification failure interrupt the message event reaching the screen.
-    deliverNotification(event.notification);
-    _onEvent?.call(event);
-  });
+  nodeApi.startEventPump(publishEvent);
 }
 
 /// Stop the event pump (e.g. before `stopNode`, so no frames are polled

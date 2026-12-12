@@ -286,13 +286,6 @@ class CallScreenState extends State<CallScreen> {
     if (_audioFrames % 50 == 1 && mounted) setState(() {});
   }
 
-  /// Accept this session's call events and forward everything else downstream.
-  ///
-  /// Test-only entry: widget tests deliver synthetic [SwarmEventJson]s through
-  /// the exact same handler the poll loop installs as the event sink.
-  @visibleForTesting
-  void deliverEvent(SwarmEventJson event) => _handleSwarmEvent(event);
-
   Future<void> _declineOtherCall(String peerId, String callId) async {
     try {
       final override = widget.sendSignalOverride;
