@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       448 |
 | Avg Chars/Rust File   |    17,145 |
 | Total Dart Files      |        70 |
-| Total Dart Lines      |    33,390 |
-| Total Dart Chars      | 1,066,126 |
+| Total Dart Lines      |    33,411 |
+| Total Dart Chars      | 1,066,753 |
 | Avg Lines/Dart File   |       477 |
-| Avg Chars/Dart File   |    15,230 |
+| Avg Chars/Dart File   |    15,239 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 191 files, 86,489 lines, 3,094,712 characters
+**Grand Total:** 191 files, 86,510 lines, 3,095,339 characters
 
 ## Rust Source Files
 
@@ -284,7 +284,7 @@
 | lib          | call_audio_platform_android.dart |     4 |  3895 |   102 |        - |       - | Dart source file                 |
 | lib          | call_audio_platform_linux.dart   |     4 |  5524 |   191 |        - |       - | Dart source file                 |
 | lib          | call_audio_platform_web.dart     |     5 |  7096 |   192 |        - |       - | Dart source file                 |
-| lib          | contact_filter.dart              |     3 |   759 |    20 |        - |       - | Dart source file                 |
+| lib          | contact_filter.dart              |     5 |  1386 |    41 |        - |       - | Dart source file                 |
 | lib          | event_bus.dart                   |     1 |  2058 |    51 |        - |       - | Node event fan-out               |
 | lib          | location.dart                    |     3 |  4274 |   117 |        - |       - | Dart source file                 |
 | lib          | location_device.dart             |     2 |   795 |    17 |        - |       - | Dart source file                 |
@@ -303,7 +303,7 @@
 | lib          | ui_utils.dart                    |     3 |  3237 |    91 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 70 files, 33,390 lines, 1,066,126 characters
+**Total:** 70 files, 33,411 lines, 1,066,753 characters
 
 ## Dart Test Files
 
