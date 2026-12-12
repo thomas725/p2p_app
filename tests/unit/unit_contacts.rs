@@ -488,3 +488,25 @@ fn contact_matches_fields_is_case_insensitive_and_checks_all_fields() {
         ["Laptop"].into_iter(),
     ));
 }
+
+#[test]
+fn contact_row_matches_query_uses_canonical_rule() {
+    let rows = crate::contacts::build_contact_rows(
+        &[crate::contacts::ContactDeviceInput {
+            peer_id: "peer-abc".to_string(),
+            first_seen: "2024-01-01 00:00:00".to_string(),
+            last_seen: "2024-01-02 00:00:00".to_string(),
+            received_nickname: Some("Laptop".to_string()),
+            local_nickname: None,
+        }],
+        &std::collections::HashMap::new(),
+        &std::collections::HashMap::new(),
+        &std::collections::HashMap::new(),
+        &std::collections::HashMap::new(),
+        &std::collections::HashMap::new(),
+    );
+    let row = rows.first().expect("one row");
+    assert!(row.matches_query("PEER-ABC"));
+    assert!(row.matches_query("peer"));
+    assert!(!row.matches_query("zzz"));
+}
