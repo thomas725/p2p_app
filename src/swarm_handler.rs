@@ -120,6 +120,13 @@ async fn handle_broadcast_message(
 }
 
 #[cfg(feature = "kad")]
+fn is_p2p_app_peer(info: &libp2p::identify::Info) -> bool {
+    info.protocols
+        .iter()
+        .any(|p| p.as_ref().starts_with("/p2p-chat/"))
+}
+
+#[cfg(feature = "kad")]
 fn handle_identify_received(
     peer_id: libp2p::PeerId,
     info: &libp2p::identify::Info,
@@ -130,6 +137,9 @@ fn handle_identify_received(
             .behaviour_mut()
             .kad
             .add_address(&peer_id, addr.clone());
+    }
+    if !is_p2p_app_peer(info) {
+        return;
     }
     let addrs: Vec<String> = info.listen_addrs.iter().map(ToString::to_string).collect();
     if let Err(e) = crate::save_peer(&peer_id.to_string(), &addrs) {
@@ -161,12 +171,8 @@ async fn handle_kad_query(
     swarm: &mut Swarm<AppBehaviour>,
 ) {
     match result {
-        libp2p::kad::QueryResult::Bootstrap(Ok(ok)) => {
+        libp2p::kad::QueryResult::Bootstrap(Ok(_)) => {
             crate::net_diag::record_dht_bootstrap(true);
-            p2plog_debug(format!(
-                "DHT bootstrap completed (peer={}, remaining={})",
-                ok.peer, ok.num_remaining
-            ));
         }
         libp2p::kad::QueryResult::Bootstrap(Err(e)) => {
             crate::net_diag::record_dht_bootstrap(false);
