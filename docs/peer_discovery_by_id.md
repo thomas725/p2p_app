@@ -73,6 +73,15 @@ the Go/JS standard, but Identify 0.48 does not expose them. Treat public-IPFS
 interop as best-effort: if servers ignore the record they fall back to the
 unsigned address list, and the Noise handshake remains the identity authority.
 
+## DHT routing cache
+
+Public-DHT routing hints are cached in the separate `dht_routing_cache` table
+(`peer_id`, addresses JSON, `last_seen`, `last_success`, `source`) so a
+restart/cold start can dial recent hints before the first DHT walk. The cache is
+routing-only: it is never surfaced as a contact/peer row and is only warmed when
+public DHT is enabled and LAN-only mode is off. Empty/invalid hints are ignored,
+rows expire/are capped, and successful connections refresh `last_success`.
+
 ## Identify contact gating (public DHT safety)
 
 Commits: `a4ca888d`, `ac26da53`, `95dd8bf8` (dnsaddr/test), `1623610a` (bootstrap
