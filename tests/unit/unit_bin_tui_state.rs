@@ -692,10 +692,10 @@ fn toggle_expand_contact_adds_and_removes_device_rows() {
 fn test_contact_matches_name_id_and_device() {
     let contact = multi_device_contact("bob", "Bob", &["Laptop", "Phone"]);
     // Contact display name, contact id, device display name, device peer id.
-    assert!(super::contacts::contact_matches(&contact, "bob"));
-    assert!(super::contacts::contact_matches(&contact, "laptop"));
-    assert!(super::contacts::contact_matches(&contact, "bob-phone"));
-    assert!(!super::contacts::contact_matches(&contact, "carol"));
+    assert!(contact.matches_query("bob"));
+    assert!(contact.matches_query("laptop"));
+    assert!(contact.matches_query("bob-phone"));
+    assert!(!contact.matches_query("carol"));
 }
 
 #[test]

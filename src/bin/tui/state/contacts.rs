@@ -10,15 +10,6 @@ use p2p_app::contacts::ContactDeviceInput;
 use p2p_app::messages::PeerMessageStats;
 use std::collections::{HashMap, HashSet, VecDeque};
 
-/// Whether a contact row matches the (case-insensitive) search query.
-///
-/// Delegates to the canonical Rust match rule so TUI and mobile/web filtering
-/// cannot drift.
-#[must_use]
-pub fn contact_matches(contact: &p2p_app::contacts::ContactRow, query: &str) -> bool {
-    contact.matches_query(query)
-}
-
 impl AppState {
     /// Re-sort the Contacts tab: refresh the per-contact stats, rebuild the
     /// contact rows from the live peer list, and order them by the active
@@ -66,7 +57,7 @@ impl AppState {
             self.contacts = self
                 .contacts_all
                 .iter()
-                .filter(|c| contact_matches(c, &query))
+                .filter(|c| c.matches_query(&query))
                 .cloned()
                 .collect();
         }
