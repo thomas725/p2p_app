@@ -863,6 +863,29 @@ void main() {
     expect(find.text('Contacts (0/1)'), findsOneWidget);
   });
 
+  testWidgets('search clear button restores the full list', (tester) async {
+    final rows = [
+      contact(id: 'alpha', name: 'Alpha', lastSeen: '2026-01-01 00:00:00'),
+      contact(id: 'beta', name: 'Beta', lastSeen: '2026-01-02 00:00:00'),
+    ];
+    await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
+    await tester.pump();
+
+    await tester.enterText(find.byKey(const Key('contacts-search')), 'alpha');
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(find.text('Alpha'), findsWidgets);
+    expect(find.text('Beta'), findsNothing);
+
+    await tester.tap(find.byKey(const Key('contacts-search-clear')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 50));
+
+    expect(find.text('Alpha'), findsWidgets);
+    expect(find.text('Beta'), findsWidgets);
+  });
+
   testWidgets('search uses nodeApi.filterContacts when available', (
     tester,
   ) async {
