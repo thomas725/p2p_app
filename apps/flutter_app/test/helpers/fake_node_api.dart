@@ -203,9 +203,15 @@ class FakeNodeApi implements NodeApi {
   })?
   formatClipboardMessageOverride;
 
+  Future<String?> Function({required List<String> logs})?
+  formatLogsForCopyOverride;
+
   @override
-  Future<String?> formatLogsForCopy({required List<String> logs}) async =>
-      formatLogsForCopySync(logs: logs);
+  Future<String?> formatLogsForCopy({required List<String> logs}) async {
+    final override = formatLogsForCopyOverride;
+    if (override != null) return override(logs: logs);
+    return formatLogsForCopySync(logs: logs);
+  }
 
   @override
   String? formatLogsForCopySync({required List<String> logs}) =>

@@ -47,6 +47,34 @@ void main() {
     expect(find.text('Logs copied to clipboard'), findsOneWidget);
   });
 
+  testWidgets('Log tab shows snackbar when copy fails', (tester) async {
+    final fake = FakeNodeApi()
+      ..getLogsOverride = () => const ['line 1', 'line 2'];
+    fake.formatLogsForCopyOverride = ({required List<String> logs}) async {
+      throw StateError('boom');
+    };
+    nodeApi = fake;
+
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async => null,
+    );
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+
+    await tester.pumpWidget(const MaterialApp(home: LogTab()));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Copy All'));
+    await tester.pump();
+
+    expect(find.text('Failed to copy logs'), findsOneWidget);
+  });
+
   testWidgets('Log tab clear removes visible logs', (tester) async {
     var logs = <String>['line 1', 'line 2'];
     var cleared = false;

@@ -115,12 +115,19 @@ class _LogTabState extends State<LogTab> {
   }
 
   Future<void> _copyAll() async {
-    final text = await nodeApi.formatLogsForCopy(logs: _logs);
-    if (text == null || !mounted) return;
-    await Clipboard.setData(ClipboardData(text: text));
-    if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Logs copied to clipboard')));
+    try {
+      final text = await nodeApi.formatLogsForCopy(logs: _logs);
+      if (text == null || !mounted) return;
+      await Clipboard.setData(ClipboardData(text: text));
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Logs copied to clipboard')));
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Failed to copy logs')));
+    }
   }
 }
