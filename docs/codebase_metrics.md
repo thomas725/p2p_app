@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       116 |
-| Total Rust Lines      |    52,063 |
-| Total Rust Chars      | 1,989,641 |
+| Total Rust Lines      |    52,054 |
+| Total Rust Chars      | 1,989,313 |
 | Avg Lines/Rust File   |       448 |
-| Avg Chars/Rust File   |    17,152 |
+| Avg Chars/Rust File   |    17,149 |
 | Total Dart Files      |        70 |
 | Total Dart Lines      |    33,411 |
 | Total Dart Chars      | 1,066,753 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 191 files, 86,540 lines, 3,096,150 characters
+**Grand Total:** 191 files, 86,531 lines, 3,095,822 characters
 
 ## Rust Source Files
 
@@ -84,7 +84,7 @@
 | src/bin/tui             | command_events.rs      |     5 | 21366 |   542 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     6 |  8259 |   220 |        - |       - | Source file                                        |
-| src/bin/tui             | contacts.rs            |     8 | 12649 |   304 |        - |       - | Canonical contacts-roster model                    |
+| src/bin/tui             | contacts.rs            |     8 | 12321 |   295 |        - |       - | Canonical contacts-roster model                    |
 | src/bin/tui             | creation.rs            |     4 |  7938 |   208 |        - |       - | Source file                                        |
 | src/bin/tui             | discovery.rs           |     4 |  3798 |   106 |        - |       - | Source file                                        |
 | src/bin/tui             | early_out.rs           |     3 |  6331 |   157 |        - |       - | Source file                                        |
@@ -143,7 +143,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 116 files, 52,063 lines, 1,989,641 characters
+**Total:** 116 files, 52,054 lines, 1,989,313 characters
 
 ## Rust Test Files
 
@@ -155,7 +155,7 @@
 | tests  | behavior.rs                        |   252 |  7228 |     5 | behavior module tests                 |
 | tests  | db.rs                              |   263 |  8079 |     4 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
-| tests  | fmt.rs                             |   389 | 11014 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   382 | 10761 |     2 | fmt module tests                      |
 | tests  | location_integration.rs            |   379 | 13038 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   572 | 18456 |     5 | messages module tests                 |
@@ -184,7 +184,7 @@
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   654 | 23444 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
-| unit   | unit_bin_tui_state.rs              |  1988 | 67303 |     3 | Unit tests for TUI state              |
+| unit   | unit_bin_tui_state.rs              |  1988 | 67219 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8612 |     5 | Unit tests for TUI test helpers       |
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
@@ -204,7 +204,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   726 | 23002 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   700 | 22295 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1286 | 41219 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
@@ -226,7 +226,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1736 | 59996 |     9 | Test file                             |
 
-**Total:** 76 test files, 48,723 lines, 1,668,540 characters
+**Total:** 76 test files, 48,690 lines, 1,667,496 characters
 
 ## Dart Source Files
 
@@ -317,6 +317,7 @@
 | unit    | call_audio_linux_test.dart             |   114 |  3732 |     7 | Dart test file                        |
 | unit    | call_audio_test.dart                   |    96 |  3495 |     5 | Dart test file                        |
 | unit    | fake_node_api_test.dart                |    20 |   568 |     2 | Dart test file                        |
+| unit    | http_node_api_contact_filter_test.dart |    22 |   833 |     3 | Dart test file                        |
 | unit    | http_node_api_test.dart                |  1253 | 41058 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart             |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart                     |   186 |  6323 |     6 | Dart test file                        |
@@ -331,7 +332,7 @@
 | util    | notifications_platform_linux_test.dart |   122 |  3820 |     5 | Dart test file                        |
 | util    | reply_test.dart                        |   339 |  8978 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart              |    91 |  2630 |     7 | Attachment chip widget tests          |
-| widget  | broadcast_chat_test.dart               |   330 | 10509 |    12 | Dart test file                        |
+| widget  | broadcast_chat_test.dart               |   329 | 10507 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                  |   741 | 22445 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart                 |   966 | 31641 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart               |    71 |  1965 |     3 | Device-binding prompt tests           |
@@ -364,7 +365,7 @@
 | widget  | share_upload_test.dart                 |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                       |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 54 test files, 20,018 lines, 623,371 characters
+**Total:** 55 test files, 20,039 lines, 624,202 characters
 
 ## Kotlin Source Files
 
