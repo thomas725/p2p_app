@@ -337,3 +337,22 @@ fn clear_resets_cached_hint_count_in_net_diag() {
 
     p2p_app::db::reset_db_url();
 }
+
+#[test]
+fn network_details_json_includes_dht_status() {
+    let mut details = p2p_app::net_diag::NetworkDetails {
+        dht_mode: "Server".to_string(),
+        dht_connected: true,
+        dht_routing_peers: 1,
+        dht_bootstrap_successes: 2,
+        dht_bootstrap_failures: 3,
+        dht_routing_cache_hints: 4,
+        ..p2p_app::net_diag::NetworkDetails::default()
+    };
+    details.dht_status = details.dht_status_summary();
+    let json = serde_json::to_value(&details).expect("json");
+    assert_eq!(
+        json["dhtStatus"],
+        "connected (Server, 1 routing peers, 4 cached hints; bootstrap 2 ok / 3 failed)"
+    );
+}
