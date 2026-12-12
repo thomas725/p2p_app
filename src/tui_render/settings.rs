@@ -306,10 +306,7 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
     };
     lines.push(SettingsLine::plain(format!("  Relay: {relay}")));
 
-    lines.push(SettingsLine::plain(format!(
-        "  DHT: {}",
-        net.dht_status_summary()
-    )));
+    lines.push(SettingsLine::plain(format!("  DHT: {}", net.dht_status)));
     // Mirror Flutter: surface the announced flag, not only the status line.
     let announcement = if net.dht_announced {
         format!("Announced ({})", net.dht_announce_status)
