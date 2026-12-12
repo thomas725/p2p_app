@@ -1,18 +1,20 @@
 // Widget tests for the Contacts tab `ContactList` table.
 //
-// The real sort path calls the Rust `sortContacts` FFI function, which is not
-// loaded in a `flutter test` harness. The widget therefore exposes a
-// `@visibleForTesting` `sortOverride` seam that replaces the FFI call. We use a
-// deterministic fake that replicates the Rust comparator's documented behaviour
-// (sort by column honouring `ascending`, always tie-breaking on
-// `contact_id`) so the widget's header-click sorting interaction can be
-// asserted end to end.
+// The real sort path calls the Rust-owned `sortContacts` API, which is not
+// loaded in a `flutter test` harness. The widget therefore accepts an optional
+// `sortOverride`. We use a deterministic fake that replicates the Rust
+// comparator's documented behaviour (sort by column honouring `ascending`,
+// always tie-breaking on `contact_id`) so the widget's header-click sorting
+// interaction can be asserted end to end.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/screens/contact_list.dart';
+
+import '../helpers/fake_node_api.dart';
 
 MobileContactRow contact({
   required String id,
@@ -859,6 +861,32 @@ void main() {
 
     expect(find.text('No contacts match.'), findsOneWidget);
     expect(find.text('Contacts (0/1)'), findsOneWidget);
+  });
+
+  testWidgets('search uses nodeApi.filterContacts when available', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    final previous = nodeApi;
+    nodeApi = fake;
+    addTearDown(() {
+      nodeApi = previous;
+    });
+
+    final rows = [
+      contact(id: 'aaa', name: 'Alpha'),
+      contact(id: 'bbb', name: 'Beta'),
+    ];
+    await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
+    await tester.pump();
+
+    await tester.enterText(find.byKey(const Key('contacts-search')), 'be');
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Beta'), findsOneWidget);
+    expect(find.text('Alpha'), findsNothing);
+    expect(fake.calls.where((c) => c.method == 'filterContacts').length, 1);
   });
 
   _muteMarkerTests();
