@@ -6,10 +6,11 @@
 // notification per platform). Screens just publish which conversation is on
 // screen; they never touch a platform channel themselves.
 //
-// Both platform calls sit behind injectable seams so widget tests exercise the
-// real focus/suppression logic without a MethodChannel or a browser. The
-// browser-only JS primitives live in `notifications_platform_web.dart`, selected
-// by a conditional import so this file compiles on the native VM too.
+// Desktop sound/system delivery sit behind injectable seams so widget tests
+// exercise the real focus/suppression logic without a MethodChannel or a
+// browser. The browser-only JS primitives live in
+// `notifications_platform_web.dart`, selected by a conditional import so this
+// file compiles on the native VM too.
 library;
 
 import 'package:flutter/foundation.dart' show debugPrint, kIsWeb;
