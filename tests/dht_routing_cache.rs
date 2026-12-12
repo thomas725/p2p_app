@@ -180,3 +180,22 @@ fn upsert_empty_addresses_is_ignored() {
     assert_eq!(hints.len(), 1);
     assert_eq!(hints[0].addresses.len(), 1);
 }
+
+#[test]
+fn upsert_dedups_and_sorts_addresses() {
+    let mut conn = test_conn();
+    let peer = PeerId::random();
+    let a1: Multiaddr = "/ip4/10.0.0.1/tcp/4001".parse().unwrap();
+    let a2: Multiaddr = "/ip4/10.0.0.2/tcp/4001".parse().unwrap();
+    upsert_peer(
+        &mut conn,
+        &peer,
+        &[a2.clone(), a1.clone(), a1.clone()],
+        "public_dht",
+        false,
+    )
+    .unwrap();
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(hints.len(), 1);
+    assert_eq!(hints[0].addresses, vec![a1.to_string(), a2.to_string()]);
+}
