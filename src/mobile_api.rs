@@ -590,11 +590,13 @@ pub fn get_mobile_peer_status() -> Result<MobilePeerStatus, String> {
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn get_dht_routing_cache_count() -> u32 {
-    crate::db::sqlite_connect()
+    let count = crate::db::sqlite_connect()
         .ok()
         .and_then(|mut conn| crate::dht_routing_cache::count(&mut conn).ok())
         .and_then(|n| u32::try_from(n).ok())
-        .unwrap_or(0)
+        .unwrap_or(0);
+    crate::net_diag::record_dht_routing_cache_hints(count);
+    count
 }
 
 /// Live network diagnostics (interfaces, reachability, relay + DHT state).

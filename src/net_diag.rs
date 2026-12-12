@@ -250,6 +250,13 @@ pub fn snapshot() -> NetworkDetails {
 /// cache (they are OS state, not node state).
 pub fn reset() {
     *live_state().lock().unwrap_or_else(PoisonError::into_inner) = LiveState::default();
+    // Preserve the persisted DHT routing-hint count (DB state, not node state).
+    let count = crate::db::sqlite_connect()
+        .ok()
+        .and_then(|mut conn| crate::dht_routing_cache::count(&mut conn).ok())
+        .and_then(|n| u32::try_from(n).ok())
+        .unwrap_or(0);
+    record_dht_routing_cache_hints(count);
 }
 
 // --- Live state -------------------------------------------------------------
