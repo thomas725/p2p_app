@@ -180,6 +180,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2026-04-19_PLAN.md](2026-04-19_PLAN.md) | Refactoring the TUI into decoupled Tokio tasks | implemented |
 | [2026-09-07_archived_agents_context.md](2026-09-07_archived_agents_context.md) | History removed from `AGENTS.md` when it was reduced to rules only | 2026-09-07 |
 | [2026-06-08_prompt_log.md](2026-06-08_prompt_log.md) | A raw chronological log of prompts | raw history, never a reference |
+| [2026-12-12_backlog_cleanup_done_items.md](2026-12-12_backlog_cleanup_done_items.md) | Done P1/P2 backlog items moved out of the live backlog | 2026-12-12 — backlog now points here |
 
 ### Superseded designs
 
