@@ -238,6 +238,6 @@ pub fn refresh_net_diag_count(conn: &mut SqliteConnection) {
 /// Returns an error if the database write fails.
 pub fn clear(conn: &mut SqliteConnection) -> color_eyre::Result<usize> {
     let removed = diesel::delete(t::dht_routing_cache).execute(conn)?;
-    refresh_net_diag_count(conn);
+    crate::net_diag::record_dht_routing_cache_hints(0);
     Ok(removed)
 }
