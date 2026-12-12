@@ -10,9 +10,13 @@
 )]
 
 #[cfg(feature = "tui")]
+#[path = "shared/tui_test_state.rs"]
+mod tui_test_state;
+
+#[cfg(feature = "tui")]
 mod tests {
+    use super::tui_test_state::{NotificationTarget, TuiTestState};
     use p2p_app::tui_tabs::DmTab;
-    use p2p_app::tui_test_state::{NotificationTarget, TuiTestState};
 
     #[test]
     fn test_layout_rows_no_notification() {
@@ -358,18 +362,18 @@ mod tests {
 
     #[test]
     fn test_notification_target_clone() {
-        let broadcasts = p2p_app::tui_test_state::NotificationTarget::Broadcasts;
-        let dm = p2p_app::tui_test_state::NotificationTarget::Dm("peer".to_string());
+        let broadcasts = super::tui_test_state::NotificationTarget::Broadcasts;
+        let dm = super::tui_test_state::NotificationTarget::Dm("peer".to_string());
 
         let broadcasts_clone = broadcasts;
         let dm_clone = dm;
 
         assert!(matches!(
             broadcasts_clone,
-            p2p_app::tui_test_state::NotificationTarget::Broadcasts
+            super::tui_test_state::NotificationTarget::Broadcasts
         ));
         assert!(
-            matches!(dm_clone, p2p_app::tui_test_state::NotificationTarget::Dm(p) if p == "peer")
+            matches!(dm_clone, super::tui_test_state::NotificationTarget::Dm(p) if p == "peer")
         );
     }
 
@@ -408,7 +412,7 @@ mod tests {
         let target = state.handle_notification_click(19);
         assert!(matches!(
             target,
-            Some(p2p_app::tui_test_state::NotificationTarget::Broadcasts)
+            Some(super::tui_test_state::NotificationTarget::Broadcasts)
         ));
 
         let target = state.handle_notification_click(20);
@@ -423,7 +427,7 @@ mod tests {
 
         let target = state.handle_notification_click(40);
         match target {
-            Some(p2p_app::tui_test_state::NotificationTarget::Dm(pid)) => {
+            Some(super::tui_test_state::NotificationTarget::Dm(pid)) => {
                 assert!(pid == "Alice" || pid == "Bob");
             }
             _ => panic!("Expected Dm notification"),
@@ -519,223 +523,223 @@ mod tests {
         assert_eq!(titles[4], "Info");
         assert_eq!(titles[5], "Shares");
     }
-}
 
-// ── TuiTestState accessor methods ─────────────────────────────────────────────
+    // ── TuiTestState accessor methods ─────────────────────────────────────────
 
-#[test]
-fn test_tab_titles() {
-    let state = p2p_app::TuiTestState::new();
-    let titles = state.tab_titles();
-    assert!(titles.contains(&"Chat"));
-    assert!(titles.contains(&"Contacts"));
-    assert!(titles.contains(&"Log"));
-}
+    #[test]
+    fn test_tab_titles() {
+        let state = TuiTestState::new();
+        let titles = state.tab_titles();
+        assert!(titles.contains(&"Chat"));
+        assert!(titles.contains(&"Contacts"));
+        assert!(titles.contains(&"Log"));
+    }
 
-#[test]
-fn test_peer_info_returns_string() {
-    // peer_info() reads from global session state so the exact value is
-    // unpredictable in tests — just verify it returns a non-panicking String.
-    let state = p2p_app::TuiTestState::new();
-    let info = state.peer_info();
-    let _ = info.len(); // must not panic
-}
+    #[test]
+    fn test_peer_info_returns_string() {
+        // peer_info() reads from global session state so the exact value is
+        // unpredictable in tests — just verify it returns a non-panicking String.
+        let state = TuiTestState::new();
+        let info = state.peer_info();
+        let _ = info.len(); // must not panic
+    }
 
-#[test]
-fn test_tab_content_chat() {
-    let mut state = p2p_app::TuiTestState::new();
-    state.active_tab = 0;
-    assert_eq!(state.tab_content(), p2p_app::tui_tabs::TabContent::Chat);
-}
+    #[test]
+    fn test_tab_content_chat() {
+        let mut state = TuiTestState::new();
+        state.active_tab = 0;
+        assert_eq!(state.tab_content(), p2p_app::tui_tabs::TabContent::Chat);
+    }
 
-#[test]
-fn test_tab_content_peers() {
-    let mut state = p2p_app::TuiTestState::new();
-    state.active_tab = 1;
-    assert_eq!(state.tab_content(), p2p_app::tui_tabs::TabContent::Contacts);
-}
+    #[test]
+    fn test_tab_content_peers() {
+        let mut state = TuiTestState::new();
+        state.active_tab = 1;
+        assert_eq!(state.tab_content(), p2p_app::tui_tabs::TabContent::Contacts);
+    }
 
-#[test]
-fn test_tab_content_log() {
-    let mut state = p2p_app::TuiTestState::new();
-    // Log is the last conceptual tab the fixture models (index = total - 1)
-    state.active_tab = state.tab_titles().len() - 1;
-    assert_eq!(state.tab_content(), p2p_app::tui_tabs::TabContent::Log);
-}
+    #[test]
+    fn test_tab_content_log() {
+        let mut state = TuiTestState::new();
+        // Log is the last conceptual tab the fixture models (index = total - 1)
+        state.active_tab = state.tab_titles().len() - 1;
+        assert_eq!(state.tab_content(), p2p_app::tui_tabs::TabContent::Log);
+    }
 
-#[test]
-fn test_formatted_messages_empty() {
-    let state = p2p_app::TuiTestState::new();
-    let msgs = state.formatted_messages();
-    // empty state should return empty or placeholder
-    let _ = msgs.len();
-}
+    #[test]
+    fn test_formatted_messages_empty() {
+        let state = TuiTestState::new();
+        let msgs = state.formatted_messages();
+        // empty state should return empty or placeholder
+        let _ = msgs.len();
+    }
 
-#[test]
-fn test_formatted_messages_with_content() {
-    use std::collections::VecDeque;
-    let msgs = VecDeque::from(["[Alice] hello".to_string(), "[Bob] hi".to_string()]);
-    let state = p2p_app::TuiTestState::with_messages(msgs);
-    let formatted = state.formatted_messages();
-    assert_ne!(formatted, Vec::<String>::new());
-}
+    #[test]
+    fn test_formatted_messages_with_content() {
+        use std::collections::VecDeque;
+        let msgs = VecDeque::from(["[Alice] hello".to_string(), "[Bob] hi".to_string()]);
+        let state = TuiTestState::with_messages(msgs);
+        let formatted = state.formatted_messages();
+        assert_ne!(formatted, Vec::<String>::new());
+    }
 
-#[test]
-fn test_formatted_peers_empty() {
-    let state = p2p_app::TuiTestState::new();
-    let peers = state.formatted_peers();
-    let _ = peers.len(); // must not panic
-}
+    #[test]
+    fn test_formatted_peers_empty() {
+        let state = TuiTestState::new();
+        let peers = state.formatted_peers();
+        let _ = peers.len(); // must not panic
+    }
 
-#[test]
-fn test_formatted_logs_empty() {
-    let state = p2p_app::TuiTestState::new();
-    let logs = state.formatted_logs();
-    let _ = logs.len(); // must not panic
-}
+    #[test]
+    fn test_formatted_logs_empty() {
+        let state = TuiTestState::new();
+        let logs = state.formatted_logs();
+        let _ = logs.len(); // must not panic
+    }
 
-#[test]
-fn test_formatted_dm_messages_unknown_peer() {
-    let state = p2p_app::TuiTestState::new();
-    let msgs = state.formatted_dm_messages("unknown-peer");
-    let _ = msgs.len(); // must not panic
-}
+    #[test]
+    fn test_formatted_dm_messages_unknown_peer() {
+        let state = TuiTestState::new();
+        let msgs = state.formatted_dm_messages("unknown-peer");
+        let _ = msgs.len(); // must not panic
+    }
 
-#[test]
-fn test_input_text_empty_initially() {
-    let state = p2p_app::TuiTestState::new();
-    assert_eq!(state.input_text(), "");
-}
+    #[test]
+    fn test_input_text_empty_initially() {
+        let state = TuiTestState::new();
+        assert_eq!(state.input_text(), "");
+    }
 
-#[test]
-fn test_status_text() {
-    let state = p2p_app::TuiTestState::new();
-    let status = state.status_text();
-    // just check it returns something without panicking
-    let _ = status.len();
-}
+    #[test]
+    fn test_status_text() {
+        let state = TuiTestState::new();
+        let status = state.status_text();
+        // just check it returns something without panicking
+        let _ = status.len();
+    }
 
-#[test]
-fn test_handle_tab_click_chat() {
-    let mut state = p2p_app::TuiTestState::new();
-    let tab_row = state.list_header_start_row().saturating_sub(1);
-    state.handle_tab_click(tab_row);
-    // just confirm it doesn't panic — tab_click only fires on the tab row
-}
+    #[test]
+    fn test_handle_tab_click_chat() {
+        let mut state = TuiTestState::new();
+        let tab_row = state.list_header_start_row().saturating_sub(1);
+        state.handle_tab_click(tab_row);
+        // just confirm it doesn't panic — tab_click only fires on the tab row
+    }
 
-// ── TuiTestState uncovered branches ──────────────────────────────────────────
+    // ── TuiTestState uncovered branches ──────────────────────────────────────────
 
-#[test]
-fn test_with_messages_and_width() {
-    use std::collections::VecDeque;
-    let msgs = VecDeque::from(["[Alice] hello".to_string()]);
-    let state = p2p_app::TuiTestState::with_messages_and_width(msgs, 40);
-    assert_eq!(state.terminal_width, 40);
-    assert_eq!(state.messages.len(), 1);
-}
+    #[test]
+    fn test_with_messages_and_width() {
+        use std::collections::VecDeque;
+        let msgs = VecDeque::from(["[Alice] hello".to_string()]);
+        let state = TuiTestState::with_messages_and_width(msgs, 40);
+        assert_eq!(state.terminal_width, 40);
+        assert_eq!(state.messages.len(), 1);
+    }
 
-#[test]
-fn test_list_header_start_row_with_unread_broadcasts() {
-    let mut state = p2p_app::TuiTestState::new();
-    state.unread_broadcasts = 3;
-    // with notification row: tabs(3) + notifications(1) = 4
-    assert_eq!(state.list_header_start_row(), 4);
-}
+    #[test]
+    fn test_list_header_start_row_with_unread_broadcasts() {
+        let mut state = TuiTestState::new();
+        state.unread_broadcasts = 3;
+        // with notification row: tabs(3) + notifications(1) = 4
+        assert_eq!(state.list_header_start_row(), 4);
+    }
 
-#[test]
-fn test_list_header_start_row_with_unread_dms() {
-    let mut state = p2p_app::TuiTestState::new();
-    state.unread_dms.insert("peer-x".to_string(), 2);
-    assert_eq!(state.list_header_start_row(), 4);
-}
+    #[test]
+    fn test_list_header_start_row_with_unread_dms() {
+        let mut state = TuiTestState::new();
+        state.unread_dms.insert("peer-x".to_string(), 2);
+        assert_eq!(state.list_header_start_row(), 4);
+    }
 
-#[test]
-fn test_list_header_start_row_no_unread() {
-    let state = p2p_app::TuiTestState::new();
-    // no notifications: just tabs(3)
-    assert_eq!(state.list_header_start_row(), 3);
-}
+    #[test]
+    fn test_list_header_start_row_no_unread() {
+        let state = TuiTestState::new();
+        // no notifications: just tabs(3)
+        assert_eq!(state.list_header_start_row(), 3);
+    }
 
-#[test]
-fn test_handle_notification_click_broadcasts_col() {
-    let mut state = p2p_app::TuiTestState::new();
-    state.unread_broadcasts = 1;
-    let result = state.handle_notification_click(5); // col < 20 → Broadcasts
-    assert!(matches!(
-        result,
-        Some(p2p_app::tui_test_state::NotificationTarget::Broadcasts)
-    ));
-}
+    #[test]
+    fn test_handle_notification_click_broadcasts_col() {
+        let mut state = TuiTestState::new();
+        state.unread_broadcasts = 1;
+        let result = state.handle_notification_click(5); // col < 20 → Broadcasts
+        assert!(matches!(
+            result,
+            Some(super::tui_test_state::NotificationTarget::Broadcasts)
+        ));
+    }
 
-#[test]
-fn test_handle_notification_click_dm_col() {
-    let mut state = p2p_app::TuiTestState::new();
-    state.unread_dms.insert("peer-dm".to_string(), 1);
-    let result = state.handle_notification_click(25); // col >= 20 → Dm
-    assert!(matches!(
-        result,
-        Some(p2p_app::tui_test_state::NotificationTarget::Dm(_))
-    ));
-}
+    #[test]
+    fn test_handle_notification_click_dm_col() {
+        let mut state = TuiTestState::new();
+        state.unread_dms.insert("peer-dm".to_string(), 1);
+        let result = state.handle_notification_click(25); // col >= 20 → Dm
+        assert!(matches!(
+            result,
+            Some(super::tui_test_state::NotificationTarget::Dm(_))
+        ));
+    }
 
-#[test]
-fn test_handle_notification_click_none_when_no_unread() {
-    let state = p2p_app::TuiTestState::new();
-    assert!(state.handle_notification_click(5).is_none());
-}
+    #[test]
+    fn test_handle_notification_click_none_when_no_unread() {
+        let state = TuiTestState::new();
+        assert!(state.handle_notification_click(5).is_none());
+    }
 
-#[test]
-fn test_handle_mouse_click_returns_peer_for_message() {
-    use std::collections::VecDeque;
-    let msgs = VecDeque::from([
-        "[Alice] first message".to_string(),
-        "[Bob] second message".to_string(),
-    ]);
-    let state = p2p_app::TuiTestState::with_messages(msgs);
-    let first_row = state.first_message_row();
-    // Click on the first message row
-    let peer = state.handle_mouse_click(first_row, 0);
-    assert!(peer.is_some(), "should return a peer for valid message row");
-}
+    #[test]
+    fn test_handle_mouse_click_returns_peer_for_message() {
+        use std::collections::VecDeque;
+        let msgs = VecDeque::from([
+            "[Alice] first message".to_string(),
+            "[Bob] second message".to_string(),
+        ]);
+        let state = TuiTestState::with_messages(msgs);
+        let first_row = state.first_message_row();
+        // Click on the first message row
+        let peer = state.handle_mouse_click(first_row, 0);
+        assert!(peer.is_some(), "should return a peer for valid message row");
+    }
 
-#[test]
-fn test_handle_mouse_click_before_first_row_returns_none() {
-    use std::collections::VecDeque;
-    let msgs = VecDeque::from(["[Alice] msg".to_string()]);
-    let state = p2p_app::TuiTestState::with_messages(msgs);
-    let first_row = state.first_message_row();
-    // Click before message area
-    assert!(state.handle_mouse_click(first_row - 1, 0).is_none());
-}
+    #[test]
+    fn test_handle_mouse_click_before_first_row_returns_none() {
+        use std::collections::VecDeque;
+        let msgs = VecDeque::from(["[Alice] msg".to_string()]);
+        let state = TuiTestState::with_messages(msgs);
+        let first_row = state.first_message_row();
+        // Click before message area
+        assert!(state.handle_mouse_click(first_row - 1, 0).is_none());
+    }
 
-#[test]
-fn test_handle_mouse_click_past_last_message_returns_none() {
-    use std::collections::VecDeque;
-    let msgs = VecDeque::from(["[Alice] only message".to_string()]);
-    let state = p2p_app::TuiTestState::with_messages(msgs);
-    // Click far below all messages
-    assert!(state.handle_mouse_click(200, 0).is_none());
-}
+    #[test]
+    fn test_handle_mouse_click_past_last_message_returns_none() {
+        use std::collections::VecDeque;
+        let msgs = VecDeque::from(["[Alice] only message".to_string()]);
+        let state = TuiTestState::with_messages(msgs);
+        // Click far below all messages
+        assert!(state.handle_mouse_click(200, 0).is_none());
+    }
 
-#[test]
-fn test_first_message_row_equals_header_plus_two() {
-    let state = p2p_app::TuiTestState::new();
-    assert_eq!(state.first_message_row(), state.list_header_start_row() + 2);
-}
+    #[test]
+    fn test_first_message_row_equals_header_plus_two() {
+        let state = TuiTestState::new();
+        assert_eq!(state.first_message_row(), state.list_header_start_row() + 2);
+    }
 
-#[test]
-fn test_calculate_content_start_row_equals_first_message_row() {
-    let state = p2p_app::TuiTestState::new();
-    assert_eq!(
-        state.calculate_content_start_row(),
-        state.first_message_row()
-    );
-}
+    #[test]
+    fn test_calculate_content_start_row_equals_first_message_row() {
+        let state = TuiTestState::new();
+        assert_eq!(
+            state.calculate_content_start_row(),
+            state.first_message_row()
+        );
+    }
 
-#[test]
-fn test_tui_test_state_default_equals_new() {
-    let a = p2p_app::TuiTestState::new();
-    let b = p2p_app::TuiTestState::default();
-    assert_eq!(a.active_tab, b.active_tab);
-    assert_eq!(a.terminal_width, b.terminal_width);
+    #[test]
+    fn test_tui_test_state_default_equals_new() {
+        let a = TuiTestState::new();
+        let b = TuiTestState::default();
+        assert_eq!(a.active_tab, b.active_tab);
+        assert_eq!(a.terminal_width, b.terminal_width);
+    }
 }

@@ -261,28 +261,6 @@ fn test_network_size_classification() {
 }
 
 #[test]
-fn test_tui_test_state() {
-    use p2p_app::tui_test_state::TuiTestState;
-
-    let state = TuiTestState::new();
-    assert_eq!(state.active_tab, 0);
-    assert_ne!(state.messages.len(), 0);
-
-    // Test with custom messages
-    let custom_msgs =
-        std::collections::VecDeque::from(vec!["custom1".to_string(), "custom2".to_string()]);
-    let state2 = TuiTestState::with_messages(custom_msgs);
-    assert_eq!(state2.messages.len(), 2);
-
-    // Test with width
-    let state3 = TuiTestState::with_messages_and_width(
-        std::collections::VecDeque::from(vec!["test".to_string()]),
-        100,
-    );
-    assert_eq!(state3.terminal_width, 100);
-}
-
-#[test]
 fn test_direct_message_struct() {
     use p2p_app::DirectMessage;
 

@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       116 |
-| Total Rust Lines      |    52,039 |
-| Total Rust Chars      | 1,989,045 |
+| Total Rust Lines      |    52,033 |
+| Total Rust Chars      | 1,988,830 |
 | Avg Lines/Rust File   |       448 |
-| Avg Chars/Rust File   |    17,146 |
+| Avg Chars/Rust File   |    17,145 |
 | Total Dart Files      |        69 |
 | Total Dart Lines      |    33,334 |
 | Total Dart Chars      | 1,064,288 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 190 files, 86,439 lines, 3,093,089 characters
+**Grand Total:** 190 files, 86,433 lines, 3,092,874 characters
 
 ## Rust Source Files
 
@@ -46,7 +46,7 @@
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 32890 |   863 |        - |       - | Users, account keys & device bindings              |
-| src                     | lib.rs                 |     1 |  7725 |   210 |        - |       - | Module declarations & re-exports                   |
+| src                     | lib.rs                 |     1 |  7510 |   204 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs            |     5 | 31067 |   842 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15092 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24963 |   630 |        - |       - | Message persistence & retrieval                    |
@@ -143,14 +143,14 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 116 files, 52,039 lines, 1,989,045 characters
+**Total:** 116 files, 52,033 lines, 1,988,830 characters
 
 ## Rust Test Files
 
 | Folder | File                               | Lines | Chars | Depth | Description                           |
 |:-------|:-----------------------------------|------:|------:|------:|--------------------------------------:|
 | shared | logging_test_utils.rs              |    18 |   877 |     2 | Logging test helpers                  |
-| shared | tui_test_state.rs                  |   250 |  7360 |     6 | TUI test state builders               |
+| shared | tui_test_state.rs                  |   251 |  7393 |     6 | TUI test state builders               |
 | tests  | additional_coverage.rs             |   149 |  4558 |     2 | Additional coverage tests             |
 | tests  | behavior.rs                        |   252 |  7228 |     5 | behavior module tests                 |
 | tests  | db.rs                              |   263 |  8079 |     4 | database module tests                 |
@@ -165,12 +165,11 @@
 | tests  | peers.rs                           |   317 |  9240 |     4 | peers module tests                    |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
 | tests  | test_utils.rs                      |    53 |  1864 |     2 | Test utilities                        |
-| tests  | tui_binary_integration.rs          |   333 | 10403 |     3 | TUI binary integration tests          |
-| tests  | tui_chat.rs                        |   741 | 23664 |     4 | TUI chat functionality tests          |
+| tests  | tui_binary_integration.rs          |   311 |  9739 |     3 | TUI binary integration tests          |
+| tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
 | tests  | tui_render_integration.rs          |  2459 | 87723 |     6 | TUI render integration tests          |
-| tests  | tui_state.rs                       |   269 |  8303 |     2 | TUI state tests                       |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | unit   | unit_api.rs                        |   269 |  8562 |     4 | Test file                             |
@@ -223,11 +222,11 @@
 | unit   | unit_tui_helpers.rs                |   437 | 14146 |     5 | Unit tests for TUI helpers            |
 | unit   | unit_tui_render_state.rs           |   416 | 13159 |     2 | Unit tests for TUI render state       |
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
-| unit   | unit_tui_test_state.rs             |    99 |  3105 |     2 | Unit tests for TUI test state         |
+| unit   | unit_tui_test_state.rs             |    99 |  3111 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1736 | 59996 |     9 | Test file                             |
 
-**Total:** 77 test files, 48,887 lines, 1,673,403 characters
+**Total:** 76 test files, 48,601 lines, 1,665,056 characters
 
 ## Dart Source Files
 

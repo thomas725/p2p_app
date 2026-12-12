@@ -84,16 +84,16 @@ fn formatting_helpers_and_tab_content() {
     state.active_tab = 0;
     assert!(matches!(
         state.tab_content(),
-        crate::tui_tabs::TabContent::Chat
+        p2p_app::tui_tabs::TabContent::Chat
     ));
     state.active_tab = 1;
     assert!(matches!(
         state.tab_content(),
-        crate::tui_tabs::TabContent::Contacts
+        p2p_app::tui_tabs::TabContent::Contacts
     ));
     state.active_tab = 2;
     assert!(matches!(
         state.tab_content(),
-        crate::tui_tabs::TabContent::Log
+        p2p_app::tui_tabs::TabContent::Log
     ));
 }

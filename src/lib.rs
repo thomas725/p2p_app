@@ -113,10 +113,6 @@ pub mod web;
 /// flutter_rust_bridge:ignore
 pub mod generated;
 
-#[cfg(any(test, feature = "test-utils"))]
-#[path = "../tests/shared/tui_test_state.rs"]
-pub mod tui_test_state;
-
 #[cfg(feature = "mobile")]
 mod frb_generated;
 #[cfg(feature = "tui")]
@@ -193,8 +189,6 @@ pub use tui_render_state::{
 };
 #[cfg(feature = "tui")]
 pub use tui_tabs::{DmTab, DynamicTabs, TabContent};
-#[cfg(any(test, feature = "test-utils"))]
-pub use tui_test_state::{NotificationTarget, TuiTestState};
 pub use types::{
     AutoScrollFlags, DisplayMessage, GroupMessageEvent, InputMode, MessageEvent, PeerRecord,
     StringMap, StringSet, SwarmCommand, SwarmEvent, usize_limit_to_i64,

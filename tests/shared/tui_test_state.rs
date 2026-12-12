@@ -5,7 +5,8 @@
 #![allow(
     clippy::arithmetic_side_effects,
     clippy::indexing_slicing,
-    clippy::missing_const_for_fn
+    clippy::missing_const_for_fn,
+    clippy::unused_self
 )]
 
 use std::collections::{BTreeMap, VecDeque};
@@ -185,11 +186,11 @@ impl TuiTestState {
 
     /// Get tab content
     #[must_use]
-    pub fn tab_content(&self) -> crate::tui_tabs::TabContent {
+    pub fn tab_content(&self) -> p2p_app::tui_tabs::TabContent {
         match self.active_tab {
-            0 => crate::tui_tabs::TabContent::Chat,
-            1 => crate::tui_tabs::TabContent::Contacts,
-            _ => crate::tui_tabs::TabContent::Log,
+            0 => p2p_app::tui_tabs::TabContent::Chat,
+            1 => p2p_app::tui_tabs::TabContent::Contacts,
+            _ => p2p_app::tui_tabs::TabContent::Log,
         }
     }
 
