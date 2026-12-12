@@ -1218,6 +1218,78 @@ async fn test_slash_key_on_contacts_starts_a_search_and_filters() {
 }
 
 #[tokio::test]
+async fn test_contacts_search_filters_by_peer_id_fragment() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(3)));
+    {
+        let mut s = state.lock().await;
+        s.active_tab = 1; // Contacts tab
+        s.contacts_all = vec![
+            p2p_app::contacts::ContactRow {
+                contact_id: "user-a".to_string(),
+                is_user: true,
+                display_name: "Alice".to_string(),
+                device_count: 1,
+                device_rows: vec![p2p_app::contacts::ContactDevice {
+                    peer_id: "peer-abc-123".to_string(),
+                    display_name: "Alice Phone".to_string(),
+                    first_seen: "2024-01-01 00:00:00".to_string(),
+                    last_seen: "2024-01-01 00:00:00".to_string(),
+                    received_nickname: None,
+                    local_nickname: None,
+                }],
+                first_seen: "2024-01-01 00:00:00".to_string(),
+                last_seen: "2024-01-01 00:00:00".to_string(),
+                dm_count: 0,
+                broadcast_sent_to_peer: 0,
+            },
+            p2p_app::contacts::ContactRow {
+                contact_id: "user-b".to_string(),
+                is_user: true,
+                display_name: "Bob".to_string(),
+                device_count: 1,
+                device_rows: vec![p2p_app::contacts::ContactDevice {
+                    peer_id: "peer-xyz-999".to_string(),
+                    display_name: "Bob Laptop".to_string(),
+                    first_seen: "2024-01-01 00:00:00".to_string(),
+                    last_seen: "2024-01-01 00:00:00".to_string(),
+                    received_nickname: None,
+                    local_nickname: None,
+                }],
+                first_seen: "2024-01-01 00:00:00".to_string(),
+                last_seen: "2024-01-01 00:00:00".to_string(),
+                dm_count: 0,
+                broadcast_sent_to_peer: 0,
+            },
+        ];
+        s.contacts = s.contacts_all.clone();
+    }
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, mut render_rx) = mpsc::channel(1);
+
+    press_contacts_key(
+        KeyEvent::new(KeyCode::Char('/'), KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+        &mut render_rx,
+    )
+    .await;
+    for c in "ABC-123".chars() {
+        press_contacts_key(
+            KeyEvent::new(KeyCode::Char(c), KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+            &mut render_rx,
+        )
+        .await;
+    }
+    let s = state.lock().await;
+    assert_eq!(s.contacts.len(), 1);
+    assert_eq!(s.contacts[0].contact_id, "user-a");
+}
+
+#[tokio::test]
 async fn test_enter_key_keeps_the_contacts_search_filter() {
     let state = Arc::new(Mutex::new(app_state_with_peers(3)));
     {
