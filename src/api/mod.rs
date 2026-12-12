@@ -35,6 +35,12 @@ pub fn get_network_details() -> crate::net_diag::NetworkDetails {
     crate::mobile_api::get_network_details()
 }
 
+/// Number of cached public-DHT routing hints stored locally.
+#[must_use]
+pub fn get_dht_routing_cache_count() -> u32 {
+    crate::mobile_api::get_dht_routing_cache_count()
+}
+
 /// Live ping-based connection quality for one peer (round-trip time, ping
 /// successes/failures, loss fraction, canonical display labels).
 ///

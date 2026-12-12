@@ -312,9 +312,10 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
         "not connected"
     };
     lines.push(SettingsLine::plain(format!(
-        "  DHT: {dht_state} ({}, {} routing peers; bootstrap {} ok / {} failed)",
+        "  DHT: {dht_state} ({}, {} routing peers, {} cached hints; bootstrap {} ok / {} failed)",
         net.dht_mode,
         net.dht_routing_peers,
+        net.dht_routing_cache_hints,
         net.dht_bootstrap_successes,
         net.dht_bootstrap_failures
     )));

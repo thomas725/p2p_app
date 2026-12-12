@@ -586,6 +586,17 @@ pub fn get_mobile_peer_status() -> Result<MobilePeerStatus, String> {
     })
 }
 
+/// Number of cached public-DHT routing hints stored locally.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn get_dht_routing_cache_count() -> u32 {
+    crate::db::sqlite_connect()
+        .ok()
+        .and_then(|mut conn| crate::dht_routing_cache::count(&mut conn).ok())
+        .and_then(|n| u32::try_from(n).ok())
+        .unwrap_or(0)
+}
+
 /// Live network diagnostics (interfaces, reachability, relay + DHT state).
 ///
 /// Delegates to the single authoritative snapshot in [`crate::net_diag`], which

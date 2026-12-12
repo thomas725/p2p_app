@@ -55,6 +55,9 @@ class FrbNodeApi implements NodeApi {
   Future<NetworkDetails> getNetworkDetails() => bridge.getNetworkDetails();
 
   @override
+  Future<int> getDhtRoutingCacheCount() => bridge.getDhtRoutingCacheCount();
+
+  @override
   Future<LastConnection?> getLastConnection() => bridge.getLastConnection();
 
   @override

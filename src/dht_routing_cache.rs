@@ -121,6 +121,7 @@ pub fn upsert_peer(
     }
 
     prune(conn, DEFAULT_MAX_ROWS, DEFAULT_MAX_AGE_DAYS)?;
+    crate::net_diag::refresh_dht_routing_cache_hints();
     Ok(())
 }
 
@@ -212,11 +213,22 @@ pub fn prune(
     Ok(removed)
 }
 
+/// Count cached routing hints.
+///
+/// # Errors
+///
+/// Returns an error if the database read fails.
+pub fn count(conn: &mut SqliteConnection) -> color_eyre::Result<i64> {
+    Ok(t::dht_routing_cache.count().get_result(conn)?)
+}
+
 /// Delete all cached routing hints.
 ///
 /// # Errors
 ///
 /// Returns an error if the database write fails.
 pub fn clear(conn: &mut SqliteConnection) -> color_eyre::Result<usize> {
-    Ok(diesel::delete(t::dht_routing_cache).execute(conn)?)
+    let removed = diesel::delete(t::dht_routing_cache).execute(conn)?;
+    crate::net_diag::refresh_dht_routing_cache_hints();
+    Ok(removed)
 }

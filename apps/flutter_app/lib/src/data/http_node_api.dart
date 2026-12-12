@@ -402,6 +402,7 @@ class HttpNodeApi implements NodeApi {
       dhtRoutingPeers: m['dhtRoutingPeers'] as int,
       dhtBootstrapSuccesses: m['dhtBootstrapSuccesses'] as int,
       dhtBootstrapFailures: m['dhtBootstrapFailures'] as int,
+      dhtRoutingCacheHints: (m['dhtRoutingCacheHints'] as num?)?.toInt() ?? 0,
       dhtAnnounced: m['dhtAnnounced'] as bool,
       dhtAnnounceStatus: m['dhtAnnounceStatus'] as String,
       dhtAnnounceAt: (m['dhtAnnounceAt'] as num?)?.toDouble(),
@@ -647,6 +648,10 @@ class HttpNodeApi implements NodeApi {
   @override
   Future<MobilePeerStatus> getMobilePeerStatus() async =>
       peerStatusFromJson(await _call('getMobilePeerStatus'));
+
+  @override
+  Future<int> getDhtRoutingCacheCount() async =>
+      (await _call('getDhtRoutingCacheCount') as num).toInt();
 
   @override
   Future<NetworkDetails> getNetworkDetails() async =>

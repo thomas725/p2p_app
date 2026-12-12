@@ -1637,6 +1637,9 @@ fn dial_cached_dht_hints(swarm: &mut Swarm<AppBehaviour>) {
             return;
         }
     };
+    if let Ok(total) = crate::dht_routing_cache::count(&mut conn) {
+        crate::net_diag::record_dht_routing_cache_hints(u32::try_from(total).unwrap_or(u32::MAX));
+    }
     let local_peer = *swarm.local_peer_id();
     let mut dialed = 0_usize;
     for hint in hints {

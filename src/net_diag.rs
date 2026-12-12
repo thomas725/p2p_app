@@ -77,6 +77,8 @@ pub struct NetworkDetails {
     pub dht_bootstrap_successes: u32,
     /// Failed bootstrap queries this session.
     pub dht_bootstrap_failures: u32,
+    /// Cached public-DHT routing hints stored locally for startup warmup.
+    pub dht_routing_cache_hints: u32,
     /// Whether our peer record was published to the DHT.
     pub dht_announced: bool,
     /// Last DHT announcement status line.
@@ -237,6 +239,7 @@ pub fn snapshot() -> NetworkDetails {
         dht_routing_peers: live.dht_routing_peers,
         dht_bootstrap_successes: live.dht_bootstrap_successes,
         dht_bootstrap_failures: live.dht_bootstrap_failures,
+        dht_routing_cache_hints: live.dht_routing_cache_hints,
         dht_announced: live.dht_announced,
         dht_announce_status: live.dht_announce_status.clone(),
         dht_announce_at: live.dht_announce_at,
@@ -269,6 +272,7 @@ struct LiveState {
     dht_routing_peers: u32,
     dht_bootstrap_successes: u32,
     dht_bootstrap_failures: u32,
+    dht_routing_cache_hints: u32,
     dht_announced: bool,
     dht_announce_status: String,
     dht_announce_at: Option<f64>,
@@ -296,6 +300,7 @@ impl Default for LiveState {
             dht_routing_peers: 0,
             dht_bootstrap_successes: 0,
             dht_bootstrap_failures: 0,
+            dht_routing_cache_hints: 0,
             dht_announced: false,
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
@@ -457,6 +462,21 @@ pub fn record_dht_routing_peers(peers: u32) {
         live.dht_routing_peers = peers;
         live.dht_connected = live.dht_mode == "Server" || peers > 0;
     });
+}
+
+/// Record the number of cached public-DHT routing hints.
+pub fn record_dht_routing_cache_hints(count: u32) {
+    with_live(|live| live.dht_routing_cache_hints = count);
+}
+
+/// Refresh cached public-DHT routing hint count from the database.
+pub fn refresh_dht_routing_cache_hints() {
+    let count = crate::db::sqlite_connect()
+        .ok()
+        .and_then(|mut conn| crate::dht_routing_cache::count(&mut conn).ok())
+        .and_then(|n| u32::try_from(n).ok())
+        .unwrap_or(0);
+    record_dht_routing_cache_hints(count);
 }
 
 /// Record one bootstrap query outcome.

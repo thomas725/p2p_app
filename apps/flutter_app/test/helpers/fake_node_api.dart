@@ -381,6 +381,15 @@ class FakeNodeApi implements NodeApi {
   NetworkDetails? networkDetails;
 
   @override
+  Future<int> getDhtRoutingCacheCount() async {
+    _record('getDhtRoutingCacheCount');
+    return dhtRoutingCacheCount;
+  }
+
+  /// Returned by [getDhtRoutingCacheCount].
+  int dhtRoutingCacheCount = 0;
+
+  @override
   Future<LastConnection?> getLastConnection() async {
     _record('getLastConnection');
     return lastConnection;

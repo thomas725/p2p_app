@@ -42,6 +42,10 @@ Future<MobilePeerStatus> getMobilePeerStatus() =>
 Future<NetworkDetails> getNetworkDetails() =>
     RustLib.instance.api.crateApiGetNetworkDetails();
 
+/// Number of cached public-DHT routing hints stored locally.
+Future<int> getDhtRoutingCacheCount() =>
+    RustLib.instance.api.crateApiGetDhtRoutingCacheCount();
+
 /// Live ping-based connection quality for one peer (round-trip time, ping
 /// successes/failures, loss fraction, canonical display labels).
 ///

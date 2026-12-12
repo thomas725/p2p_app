@@ -78,6 +78,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "getKnownPeers"
         | "getPeersWithStats"
         | "getNetworkDetails"
+        | "getDhtRoutingCacheCount"
         | "getPeerQuality"
         | "getLastConnection"
         | "dialPeer"
@@ -218,6 +219,7 @@ fn node_state(method: &str, params: Value) -> Result<Value, String> {
         "getKnownPeers" => json(api::get_known_peers()),
         "getPeersWithStats" => json(mobile_api::get_peers_with_stats()),
         "getNetworkDetails" => ok(api::get_network_details()),
+        "getDhtRoutingCacheCount" => ok(api::get_dht_routing_cache_count()),
         "getLastConnection" => ok(api::get_last_connection()),
         "getPeerQuality" => {
             let p: PeerIdParams = parse(params)?;

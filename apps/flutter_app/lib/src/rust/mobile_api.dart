@@ -144,10 +144,11 @@ List<String> sortPeerIds({required List<String> peerIds}) =>
 List<MobileDeviceInfo> sortDevices({required List<MobileDeviceInfo> devices}) =>
     RustLib.instance.api.crateMobileApiSortDevices(devices: devices);
 
-/// Filter a Contacts-tab roster by a (case-insensitive) substring query,
-/// mirroring `state::contact_matches`: a contact matches when the query is a
-/// substring of its id, its display name, or any bound device's peer id or
-/// display name. An empty/whitespace query returns every row unchanged.
+/// Filter a Contacts-tab roster by a (case-insensitive) substring query.
+///
+/// Uses the canonical `contacts::contact_matches_fields` rule so TUI and
+/// mobile/web filtering cannot drift. An empty/whitespace query returns every
+/// row unchanged.
 List<ContactFilterInput> filterContacts({
   required List<ContactFilterInput> contacts,
   required String query,
@@ -155,6 +156,10 @@ List<ContactFilterInput> filterContacts({
   contacts: contacts,
   query: query,
 );
+
+/// Number of cached public-DHT routing hints stored locally.
+int getDhtRoutingCacheCount() =>
+    RustLib.instance.api.crateMobileApiGetDhtRoutingCacheCount();
 
 /// Parse a location-sharing interval string the way the TUI does: trim and
 /// parse as `i64`; an unparseable value becomes `-1` so Rust's validator

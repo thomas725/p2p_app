@@ -199,3 +199,13 @@ fn upsert_dedups_and_sorts_addresses() {
     assert_eq!(hints.len(), 1);
     assert_eq!(hints[0].addresses, vec![a1.to_string(), a2.to_string()]);
 }
+
+#[test]
+fn count_tracks_rows() {
+    let mut conn = test_conn();
+    assert_eq!(p2p_app::dht_routing_cache::count(&mut conn).unwrap(), 0);
+    let peer = PeerId::random();
+    let addr: Multiaddr = "/ip4/10.0.0.8/tcp/4001".parse().unwrap();
+    upsert_peer(&mut conn, &peer, std::slice::from_ref(&addr), "public_dht", false).unwrap();
+    assert_eq!(p2p_app::dht_routing_cache::count(&mut conn).unwrap(), 1);
+}

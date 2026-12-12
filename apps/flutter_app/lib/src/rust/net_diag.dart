@@ -62,6 +62,9 @@ class NetworkDetails {
   /// Failed bootstrap queries this session.
   final int dhtBootstrapFailures;
 
+  /// Cached public-DHT routing hints stored locally for startup warmup.
+  final int dhtRoutingCacheHints;
+
   /// Whether our peer record was published to the DHT.
   final bool dhtAnnounced;
 
@@ -90,6 +93,7 @@ class NetworkDetails {
     required this.dhtRoutingPeers,
     required this.dhtBootstrapSuccesses,
     required this.dhtBootstrapFailures,
+    required this.dhtRoutingCacheHints,
     required this.dhtAnnounced,
     required this.dhtAnnounceStatus,
     this.dhtAnnounceAt,
@@ -115,6 +119,7 @@ class NetworkDetails {
       dhtRoutingPeers.hashCode ^
       dhtBootstrapSuccesses.hashCode ^
       dhtBootstrapFailures.hashCode ^
+      dhtRoutingCacheHints.hashCode ^
       dhtAnnounced.hashCode ^
       dhtAnnounceStatus.hashCode ^
       dhtAnnounceAt.hashCode;
@@ -142,6 +147,7 @@ class NetworkDetails {
           dhtRoutingPeers == other.dhtRoutingPeers &&
           dhtBootstrapSuccesses == other.dhtBootstrapSuccesses &&
           dhtBootstrapFailures == other.dhtBootstrapFailures &&
+          dhtRoutingCacheHints == other.dhtRoutingCacheHints &&
           dhtAnnounced == other.dhtAnnounced &&
           dhtAnnounceStatus == other.dhtAnnounceStatus &&
           dhtAnnounceAt == other.dhtAnnounceAt;

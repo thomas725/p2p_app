@@ -1395,7 +1395,8 @@ class _SettingsState extends State<Settings> {
               Icons.hub,
               'DHT',
               '$dhtState (${net.dhtMode}, '
-                  '${net.dhtRoutingPeers} routing peers; bootstrap '
+                  '${net.dhtRoutingPeers} routing peers, '
+                  '${net.dhtRoutingCacheHints} cached hints; bootstrap '
                   '${net.dhtBootstrapSuccesses} ok / '
                   '${net.dhtBootstrapFailures} failed)',
               key: const Key('network-dht'),
@@ -1458,11 +1459,15 @@ class _SettingsState extends State<Settings> {
           Expanded(
             child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
           ),
-          Text(
-            value,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+            ),
           ),
         ],
       ),

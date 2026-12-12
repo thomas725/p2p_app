@@ -79,6 +79,7 @@ abstract class NodeApi {
   /// DCUtR reachability, relay reservations, and DHT connectivity/announcement
   /// state. One polled snapshot shared by the Settings views.
   Future<NetworkDetails> getNetworkDetails();
+  Future<int> getDhtRoutingCacheCount();
 
   /// The last connection to show when no peer is currently connected. Rust
   /// resolves both the peer label and the local timestamp: this session's last
