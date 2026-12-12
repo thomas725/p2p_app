@@ -227,6 +227,40 @@ fn test_build_swarm_small_network() {
     });
 }
 
+#[serial]
+#[test]
+fn test_build_swarm_supports_dnsaddr_bootstrap_multiaddrs() {
+    with_test_db(|| {
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let _guard = rt.enter();
+        let mut swarm = p2p_app::behavior::build_swarm(p2p_app::network::NetworkSize::Small)
+            .expect("swarm should build");
+
+        // Regression: the default public bootstrap peers use /dnsaddr/ multiaddrs.
+        // Without libp2p DNS support the transport rejects them as "Multiaddr is
+        // not supported" before any network attempt, which broke public bootstrap.
+        let addr: libp2p::Multiaddr =
+            "/dnsaddr/bootstrap.libp2p.io/p2p/QmNnooDu7bfu53Fn2A9xSfDMGcR6fYSdrNj4HgjCZNnTE5"
+                .parse()
+                .expect("dnsaddr multiaddr should parse");
+
+        match swarm.dial(addr.clone()) {
+            Ok(()) => {}
+            Err(e) => {
+                let msg = e.to_string();
+                assert!(
+                    !msg.contains("Multiaddr is not supported"),
+                    "dnsaddr bootstrap multiaddr should be supported by the swarm transport, got: {msg}"
+                );
+                assert!(
+                    !msg.contains("no protocol"),
+                    "dnsaddr bootstrap multiaddr should be supported by the swarm transport, got: {msg}"
+                );
+            }
+        }
+    });
+}
+
 #[test]
 fn test_direct_message_serialization_roundtrip() {
     use p2p_app::behavior::DirectMessage;
