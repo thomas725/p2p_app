@@ -464,8 +464,8 @@ pub(super) async fn handle_receipt(state: &SharedState, peer_id: String, ack_for
 /// Freshly-connected peer: update connection bookkeeping and feed the
 /// peer-session history used for `get_network_size()`.
 ///
-/// Confirmed p2p_app peers are saved/greeted by the swarm identify handler;
-/// raw PeerConnected also fires for random public-DHT nodes.
+/// Confirmed `p2p_app` peers are saved/greeted by the swarm identify handler;
+/// raw `PeerConnected` also fires for random public-DHT nodes.
 async fn handle_peer_connected(
     state: &SharedState,
     _swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,

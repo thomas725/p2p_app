@@ -64,11 +64,7 @@ fn valid_peer_id(peer_id: &str) -> Option<PeerId> {
 }
 
 fn valid_addrs(addrs: &[Multiaddr]) -> Vec<Multiaddr> {
-    addrs
-        .iter()
-        .filter(|a| a.to_string().contains("/p2p/") || !a.is_empty())
-        .cloned()
-        .collect()
+    addrs.to_vec()
 }
 
 /// Insert or update a public-DHT routing hint for `peer_id`.

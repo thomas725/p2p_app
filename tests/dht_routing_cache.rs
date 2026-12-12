@@ -1,4 +1,4 @@
-use diesel::Connection;
+use diesel::prelude::*;
 use diesel_migrations::MigrationHarness;
 use libp2p::{Multiaddr, PeerId};
 use p2p_app::dht_routing_cache::{
@@ -48,4 +48,40 @@ fn clear_removes_rows() {
     let addr: Multiaddr = "/ip4/1.2.3.4/tcp/1".parse().unwrap();
     upsert_peer(&mut conn, &peer, &[addr], "public_dht", false).unwrap();
     assert_eq!(clear(&mut conn).unwrap(), 1);
+}
+
+#[test]
+fn load_startup_hints_skips_unparseable_and_missing_peer() {
+    let mut conn = test_conn();
+    let peer = PeerId::random();
+    // Manually insert a bad row.
+    diesel::insert_into(p2p_app::generated::schema::dht_routing_cache::table)
+        .values((
+            p2p_app::generated::schema::dht_routing_cache::peer_id.eq("not-a-peer"),
+            p2p_app::generated::schema::dht_routing_cache::addresses_json
+                .eq("[\"/ip4/127.0.0.1/tcp/1\"]"),
+            p2p_app::generated::schema::dht_routing_cache::last_seen
+                .eq(chrono::Utc::now().naive_utc()),
+            p2p_app::generated::schema::dht_routing_cache::last_success
+                .eq(None::<chrono::NaiveDateTime>),
+            p2p_app::generated::schema::dht_routing_cache::source.eq("public_dht"),
+        ))
+        .execute(&mut conn)
+        .unwrap();
+    diesel::insert_into(p2p_app::generated::schema::dht_routing_cache::table)
+        .values((
+            p2p_app::generated::schema::dht_routing_cache::peer_id.eq(peer.to_string()),
+            p2p_app::generated::schema::dht_routing_cache::addresses_json
+                .eq("[\"not-a-multiaddr\"]"),
+            p2p_app::generated::schema::dht_routing_cache::last_seen
+                .eq(chrono::Utc::now().naive_utc()),
+            p2p_app::generated::schema::dht_routing_cache::last_success
+                .eq(None::<chrono::NaiveDateTime>),
+            p2p_app::generated::schema::dht_routing_cache::source.eq("public_dht"),
+        ))
+        .execute(&mut conn)
+        .unwrap();
+
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(hints.len(), 0);
 }
