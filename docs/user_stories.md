@@ -14,8 +14,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   session send/receive/receipt and select-copy/delete/cancel-delete
   simulations; TUI transcript/render tests)
 - **Copy transcript:** As a user, copied chat selections include sender, quoted
-  reply (when present), message body, edited marker, and timestamp.
-  (Flutter copy-selection tests; TUI transcript/copy tests)
+  reply (when present), message body, edited marker, and timestamp. If copying
+  messages or logs fails, I see an error.
+  (Flutter copy-selection/failure tests; TUI transcript/copy tests)
 - **Direct messages (DM):** As a user, I can open a DM with a contact/device,
   send/receive direct messages, see history, reply/quote, edit/delete my own
   local copies, react, and see delivery/typing state. (`messages_test.dart`,
