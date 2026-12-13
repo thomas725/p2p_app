@@ -76,6 +76,10 @@ name (same Rust rule as other peer labels) and offers Allow/Accept or
 Decline/Cancel. While a prompt is active, additional intros are dropped
 (single-slot) to avoid stacked/conflicting decisions.
 
+When a device is bound into a user (`device_binding_received`), both frontends
+show the Rust-owned confirmation notice from
+`fmt::device_binding_received_notice` (TUI popup, Flutter/web SnackBar).
+
 ### Layer 2 — device binding (the device)
 
 Each install keeps its existing per-install libp2p keypair and `peer_id`. What's added is a

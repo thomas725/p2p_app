@@ -82,8 +82,8 @@ the smallest footprint (reads stdin, prints to stderr).
 * As a user I want DMs and call prompts to show the peer's resolved display
   name (nickname/petname or short identifier) instead of a raw peer ID.
 * As a user I want device-binding requests to show the requesting device's
-  resolved name and require my explicit Allow/Decline decision (one prompt at a
-  time).
+  resolved name, require my explicit Allow/Decline decision (one prompt at a
+  time), and see a confirmation when a device is bound into my account.
 
 This is a sample, not the catalogue: the open stories and their acceptance
 criteria live in [`docs/backlog.md`](docs/backlog.md), and the full original set
