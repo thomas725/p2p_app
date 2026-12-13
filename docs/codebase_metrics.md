@@ -6,7 +6,7 @@
 |:----------------------|:----------|
 | Total Rust Files      |       117 |
 | Total Rust Lines      |    52,889 |
-| Total Rust Chars      | 2,018,115 |
+| Total Rust Chars      | 2,018,125 |
 | Avg Lines/Rust File   |       452 |
 | Avg Chars/Rust File   |    17,248 |
 | Total Dart Files      |        70 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 192 files, 87,632 lines, 3,133,190 characters
+**Grand Total:** 192 files, 87,632 lines, 3,133,200 characters
 
 ## Rust Source Files
 
@@ -122,7 +122,7 @@
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
 | src/generated           | models_queryable.rs    |     1 | 15156 |   413 |        - |       - | Queryable data models                              |
 | src/generated           | schema.rs              |     2 | 10027 |   341 |        - |       - | Database schema (Diesel)                           |
-| src/mobile_node         | chat.rs                |     5 |  5353 |   160 |        - |       - | Source file                                        |
+| src/mobile_node         | chat.rs                |     5 |  5363 |   160 |        - |       - | Source file                                        |
 | src/mobile_node         | event_json.rs          |     4 | 13260 |   366 |        - |       - | Source file                                        |
 | src/mobile_node         | groups.rs              |     4 |  7752 |   195 |        - |       - | Group management & persistence                     |
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
@@ -144,7 +144,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 117 files, 52,889 lines, 2,018,115 characters
+**Total:** 117 files, 52,889 lines, 2,018,125 characters
 
 ## Rust Test Files
 
