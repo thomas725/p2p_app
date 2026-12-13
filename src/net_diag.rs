@@ -128,11 +128,7 @@ impl Default for NetworkDetails {
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
         };
-        value.dht_status = value.dht_status_summary();
-        value.autonat_status = value.autonat_status_summary();
-        value.hole_punch_status = value.hole_punch_status_summary();
-        value.relay_summary = value.relay_status_summary();
-        value.dht_announcement_summary = value.dht_announcement_summary_text();
+        value.refresh_summaries();
         value
     }
 }
@@ -200,6 +196,15 @@ impl NetworkDetails {
         } else {
             self.dht_announce_status.clone()
         }
+    }
+
+    /// Refresh derived frontend-visible summary strings from raw fields.
+    pub fn refresh_summaries(&mut self) {
+        self.dht_status = self.dht_status_summary();
+        self.autonat_status = self.autonat_status_summary();
+        self.hole_punch_status = self.hole_punch_status_summary();
+        self.relay_summary = self.relay_status_summary();
+        self.dht_announcement_summary = self.dht_announcement_summary_text();
     }
 
     /// Addresses a remote peer could use to reach us, best first.
@@ -366,11 +371,7 @@ pub fn snapshot() -> NetworkDetails {
         }
     };
     details.interfaces = cached_interfaces();
-    details.dht_status = details.dht_status_summary();
-    details.autonat_status = details.autonat_status_summary();
-    details.hole_punch_status = details.hole_punch_status_summary();
-    details.relay_summary = details.relay_status_summary();
-    details.dht_announcement_summary = details.dht_announcement_summary_text();
+    details.refresh_summaries();
     details
 }
 
