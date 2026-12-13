@@ -6,9 +6,9 @@
 |:----------------------|:----------|
 | Total Rust Files      |       117 |
 | Total Rust Lines      |    52,889 |
-| Total Rust Chars      | 2,018,125 |
+| Total Rust Chars      | 2,018,134 |
 | Avg Lines/Rust File   |       452 |
-| Avg Chars/Rust File   |    17,248 |
+| Avg Chars/Rust File   |    17,249 |
 | Total Dart Files      |        70 |
 | Total Dart Lines      |    33,677 |
 | Total Dart Chars      | 1,075,319 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 192 files, 87,632 lines, 3,133,200 characters
+**Grand Total:** 192 files, 87,632 lines, 3,133,209 characters
 
 ## Rust Source Files
 
@@ -116,7 +116,7 @@
 | src/bin/tui             | state.rs               |     4 | 35084 |   773 |        - |       - | Shared application state                           |
 | src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5260 |   132 |        - |       - | UI layout component rendering                      |
-| src/bin/tui/render_loop | mod.rs                 |     6 | 18709 |   468 |        - |       - | Render loop orchestration (60 FPS)                 |
+| src/bin/tui/render_loop | mod.rs                 |     6 | 18718 |   468 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs                 |     0 |   488 |    11 |        - |       - | Module declarations                                |
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
@@ -144,7 +144,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 117 files, 52,889 lines, 2,018,125 characters
+**Total:** 117 files, 52,889 lines, 2,018,134 characters
 
 ## Rust Test Files
 
