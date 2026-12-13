@@ -94,6 +94,7 @@ fn last_connection_keeps_id_and_formats_epoch() {
     assert!(conn.timestamp.contains("2023-11-1"));
     assert!(conn.timestamp.contains(':'));
     assert_ne!(conn.label, "");
+    assert_eq!(conn.display, format!("{} · {}", conn.timestamp, conn.label));
 }
 
 #[test]

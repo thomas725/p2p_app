@@ -48,12 +48,6 @@ impl LastConnection {
     pub fn from_epoch(peer_id: &str, at: f64) -> Self {
         Self::new(peer_id, crate::fmt::format_epoch_seconds(at))
     }
-
-    /// Display value, or a fallback when there is no last connection.
-    #[must_use]
-    pub fn display_or(last: Option<&Self>, fallback: &str) -> String {
-        last.map_or_else(|| fallback.to_string(), |v| v.display.clone())
-    }
 }
 
 /// Currently connected peers in deterministic peer-ID order.
