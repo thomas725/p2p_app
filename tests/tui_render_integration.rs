@@ -1250,6 +1250,26 @@ mod render_tests {
 
     #[test]
     #[cfg(test)]
+    fn test_settings_visual_lines_use_short_id_for_unknown_connected_peer() {
+        with_settings_db(|| {
+            let peer_id = "12D3KooWUnknownPeerForSettingsRender";
+            let mut state = TuiRenderState::new();
+            state.connected_peer_ids = HashSet::from([peer_id.to_string()]);
+
+            let lines = settings_visual_lines(&state, 120);
+            let peer_line = lines
+                .iter()
+                .find(|line| line.peer_id.as_deref() == Some(peer_id))
+                .expect("connected peer row");
+
+            let expected = p2p_app::fmt::short_peer_id(peer_id);
+            assert!(peer_line.text.contains(&expected), "{}", peer_line.text);
+            assert!(!peer_line.text.contains(peer_id));
+        });
+    }
+
+    #[test]
+    #[cfg(test)]
     fn test_settings_visual_lines_wrapped_peer_rows_keep_their_target() {
         with_settings_db(|| {
             let peer_id = "peer-wrap-target";
