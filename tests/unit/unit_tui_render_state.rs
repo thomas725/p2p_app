@@ -25,7 +25,7 @@ fn test_tui_render_state_with_sample_data() {
     let state = TuiRenderState::with_sample_data();
     assert_eq!(state.messages.len(), 3);
     assert_eq!(state.peers.len(), 2);
-    assert_eq!(state.peer_count, 2);
+    assert_eq!(state.connected_peer_ids.len(), 2);
 }
 
 #[test]
