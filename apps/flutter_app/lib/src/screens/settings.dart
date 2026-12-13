@@ -1509,11 +1509,16 @@ class _SettingsState extends State<Settings> {
 
   List<Widget> _connectedPeerRows() {
     final ids = _rustSortPeerIds(_live.connectedPeerIds);
+    final seen = <String>{};
+    final uniqueIds = [
+      for (final id in ids)
+        if (seen.add(id)) id,
+    ];
     _resolvedPeerDisplays.removeWhere(
       (id, _) => !_live.connectedPeerIds.contains(id),
     );
     return [
-      for (final id in ids)
+      for (final id in uniqueIds)
         InkWell(
           onTap: () => widget.onOpenPeerInfo(id),
           child: Padding(
