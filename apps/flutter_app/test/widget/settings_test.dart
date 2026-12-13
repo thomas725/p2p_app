@@ -28,6 +28,7 @@ Widget _app({
   LiveStatus liveStatus = _live,
   ValueNotifier<LiveStatus>? liveStatusNotifier,
   List<MobilePeerRecord> peers = const [],
+  String networkName = 'test',
 }) {
   return MaterialApp(
     home: Scaffold(
@@ -39,7 +40,7 @@ Widget _app({
         onShareApk: () {},
         isAndroid: false,
         peers: peers,
-        networkName: 'test',
+        networkName: networkName,
         onOpenPeerInfo: (id) => peerInfoOpened.add(id),
         userId: userId,
         devices: devices,
@@ -830,5 +831,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(fake.calls.any((c) => c.method == 'setDbEncryptionMode'), isTrue);
+  });
+
+  testWidgets('shows network name from Rust-owned topic value', (tester) async {
+    await tester.pumpWidget(
+      _app(userId: null, devices: const [], networkName: 'test-net'),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.dragUntilVisible(
+      find.text('Network name'),
+      find.byType(Scrollable).first,
+      const Offset(0, -200),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Network name'), findsOneWidget);
+    expect(find.text('test-net'), findsOneWidget);
   });
 }
