@@ -1047,6 +1047,27 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_settings_content_no_connections_shows_never_without_last_peer() {
+        let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
+        let state = TuiRenderState::new();
+
+        terminal
+            .draw(|f| render_settings_content(f, f.area(), &state))
+            .unwrap();
+        let buf = terminal.backend().buffer();
+        let text: String = buf
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Connected peers: 0"), "got: {text:?}");
+        assert!(
+            text.contains("Last connection lost: Never"),
+            "got: {text:?}"
+        );
+    }
+
+    #[test]
     #[cfg(test)]
     fn test_settings_visual_lines_orders_peer_rows_by_peer_id() {
         with_settings_db(|| {
