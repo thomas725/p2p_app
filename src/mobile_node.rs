@@ -238,7 +238,10 @@ fn start_node_impl(db_path: Option<String>) -> Result<String, String> {
         }
 
         let topic = gossipsub::IdentTopic::new(CHAT_TOPIC);
-        let mut listen_addrs = vec!["/ip4/0.0.0.0/tcp/0".to_string(), "/ip6/::/tcp/0".to_string()];
+        let mut listen_addrs = vec![
+            "/ip4/0.0.0.0/tcp/0".to_string(),
+            "/ip6/::/tcp/0".to_string(),
+        ];
         #[cfg(feature = "quic")]
         {
             listen_addrs.push("/ip4/0.0.0.0/udp/0/quic-v1".to_string());
