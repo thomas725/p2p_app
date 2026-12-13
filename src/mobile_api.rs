@@ -649,7 +649,7 @@ pub fn get_last_connection() -> Option<crate::connected::LastConnection> {
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn chat_topic() -> String {
-    crate::CHAT_TOPIC.to_string()
+    crate::api::chat_topic()
 }
 
 /// Parse a location-sharing interval string the way the TUI does: trim and
