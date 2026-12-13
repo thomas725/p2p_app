@@ -238,13 +238,22 @@ fn start_node_impl(db_path: Option<String>) -> Result<String, String> {
         }
 
         let topic = gossipsub::IdentTopic::new(CHAT_TOPIC);
-        swarm
-            .listen_on(
-                "/ip4/0.0.0.0/tcp/0"
-                    .parse()
-                    .map_err(|e| format!("Failed to listen: {e}"))?,
-            )
-            .map_err(|e| format!("Failed to listen: {e}"))?;
+        let mut listen_addrs = vec!["/ip4/0.0.0.0/tcp/0".to_string(), "/ip6/::/tcp/0".to_string()];
+        #[cfg(feature = "quic")]
+        {
+            listen_addrs.push("/ip4/0.0.0.0/udp/0/quic-v1".to_string());
+            listen_addrs.push("/ip6/::/udp/0/quic-v1".to_string());
+        }
+        for addr in listen_addrs {
+            match addr.parse::<libp2p::Multiaddr>() {
+                Ok(multiaddr) => {
+                    if let Err(e) = swarm.listen_on(multiaddr) {
+                        p2plog_debug(format!("Failed to listen on {addr}: {e}"));
+                    }
+                }
+                Err(e) => p2plog_debug(format!("Invalid listen addr {addr}: {e}")),
+            }
+        }
         swarm
             .behaviour_mut()
             .gossipsub
