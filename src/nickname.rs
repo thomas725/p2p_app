@@ -392,8 +392,10 @@ pub fn get_peer_display_name(peer_id: &str) -> color_eyre::Result<String> {
             let generated = ensure_generated_nickname(peer_id)?;
             format!("{generated} ({suffix})")
         } else {
-            // Random public-DHT node: do not create a contact row.
-            crate::fmt::short_peer_id(peer_id)
+            // Random public-DHT node: do not create a contact row and do not
+            // cache the short-id fallback, so a later known row can resolve.
+            drop(cache);
+            return Ok(crate::fmt::short_peer_id(peer_id));
         }
     };
     cache.insert(peer_id.to_string(), display.clone());
@@ -405,7 +407,7 @@ pub fn get_peer_display_name(peer_id: &str) -> color_eyre::Result<String> {
 /// when the database-backed resolution fails.
 #[must_use]
 pub fn get_peer_display_name_or_short(peer_id: &str) -> String {
-    get_peer_display_name(peer_id).unwrap_or_else(|_| crate::fmt::short_peer_id(peer_id))
+    get_peer_display_name_if_known_or_short(peer_id)
 }
 
 /// Resolve a peer's display name only when the peer is already known locally.

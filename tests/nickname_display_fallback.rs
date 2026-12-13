@@ -80,6 +80,22 @@ fn api_peer_display_name_or_short_falls_back_without_creating_row() {
 }
 
 #[test]
+fn display_name_refreshes_after_unknown_peer_becomes_known() {
+    test_utils::with_test_db(|| {
+        let peer_id = "12D3KooWUnknownThenKnownPeerForDisplay";
+        let before = p2p_app::api::peer_display_name_or_short(peer_id);
+        assert_eq!(before, p2p_app::fmt::short_peer_id(peer_id));
+
+        p2p_app::peers::save_peer(peer_id, &[]).expect("save peer");
+        p2p_app::nickname::set_peer_local_nickname(peer_id, "Bob").expect("set nickname");
+
+        let after = p2p_app::api::peer_display_name_or_short(peer_id);
+        let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
+        assert_eq!(after, format!("Bob ({suffix})"));
+    });
+}
+
+#[test]
 fn api_peer_display_name_or_short_prefers_local_nickname() {
     test_utils::with_test_db(|| {
         let peer_id = "12D3KooWKnownPeerForApiDisplayName";
