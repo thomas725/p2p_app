@@ -344,6 +344,34 @@ fn test_device_binding_prompt_renders_and_wins_over_popup() {
 }
 
 #[test]
+#[serial]
+fn test_device_binding_prompt_shows_resolved_peer_name() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::TempDir::new().unwrap();
+    let db_path = dir.path().join("binding-prompt.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+
+    let peer_id = "12D3KooWBindingPromptPeer";
+    p2p_app::peers::save_peer(peer_id, &[]).unwrap();
+    p2p_app::nickname::set_peer_local_nickname(peer_id, "Alice").unwrap();
+
+    let mut state = app_state();
+    state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
+        peer_id: peer_id.to_string(),
+        device_pubkey: vec![1, 2, 3],
+    });
+    let text = render_popup_text(&state).expect("prompt text");
+    assert!(text.contains("Allow Alice ("));
+    assert!(!text.contains(peer_id));
+
+    p2p_app::db::release_db_lock();
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
     let mut state = app_state();
     state.popup = Some("ad-hoc".to_string());
