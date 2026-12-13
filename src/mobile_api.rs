@@ -645,6 +645,13 @@ pub fn get_last_connection() -> Option<crate::connected::LastConnection> {
         })
 }
 
+/// The gossipsub network topic shared by all frontends.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn chat_topic() -> String {
+    crate::CHAT_TOPIC.to_string()
+}
+
 /// Parse a location-sharing interval string the way the TUI does: trim and
 /// parse as `i64`; an unparseable value becomes `-1` so Rust's validator
 /// rejects it with the same message a TUI user sees. Rust owns the grammar so

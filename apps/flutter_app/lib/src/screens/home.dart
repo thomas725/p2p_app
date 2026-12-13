@@ -1903,7 +1903,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onShareApk: _shareApk,
         isAndroid: isAndroid,
         peers: _peers,
-        networkName: kNetworkName,
+        networkName: chatTopicName(),
         onOpenPeerInfo: _openPeerInfoForPeerId,
         userId: _ownUserId,
         devices: _ownDevices,

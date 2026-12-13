@@ -81,8 +81,14 @@ NameOrigin _nameOriginFallback({
   );
 }
 
-/// Network/topic name the node joins. Mirrors CHAT_TOPIC in the Rust core.
-const String kNetworkName = 'test-net';
+/// Network/topic name the node joins, sourced from Rust CHAT_TOPIC.
+String chatTopicName() {
+  try {
+    return mobile.chatTopic();
+  } catch (_) {
+    return 'test-net';
+  }
+}
 
 /// SQLite database path passed to the Rust node (Android app-private dir on
 /// Android, a local file elsewhere).

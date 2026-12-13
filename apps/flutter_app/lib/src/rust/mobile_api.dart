@@ -161,6 +161,9 @@ List<ContactFilterInput> filterContacts({
 int getDhtRoutingCacheCount() =>
     RustLib.instance.api.crateMobileApiGetDhtRoutingCacheCount();
 
+/// The gossipsub network topic shared by all frontends.
+String chatTopic() => RustLib.instance.api.crateMobileApiChatTopic();
+
 /// Parse a location-sharing interval string the way the TUI does: trim and
 /// parse as `i64`; an unparseable value becomes `-1` so Rust's validator
 /// rejects it with the same message a TUI user sees. Rust owns the grammar so

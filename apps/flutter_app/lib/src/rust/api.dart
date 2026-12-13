@@ -42,6 +42,9 @@ Future<MobilePeerStatus> getMobilePeerStatus() =>
 Future<NetworkDetails> getNetworkDetails() =>
     RustLib.instance.api.crateApiGetNetworkDetails();
 
+/// The gossipsub network topic shared by all frontends.
+Future<String> chatTopic() => RustLib.instance.api.crateApiChatTopic();
+
 /// Number of cached public-DHT routing hints stored locally.
 Future<int> getDhtRoutingCacheCount() =>
     RustLib.instance.api.crateApiGetDhtRoutingCacheCount();

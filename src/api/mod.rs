@@ -35,6 +35,12 @@ pub fn get_network_details() -> crate::net_diag::NetworkDetails {
     crate::mobile_api::get_network_details()
 }
 
+/// The gossipsub network topic shared by all frontends.
+#[must_use]
+pub fn chat_topic() -> String {
+    crate::CHAT_TOPIC.to_string()
+}
+
 /// Number of cached public-DHT routing hints stored locally.
 #[must_use]
 pub fn get_dht_routing_cache_count() -> u32 {
