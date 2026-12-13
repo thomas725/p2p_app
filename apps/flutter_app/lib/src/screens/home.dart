@@ -243,9 +243,8 @@ class _HomeScreenState extends State<HomeScreen> {
   /// a clock or a display name.
   LastConnection? _lastConnection;
 
-  /// Device-binding intros already being prompted for (peer_id → device_pubkey),
-  /// so repeated `device_binding_intro` events never stack dialogs.
-  final Map<String, Uint8List> _pendingDeviceBindings = {};
+  /// Whether a device-binding intro prompt is already on screen (single-slot).
+  bool _deviceBindingPromptActive = false;
 
   /// call_id of the call currently presented by an open [CallScreen] (null when
   /// none). One session at a time: guards against stacking a second call screen
@@ -822,13 +821,16 @@ class _HomeScreenState extends State<HomeScreen> {
     String peerId,
     Uint8List devicePubkey,
   ) async {
-    if (_pendingDeviceBindings.isNotEmpty) {
+    if (_deviceBindingPromptActive) {
       debugPrint('Device-binding intro dropped: a prompt is already active');
       return;
     }
-    _pendingDeviceBindings[peerId] = devicePubkey;
+    _deviceBindingPromptActive = true;
     final displayName = await _displayNameForPeer(peerId);
-    if (!mounted) return;
+    if (!mounted) {
+      _deviceBindingPromptActive = false;
+      return;
+    }
     try {
       await promptDeviceBinding(
         context,
@@ -849,7 +851,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ).showSnackBar(SnackBar(content: Text('Device binding failed: $e')));
       }
     } finally {
-      _pendingDeviceBindings.remove(peerId);
+      _deviceBindingPromptActive = false;
     }
   }
 
@@ -990,9 +992,9 @@ class _HomeScreenState extends State<HomeScreen> {
         _refreshIdentity();
         final notice = event.content;
         if (mounted && notice != null && notice.isNotEmpty) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(notice)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(notice)));
         }
         break;
       case 'peer_connected':
