@@ -78,3 +78,40 @@ fn api_peer_display_name_or_short_falls_back_without_creating_row() {
         assert_eq!(count, 0, "unknown peer must not be persisted");
     });
 }
+
+#[test]
+fn api_peer_display_name_or_short_generates_petname_for_known_peer_row() {
+    test_utils::with_test_db(|| {
+        use diesel::prelude::*;
+        let peer_id = "12D3KooWKnownPeerMissingGeneratedNickname";
+        p2p_app::peers::save_peer(peer_id, &[]).expect("save peer");
+        let conn = &mut p2p_app::db::sqlite_connect().expect("db");
+        diesel::update(
+            p2p_app::generated::schema::peers::table
+                .filter(p2p_app::generated::schema::peers::peer_id.eq(peer_id)),
+        )
+        .set((
+            p2p_app::generated::schema::peers::generated_nickname.eq::<Option<String>>(None),
+            p2p_app::generated::schema::peers::peer_local_nickname.eq::<Option<String>>(None),
+            p2p_app::generated::schema::peers::received_nickname.eq::<Option<String>>(None),
+        ))
+        .execute(conn)
+        .expect("clear nicknames");
+        let display = p2p_app::api::peer_display_name_or_short(peer_id);
+        let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
+        assert_ne!(display, p2p_app::fmt::short_peer_id(peer_id));
+        assert!(display.ends_with(&format!(" ({suffix})")));
+
+        let conn = &mut p2p_app::db::sqlite_connect().expect("db");
+        let generated: Option<Option<String>> = p2p_app::generated::schema::peers::table
+            .filter(p2p_app::generated::schema::peers::peer_id.eq(peer_id))
+            .select(p2p_app::generated::schema::peers::generated_nickname)
+            .first(conn)
+            .optional()
+            .expect("query");
+        assert!(
+            generated.flatten().is_some(),
+            "known peer should get generated nickname"
+        );
+    });
+}

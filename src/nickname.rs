@@ -410,9 +410,10 @@ pub fn get_peer_display_name_or_short(peer_id: &str) -> String {
 
 /// Resolve a peer's display name only when the peer is already known locally.
 ///
-/// Unlike [`get_peer_display_name`], this never creates a peer row or assigns a
-/// petname. Random DHT peers that were never saved as app contacts therefore do
-/// not get persisted just because we rendered a label for them.
+/// Unlike [`get_peer_display_name`], this never creates a peer row for an
+/// unknown peer. For a known peer missing a generated nickname it assigns one,
+/// matching the canonical display-name rule while keeping random DHT peers
+/// unpersisted.
 #[must_use]
 pub fn get_peer_display_name_if_known_or_short(peer_id: &str) -> String {
     let mut cache = display_cache();
@@ -426,7 +427,8 @@ pub fn get_peer_display_name_if_known_or_short(peer_id: &str) -> String {
             Ok(Some(received_nick)) => Some(format!("{received_nick} ({suffix})")),
             Ok(None) => match get_peer_field(peer_id, |p| p.generated_nickname) {
                 Ok(Some(generated)) => Some(format!("{generated} ({suffix})")),
-                Ok(None) | Err(_) => None,
+                Ok(None) => known_peer_missing_nickname(peer_id, &suffix),
+                Err(_) => None,
             },
             Err(_) => None,
         },
@@ -439,6 +441,21 @@ pub fn get_peer_display_name_if_known_or_short(peer_id: &str) -> String {
     }
     drop(cache);
     crate::fmt::short_peer_id(peer_id)
+}
+
+fn known_peer_missing_nickname(peer_id: &str, suffix: &str) -> Option<String> {
+    let conn = &mut sqlite_connect().ok()?;
+    let exists = crate::generated::schema::peers::table
+        .filter(crate::generated::schema::peers::peer_id.eq(peer_id))
+        .count()
+        .get_result::<i64>(conn)
+        .ok()?
+        > 0;
+    if !exists {
+        return None;
+    }
+    let generated = ensure_generated_nickname(peer_id).ok()?;
+    Some(format!("{generated} ({suffix})"))
 }
 
 #[cfg(test)]
