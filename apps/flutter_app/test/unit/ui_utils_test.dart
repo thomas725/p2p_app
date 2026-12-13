@@ -7,7 +7,8 @@
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart'
+    show nameOrigin, shortIdTail;
 
 void main() {
   group('shortIdTail', () {
@@ -35,6 +36,35 @@ void main() {
       expect(shortIdTail(id, max: 12), 'opqrstuvwxyz');
       expect(shortIdTail(id, max: 4), 'wxyz');
       expect(shortIdTail('abc', max: 16), 'abc');
+    });
+  });
+
+  group('nameOrigin fallback', () {
+    test('prefers local nickname', () {
+      final origin = nameOrigin(
+        localNickname: 'Local',
+        receivedNickname: 'Remote',
+      );
+      expect(origin.label, 'Local nickname');
+      expect(origin.detail, 'You set this nickname for the peer.');
+    });
+
+    test('uses received nickname when no local nickname exists', () {
+      final origin = nameOrigin(receivedNickname: 'Remote');
+      expect(origin.label, 'Received nickname');
+      expect(
+        origin.detail,
+        'Announced by the peer. (Receipt time is not tracked.)',
+      );
+    });
+
+    test('falls back to generated petname', () {
+      final origin = nameOrigin();
+      expect(origin.label, 'Generated petname');
+      expect(
+        origin.detail,
+        'No nickname was known, so a petname was assigned locally.',
+      );
     });
   });
 }
