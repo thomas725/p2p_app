@@ -1049,7 +1049,27 @@ mod render_tests {
     #[test]
     fn test_render_settings_content_no_connections_shows_never_without_last_peer() {
         let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
-        let state = TuiRenderState::new();
+        let mut state = TuiRenderState::new();
+        let mut network = p2p_app::net_diag::NetworkDetails::default();
+        network.dht_mode = "Server".to_string();
+        network.dht_connected = true;
+        network.dht_routing_peers = 2;
+        network.dht_routing_cache_hints = 1;
+        network.dht_bootstrap_successes = 3;
+        network.nat_status = "Public".to_string();
+        network.nat_public_addr = Some("/ip4/203.0.113.7/tcp/4001".to_string());
+        network.nat_probe_successes = 2;
+        network.nat_probe_failures = 1;
+        network.hole_punch_attempts = 3;
+        network.hole_punch_successes = 1;
+        network.relay_status = "Reserved via 12D3KooWRelay".to_string();
+        network.relay_reservations = vec!["12D3KooWRelay".to_string()];
+        network.dht_status = network.dht_status_summary();
+        network.autonat_status = network.autonat_status_summary();
+        network.hole_punch_status = network.hole_punch_status_summary();
+        network.relay_summary = network.relay_status_summary();
+        network.dht_announcement_summary = network.dht_announcement_summary_text();
+        state.network = network;
 
         terminal
             .draw(|f| render_settings_content(f, f.area(), &state))
@@ -1063,6 +1083,26 @@ mod render_tests {
         assert!(text.contains("Connected peers: 0"), "got: {text:?}");
         assert!(
             text.contains("Last connection lost: Never"),
+            "got: {text:?}"
+        );
+        assert!(
+            text.contains("DHT: connected (Server, 2 routing peers, 1 cached hints; bootstrap 3 ok / 0 failed)")
+                || (text.contains("DHT: connected (Server, 2 routing peers, 1 cached hints;")
+                    && text.contains("bootstrap 3 ok / 0 failed)")),
+            "got: {text:?}"
+        );
+        assert!(
+            text.contains("AutoNAT: Public (/ip4/203.0.113.7/tcp/4001) — probes 2 ok / 1 failed")
+                || (text.contains("AutoNAT: Public (/ip4/203.0.113.7/tcp/4001) — probes 2 ok / 1")
+                    && text.contains("failed")),
+            "got: {text:?}"
+        );
+        assert!(
+            text.contains("Hole punching: 1/3 succeeded"),
+            "got: {text:?}"
+        );
+        assert!(
+            text.contains("Relay: Reserved via 12D3KooWRelay (12D3KooWRelay)"),
             "got: {text:?}"
         );
     }
