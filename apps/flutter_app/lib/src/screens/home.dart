@@ -816,13 +816,16 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  /// Prompt to bind an incoming device into this account. Deduplicates by
-  /// peer_id so retransmitted intros never stack dialogs.
+  /// Prompt to bind an incoming device into this account. Single-slot, like the
+  /// TUI: a retransmit or second intro is dropped while one prompt is active.
   Future<void> _handleDeviceBindingIntro(
     String peerId,
     Uint8List devicePubkey,
   ) async {
-    if (_pendingDeviceBindings.containsKey(peerId)) return;
+    if (_pendingDeviceBindings.isNotEmpty) {
+      debugPrint('Device-binding intro dropped: a prompt is already active');
+      return;
+    }
     _pendingDeviceBindings[peerId] = devicePubkey;
     final displayName = await _displayNameForPeer(peerId);
     if (!mounted) return;
