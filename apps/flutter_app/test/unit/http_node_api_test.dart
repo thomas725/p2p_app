@@ -1180,6 +1180,25 @@ void main() {
       );
     });
 
+    test('chatTopic returns Rust-owned topic', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'chatTopic') {
+          fake.respond(request, ok: 'test-net');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(await api.chatTopic(), 'test-net');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'chatTopic'),
+        hasLength(1),
+      );
+    });
+
     test('nameOriginSync warms Rust cache on cold miss', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {

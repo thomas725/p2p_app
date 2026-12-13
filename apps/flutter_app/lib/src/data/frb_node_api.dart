@@ -756,6 +756,9 @@ class FrbNodeApi implements NodeApi {
   }) => throw UnsupportedError('setDbEncryptionMode is web-only');
 
   @override
+  Future<String> chatTopic() async => mobile.chatTopic();
+
+  @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,

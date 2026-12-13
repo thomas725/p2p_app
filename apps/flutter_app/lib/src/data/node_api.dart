@@ -599,6 +599,9 @@ abstract class NodeApi {
   /// memo hit can never diverge from Rust).
   String? formatTimeHhmmSync({required String dt});
 
+  /// The gossipsub network topic shared by all frontends.
+  Future<String> chatTopic();
+
   /// Canonical name-origin classification (local > received > generated).
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,

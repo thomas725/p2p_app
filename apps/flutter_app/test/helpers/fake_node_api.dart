@@ -133,6 +133,9 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> chatTopic() async => 'test-net';
+
+  @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,
