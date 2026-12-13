@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       117 |
-| Total Rust Lines      |    52,853 |
-| Total Rust Chars      | 2,016,633 |
+| Total Rust Lines      |    52,846 |
+| Total Rust Chars      | 2,016,363 |
 | Avg Lines/Rust File   |       451 |
-| Avg Chars/Rust File   |    17,236 |
+| Avg Chars/Rust File   |    17,233 |
 | Total Dart Files      |        70 |
 | Total Dart Lines      |    33,685 |
 | Total Dart Chars      | 1,075,476 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 192 files, 87,604 lines, 3,131,865 characters
+**Grand Total:** 192 files, 87,597 lines, 3,131,595 characters
 
 ## Rust Source Files
 
@@ -32,7 +32,7 @@
 | src                     | call_media.rs          |     3 |  8134 |   227 |        - |       - | Source file                                        |
 | src                     | calls.rs               |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
-| src                     | connected.rs           |     3 |  4730 |   137 |        - |       - | Connected peers tracking & monitoring              |
+| src                     | connected.rs           |     3 |  4721 |   137 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 15603 |   437 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db.rs                  |     5 | 29429 |   757 |        - |       - | Database connection & identity mgmt                |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
@@ -56,7 +56,7 @@
 | src                     | net_diag.rs            |     4 | 28161 |   779 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
-| src                     | nickname.rs            |     5 | 16087 |   429 |        - |       - | Nickname management                                |
+| src                     | nickname.rs            |     5 | 15835 |   422 |        - |       - | Nickname management                                |
 | src                     | notifications.rs       |     3 | 10739 |   300 |        - |       - | Source file                                        |
 | src                     | peer_lookup.rs         |     5 |  3246 |    88 |        - |       - | Source file                                        |
 | src                     | peers.rs               |     4 | 11161 |   313 |        - |       - | Peer management & tracking                         |
@@ -75,7 +75,7 @@
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26547 |   677 |        - |       - | Event & command type defs                          |
 | src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
-| src/api                 | mod.rs                 |     3 | 48134 |  1342 |        - |       - | FRB API surface                                    |
+| src/api                 | mod.rs                 |     3 | 48125 |  1342 |        - |       - | FRB API surface                                    |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14415 |   401 |        - |       - | Main TUI application entry point                   |
@@ -144,7 +144,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 117 files, 52,853 lines, 2,016,633 characters
+**Total:** 117 files, 52,846 lines, 2,016,363 characters
 
 ## Rust Test Files
 
@@ -163,7 +163,7 @@
 | tests  | messages.rs                        |   572 | 18480 |     5 | messages module tests                 |
 | tests  | network.rs                         |    49 |  1638 |     1 | network module tests                  |
 | tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
-| tests  | nickname_display_fallback.rs       |   162 |  6972 |     4 | Test file                             |
+| tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | shared_api_contracts.rs            |    27 |   869 |     1 | Test file                             |
@@ -229,7 +229,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1754 | 60673 |     9 | Test file                             |
 
-**Total:** 78 test files, 49,647 lines, 1,703,831 characters
+**Total:** 78 test files, 49,647 lines, 1,703,777 characters
 
 ## Dart Source Files
 
