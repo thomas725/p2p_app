@@ -38,7 +38,7 @@ pub struct MessageMeta {
 /// # Arguments
 /// * `content` - Message text (can be empty string)
 /// * `peer_id` - Sender's peer ID (None for local user)
-/// * `topic` - Topic for broadcast messages (e.g., "test-net")
+/// * `topic` - Topic for broadcast messages (e.g., [`crate::CHAT_TOPIC`])
 /// * `is_direct` - True for direct peer-to-peer, false for broadcast
 /// * `target_peer` - Recipient peer ID (required if `is_direct` is true)
 ///
