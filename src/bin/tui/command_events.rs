@@ -447,6 +447,11 @@ pub(super) async fn handle_group_invite(
         s.popup = Some(format!("Failed to accept group invite: {err}"));
         return;
     }
+    let display_name = p2p_app::groups::find_group(&group_id)
+        .ok()
+        .flatten()
+        .map_or_else(|| group_id.clone(), |g| g.display_name);
+
     // The Groups tab renders from this cached list, not a database query per
     // frame. Reload it now so the invited group is visible immediately
     // (Flutter refreshes its group list in the same accept path).
@@ -468,7 +473,11 @@ pub(super) async fn handle_group_invite(
         p2plog_error(format!("Failed to subscribe to invited group {group_id}"));
         let mut s = state.lock().await;
         s.popup = Some("Failed to subscribe to invited group".to_string());
+        return;
     }
+
+    let mut s = state.lock().await;
+    s.popup = Some(format!("Joined group: {display_name}"));
 }
 
 /// Receipt ack: update the in-memory reply state, then persist it to the DB.

@@ -2404,6 +2404,8 @@ fn test_handle_group_invite_materializes_group_and_subscribes() {
             Ok(SwarmCommand::SubscribeGroup { group_id }) => assert_eq!(group_id, "group-abc"),
             other => panic!("expected SubscribeGroup, got {other:?}"),
         }
+        let s = state.lock().await;
+        assert_eq!(s.popup.as_deref(), Some("Joined group: group-abc"));
     });
     p2p_app::db::reset_db_url();
 }
@@ -2483,6 +2485,7 @@ fn test_handle_group_invite_keeps_an_existing_group_name() {
                 .expect("invited group is in the Groups tab");
             assert_eq!(summary.group.display_name, "Team Rocket");
             assert_eq!(summary.member_count, 1);
+            assert_eq!(s.popup.as_deref(), Some("Joined group: Team Rocket"));
         }
     });
     p2p_app::db::reset_db_url();
