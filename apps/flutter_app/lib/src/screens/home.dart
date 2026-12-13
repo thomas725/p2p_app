@@ -782,6 +782,11 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (e) {
       debugPrint('Failed to accept group invite: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to accept group invite: $e')),
+        );
+      }
     } finally {
       _refreshGroups();
     }
