@@ -966,4 +966,18 @@ void main() {
     expect(find.text('original'), findsOneWidget);
     expect(find.text('changed'), findsNothing);
   });
+
+  testWidgets('dm composer hint uses peer display name', (tester) async {
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => const <ChatMessage>[];
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    nodeApi = fake;
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Message Alice...'), findsOneWidget);
+  });
 }
