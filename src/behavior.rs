@@ -808,12 +808,12 @@ pub fn build_behaviour(
 
     let connection_limits = libp2p::connection_limits::Behaviour::new(
         libp2p::connection_limits::ConnectionLimits::default()
-            .with_max_established(Some(64))
-            .with_max_established_incoming(Some(32))
-            .with_max_established_outgoing(Some(48))
-            .with_max_pending_incoming(Some(32))
-            .with_max_pending_outgoing(Some(32))
-            .with_max_established_per_peer(Some(2)),
+            .with_max_established(Some(24))
+            .with_max_established_incoming(Some(12))
+            .with_max_established_outgoing(Some(16))
+            .with_max_pending_incoming(Some(16))
+            .with_max_pending_outgoing(Some(16))
+            .with_max_established_per_peer(Some(1)),
     );
 
     Ok(AppBehaviour {

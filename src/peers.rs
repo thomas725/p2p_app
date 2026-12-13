@@ -130,6 +130,25 @@ pub fn local_peer_id_string() -> Option<String> {
     crate::db::existing_local_peer_id().map(|id| id.to_string())
 }
 
+/// True when a peer row exists (a previously seen peer). Read-only; never
+/// creates a row. Used to avoid announcing random public-DHT connections as
+/// app peers before Identify confirms them.
+#[must_use]
+pub fn peer_exists(peer_id: &str) -> bool {
+    use crate::generated::schema::peers::dsl;
+    let Ok(conn) = &mut crate::sqlite_connect() else {
+        return false;
+    };
+    peers
+        .filter(dsl::peer_id.eq(peer_id))
+        .select(dsl::peer_id)
+        .first::<String>(conn)
+        .optional()
+        .ok()
+        .flatten()
+        .is_some()
+}
+
 /// Load all known peers, ordered by most recently seen first.
 ///
 /// This install's own device is excluded: its row exists only so the

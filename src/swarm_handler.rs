@@ -132,6 +132,7 @@ async fn handle_identify_received(
     info: &libp2p::identify::Info,
     swarm: &mut Swarm<AppBehaviour>,
     event_tx: &mpsc::Sender<SwarmEvent>,
+    announced: &mut AnnouncedConnections,
 ) {
     for addr in &info.listen_addrs {
         swarm
@@ -142,11 +143,22 @@ async fn handle_identify_received(
     if !is_p2p_app_peer(info) {
         return;
     }
+    let peer_str = peer_id.to_string();
     let addrs: Vec<String> = info.listen_addrs.iter().map(ToString::to_string).collect();
-    if let Err(e) = crate::save_peer(&peer_id.to_string(), &addrs) {
+    if let Err(e) = crate::save_peer(&peer_str, &addrs) {
         p2plog_debug(format!("Failed to save peer on identify: {e}"));
     }
     swarm.behaviour_mut().gossipsub.add_explicit_peer(&peer_id);
+
+    // Unknown peers (public DHT) are not announced at connect time; announce
+    // them now that Identify confirms they speak /p2p-chat/. max_established_per_peer=1
+    // keeps the single-connection assumption safe.
+    if !announced.is_announced(&peer_str) && swarm.is_connected(&peer_id) {
+        announced.on_connected(&peer_str);
+        let _ = event_tx
+            .send(SwarmEvent::PeerConnected(peer_str.clone()))
+            .await;
+    }
 
     // Expose confirmed p2p_app peers to the frontends (they no longer save on
     // PeerConnected, so random public-DHT nodes don't become contacts).
@@ -487,7 +499,7 @@ async fn handle_swarm_event(
 ) {
     match swarm_event {
         Libp2pSwarmEvent::Behaviour(_) => {
-            handle_behaviour_event(swarm_event, event_tx, swarm, media).await;
+            handle_behaviour_event(swarm_event, event_tx, swarm, announced, media).await;
         }
         _ => {
             handle_connection_event(swarm_event, event_tx, swarm, relays, announced).await;
@@ -499,6 +511,7 @@ async fn handle_behaviour_event(
     swarm_event: Libp2pSwarmEvent<AppEv>,
     event_tx: &mpsc::Sender<SwarmEvent>,
     swarm: &mut Swarm<AppBehaviour>,
+    announced: &mut AnnouncedConnections,
     media: &mut Option<MediaSession>,
 ) {
     match swarm_event {
@@ -585,7 +598,7 @@ async fn handle_behaviour_event(
             }
             handle_share_lane(message, peer, event_tx, swarm).await;
         }
-        other => handle_discovery_event(other, event_tx, swarm).await,
+        other => handle_discovery_event(other, event_tx, swarm, announced).await,
     }
 }
 
@@ -653,6 +666,7 @@ async fn handle_discovery_event(
     swarm_event: Libp2pSwarmEvent<AppEv>,
     event_tx: &mpsc::Sender<SwarmEvent>,
     swarm: &mut Swarm<AppBehaviour>,
+    announced: &mut AnnouncedConnections,
 ) {
     match swarm_event {
         #[cfg(feature = "mdns")]
@@ -676,7 +690,7 @@ async fn handle_discovery_event(
             ..
         })) if !peer_is_blocked(&peer_id) => {
             // A blocked peer is not added to the DHT/roster either.
-            handle_identify_received(peer_id, &info, swarm, event_tx).await;
+            handle_identify_received(peer_id, &info, swarm, event_tx, announced).await;
         }
         #[cfg(feature = "kad")]
         Libp2pSwarmEvent::Behaviour(AppEv::Identify(_)) => {}
@@ -763,6 +777,11 @@ impl AnnouncedConnections {
     fn on_connected(&mut self, peer_id: &str) {
         let count = self.0.entry(peer_id.to_string()).or_default();
         *count = count.saturating_add(1);
+    }
+
+    /// Whether this peer has already been announced as connected.
+    fn is_announced(&self, peer_id: &str) -> bool {
+        self.0.contains_key(peer_id)
     }
 
     /// Record a closed connection. Returns `true` only when a matching
@@ -862,10 +881,21 @@ async fn handle_connection_established(
         let _ = swarm.disconnect_peer_id(peer_id);
         return;
     }
-    announced.on_connected(&peer_id.to_string());
-    let _ = event_tx
-        .send(SwarmEvent::PeerConnected(peer_id.to_string()))
-        .await;
+    let peer_str = peer_id.to_string();
+    // Only announce known app peers as "connected" immediately. Unknown peers
+    // (common on the public DHT) are deferred until Identify confirms they
+    // advertise /p2p-chat/; otherwise random IPFS nodes inflate connected-peer
+    // counts, peer-session stats and gossipsub churn.
+    if crate::peers::peer_exists(&peer_str) {
+        announced.on_connected(&peer_str);
+        let _ = event_tx
+            .send(SwarmEvent::PeerConnected(peer_str.clone()))
+            .await;
+    } else {
+        p2plog_debug(format!(
+            "Connected to unknown peer {peer_str}; deferring announcement until identify"
+        ));
+    }
     #[cfg(feature = "kad")]
     if !crate::settings::lan_only() && !bootstrap_addrs().is_empty() {
         match swarm.behaviour_mut().kad.bootstrap() {
