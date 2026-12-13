@@ -1469,14 +1469,8 @@ class _SettingsState extends State<Settings> {
     return peerId;
   }
 
-  /// The "Last connection lost" value, formatted by Rust.
-  /// Dart never assembles a clock or regenerates a petname here.
-  String _lastConnectionLabel() {
-    final last = _live.lastConnection;
-    return last == null ? 'Never' : last.display;
-  }
-
   List<Widget> _connectedPeersBlock() {
+    final lastConnection = _live.lastConnection;
     return [
       _statusRow(
         Icons.link,
@@ -1491,7 +1485,7 @@ class _SettingsState extends State<Settings> {
         _statusRow(
           Icons.history,
           'Last connection lost',
-          _lastConnectionLabel(),
+          lastConnection == null ? 'Never' : lastConnection.display,
         ),
     ];
   }
