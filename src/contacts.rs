@@ -398,8 +398,7 @@ pub fn load_contacts() -> color_eyre::Result<Vec<ContactRow>> {
     let device_display_names: HashMap<String, String> = peers
         .iter()
         .map(|p| {
-            let name =
-                crate::get_peer_display_name(&p.peer_id).unwrap_or_else(|_| p.peer_id.clone());
+            let name = crate::get_peer_display_name_or_short(&p.peer_id);
             (p.peer_id.clone(), name)
         })
         .collect();

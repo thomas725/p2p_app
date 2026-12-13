@@ -560,8 +560,7 @@ pub fn get_known_peers() -> Result<Vec<MobilePeerRecord>, String> {
     Ok(known
         .into_iter()
         .map(|p| {
-            let display_name =
-                crate::get_peer_display_name(&p.peer_id).unwrap_or_else(|_| p.peer_id.clone());
+            let display_name = crate::get_peer_display_name_or_short(&p.peer_id);
             MobilePeerRecord {
                 peer_id: p.peer_id,
                 first_seen: chrono::Utc
