@@ -6,7 +6,7 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
-import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart' hide shortIdTail;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/rust/network_config.dart';
@@ -15,6 +15,7 @@ import 'package:p2p_app_flutter/src/rust/theme.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show requestNotificationPermission, sendTestNotification;
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 import 'package:p2p_app_flutter/src/util/theme.dart';
 
 /// Immutable snapshot of the live connection state shown on the Settings page.
@@ -1460,13 +1461,13 @@ class _SettingsState extends State<Settings> {
     );
   }
 
-  /// Resolve a peer id to its roster display name, falling back to the raw id
-  /// for peers that have left the roster (e.g. the last-disconnected peer).
+  /// Resolve a peer id to its roster display name, falling back to the shared
+  /// short-id tail for peers that have left the roster.
   String _peerDisplay(String peerId) {
     for (final p in widget.peers) {
       if (p.peerId == peerId) return p.displayName;
     }
-    return peerId;
+    return shortIdTail(peerId);
   }
 
   List<Widget> _connectedPeersBlock() {
