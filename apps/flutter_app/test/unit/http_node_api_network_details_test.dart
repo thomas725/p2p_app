@@ -82,4 +82,28 @@ void main() {
     expect(details.relaySummary, '');
     expect(details.dhtAnnouncementSummary, '');
   });
+
+  test('lastConnectionFromJson reads Rust-owned display field', () {
+    final last = HttpNodeApi.lastConnectionFromJson({
+      'peerId': '12D3KooWpeer',
+      'label': 'Brave Otter (er9)',
+      'timestamp': '2026-11-28 09:41:12',
+      'display': '2026-11-28 09:41:12 · Brave Otter (er9)',
+    });
+
+    expect(last, isNotNull);
+    expect(last!.peerId, '12D3KooWpeer');
+    expect(last.display, '2026-11-28 09:41:12 · Brave Otter (er9)');
+  });
+
+  test('lastConnectionFromJson defaults missing display to empty string', () {
+    final last = HttpNodeApi.lastConnectionFromJson({
+      'peerId': '12D3KooWpeer',
+      'label': 'Brave Otter (er9)',
+      'timestamp': '2026-11-28 09:41:12',
+    });
+
+    expect(last, isNotNull);
+    expect(last!.display, '');
+  });
 }
