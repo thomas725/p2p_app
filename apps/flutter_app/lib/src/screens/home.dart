@@ -1035,14 +1035,16 @@ class _HomeScreenState extends State<HomeScreen> {
             _activeFriendRequests.add(event.requestId!)) {
           unawaited(
             promptFriendRequest(
-              context,
-              requestId: event.requestId!,
-              responder: event.peerId!,
-              notice:
-                  event.notice ?? event.content ?? 'Friend request received',
-              respond: _respondFriendRequest,
-              activeDismissers: _friendRequestDismissers,
-            )
+                  context,
+                  requestId: event.requestId!,
+                  responder: event.peerId!,
+                  notice:
+                      event.notice ??
+                      event.content ??
+                      'Friend request received',
+                  respond: _respondFriendRequest,
+                  activeDismissers: _friendRequestDismissers,
+                )
                 .catchError((Object e) {
                   debugPrint('Failed to handle friend request: $e');
                   if (mounted) {
@@ -1065,14 +1067,16 @@ class _HomeScreenState extends State<HomeScreen> {
           _friendRequestDismissers.remove(requestId)?.call();
           _activeFriendRequests.remove(requestId);
         }
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              event.notice ?? event.content ?? 'Friend request resolved',
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                event.notice ?? event.content ?? 'Friend request resolved',
+              ),
+              duration: const Duration(seconds: 3),
             ),
-            duration: const Duration(seconds: 3),
-          ),
-        );
+          );
+        }
         if (event.content == 'accept') {
           _refreshRoster();
         }
