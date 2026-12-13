@@ -350,11 +350,19 @@ fn network_details_json_includes_dht_status() {
         ..p2p_app::net_diag::NetworkDetails::default()
     };
     details.dht_status = details.dht_status_summary();
+    details.autonat_status = details.autonat_status_summary();
+    details.hole_punch_status = details.hole_punch_status_summary();
+    details.relay_summary = details.relay_status_summary();
+    details.dht_announcement_summary = details.dht_announcement_summary_text();
     let json = serde_json::to_value(&details).expect("json");
     assert_eq!(
         json["dhtStatus"],
         "connected (Server, 1 routing peers, 4 cached hints; bootstrap 2 ok / 3 failed)"
     );
+    assert_eq!(json["autonatStatus"], "Unknown — probes 0 ok / 0 failed");
+    assert_eq!(json["holePunchStatus"], "0/0 succeeded");
+    assert_eq!(json["relaySummary"], "No relay reservation");
+    assert_eq!(json["dhtAnnouncementSummary"], "Not announced yet");
 }
 
 #[test]
