@@ -66,8 +66,6 @@ pub struct TuiRenderState {
     /// Display label of the user contact whose owner-side nickname is being
     /// edited (`None` outside the Contacts-tab nickname prompt).
     pub contact_nickname_target: Option<String>,
-    /// Number of connected peers
-    pub peer_count: usize,
     /// Whether mouse is captured (for text input)
     pub mouse_capture: bool,
     /// Whether the terminal delivers kitty-keyboard encoding (selects the
@@ -245,7 +243,6 @@ impl TuiRenderState {
             input_mode: crate::InputMode::Chat,
             nickname_peer_id: String::new(),
             contact_nickname_target: None,
-            peer_count: 0,
             mouse_capture: false,
             kitty_keyboard_active: false,
             popup: None,
@@ -405,7 +402,6 @@ impl TuiRenderState {
             peers,
             dm_messages,
             dm_message_ids,
-            peer_count: 2,
             ..Self::new()
         };
         state.contacts = contacts_for_peers(&state.peers);

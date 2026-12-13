@@ -254,7 +254,6 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
             .contact_nickname_prompt
             .as_ref()
             .map(|prompt| prompt.display_name.clone()),
-        peer_count: state.connected.len(),
         mouse_capture: state.env.mouse_capture,
         kitty_keyboard_active: state.env.kitty_keyboard_active,
         popup: render_popup_text(state),

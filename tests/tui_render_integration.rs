@@ -1081,8 +1081,7 @@ mod render_tests {
     fn test_render_settings_content_connected_peer_count_uses_connected_peer_ids() {
         let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
         let mut state = TuiRenderState::new();
-        // peer_count is stale/zero; the authoritative source is connected_peer_ids.
-        state.peer_count = 0;
+        // Connected count is derived from connected_peer_ids.
         state
             .connected_peer_ids
             .insert("12D3KooWCountRegressionPeer".to_string());
@@ -1234,7 +1233,6 @@ mod render_tests {
             p2p_app::set_peer_local_nickname(peer_id, "long-local-nickname1").unwrap();
             let mut state = TuiRenderState::new();
             state.connected_peer_ids.insert(peer_id.to_string());
-            state.peer_count = 1;
 
             let lines = settings_visual_lines(&state, 20);
             let wrapped: Vec<&p2p_app::tui_render::SettingsLine> = lines
@@ -1295,7 +1293,6 @@ mod render_tests {
         state
             .connected_peer_ids
             .insert("12D3KooWH123456".to_string());
-        state.peer_count = 1;
         state.add_peer(
             "12D3KooWH123456",
             "2026-08-01 10:00:00",
@@ -2390,7 +2387,7 @@ fn test_get_tab_content_different_tabs() {
 fn test_state_connected_peer_ids_default() {
     let state = p2p_app::tui_render_state::TuiRenderState::new();
     assert!(state.connected_peer_ids.is_empty());
-    assert_eq!(state.peer_count, 0);
+    assert_eq!(state.connected_peer_ids.len(), 0);
 }
 
 #[test]
@@ -2445,7 +2442,7 @@ fn test_state_peer_selection() {
 fn test_state_with_sample_data_extra() {
     let state = p2p_app::tui_render_state::TuiRenderState::with_sample_data();
     assert_eq!(state.tab_titles.len(), 4);
-    assert_eq!(state.peer_count, 2);
+    assert_eq!(state.connected_peer_ids.len(), 2);
 }
 
 #[test]
@@ -2454,7 +2451,7 @@ fn test_state_default_equals_new() {
     let b = p2p_app::tui_render_state::TuiRenderState::new();
     assert_eq!(a.tab_titles, b.tab_titles);
     assert_eq!(a.active_tab, b.active_tab);
-    assert_eq!(a.peer_count, b.peer_count);
+    assert_eq!(a.connected_peer_ids, b.connected_peer_ids);
 }
 
 // ── Contacts muted markers (US-054) ─────────────────────────────────────────
