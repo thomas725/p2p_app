@@ -68,6 +68,14 @@ same Rust helper directly.
 If an unknown peer later becomes a known contact, later resolution must not be
 stuck on the old short-id fallback (regression-covered by integration tests).
 
+### Device-binding prompt
+
+An incoming `device_binding_intro` is shown as an explicit prompt in both
+frontends (never auto-accepted). The prompt shows the peer's resolved display
+name (same Rust rule as other peer labels) and offers Allow/Accept or
+Decline/Cancel. While a prompt is active, additional intros are dropped
+(single-slot) to avoid stacked/conflicting decisions.
+
 ### Layer 2 — device binding (the device)
 
 Each install keeps its existing per-install libp2p keypair and `peer_id`. What's added is a
