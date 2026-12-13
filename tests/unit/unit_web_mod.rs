@@ -333,6 +333,10 @@ fn documented_params_methods_are_routed() {
     }
 
     assert_eq!(
+        methods::dispatch("chatTopic", Value::Null).expect("chatTopic"),
+        json!(crate::CHAT_TOPIC)
+    );
+    assert_eq!(
         methods::dispatch("formatTimeHhmm", json!({"dt": "08:42"})).expect("pure helper"),
         json!("08:42")
     );
