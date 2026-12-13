@@ -988,14 +988,10 @@ class _HomeScreenState extends State<HomeScreen> {
         // the roster's user-grouping may have changed.
         _refreshRoster();
         _refreshIdentity();
-        final userId = event.content;
-        if (mounted && userId != null && userId.isNotEmpty) {
+        final notice = event.content;
+        if (mounted && notice != null && notice.isNotEmpty) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                'This device was bound into user ${shortIdTail(userId, max: 3)}',
-              ),
-            ),
+            SnackBar(content: Text(notice)),
           );
         }
         break;

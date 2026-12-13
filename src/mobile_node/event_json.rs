@@ -83,7 +83,7 @@ pub(super) fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
             ..event_with_type("device_binding_intro")
         },
         SwarmEvent::DeviceBindingReceived { user_id } => SwarmEventJson {
-            content: Some(user_id),
+            content: Some(crate::fmt::device_binding_received_notice(&user_id)),
             ..event_with_type("device_binding_received")
         },
         SwarmEvent::CallInvite { .. }

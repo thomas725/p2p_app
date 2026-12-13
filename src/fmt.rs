@@ -138,6 +138,15 @@ pub fn peer_id_suffix(id: &str) -> String {
     short_id_tail(id, 3)
 }
 
+/// User-visible confirmation shown when this device was bound into a user.
+#[must_use]
+pub fn device_binding_received_notice(user_id: &str) -> String {
+    format!(
+        "This device was bound into user {}",
+        peer_id_suffix(user_id)
+    )
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(
