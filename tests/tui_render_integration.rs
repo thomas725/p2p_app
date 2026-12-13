@@ -1266,7 +1266,11 @@ mod render_tests {
                 .expect("connected peer row");
 
             let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
-            assert!(peer_line.text.contains(&format!("Alice ({suffix})")), "{}", peer_line.text);
+            assert!(
+                peer_line.text.contains(&format!("Alice ({suffix})")),
+                "{}",
+                peer_line.text
+            );
             assert!(!peer_line.text.contains(peer_id));
         });
     }
