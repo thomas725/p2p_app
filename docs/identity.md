@@ -61,7 +61,9 @@ Frontends resolve peer labels through Rust-owned nickname/display helpers.
 Known peers prefer a local nickname, then a received nickname, then a
 generated petname, rendered with a short peer-id suffix. Unknown peers that
 were never stored as contacts are not persisted by display-name resolution and
-fall back to the short peer-id tail.
+fall back to the short peer-id tail. The shared API/web method
+`peerDisplayNameOrShort` exposes this rule to Flutter/web; the TUI uses the
+same Rust helper directly.
 
 ### Layer 2 — device binding (the device)
 
