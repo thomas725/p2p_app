@@ -448,6 +448,7 @@ fn test_event_to_json_friend_request_both_directions() {
     });
     assert_eq!(accepted.event_type, "friend_request_resolved");
     assert_eq!(accepted.content.as_deref(), Some("accept"));
+    assert_eq!(accepted.notice.as_deref(), Some("accepted"));
 
     let declined = event_to_json(SwarmEvent::FriendRequestResolved {
         request_id: "r1".into(),
@@ -457,6 +458,7 @@ fn test_event_to_json_friend_request_both_directions() {
         notice: "declined".into(),
     });
     assert_eq!(declined.content.as_deref(), Some("decline"));
+    assert_eq!(declined.notice.as_deref(), Some("declined"));
 }
 
 // ── default_event ──────────────────────────────────────────────────
