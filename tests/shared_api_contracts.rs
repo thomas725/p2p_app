@@ -1,6 +1,17 @@
 use p2p_app::nickname::{NameOriginKind, name_origin};
 
 #[test]
+fn chat_topic_matches_constant() {
+    assert_eq!(p2p_app::api::chat_topic(), p2p_app::CHAT_TOPIC);
+}
+
+#[cfg(feature = "mobile")]
+#[test]
+fn mobile_chat_topic_matches_constant() {
+    assert_eq!(p2p_app::mobile_api::chat_topic(), p2p_app::CHAT_TOPIC);
+}
+
+#[test]
 fn name_origin_prefers_local_then_received_then_generated() {
     let local = name_origin(true, true);
     assert_eq!(local.kind, NameOriginKind::LocalNickname);
