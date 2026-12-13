@@ -65,6 +65,9 @@ fall back to the short peer-id tail. The shared API/web method
 `peerDisplayNameOrShort` exposes this rule to Flutter/web; the TUI uses the
 same Rust helper directly.
 
+If an unknown peer later becomes a known contact, later resolution must not be
+stuck on the old short-id fallback (regression-covered by integration tests).
+
 ### Layer 2 — device binding (the device)
 
 Each install keeps its existing per-install libp2p keypair and `peer_id`. What's added is a
