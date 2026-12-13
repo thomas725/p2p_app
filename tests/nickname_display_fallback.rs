@@ -17,3 +17,16 @@ fn display_name_if_known_or_short_falls_back_without_creating_row() {
         assert_eq!(count, 0, "unknown peer must not be persisted");
     });
 }
+
+#[test]
+fn display_name_if_known_or_short_uses_known_nickname() {
+    test_utils::with_test_db(|| {
+        let peer_id = "12D3KooWKnownPeerForDisplayName";
+        p2p_app::peers::save_peer(peer_id, &[]).expect("save peer");
+        p2p_app::nickname::set_peer_local_nickname(peer_id, "alice").expect("set nickname");
+
+        let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
+        let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
+        assert_eq!(display, format!("alice ({suffix})"));
+    });
+}
