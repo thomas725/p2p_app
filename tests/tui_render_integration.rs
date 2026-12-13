@@ -1060,6 +1060,7 @@ mod render_tests {
         assert!(text.contains("Connected peers: 0"), "got: {text:?}");
         assert!(text.contains("Network name: test-net"), "got: {text:?}");
         assert!(text.contains("Network size: Small"), "got: {text:?}");
+        assert!(text.contains("DB encryption:"), "got: {text:?}");
         assert!(
             text.contains("Last connection lost: Never"),
             "got: {text:?}"
