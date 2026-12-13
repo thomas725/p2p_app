@@ -89,6 +89,7 @@ class HttpNodeApi implements NodeApi {
   final Map<String, Future<ui.NameOrigin>> _nameOriginInFlight = {};
   final Map<String, Future<String>> _senderLabelInFlight = {};
   final Map<String, Future<String>> _quotedHeaderInFlight = {};
+  String? _chatTopic;
 
   void _warmSyncCache<T>(
     String key,
@@ -1204,8 +1205,6 @@ class HttpNodeApi implements NodeApi {
           .cast<String>();
 
   // ── Identity / device binding ─────────────────────────────────────────────
-
-  String? _chatTopic;
 
   @override
   Future<String> chatTopic() async {
