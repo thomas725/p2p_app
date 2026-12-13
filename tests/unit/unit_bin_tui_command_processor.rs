@@ -1354,6 +1354,35 @@ fn test_process_swarm_event_friend_request_accepted_refreshes_state() {
 }
 
 #[test]
+fn test_process_swarm_event_friend_request_incoming_enqueues_prompt() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let state = Arc::new(Mutex::new(test_app_state()));
+        let (swarm_cmd_tx, _) = mpsc::channel(1);
+
+        process_swarm_event(
+            SwarmEvent::FriendRequestIncoming {
+                request_id: "req-1".to_string(),
+                peer_id: "peer-1".to_string(),
+                display_label: Some("Alice".to_string()),
+                user_id: Some("user-1".to_string()),
+                notice: "Alice wants to connect".to_string(),
+            },
+            &state,
+            &swarm_cmd_tx,
+        )
+        .await;
+
+        let s = state.lock().await;
+        let prompt = s.friend_request_prompt.as_ref().expect("prompt enqueued");
+        assert_eq!(prompt.request_id, "req-1");
+        assert_eq!(prompt.peer_id, "peer-1");
+        assert_eq!(prompt.display_label.as_deref(), Some("Alice"));
+        assert_eq!(prompt.notice, "Alice wants to connect");
+    });
+}
+
+#[test]
 fn test_process_swarm_event_dm_adds_message() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
