@@ -582,6 +582,7 @@ class _HomeScreenState extends State<HomeScreen> {
       try {
         networkName = await nodeApi.chatTopic();
       } catch (_) {}
+      if (!mounted) return;
       setState(() {
         // The web client is always attached to a server-owned node (its
         // lifecycle belongs to `p2p_chat_server`), so never auto-start one.
