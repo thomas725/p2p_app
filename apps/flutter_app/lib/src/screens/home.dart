@@ -838,6 +838,13 @@ class _HomeScreenState extends State<HomeScreen> {
           _refreshIdentity();
         },
       );
+    } catch (e) {
+      debugPrint('Failed to handle device-binding intro: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Device binding failed: $e')));
+      }
     } finally {
       _pendingDeviceBindings.remove(peerId);
     }
