@@ -9,7 +9,10 @@ fn display_name_if_known_or_short_falls_back_without_creating_row() {
         let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
         assert_eq!(display, expected);
         let display_again = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
-        assert_eq!(display_again, expected, "fallback should be stable/idempotent");
+        assert_eq!(
+            display_again, expected,
+            "fallback should be stable/idempotent"
+        );
 
         let conn = &mut p2p_app::db::sqlite_connect().expect("db");
         let count: i64 = p2p_app::generated::schema::peers::table
@@ -33,6 +36,9 @@ fn display_name_if_known_or_short_uses_known_nickname() {
         let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
         assert_eq!(display, expected);
         let display_again = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
-        assert_eq!(display_again, expected, "resolved display should be stable/idempotent");
+        assert_eq!(
+            display_again, expected,
+            "resolved display should be stable/idempotent"
+        );
     });
 }
