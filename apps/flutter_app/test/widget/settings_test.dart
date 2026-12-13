@@ -945,4 +945,24 @@ void main() {
     expect(find.text('1'), findsWidgets);
     expect(find.text('5'), findsNothing);
   });
+
+  testWidgets('Connected peers rows dedupe repeated peer IDs', (tester) async {
+    _useTallSurface(tester);
+    const peerId = '12D3KooWABCDEF1234567890';
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        liveStatus: const LiveStatus(
+          connectedCount: 2,
+          connectedPeerIds: [peerId, peerId],
+          listenAddresses: [],
+        ),
+        peers: const [],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.person), findsOneWidget);
+  });
 }
