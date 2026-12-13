@@ -5,13 +5,13 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       117 |
-| Total Rust Lines      |    52,891 |
-| Total Rust Chars      | 2,018,205 |
+| Total Rust Lines      |    52,889 |
+| Total Rust Chars      | 2,018,115 |
 | Avg Lines/Rust File   |       452 |
-| Avg Chars/Rust File   |    17,249 |
+| Avg Chars/Rust File   |    17,248 |
 | Total Dart Files      |        70 |
-| Total Dart Lines      |    33,676 |
-| Total Dart Chars      | 1,075,303 |
+| Total Dart Lines      |    33,677 |
+| Total Dart Chars      | 1,075,319 |
 | Avg Lines/Dart File   |       481 |
 | Avg Chars/Dart File   |    15,361 |
 | Total Kotlin Files    |         5 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 192 files, 87,633 lines, 3,133,264 characters
+**Grand Total:** 192 files, 87,632 lines, 3,133,190 characters
 
 ## Rust Source Files
 
@@ -33,7 +33,7 @@
 | src                     | calls.rs               |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
 | src                     | connected.rs           |     3 |  4730 |   137 |        - |       - | Connected peers tracking & monitoring              |
-| src                     | contacts.rs            |     4 | 15648 |   438 |        - |       - | Canonical contacts-roster model                    |
+| src                     | contacts.rs            |     4 | 15603 |   437 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db.rs                  |     5 | 29429 |   757 |        - |       - | Database connection & identity mgmt                |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
 | src                     | dht_routing_cache.rs   |     4 |  7458 |   247 |        - |       - | Source file                                        |
@@ -52,7 +52,7 @@
 | src                     | logging.rs             |     5 | 15034 |   448 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24974 |   630 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs          |     4 | 25039 |   685 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs         |     5 | 50058 |  1246 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | mobile_node.rs         |     5 | 50013 |  1245 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | net_diag.rs            |     4 | 28161 |   779 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
@@ -144,7 +144,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 117 files, 52,891 lines, 2,018,205 characters
+**Total:** 117 files, 52,889 lines, 2,018,115 characters
 
 ## Rust Test Files
 
@@ -296,7 +296,7 @@
 | lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
 | lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
 | lib          | notifications.dart               |     3 |  7063 |   203 |        - |       - | Dart source file                 |
-| lib          | notifications_platform.dart      |     3 |  3142 |   102 |        - |       - | Dart source file                 |
+| lib          | notifications_platform.dart      |     3 |  3158 |   103 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
 | lib          | reply.dart                       |     4 |  2991 |    80 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart               |     1 |  1171 |    29 |        - |       - | Dart source file                 |
@@ -306,7 +306,7 @@
 | lib          | ui_utils.dart                    |     3 |  3120 |    88 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 70 files, 33,676 lines, 1,075,303 characters
+**Total:** 70 files, 33,677 lines, 1,075,319 characters
 
 ## Dart Test Files
 
