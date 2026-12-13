@@ -405,6 +405,8 @@ class HttpNodeApi implements NodeApi {
       dhtRoutingCacheHints: (m['dhtRoutingCacheHints'] as num?)?.toInt() ?? 0,
       dhtStatus: m['dhtStatus'] as String? ?? '',
       autonatStatus: m['autonatStatus'] as String? ?? '',
+      holePunchStatus: m['holePunchStatus'] as String? ?? '',
+      relaySummary: m['relaySummary'] as String? ?? '',
       dhtAnnounced: m['dhtAnnounced'] as bool,
       dhtAnnounceStatus: m['dhtAnnounceStatus'] as String,
       dhtAnnounceAt: (m['dhtAnnounceAt'] as num?)?.toDouble(),

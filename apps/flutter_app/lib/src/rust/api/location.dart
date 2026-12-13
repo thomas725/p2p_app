@@ -6,7 +6,6 @@
 import '../frb_generated.dart';
 import '../location.dart';
 import '../settings.dart';
-
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Validate a location share and render the canonical DM body.

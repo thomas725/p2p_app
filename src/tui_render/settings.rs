@@ -286,19 +286,13 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
         net.autonat_status
     )));
     lines.push(SettingsLine::plain(format!(
-        "  Hole punching: {}/{} attempts succeeded",
-        net.hole_punch_successes, net.hole_punch_attempts
+        "  Hole punching: {}",
+        net.hole_punch_status
     )));
-    let relay = if net.relay_reservations.is_empty() {
-        net.relay_status.clone()
-    } else {
-        format!(
-            "{} ({})",
-            net.relay_status,
-            net.relay_reservations.join(", ")
-        )
-    };
-    lines.push(SettingsLine::plain(format!("  Relay: {relay}")));
+    lines.push(SettingsLine::plain(format!(
+        "  Relay: {}",
+        net.relay_summary
+    )));
 
     lines.push(SettingsLine::plain(format!("  DHT: {}", net.dht_status)));
     // Mirror Flutter: surface the announced flag, not only the status line.

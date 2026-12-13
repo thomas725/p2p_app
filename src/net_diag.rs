@@ -83,6 +83,10 @@ pub struct NetworkDetails {
     pub dht_status: String,
     /// Canonical `AutoNAT` status summary shown by frontends.
     pub autonat_status: String,
+    /// Canonical hole-punch status summary shown by frontends.
+    pub hole_punch_status: String,
+    /// Canonical relay status summary shown by frontends.
+    pub relay_summary: String,
     /// Whether our peer record was published to the DHT.
     pub dht_announced: bool,
     /// Last DHT announcement status line.
@@ -115,12 +119,16 @@ impl Default for NetworkDetails {
             dht_routing_cache_hints: 0,
             dht_status: String::new(),
             autonat_status: String::new(),
+            hole_punch_status: String::new(),
+            relay_summary: String::new(),
             dht_announced: false,
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
         };
         value.dht_status = value.dht_status_summary();
         value.autonat_status = value.autonat_status_summary();
+        value.hole_punch_status = value.hole_punch_status_summary();
+        value.relay_summary = value.relay_status_summary();
         value
     }
 }
@@ -155,6 +163,29 @@ impl NetworkDetails {
             "{nat} — probes {} ok / {} failed",
             self.nat_probe_successes, self.nat_probe_failures
         )
+    }
+
+    /// Canonical hole-punch status summary shown by both frontends.
+    #[must_use]
+    pub fn hole_punch_status_summary(&self) -> String {
+        format!(
+            "{}/{} succeeded",
+            self.hole_punch_successes, self.hole_punch_attempts
+        )
+    }
+
+    /// Canonical relay status summary shown by both frontends.
+    #[must_use]
+    pub fn relay_status_summary(&self) -> String {
+        if self.relay_reservations.is_empty() {
+            self.relay_status.clone()
+        } else {
+            format!(
+                "{} ({})",
+                self.relay_status,
+                self.relay_reservations.join(", ")
+            )
+        }
     }
 
     /// Addresses a remote peer could use to reach us, best first.
@@ -312,6 +343,8 @@ pub fn snapshot() -> NetworkDetails {
             dht_routing_cache_hints: live.dht_routing_cache_hints,
             dht_status: String::new(),
             autonat_status: String::new(),
+            hole_punch_status: String::new(),
+            relay_summary: String::new(),
             dht_announced: live.dht_announced,
             dht_announce_status: live.dht_announce_status.clone(),
             dht_announce_at: live.dht_announce_at,
@@ -320,6 +353,8 @@ pub fn snapshot() -> NetworkDetails {
     details.interfaces = cached_interfaces();
     details.dht_status = details.dht_status_summary();
     details.autonat_status = details.autonat_status_summary();
+    details.hole_punch_status = details.hole_punch_status_summary();
+    details.relay_summary = details.relay_status_summary();
     details
 }
 

@@ -1377,6 +1377,8 @@ mod render_tests {
         };
         network.dht_status = network.dht_status_summary();
         network.autonat_status = network.autonat_status_summary();
+        network.hole_punch_status = network.hole_punch_status_summary();
+        network.relay_summary = network.relay_status_summary();
         state.network = network;
 
         terminal
@@ -1399,7 +1401,7 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("Hole punching: 1/3 attempts succeeded"),
+            text.contains("Hole punching: 1/3 succeeded"),
             "got: {text:?}"
         );
         assert!(

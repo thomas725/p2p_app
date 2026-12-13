@@ -4,7 +4,6 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'frb_generated.dart';
-
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Everything the "network details" views show.
@@ -69,8 +68,14 @@ class NetworkDetails {
   /// Canonical DHT status summary shown by frontends.
   final String dhtStatus;
 
-  /// Canonical AutoNAT status summary shown by frontends.
+  /// Canonical `AutoNAT` status summary shown by frontends.
   final String autonatStatus;
+
+  /// Canonical hole-punch status summary shown by frontends.
+  final String holePunchStatus;
+
+  /// Canonical relay status summary shown by frontends.
+  final String relaySummary;
 
   /// Whether our peer record was published to the DHT.
   final bool dhtAnnounced;
@@ -103,6 +108,8 @@ class NetworkDetails {
     required this.dhtRoutingCacheHints,
     required this.dhtStatus,
     required this.autonatStatus,
+    required this.holePunchStatus,
+    required this.relaySummary,
     required this.dhtAnnounced,
     required this.dhtAnnounceStatus,
     this.dhtAnnounceAt,
@@ -131,6 +138,8 @@ class NetworkDetails {
       dhtRoutingCacheHints.hashCode ^
       dhtStatus.hashCode ^
       autonatStatus.hashCode ^
+      holePunchStatus.hashCode ^
+      relaySummary.hashCode ^
       dhtAnnounced.hashCode ^
       dhtAnnounceStatus.hashCode ^
       dhtAnnounceAt.hashCode;
@@ -161,6 +170,8 @@ class NetworkDetails {
           dhtRoutingCacheHints == other.dhtRoutingCacheHints &&
           dhtStatus == other.dhtStatus &&
           autonatStatus == other.autonatStatus &&
+          holePunchStatus == other.holePunchStatus &&
+          relaySummary == other.relaySummary &&
           dhtAnnounced == other.dhtAnnounced &&
           dhtAnnounceStatus == other.dhtAnnounceStatus &&
           dhtAnnounceAt == other.dhtAnnounceAt;

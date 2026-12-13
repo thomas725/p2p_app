@@ -356,3 +356,29 @@ fn network_details_json_includes_dht_status() {
         "connected (Server, 1 routing peers, 4 cached hints; bootstrap 2 ok / 3 failed)"
     );
 }
+
+#[test]
+fn network_details_autonat_hole_punch_and_relay_summaries() {
+    let mut details = p2p_app::net_diag::NetworkDetails {
+        nat_status: "Public".to_string(),
+        nat_public_addr: Some("/ip4/198.51.100.9/tcp/4001".to_string()),
+        nat_probe_successes: 2,
+        nat_probe_failures: 1,
+        hole_punch_attempts: 3,
+        hole_punch_successes: 1,
+        relay_reservations: vec!["12D3KooWRelay".to_string()],
+        relay_status: "Reserved via 12D3KooWRelay".to_string(),
+        ..p2p_app::net_diag::NetworkDetails::default()
+    };
+    assert_eq!(
+        details.autonat_status_summary(),
+        "Public (/ip4/198.51.100.9/tcp/4001) — probes 2 ok / 1 failed"
+    );
+    assert_eq!(details.hole_punch_status_summary(), "1/3 succeeded");
+    assert_eq!(
+        details.relay_status_summary(),
+        "Reserved via 12D3KooWRelay (12D3KooWRelay)"
+    );
+    details.relay_reservations.clear();
+    assert_eq!(details.relay_status_summary(), "Reserved via 12D3KooWRelay");
+}

@@ -1373,16 +1373,13 @@ class _SettingsState extends State<Settings> {
             _statusRow(
               Icons.swap_horiz,
               'Hole punching',
-              '${net.holePunchSuccesses}/${net.holePunchAttempts} succeeded',
+              net.holePunchStatus,
               key: const Key('network-hole-punching'),
             ),
             _statusRow(
               Icons.alt_route,
               'Relay',
-              net.relayReservations.isEmpty
-                  ? net.relayStatus
-                  : '${net.relayStatus} '
-                        '(${net.relayReservations.join(', ')})',
+              net.relaySummary,
               key: const Key('network-relay'),
             ),
             _statusRow(

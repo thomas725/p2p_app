@@ -88,6 +88,8 @@ final _network = NetworkDetails(
       'connected (Server, 7 routing peers, 3 cached hints; bootstrap 2 ok / 0 failed)',
   autonatStatus:
       'Public (/ip4/198.51.100.9/tcp/4001) — probes 2 ok / 1 failed',
+  holePunchStatus: '1/3 succeeded',
+  relaySummary: 'Reserved via 12D3KooWRelay (12D3KooWRelay)',
   dhtAnnounced: true,
   dhtAnnounceStatus: 'Published to DHT',
   dhtAnnounceAt: 1700000000,
@@ -116,6 +118,8 @@ NetworkDetails _networkWithListenAddrs(List<String> listenAddrs) {
     dhtRoutingCacheHints: _network.dhtRoutingCacheHints,
     dhtStatus: _network.dhtStatus,
     autonatStatus: _network.autonatStatus,
+    holePunchStatus: _network.holePunchStatus,
+    relaySummary: _network.relaySummary,
     dhtAnnounced: _network.dhtAnnounced,
     dhtAnnounceStatus: _network.dhtAnnounceStatus,
     dhtAnnounceAt: _network.dhtAnnounceAt,
