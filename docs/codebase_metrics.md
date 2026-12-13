@@ -10,8 +10,8 @@
 | Avg Lines/Rust File   |       451 |
 | Avg Chars/Rust File   |    17,233 |
 | Total Dart Files      |        70 |
-| Total Dart Lines      |    33,690 |
-| Total Dart Chars      | 1,075,788 |
+| Total Dart Lines      |    33,691 |
+| Total Dart Chars      | 1,075,804 |
 | Avg Lines/Dart File   |       481 |
 | Avg Chars/Dart File   |    15,368 |
 | Total Kotlin Files    |         5 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 192 files, 87,602 lines, 3,131,918 characters
+**Grand Total:** 192 files, 87,603 lines, 3,131,934 characters
 
 ## Rust Source Files
 
@@ -185,7 +185,7 @@
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
-| unit   | unit_bin_tui_render_loop_mod.rs    |   654 | 23444 |     4 | Unit tests for TUI render loop        |
+| unit   | unit_bin_tui_render_loop_mod.rs    |   653 | 23462 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
 | unit   | unit_bin_tui_state.rs              |  1988 | 67233 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8612 |     5 | Unit tests for TUI test helpers       |
@@ -229,7 +229,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1754 | 60673 |     9 | Test file                             |
 
-**Total:** 78 test files, 49,674 lines, 1,704,820 characters
+**Total:** 78 test files, 49,673 lines, 1,704,838 characters
 
 ## Dart Source Files
 
@@ -296,7 +296,7 @@
 | lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
 | lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
 | lib          | notifications.dart               |     3 |  7063 |   203 |        - |       - | Dart source file                 |
-| lib          | notifications_platform.dart      |     3 |  3142 |   102 |        - |       - | Dart source file                 |
+| lib          | notifications_platform.dart      |     3 |  3158 |   103 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
 | lib          | reply.dart                       |     4 |  2991 |    80 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart               |     1 |  1171 |    29 |        - |       - | Dart source file                 |
@@ -306,7 +306,7 @@
 | lib          | ui_utils.dart                    |     3 |  3120 |    88 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 70 files, 33,690 lines, 1,075,788 characters
+**Total:** 70 files, 33,691 lines, 1,075,804 characters
 
 ## Dart Test Files
 
