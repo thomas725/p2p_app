@@ -478,6 +478,28 @@ void main() {
     expect(find.text('Never'), findsNothing);
   });
 
+  testWidgets('Last connection lost shows Never when no connection was seen', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        liveStatus: const LiveStatus(
+          connectedCount: 0,
+          connectedPeerIds: [],
+          listenAddresses: [],
+        ),
+        peers: const [],
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Last connection lost'), findsOneWidget);
+    expect(find.text('Never'), findsOneWidget);
+  });
+
   testWidgets('Help card opens and closes the controls dialog', (tester) async {
     _useTallSurface(tester);
     await tester.pumpWidget(_app(userId: 'user-abc', devices: const []));
