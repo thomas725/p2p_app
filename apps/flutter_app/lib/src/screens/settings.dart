@@ -443,7 +443,7 @@ class _SettingsState extends State<Settings> {
   Future<void> _refreshNetworkSize() async {
     try {
       final label = await nodeApi.networkSizeLabel(
-        peerCount: _live.connectedCount,
+        peerCount: _live.connectedPeerIds.length,
       );
       if (mounted && label != _networkSize) {
         setState(() => _networkSize = label);
@@ -1491,12 +1491,9 @@ class _SettingsState extends State<Settings> {
   List<Widget> _connectedPeersBlock() {
     final lastConnection = _live.lastConnection;
     final disconnected = _live.connectedPeerIds.isEmpty;
+    final connectedCount = _live.connectedPeerIds.length;
     return [
-      _statusRow(
-        Icons.link,
-        'Connected peers',
-        _live.connectedCount.toString(),
-      ),
+      _statusRow(Icons.link, 'Connected peers', connectedCount.toString()),
       if (disconnected)
         _statusRow(
           Icons.history,
