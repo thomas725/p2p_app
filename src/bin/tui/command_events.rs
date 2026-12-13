@@ -520,10 +520,11 @@ async fn handle_device_binding_intro(state: &SharedState, peer_id: String, devic
 }
 
 /// Our install was bound into a foreign user: confirm via popup and re-resolve
-/// the identity shown on the Settings tab.
+/// the identity and roster shown by the UI.
 async fn handle_device_binding_received(state: &SharedState, user_id: String) {
     p2plog_debug(format!("This device was bound into user {user_id}"));
     let mut s = state.lock().await;
     s.popup = Some(p2p_app::fmt::device_binding_received_notice(&user_id));
     s.refresh_my_user();
+    s.resort_peers();
 }
