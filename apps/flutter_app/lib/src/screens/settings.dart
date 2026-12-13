@@ -1506,8 +1506,12 @@ class _SettingsState extends State<Settings> {
   }
 
   List<Widget> _connectedPeerRows() {
+    final ids = _rustSortPeerIds(_live.connectedPeerIds);
+    _resolvedPeerDisplays.removeWhere(
+      (id, _) => !_live.connectedPeerIds.contains(id),
+    );
     return [
-      for (final id in _rustSortPeerIds(_live.connectedPeerIds))
+      for (final id in ids)
         InkWell(
           onTap: () => widget.onOpenPeerInfo(id),
           child: Padding(
