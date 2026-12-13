@@ -269,7 +269,10 @@ A companion `public_dht_addresses` setting restricts which local IPs may be
 announced; an empty list means **any available** and is the default. TUI Info,
 Flutter Settings, and web Settings all expose both choices. Public-DHT routing
 hints are also cached locally (`dht_routing_cache`) for warm startup dials; the
-cached-hint count is surfaced in network details.
+cached-hint count is surfaced in network details. Frontend-visible network
+status summaries and the last-connection display value are Rust-owned
+(`net_diag::NetworkDetails`, `connected::LastConnection`) so TUI/Flutter/web do
+not compose them independently.
 
 NAT'd nodes get relayed reachability. `P2P_RELAY` (comma-separated relay
 multiaddrs, each carrying `/p2p/<relay-peer-id>`) makes the swarm handler
