@@ -1250,6 +1250,29 @@ mod render_tests {
 
     #[test]
     #[cfg(test)]
+    fn test_settings_visual_lines_use_local_nickname_for_known_connected_peer() {
+        with_settings_db(|| {
+            let peer_id = "12D3KooWKnownPeerForSettingsNickname";
+            p2p_app::peers::save_peer(peer_id, &[]).expect("save peer");
+            p2p_app::nickname::set_peer_local_nickname(peer_id, "Alice").expect("set nickname");
+
+            let mut state = TuiRenderState::new();
+            state.connected_peer_ids = HashSet::from([peer_id.to_string()]);
+
+            let lines = settings_visual_lines(&state, 120);
+            let peer_line = lines
+                .iter()
+                .find(|line| line.peer_id.as_deref() == Some(peer_id))
+                .expect("connected peer row");
+
+            let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
+            assert!(peer_line.text.contains(&format!("Alice ({suffix})")), "{}", peer_line.text);
+            assert!(!peer_line.text.contains(peer_id));
+        });
+    }
+
+    #[test]
+    #[cfg(test)]
     fn test_settings_visual_lines_use_short_id_for_unknown_connected_peer() {
         with_settings_db(|| {
             let peer_id = "12D3KooWUnknownPeerForSettingsRender";
