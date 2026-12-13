@@ -848,5 +848,6 @@ void main() {
 
     expect(find.text('Network name'), findsOneWidget);
     expect(find.text('test-net'), findsOneWidget);
+    expect(find.text('Network size'), findsOneWidget);
   });
 }
