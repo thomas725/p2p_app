@@ -75,6 +75,8 @@ the smallest footprint (reads stdin, prints to stderr).
 * As a user I want to send a file to a peer and see it in the conversation.
 * As a mobile user I want the app to keep running in the background (Android
   foreground service holding the mDNS multicast lock) so I stay reachable.
+* As a user I want Settings/Info to show my network/topic and last-connection
+  status so I can tell whether discovery is working.
 
 This is a sample, not the catalogue: the open stories and their acceptance
 criteria live in [`docs/backlog.md`](docs/backlog.md), and the full original set
