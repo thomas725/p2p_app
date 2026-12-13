@@ -839,6 +839,7 @@ class _HomeScreenState extends State<HomeScreen> {
         devicePubkey: devicePubkey,
         accept: (id, pubkey) async {
           await nodeApi.acceptDeviceBinding(peerId: id, devicePubkey: pubkey);
+          if (!mounted) return;
           _refreshRoster();
           _refreshIdentity();
         },
