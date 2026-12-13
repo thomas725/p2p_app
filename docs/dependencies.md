@@ -178,6 +178,12 @@ not ignored in `.cargo/audit.toml`. `cargo outdated` is **informational**: it
 exits 0 by default and its rows include transitive pins no repo change can
 move, so it must not gate the workflow.
 
+### Unused-dependency spot check
+
+- 2026-12-13: `cargo machete --with-metadata` reported no unused dependencies
+  for the workspace scan (it emitted a metadata error for the out-of-workspace
+  vendored `vendor/snow-0.10.0` patch directory, but completed the scan).
+
 ## Conventions
 
 - **Pin what must not drift.** `libp2p`, `libp2p-identity`, `flutter_rust_bridge`,
