@@ -771,6 +771,7 @@ pub fn build_behaviour(
         // (avoids holding the global DHT's record set in memory).
         let mut kad = libp2p::kad::Behaviour::new(key.public().to_peer_id(), store);
         kad.set_mode(Some(libp2p::kad::Mode::Client));
+        crate::net_diag::record_dht_mode("Client");
         kad
     };
     #[cfg(feature = "kad")]

@@ -362,7 +362,7 @@ async fn start_peer_lookup(
 /// and reach us. The record is keyed by our peer ID and carries the addresses
 /// we believe are reachable (confirmed external addresses first).
 #[cfg(feature = "kad")]
-fn maybe_announce(swarm: &mut Swarm<AppBehaviour>) {
+fn maybe_announce(_swarm: &mut Swarm<AppBehaviour>) {
     // LAN-only mode (US-051): never publish our record to the global DHT.
     if crate::settings::lan_only() {
         return;
@@ -370,32 +370,15 @@ fn maybe_announce(swarm: &mut Swarm<AppBehaviour>) {
     if !crate::net_diag::announce_due() {
         return;
     }
-    let details = crate::net_diag::snapshot();
-    if details.dht_routing_peers == 0 {
-        return;
-    }
-    let allowed_ips = crate::settings::public_dht_addresses();
-    let addresses =
-        details.announce_addresses_for_ips(&swarm.local_peer_id().to_string(), &allowed_ips);
-    if addresses.is_empty() {
-        return;
-    }
-    let peer_id = swarm.local_peer_id().to_string();
-    let key = libp2p::kad::RecordKey::new(&format!("/p2p-chat/peer/{peer_id}"));
-    let Some(value) =
-        crate::net_diag::announce_record_json(&peer_id, &addresses, details.nat_status == "Public")
-    else {
-        return;
-    };
-    let record = libp2p::kad::Record::new(key, value);
+    // The public IPFS/Amino DHT rejects custom /p2p-chat/peer/... records, so
+    // put_record cannot succeed there. Peer discovery uses Kademlia peer routing
+    // (get_closest_peers -> PeerInfo) instead; see docs/peer_discovery_by_id.md.
+    // Keep the status explicit rather than spamming failed put_record attempts.
     crate::net_diag::record_dht_announce_attempt();
-    if let Err(e) = swarm
-        .behaviour_mut()
-        .kad
-        .put_record(record, libp2p::kad::Quorum::One)
-    {
-        crate::net_diag::record_dht_announce_result(false, &format!("Announce failed: {e}"));
-    }
+    crate::net_diag::record_dht_announce_result(
+        false,
+        "Not published: public IPFS DHT rejects custom records (peer routing is used)",
+    );
 }
 
 /// Circuit-relay reservation bookkeeping for one running node.
