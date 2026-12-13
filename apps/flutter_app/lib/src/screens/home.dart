@@ -804,6 +804,18 @@ class _HomeScreenState extends State<HomeScreen> {
     await _refreshRoster();
   }
 
+  /// Resolve a peer id to the best available display name: roster entry,
+  /// Rust-owned resolver, then local short-id fallback.
+  Future<String> _displayNameForPeer(String peerId) async {
+    final peer = _peers.where((p) => p.peerId == peerId).firstOrNull;
+    if (peer != null) return peer.displayName;
+    try {
+      return await nodeApi.peerDisplayNameOrShort(peerId);
+    } catch (_) {
+      return shortIdTail(peerId);
+    }
+  }
+
   /// Prompt to bind an incoming device into this account. Deduplicates by
   /// peer_id so retransmitted intros never stack dialogs.
   Future<void> _handleDeviceBindingIntro(
@@ -812,17 +824,7 @@ class _HomeScreenState extends State<HomeScreen> {
   ) async {
     if (_pendingDeviceBindings.containsKey(peerId)) return;
     _pendingDeviceBindings[peerId] = devicePubkey;
-    final peer = _peers.where((p) => p.peerId == peerId).firstOrNull;
-    String displayName;
-    if (peer != null) {
-      displayName = peer.displayName;
-    } else {
-      try {
-        displayName = await nodeApi.peerDisplayNameOrShort(peerId);
-      } catch (_) {
-        displayName = shortIdTail(peerId);
-      }
-    }
+    final displayName = await _displayNameForPeer(peerId);
     if (!mounted) return;
     try {
       await promptDeviceBinding(
@@ -1135,17 +1137,7 @@ class _HomeScreenState extends State<HomeScreen> {
       }
       return;
     }
-    final peer = _peers.where((p) => p.peerId == peerId).firstOrNull;
-    String displayName;
-    if (peer != null) {
-      displayName = peer.displayName;
-    } else {
-      try {
-        displayName = await nodeApi.peerDisplayNameOrShort(peerId);
-      } catch (_) {
-        displayName = shortIdTail(peerId);
-      }
-    }
+    final displayName = await _displayNameForPeer(peerId);
     if (!mounted) return;
     _activeCallId = callId;
     await Navigator.of(context).push(
