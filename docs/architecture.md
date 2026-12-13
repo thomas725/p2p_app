@@ -117,7 +117,7 @@ The libp2p behaviour set (`src/behavior.rs`):
 
 | Behaviour | Protocol | Carries |
 |---|---|---|
-| `gossipsub` | the chat topic | broadcast messages, group messages, group backfill requests |
+| `gossipsub` | the chat topic (`CHAT_TOPIC`, exposed via Rust API/web/NodeApi) | broadcast messages, group messages, group backfill requests |
 | `request_response` | `/p2p-chat/dm/1.0.0` | direct messages |
 | `device_binding` | `/p2p-chat/device-binding/1.0.0` | intro + signed claim exchange |
 | `call_signaling` | `/p2p-chat/call/1.0.0` | call setup/accept/decline/end |
