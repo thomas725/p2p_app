@@ -1201,6 +1201,30 @@ fn test_process_swarm_event_broadcast_adds_message() {
 }
 
 #[test]
+fn test_process_swarm_event_device_binding_received_sets_popup() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let state = Arc::new(Mutex::new(test_app_state()));
+        let (swarm_cmd_tx, _) = mpsc::channel(1);
+
+        process_swarm_event(
+            SwarmEvent::DeviceBindingReceived {
+                user_id: "12D3KooWUserBoundToThisDevice".to_string(),
+            },
+            &state,
+            &swarm_cmd_tx,
+        )
+        .await;
+
+        let s = state.lock().await;
+        assert_eq!(
+            s.popup.as_deref(),
+            Some("This device was bound into user ice")
+        );
+    });
+}
+
+#[test]
 fn test_process_swarm_event_dm_adds_message() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
