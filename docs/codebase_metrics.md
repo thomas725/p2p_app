@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       117 |
-| Total Rust Lines      |    52,889 |
-| Total Rust Chars      | 2,018,134 |
-| Avg Lines/Rust File   |       452 |
-| Avg Chars/Rust File   |    17,249 |
+| Total Rust Lines      |    52,853 |
+| Total Rust Chars      | 2,016,633 |
+| Avg Lines/Rust File   |       451 |
+| Avg Chars/Rust File   |    17,236 |
 | Total Dart Files      |        70 |
-| Total Dart Lines      |    33,677 |
-| Total Dart Chars      | 1,075,319 |
+| Total Dart Lines      |    33,685 |
+| Total Dart Chars      | 1,075,476 |
 | Avg Lines/Dart File   |       481 |
-| Avg Chars/Dart File   |    15,361 |
+| Avg Chars/Dart File   |    15,363 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 192 files, 87,632 lines, 3,133,209 characters
+**Grand Total:** 192 files, 87,604 lines, 3,131,865 characters
 
 ## Rust Source Files
 
@@ -56,7 +56,7 @@
 | src                     | net_diag.rs            |     4 | 28161 |   779 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
-| src                     | nickname.rs            |     5 | 17588 |   465 |        - |       - | Nickname management                                |
+| src                     | nickname.rs            |     5 | 16087 |   429 |        - |       - | Nickname management                                |
 | src                     | notifications.rs       |     3 | 10739 |   300 |        - |       - | Source file                                        |
 | src                     | peer_lookup.rs         |     5 |  3246 |    88 |        - |       - | Source file                                        |
 | src                     | peers.rs               |     4 | 11161 |   313 |        - |       - | Peer management & tracking                         |
@@ -144,7 +144,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 117 files, 52,889 lines, 2,018,134 characters
+**Total:** 117 files, 52,853 lines, 2,016,633 characters
 
 ## Rust Test Files
 
@@ -266,7 +266,7 @@
 | lib          | dm_chat.dart                     |     8 | 30262 |   851 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 15787 |   456 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |     9 |  7448 |   247 |        - |       - | Group list screen                |
-| lib          | home.dart                        |    10 | 69626 |  1946 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                        |    10 | 69783 |  1954 |        - |       - | App shell & broadcast chat       |
 | lib          | location_share.dart              |    10 | 13763 |   429 |        - |       - | Dart source file                 |
 | lib          | location_track.dart              |    13 |  7613 |   248 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                     |    10 |  4040 |   138 |        - |       - | Log tab screen                   |
@@ -306,7 +306,7 @@
 | lib          | ui_utils.dart                    |     3 |  3120 |    88 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 70 files, 33,677 lines, 1,075,319 characters
+**Total:** 70 files, 33,685 lines, 1,075,476 characters
 
 ## Dart Test Files
 
