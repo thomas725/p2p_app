@@ -232,8 +232,8 @@ class _HomeScreenState extends State<HomeScreen> {
   /// captured when the route was pushed.
   final ValueNotifier<List<String>> _sharePeerIds = ValueNotifier(const []);
 
-  int _connectedCount = 0;
   final List<String> _connectedPeerIds = [];
+  int get _connectedCount => _connectedPeerIds.length;
   final List<String> _listenAddresses = [];
 
   /// Single Rust-owned snapshot for the Settings "Last connection lost" row.
@@ -969,7 +969,6 @@ class _HomeScreenState extends State<HomeScreen> {
               !_connectedPeerIds.contains(event.peerId!)) {
             _connectedPeerIds.add(event.peerId!);
           }
-          _connectedCount = _connectedPeerIds.length;
         });
         _refreshRoster();
         break;
@@ -1053,7 +1052,6 @@ class _HomeScreenState extends State<HomeScreen> {
           if (event.peerId != null) {
             _connectedPeerIds.remove(event.peerId!);
           }
-          _connectedCount = _connectedPeerIds.length;
           // Rust mints the timestamp at close time and resolves the display
           // name from the canonical lookup, so use its DTO verbatim — never
           // assemble a clock or petname here.
@@ -1354,7 +1352,6 @@ class _HomeScreenState extends State<HomeScreen> {
         await nodeApi.stopNode();
         setState(() {
           _serviceRunning = false;
-          _connectedCount = 0;
           _connectedPeerIds.clear();
           _listenAddresses.clear();
           _applyGroups(const []);
@@ -1374,7 +1371,6 @@ class _HomeScreenState extends State<HomeScreen> {
         }
         setState(() {
           _serviceRunning = true;
-          _connectedCount = 0;
           _connectedPeerIds.clear();
           _listenAddresses.clear();
           _lastConnection = null;
