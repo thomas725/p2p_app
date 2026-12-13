@@ -1022,6 +1022,7 @@ mod render_tests {
     fn test_full_frame_navigate_to_settings_shows_never_and_network_status() {
         let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
         let mut state = TuiRenderState::new();
+        state.network_size = "Small".to_string();
         let mut network = p2p_app::net_diag::NetworkDetails {
             dht_mode: "Server".to_string(),
             dht_connected: true,
@@ -1058,6 +1059,7 @@ mod render_tests {
             .collect();
         assert!(text.contains("Connected peers: 0"), "got: {text:?}");
         assert!(text.contains("Network name: test-net"), "got: {text:?}");
+        assert!(text.contains("Network size: Small"), "got: {text:?}");
         assert!(
             text.contains("Last connection lost: Never"),
             "got: {text:?}"
