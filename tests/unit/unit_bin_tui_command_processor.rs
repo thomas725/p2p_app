@@ -1202,6 +1202,13 @@ fn test_process_swarm_event_broadcast_adds_message() {
 
 #[test]
 fn test_process_swarm_event_device_binding_received_sets_popup() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
         let state = Arc::new(Mutex::new(test_app_state()));
@@ -1222,6 +1229,7 @@ fn test_process_swarm_event_device_binding_received_sets_popup() {
             Some("This device was bound into user ice")
         );
     });
+    p2p_app::db::reset_db_url();
 }
 
 #[test]
