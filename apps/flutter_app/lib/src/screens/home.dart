@@ -1042,10 +1042,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   event.notice ?? event.content ?? 'Friend request received',
               respond: _respondFriendRequest,
               activeDismissers: _friendRequestDismissers,
-            ).whenComplete(() {
-              _activeFriendRequests.remove(event.requestId);
-              _friendRequestDismissers.remove(event.requestId);
-            }),
+            )
+                .catchError((Object e) {
+                  debugPrint('Failed to handle friend request: $e');
+                  if (mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Friend request failed: $e')),
+                    );
+                  }
+                  return null;
+                })
+                .whenComplete(() {
+                  _activeFriendRequests.remove(event.requestId);
+                  _friendRequestDismissers.remove(event.requestId);
+                }),
           );
         }
         break;
