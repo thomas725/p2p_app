@@ -77,6 +77,9 @@ class NetworkDetails {
   /// Canonical relay status summary shown by frontends.
   final String relaySummary;
 
+  /// Canonical DHT announcement summary shown by frontends.
+  final String dhtAnnouncementSummary;
+
   /// Whether our peer record was published to the DHT.
   final bool dhtAnnounced;
 
@@ -110,6 +113,7 @@ class NetworkDetails {
     required this.autonatStatus,
     required this.holePunchStatus,
     required this.relaySummary,
+    required this.dhtAnnouncementSummary,
     required this.dhtAnnounced,
     required this.dhtAnnounceStatus,
     this.dhtAnnounceAt,
@@ -140,6 +144,7 @@ class NetworkDetails {
       autonatStatus.hashCode ^
       holePunchStatus.hashCode ^
       relaySummary.hashCode ^
+      dhtAnnouncementSummary.hashCode ^
       dhtAnnounced.hashCode ^
       dhtAnnounceStatus.hashCode ^
       dhtAnnounceAt.hashCode;
@@ -172,6 +177,7 @@ class NetworkDetails {
           autonatStatus == other.autonatStatus &&
           holePunchStatus == other.holePunchStatus &&
           relaySummary == other.relaySummary &&
+          dhtAnnouncementSummary == other.dhtAnnouncementSummary &&
           dhtAnnounced == other.dhtAnnounced &&
           dhtAnnounceStatus == other.dhtAnnounceStatus &&
           dhtAnnounceAt == other.dhtAnnounceAt;

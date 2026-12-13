@@ -23,11 +23,13 @@ void main() {
       'dhtBootstrapSuccesses': 1,
       'dhtBootstrapFailures': 0,
       'dhtRoutingCacheHints': 7,
-      'dhtStatus': 'connected (Server, 4 routing peers, 7 cached hints; bootstrap 1 ok / 0 failed)',
+      'dhtStatus':
+          'connected (Server, 4 routing peers, 7 cached hints; bootstrap 1 ok / 0 failed)',
       'autonatStatus':
           'Public (/ip4/203.0.113.7/tcp/4001) — probes 1 ok / 0 failed',
       'holePunchStatus': '1/2 succeeded',
       'relaySummary': 'Reserved via 12D3KooWRelay (12D3KooWRelay)',
+      'dhtAnnouncementSummary': 'Not announced yet',
       'dhtAnnounced': false,
       'dhtAnnounceStatus': 'Not announced yet',
       'dhtAnnounceAt': null,
@@ -45,6 +47,7 @@ void main() {
     );
     expect(details.holePunchStatus, '1/2 succeeded');
     expect(details.relaySummary, 'Reserved via 12D3KooWRelay (12D3KooWRelay)');
+    expect(details.dhtAnnouncementSummary, 'Not announced yet');
   });
 
   test('networkDetailsFromJson defaults missing cached hint count to zero', () {
@@ -77,5 +80,6 @@ void main() {
     expect(details.autonatStatus, '');
     expect(details.holePunchStatus, '');
     expect(details.relaySummary, '');
+    expect(details.dhtAnnouncementSummary, '');
   });
 }

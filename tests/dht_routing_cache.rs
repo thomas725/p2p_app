@@ -381,4 +381,13 @@ fn network_details_autonat_hole_punch_and_relay_summaries() {
     );
     details.relay_reservations.clear();
     assert_eq!(details.relay_status_summary(), "Reserved via 12D3KooWRelay");
+    details.dht_announced = true;
+    details.dht_announce_status = "Published to DHT".to_string();
+    assert_eq!(
+        details.dht_announcement_summary_text(),
+        "Announced (Published to DHT)"
+    );
+    details.dht_announced = false;
+    details.dht_announce_status = "Not announced yet".to_string();
+    assert_eq!(details.dht_announcement_summary_text(), "Not announced yet");
 }

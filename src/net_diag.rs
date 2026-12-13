@@ -87,6 +87,8 @@ pub struct NetworkDetails {
     pub hole_punch_status: String,
     /// Canonical relay status summary shown by frontends.
     pub relay_summary: String,
+    /// Canonical DHT announcement summary shown by frontends.
+    pub dht_announcement_summary: String,
     /// Whether our peer record was published to the DHT.
     pub dht_announced: bool,
     /// Last DHT announcement status line.
@@ -121,6 +123,7 @@ impl Default for NetworkDetails {
             autonat_status: String::new(),
             hole_punch_status: String::new(),
             relay_summary: String::new(),
+            dht_announcement_summary: String::new(),
             dht_announced: false,
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
@@ -129,6 +132,7 @@ impl Default for NetworkDetails {
         value.autonat_status = value.autonat_status_summary();
         value.hole_punch_status = value.hole_punch_status_summary();
         value.relay_summary = value.relay_status_summary();
+        value.dht_announcement_summary = value.dht_announcement_summary_text();
         value
     }
 }
@@ -185,6 +189,16 @@ impl NetworkDetails {
                 self.relay_status,
                 self.relay_reservations.join(", ")
             )
+        }
+    }
+
+    /// Canonical DHT announcement summary shown by both frontends.
+    #[must_use]
+    pub fn dht_announcement_summary_text(&self) -> String {
+        if self.dht_announced {
+            format!("Announced ({})", self.dht_announce_status)
+        } else {
+            self.dht_announce_status.clone()
         }
     }
 
@@ -345,6 +359,7 @@ pub fn snapshot() -> NetworkDetails {
             autonat_status: String::new(),
             hole_punch_status: String::new(),
             relay_summary: String::new(),
+            dht_announcement_summary: String::new(),
             dht_announced: live.dht_announced,
             dht_announce_status: live.dht_announce_status.clone(),
             dht_announce_at: live.dht_announce_at,
@@ -355,6 +370,7 @@ pub fn snapshot() -> NetworkDetails {
     details.autonat_status = details.autonat_status_summary();
     details.hole_punch_status = details.hole_punch_status_summary();
     details.relay_summary = details.relay_status_summary();
+    details.dht_announcement_summary = details.dht_announcement_summary_text();
     details
 }
 

@@ -5274,8 +5274,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   NetworkDetails dco_decode_network_details(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 26)
-      throw Exception('unexpected arr length: expect 26 but see ${arr.length}');
+    if (arr.length != 27)
+      throw Exception('unexpected arr length: expect 27 but see ${arr.length}');
     return NetworkDetails(
       interfaces: dco_decode_list_network_interface_info(arr[0]),
       listenAddrs: dco_decode_list_String(arr[1]),
@@ -5300,9 +5300,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       autonatStatus: dco_decode_String(arr[20]),
       holePunchStatus: dco_decode_String(arr[21]),
       relaySummary: dco_decode_String(arr[22]),
-      dhtAnnounced: dco_decode_bool(arr[23]),
-      dhtAnnounceStatus: dco_decode_String(arr[24]),
-      dhtAnnounceAt: dco_decode_opt_box_autoadd_f_64(arr[25]),
+      dhtAnnouncementSummary: dco_decode_String(arr[23]),
+      dhtAnnounced: dco_decode_bool(arr[24]),
+      dhtAnnounceStatus: dco_decode_String(arr[25]),
+      dhtAnnounceAt: dco_decode_opt_box_autoadd_f_64(arr[26]),
     );
   }
 
@@ -6730,6 +6731,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_autonatStatus = sse_decode_String(deserializer);
     var var_holePunchStatus = sse_decode_String(deserializer);
     var var_relaySummary = sse_decode_String(deserializer);
+    var var_dhtAnnouncementSummary = sse_decode_String(deserializer);
     var var_dhtAnnounced = sse_decode_bool(deserializer);
     var var_dhtAnnounceStatus = sse_decode_String(deserializer);
     var var_dhtAnnounceAt = sse_decode_opt_box_autoadd_f_64(deserializer);
@@ -6757,6 +6759,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       autonatStatus: var_autonatStatus,
       holePunchStatus: var_holePunchStatus,
       relaySummary: var_relaySummary,
+      dhtAnnouncementSummary: var_dhtAnnouncementSummary,
       dhtAnnounced: var_dhtAnnounced,
       dhtAnnounceStatus: var_dhtAnnounceStatus,
       dhtAnnounceAt: var_dhtAnnounceAt,
@@ -8168,6 +8171,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.autonatStatus, serializer);
     sse_encode_String(self.holePunchStatus, serializer);
     sse_encode_String(self.relaySummary, serializer);
+    sse_encode_String(self.dhtAnnouncementSummary, serializer);
     sse_encode_bool(self.dhtAnnounced, serializer);
     sse_encode_String(self.dhtAnnounceStatus, serializer);
     sse_encode_opt_box_autoadd_f_64(self.dhtAnnounceAt, serializer);

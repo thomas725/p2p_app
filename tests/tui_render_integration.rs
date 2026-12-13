@@ -1379,6 +1379,7 @@ mod render_tests {
         network.autonat_status = network.autonat_status_summary();
         network.hole_punch_status = network.hole_punch_status_summary();
         network.relay_summary = network.relay_status_summary();
+        network.dht_announcement_summary = network.dht_announcement_summary_text();
         state.network = network;
 
         terminal
