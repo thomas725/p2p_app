@@ -28,8 +28,11 @@ fn display_name_if_known_or_short_uses_known_nickname() {
         p2p_app::peers::save_peer(peer_id, &[]).expect("save peer");
         p2p_app::nickname::set_peer_local_nickname(peer_id, "alice").expect("set nickname");
 
-        let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
         let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
-        assert_eq!(display, format!("alice ({suffix})"));
+        let expected = format!("alice ({suffix})");
+        let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
+        assert_eq!(display, expected);
+        let display_again = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
+        assert_eq!(display_again, expected, "resolved display should be stable/idempotent");
     });
 }
