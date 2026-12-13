@@ -1478,15 +1478,13 @@ class _SettingsState extends State<Settings> {
         _live.connectedCount.toString(),
       ),
       if (_live.connectedPeerIds.isEmpty)
-        _emptyDash()
-      else
-        ..._connectedPeerRows(),
-      if (_live.connectedCount == 0)
         _statusRow(
           Icons.history,
           'Last connection lost',
           lastConnection == null ? 'Never' : lastConnection.display,
-        ),
+        )
+      else
+        ..._connectedPeerRows(),
     ];
   }
 
