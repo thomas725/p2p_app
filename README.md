@@ -68,6 +68,8 @@ the smallest footprint (reads stdin, prints to stderr).
 * As a user I want peers to appear automatically (mDNS) without manual setup.
 * As a user I want to set a nickname (validated by Rust) so others can recognise
   me, and set per-peer nicknames.
+* As a user I want to filter contacts by name or id so I can find a person or
+  device quickly.
 * As a user I want a scrollable debug/log tab to watch connection and swarm
   events while troubleshooting.
 * As a user I want my identity, peers and message history persisted across
