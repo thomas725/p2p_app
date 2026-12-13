@@ -1,0 +1,16 @@
+use p2p_app::nickname::{NameOriginKind, name_origin};
+
+#[test]
+fn name_origin_prefers_local_then_received_then_generated() {
+    let local = name_origin(true, true);
+    assert_eq!(local.kind, NameOriginKind::LocalNickname);
+    assert_eq!(local.label, "Local nickname");
+
+    let received = name_origin(false, true);
+    assert_eq!(received.kind, NameOriginKind::ReceivedNickname);
+    assert_eq!(received.label, "Received nickname");
+
+    let generated = name_origin(false, false);
+    assert_eq!(generated.kind, NameOriginKind::GeneratedPetname);
+    assert_eq!(generated.label, "Generated petname");
+}
