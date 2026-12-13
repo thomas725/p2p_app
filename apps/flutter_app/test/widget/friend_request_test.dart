@@ -8,8 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' show MobilePeerStatus;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' show SwarmEventJson;
-import 'package:p2p_app_flutter/src/screens/home.dart'
-    show HomeScreen, promptFriendRequest;
+import 'package:p2p_app_flutter/src/screens/home.dart' show HomeScreen;
+import 'package:p2p_app_flutter/src/screens/identity_prompts.dart'
+    show promptFriendRequest;
 import 'package:p2p_app_flutter/src/screens/settings.dart';
 
 import '../helpers/fake_node_api.dart';

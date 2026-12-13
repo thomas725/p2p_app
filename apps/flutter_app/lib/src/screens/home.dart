@@ -35,6 +35,7 @@ import 'package:p2p_app_flutter/src/screens/share_discovery.dart';
 import 'package:p2p_app_flutter/src/screens/share_list.dart'
     show ShareDetailScreen, ShareListScreen;
 import 'package:p2p_app_flutter/src/screens/settings.dart';
+import 'package:p2p_app_flutter/src/screens/identity_prompts.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/blocklist.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
@@ -47,103 +48,6 @@ import 'package:p2p_app_flutter/src/util/share_folders.dart'
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedShareActionPeerIds;
 
-/// Prompt whether to bind an incoming device into this account. Shown when a
-/// peer's `device_binding_intro` arrives; accepting mints a signed claim that
-/// adds that peer's device to our user's device-set.
-///
-/// [accept] performs the bind (defaults to the FFI-backed `acceptDeviceBinding`
-/// in production; injectable for widget tests).
-Future<void> promptDeviceBinding(
-  BuildContext context, {
-  required String peerId,
-  required String displayName,
-  required Uint8List devicePubkey,
-  required Future<void> Function(String peerId, Uint8List devicePubkey) accept,
-}) async {
-  final allowed = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: const Text('Link device to my account?'),
-      content: Text('Allow $displayName to join your account as a device?'),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Decline'),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(ctx, true),
-          child: const Text('Allow'),
-        ),
-      ],
-    ),
-  );
-  if (allowed == true) {
-    await accept(peerId, devicePubkey);
-  }
-}
-
-/// Prompt for an explicit decision on a signed friend request (phase 3). The
-/// invite was already signature-checked and stored by Rust; declining writes no
-/// contact and accepting is the only path that may persist one.
-///
-/// [responder] is the inviter's install peer id from the incoming event: Rust
-/// matches it against the stored invite's sender before signing the decision.
-/// It is deliberately not this install's own peer id.
-///
-/// [respond] performs the signed decision (defaults to the FFI-backed
-/// `respondFriendRequest` in production; injectable for widget tests).
-/// [activeDismissers] lets the caller dismiss a stale dialog when Rust resolves
-/// the same request id out of band.
-Future<bool?> promptFriendRequest(
-  BuildContext context, {
-  required String requestId,
-  required String responder,
-  required String notice,
-  required Future<void> Function(
-    String requestId,
-    String responder,
-    bool accepted,
-  )
-  respond,
-  Map<String, VoidCallback>? activeDismissers,
-}) async {
-  var registered = false;
-  final accepted = await showDialog<bool>(
-    context: context,
-    builder: (ctx) {
-      if (!registered) {
-        registered = true;
-        activeDismissers?[requestId] = () {
-          if (ctx.mounted) Navigator.of(ctx).pop();
-        };
-      }
-      return AlertDialog(
-        key: const Key('friend-request-dialog'),
-        title: const Text('Friend request'),
-        content: Text(notice),
-        actions: [
-          TextButton(
-            key: const Key('friend-request-decline'),
-            onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Decline'),
-          ),
-          FilledButton(
-            key: const Key('friend-request-accept'),
-            onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Accept'),
-          ),
-        ],
-      );
-    },
-  );
-  activeDismissers?.remove(requestId);
-  if (accepted != null) {
-    await respond(requestId, responder, accepted);
-  }
-  return accepted;
-}
-
-/// Root tabbed screen: Broadcast chat, Contacts, Groups, Log, and Settings.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
