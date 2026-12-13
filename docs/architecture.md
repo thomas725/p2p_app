@@ -382,6 +382,12 @@ This is why the same user on two devices collapses into one **Contacts** row
 with expandable device sub-rows, while a peer with no binding is a plain
 single-device contact.
 
+Peer display labels are resolved in Rust (`nickname`/`fmt`): known peers prefer
+local nickname, then received nickname, then generated petname plus a short
+peer-id suffix; unknown peers fall back to the short id without creating a row.
+Frontends consume the same rule via DTO fields, `peerDisplayNameOrShort`
+(FRB/web/NodeApi), or direct Rust helpers in the TUI.
+
 ## Persistence
 
 SQLite via Diesel. Nineteen tables:
