@@ -1233,6 +1233,39 @@ fn test_process_swarm_event_device_binding_received_sets_popup() {
 }
 
 #[test]
+fn test_process_swarm_event_friend_request_resolved_sets_popup() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let state = Arc::new(Mutex::new(test_app_state()));
+        let (swarm_cmd_tx, _) = mpsc::channel(1);
+
+        process_swarm_event(
+            SwarmEvent::FriendRequestResolved {
+                request_id: "req-1".to_string(),
+                peer_id: "peer-1".to_string(),
+                display_label: Some("Alice".to_string()),
+                accepted: true,
+                notice: "Alice accepted".to_string(),
+            },
+            &state,
+            &swarm_cmd_tx,
+        )
+        .await;
+
+        let s = state.lock().await;
+        assert_eq!(s.popup.as_deref(), Some("Alice accepted"));
+    });
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_process_swarm_event_dm_adds_message() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
