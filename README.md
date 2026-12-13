@@ -79,6 +79,8 @@ the smallest footprint (reads stdin, prints to stderr).
   status so I can tell whether discovery is working.
 * As a user I want unknown peers to be shown by a stable short identifier so
   they remain recognizable before a nickname is known.
+* As a user I want DMs and call prompts to show the peer's resolved display
+  name (nickname/petname or short identifier) instead of a raw peer ID.
 
 This is a sample, not the catalogue: the open stories and their acceptance
 criteria live in [`docs/backlog.md`](docs/backlog.md), and the full original set
