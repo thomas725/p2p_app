@@ -45,7 +45,7 @@ pub fn chat_topic() -> String {
 /// rule. Unknown peers are not persisted.
 #[must_use]
 pub fn peer_display_name_or_short(peer_id: &str) -> String {
-    crate::nickname::get_peer_display_name_if_known_or_short(peer_id)
+    crate::nickname::get_peer_display_name_or_short(peer_id)
 }
 
 /// Number of cached public-DHT routing hints stored locally.

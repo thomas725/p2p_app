@@ -392,21 +392,14 @@ pub fn get_peer_display_name(peer_id: &str) -> color_eyre::Result<String> {
     Ok(crate::fmt::short_peer_id(peer_id))
 }
 
-/// Resolve a peer's display name, falling back to the short ID (last 8 chars)
-/// when the database-backed resolution fails.
+/// Resolve a peer's display name, falling back to the short ID (last 8 chars).
+///
+/// On DB resolution failure this returns the short-id fallback. Unknown peers
+/// are not persisted as contacts; known peers missing a generated nickname get
+/// one so the display stays stable and human-friendly.
 #[must_use]
 pub fn get_peer_display_name_or_short(peer_id: &str) -> String {
     get_peer_display_name(peer_id).unwrap_or_else(|_| crate::fmt::short_peer_id(peer_id))
-}
-
-/// Resolve a peer's display name only when the peer is already known locally.
-///
-/// Unknown peers are not persisted by display-name resolution and fall back to
-/// the short peer-id tail. Known peers missing a generated nickname get one so
-/// the display stays stable and human-friendly.
-#[must_use]
-pub fn get_peer_display_name_if_known_or_short(peer_id: &str) -> String {
-    get_peer_display_name_or_short(peer_id)
 }
 
 fn known_peer_missing_nickname(peer_id: &str, suffix: &str) -> Option<String> {
