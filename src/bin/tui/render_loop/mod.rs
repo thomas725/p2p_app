@@ -25,11 +25,11 @@ fn render_popup_text(state: &AppState) -> Option<String> {
         .device_binding_prompt
         .as_ref()
         .map(|p| {
+            let display = p2p_app::get_peer_display_name_or_short(&p.peer_id);
             format!(
-                "Device-binding intro from {} (pubkey {} bytes)\n\
-                 \nAccept with 'a' \u{b7} decline with 'd' or Esc",
-                p2p_app::get_peer_display_name_or_short(&p.peer_id),
-                p.device_pubkey.len()
+                "Link device to my account?\n\
+                 \nAllow {display} to join your account as a device?\n\
+                 \nAccept with 'a' \u{b7} decline with 'd' or Esc"
             )
         })
         .or_else(|| {

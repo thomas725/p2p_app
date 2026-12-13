@@ -331,9 +331,13 @@ fn test_device_binding_prompt_renders_and_wins_over_popup() {
         device_pubkey: vec![1, 2, 3],
     });
     let text = render_popup_text(&state).expect("prompt text");
-    assert!(text.contains("Device-binding intro"));
+    let expected = p2p_app::get_peer_display_name_or_short("12D3Koooprompt-peer");
+    assert!(text.contains("Link device to my account?"));
+    assert!(text.contains(&format!(
+        "Allow {expected} to join your account as a device?"
+    )));
     assert!(text.contains("Accept with 'a'"));
-    assert!(text.contains("pubkey 3 bytes"));
+    assert!(!text.contains("12D3Koooprompt-peer"));
     // app_state_to_render_state surfaces the same prompt text.
     let rs = app_state_to_render_state(&state);
     assert_eq!(rs.popup.as_deref(), Some(text.as_str()));
@@ -376,7 +380,8 @@ fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
         device_pubkey: vec![1],
     });
     let text = render_popup_text(&state).expect("device prompt wins");
-    assert!(text.contains("Device-binding intro"));
+    assert!(text.contains("Link device to my account?"));
+    assert!(text.contains("Accept with 'a'"));
     assert!(!text.contains("Friend request from Alice"));
 }
 
