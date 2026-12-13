@@ -2465,7 +2465,7 @@ fn test_state_peer_selection() {
 fn test_state_with_sample_data_extra() {
     let state = p2p_app::tui_render_state::TuiRenderState::with_sample_data();
     assert_eq!(state.tab_titles.len(), 4);
-    assert_eq!(state.connected_peer_ids.len(), 2);
+    assert_eq!(state.peers.len(), 2);
 }
 
 #[test]
