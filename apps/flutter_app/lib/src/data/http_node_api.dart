@@ -1208,7 +1208,7 @@ class HttpNodeApi implements NodeApi {
   @override
   Future<String> chatTopic() async {
     final data = await _call('chatTopic', {});
-    return (data as String?) ?? 'test-net';
+    return data as String;
   }
 
   @override
