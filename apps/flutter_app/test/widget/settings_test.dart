@@ -923,4 +923,26 @@ void main() {
       expect(find.text(peerId), findsNothing);
     },
   );
+  testWidgets('Connected peers count uses connected peer id list length', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        liveStatus: const LiveStatus(
+          connectedCount: 5,
+          connectedPeerIds: ['peer-a'],
+          listenAddresses: [],
+        ),
+        peers: const [],
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Connected peers'), findsOneWidget);
+    expect(find.text('1'), findsWidgets);
+    expect(find.text('5'), findsNothing);
+  });
 }
