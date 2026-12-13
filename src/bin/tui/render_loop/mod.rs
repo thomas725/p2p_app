@@ -28,7 +28,7 @@ fn render_popup_text(state: &AppState) -> Option<String> {
             format!(
                 "Device-binding intro from {} (pubkey {} bytes)\n\
                  \nAccept with 'a' \u{b7} decline with 'd' or Esc",
-                p2p_app::fmt::peer_id_suffix(&p.peer_id),
+                p2p_app::get_peer_display_name_or_short(&p.peer_id),
                 p.device_pubkey.len()
             )
         })
