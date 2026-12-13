@@ -437,6 +437,7 @@ pub(super) async fn handle_group_invite(
         p2plog_error(format!("Failed to accept group invite {group_id}: {err}"));
         let mut s = state.lock().await;
         s.popup = Some(format!("Failed to accept group invite: {err}"));
+        drop(s);
         return;
     }
     if let Err(err) = p2p_app::groups::record_group_member(&group_id, &local_peer_id) {
@@ -445,6 +446,7 @@ pub(super) async fn handle_group_invite(
         ));
         let mut s = state.lock().await;
         s.popup = Some(format!("Failed to accept group invite: {err}"));
+        drop(s);
         return;
     }
     let display_name = p2p_app::groups::find_group(&group_id)
@@ -473,6 +475,7 @@ pub(super) async fn handle_group_invite(
         p2plog_error(format!("Failed to subscribe to invited group {group_id}"));
         let mut s = state.lock().await;
         s.popup = Some("Failed to subscribe to invited group".to_string());
+        drop(s);
         return;
     }
 
