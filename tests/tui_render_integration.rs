@@ -1078,6 +1078,29 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_settings_content_connected_peer_shows_short_or_named_display() {
+        let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
+        let mut state = TuiRenderState::new();
+        let peer_id = "12D3KooWConnectedPeerDisplayFallbackRender";
+        state.connected_peer_ids.insert(peer_id.to_string());
+
+        terminal
+            .draw(|f| render_settings_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+
+        assert!(text.contains("Connected peers: 1"), "got: {text:?}");
+        assert!(text.contains("› "), "got: {text:?}");
+        assert!(!text.contains(peer_id), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_settings_content_connected_peer_count_uses_connected_peer_ids() {
         let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
         let mut state = TuiRenderState::new();
