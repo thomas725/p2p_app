@@ -155,6 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
   String? _error;
   bool _loading = true;
   bool _serviceRunning = false;
+  String _networkName = 'test-net';
   bool _atBottom = true;
   int _unreadCount = 0;
   bool _selectionMode = false;
@@ -577,12 +578,17 @@ class _HomeScreenState extends State<HomeScreen> {
         await _ensurePublicDhtConsent();
       }
       final status = await nodeApi.getMobilePeerStatus();
+      String networkName = _networkName;
+      try {
+        networkName = await nodeApi.chatTopic();
+      } catch (_) {}
       setState(() {
         // The web client is always attached to a server-owned node (its
         // lifecycle belongs to `p2p_chat_server`), so never auto-start one.
         _serviceRunning = running || nodeApi.isRemoteTransport;
         _status = status;
         _loading = false;
+        _networkName = networkName;
       });
       _syncStatus();
       _syncLiveStatus();
@@ -1903,7 +1909,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onShareApk: _shareApk,
         isAndroid: isAndroid,
         peers: _peers,
-        networkName: chatTopicName(),
+        networkName: _networkName,
         onOpenPeerInfo: _openPeerInfoForPeerId,
         userId: _ownUserId,
         devices: _ownDevices,
