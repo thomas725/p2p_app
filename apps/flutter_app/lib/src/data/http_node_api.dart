@@ -1217,6 +1217,12 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> peerDisplayNameOrShort(String peerId) async {
+    final data = await _call('peerDisplayNameOrShort', {'peerId': peerId});
+    return data as String;
+  }
+
+  @override
   Future<String?> getMyUserId() async => await _call('getMyUserId') as String?;
 
   @override

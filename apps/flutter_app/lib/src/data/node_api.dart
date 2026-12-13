@@ -602,6 +602,8 @@ abstract class NodeApi {
   /// The gossipsub network topic shared by all frontends.
   Future<String> chatTopic();
 
+  Future<String> peerDisplayNameOrShort(String peerId);
+
   /// Canonical name-origin classification (local > received > generated).
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,

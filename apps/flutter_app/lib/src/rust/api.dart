@@ -45,6 +45,11 @@ Future<NetworkDetails> getNetworkDetails() =>
 /// The gossipsub network topic shared by all frontends.
 Future<String> chatTopic() => RustLib.instance.api.crateApiChatTopic();
 
+/// Resolve a peer display name using the Rust-owned nickname/petname/short-id
+/// rule. Unknown peers are not persisted.
+Future<String> peerDisplayNameOrShort({required String peerId}) =>
+    RustLib.instance.api.crateApiPeerDisplayNameOrShort(peerId: peerId);
+
 /// Number of cached public-DHT routing hints stored locally.
 Future<int> getDhtRoutingCacheCount() =>
     RustLib.instance.api.crateApiGetDhtRoutingCacheCount();

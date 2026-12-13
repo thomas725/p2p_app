@@ -1124,7 +1124,8 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
     final peer = _peers.where((p) => p.peerId == peerId).firstOrNull;
-    final displayName = peer?.displayName ?? shortIdTail(peerId);
+    final displayName =
+        peer?.displayName ?? await nodeApi.peerDisplayNameOrShort(peerId);
     if (!mounted) return;
     _activeCallId = callId;
     await Navigator.of(context).push(

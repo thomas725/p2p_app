@@ -322,6 +322,7 @@ fn documented_params_methods_are_routed() {
         "formatClipboardMessage",
         "formatLogsForCopy",
         "replyDraft",
+        "peerDisplayNameOrShort",
     ] {
         let err =
             methods::dispatch(method, Value::Null).expect_err("params-less call is a parse error");
@@ -335,6 +336,17 @@ fn documented_params_methods_are_routed() {
     assert_eq!(
         methods::dispatch("chatTopic", Value::Null).expect("chatTopic"),
         json!(crate::CHAT_TOPIC)
+    );
+    let peer_display = methods::dispatch(
+        "peerDisplayNameOrShort",
+        json!({"peerId": "12D3KooWNoSuchPeerDisplayFallbackTest"}),
+    )
+    .expect("peerDisplayNameOrShort");
+    let peer_display = peer_display.as_str().expect("string");
+    assert!(!peer_display.is_empty(), "display name must not be empty");
+    assert_ne!(
+        peer_display, "12D3KooWNoSuchPeerDisplayFallbackTest",
+        "raw peer id must not be returned"
     );
     assert_eq!(
         methods::dispatch("formatTimeHhmm", json!({"dt": "08:42"})).expect("pure helper"),

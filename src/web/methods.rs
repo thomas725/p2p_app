@@ -220,6 +220,10 @@ fn node_state(method: &str, params: Value) -> Result<Value, String> {
         "getPeersWithStats" => json(mobile_api::get_peers_with_stats()),
         "getNetworkDetails" => ok(api::get_network_details()),
         "chatTopic" => ok(api::chat_topic()),
+        "peerDisplayNameOrShort" => {
+            let p: PeerIdParams = parse(params)?;
+            ok(api::peer_display_name_or_short(&p.peer_id))
+        }
         "getDhtRoutingCacheCount" => ok(api::get_dht_routing_cache_count()),
         "getLastConnection" => ok(api::get_last_connection()),
         "getPeerQuality" => {

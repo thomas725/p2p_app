@@ -41,6 +41,13 @@ pub fn chat_topic() -> String {
     crate::CHAT_TOPIC.to_string()
 }
 
+/// Resolve a peer display name using the Rust-owned nickname/petname/short-id
+/// rule. Unknown peers are not persisted.
+#[must_use]
+pub fn peer_display_name_or_short(peer_id: &str) -> String {
+    crate::nickname::get_peer_display_name_if_known_or_short(peer_id)
+}
+
 /// Number of cached public-DHT routing hints stored locally.
 #[must_use]
 pub fn get_dht_routing_cache_count() -> u32 {

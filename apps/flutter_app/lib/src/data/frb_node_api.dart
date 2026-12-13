@@ -759,6 +759,10 @@ class FrbNodeApi implements NodeApi {
   Future<String> chatTopic() async => mobile.chatTopic();
 
   @override
+  Future<String> peerDisplayNameOrShort(String peerId) async =>
+      bridge.peerDisplayNameOrShort(peerId: peerId);
+
+  @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,

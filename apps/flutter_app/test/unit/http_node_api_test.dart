@@ -1200,6 +1200,22 @@ void main() {
       );
     });
 
+    test('peerDisplayNameOrShort calls Rust-owned method', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'peerDisplayNameOrShort') {
+          fake.respond(request, ok: 'Alice (abc)');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(await api.peerDisplayNameOrShort('12D3KooWPeer'), 'Alice (abc)');
+      final request = jsonDecode(fake.sentFrames.single) as Map<String, dynamic>;
+      expect(request['method'], 'peerDisplayNameOrShort');
+      expect((request['params'] as Map<String, dynamic>)['peerId'], '12D3KooWPeer');
+    });
+
     test('nameOriginSync warms Rust cache on cold miss', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {
