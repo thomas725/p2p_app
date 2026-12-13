@@ -1019,6 +1019,61 @@ mod render_tests {
     }
 
     #[test]
+    fn test_full_frame_navigate_to_settings_shows_never_and_network_status() {
+        let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
+        let mut state = TuiRenderState::new();
+        let mut network = p2p_app::net_diag::NetworkDetails {
+            dht_mode: "Server".to_string(),
+            dht_connected: true,
+            dht_routing_peers: 2,
+            dht_routing_cache_hints: 1,
+            dht_bootstrap_successes: 3,
+            nat_status: "Public".to_string(),
+            hole_punch_attempts: 3,
+            hole_punch_successes: 1,
+            relay_status: "Reserved via 12D3KooWRelay".to_string(),
+            relay_reservations: vec!["12D3KooWRelay".to_string()],
+            ..p2p_app::net_diag::NetworkDetails::default()
+        };
+        network.refresh_summaries();
+        state.network = network;
+
+        // Simulate user opening the app (Chat tab) then switching to Info.
+        state.active_tab = 0;
+        terminal.draw(|f| render_frame(f, &mut state)).unwrap();
+        let settings_idx = state
+            .tab_titles
+            .iter()
+            .position(|t| t == "Info" || t == "Settings")
+            .expect("settings tab present");
+        state.active_tab = settings_idx;
+        terminal.draw(|f| render_frame(f, &mut state)).unwrap();
+
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Connected peers: 0"), "got: {text:?}");
+        assert!(
+            text.contains("Last connection lost: Never"),
+            "got: {text:?}"
+        );
+        assert!(text.contains("DHT: connected"), "got: {text:?}");
+        assert!(text.contains("AutoNAT: Public"), "got: {text:?}");
+        assert!(
+            text.contains("Hole punching: 1/3 succeeded"),
+            "got: {text:?}"
+        );
+        assert!(
+            text.contains("Relay: Reserved via 12D3KooWRelay"),
+            "got: {text:?}"
+        );
+    }
+
+    #[test]
     fn test_render_settings_content_no_connections_shows_last_connected() {
         let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
         let mut state = TuiRenderState::new();
