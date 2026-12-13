@@ -1469,15 +1469,17 @@ class _SettingsState extends State<Settings> {
     }
     final cached = _resolvedPeerDisplays[peerId];
     if (cached != null) return cached;
-    unawaited(_resolvePeerDisplay(peerId));
-    return shortIdTail(peerId);
+    final fallback = shortIdTail(peerId);
+    _resolvedPeerDisplays[peerId] = fallback;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_resolvePeerDisplay(peerId));
+    });
+    return fallback;
   }
 
   final Map<String, String> _resolvedPeerDisplays = {};
 
   Future<void> _resolvePeerDisplay(String peerId) async {
-    if (_resolvedPeerDisplays.containsKey(peerId)) return;
-    _resolvedPeerDisplays[peerId] = shortIdTail(peerId);
     try {
       final name = await nodeApi.peerDisplayNameOrShort(peerId);
       if (!mounted) return;
