@@ -135,7 +135,7 @@ class _DmChatScreenState extends State<DmChatScreen>
   }
 
   String get _peerId => widget.peer.peerId;
-  String get _label => shortIdTail(_peerId, max: 16);
+  String get _label => _peer.displayName;
 
   /// Resolve the conversation partner from Home's live roster by stable peer
   /// id. A refresh while the chat is open updates its header and context pane;
