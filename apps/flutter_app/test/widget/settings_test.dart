@@ -6,11 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/connected.dart';
-import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart' hide shortIdTail;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
 import 'package:p2p_app_flutter/src/screens/settings.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
+
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 import '../helpers/fake_node_api.dart';
 
@@ -850,4 +853,29 @@ void main() {
     expect(find.text('test-net'), findsOneWidget);
     expect(find.text('Network size'), findsOneWidget);
   });
+
+  testWidgets(
+    'connected peer missing from roster uses short id tail fallback',
+    (tester) async {
+      _useTallSurface(tester);
+      const peerId = '12D3KooWABCDEF1234567890';
+      await tester.pumpWidget(
+        _app(
+          userId: null,
+          devices: const [],
+          liveStatus: const LiveStatus(
+            connectedCount: 1,
+            connectedPeerIds: [peerId],
+            listenAddresses: [],
+          ),
+          peers: const [],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Connected peers'), findsOneWidget);
+      expect(find.text(shortIdTail(peerId)), findsOneWidget);
+      expect(find.text(peerId), findsNothing);
+    },
+  );
 }
