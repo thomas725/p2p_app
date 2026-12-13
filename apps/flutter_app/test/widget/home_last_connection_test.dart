@@ -46,6 +46,7 @@ void main() {
           peerId: '12D3KooWDepartedPeer',
           label: 'Brave Otter (er9)',
           timestamp: '2026-11-28 09:41:12',
+          display: '2026-11-28 09:41:12 · Brave Otter (er9)',
         ),
         encrypted: false,
       ),
@@ -84,6 +85,7 @@ void main() {
         peerId: '12D3KooWRestartedPeer',
         label: 'Calm Falcon (k2m)',
         timestamp: '2026-11-28 09:41:12',
+        display: '2026-11-28 09:41:12 · Calm Falcon (k2m)',
       )
       ..networkSizeLabelOverride = (_) async => 'Small';
     nodeApi = fake;
