@@ -102,6 +102,8 @@ fn last_connection_out_of_range_epoch_is_blank() {
     let conn = LastConnection::from_epoch("peer-1", f64::NAN);
     assert_eq!(conn.peer_id, "peer-1");
     assert_eq!(conn.timestamp, "");
+    assert!(!conn.display.starts_with(" · "));
+    assert_eq!(conn.display, conn.label);
 }
 
 #[test]

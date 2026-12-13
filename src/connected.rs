@@ -34,7 +34,11 @@ impl LastConnection {
     #[must_use]
     pub fn new(peer_id: &str, timestamp: String) -> Self {
         let label = crate::nickname::get_peer_display_name_or_short(peer_id);
-        let display = format!("{timestamp} · {label}");
+        let display = if timestamp.is_empty() {
+            label.clone()
+        } else {
+            format!("{timestamp} · {label}")
+        };
         Self {
             peer_id: peer_id.to_string(),
             label,
