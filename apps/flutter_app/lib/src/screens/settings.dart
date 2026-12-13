@@ -1461,13 +1461,31 @@ class _SettingsState extends State<Settings> {
     );
   }
 
-  /// Resolve a peer id to its roster display name, falling back to the shared
-  /// short-id tail for peers that have left the roster.
+  /// Resolve a peer id to its roster display name, falling back to the
+  /// Rust-owned display-name rule for peers that have left the roster.
   String _peerDisplay(String peerId) {
     for (final p in widget.peers) {
       if (p.peerId == peerId) return p.displayName;
     }
+    final cached = _resolvedPeerDisplays[peerId];
+    if (cached != null) return cached;
+    unawaited(_resolvePeerDisplay(peerId));
     return shortIdTail(peerId);
+  }
+
+  final Map<String, String> _resolvedPeerDisplays = {};
+
+  Future<void> _resolvePeerDisplay(String peerId) async {
+    if (_resolvedPeerDisplays.containsKey(peerId)) return;
+    _resolvedPeerDisplays[peerId] = shortIdTail(peerId);
+    try {
+      final name = await nodeApi.peerDisplayNameOrShort(peerId);
+      if (!mounted) return;
+      if (_resolvedPeerDisplays[peerId] == name) return;
+      setState(() => _resolvedPeerDisplays[peerId] = name);
+    } catch (_) {
+      // Keep short-id fallback.
+    }
   }
 
   List<Widget> _connectedPeersBlock() {

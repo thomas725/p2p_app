@@ -136,7 +136,10 @@ class FakeNodeApi implements NodeApi {
   Future<String> chatTopic() async => 'test-net';
 
   @override
-  Future<String> peerDisplayNameOrShort(String peerId) async => peerId;
+  Future<String> peerDisplayNameOrShort(String peerId) async {
+    if (peerId.length <= 8) return peerId;
+    return peerId.substring(peerId.length - 8);
+  }
 
   @override
   Future<ui.NameOrigin> nameOrigin({
