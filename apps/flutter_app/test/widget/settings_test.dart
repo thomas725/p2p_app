@@ -500,6 +500,7 @@ void main() {
     );
     await tester.pump();
 
+    expect(find.text('Connected peers'), findsOneWidget);
     expect(find.text('Last connection lost'), findsOneWidget);
     expect(find.text('Never'), findsOneWidget);
   });
