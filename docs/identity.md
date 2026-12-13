@@ -55,6 +55,14 @@ lookup service.
   cryptographically (absent the foreign account key, a forged claim fails verification at any
   receiver).
 
+### Display names
+
+Frontends resolve peer labels through Rust-owned nickname/display helpers.
+Known peers prefer a local nickname, then a received nickname, then a
+generated petname, rendered with a short peer-id suffix. Unknown peers that
+were never stored as contacts are not persisted by display-name resolution and
+fall back to the short peer-id tail.
+
 ### Layer 2 — device binding (the device)
 
 Each install keeps its existing per-install libp2p keypair and `peer_id`. What's added is a
