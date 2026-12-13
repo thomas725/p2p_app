@@ -375,74 +375,38 @@ pub fn get_peer_display_name(peer_id: &str) -> color_eyre::Result<String> {
     }
     let suffix = crate::fmt::peer_id_suffix(peer_id);
     let display = if let Some(local_nick) = get_peer_local_nickname(peer_id)? {
-        format!("{local_nick} ({suffix})")
+        Some(format!("{local_nick} ({suffix})"))
     } else if let Some(received_nick) = get_peer_received_nickname(peer_id)? {
-        format!("{received_nick} ({suffix})")
+        Some(format!("{received_nick} ({suffix})"))
     } else if let Some(generated) = get_peer_field(peer_id, |p| p.generated_nickname)? {
-        format!("{generated} ({suffix})")
+        Some(format!("{generated} ({suffix})"))
     } else {
-        // Distinguish "known row, missing petname" from "unknown peer".
-        let conn = &mut sqlite_connect()?;
-        let exists = crate::generated::schema::peers::table
-            .filter(crate::generated::schema::peers::peer_id.eq(peer_id))
-            .count()
-            .get_result::<i64>(conn)?
-            > 0;
-        if exists {
-            let generated = ensure_generated_nickname(peer_id)?;
-            format!("{generated} ({suffix})")
-        } else {
-            // Random public-DHT node: do not create a contact row and do not
-            // cache the short-id fallback, so a later known row can resolve.
-            drop(cache);
-            return Ok(crate::fmt::short_peer_id(peer_id));
-        }
+        known_peer_missing_nickname(peer_id, &suffix)
     };
-    cache.insert(peer_id.to_string(), display.clone());
+    if let Some(name) = display {
+        cache.insert(peer_id.to_string(), name.clone());
+        drop(cache);
+        return Ok(name);
+    }
     drop(cache);
-    Ok(display)
+    Ok(crate::fmt::short_peer_id(peer_id))
 }
 
 /// Resolve a peer's display name, falling back to the short ID (last 8 chars)
 /// when the database-backed resolution fails.
 #[must_use]
 pub fn get_peer_display_name_or_short(peer_id: &str) -> String {
-    get_peer_display_name_if_known_or_short(peer_id)
+    get_peer_display_name(peer_id).unwrap_or_else(|_| crate::fmt::short_peer_id(peer_id))
 }
 
 /// Resolve a peer's display name only when the peer is already known locally.
 ///
-/// Unlike [`get_peer_display_name`], this never creates a peer row for an
-/// unknown peer. For a known peer missing a generated nickname it assigns one,
-/// matching the canonical display-name rule while keeping random DHT peers
-/// unpersisted.
+/// Unknown peers are not persisted by display-name resolution and fall back to
+/// the short peer-id tail. Known peers missing a generated nickname get one so
+/// the display stays stable and human-friendly.
 #[must_use]
 pub fn get_peer_display_name_if_known_or_short(peer_id: &str) -> String {
-    let mut cache = display_cache();
-    if let Some(cached) = cache.get(peer_id) {
-        return cached.clone();
-    }
-    let suffix = crate::fmt::peer_id_suffix(peer_id);
-    let display = match get_peer_local_nickname(peer_id) {
-        Ok(Some(local_nick)) => Some(format!("{local_nick} ({suffix})")),
-        Ok(None) => match get_peer_received_nickname(peer_id) {
-            Ok(Some(received_nick)) => Some(format!("{received_nick} ({suffix})")),
-            Ok(None) => match get_peer_field(peer_id, |p| p.generated_nickname) {
-                Ok(Some(generated)) => Some(format!("{generated} ({suffix})")),
-                Ok(None) => known_peer_missing_nickname(peer_id, &suffix),
-                Err(_) => None,
-            },
-            Err(_) => None,
-        },
-        Err(_) => None,
-    };
-    if let Some(name) = display {
-        cache.insert(peer_id.to_string(), name.clone());
-        drop(cache);
-        return name;
-    }
-    drop(cache);
-    crate::fmt::short_peer_id(peer_id)
+    get_peer_display_name_or_short(peer_id)
 }
 
 fn known_peer_missing_nickname(peer_id: &str, suffix: &str) -> Option<String> {
