@@ -51,7 +51,7 @@ pub fn sender_nickname_label(
             Some(format!("{nick} ({suffix})"))
         }
         (Some(nick), None) => Some(nick),
-        (None, Some(pid)) => crate::get_peer_display_name(&pid).ok(),
+        (None, Some(pid)) => Some(crate::get_peer_display_name_or_short(&pid)),
         (None, None) => None,
     }
 }
