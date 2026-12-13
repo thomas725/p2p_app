@@ -956,7 +956,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       SnackBar(content: Text('Friend request failed: $e')),
                     );
                   }
-                  return null;
                 })
                 .whenComplete(() {
                   _activeFriendRequests.remove(event.requestId);

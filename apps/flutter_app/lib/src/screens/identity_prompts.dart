@@ -47,7 +47,7 @@ Future<void> promptDeviceBinding(
 /// `respondFriendRequest` in production; injectable for widget tests).
 /// [activeDismissers] lets the caller dismiss a stale dialog when Rust resolves
 /// the same request id out of band.
-Future<bool?> promptFriendRequest(
+Future<void> promptFriendRequest(
   BuildContext context, {
   required String requestId,
   required String responder,
@@ -93,5 +93,4 @@ Future<bool?> promptFriendRequest(
   if (accepted != null) {
     await respond(requestId, responder, accepted);
   }
-  return accepted;
 }
