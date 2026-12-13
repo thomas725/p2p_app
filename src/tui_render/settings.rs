@@ -456,7 +456,7 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
                     last.display
                 )));
             }
-            None => info.push(SettingsLine::plain("  —")),
+            None => info.push(SettingsLine::plain("  Last connected: Never")),
         }
     } else {
         let connected_peers = sorted_settings_peer_ids(&state.connected_peer_ids);
