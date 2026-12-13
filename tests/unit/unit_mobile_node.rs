@@ -355,7 +355,10 @@ fn test_event_to_json_device_binding_both_directions() {
         user_id: "user-1".into(),
     });
     assert_eq!(received.event_type, "device_binding_received");
-    assert_eq!(received.content.as_deref(), Some("user-1"));
+    assert_eq!(
+        received.content.as_deref(),
+        Some(crate::fmt::device_binding_received_notice("user-1").as_str())
+    );
     assert!(received.peer_id.is_none());
 }
 
