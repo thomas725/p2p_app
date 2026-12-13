@@ -1,0 +1,19 @@
+use diesel::prelude::*;
+use p2p_app_test_support as test_utils;
+
+#[test]
+fn display_name_if_known_or_short_falls_back_without_creating_row() {
+    test_utils::with_test_db(|| {
+        let peer_id = "12D3KooWUnknownPeerForDisplayNameFallback";
+        let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
+        assert_eq!(display, p2p_app::fmt::short_peer_id(peer_id));
+
+        let conn = &mut p2p_app::db::sqlite_connect().expect("db");
+        let count: i64 = p2p_app::generated::schema::peers::table
+            .filter(p2p_app::generated::schema::peers::peer_id.eq(peer_id))
+            .count()
+            .get_result(conn)
+            .expect("count");
+        assert_eq!(count, 0, "unknown peer must not be persisted");
+    });
+}
