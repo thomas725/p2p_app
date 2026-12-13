@@ -211,6 +211,17 @@ impl AppState {
         display_label: Option<String>,
         notice: String,
     ) {
+        if self
+            .friend_request_prompt
+            .as_ref()
+            .is_some_and(|p| p.request_id == request_id)
+            || self
+                .friend_request_queue
+                .iter()
+                .any(|p| p.request_id == request_id)
+        {
+            return;
+        }
         let prompt = FriendRequestPrompt {
             request_id,
             peer_id,
