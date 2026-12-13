@@ -42,3 +42,22 @@ fn display_name_if_known_or_short_uses_known_nickname() {
         );
     });
 }
+
+#[test]
+fn display_name_if_known_or_short_prefers_local_then_received() {
+    test_utils::with_test_db(|| {
+        let peer_id = "12D3KooWKnownPeerForDisplayNamePrecedence";
+        p2p_app::peers::save_peer(peer_id, &[]).expect("save peer");
+        p2p_app::nickname::set_peer_received_nickname(peer_id, "remote").expect("set received");
+
+        let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
+        let received_expected = format!("remote ({suffix})");
+        let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
+        assert_eq!(display, received_expected);
+
+        p2p_app::nickname::set_peer_local_nickname(peer_id, "local").expect("set local");
+        let local_expected = format!("local ({suffix})");
+        let display_local = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
+        assert_eq!(display_local, local_expected);
+    });
+}
