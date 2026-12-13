@@ -1191,6 +1191,7 @@ void main() {
       final api = HttpNodeApi(connect: () async => fake);
 
       expect(await api.chatTopic(), 'test-net');
+      expect(await api.chatTopic(), 'test-net');
       expect(
         fake.sentFrames
             .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])

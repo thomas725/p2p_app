@@ -1205,10 +1205,16 @@ class HttpNodeApi implements NodeApi {
 
   // ── Identity / device binding ─────────────────────────────────────────────
 
+  String? _chatTopic;
+
   @override
   Future<String> chatTopic() async {
+    final cached = _chatTopic;
+    if (cached != null) return cached;
     final data = await _call('chatTopic', {});
-    return data as String;
+    final value = data as String;
+    _chatTopic = value;
+    return value;
   }
 
   @override
