@@ -110,12 +110,14 @@ fn test_event_to_json_peer_disconnected() {
     assert_eq!(j.event_type, "peer_disconnected");
     assert_eq!(j.peer_id.as_deref(), Some("peer-disconnect-label"));
     assert!(j.content.is_none());
+    let timestamp = crate::fmt::format_epoch_seconds(at);
     assert_eq!(
         j.last_connection,
         Some(crate::connected::LastConnection {
             peer_id: "peer-disconnect-label".into(),
             label: "Alice (bel)".into(),
-            timestamp: crate::fmt::format_epoch_seconds(at),
+            display: format!("{timestamp} · Alice (bel)"),
+            timestamp,
         })
     );
 }

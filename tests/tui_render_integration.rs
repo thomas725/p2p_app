@@ -1040,7 +1040,7 @@ mod render_tests {
             .collect();
         assert!(text.contains("Connected peers: 0"), "got: {text:?}");
         assert!(
-            text.contains("Last connected 2026-08-28 15:26:41 to peer"),
+            text.contains("Last connected: 2026-08-28 15:26:41 ·"),
             "got: {text:?}"
         );
         assert!(!text.contains("last seen:"), "got: {text:?}");

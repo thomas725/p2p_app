@@ -93,13 +93,6 @@ pub fn settings_peer_target<S: BuildHasher>(
         .or_else(|| sorted_settings_device_ids(devices).into_iter().next())
 }
 
-/// Format an optional epoch-seconds timestamp as a readable local datetime.
-/// The clock formatting itself is owned by the canonical Rust helper shared
-/// with Flutter; this wrapper only supplies the TUI's dash for a missing row.
-fn format_lost_at(ts: Option<f64>) -> String {
-    ts.map_or_else(|| "—".to_string(), crate::fmt::format_epoch_seconds)
-}
-
 /// Append one word to a wrapped row, splitting overlong words by display width.
 ///
 /// `has_word` distinguishes the preserved indentation prefix from real content.
@@ -261,16 +254,16 @@ fn render_network_peers(lines: &mut Vec<SettingsLine>, state: &TuiRenderState) {
 
 /// The most recent connection we had to report on the Settings tab: this
 /// session's last disconnect if any, otherwise the known peer with the newest
-/// `last_seen`. Returns `(peer_id, formatted_timestamp)`.
-fn last_connected_info(state: &TuiRenderState) -> Option<(String, String)> {
+/// `last_seen`.
+fn last_connected_info(state: &TuiRenderState) -> Option<crate::connected::LastConnection> {
     if let (Some(peer_id), Some(at)) = (&state.last_connection_peer, state.last_connection_lost) {
-        return Some((peer_id.clone(), format_lost_at(Some(at))));
+        return Some(crate::connected::LastConnection::from_epoch(peer_id, at));
     }
     state
         .peers
         .iter()
         .max_by(|a, b| a.last_seen.cmp(&b.last_seen))
-        .map(|p| (p.peer_id.clone(), p.last_seen.clone()))
+        .map(|p| crate::connected::LastConnection::new(&p.peer_id, p.last_seen.clone()))
 }
 
 /// Append the network-diagnostics block (interfaces, reachability, DHT/relay).
@@ -457,10 +450,10 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
         // say when we last were (this session's record, else the most recently
         // seen known peer) instead of listing stale peers as connected.
         match last_connected_info(state) {
-            Some((peer_id, ts)) => {
-                let display = crate::get_peer_display_name_or_short(&peer_id);
+            Some(last) => {
                 info.push(SettingsLine::plain(format!(
-                    "  Last connected {ts} to peer {display}"
+                    "  Last connected: {}",
+                    last.display
                 )));
             }
             None => info.push(SettingsLine::plain("  —")),

@@ -25,16 +25,21 @@ pub struct LastConnection {
     pub label: String,
     /// Local `YYYY-MM-DD HH:MM:SS` timestamp.
     pub timestamp: String,
+    /// Canonical "timestamp · label" value for UI rows.
+    pub display: String,
 }
 
 impl LastConnection {
     /// Build from a peer ID and an already-formatted timestamp string.
     #[must_use]
     pub fn new(peer_id: &str, timestamp: String) -> Self {
+        let label = crate::nickname::get_peer_display_name_or_short(peer_id);
+        let display = format!("{timestamp} · {label}");
         Self {
             peer_id: peer_id.to_string(),
-            label: crate::nickname::get_peer_display_name_or_short(peer_id),
+            label,
             timestamp,
+            display,
         }
     }
 
@@ -42,6 +47,12 @@ impl LastConnection {
     #[must_use]
     pub fn from_epoch(peer_id: &str, at: f64) -> Self {
         Self::new(peer_id, crate::fmt::format_epoch_seconds(at))
+    }
+
+    /// Display value, or a fallback when there is no last connection.
+    #[must_use]
+    pub fn display_or(last: Option<&Self>, fallback: &str) -> String {
+        last.map_or_else(|| fallback.to_string(), |v| v.display.clone())
     }
 }
 

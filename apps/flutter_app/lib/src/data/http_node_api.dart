@@ -421,6 +421,7 @@ class HttpNodeApi implements NodeApi {
       peerId: m['peerId'] as String,
       label: m['label'] as String,
       timestamp: m['timestamp'] as String,
+      display: m['display'] as String,
     );
   }
 

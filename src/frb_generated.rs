@@ -4628,10 +4628,12 @@ impl SseDecode for crate::connected::LastConnection {
         let mut var_peerId = <String>::sse_decode(deserializer);
         let mut var_label = <String>::sse_decode(deserializer);
         let mut var_timestamp = <String>::sse_decode(deserializer);
+        let mut var_display = <String>::sse_decode(deserializer);
         return crate::connected::LastConnection {
             peer_id: var_peerId,
             label: var_label,
             timestamp: var_timestamp,
+            display: var_display,
         };
     }
 }
@@ -6318,6 +6320,7 @@ impl flutter_rust_bridge::IntoDart for crate::connected::LastConnection {
             self.peer_id.into_into_dart().into_dart(),
             self.label.into_into_dart().into_dart(),
             self.timestamp.into_into_dart().into_dart(),
+            self.display.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -7343,6 +7346,7 @@ impl SseEncode for crate::connected::LastConnection {
         <String>::sse_encode(self.peer_id, serializer);
         <String>::sse_encode(self.label, serializer);
         <String>::sse_encode(self.timestamp, serializer);
+        <String>::sse_encode(self.display, serializer);
     }
 }
 

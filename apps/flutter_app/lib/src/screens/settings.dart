@@ -1469,13 +1469,11 @@ class _SettingsState extends State<Settings> {
     return peerId;
   }
 
-  /// The "Last connection lost" value, copied verbatim from Rust's canonical
-  /// snapshot: the timestamp was minted when the connection closed and the
-  /// label was resolved at that same moment, so a peer that has since left the
-  /// roster is still named correctly. Never assemble a clock or petname here.
+  /// The "Last connection lost" value, formatted by Rust.
+  /// Dart never assembles a clock or regenerates a petname here.
   String _lastConnectionLabel() {
     final last = _live.lastConnection;
-    return last == null ? 'Never' : '${last.timestamp} · ${last.label}';
+    return last == null ? 'Never' : last.display;
   }
 
   List<Widget> _connectedPeersBlock() {

@@ -4818,12 +4818,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   LastConnection dco_decode_last_connection(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3)
-      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return LastConnection(
       peerId: dco_decode_String(arr[0]),
       label: dco_decode_String(arr[1]),
       timestamp: dco_decode_String(arr[2]),
+      display: dco_decode_String(arr[3]),
     );
   }
 
@@ -6058,10 +6059,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_peerId = sse_decode_String(deserializer);
     var var_label = sse_decode_String(deserializer);
     var var_timestamp = sse_decode_String(deserializer);
+    var var_display = sse_decode_String(deserializer);
     return LastConnection(
       peerId: var_peerId,
       label: var_label,
       timestamp: var_timestamp,
+      display: var_display,
     );
   }
 
@@ -7604,6 +7607,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.peerId, serializer);
     sse_encode_String(self.label, serializer);
     sse_encode_String(self.timestamp, serializer);
+    sse_encode_String(self.display, serializer);
   }
 
   @protected

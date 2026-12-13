@@ -109,10 +109,13 @@ fn last_connection_serializes_to_camel_case() {
         peer_id: "p1".to_string(),
         label: "Brave Otter (p1)".to_string(),
         timestamp: "2026-01-02 03:04:05".to_string(),
+        display: "2026-01-02 03:04:05 · Brave Otter (p1)".to_string(),
     };
     let json = serde_json::to_string(&conn).unwrap_or_default();
     assert!(json.contains("\"peerId\""));
     assert!(json.contains("\"timestamp\""));
+    assert!(json.contains("\"display\""));
+    assert!(json.contains("2026-01-02 03:04:05 · Brave Otter (p1)"));
 }
 
 #[test]

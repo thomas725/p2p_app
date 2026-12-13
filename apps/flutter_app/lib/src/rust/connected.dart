@@ -23,14 +23,19 @@ class LastConnection {
   /// Local `YYYY-MM-DD HH:MM:SS` timestamp.
   final String timestamp;
 
+  /// Canonical "timestamp · label" value for UI rows.
+  final String display;
+
   const LastConnection({
     required this.peerId,
     required this.label,
     required this.timestamp,
+    required this.display,
   });
 
   @override
-  int get hashCode => peerId.hashCode ^ label.hashCode ^ timestamp.hashCode;
+  int get hashCode =>
+      peerId.hashCode ^ label.hashCode ^ timestamp.hashCode ^ display.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -39,5 +44,6 @@ class LastConnection {
           runtimeType == other.runtimeType &&
           peerId == other.peerId &&
           label == other.label &&
-          timestamp == other.timestamp;
+          timestamp == other.timestamp &&
+          display == other.display;
 }
