@@ -80,6 +80,14 @@ When a device is bound into a user (`device_binding_received`), both frontends
 show the Rust-owned confirmation notice from
 `fmt::device_binding_received_notice` (TUI popup, Flutter/web SnackBar).
 
+### Friend requests
+
+Incoming friend requests are surfaced as an explicit user decision (never
+auto-accepted). Rust delivers the verified request with a Rust-built notice; the
+TUI enqueues a prompt and the Flutter/web UI shows a dialog. Accept/Decline is
+sent back for the specific request id, and the resolved event carries the
+Rust-owned outcome notice shown by both frontends.
+
 ### Layer 2 — device binding (the device)
 
 Each install keeps its existing per-install libp2p keypair and `peer_id`. What's added is a
