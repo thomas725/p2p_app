@@ -1078,6 +1078,31 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_settings_content_connected_peer_count_uses_connected_peer_ids() {
+        let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
+        let mut state = TuiRenderState::new();
+        // peer_count is stale/zero; the authoritative source is connected_peer_ids.
+        state.peer_count = 0;
+        state
+            .connected_peer_ids
+            .insert("12D3KooWCountRegressionPeer".to_string());
+
+        terminal
+            .draw(|f| render_settings_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+
+        assert!(text.contains("Connected peers: 1"), "got: {text:?}");
+        assert!(text.contains("› "), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_settings_content_no_connections_shows_last_connected() {
         let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
         let mut state = TuiRenderState::new();

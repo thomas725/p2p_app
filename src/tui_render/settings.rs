@@ -399,7 +399,7 @@ fn settings_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
 
 /// Identity, status and network rows in the right pane.
 fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
-    let connected = state.peer_count;
+    let connected = state.connected_peer_ids.len();
 
     let mut info: Vec<SettingsLine> = Vec::new();
     info.push(SettingsLine::section("Identity"));
