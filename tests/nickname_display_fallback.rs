@@ -5,8 +5,11 @@ use p2p_app_test_support as test_utils;
 fn display_name_if_known_or_short_falls_back_without_creating_row() {
     test_utils::with_test_db(|| {
         let peer_id = "12D3KooWUnknownPeerForDisplayNameFallback";
+        let expected = p2p_app::fmt::short_peer_id(peer_id);
         let display = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
-        assert_eq!(display, p2p_app::fmt::short_peer_id(peer_id));
+        assert_eq!(display, expected);
+        let display_again = p2p_app::nickname::get_peer_display_name_if_known_or_short(peer_id);
+        assert_eq!(display_again, expected, "fallback should be stable/idempotent");
 
         let conn = &mut p2p_app::db::sqlite_connect().expect("db");
         let count: i64 = p2p_app::generated::schema::peers::table
