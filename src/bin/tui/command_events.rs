@@ -421,32 +421,54 @@ pub(super) async fn handle_group_invite(
     group_id: String,
     inviter_peer: String,
 ) {
-    let sender_display = {
+    let (sender_display, local_peer_id) = {
         let s = state.lock().await;
-        let sender_display =
-            p2p_app::peer_display_name(&inviter_peer, &s.local_nicknames, &s.received_nicknames);
-        let local_peer_id = s.local_peer_id.clone();
-        drop(s);
-        // An invite only carries a `group_id`, so materialize the group row
-        // first (display_name = group_id when the canonical name isn't known;
-        // idempotent for a group we already joined by name) — `group_members`
-        // references `groups`, and the group must show up in the Groups tab.
-        let _ = p2p_app::groups::ensure_group_for_invite(&group_id);
-        let _ = p2p_app::groups::record_group_member(&group_id, &local_peer_id);
-        // The Groups tab renders from this cached list, not a database query
-        // per frame. Reload it now so the invited group is visible immediately
-        // (Flutter refreshes its group list in the same accept path).
+        (
+            p2p_app::peer_display_name(&inviter_peer, &s.local_nicknames, &s.received_nicknames),
+            s.local_peer_id.clone(),
+        )
+    };
+
+    // An invite only carries a `group_id`, so materialize the group row first
+    // (display_name = group_id when the canonical name isn't known;
+    // idempotent for a group we already joined by name) — `group_members`
+    // references `groups`, and the group must show up in the Groups tab.
+    if let Err(err) = p2p_app::groups::ensure_group_for_invite(&group_id) {
+        p2plog_error(format!("Failed to accept group invite {group_id}: {err}"));
+        let mut s = state.lock().await;
+        s.popup = Some(format!("Failed to accept group invite: {err}"));
+        return;
+    }
+    if let Err(err) = p2p_app::groups::record_group_member(&group_id, &local_peer_id) {
+        p2plog_error(format!(
+            "Failed to record group membership {group_id}: {err}"
+        ));
+        let mut s = state.lock().await;
+        s.popup = Some(format!("Failed to accept group invite: {err}"));
+        return;
+    }
+    // The Groups tab renders from this cached list, not a database query per
+    // frame. Reload it now so the invited group is visible immediately
+    // (Flutter refreshes its group list in the same accept path).
+    {
         let mut s = state.lock().await;
         s.reload_group_summaries();
-        drop(s);
-        sender_display
-    };
+    }
+
     p2plog_debug(format!(
         "Accepted join {group_id} invited by {sender_display}",
     ));
-    let _ = swarm_cmd_tx
-        .send(SwarmCommand::SubscribeGroup { group_id })
-        .await;
+    if swarm_cmd_tx
+        .send(SwarmCommand::SubscribeGroup {
+            group_id: group_id.clone(),
+        })
+        .await
+        .is_err()
+    {
+        p2plog_error(format!("Failed to subscribe to invited group {group_id}"));
+        let mut s = state.lock().await;
+        s.popup = Some("Failed to subscribe to invited group".to_string());
+    }
 }
 
 /// Receipt ack: update the in-memory reply state, then persist it to the DB.
