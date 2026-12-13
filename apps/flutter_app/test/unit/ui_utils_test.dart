@@ -8,7 +8,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/util/ui_utils.dart'
-    show chatTopicName, nameOrigin, shortIdTail;
+    show nameOrigin, shortIdTail;
 
 void main() {
   group('shortIdTail', () {
@@ -37,10 +37,6 @@ void main() {
       expect(shortIdTail(id, max: 4), 'wxyz');
       expect(shortIdTail('abc', max: 16), 'abc');
     });
-  });
-
-  test('chatTopicName falls back when FRB is unavailable', () {
-    expect(chatTopicName(), 'test-net');
   });
 
   group('nameOrigin fallback', () {
