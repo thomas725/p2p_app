@@ -7,6 +7,7 @@ import 'package:p2p_app_flutter/src/screens/home.dart';
 
 void main() {
   const peerId = '12D3Koooodevice-peer';
+  const displayName = 'Alice (eer)';
   final devicePubkey = Uint8List.fromList([0x99, 0x01, 0x02]);
 
   Widget harness() => MaterialApp(
@@ -29,12 +30,14 @@ void main() {
     final prompt = promptDeviceBinding(
       context,
       peerId: peerId,
+      displayName: displayName,
       devicePubkey: devicePubkey,
       accept: accepting,
     );
     await tester.pumpAndSettle();
 
-    expect(find.textContaining(peerId), findsOneWidget);
+    expect(find.textContaining(displayName), findsOneWidget);
+    expect(find.textContaining(peerId), findsNothing);
     expect(find.text('Link device to my account?'), findsOneWidget);
 
     await tester.tap(find.text('Allow'));
@@ -52,6 +55,7 @@ void main() {
     final prompt = promptDeviceBinding(
       context,
       peerId: peerId,
+      displayName: displayName,
       devicePubkey: devicePubkey,
       accept: accepting,
     );

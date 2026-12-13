@@ -56,6 +56,7 @@ import 'package:p2p_app_flutter/src/util/share_peers.dart'
 Future<void> promptDeviceBinding(
   BuildContext context, {
   required String peerId,
+  required String displayName,
   required Uint8List devicePubkey,
   required Future<void> Function(String peerId, Uint8List devicePubkey) accept,
 }) async {
@@ -63,7 +64,7 @@ Future<void> promptDeviceBinding(
     context: context,
     builder: (ctx) => AlertDialog(
       title: const Text('Link device to my account?'),
-      content: Text('Allow $peerId to join your account as a device?'),
+      content: Text('Allow $displayName to join your account as a device?'),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
@@ -811,10 +812,23 @@ class _HomeScreenState extends State<HomeScreen> {
   ) async {
     if (_pendingDeviceBindings.containsKey(peerId)) return;
     _pendingDeviceBindings[peerId] = devicePubkey;
+    final peer = _peers.where((p) => p.peerId == peerId).firstOrNull;
+    String displayName;
+    if (peer != null) {
+      displayName = peer.displayName;
+    } else {
+      try {
+        displayName = await nodeApi.peerDisplayNameOrShort(peerId);
+      } catch (_) {
+        displayName = shortIdTail(peerId);
+      }
+    }
+    if (!mounted) return;
     try {
       await promptDeviceBinding(
         context,
         peerId: peerId,
+        displayName: displayName,
         devicePubkey: devicePubkey,
         accept: (id, pubkey) async {
           await nodeApi.acceptDeviceBinding(peerId: id, devicePubkey: pubkey);
