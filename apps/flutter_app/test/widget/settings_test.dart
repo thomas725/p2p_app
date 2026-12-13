@@ -13,8 +13,6 @@ import 'package:p2p_app_flutter/src/screens/settings.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
-import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
-
 import '../helpers/fake_node_api.dart';
 
 const _live = LiveStatus(
@@ -876,6 +874,35 @@ void main() {
 
       expect(find.text('Connected peers'), findsOneWidget);
       expect(find.text(shortIdTail(peerId)), findsOneWidget);
+      expect(find.text(peerId), findsNothing);
+    },
+  );
+  testWidgets(
+    'connected peer missing from roster uses Rust-resolved display name',
+    (tester) async {
+      final previousApi = nodeApi;
+      final fake = FakeNodeApi();
+      addTearDown(() => nodeApi = previousApi);
+      nodeApi = fake;
+      const peerId = '12D3KooWABCDEF1234567890';
+      fake.peerDisplayNames[peerId] = 'Alice (890)';
+
+      _useTallSurface(tester);
+      await tester.pumpWidget(
+        _app(
+          userId: null,
+          devices: const [],
+          liveStatus: const LiveStatus(
+            connectedCount: 1,
+            connectedPeerIds: [peerId],
+            listenAddresses: [],
+          ),
+          peers: const [],
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Alice (890)'), findsOneWidget);
       expect(find.text(peerId), findsNothing);
     },
   );
