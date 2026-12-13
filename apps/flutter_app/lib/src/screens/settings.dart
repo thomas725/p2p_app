@@ -1471,13 +1471,14 @@ class _SettingsState extends State<Settings> {
 
   List<Widget> _connectedPeersBlock() {
     final lastConnection = _live.lastConnection;
+    final disconnected = _live.connectedPeerIds.isEmpty;
     return [
       _statusRow(
         Icons.link,
         'Connected peers',
         _live.connectedCount.toString(),
       ),
-      if (_live.connectedPeerIds.isEmpty)
+      if (disconnected)
         _statusRow(
           Icons.history,
           'Last connection lost',
