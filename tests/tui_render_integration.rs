@@ -1040,7 +1040,7 @@ mod render_tests {
             .collect();
         assert!(text.contains("Connected peers: 0"), "got: {text:?}");
         assert!(
-            text.contains("Last connected: 2026-08-28 15:26:41 ·"),
+            text.contains("Last connection lost: 2026-08-28 15:26:41 ·"),
             "got: {text:?}"
         );
         assert!(!text.contains("last seen:"), "got: {text:?}");
@@ -1128,7 +1128,7 @@ mod render_tests {
                 "Nickname:",
                 "Network peers (",
                 "Connected peers:",
-                "  Last connected",
+                "  Last connection lost:",
                 "Network details:",
             ] {
                 let line = lines
@@ -1167,7 +1167,7 @@ mod render_tests {
             .map(ratatui::buffer::Cell::symbol)
             .collect();
         assert!(text.contains("Connected peers: 1"), "got: {text:?}");
-        assert!(!text.contains("Last connected"), "got: {text:?}");
+        assert!(!text.contains("Last connection lost:"), "got: {text:?}");
         assert!(!text.contains("last seen:"), "got: {text:?}");
     }
 
@@ -1215,7 +1215,7 @@ mod render_tests {
             .map(ratatui::buffer::Cell::symbol)
             .collect();
         assert!(text.contains("Connected peers: 0"), "got: {text:?}");
-        assert!(text.contains("Last connected"), "got: {text:?}");
+        assert!(text.contains("Last connection lost:"), "got: {text:?}");
     }
 
     #[test]

@@ -452,11 +452,11 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
         match last_connected_info(state) {
             Some(last) => {
                 info.push(SettingsLine::plain(format!(
-                    "  Last connected: {}",
+                    "  Last connection lost: {}",
                     last.display
                 )));
             }
-            None => info.push(SettingsLine::plain("  Last connected: Never")),
+            None => info.push(SettingsLine::plain("  Last connection lost: Never")),
         }
     } else {
         let connected_peers = sorted_settings_peer_ids(&state.connected_peer_ids);
