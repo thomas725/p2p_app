@@ -308,6 +308,52 @@ fn network_details_dht_status_summary_formats_live_values() {
 }
 
 #[test]
+fn network_details_refresh_summaries_recomputes_derived_fields() {
+    let mut details = p2p_app::net_diag::NetworkDetails {
+        dht_mode: "Server".to_string(),
+        dht_connected: true,
+        dht_routing_peers: 2,
+        dht_routing_cache_hints: 1,
+        dht_bootstrap_successes: 3,
+        nat_status: "Public".to_string(),
+        nat_public_addr: Some("/ip4/203.0.113.7/tcp/4001".to_string()),
+        nat_probe_successes: 2,
+        nat_probe_failures: 1,
+        hole_punch_attempts: 3,
+        hole_punch_successes: 1,
+        relay_status: "Reserved via 12D3KooWRelay".to_string(),
+        relay_reservations: vec!["12D3KooWRelay".to_string()],
+        dht_announced: true,
+        dht_announce_status: "ok".to_string(),
+        ..p2p_app::net_diag::NetworkDetails::default()
+    };
+    // Simulate stale derived fields.
+    details.dht_status.clear();
+    details.autonat_status.clear();
+    details.hole_punch_status.clear();
+    details.relay_summary.clear();
+    details.dht_announcement_summary.clear();
+
+    details.refresh_summaries();
+
+    assert_eq!(details.dht_status, details.dht_status_summary());
+    assert_eq!(details.autonat_status, details.autonat_status_summary());
+    assert_eq!(
+        details.hole_punch_status,
+        details.hole_punch_status_summary()
+    );
+    assert_eq!(details.relay_summary, details.relay_status_summary());
+    assert_eq!(
+        details.dht_announcement_summary,
+        details.dht_announcement_summary_text()
+    );
+    assert!(details.autonat_status.contains("Public"));
+    assert!(details.hole_punch_status.contains("1/3"));
+    assert!(details.relay_summary.contains("Reserved via 12D3KooWRelay"));
+    assert!(details.dht_announcement_summary.contains("Announced"));
+}
+
+#[test]
 fn clear_resets_cached_hint_count_in_net_diag() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
