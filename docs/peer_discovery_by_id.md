@@ -13,6 +13,12 @@ The remote side must explicitly accept the relationship; no contact is persisted
 before that decision. In every frontend, both participation in the public DHT
 and the set of local addresses published there are user-controlled.
 
+## User story
+
+- As a user, I can open Settings/Info and see the same Rust-owned network
+  status (reachability, AutoNAT, relay, DHT, last connection) in TUI and
+  Flutter/web, so I can tell whether public-DHT discovery is working.
+
 ## Why the current dial surfaces are not enough
 
 Every existing connect path needs a location:
