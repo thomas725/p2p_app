@@ -430,7 +430,7 @@ pub fn spawn_render_loop(
                     )
                 {
                     for p in &s.peers {
-                        let _ = p2p_app::get_peer_display_name(&p.peer_id);
+                        let _ = p2p_app::get_peer_display_name_or_short(&p.peer_id);
                     }
                     s.env.peer_names_warmed = true;
                 }
