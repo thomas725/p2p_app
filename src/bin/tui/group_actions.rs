@@ -47,7 +47,10 @@ pub(super) async fn create_or_join_group(
         // Rust is the single validation choke point for group names. Keep the
         // prompt open with a hint on bad input (same UX as nickname errors), so
         // the caller can correct the name instead of losing it.
-        Err(e) => state.popup = Some(format!("Could not create/join group: {e}")),
+        Err(e) => {
+            p2plog_error(format!("Could not create/join group: {e}"));
+            state.popup = Some(format!("Could not create/join group: {e}"));
+        }
     }
 }
 
