@@ -303,6 +303,12 @@ pub const fn share_add_file_path_required_notice() -> &'static str {
     "Enter a local file path to add"
 }
 
+/// Notice shown when a web upload has no bytes.
+#[must_use]
+pub const fn share_upload_no_bytes_notice() -> &'static str {
+    "No bytes to upload."
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -409,6 +415,7 @@ mod tests {
             share_add_file_path_required_notice(),
             "Enter a local file path to add"
         );
+        assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
     }
 }
 

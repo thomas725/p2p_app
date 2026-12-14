@@ -478,7 +478,14 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       final bytes = picked.bytes;
       if (bytes == null) {
         // On native transports the picker yields a path; web uploads bytes.
-        setState(() => _folderError = 'No bytes to upload.');
+        String message;
+        try {
+          message = await nodeApi.shareUploadNoBytesNotice();
+        } catch (_) {
+          message = 'No bytes to upload.';
+        }
+        if (!mounted) return;
+        setState(() => _folderError = message);
         return;
       }
       final attachment = await nodeApi.uploadBytes(bytes, picked.name);

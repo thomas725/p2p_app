@@ -394,6 +394,9 @@ abstract class NodeApi {
   /// Canonical notice shown when a share snapshot is requested before a folder is bound.
   Future<String> shareBindFolderRequiredNotice();
 
+  /// Canonical notice shown when a web upload has no bytes.
+  Future<String> shareUploadNoBytesNotice();
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

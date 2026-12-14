@@ -1133,6 +1133,10 @@ class HttpNodeApi implements NodeApi {
       await _call('shareBindFolderRequiredNotice') as String;
 
   @override
+  Future<String> shareUploadNoBytesNotice() async =>
+      await _call('shareUploadNoBytesNotice') as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

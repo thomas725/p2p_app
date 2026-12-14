@@ -475,6 +475,10 @@ class FrbNodeApi implements NodeApi {
       bridge.shareBindFolderRequiredNotice();
 
   @override
+  Future<String> shareUploadNoBytesNotice() =>
+      bridge.shareUploadNoBytesNotice();
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);

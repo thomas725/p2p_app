@@ -1282,6 +1282,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Bind a local folder before taking a snapshot.');
   }
 
+  Future<String> Function()? shareUploadNoBytesNoticeOverride;
+
+  @override
+  Future<String> shareUploadNoBytesNotice() {
+    _record('shareUploadNoBytesNotice');
+    final override = shareUploadNoBytesNoticeOverride;
+    if (override != null) return override();
+    return Future.value('No bytes to upload.');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

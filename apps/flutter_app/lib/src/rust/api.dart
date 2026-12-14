@@ -544,6 +544,10 @@ Future<String> shareAddFilesFailedNotice({required String err}) =>
 Future<String> shareBindFolderRequiredNotice() =>
     RustLib.instance.api.crateApiShareBindFolderRequiredNotice();
 
+/// Canonical notice shown when a web upload has no bytes.
+Future<String> shareUploadNoBytesNotice() =>
+    RustLib.instance.api.crateApiShareUploadNoBytesNotice();
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

@@ -194,6 +194,12 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1150, "ok": crate::fmt::share_bind_folder_required_notice()})
     );
     let response =
+        frame(r#"{"id": 1151, "method": "shareUploadNoBytesNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1151, "ok": crate::fmt::share_upload_no_bytes_notice()})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]
@@ -1302,6 +1308,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getDbEncryptionMode",
         "messageBodyEmptyNotice",
         "shareBindFolderRequiredNotice",
+        "shareUploadNoBytesNotice",
         "listLocationRecipients",
         "editedMarker",
     ] {

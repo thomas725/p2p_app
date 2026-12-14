@@ -146,4 +146,9 @@ void main() {
       );
     },
   );
+
+  test('FakeNodeApi.shareUploadNoBytesNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(await api.shareUploadNoBytesNotice(), 'No bytes to upload.');
+  });
 }

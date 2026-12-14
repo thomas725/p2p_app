@@ -684,6 +684,12 @@ pub fn share_bind_folder_required_notice() -> String {
     crate::fmt::share_bind_folder_required_notice().to_owned()
 }
 
+/// Canonical notice shown when a web upload has no bytes.
+#[must_use]
+pub fn share_upload_no_bytes_notice() -> String {
+    crate::fmt::share_upload_no_bytes_notice().to_owned()
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
