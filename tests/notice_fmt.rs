@@ -1,8 +1,8 @@
 use p2p_app::fmt::{
-    device_binding_received_notice, group_create_failed_notice, share_bind_folder_failed_notice,
-    share_clear_folder_failed_notice, share_grant_revoke_failed_notice,
-    share_grant_set_failed_notice, share_publish_failed_notice,
-    share_visibility_change_failed_notice,
+    device_binding_received_notice, group_create_failed_notice, share_add_files_failed_notice,
+    share_bind_folder_failed_notice, share_clear_folder_failed_notice,
+    share_grant_revoke_failed_notice, share_grant_set_failed_notice, share_publish_failed_notice,
+    share_snapshot_failed_notice, share_visibility_change_failed_notice,
 };
 
 #[test]
@@ -20,6 +20,18 @@ fn share_folder_failure_notices_distinguish_bind_and_clear() {
 #[test]
 fn share_publish_failed_notice_is_canonical() {
     assert_eq!(share_publish_failed_notice("boom"), "Publish failed: boom");
+}
+
+#[test]
+fn share_snapshot_and_add_files_failure_notices_are_canonical() {
+    assert_eq!(
+        share_snapshot_failed_notice("io"),
+        "Could not snapshot share folder: io"
+    );
+    assert_eq!(
+        share_add_files_failed_notice("missing"),
+        "Could not add share file: missing"
+    );
 }
 
 #[test]
