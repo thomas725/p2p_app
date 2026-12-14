@@ -293,6 +293,26 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         })
     );
     let response =
+        frame(r#"{"id": 1163, "method": "shareManifestStaleForPublishNotice", "params": null}"#)
+            .await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1164, "method": "shareManifestStaleForPublishNotice", "params": {"shareId": "share-a"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({
+            "id": 1164,
+            "ok": crate::fmt::share_manifest_stale_for_publish_notice("share-a")
+        })
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

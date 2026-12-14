@@ -75,13 +75,17 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       'No manifest received yet. Refresh before publishing.';
   String _publishPeerRequiredNotice =
       'No connected peers. Publishing needs a peer.';
+  String _staleManifestNotice = '';
 
   @override
   void initState() {
     super.initState();
+    _staleManifestNotice =
+        'Manifest is stale for ${widget.share.shareId}. Refresh before publishing.';
     _loadInitialRevisionNotice();
     _loadManifestRefreshRequiredNotice();
     _loadPublishPeerRequiredNotice();
+    _loadStaleManifestNotice();
   }
 
   Future<void> _loadInitialRevisionNotice() async {
@@ -114,6 +118,18 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     }
   }
 
+  Future<void> _loadStaleManifestNotice() async {
+    try {
+      final message = await nodeApi.shareManifestStaleForPublishNotice(
+        shareId: widget.share.shareId,
+      );
+      if (!mounted) return;
+      setState(() => _staleManifestNotice = message);
+    } catch (_) {
+      // Keep the local fallback.
+    }
+  }
+
   @override
   void didUpdateWidget(covariant SharePublishSection oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -124,6 +140,11 @@ class _SharePublishSectionState extends State<SharePublishSection> {
         _removed.clear();
         _error = null;
       });
+    }
+    if (oldWidget.share.shareId != widget.share.shareId) {
+      _staleManifestNotice =
+          'Manifest is stale for ${widget.share.shareId}. Refresh before publishing.';
+      _loadStaleManifestNotice();
     }
   }
 
@@ -247,8 +268,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
               Text(_manifestRefreshRequiredNotice)
             else if (!usable)
               Text(
-                'Manifest is stale for ${widget.share.shareId}. Refresh before '
-                'publishing.',
+                _staleManifestNotice,
                 key: const Key('share-publish-stale'),
                 style: TextStyle(color: cs.error),
               )

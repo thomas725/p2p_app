@@ -588,6 +588,12 @@ Future<String> shareManifestRefreshRequiredNotice() =>
 Future<String> sharePublishPeerRequiredNotice() =>
     RustLib.instance.api.crateApiSharePublishPeerRequiredNotice();
 
+/// Canonical notice shown when a cached share manifest is stale for publishing.
+Future<String> shareManifestStaleForPublishNotice({required String shareId}) =>
+    RustLib.instance.api.crateApiShareManifestStaleForPublishNotice(
+      shareId: shareId,
+    );
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

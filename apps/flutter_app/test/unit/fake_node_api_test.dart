@@ -222,4 +222,15 @@ void main() {
       );
     },
   );
+
+  test(
+    'FakeNodeApi.shareManifestStaleForPublishNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareManifestStaleForPublishNotice(shareId: 'share-a'),
+        'Manifest is stale for share-a. Refresh before publishing.',
+      );
+    },
+  );
 }

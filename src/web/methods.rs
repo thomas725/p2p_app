@@ -135,7 +135,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "sharePublishFailedNotice"
         | "shareInitialRevisionNoPreviousNotice"
         | "shareManifestRefreshRequiredNotice"
-        | "sharePublishPeerRequiredNotice") => notices(m, params),
+        | "sharePublishPeerRequiredNotice"
+        | "shareManifestStaleForPublishNotice") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -676,6 +677,15 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "shareManifestRefreshRequiredNotice" => ok(api::share_manifest_refresh_required_notice()),
         "sharePublishPeerRequiredNotice" => ok(api::share_publish_peer_required_notice()),
+        "shareManifestStaleForPublishNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                share_id: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_manifest_stale_for_publish_notice(&p.share_id))
+        }
         "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
         "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),

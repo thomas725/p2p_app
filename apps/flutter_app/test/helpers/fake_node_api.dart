@@ -1382,6 +1382,19 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No connected peers. Publishing needs a peer.');
   }
 
+  Future<String> Function(String shareId)?
+  shareManifestStaleForPublishNoticeOverride;
+
+  @override
+  Future<String> shareManifestStaleForPublishNotice({required String shareId}) {
+    _record('shareManifestStaleForPublishNotice', shareId);
+    final override = shareManifestStaleForPublishNoticeOverride;
+    if (override != null) return override(shareId);
+    return Future.value(
+      'Manifest is stale for $shareId. Refresh before publishing.',
+    );
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

@@ -750,6 +750,12 @@ pub fn share_publish_peer_required_notice() -> String {
     crate::fmt::share_publish_peer_required_notice().to_owned()
 }
 
+/// Canonical notice shown when a cached share manifest is stale for publishing.
+#[must_use]
+pub fn share_manifest_stale_for_publish_notice(share_id: &str) -> String {
+    crate::fmt::share_manifest_stale_for_publish_notice(share_id)
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

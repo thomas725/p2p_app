@@ -424,6 +424,9 @@ abstract class NodeApi {
   /// Canonical notice shown when a share publish needs a connected peer.
   Future<String> sharePublishPeerRequiredNotice();
 
+  /// Canonical notice shown when a cached share manifest is stale for publishing.
+  Future<String> shareManifestStaleForPublishNotice({required String shareId});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

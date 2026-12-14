@@ -345,6 +345,12 @@ pub const fn share_publish_peer_required_notice() -> &'static str {
     "No connected peers. Publishing needs a peer."
 }
 
+/// Notice shown when a cached share manifest is stale for publishing.
+#[must_use]
+pub fn share_manifest_stale_for_publish_notice(share_id: &str) -> String {
+    format!("Manifest is stale for {share_id}. Refresh before publishing.")
+}
+
 /// Notice shown when revoking a share grant with no selection.
 #[must_use]
 pub const fn no_share_grant_selected_notice() -> &'static str {
@@ -604,6 +610,10 @@ mod tests {
         assert_eq!(
             share_publish_peer_required_notice(),
             "No connected peers. Publishing needs a peer."
+        );
+        assert_eq!(
+            share_manifest_stale_for_publish_notice("share-a"),
+            "Manifest is stale for share-a. Refresh before publishing."
         );
         assert_eq!(
             no_share_grant_selected_notice(),
