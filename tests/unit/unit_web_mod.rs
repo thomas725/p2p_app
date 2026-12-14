@@ -185,7 +185,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         frame(r#"{"id": 115, "method": "messageBodyEmptyNotice", "params": null}"#).await;
     assert_eq!(
         response,
-        json!({"id": 115, "ok": p2p_app::fmt::message_body_empty_notice()})
+        json!({"id": 115, "ok": crate::fmt::message_body_empty_notice()})
     );
     let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;

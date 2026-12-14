@@ -213,6 +213,40 @@ pub const fn no_sent_message_to_edit_notice() -> &'static str {
     "No sent message to edit in this conversation"
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn message_notice_strings_are_stable() {
+        assert_eq!(message_body_empty_notice(), "Message body cannot be empty");
+        assert_eq!(
+            message_edit_failed_notice("boom"),
+            "Could not edit message: boom"
+        );
+        assert_eq!(
+            message_delete_failed_notice("boom"),
+            "Could not delete message: boom"
+        );
+        assert_eq!(
+            message_edit_stale_notice(),
+            "Message edited, but its line is no longer loaded"
+        );
+        assert_eq!(
+            message_delete_stale_notice(),
+            "Message deleted, but its line is no longer loaded"
+        );
+        assert_eq!(
+            no_sent_message_to_delete_notice(),
+            "No sent message to delete in this conversation"
+        );
+        assert_eq!(
+            no_sent_message_to_edit_notice(),
+            "No sent message to edit in this conversation"
+        );
+    }
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(
