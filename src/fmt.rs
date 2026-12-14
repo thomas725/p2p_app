@@ -147,6 +147,12 @@ pub fn device_binding_received_notice(user_id: &str) -> String {
     )
 }
 
+/// Confirmation shown after a group invite is accepted locally.
+#[must_use]
+pub fn group_joined_notice(display_name: &str) -> String {
+    format!("Joined group: {display_name}")
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(

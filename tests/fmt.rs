@@ -380,3 +380,11 @@ fn test_peer_id_suffix_uses_last_three_chars() {
     assert_eq!(p2p_app::fmt::peer_id_suffix("12D3KooWHashABCD1234"), "234");
     assert_eq!(p2p_app::fmt::peer_id_suffix("ab"), "ab");
 }
+
+#[test]
+fn test_group_joined_notice() {
+    assert_eq!(
+        p2p_app::fmt::group_joined_notice("Team Rocket"),
+        "Joined group: Team Rocket"
+    );
+}

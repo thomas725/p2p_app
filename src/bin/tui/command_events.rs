@@ -478,7 +478,7 @@ pub(super) async fn handle_group_invite(
     p2plog_debug(format!(
         "Accepted join {group_id} invited by {sender_display}",
     ));
-    set_popup(state, format!("Joined group: {display_name}")).await;
+    set_popup(state, p2p_app::fmt::group_joined_notice(&display_name)).await;
 }
 
 /// Receipt ack: update the in-memory reply state, then persist it to the DB.
