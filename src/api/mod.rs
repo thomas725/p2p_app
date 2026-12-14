@@ -594,6 +594,12 @@ pub fn delete_group(group_id: String) -> Result<(), String> {
     crate::mobile_node::delete_group(group_id)
 }
 
+/// Canonical confirmation text shown after a group invite is accepted.
+#[must_use]
+pub fn group_joined_notice(display_name: &str) -> String {
+    crate::fmt::group_joined_notice(display_name)
+}
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

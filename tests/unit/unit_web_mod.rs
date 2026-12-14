@@ -1752,3 +1752,15 @@ async fn websocket_upgrade_requires_credentials() {
 
     server.abort();
 }
+
+#[tokio::test]
+async fn dispatch_group_joined_notice_requires_params() {
+    let response = frame(r#"{"id": 9, "method": "groupJoinedNotice", "params": null}"#).await;
+    assert_eq!(response["id"], 9);
+    assert!(
+        response["err"]
+            .as_str()
+            .expect("err")
+            .starts_with("invalid params:")
+    );
+}

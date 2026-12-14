@@ -601,6 +601,14 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
             let p: NameParams = parse(params)?;
             ok(api::validate_nickname(&p.name))
         }
+        "groupJoinedNotice" => {
+            #[derive(serde::Deserialize)]
+            struct P {
+                display_name: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::group_joined_notice(&p.display_name))
+        }
         "networkSizeLabel" => {
             let p: PeerCountParams = parse(params)?;
             ok(api::network_size_label(p.peer_count))
