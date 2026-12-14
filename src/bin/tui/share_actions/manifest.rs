@@ -96,7 +96,7 @@ pub fn confirm_share_rename(
         return;
     }
     let Some(peer_id) = s.selected_share_peer_id() else {
-        s.popup = Some("Select a connected peer before renaming".to_string());
+        s.popup = Some(p2p_app::fmt::share_rename_peer_required_notice().to_string());
         return;
     };
     let Some(base_revision) = s
@@ -239,7 +239,7 @@ pub fn publish_share_snapshot(
         return;
     };
     let Some(manifest) = share.manifest.clone() else {
-        s.popup = Some("Snapshot the shared folder with s first".to_string());
+        s.popup = Some(p2p_app::fmt::share_snapshot_required_notice().to_string());
         return;
     };
     if !p2p_app::shares::manifest_matches_share(&share) || manifest.revision != share.revision {
@@ -251,7 +251,7 @@ pub fn publish_share_snapshot(
         return;
     };
     let Some(peer_id) = s.selected_share_peer_id() else {
-        s.popup = Some("Select a connected peer before publishing".to_string());
+        s.popup = Some(p2p_app::fmt::share_connected_peer_required_notice().to_string());
         return;
     };
     let revision = manifest.revision;

@@ -339,6 +339,24 @@ pub const fn share_manifest_no_deletions_notice() -> &'static str {
     "Mark at least one file with d first"
 }
 
+/// Notice shown when publishing a manifest snapshot before one exists.
+#[must_use]
+pub const fn share_snapshot_required_notice() -> &'static str {
+    "Snapshot the shared folder with s first"
+}
+
+/// Notice shown when a share action needs a selected connected peer.
+#[must_use]
+pub const fn share_connected_peer_required_notice() -> &'static str {
+    "Select a connected peer before publishing"
+}
+
+/// Notice shown when renaming a manifest entry needs a selected connected peer.
+#[must_use]
+pub const fn share_rename_peer_required_notice() -> &'static str {
+    "Select a connected peer before renaming"
+}
+
 /// Notice shown when a web upload has no bytes.
 #[must_use]
 pub const fn share_upload_no_bytes_notice() -> &'static str {
@@ -498,6 +516,18 @@ mod tests {
         assert_eq!(
             share_manifest_no_deletions_notice(),
             "Mark at least one file with d first"
+        );
+        assert_eq!(
+            share_snapshot_required_notice(),
+            "Snapshot the shared folder with s first"
+        );
+        assert_eq!(
+            share_connected_peer_required_notice(),
+            "Select a connected peer before publishing"
+        );
+        assert_eq!(
+            share_rename_peer_required_notice(),
+            "Select a connected peer before renaming"
         );
         assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
         assert_eq!(
