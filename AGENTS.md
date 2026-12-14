@@ -82,18 +82,15 @@ indexes. This file keeps only instruction-type guidance for future tasks.
 ## Next Steps
 - Tracked in **`docs/backlog.md`** (live, open work only — completed items live in
   `docs/archive/`). None urgent.
-- `cargo outdated` now prints rows again: the 2026-11-17 round moved diesel to
-  2.4.0 (which widened `libsqlite3-sys` to `<0.41.0`), so the old resolution
-  error is gone. The 2026-11-22 round took the compatible patches (`clap`,
-  `ratatui-textarea`, `unicode-width`); the 2026-11-27 sweep added `clap` 4.6.10
-  and `sha2` 0.11.2; the 2026-12-03 sweep took the last compatible patches
-  (`ratatui-textarea` 0.9.5, `sha2` 0.11.3). `cargo outdated --depth 1` reports
-  5 direct rows, none a security advisory: two deliberate pins
-  (`libp2p-identity` =0.3.0 to stay on libp2p 0.57.1's identity line; dev-only
+- `cargo outdated --depth 1` currently errors with a `libsqlite3-sys` links
+  conflict in cargo-outdated's temp probe (observed 2026-12-14: `diesel 2.4.1`
+  vs `libsqlite3-sys 0.41.0`), so the row count could not be refreshed.
+  Previously reported direct rows (2026-12-03) were two deliberate pins
+  (`libp2p-identity` =0.3.0 on libp2p 0.57.1's identity line; dev-only
   `tokio-tungstenite` 0.29 in lockstep with axum's `ws` feature), `base64` held
   on libp2p's line, and two semver-incompatible majors (`chacha20poly1305`,
-  `libsqlite3-sys`). **No urgent rows**; details in
-  `docs/dependencies.md`.
+  `libsqlite3-sys`). **No known urgent rows**; re-run when the probe works;
+  details in `docs/dependencies.md`.
 - Frontend parity is **complete** as of 2026-10-21 (per-message latency, Peer
   Info stats rows, and the Contacts search affordance all in both frontends —
   see `docs/archive/2026-10-20_message_latency_parity.md`,

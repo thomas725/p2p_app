@@ -106,14 +106,13 @@ round took the transitive `url 2.5.8 → 2.5.9` patch for RUSTSEC-2026-0592.
 The same day's compatibility sweep took the remaining compatible patches,
 `clap 4.6.9 → 4.6.10` and `sha2 0.11.1 → 0.11.2`.
 
-`cargo outdated --depth 1` now prints a table again (diesel no longer blocks
-the probe) with five direct rows after the 2026-11-22, 2026-11-27 and
-2026-12-03 rounds took every compatible patch (`clap`, `unicode-width`,
-`sha2`, `ratatui-textarea`). None is a security advisory: two are deliberate
-pins (`libp2p-identity` 0.3.0, dev-only `tokio-tungstenite` 0.29), `base64` is
-held on libp2p's line, and `chacha20poly1305` / `libsqlite3-sys` are
-semver-incompatible majors. Re-run `cargo outdated --depth 1` before assuming
-this lane is empty.
+`cargo outdated --depth 1` currently errors with a `libsqlite3-sys` links conflict
+in cargo-outdated's temp probe (observed 2026-12-14: `diesel 2.4.1` vs
+`libsqlite3-sys 0.41.0`), so the row count could not be refreshed. The
+previously reported direct rows were two deliberate pins (`libp2p-identity`
+0.3.0, dev-only `tokio-tungstenite` 0.29), `base64` held on libp2p's line, and
+semver-incompatible majors (`chacha20poly1305`, `libsqlite3-sys`). Re-run before
+assuming this lane is empty.
 
 Details: [`dependencies.md`](dependencies.md).
 

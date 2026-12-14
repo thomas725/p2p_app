@@ -125,7 +125,7 @@ Everything else has been fixed upstream and pulled in. Recent rounds:
   **rustls-webpki 0.103.15 → 0.103.16**, clearing five advisories
   (RUSTSEC-2026-0346/0347/0348/0349 and RUSTSEC-2026-0382).
 
-### `cargo outdated` — informational, rows expected
+### `cargo outdated` — informational (probe currently errors)
 
 The 2026-10-29 → 11-01 dependency round cleared every lockfile-only row
 (`diesel 2.3.14`, `ratatui-textarea 0.9.3`, `serde_json 1.0.154`,
@@ -148,17 +148,10 @@ unifies across semver-incompatible majors. Downgrading our own requirement to
 stack — so the repo stays on the newer line and the lock collapses to a single
 `sha2` on the next `cargo update` after a `snow` release moves to 0.11.
 
-`cargo outdated` prints a normal table again now that diesel 2.4.0 accepts
-`libsqlite3-sys <0.41.0` — the old dependency-resolution error is gone. It
-exits 0 by default (`--exit-code N` changes that), which is another reason the
-daily job keeps it informational. The 2026-11-22 round took the compatible
-patches `clap 4.6.7 → 4.6.9` (with `clap_derive` and `syn`),
-`ratatui-textarea 0.9.3 → 0.9.4`, `unicode-width 0.2.2 → 0.2.3`; the 2026-11-27
-sweep took `clap 4.6.9 → 4.6.10` and `sha2 0.11.1 → 0.11.2`; the 2026-12-03
-sweep took the last compatible patches, `ratatui-textarea 0.9.4 → 0.9.5` and
-`sha2 0.11.2 → 0.11.3`. All were lockfile-only bumps with no source change.
-`cargo outdated --depth 1` now reports five direct rows (none is a security
-advisory):
+As observed 2026-12-14, `cargo outdated --depth 1` currently errors with a
+`libsqlite3-sys` links conflict in cargo-outdated's temp probe (`diesel 2.4.1`
+vs `libsqlite3-sys 0.41.0`), so the row count could not be refreshed. The
+previously reported direct rows (2026-12-03, none a security advisory) were:
 
 | Crate | Locked | Newer | Status |
 |---|---|---|---|
