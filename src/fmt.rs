@@ -315,6 +315,18 @@ pub const fn no_discovered_share_selected_notice() -> &'static str {
     "No discovered share selected"
 }
 
+/// Notice shown when share discovery was requested from a peer.
+#[must_use]
+pub fn share_discovery_requested_notice(peer_id: &str) -> String {
+    format!("Share discovery requested from {peer_id}")
+}
+
+/// Notice shown when requesting a share list fails.
+#[must_use]
+pub fn share_discovery_request_failed_notice(error: &str) -> String {
+    format!("Could not request share list: {error}")
+}
+
 /// Notice shown when publishing the initial share revision is requested.
 #[must_use]
 pub const fn share_initial_revision_no_previous_notice() -> &'static str {
@@ -560,6 +572,14 @@ mod tests {
         assert_eq!(
             no_discovered_share_selected_notice(),
             "No discovered share selected"
+        );
+        assert_eq!(
+            share_discovery_requested_notice("peer-a"),
+            "Share discovery requested from peer-a"
+        );
+        assert_eq!(
+            share_discovery_request_failed_notice("boom"),
+            "Could not request share list: boom"
         );
         assert_eq!(
             share_initial_revision_no_previous_notice(),

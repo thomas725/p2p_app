@@ -69,10 +69,12 @@ pub fn discover_peer_shares(
         peer_id: peer_id.clone(),
     }) {
         Ok(()) => {
-            s.share_event_notice = Some(format!("Share discovery requested from {peer_id}"));
+            s.share_event_notice = Some(p2p_app::fmt::share_discovery_requested_notice(&peer_id));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not request share list: {error}"));
+            s.popup = Some(p2p_app::fmt::share_discovery_request_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
