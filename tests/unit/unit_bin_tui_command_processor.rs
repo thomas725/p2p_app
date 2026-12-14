@@ -910,6 +910,46 @@ fn test_handle_incoming_broadcast_does_not_clear_dm_typing_indicator() {
 }
 
 #[test]
+fn test_handle_incoming_dm_with_attachment_clears_typing_indicator() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let mut state = test_app_state();
+        state.receive_typing("peer-dm-attach", true);
+        assert!(state.typing_peers.contains_key("peer-dm-attach"));
+
+        handle_incoming_message(
+            &mut state,
+            p2p_app::MessageEvent {
+                content: String::new(),
+                peer_id: "peer-dm-attach".to_string(),
+                latency: None,
+                nickname: None,
+                msg_id: Some("dm-attach-1".to_string()),
+                attachment: Some(p2p_app::files::MessageAttachment {
+                    file_id: "deadbeef".to_string(),
+                    name: "notes.txt".to_string(),
+                    size: 12,
+                    mime: Some("text/plain".to_string()),
+                }),
+                reply_to: None,
+                encrypted: false,
+            },
+            true,
+        );
+
+        assert!(!state.typing_peers.contains_key("peer-dm-attach"));
+    });
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_handle_incoming_empty_content_with_nickname_returns_early() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
