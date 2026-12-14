@@ -156,11 +156,10 @@ pub fn confirm_add_share_files_source(
                 .iter()
                 .find(|share| share.share_id == share_id)
                 .map_or(share_id, |share| share.name.as_str());
-            let notice = format!(
-                "Added {} file(s) to {} (revision {})",
+            let notice = p2p_app::fmt::share_files_added_notice(
                 manifest.entries.len(),
                 label,
-                manifest.revision
+                manifest.revision,
             );
             s.cancel_add_share_files();
             s.share_event_notice = Some(notice.clone());
@@ -173,7 +172,7 @@ pub fn confirm_add_share_files_source(
             if !allow_symlinks && p2p_app::shares::is_symlink_rejection(&text) {
                 s.begin_share_symlink_override(share_id.to_string(), source);
             } else {
-                s.popup = Some(format!("Could not add share file: {text}"));
+                s.popup = Some(p2p_app::fmt::share_add_files_failed_notice(&text));
             }
         }
     }

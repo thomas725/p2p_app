@@ -467,6 +467,10 @@ class FrbNodeApi implements NodeApi {
       bridge.shareSnapshotFailedNotice(err: error);
 
   @override
+  Future<String> shareAddFilesFailedNotice({required String error}) =>
+      bridge.shareAddFilesFailedNotice(err: error);
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);

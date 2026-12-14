@@ -127,4 +127,12 @@ void main() {
       'Could not snapshot share folder: io',
     );
   });
+
+  test('FakeNodeApi.shareAddFilesFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareAddFilesFailedNotice(error: 'missing'),
+      'Could not add share file: missing',
+    );
+  });
 }

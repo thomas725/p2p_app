@@ -536,6 +536,10 @@ Future<String> shareBindFolderFailedNotice({required String err}) =>
 Future<String> shareSnapshotFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiShareSnapshotFailedNotice(err: err);
 
+/// Canonical error text shown when adding files to a share fails.
+Future<String> shareAddFilesFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiShareAddFilesFailedNotice(err: err);
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

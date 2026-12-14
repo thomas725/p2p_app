@@ -434,12 +434,22 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
           await _runFolderAction(
             () => add(_share.shareId, pickedPaths, allowSymlinks: true),
             failureLabel: 'add files',
+            failureNotice: (error) =>
+                nodeApi.shareAddFilesFailedNotice(error: error),
           );
           return;
         }
         setState(() => _folderError = null);
       } else {
-        setState(() => _folderError = 'Failed to add files: $e');
+        String message;
+        try {
+          message = await nodeApi.shareAddFilesFailedNotice(
+            error: e.toString(),
+          );
+        } catch (_) {
+          message = 'Could not add share file: $e';
+        }
+        setState(() => _folderError = message);
       }
     } finally {
       if (mounted) setState(() => _folderBusy = false);

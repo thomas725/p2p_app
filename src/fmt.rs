@@ -267,6 +267,18 @@ pub fn share_snapshot_saved_notice(name: &str, revision: u64) -> String {
     format!("Snapshot saved for {name} (revision {revision})")
 }
 
+/// Error shown when adding files to a share fails.
+#[must_use]
+pub fn share_add_files_failed_notice(err: &str) -> String {
+    format!("Could not add share file: {err}")
+}
+
+/// Notice shown after files were added to a share.
+#[must_use]
+pub fn share_files_added_notice(file_count: usize, name: &str, revision: u64) -> String {
+    format!("Added {file_count} file(s) to {name} (revision {revision})")
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -351,6 +363,14 @@ mod tests {
         assert_eq!(
             share_snapshot_saved_notice("Docs", 3),
             "Snapshot saved for Docs (revision 3)"
+        );
+        assert_eq!(
+            share_add_files_failed_notice("missing"),
+            "Could not add share file: missing"
+        );
+        assert_eq!(
+            share_files_added_notice(2, "Docs", 4),
+            "Added 2 file(s) to Docs (revision 4)"
         );
     }
 }

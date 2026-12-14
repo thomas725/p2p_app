@@ -125,7 +125,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "shareCreateFailedNotice"
         | "shareCreatedNotice"
         | "shareBindFolderFailedNotice"
-        | "shareSnapshotFailedNotice") => notices(m, params),
+        | "shareSnapshotFailedNotice"
+        | "shareAddFilesFailedNotice") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -662,6 +663,10 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "shareSnapshotFailedNotice" => {
             let p: ErrorParam = parse(params)?;
             ok(api::share_snapshot_failed_notice(&p.error))
+        }
+        "shareAddFilesFailedNotice" => {
+            let p: ErrorParam = parse(params)?;
+            ok(api::share_add_files_failed_notice(&p.error))
         }
         "groupJoinedNotice" => {
             let p: DisplayNameParam = parse(params)?;
