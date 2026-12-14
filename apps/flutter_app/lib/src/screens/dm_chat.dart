@@ -385,6 +385,12 @@ class _DmChatScreenState extends State<DmChatScreen>
       _previousSink?.call(event);
       return;
     }
+    // A real DM means the peer stopped typing; mirror the TUI which clears the
+    // typing indicator when an incoming DM is applied.
+    if (_peerTyping) {
+      _typingTimer?.cancel();
+      setState(() => _peerTyping = false);
+    }
     if (event.content != null) {
       unawaited(_persistIncomingDm(event));
     }

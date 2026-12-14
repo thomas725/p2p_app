@@ -379,6 +379,7 @@ pub(super) fn handle_incoming_message(
     );
     let msg_id_for_db = msg_id.clone();
     if is_direct {
+        s.clear_typing(&peer_id);
         apply_dm_to_state(
             s,
             &body,

@@ -840,6 +840,41 @@ fn test_handle_incoming_dm_adds_message_and_tab() {
 }
 
 #[test]
+fn test_handle_incoming_dm_clears_typing_indicator() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let mut state = test_app_state();
+        state.receive_typing("peer-dm-typing", true);
+        assert!(state.typing_peers.contains_key("peer-dm-typing"));
+
+        handle_incoming_message(
+            &mut state,
+            p2p_app::MessageEvent {
+                content: "hello".to_string(),
+                peer_id: "peer-dm-typing".to_string(),
+                latency: None,
+                nickname: None,
+                msg_id: Some("dm-typing-1".to_string()),
+                attachment: None,
+                reply_to: None,
+                encrypted: false,
+            },
+            true,
+        );
+
+        assert!(!state.typing_peers.contains_key("peer-dm-typing"));
+    });
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_handle_incoming_empty_content_with_nickname_returns_early() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
