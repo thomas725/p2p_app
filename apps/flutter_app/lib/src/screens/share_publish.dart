@@ -90,27 +90,40 @@ class _SharePublishSectionState extends State<SharePublishSection> {
 
   Future<void> _loadNotices() async {
     final shareId = widget.share.shareId;
-    try {
-      final values = await Future.wait<String>([
-        nodeApi.shareInitialRevisionNoPreviousNotice(),
-        nodeApi.shareManifestRefreshRequiredNotice(),
-        nodeApi.sharePublishPeerRequiredNotice(),
-        nodeApi.shareManifestStaleForPublishNotice(shareId: shareId),
-        nodeApi.shareManifestEmptyNotice(),
-        nodeApi.sharePublishSelectFilesHint(),
-      ]);
-      if (!mounted) return;
-      setState(() {
-        _initialRevisionNotice = values[0];
-        _manifestRefreshRequiredNotice = values[1];
-        _publishPeerRequiredNotice = values[2];
-        _staleManifestNotice = values[3];
-        _manifestEmptyNotice = values[4];
-        _selectFilesHint = values[5];
-      });
-    } catch (_) {
-      // Keep local fallbacks.
+    Future<String> safe(Future<String> Function() load, String fallback) async {
+      try {
+        return await load();
+      } catch (_) {
+        return fallback;
+      }
     }
+
+    final values = await Future.wait<String>([
+      safe(
+        nodeApi.shareInitialRevisionNoPreviousNotice,
+        _initialRevisionNotice,
+      ),
+      safe(
+        nodeApi.shareManifestRefreshRequiredNotice,
+        _manifestRefreshRequiredNotice,
+      ),
+      safe(nodeApi.sharePublishPeerRequiredNotice, _publishPeerRequiredNotice),
+      safe(
+        () => nodeApi.shareManifestStaleForPublishNotice(shareId: shareId),
+        _staleManifestNotice,
+      ),
+      safe(nodeApi.shareManifestEmptyNotice, _manifestEmptyNotice),
+      safe(nodeApi.sharePublishSelectFilesHint, _selectFilesHint),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _initialRevisionNotice = values[0];
+      _manifestRefreshRequiredNotice = values[1];
+      _publishPeerRequiredNotice = values[2];
+      _staleManifestNotice = values[3];
+      _manifestEmptyNotice = values[4];
+      _selectFilesHint = values[5];
+    });
   }
 
   Future<void> _loadStaleManifestNotice() async {
