@@ -49,4 +49,25 @@ void main() {
       'Failed to leave group: db locked',
     );
   });
+
+  test('FakeNodeApi.messageBodyEmptyNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(await api.messageBodyEmptyNotice(), 'Message body cannot be empty');
+  });
+
+  test('FakeNodeApi.messageEditFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.messageEditFailedNotice(error: 'db locked'),
+      'Could not edit message: db locked',
+    );
+  });
+
+  test('FakeNodeApi.messageDeleteFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.messageDeleteFailedNotice(error: 'db locked'),
+      'Could not delete message: db locked',
+    );
+  });
 }
