@@ -39,7 +39,7 @@ pub fn request_share_manifest(
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) {
     let Some((share_id, peer_id)) = share_action_target(s) else {
-        s.popup = Some("Select a share and a connected peer".to_string());
+        s.popup = Some(p2p_app::fmt::share_and_peer_required_notice().to_string());
         return;
     };
     match swarm_cmd_tx.try_send(SwarmCommand::RequestShareManifest {
@@ -62,7 +62,7 @@ pub fn readvertise_share(
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) {
     let Some((share_id, peer_id)) = share_action_target(s) else {
-        s.popup = Some("Select a share and a connected peer".to_string());
+        s.popup = Some(p2p_app::fmt::share_and_peer_required_notice().to_string());
         return;
     };
     match p2p_app::shares::offer_for_share(&share_id) {
