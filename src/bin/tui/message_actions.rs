@@ -63,7 +63,7 @@ pub(super) async fn confirm_delete_message(state: &SharedState) {
                 prompt.message_id
             ));
             let mut s = state.lock().await;
-            s.popup = Some(format!("Could not delete message: {e}"));
+            s.popup = Some(p2p_app::fmt::message_delete_failed_notice(&e));
         }
     }
 }
@@ -177,7 +177,7 @@ pub(super) fn confirm_edit_message(s: &mut super::state::AppState) {
             p2plog_debug(format!("Edited message {} locally", prompt.message_id));
         }
         Err(e) => {
-            s.popup = Some(p2p_app::fmt::message_edit_failed_notice(&e.to_string()));
+            s.popup = Some(p2p_app::fmt::message_edit_failed_notice(&e));
         }
     }
 }

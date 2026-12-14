@@ -183,6 +183,12 @@ pub fn message_edit_failed_notice(err: &str) -> String {
     format!("Could not edit message: {err}")
 }
 
+/// Error shown when deleting a message fails.
+#[must_use]
+pub fn message_delete_failed_notice(err: &str) -> String {
+    format!("Could not delete message: {err}")
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(

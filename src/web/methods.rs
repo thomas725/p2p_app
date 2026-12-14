@@ -111,9 +111,14 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "acceptDeviceBinding"
         | "getUserDevices"
         | "sendFriendRequest"
-        | "respondFriendRequest"
+        | "respondFriendRequest") => identity(m, params),
+        m @ ("groupJoinedNotice"
+        | "groupInviteFailedNotice"
+        | "groupLeftNotice"
+        | "groupLeaveFailedNotice"
         | "messageBodyEmptyNotice"
-        | "messageEditFailedNotice") => identity(m, params),
+        | "messageEditFailedNotice"
+        | "messageDeleteFailedNotice") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -584,25 +589,9 @@ fn groups(method: &str, params: Value) -> Result<Value, String> {
     }
 }
 
-/// Nicknames, user identity, and the device-binding exchange (lane §11).
-fn identity(method: &str, params: Value) -> Result<Value, String> {
+/// Shared user-facing notice strings.
+fn notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
-        "setSelfNickname" => {
-            let p: NameParams = parse(params)?;
-            json(api::set_self_nickname(&p.name))
-        }
-        "setPeerLocalNickname" => {
-            let p: PeerNickParams = parse(params)?;
-            json(api::set_peer_local_nickname(&p.peer_id, &p.nickname))
-        }
-        "setContactNickname" => {
-            let p: ContactNicknameParams = parse(params)?;
-            json(api::set_contact_nickname(p.contact_user_id, p.nickname))
-        }
-        "validateNickname" => {
-            let p: NameParams = parse(params)?;
-            ok(api::validate_nickname(&p.name))
-        }
         "messageBodyEmptyNotice" => ok(api::message_body_empty_notice()),
         "messageEditFailedNotice" => {
             #[derive(serde::Deserialize)]
@@ -612,6 +601,15 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
             }
             let p: P = parse(params)?;
             ok(api::message_edit_failed_notice(&p.error))
+        }
+        "messageDeleteFailedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                error: String,
+            }
+            let p: P = parse(params)?;
+            ok(crate::fmt::message_delete_failed_notice(&p.error))
         }
         "groupJoinedNotice" => {
             #[derive(serde::Deserialize)]
@@ -648,6 +646,29 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
             }
             let p: P = parse(params)?;
             ok(api::group_leave_failed_notice(&p.error))
+        }
+        other => Err(format!("method not routed to notices: {other}")),
+    }
+}
+
+/// Nicknames, user identity, and the device-binding exchange (lane §11).
+fn identity(method: &str, params: Value) -> Result<Value, String> {
+    match method {
+        "setSelfNickname" => {
+            let p: NameParams = parse(params)?;
+            json(api::set_self_nickname(&p.name))
+        }
+        "setPeerLocalNickname" => {
+            let p: PeerNickParams = parse(params)?;
+            json(api::set_peer_local_nickname(&p.peer_id, &p.nickname))
+        }
+        "setContactNickname" => {
+            let p: ContactNicknameParams = parse(params)?;
+            json(api::set_contact_nickname(p.contact_user_id, p.nickname))
+        }
+        "validateNickname" => {
+            let p: NameParams = parse(params)?;
+            ok(api::validate_nickname(&p.name))
         }
         "networkSizeLabel" => {
             let p: PeerCountParams = parse(params)?;
