@@ -73,12 +73,15 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       'The initial revision has no previous version to publish.';
   String _manifestRefreshRequiredNotice =
       'No manifest received yet. Refresh before publishing.';
+  String _publishPeerRequiredNotice =
+      'No connected peers. Publishing needs a peer.';
 
   @override
   void initState() {
     super.initState();
     _loadInitialRevisionNotice();
     _loadManifestRefreshRequiredNotice();
+    _loadPublishPeerRequiredNotice();
   }
 
   Future<void> _loadInitialRevisionNotice() async {
@@ -96,6 +99,16 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       final message = await nodeApi.shareManifestRefreshRequiredNotice();
       if (!mounted) return;
       setState(() => _manifestRefreshRequiredNotice = message);
+    } catch (_) {
+      // Keep the local fallback.
+    }
+  }
+
+  Future<void> _loadPublishPeerRequiredNotice() async {
+    try {
+      final message = await nodeApi.sharePublishPeerRequiredNotice();
+      if (!mounted) return;
+      setState(() => _publishPeerRequiredNotice = message);
     } catch (_) {
       // Keep the local fallback.
     }
@@ -275,7 +288,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       ],
       const SizedBox(height: 8),
       if (widget.peerIds.isEmpty)
-        const Text('No connected peers. Publishing needs a peer.')
+        Text(_publishPeerRequiredNotice)
       else
         _peerDropdown(peerId),
       const SizedBox(height: 8),

@@ -211,4 +211,15 @@ void main() {
       );
     },
   );
+
+  test(
+    'FakeNodeApi.sharePublishPeerRequiredNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.sharePublishPeerRequiredNotice(),
+        'No connected peers. Publishing needs a peer.',
+      );
+    },
+  );
 }

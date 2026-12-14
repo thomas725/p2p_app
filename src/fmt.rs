@@ -339,6 +339,12 @@ pub const fn share_manifest_refresh_required_notice() -> &'static str {
     "No manifest received yet. Refresh before publishing."
 }
 
+/// Notice shown when a share publish needs a connected peer.
+#[must_use]
+pub const fn share_publish_peer_required_notice() -> &'static str {
+    "No connected peers. Publishing needs a peer."
+}
+
 /// Notice shown when revoking a share grant with no selection.
 #[must_use]
 pub const fn no_share_grant_selected_notice() -> &'static str {
@@ -594,6 +600,10 @@ mod tests {
         assert_eq!(
             share_manifest_refresh_required_notice(),
             "No manifest received yet. Refresh before publishing."
+        );
+        assert_eq!(
+            share_publish_peer_required_notice(),
+            "No connected peers. Publishing needs a peer."
         );
         assert_eq!(
             no_share_grant_selected_notice(),

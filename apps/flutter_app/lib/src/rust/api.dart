@@ -584,6 +584,10 @@ Future<String> shareInitialRevisionNoPreviousNotice() =>
 Future<String> shareManifestRefreshRequiredNotice() =>
     RustLib.instance.api.crateApiShareManifestRefreshRequiredNotice();
 
+/// Canonical notice shown when a share publish needs a connected peer.
+Future<String> sharePublishPeerRequiredNotice() =>
+    RustLib.instance.api.crateApiSharePublishPeerRequiredNotice();
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

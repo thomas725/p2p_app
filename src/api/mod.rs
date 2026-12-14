@@ -744,6 +744,12 @@ pub fn share_manifest_refresh_required_notice() -> String {
     crate::fmt::share_manifest_refresh_required_notice().to_owned()
 }
 
+/// Canonical notice shown when a share publish needs a connected peer.
+#[must_use]
+pub fn share_publish_peer_required_notice() -> String {
+    crate::fmt::share_publish_peer_required_notice().to_owned()
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

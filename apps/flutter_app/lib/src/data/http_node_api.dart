@@ -1169,6 +1169,10 @@ class HttpNodeApi implements NodeApi {
       await _call('shareManifestRefreshRequiredNotice') as String;
 
   @override
+  Future<String> sharePublishPeerRequiredNotice() async =>
+      await _call('sharePublishPeerRequiredNotice') as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

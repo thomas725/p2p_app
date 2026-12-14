@@ -284,6 +284,15 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         })
     );
     let response =
+        frame(r#"{"id": 1162, "method": "sharePublishPeerRequiredNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({
+            "id": 1162,
+            "ok": crate::fmt::share_publish_peer_required_notice()
+        })
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]
@@ -1397,6 +1406,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "shareUploadNoBytesNotice",
         "shareInitialRevisionNoPreviousNotice",
         "shareManifestRefreshRequiredNotice",
+        "sharePublishPeerRequiredNotice",
         "listLocationRecipients",
         "editedMarker",
     ] {
