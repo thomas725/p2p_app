@@ -950,6 +950,19 @@ fn test_handle_incoming_dm_with_attachment_clears_typing_indicator() {
 }
 
 #[test]
+fn test_arm_edit_prompt_without_sent_message_shows_notice() {
+    let mut state = test_app_state();
+    let tab = p2p_app::tui_tabs::TabContent::Chat;
+
+    crate::tui::message_actions::arm_edit_prompt(&mut state, &tab);
+
+    assert_eq!(
+        state.popup.as_deref(),
+        Some(p2p_app::fmt::no_sent_message_to_edit_notice())
+    );
+}
+
+#[test]
 fn test_confirm_edit_message_rejects_empty_body() {
     let mut state = test_app_state();
     state.editing_message = Some(crate::tui::state::EditMessagePrompt {
