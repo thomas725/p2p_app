@@ -591,60 +591,41 @@ fn groups(method: &str, params: Value) -> Result<Value, String> {
 
 /// Shared user-facing notice strings.
 fn notices(method: &str, params: Value) -> Result<Value, String> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct DisplayNameParam {
+        display_name: String,
+    }
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct ErrorParam {
+        error: String,
+    }
+
     match method {
         "messageBodyEmptyNotice" => ok(api::message_body_empty_notice()),
         "messageEditFailedNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                error: String,
-            }
-            let p: P = parse(params)?;
+            let p: ErrorParam = parse(params)?;
             ok(api::message_edit_failed_notice(&p.error))
         }
         "messageDeleteFailedNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                error: String,
-            }
-            let p: P = parse(params)?;
+            let p: ErrorParam = parse(params)?;
             ok(crate::fmt::message_delete_failed_notice(&p.error))
         }
         "groupJoinedNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                display_name: String,
-            }
-            let p: P = parse(params)?;
+            let p: DisplayNameParam = parse(params)?;
             ok(api::group_joined_notice(&p.display_name))
         }
         "groupInviteFailedNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                error: String,
-            }
-            let p: P = parse(params)?;
+            let p: ErrorParam = parse(params)?;
             ok(api::group_invite_failed_notice(&p.error))
         }
         "groupLeftNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                display_name: String,
-            }
-            let p: P = parse(params)?;
+            let p: DisplayNameParam = parse(params)?;
             ok(api::group_left_notice(&p.display_name))
         }
         "groupLeaveFailedNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                error: String,
-            }
-            let p: P = parse(params)?;
+            let p: ErrorParam = parse(params)?;
             ok(api::group_leave_failed_notice(&p.error))
         }
         other => Err(format!("method not routed to notices: {other}")),
