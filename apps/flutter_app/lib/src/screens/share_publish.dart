@@ -85,41 +85,31 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     super.initState();
     _staleManifestNotice =
         'Manifest is stale for ${widget.share.shareId}. Refresh before publishing.';
-    _loadInitialRevisionNotice();
-    _loadManifestRefreshRequiredNotice();
-    _loadPublishPeerRequiredNotice();
-    _loadStaleManifestNotice();
-    _loadManifestEmptyNotice();
-    _loadSelectFilesHint();
+    _loadNotices();
   }
 
-  Future<void> _loadInitialRevisionNotice() async {
+  Future<void> _loadNotices() async {
+    final shareId = widget.share.shareId;
     try {
-      final message = await nodeApi.shareInitialRevisionNoPreviousNotice();
+      final values = await Future.wait<String>([
+        nodeApi.shareInitialRevisionNoPreviousNotice(),
+        nodeApi.shareManifestRefreshRequiredNotice(),
+        nodeApi.sharePublishPeerRequiredNotice(),
+        nodeApi.shareManifestStaleForPublishNotice(shareId: shareId),
+        nodeApi.shareManifestEmptyNotice(),
+        nodeApi.sharePublishSelectFilesHint(),
+      ]);
       if (!mounted) return;
-      setState(() => _initialRevisionNotice = message);
+      setState(() {
+        _initialRevisionNotice = values[0];
+        _manifestRefreshRequiredNotice = values[1];
+        _publishPeerRequiredNotice = values[2];
+        _staleManifestNotice = values[3];
+        _manifestEmptyNotice = values[4];
+        _selectFilesHint = values[5];
+      });
     } catch (_) {
-      // Keep the local fallback.
-    }
-  }
-
-  Future<void> _loadManifestRefreshRequiredNotice() async {
-    try {
-      final message = await nodeApi.shareManifestRefreshRequiredNotice();
-      if (!mounted) return;
-      setState(() => _manifestRefreshRequiredNotice = message);
-    } catch (_) {
-      // Keep the local fallback.
-    }
-  }
-
-  Future<void> _loadPublishPeerRequiredNotice() async {
-    try {
-      final message = await nodeApi.sharePublishPeerRequiredNotice();
-      if (!mounted) return;
-      setState(() => _publishPeerRequiredNotice = message);
-    } catch (_) {
-      // Keep the local fallback.
+      // Keep local fallbacks.
     }
   }
 
@@ -130,26 +120,6 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       );
       if (!mounted) return;
       setState(() => _staleManifestNotice = message);
-    } catch (_) {
-      // Keep the local fallback.
-    }
-  }
-
-  Future<void> _loadManifestEmptyNotice() async {
-    try {
-      final message = await nodeApi.shareManifestEmptyNotice();
-      if (!mounted) return;
-      setState(() => _manifestEmptyNotice = message);
-    } catch (_) {
-      // Keep the local fallback.
-    }
-  }
-
-  Future<void> _loadSelectFilesHint() async {
-    try {
-      final message = await nodeApi.sharePublishSelectFilesHint();
-      if (!mounted) return;
-      setState(() => _selectFilesHint = message);
     } catch (_) {
       // Keep the local fallback.
     }
