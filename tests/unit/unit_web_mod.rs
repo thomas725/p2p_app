@@ -248,6 +248,22 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1157, "ok": "Failed to upload file: io"})
     );
     let response =
+        frame(r#"{"id": 1158, "method": "sharePublishFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1159, "method": "sharePublishFailedNotice", "params": {"error": "rejected"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1159, "ok": "Publish failed: rejected"})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

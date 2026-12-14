@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
@@ -29,6 +30,7 @@ class SharePublishSection extends StatefulWidget {
     required this.onReviseManifest,
     required this.onPublish,
     this.onCompleted,
+    this.publishFailedNotice,
   });
 
   final MobileShare share;
@@ -53,6 +55,9 @@ class SharePublishSection extends StatefulWidget {
   /// Called after a successful submission so the detail page reloads the
   /// manifest and share row Rust received from the owner.
   final Future<void> Function()? onCompleted;
+
+  /// Formats publish failures. Defaults to the shared Rust notice.
+  final Future<String> Function({required String error})? publishFailedNotice;
 
   @override
   State<SharePublishSection> createState() => _SharePublishSectionState();
@@ -115,8 +120,17 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       });
       await widget.onCompleted?.call();
     } catch (e) {
+      String message;
+      try {
+        final formatter = widget.publishFailedNotice;
+        message = formatter != null
+            ? await formatter(error: e.toString())
+            : await nodeApi.sharePublishFailedNotice(error: e.toString());
+      } catch (_) {
+        message = 'Publish failed: $e';
+      }
       if (!mounted) return;
-      setState(() => _error = 'Publish failed: $e');
+      setState(() => _error = message);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

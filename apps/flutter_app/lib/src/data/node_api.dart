@@ -412,6 +412,9 @@ abstract class NodeApi {
   /// Canonical error text shown when uploading a file to a share fails.
   Future<String> shareUploadFileFailedNotice({required String error});
 
+  /// Canonical error text shown when publishing a share revision fails.
+  Future<String> sharePublishFailedNotice({required String error});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

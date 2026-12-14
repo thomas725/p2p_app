@@ -181,4 +181,12 @@ void main() {
       );
     },
   );
+
+  test('FakeNodeApi.sharePublishFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.sharePublishFailedNotice(error: 'rejected'),
+      'Publish failed: rejected',
+    );
+  });
 }

@@ -327,6 +327,12 @@ pub fn share_upload_file_failed_notice(err: &str) -> String {
     format!("Failed to upload file: {err}")
 }
 
+/// Error shown when publishing a share revision fails.
+#[must_use]
+pub fn share_publish_failed_notice(err: &str) -> String {
+    format!("Publish failed: {err}")
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -445,6 +451,10 @@ mod tests {
         assert_eq!(
             share_upload_file_failed_notice("io"),
             "Failed to upload file: io"
+        );
+        assert_eq!(
+            share_publish_failed_notice("rejected"),
+            "Publish failed: rejected"
         );
     }
 }

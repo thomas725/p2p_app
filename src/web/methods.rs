@@ -131,7 +131,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "shareUploadNoBytesNotice"
         | "sharePickFolderFailedNotice"
         | "sharePickFilesFailedNotice"
-        | "shareUploadFileFailedNotice") => notices(m, params),
+        | "shareUploadFileFailedNotice"
+        | "sharePublishFailedNotice") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -291,7 +292,7 @@ fn network_config(method: &str, params: Value) -> Result<Value, String> {
         }
         "setDhtMode" => {
             let p: DhtModeParams = parse(params)?;
-            json(api::set_dht_mode(p.mode))
+            json(api::set_dht_mode(&p.mode))
         }
         "setPublicDhtEnabled" => {
             let p: PublicDhtEnabledParams = parse(params)?;
@@ -620,16 +621,29 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
     struct ErrorParam {
         error: String,
     }
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct NameParam {
+        name: String,
+    }
+    let error_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
+        let p: ErrorParam = parse(params)?;
+        ok(f(&p.error))
+    };
+    let name_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
+        let p: NameParam = parse(params)?;
+        ok(f(&p.name))
+    };
+    let display_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
+        let p: DisplayNameParam = parse(params)?;
+        ok(f(&p.display_name))
+    };
 
     match method {
         "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
-        "messageEditFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(crate::fmt::message_edit_failed_notice(&p.error))
-        }
+        "messageEditFailedNotice" => error_notice(params, crate::fmt::message_edit_failed_notice),
         "messageDeleteFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(crate::fmt::message_delete_failed_notice(&p.error))
+            error_notice(params, crate::fmt::message_delete_failed_notice)
         }
         "messageDeleteSummaryNotice" => {
             #[derive(serde::Deserialize)]
@@ -641,74 +655,23 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
             let p: P = parse(params)?;
             ok(api::message_delete_summary_notice(p.deleted, p.failed))
         }
-        "shareDeleteFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_delete_failed_notice(&p.error))
-        }
-        "shareDeletedNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                name: String,
-            }
-            let p: P = parse(params)?;
-            ok(api::share_deleted_notice(&p.name))
-        }
-        "shareCreateFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_create_failed_notice(&p.error))
-        }
-        "shareCreatedNotice" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                name: String,
-            }
-            let p: P = parse(params)?;
-            ok(api::share_created_notice(&p.name))
-        }
-        "shareBindFolderFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_bind_folder_failed_notice(&p.error))
-        }
-        "shareSnapshotFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_snapshot_failed_notice(&p.error))
-        }
-        "shareAddFilesFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_add_files_failed_notice(&p.error))
-        }
+        "shareDeleteFailedNotice" => error_notice(params, api::share_delete_failed_notice),
+        "shareDeletedNotice" => name_notice(params, api::share_deleted_notice),
+        "shareCreateFailedNotice" => error_notice(params, api::share_create_failed_notice),
+        "shareCreatedNotice" => name_notice(params, api::share_created_notice),
+        "shareBindFolderFailedNotice" => error_notice(params, api::share_bind_folder_failed_notice),
+        "shareSnapshotFailedNotice" => error_notice(params, api::share_snapshot_failed_notice),
+        "shareAddFilesFailedNotice" => error_notice(params, api::share_add_files_failed_notice),
         "shareBindFolderRequiredNotice" => ok(api::share_bind_folder_required_notice()),
         "shareUploadNoBytesNotice" => ok(api::share_upload_no_bytes_notice()),
-        "sharePickFolderFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_pick_folder_failed_notice(&p.error))
-        }
-        "sharePickFilesFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_pick_files_failed_notice(&p.error))
-        }
-        "shareUploadFileFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(api::share_upload_file_failed_notice(&p.error))
-        }
-        "groupJoinedNotice" => {
-            let p: DisplayNameParam = parse(params)?;
-            ok(crate::fmt::group_joined_notice(&p.display_name))
-        }
-        "groupInviteFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(crate::fmt::group_invite_failed_notice(&p.error))
-        }
-        "groupLeftNotice" => {
-            let p: DisplayNameParam = parse(params)?;
-            ok(crate::fmt::group_left_notice(&p.display_name))
-        }
-        "groupLeaveFailedNotice" => {
-            let p: ErrorParam = parse(params)?;
-            ok(crate::fmt::group_leave_failed_notice(&p.error))
-        }
+        "sharePickFolderFailedNotice" => error_notice(params, api::share_pick_folder_failed_notice),
+        "sharePickFilesFailedNotice" => error_notice(params, api::share_pick_files_failed_notice),
+        "shareUploadFileFailedNotice" => error_notice(params, api::share_upload_file_failed_notice),
+        "sharePublishFailedNotice" => error_notice(params, api::share_publish_failed_notice),
+        "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
+        "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
+        "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
+        "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         other => Err(format!("method not routed to notices: {other}")),
     }
 }

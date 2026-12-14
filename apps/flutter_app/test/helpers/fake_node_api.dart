@@ -1340,6 +1340,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Failed to upload file: $error');
   }
 
+  Future<String> Function(String error)? sharePublishFailedNoticeOverride;
+
+  @override
+  Future<String> sharePublishFailedNotice({required String error}) {
+    _record('sharePublishFailedNotice', error);
+    final override = sharePublishFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Publish failed: $error');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

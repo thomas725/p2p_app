@@ -174,10 +174,10 @@ pub fn public_dht_enabled() -> bool {
 /// Current DHT/discovery mode, with legacy-key migration.
 #[must_use]
 pub fn dht_mode() -> DhtMode {
-    if let Some(value) = get(KEY_DHT_MODE) {
-        if let Some(mode) = DhtMode::parse(&value) {
-            return mode;
-        }
+    if let Some(value) = get(KEY_DHT_MODE)
+        && let Some(mode) = DhtMode::parse(&value)
+    {
+        return mode;
     }
     if lan_only() {
         return DhtMode::Off;

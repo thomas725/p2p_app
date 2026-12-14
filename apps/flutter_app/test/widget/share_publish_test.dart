@@ -49,6 +49,7 @@ Widget publishApp({
   Future<ShareManifest> Function(String, List<String>)? onReviseManifest,
   required Future<void> Function(String, BigInt, ShareManifest) onPublish,
   Future<void> Function()? onCompleted,
+  Future<String> Function({required String error})? publishFailedNotice,
 }) => MaterialApp(
   home: Scaffold(
     body: SingleChildScrollView(
@@ -61,6 +62,7 @@ Widget publishApp({
             (_, _) async => throw Exception('unexpected revision call'),
         onPublish: onPublish,
         onCompleted: onCompleted,
+        publishFailedNotice: publishFailedNotice,
       ),
     ),
   ),
@@ -290,6 +292,32 @@ void main() {
     expect(find.textContaining('Publish failed'), findsOneWidget);
     expect(find.textContaining('stale revision'), findsOneWidget);
     expect(find.byKey(const Key('share-publish-status')), findsNothing);
+  });
+
+  testWidgets('publish failure uses injected shared notice formatter', (
+    tester,
+  ) async {
+    String? seenError;
+    await tester.pumpWidget(
+      publishApp(
+        manifest: makeManifest(),
+        peerIds: const ['peer-1'],
+        onPublish: (_, _, _) async => throw Exception('stale revision'),
+        publishFailedNotice: ({required String error}) async {
+          seenError = error;
+          return 'Publish failed: $error';
+        },
+      ),
+    );
+    await tester.pump();
+
+    await submitSnapshot(tester);
+
+    expect(seenError, 'Exception: stale revision');
+    expect(
+      find.text('Publish failed: Exception: stale revision'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('stale peer selection resets when the roster changes', (

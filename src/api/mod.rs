@@ -140,9 +140,9 @@ pub fn get_dht_mode() -> String {
 ///
 /// # Errors
 /// Returns an error if the mode is invalid or the database write fails.
-pub fn set_dht_mode(mode: String) -> Result<(), String> {
-    let mode = crate::settings::DhtMode::parse(&mode)
-        .ok_or_else(|| format!("invalid DHT mode: {mode}"))?;
+pub fn set_dht_mode(mode: &str) -> Result<(), String> {
+    let mode =
+        crate::settings::DhtMode::parse(mode).ok_or_else(|| format!("invalid DHT mode: {mode}"))?;
     crate::settings::set_dht_mode(mode)
 }
 
@@ -724,6 +724,12 @@ pub fn share_pick_files_failed_notice(err: &str) -> String {
 #[must_use]
 pub fn share_upload_file_failed_notice(err: &str) -> String {
     crate::fmt::share_upload_file_failed_notice(err)
+}
+
+/// Canonical error text shown when publishing a share revision fails.
+#[must_use]
+pub fn share_publish_failed_notice(err: &str) -> String {
+    crate::fmt::share_publish_failed_notice(err)
 }
 
 /// Canonical summary shown after deleting selected sent messages locally.
