@@ -54,6 +54,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Share discovery:** As a user, I can discover shares offered by a connected
   peer and explicitly add one. (Flutter share discovery; TUI Shares
   `f`/`j`/`k`/Enter; `share_discovery_test.dart`, shares tests)
+- **Share deletion:** As a user, I can delete a local share copy after explicit
+  confirmation; the share record/entries/grants are removed locally while bound
+  files and stored blobs remain, and peers that already accepted the share keep
+  their copy. (Flutter share detail delete dialog; TUI Shares `D` confirm)
 - **Location:** As a user, I can share a device-scoped location and view a
   shared track as readable rows. (Rust-owned `location_track_point_rows`;
   Flutter location share/track screens; TUI location track rendering)
