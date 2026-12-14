@@ -19,7 +19,8 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   (Flutter copy-selection/failure tests; TUI transcript/copy tests)
 - **Direct messages (DM):** As a user, I can open a DM with a contact/device,
   send/receive direct messages, see history, reply/quote, edit/delete my own
-  local copies, react, and see delivery/typing state. (`messages_test.dart`,
+  local copies, react, and see delivery/typing state (typing clears on
+  disconnect or when a message arrives). (`messages_test.dart`,
   `dm_chat_session_test.dart`, TUI DM/message handler + delete-flow usage-simulation tests)
 - **Send failure feedback:** As a user, when sending fails I see an error and my
   draft is kept so I can retry. (Flutter DM/group/broadcast text+attachment
