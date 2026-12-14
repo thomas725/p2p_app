@@ -1764,3 +1764,15 @@ async fn dispatch_group_joined_notice_requires_params() {
             .starts_with("invalid params:")
     );
 }
+
+#[tokio::test]
+async fn dispatch_group_joined_notice_returns_notice() {
+    let response = frame(
+        r#"{"id": 10, "method": "groupJoinedNotice", "params": {"displayName": "Team Rocket"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 10, "ok": "Joined group: Team Rocket"})
+    );
+}

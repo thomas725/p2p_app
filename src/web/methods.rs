@@ -603,6 +603,7 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
         }
         "groupJoinedNotice" => {
             #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
             struct P {
                 display_name: String,
             }
