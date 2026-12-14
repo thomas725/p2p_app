@@ -357,6 +357,42 @@ pub const fn share_rename_peer_required_notice() -> &'static str {
     "Select a connected peer before renaming"
 }
 
+/// Notice shown when a share action references a missing share.
+#[must_use]
+pub const fn share_no_longer_exists_notice() -> &'static str {
+    "Share no longer exists"
+}
+
+/// Notice shown when a manifest file must be selected first.
+#[must_use]
+pub const fn share_manifest_file_required_notice() -> &'static str {
+    "Select a manifest file with Ctrl+Left/Right first"
+}
+
+/// Notice shown when renaming a manifest entry with no new path.
+#[must_use]
+pub const fn share_manifest_new_path_required_notice() -> &'static str {
+    "Enter the new manifest path"
+}
+
+/// Notice shown when publishing a stale manifest revision.
+#[must_use]
+pub const fn share_manifest_stale_notice() -> &'static str {
+    "Manifest is stale: reload it with r before publishing"
+}
+
+/// Notice shown when the manifest store changed before publish.
+#[must_use]
+pub const fn share_manifest_changed_notice() -> &'static str {
+    "Manifest changed in the store: reload it with r"
+}
+
+/// Notice shown when publishing a stale snapshot.
+#[must_use]
+pub const fn share_snapshot_stale_notice() -> &'static str {
+    "Snapshot is stale: refresh it with r or s"
+}
+
 /// Notice shown when a web upload has no bytes.
 #[must_use]
 pub const fn share_upload_no_bytes_notice() -> &'static str {
@@ -528,6 +564,27 @@ mod tests {
         assert_eq!(
             share_rename_peer_required_notice(),
             "Select a connected peer before renaming"
+        );
+        assert_eq!(share_no_longer_exists_notice(), "Share no longer exists");
+        assert_eq!(
+            share_manifest_file_required_notice(),
+            "Select a manifest file with Ctrl+Left/Right first"
+        );
+        assert_eq!(
+            share_manifest_new_path_required_notice(),
+            "Enter the new manifest path"
+        );
+        assert_eq!(
+            share_manifest_stale_notice(),
+            "Manifest is stale: reload it with r before publishing"
+        );
+        assert_eq!(
+            share_manifest_changed_notice(),
+            "Manifest changed in the store: reload it with r"
+        );
+        assert_eq!(
+            share_snapshot_stale_notice(),
+            "Snapshot is stale: refresh it with r or s"
         );
         assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
         assert_eq!(

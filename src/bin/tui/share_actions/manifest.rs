@@ -72,7 +72,7 @@ pub fn arm_share_rename(s: &mut super::super::state::AppState) {
         .and_then(|manifest| manifest.entries.get(s.share_manifest_selection))
         .map(|entry| entry.path.clone())
     else {
-        s.popup = Some("Select a manifest file with Ctrl+Left/Right first".to_string());
+        s.popup = Some(p2p_app::fmt::share_manifest_file_required_notice().to_string());
         return;
     };
     s.begin_share_rename(share_id, path);
@@ -92,7 +92,7 @@ pub fn confirm_share_rename(
     };
     let new_path = s.chat_input.lines().join("\n").trim().to_string();
     if new_path.is_empty() {
-        s.popup = Some("Enter the new manifest path".to_string());
+        s.popup = Some(p2p_app::fmt::share_manifest_new_path_required_notice().to_string());
         return;
     }
     let Some(peer_id) = s.selected_share_peer_id() else {
@@ -105,7 +105,7 @@ pub fn confirm_share_rename(
         .find(|share| share.share_id == prompt.share_id)
         .map(|share| share.revision)
     else {
-        s.popup = Some("Share no longer exists".to_string());
+        s.popup = Some(p2p_app::fmt::share_no_longer_exists_notice().to_string());
         return;
     };
     let manifest = match p2p_app::shares::manifest_with_renamed_entry(
@@ -155,7 +155,7 @@ pub fn publish_share_deletions(
         .selected_share_manifest()
         .map(|manifest| manifest.revision)
     else {
-        s.popup = Some("Manifest is stale: reload it with r before publishing".to_string());
+        s.popup = Some(p2p_app::fmt::share_manifest_stale_notice().to_string());
         return;
     };
     let Some((share_id, peer_id)) = super::peers::share_action_target(s) else {
@@ -174,7 +174,7 @@ pub fn publish_share_deletions(
     // after this view was loaded, its next revision cannot follow the base we
     // would send: drop the command instead of guaranteeing a rejection.
     if base_revision.checked_add(1) != Some(manifest.revision) {
-        s.popup = Some("Manifest changed in the store: reload it with r".to_string());
+        s.popup = Some(p2p_app::fmt::share_manifest_changed_notice().to_string());
         return;
     }
     match swarm_cmd_tx.try_send(SwarmCommand::PublishShareSnapshot {
@@ -243,7 +243,7 @@ pub fn publish_share_snapshot(
         return;
     };
     if !p2p_app::shares::manifest_matches_share(&share) || manifest.revision != share.revision {
-        s.popup = Some("Snapshot is stale: refresh it with r or s".to_string());
+        s.popup = Some(p2p_app::fmt::share_snapshot_stale_notice().to_string());
         return;
     }
     let Some(base_revision) = manifest.revision.checked_sub(1) else {

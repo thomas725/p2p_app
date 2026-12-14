@@ -80,7 +80,7 @@ pub fn readvertise_share(
             }
         }
         Ok(None) => {
-            s.popup = Some("Share no longer exists".to_string());
+            s.popup = Some(p2p_app::fmt::share_no_longer_exists_notice().to_string());
             s.reload_shares();
         }
         Err(error) => {
