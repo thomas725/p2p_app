@@ -765,9 +765,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _acceptInvite(String groupId) async {
     try {
       final group = await nodeApi.acceptGroupInvite(groupId: groupId);
-      final notice = await nodeApi.groupJoinedNotice(
-        displayName: group.displayName,
-      );
+      String notice;
+      try {
+        notice = await nodeApi.groupJoinedNotice(
+          displayName: group.displayName,
+        );
+      } catch (_) {
+        notice = 'Joined group: ${group.displayName}';
+      }
       if (mounted) {
         setState(() {
           final updated = List<MobileGroup>.from(_groups);
