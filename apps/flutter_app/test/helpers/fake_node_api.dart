@@ -1252,6 +1252,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Could not bind share folder: $error');
   }
 
+  Future<String> Function(String error)? shareSnapshotFailedNoticeOverride;
+
+  @override
+  Future<String> shareSnapshotFailedNotice({required String error}) {
+    _record('shareSnapshotFailedNotice', error);
+    final override = shareSnapshotFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not snapshot share folder: $error');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

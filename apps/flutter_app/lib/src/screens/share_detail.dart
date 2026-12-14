@@ -352,11 +352,15 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       _folderBusy = true;
       _folderError = null;
     });
-    await _runFolderAction(() async {
-      final updated = await snapshot(_share.shareId, root);
-      if (!mounted) return;
-      setState(() => _share = updated);
-    }, failureLabel: 'snapshot folder');
+    await _runFolderAction(
+      () async {
+        final updated = await snapshot(_share.shareId, root);
+        if (!mounted) return;
+        setState(() => _share = updated);
+      },
+      failureLabel: 'snapshot folder',
+      failureNotice: (error) => nodeApi.shareSnapshotFailedNotice(error: error),
+    );
   }
 
   static bool _looksLikeSymlinkRejection(Object error) {

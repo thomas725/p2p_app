@@ -119,4 +119,12 @@ void main() {
       );
     },
   );
+
+  test('FakeNodeApi.shareSnapshotFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareSnapshotFailedNotice(error: 'io'),
+      'Could not snapshot share folder: io',
+    );
+  });
 }

@@ -255,6 +255,18 @@ pub fn share_folder_cleared_notice(share_id: &str) -> String {
     format!("Local folder cleared for {share_id}")
 }
 
+/// Error shown when snapshotting a share folder fails.
+#[must_use]
+pub fn share_snapshot_failed_notice(err: &str) -> String {
+    format!("Could not snapshot share folder: {err}")
+}
+
+/// Notice shown after a share snapshot was saved.
+#[must_use]
+pub fn share_snapshot_saved_notice(name: &str, revision: u64) -> String {
+    format!("Snapshot saved for {name} (revision {revision})")
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -331,6 +343,14 @@ mod tests {
         assert_eq!(
             share_folder_cleared_notice("share-1"),
             "Local folder cleared for share-1"
+        );
+        assert_eq!(
+            share_snapshot_failed_notice("io"),
+            "Could not snapshot share folder: io"
+        );
+        assert_eq!(
+            share_snapshot_saved_notice("Docs", 3),
+            "Snapshot saved for Docs (revision 3)"
         );
     }
 }

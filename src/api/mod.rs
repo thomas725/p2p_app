@@ -666,6 +666,12 @@ pub fn share_bind_folder_failed_notice(err: &str) -> String {
     crate::fmt::share_bind_folder_failed_notice(err)
 }
 
+/// Canonical error text shown when snapshotting a share folder fails.
+#[must_use]
+pub fn share_snapshot_failed_notice(err: &str) -> String {
+    crate::fmt::share_snapshot_failed_notice(err)
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

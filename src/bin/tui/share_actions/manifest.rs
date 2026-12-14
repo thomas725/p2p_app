@@ -210,16 +210,18 @@ pub fn snapshot_share_folder(s: &mut super::super::state::AppState) {
     };
     match p2p_app::shares::snapshot_share(&share.share_id, std::path::Path::new(&root)) {
         Ok(manifest) => {
-            s.share_event_notice = Some(format!(
-                "Snapshot saved for {} (revision {})",
-                share.name, manifest.revision
+            s.share_event_notice = Some(p2p_app::fmt::share_snapshot_saved_notice(
+                &share.name,
+                manifest.revision,
             ));
             s.reload_shares();
             select_share_by_id(s, &share.share_id);
             p2plog_debug(format!("Snapshotted share: {}", share.share_id));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not snapshot share folder: {error}"));
+            s.popup = Some(p2p_app::fmt::share_snapshot_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
