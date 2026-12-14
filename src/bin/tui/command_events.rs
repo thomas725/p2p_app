@@ -194,7 +194,7 @@ async fn handle_peer_lookup_result(
     s.pending_peer_lookup = None;
     if error.is_some() {
         s.begin_peer_lookup(&query);
-    } else if error.is_none() && !addresses.is_empty() {
+    } else if !addresses.is_empty() {
         s.set_last_peer_lookup(peer_id.to_string());
     }
     s.popup = Some(p2p_app::peer_lookup::result_notice(
