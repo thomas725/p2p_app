@@ -858,8 +858,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       setState(() => _share = updated);
     } catch (e) {
+      String message;
+      try {
+        message = await nodeApi.shareVisibilityChangeFailedNotice(
+          error: e.toString(),
+        );
+      } catch (_) {
+        message = 'Could not change share visibility: $e';
+      }
       if (!mounted) return;
-      setState(() => _visibilityError = 'Failed to change visibility: $e');
+      setState(() => _visibilityError = message);
     }
   }
 
@@ -925,8 +933,17 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
+      String message;
+      try {
+        message = await nodeApi.shareGrantRevokeFailedNotice(
+          userId: grant.userId,
+          error: e.toString(),
+        );
+      } catch (_) {
+        message = 'Could not revoke ${grant.userId}: $e';
+      }
       if (!mounted) return;
-      setState(() => _actionError = 'Failed to revoke ${grant.userId}: $e');
+      setState(() => _actionError = message);
     }
   }
 
@@ -1108,10 +1125,16 @@ class _AddGrantDialogState extends State<_AddGrantDialog> {
       await widget.onSubmit(userId, _mode);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
+      String message;
+      try {
+        message = await nodeApi.shareGrantSetFailedNotice(error: e.toString());
+      } catch (_) {
+        message = 'Could not set grant: $e';
+      }
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        _error = 'Failed to add grant: $e';
+        _error = message;
       });
     }
   }

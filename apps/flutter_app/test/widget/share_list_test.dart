@@ -1287,7 +1287,7 @@ void main() {
 
     expect(find.text('Add share grant'), findsOneWidget);
     expect(find.byKey(const Key('share-grant-dialog-error')), findsOneWidget);
-    expect(find.textContaining('Failed to add grant'), findsOneWidget);
+    expect(find.textContaining('Could not set grant:'), findsOneWidget);
   });
 
   testWidgets('revoke failure shows an inline error', (tester) async {
@@ -1305,7 +1305,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('share-grant-error')), findsOneWidget);
-    expect(find.textContaining('Failed to revoke user-friend'), findsOneWidget);
+    expect(
+      find.textContaining('Could not revoke user-friend:'),
+      findsOneWidget,
+    );
     expect(find.text('user-friend'), findsOneWidget);
   });
 

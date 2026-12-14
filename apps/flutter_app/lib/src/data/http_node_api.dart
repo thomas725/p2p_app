@@ -1193,6 +1193,28 @@ class HttpNodeApi implements NodeApi {
       await _call('sharePublishSelectFilesHint') as String;
 
   @override
+  Future<String> shareVisibilityChangeFailedNotice({
+    required String error,
+  }) async =>
+      await _call('shareVisibilityChangeFailedNotice', {'error': error})
+          as String;
+
+  @override
+  Future<String> shareGrantSetFailedNotice({required String error}) async =>
+      await _call('shareGrantSetFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> shareGrantRevokeFailedNotice({
+    required String userId,
+    required String error,
+  }) async =>
+      await _call('shareGrantRevokeFailedNotice', {
+            'userId': userId,
+            'error': error,
+          })
+          as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

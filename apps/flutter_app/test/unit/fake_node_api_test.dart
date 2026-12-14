@@ -263,4 +263,34 @@ void main() {
       );
     },
   );
+
+  test(
+    'FakeNodeApi.shareVisibilityChangeFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareVisibilityChangeFailedNotice(error: 'denied'),
+        'Could not change share visibility: denied',
+      );
+    },
+  );
+
+  test('FakeNodeApi.shareGrantSetFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareGrantSetFailedNotice(error: 'bad id'),
+      'Could not set grant: bad id',
+    );
+  });
+
+  test(
+    'FakeNodeApi.shareGrantRevokeFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareGrantRevokeFailedNotice(userId: 'user-2', error: 'nope'),
+        'Could not revoke user-2: nope',
+      );
+    },
+  );
 }

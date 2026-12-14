@@ -1427,6 +1427,42 @@ class FakeNodeApi implements NodeApi {
     return Future.value("Select files to remove from the owner's manifest:");
   }
 
+  Future<String> Function({required String error})?
+  shareVisibilityChangeFailedNoticeOverride;
+
+  @override
+  Future<String> shareVisibilityChangeFailedNotice({required String error}) {
+    _record('shareVisibilityChangeFailedNotice', error);
+    final override = shareVisibilityChangeFailedNoticeOverride;
+    if (override != null) return override(error: error);
+    return Future.value('Could not change share visibility: $error');
+  }
+
+  Future<String> Function({required String error})?
+  shareGrantSetFailedNoticeOverride;
+
+  @override
+  Future<String> shareGrantSetFailedNotice({required String error}) {
+    _record('shareGrantSetFailedNotice', error);
+    final override = shareGrantSetFailedNoticeOverride;
+    if (override != null) return override(error: error);
+    return Future.value('Could not set grant: $error');
+  }
+
+  Future<String> Function({required String userId, required String error})?
+  shareGrantRevokeFailedNoticeOverride;
+
+  @override
+  Future<String> shareGrantRevokeFailedNotice({
+    required String userId,
+    required String error,
+  }) {
+    _record('shareGrantRevokeFailedNotice', [userId, error]);
+    final override = shareGrantRevokeFailedNoticeOverride;
+    if (override != null) return override(userId: userId, error: error);
+    return Future.value('Could not revoke $userId: $error');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

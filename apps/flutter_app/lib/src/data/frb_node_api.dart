@@ -531,6 +531,20 @@ class FrbNodeApi implements NodeApi {
       bridge.sharePublishSelectFilesHint();
 
   @override
+  Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
+      bridge.shareVisibilityChangeFailedNotice(error: error);
+
+  @override
+  Future<String> shareGrantSetFailedNotice({required String error}) =>
+      bridge.shareGrantSetFailedNotice(error: error);
+
+  @override
+  Future<String> shareGrantRevokeFailedNotice({
+    required String userId,
+    required String error,
+  }) => bridge.shareGrantRevokeFailedNotice(userId: userId, error: error);
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);

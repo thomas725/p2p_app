@@ -750,6 +750,24 @@ pub fn share_publish_peer_required_notice() -> String {
     crate::fmt::share_publish_peer_required_notice().to_owned()
 }
 
+/// Canonical error shown when changing share visibility fails.
+#[must_use]
+pub fn share_visibility_change_failed_notice(error: &str) -> String {
+    crate::fmt::share_visibility_change_failed_notice(error)
+}
+
+/// Canonical error shown when adding or updating a share grant fails.
+#[must_use]
+pub fn share_grant_set_failed_notice(error: &str) -> String {
+    crate::fmt::share_grant_set_failed_notice(error)
+}
+
+/// Canonical error shown when revoking a share grant fails.
+#[must_use]
+pub fn share_grant_revoke_failed_notice(user_id: &str, error: &str) -> String {
+    crate::fmt::share_grant_revoke_failed_notice(user_id, error)
+}
+
 /// Canonical notice shown when a cached share manifest is stale for publishing.
 #[must_use]
 pub fn share_manifest_stale_for_publish_notice(share_id: &str) -> String {

@@ -588,6 +588,25 @@ Future<String> shareManifestRefreshRequiredNotice() =>
 Future<String> sharePublishPeerRequiredNotice() =>
     RustLib.instance.api.crateApiSharePublishPeerRequiredNotice();
 
+/// Canonical error shown when changing share visibility fails.
+Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiShareVisibilityChangeFailedNotice(
+      error: error,
+    );
+
+/// Canonical error shown when adding or updating a share grant fails.
+Future<String> shareGrantSetFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiShareGrantSetFailedNotice(error: error);
+
+/// Canonical error shown when revoking a share grant fails.
+Future<String> shareGrantRevokeFailedNotice({
+  required String userId,
+  required String error,
+}) => RustLib.instance.api.crateApiShareGrantRevokeFailedNotice(
+  userId: userId,
+  error: error,
+);
+
 /// Canonical notice shown when a cached share manifest is stale for publishing.
 Future<String> shareManifestStaleForPublishNotice({required String shareId}) =>
     RustLib.instance.api.crateApiShareManifestStaleForPublishNotice(

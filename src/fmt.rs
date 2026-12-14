@@ -345,6 +345,24 @@ pub const fn share_publish_peer_required_notice() -> &'static str {
     "No connected peers. Publishing needs a peer."
 }
 
+/// Error shown when changing share visibility fails.
+#[must_use]
+pub fn share_visibility_change_failed_notice(error: &str) -> String {
+    format!("Could not change share visibility: {error}")
+}
+
+/// Error shown when adding or updating a share grant fails.
+#[must_use]
+pub fn share_grant_set_failed_notice(error: &str) -> String {
+    format!("Could not set grant: {error}")
+}
+
+/// Error shown when revoking a share grant fails.
+#[must_use]
+pub fn share_grant_revoke_failed_notice(user_id: &str, error: &str) -> String {
+    format!("Could not revoke {user_id}: {error}")
+}
+
 /// Notice shown when a cached share manifest is stale for publishing.
 #[must_use]
 pub fn share_manifest_stale_for_publish_notice(share_id: &str) -> String {
@@ -644,6 +662,18 @@ mod tests {
         assert_eq!(
             share_publish_select_files_hint(),
             "Select files to remove from the owner's manifest:"
+        );
+        assert_eq!(
+            share_visibility_change_failed_notice("denied"),
+            "Could not change share visibility: denied"
+        );
+        assert_eq!(
+            share_grant_set_failed_notice("bad id"),
+            "Could not set grant: bad id"
+        );
+        assert_eq!(
+            share_grant_revoke_failed_notice("user-2", "nope"),
+            "Could not revoke user-2: nope"
         );
         assert_eq!(
             no_share_grant_selected_notice(),

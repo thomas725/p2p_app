@@ -341,6 +341,55 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1168, "ok": crate::fmt::share_publish_select_files_hint()})
     );
     let response =
+        frame(r#"{"id": 1169, "method": "shareVisibilityChangeFailedNotice", "params": null}"#)
+            .await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1170, "method": "shareVisibilityChangeFailedNotice", "params": {"error": "denied"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1170, "ok": crate::fmt::share_visibility_change_failed_notice("denied")})
+    );
+    let response =
+        frame(r#"{"id": 1171, "method": "shareGrantSetFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1172, "method": "shareGrantSetFailedNotice", "params": {"error": "bad id"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1172, "ok": crate::fmt::share_grant_set_failed_notice("bad id")})
+    );
+    let response =
+        frame(r#"{"id": 1173, "method": "shareGrantRevokeFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1174, "method": "shareGrantRevokeFailedNotice", "params": {"userId": "user-2", "error": "nope"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1174, "ok": crate::fmt::share_grant_revoke_failed_notice("user-2", "nope")})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

@@ -139,7 +139,10 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "shareManifestStaleForPublishNotice"
         | "shareManifestEmptyNotice"
         | "shareRevisionSubmittedNotice"
-        | "sharePublishSelectFilesHint") => notices(m, params),
+        | "sharePublishSelectFilesHint"
+        | "shareVisibilityChangeFailedNotice"
+        | "shareGrantSetFailedNotice"
+        | "shareGrantRevokeFailedNotice") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -628,18 +631,9 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
     struct ErrorParam {
         error: String,
     }
-    #[derive(serde::Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct NameParam {
-        name: String,
-    }
     let error_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
         let p: ErrorParam = parse(params)?;
         ok(f(&p.error))
-    };
-    let name_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
-        let p: NameParam = parse(params)?;
-        ok(f(&p.name))
     };
     let display_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
         let p: DisplayNameParam = parse(params)?;
@@ -662,6 +656,34 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
             let p: P = parse(params)?;
             ok(api::message_delete_summary_notice(p.deleted, p.failed))
         }
+        "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
+        "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
+        "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
+        "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
+        other => share_notices(other, params),
+    }
+}
+
+fn share_notices(method: &str, params: Value) -> Result<Value, String> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct ErrorParam {
+        error: String,
+    }
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct NameParam {
+        name: String,
+    }
+    let error_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
+        let p: ErrorParam = parse(params)?;
+        ok(f(&p.error))
+    };
+    let name_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
+        let p: NameParam = parse(params)?;
+        ok(f(&p.name))
+    };
+    match method {
         "shareDeleteFailedNotice" => error_notice(params, api::share_delete_failed_notice),
         "shareDeletedNotice" => name_notice(params, api::share_deleted_notice),
         "shareCreateFailedNotice" => error_notice(params, api::share_create_failed_notice),
@@ -699,14 +721,23 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
             let p: P = parse(params)?;
             ok(api::share_revision_submitted_notice(p.revision))
         }
-        "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
-        "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
-        "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
-        "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
+        "shareVisibilityChangeFailedNotice" => {
+            error_notice(params, api::share_visibility_change_failed_notice)
+        }
+        "shareGrantSetFailedNotice" => error_notice(params, api::share_grant_set_failed_notice),
+        "shareGrantRevokeFailedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                user_id: String,
+                error: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_grant_revoke_failed_notice(&p.user_id, &p.error))
+        }
         other => Err(format!("method not routed to notices: {other}")),
     }
 }
-
 /// Nicknames, user identity, and the device-binding exchange (lane §11).
 fn identity(method: &str, params: Value) -> Result<Value, String> {
     match method {

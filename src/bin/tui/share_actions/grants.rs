@@ -131,7 +131,11 @@ pub fn apply_share_visibility(
             s.reload_shares();
             p2plog_debug(format!("Share visibility: {notice}"));
         }
-        Err(error) => s.popup = Some(format!("Could not change share visibility: {error}")),
+        Err(error) => {
+            s.popup = Some(p2p_app::fmt::share_visibility_change_failed_notice(
+                &error.to_string(),
+            ))
+        }
     }
 }
 

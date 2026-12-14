@@ -436,6 +436,18 @@ abstract class NodeApi {
   /// Canonical hint shown when selecting manifest files to remove before publishing.
   Future<String> sharePublishSelectFilesHint();
 
+  /// Canonical error shown when changing share visibility fails.
+  Future<String> shareVisibilityChangeFailedNotice({required String error});
+
+  /// Canonical error shown when adding or updating a share grant fails.
+  Future<String> shareGrantSetFailedNotice({required String error});
+
+  /// Canonical error shown when revoking a share grant fails.
+  Future<String> shareGrantRevokeFailedNotice({
+    required String userId,
+    required String error,
+  });
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all
