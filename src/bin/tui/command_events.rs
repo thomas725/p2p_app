@@ -463,9 +463,6 @@ pub(super) async fn handle_group_invite(
         s.reload_group_summaries();
     }
 
-    p2plog_debug(format!(
-        "Accepted join {group_id} invited by {sender_display}",
-    ));
     if swarm_cmd_tx
         .send(SwarmCommand::SubscribeGroup {
             group_id: group_id.clone(),
@@ -478,6 +475,9 @@ pub(super) async fn handle_group_invite(
         return;
     }
 
+    p2plog_debug(format!(
+        "Accepted join {group_id} invited by {sender_display}",
+    ));
     set_popup(state, format!("Joined group: {display_name}")).await;
 }
 
