@@ -89,11 +89,15 @@ own archive entries.
 
 ### FRB lib-test link conflict (test coverage blocker)
 
-- [ ] `cargo test -p p2p_app --lib ...` (and some feature combos) can fail to
-  link with duplicate `frb_pde_ffi_dispatcher_sync` symbols. This blocks full
-  lib-test/coverage runs in one pass; targeted checks and bin tests are used as
-  a workaround. Needs an isolated repro and a fix in build/FRB wiring (or test
-  target split) so lib tests run reliably.
+- [ ] `cargo test -p p2p_app --lib ...` (e.g. `--features web --lib web::methods`)
+  fails to link with duplicate FRB dispatcher symbols
+  (`frb_pde_ffi_dispatcher_primary` / `frb_pde_ffi_dispatcher_sync`) in the
+  `cdylib+rlib` test link (reproduced 2026-12-14 on a clean worktree). This
+  blocks in-process `--lib` test execution/coverage. Workarounds that still
+  work: `cargo check -p p2p_app --features web --lib --tests` compiles, and
+  integration-test binaries (`cargo test --test ...`) link/run. Needs an
+  isolated fix in build/FRB wiring or test target split (careful: must keep
+  Android/Flutter `cdylib` builds working).
 
 ### UPnP / NAT port mapping (reachability)
 
