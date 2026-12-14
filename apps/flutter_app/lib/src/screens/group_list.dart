@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 
 /// Groups tab: the list of joined group chats plus a create/join button.
@@ -12,11 +13,13 @@ class GroupList extends StatefulWidget {
     required this.groups,
     required this.onOpenGroup,
     required this.onCreateGroup,
+    required this.nodeApi,
     this.onDeleteGroup,
   });
   final List<MobileGroup> groups;
   final void Function(MobileGroup) onOpenGroup;
   final Future<void> Function(String) onCreateGroup;
+  final NodeApi nodeApi;
 
   /// Leave a group (delete it locally + unsubscribe). Shows the per-row menu
   /// only when provided.
@@ -67,16 +70,32 @@ class _GroupListState extends State<GroupList> {
     if (confirmed != true) return;
     try {
       await leave(group);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Left group "${group.displayName}".')),
+      String notice;
+      try {
+        notice = await widget.nodeApi.groupLeftNotice(
+          displayName: group.displayName,
         );
+      } catch (_) {
+        notice = 'Left group "${group.displayName}".';
+      }
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(notice)));
       }
     } catch (e) {
+      String notice;
+      try {
+        notice = await widget.nodeApi.groupLeaveFailedNotice(
+          error: e.toString(),
+        );
+      } catch (_) {
+        notice = 'Failed to leave group: $e';
+      }
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Failed to leave group: $e')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 

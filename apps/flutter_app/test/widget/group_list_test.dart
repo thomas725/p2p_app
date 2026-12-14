@@ -8,8 +8,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/screens/group_list.dart';
+
+import '../helpers/fake_node_api.dart';
 
 MobileGroup group(String id, {String? name, int members = 0}) => MobileGroup(
   groupId: id,
@@ -23,6 +26,7 @@ Widget _app({
   required Future<void> Function(String) onCreateGroup,
   void Function(MobileGroup)? onOpenGroup,
   Future<void> Function(MobileGroup)? onDeleteGroup,
+  NodeApi? nodeApi,
 }) => MaterialApp(
   home: Scaffold(
     body: GroupList(
@@ -30,6 +34,7 @@ Widget _app({
       onOpenGroup: onOpenGroup ?? (_) {},
       onCreateGroup: onCreateGroup,
       onDeleteGroup: onDeleteGroup,
+      nodeApi: nodeApi ?? FakeNodeApi(),
     ),
   ),
 );

@@ -1864,6 +1864,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onOpenGroup: _openGroupChat,
         onCreateGroup: _createGroup,
         onDeleteGroup: _leaveGroup,
+        nodeApi: nodeApi,
       ),
       const LogTab(),
       Settings(
