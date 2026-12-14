@@ -177,6 +177,12 @@ pub const fn message_body_empty_notice() -> &'static str {
     "Message body cannot be empty"
 }
 
+/// Error shown when editing a message fails.
+#[must_use]
+pub fn message_edit_failed_notice(err: &str) -> String {
+    format!("Could not edit message: {err}")
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(

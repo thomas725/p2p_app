@@ -1165,6 +1165,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Message body cannot be empty');
   }
 
+  Future<String> Function(String error)? messageEditFailedNoticeOverride;
+
+  @override
+  Future<String> messageEditFailedNotice({required String error}) {
+    _record('messageEditFailedNotice', error);
+    final override = messageEditFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not edit message: $error');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

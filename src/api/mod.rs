@@ -624,6 +624,12 @@ pub fn message_body_empty_notice() -> String {
     crate::fmt::message_body_empty_notice().to_owned()
 }
 
+/// Canonical error text shown when editing a message fails.
+#[must_use]
+pub fn message_edit_failed_notice(err: &str) -> String {
+    crate::fmt::message_edit_failed_notice(err)
+}
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

@@ -504,6 +504,10 @@ Future<String> groupLeaveFailedNotice({required String err}) =>
 Future<String> messageBodyEmptyNotice() =>
     RustLib.instance.api.crateApiMessageBodyEmptyNotice();
 
+/// Canonical error text shown when editing a message fails.
+Future<String> messageEditFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiMessageEditFailedNotice(err: err);
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

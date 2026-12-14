@@ -187,6 +187,22 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         response,
         json!({"id": 115, "ok": p2p_app::fmt::message_body_empty_notice()})
     );
+    let response =
+        frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 117, "method": "messageEditFailedNotice", "params": {"error": "db locked"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 117, "ok": "Could not edit message: db locked"})
+    );
 
     // Network-size buckets (the label rule lives in Rust only).
     let response =

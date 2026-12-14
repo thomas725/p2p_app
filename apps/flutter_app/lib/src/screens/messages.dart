@@ -313,11 +313,15 @@ Future<ChatMessage?> editSelectedMessage(
       content: content,
     );
     return original.withEditedBody(content);
-  } catch (_) {
+  } catch (e) {
+    String notice;
+    try {
+      notice = await nodeApi.messageEditFailedNotice(error: e.toString());
+    } catch (_) {
+      notice = 'Could not edit message: $e';
+    }
     if (messenger.mounted) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Could not edit message')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(notice)));
     }
     return null;
   }

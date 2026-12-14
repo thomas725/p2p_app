@@ -112,7 +112,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "getUserDevices"
         | "sendFriendRequest"
         | "respondFriendRequest"
-        | "messageBodyEmptyNotice") => identity(m, params),
+        | "messageBodyEmptyNotice"
+        | "messageEditFailedNotice") => identity(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -603,6 +604,15 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
             ok(api::validate_nickname(&p.name))
         }
         "messageBodyEmptyNotice" => ok(api::message_body_empty_notice()),
+        "messageEditFailedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                error: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::message_edit_failed_notice(&p.error))
+        }
         "groupJoinedNotice" => {
             #[derive(serde::Deserialize)]
             #[serde(rename_all = "camelCase")]

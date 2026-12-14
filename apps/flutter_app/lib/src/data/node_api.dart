@@ -358,6 +358,9 @@ abstract class NodeApi {
   /// Canonical validation notice shown when a message body is empty.
   Future<String> messageBodyEmptyNotice();
 
+  /// Canonical error text shown when editing a message fails.
+  Future<String> messageEditFailedNotice({required String error});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

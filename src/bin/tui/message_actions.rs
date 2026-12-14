@@ -177,7 +177,7 @@ pub(super) fn confirm_edit_message(s: &mut super::state::AppState) {
             p2plog_debug(format!("Edited message {} locally", prompt.message_id));
         }
         Err(e) => {
-            s.popup = Some(format!("Could not edit message: {e}"));
+            s.popup = Some(p2p_app::fmt::message_edit_failed_notice(&e.to_string()));
         }
     }
 }
