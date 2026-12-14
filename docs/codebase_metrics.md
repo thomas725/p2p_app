@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       117 |
-| Total Rust Lines      |    53,133 |
-| Total Rust Chars      | 2,027,277 |
+| Total Rust Lines      |    53,152 |
+| Total Rust Chars      | 2,027,755 |
 | Avg Lines/Rust File   |       454 |
-| Avg Chars/Rust File   |    17,327 |
+| Avg Chars/Rust File   |    17,331 |
 | Total Dart Files      |        71 |
 | Total Dart Lines      |    33,949 |
 | Total Dart Chars      | 1,084,043 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 193 files, 88,148 lines, 3,151,076 characters
+**Grand Total:** 193 files, 88,167 lines, 3,151,554 characters
 
 ## Rust Source Files
 
@@ -82,9 +82,9 @@
 | src/bin/tui             | call_actions.rs        |     4 |  8221 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs      |     5 | 26689 |   650 |        - |       - | Click handlers & index mapping                     |
-| src/bin/tui             | command_events.rs      |     5 | 22086 |   567 |        - |       - | Source file                                        |
+| src/bin/tui             | command_events.rs      |     5 | 22078 |   567 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
-| src/bin/tui             | contact_actions.rs     |     6 |  8259 |   220 |        - |       - | Source file                                        |
+| src/bin/tui             | contact_actions.rs     |     7 |  8481 |   228 |        - |       - | Source file                                        |
 | src/bin/tui             | contacts.rs            |     8 | 12321 |   295 |        - |       - | Canonical contacts-roster model                    |
 | src/bin/tui             | creation.rs            |     4 |  7938 |   208 |        - |       - | Source file                                        |
 | src/bin/tui             | discovery.rs           |     4 |  3798 |   106 |        - |       - | Source file                                        |
@@ -92,7 +92,7 @@
 | src/bin/tui             | editing.rs             |     6 |  6325 |   149 |        - |       - | Source file                                        |
 | src/bin/tui             | event_appliers.rs      |     4 | 14695 |   430 |        - |       - | Source file                                        |
 | src/bin/tui             | grants.rs              |     5 |  7201 |   201 |        - |       - | Source file                                        |
-| src/bin/tui             | group_actions.rs       |     5 |  3089 |    74 |        - |       - | Source file                                        |
+| src/bin/tui             | group_actions.rs       |     5 |  3189 |    77 |        - |       - | Source file                                        |
 | src/bin/tui             | init.rs                |     4 |  4274 |   124 |        - |       - | Source file                                        |
 | src/bin/tui             | input_processor.rs     |     7 | 20577 |   515 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
@@ -100,7 +100,7 @@
 | src/bin/tui             | location_export.rs     |     5 | 20918 |   557 |        - |       - | Source file                                        |
 | src/bin/tui             | main_loop.rs           |     6 | 16855 |   433 |        - |       - | Task orchestration & async                         |
 | src/bin/tui             | manifest.rs            |     4 | 10245 |   280 |        - |       - | Source file                                        |
-| src/bin/tui             | message_actions.rs     |     5 | 11292 |   280 |        - |       - | Source file                                        |
+| src/bin/tui             | message_actions.rs     |     5 | 11508 |   286 |        - |       - | Source file                                        |
 | src/bin/tui             | message_handlers.rs    |     5 | 23015 |   696 |        - |       - | Message sending logic                              |
 | src/bin/tui             | mod.rs                 |     0 |   230 |    13 |        - |       - | Module declarations                                |
 | src/bin/tui             | navigation_actions.rs  |     5 | 12690 |   309 |        - |       - | Source file                                        |
@@ -124,7 +124,7 @@
 | src/generated           | schema.rs              |     2 | 10027 |   341 |        - |       - | Database schema (Diesel)                           |
 | src/mobile_node         | chat.rs                |     5 |  5363 |   160 |        - |       - | Source file                                        |
 | src/mobile_node         | event_json.rs          |     4 | 13305 |   366 |        - |       - | Source file                                        |
-| src/mobile_node         | groups.rs              |     4 |  8045 |   201 |        - |       - | Group management & persistence                     |
+| src/mobile_node         | groups.rs              |     4 |  7993 |   203 |        - |       - | Group management & persistence                     |
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
 | src/shares              | owners.rs              |     3 |  5677 |   143 |        - |       - | Source file                                        |
@@ -144,7 +144,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17069 |   654 |        - |       - | Source file                                        |
 
-**Total:** 117 files, 53,133 lines, 2,027,277 characters
+**Total:** 117 files, 53,152 lines, 2,027,755 characters
 
 ## Rust Test Files
 
@@ -180,8 +180,8 @@
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1105 | 40716 |     4 | Unit tests for TUI click handlers     |
-| unit   | unit_bin_tui_command_processor.rs  |  2784 | 94520 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11219 | 398998 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_command_processor.rs  |  2850 | 96449 |     5 | Unit tests for TUI command processor  |
+| unit   | unit_bin_tui_input_processor.rs    | 11294 | 401849 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
@@ -230,7 +230,7 @@
 | unit   | unit_types.rs                      |   517 | 16682 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  1851 | 63383 |     9 | Test file                             |
 
-**Total:** 79 test files, 50,171 lines, 1,721,230 characters
+**Total:** 79 test files, 50,312 lines, 1,726,010 characters
 
 ## Dart Source Files
 
@@ -346,7 +346,7 @@
 | widget  | dm_chat_session_test.dart               |   983 | 30734 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart                |   289 |  9160 |     6 | Dart test file                        |
 | widget  | group_chat_session_test.dart            |   962 | 29554 |     6 | Dart test file                        |
-| widget  | group_list_test.dart                    |   238 |  7454 |     5 | Group list widget tests               |
+| widget  | group_list_test.dart                    |   258 |  8030 |     5 | Group list widget tests               |
 | widget  | home_broadcast_send_failure_test.dart   |   161 |  5272 |     4 | Dart test file                        |
 | widget  | home_call_invite_test.dart              |    46 |  1407 |     4 | Dart test file                        |
 | widget  | home_contact_nickname_test.dart         |   101 |  3475 |     5 | Dart test file                        |
@@ -375,7 +375,7 @@
 | widget  | share_upload_test.dart                  |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 60 test files, 20,772 lines, 646,976 characters
+**Total:** 60 test files, 20,792 lines, 647,552 characters
 
 ## Kotlin Source Files
 
