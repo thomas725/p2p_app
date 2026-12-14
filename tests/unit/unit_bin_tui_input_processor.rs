@@ -10253,6 +10253,29 @@ fn test_share_discovery_enter_without_offer_does_not_accept_any_share() {
 
 #[test]
 #[serial]
+fn test_share_snapshot_without_bound_root_shows_notice() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_db_dir, state, _share_id) =
+            share_db_state("owner", p2p_app::shares::ShareKind::Public, false, &[]);
+        let mut session = KeySession::new(state);
+
+        assert!(!session.press_char('s').await);
+
+        let s = session.state.lock().await;
+        assert_eq!(
+            s.popup.as_deref(),
+            Some(p2p_app::fmt::share_bind_folder_required_notice())
+        );
+    });
+    close_share_grant_db();
+}
+
+#[test]
+#[serial]
 fn test_share_bind_snapshot_and_publish_through_real_keys() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
