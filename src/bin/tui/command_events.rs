@@ -412,6 +412,11 @@ pub(super) async fn handle_group_message(state: &SharedState, msg: p2p_app::Grou
     ));
 }
 
+async fn set_popup(state: &SharedState, message: String) {
+    let mut s = state.lock().await;
+    s.popup = Some(message);
+}
+
 /// A group invite materializes our local membership, then subscribes the swarm
 /// to the group so its traffic arrives (mirrors mobile's `accept_group_invite`;
 /// without the subscribe, incoming group messages never arrive).
@@ -435,18 +440,14 @@ pub(super) async fn handle_group_invite(
     // references `groups`, and the group must show up in the Groups tab.
     if let Err(err) = p2p_app::groups::ensure_group_for_invite(&group_id) {
         p2plog_error(format!("Failed to accept group invite {group_id}: {err}"));
-        let mut s = state.lock().await;
-        s.popup = Some(format!("Failed to accept group invite: {err}"));
-        drop(s);
+        set_popup(state, format!("Failed to accept group invite: {err}")).await;
         return;
     }
     if let Err(err) = p2p_app::groups::record_group_member(&group_id, &local_peer_id) {
         p2plog_error(format!(
             "Failed to record group membership {group_id}: {err}"
         ));
-        let mut s = state.lock().await;
-        s.popup = Some(format!("Failed to accept group invite: {err}"));
-        drop(s);
+        set_popup(state, format!("Failed to accept group invite: {err}")).await;
         return;
     }
     let display_name = p2p_app::groups::find_group(&group_id)
@@ -473,14 +474,11 @@ pub(super) async fn handle_group_invite(
         .is_err()
     {
         p2plog_error(format!("Failed to subscribe to invited group {group_id}"));
-        let mut s = state.lock().await;
-        s.popup = Some("Failed to subscribe to invited group".to_string());
-        drop(s);
+        set_popup(state, "Failed to subscribe to invited group".to_string()).await;
         return;
     }
 
-    let mut s = state.lock().await;
-    s.popup = Some(format!("Joined group: {display_name}"));
+    set_popup(state, format!("Joined group: {display_name}")).await;
 }
 
 /// Receipt ack: update the in-memory reply state, then persist it to the DB.
