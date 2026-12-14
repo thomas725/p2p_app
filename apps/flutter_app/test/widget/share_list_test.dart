@@ -881,6 +881,27 @@ void main() {
     expect(find.textContaining('Could not bind share folder:'), findsOneWidget);
   });
 
+  testWidgets('clear folder binding failure stays inline', (tester) async {
+    await tester.pumpWidget(
+      detailApp(
+        loadGrants: (_) async => const [],
+        localRoot: '/tmp/docs',
+        onBindShare: (_, _) async => throw Exception('db locked'),
+        onSnapshotShare: (_, _) async => throw StateError('not used'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('share-folder-clear')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('share-folder-error')), findsOneWidget);
+    expect(
+      find.textContaining('Could not clear share folder:'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('public shares do not render a grants section', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
