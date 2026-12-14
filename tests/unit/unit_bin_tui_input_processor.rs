@@ -9097,7 +9097,7 @@ fn test_share_creation_validation_and_cancel_leave_store_untouched() {
             assert!(
                 s.popup
                     .as_deref()
-                    .is_some_and(|hint| hint.starts_with("Share not created:"))
+                    .is_some_and(|hint| hint.starts_with("Could not create share:"))
             );
         }
         assert!(
@@ -9117,7 +9117,7 @@ fn test_share_creation_validation_and_cancel_leave_store_untouched() {
             assert!(
                 s.popup
                     .as_deref()
-                    .is_some_and(|hint| hint.starts_with("Share not created:"))
+                    .is_some_and(|hint| hint.starts_with("Could not create share:"))
             );
         }
 
