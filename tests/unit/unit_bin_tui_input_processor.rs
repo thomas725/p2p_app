@@ -10525,6 +10525,37 @@ fn test_share_binding_keeps_captured_target_after_reload_and_rejects_bad_root() 
 
 #[test]
 #[serial]
+fn test_share_add_files_empty_path_shows_notice() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_db_dir, state, share_id) =
+            share_db_state("owner", p2p_app::shares::ShareKind::Private, false, &[]);
+        let mut session = KeySession::new(state);
+
+        assert!(!session.press_char('A').await);
+        assert!(!session.press_code(KeyCode::Enter).await);
+
+        let s = session.state.lock().await;
+        assert!(s.is_adding_share_files(), "empty path keeps editor open");
+        assert_eq!(
+            s.popup.as_deref(),
+            Some(p2p_app::fmt::share_add_file_path_required_notice())
+        );
+        assert_eq!(
+            s.share_prompt_target
+                .as_ref()
+                .map(|prompt| prompt.share_id.as_str()),
+            Some(share_id.as_str())
+        );
+    });
+    close_share_grant_db();
+}
+
+#[test]
+#[serial]
 fn test_share_add_files_through_real_keys_keeps_target_and_error_text() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
