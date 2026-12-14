@@ -65,6 +65,7 @@ the smallest footprint (reads stdin, prints to stderr).
   can hold a group conversation.
 * As a user I want to open a private DM tab with a specific peer from the
   contacts list and exchange messages only we can read.
+* As a user I want to create, join, and leave group chats with peers.
 * As a user I want peers to appear automatically (mDNS) without manual setup.
 * As a user I want to set a nickname (validated by Rust) so others can recognise
   me, and set per-peer nicknames.
