@@ -321,6 +321,24 @@ pub const fn share_initial_revision_no_previous_notice() -> &'static str {
     "The initial revision has no previous version to publish."
 }
 
+/// Notice shown when revoking a share grant with no selection.
+#[must_use]
+pub const fn no_share_grant_selected_notice() -> &'static str {
+    "No grant selected to revoke"
+}
+
+/// Notice shown when a share grant is missing a user id.
+#[must_use]
+pub const fn share_grant_user_id_required_notice() -> &'static str {
+    "Enter a verified user ID"
+}
+
+/// Notice shown when publishing deletions with no marked manifest file.
+#[must_use]
+pub const fn share_manifest_no_deletions_notice() -> &'static str {
+    "Mark at least one file with d first"
+}
+
 /// Notice shown when a web upload has no bytes.
 #[must_use]
 pub const fn share_upload_no_bytes_notice() -> &'static str {
@@ -468,6 +486,18 @@ mod tests {
         assert_eq!(
             share_initial_revision_no_previous_notice(),
             "The initial revision has no previous version to publish."
+        );
+        assert_eq!(
+            no_share_grant_selected_notice(),
+            "No grant selected to revoke"
+        );
+        assert_eq!(
+            share_grant_user_id_required_notice(),
+            "Enter a verified user ID"
+        );
+        assert_eq!(
+            share_manifest_no_deletions_notice(),
+            "Mark at least one file with d first"
         );
         assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
         assert_eq!(

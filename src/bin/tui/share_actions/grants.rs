@@ -89,7 +89,7 @@ pub fn arm_revoke_share_grant(s: &mut super::super::state::AppState) {
         .get(s.share_grant_selection)
         .map(|grant| grant.user_id.clone())
     else {
-        s.popup = Some("No grant selected to revoke".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_grant_selected_notice().to_string());
         return;
     };
     s.begin_revoke_share_grant(share_id, user_id);
@@ -172,7 +172,7 @@ pub fn confirm_share_grant(s: &mut super::super::state::AppState) {
         ShareGrantAction::Add { mode } => {
             let user_id = s.chat_input.lines().join("\n").trim().to_string();
             if user_id.is_empty() {
-                s.popup = Some("Enter a verified user ID".to_string());
+                s.popup = Some(p2p_app::fmt::share_grant_user_id_required_notice().to_string());
                 return;
             }
             (

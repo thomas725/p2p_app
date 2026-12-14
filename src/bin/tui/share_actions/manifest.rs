@@ -148,7 +148,7 @@ pub fn publish_share_deletions(
 ) {
     s.sync_share_manifest_draft();
     if s.share_deleted_paths.is_empty() {
-        s.popup = Some("Mark at least one file with d first".to_string());
+        s.popup = Some(p2p_app::fmt::share_manifest_no_deletions_notice().to_string());
         return;
     }
     let Some(base_revision) = s
