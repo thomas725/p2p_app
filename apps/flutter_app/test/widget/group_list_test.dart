@@ -161,11 +161,14 @@ void main() {
 
   testWidgets('leave menu confirms then calls onDeleteGroup', (tester) async {
     final left = <MobileGroup>[];
+    final api = FakeNodeApi()
+      ..groupLeftNoticeOverride = (name) async => 'LEFT:$name';
     await tester.pumpWidget(
       _app(
         groups: [group('aaa', name: 'Rust Enthusiasts', members: 2)],
         onCreateGroup: (_) async {},
         onDeleteGroup: (g) async => left.add(g),
+        nodeApi: api,
       ),
     );
     await tester.pump();
@@ -189,7 +192,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(left.single.groupId, 'aaa');
-    expect(find.text('Left group "Rust Enthusiasts".'), findsOneWidget);
+    expect(find.text('LEFT:Rust Enthusiasts'), findsOneWidget);
+    expect(
+      api.calls
+          .where((c) => c.method == 'groupLeftNotice')
+          .map((c) => c.argument)
+          .toList(),
+      ['Rust Enthusiasts'],
+    );
   });
 
   testWidgets('cancelling the leave dialog leaves the group alone', (
@@ -217,11 +227,14 @@ void main() {
   });
 
   testWidgets('leave failure surfaces an error snackbar', (tester) async {
+    final api = FakeNodeApi()
+      ..groupLeaveFailedNoticeOverride = (error) async => 'LEAVE-ERR:$error';
     await tester.pumpWidget(
       _app(
         groups: [group('aaa', name: 'Rust Enthusiasts')],
         onCreateGroup: (_) async {},
         onDeleteGroup: (_) async => throw Exception('boom'),
+        nodeApi: api,
       ),
     );
     await tester.pump();
@@ -233,6 +246,13 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Leave'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Failed to leave group: Exception: boom'), findsOneWidget);
+    expect(find.text('LEAVE-ERR:Exception: boom'), findsOneWidget);
+    expect(
+      api.calls
+          .where((c) => c.method == 'groupLeaveFailedNotice')
+          .map((c) => c.argument)
+          .toList(),
+      ['Exception: boom'],
+    );
   });
 }
