@@ -2144,7 +2144,8 @@ async fn websocket_upgrade_requires_credentials() {
 
 #[tokio::test]
 async fn dispatch_group_create_failed_notice_requires_params() {
-    let response = frame(r#"{"id": 329, "method": "groupCreateFailedNotice", "params": null}"#).await;
+    let response =
+        frame(r#"{"id": 329, "method": "groupCreateFailedNotice", "params": null}"#).await;
     assert_eq!(response["id"], 329);
     assert!(
         response["err"]
@@ -2162,7 +2163,7 @@ async fn dispatch_group_create_failed_notice_returns_notice() {
     .await;
     assert_eq!(
         response,
-        json!({"id": 330, "ok": "Failed to create group: db locked"})
+        json!({"id": 330, "ok": "Could not create/join group: db locked"})
     );
 }
 

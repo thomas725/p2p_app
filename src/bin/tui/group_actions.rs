@@ -48,8 +48,9 @@ pub(super) async fn create_or_join_group(
         // prompt open with a hint on bad input (same UX as nickname errors), so
         // the caller can correct the name instead of losing it.
         Err(e) => {
-            p2plog_error(format!("Could not create/join group: {e}"));
-            state.popup = Some(format!("Could not create/join group: {e}"));
+            let notice = p2p_app::fmt::group_create_failed_notice(&e.to_string());
+            p2plog_error(notice.clone());
+            state.popup = Some(notice);
         }
     }
 }
