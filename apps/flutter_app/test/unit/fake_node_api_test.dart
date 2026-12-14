@@ -18,6 +18,14 @@ void main() {
     await api.clearLogs();
   });
 
+  test('FakeNodeApi.groupCreateFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.groupCreateFailedNotice(error: 'db locked'),
+      'Could not create/join group: db locked',
+    );
+  });
+
   test('FakeNodeApi.groupJoinedNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(
