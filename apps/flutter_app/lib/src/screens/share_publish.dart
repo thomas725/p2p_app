@@ -76,6 +76,8 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   String _publishPeerRequiredNotice =
       'No connected peers. Publishing needs a peer.';
   String _staleManifestNotice = '';
+  String _manifestEmptyNotice =
+      'The manifest is empty; there is nothing to remove.';
 
   @override
   void initState() {
@@ -86,6 +88,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     _loadManifestRefreshRequiredNotice();
     _loadPublishPeerRequiredNotice();
     _loadStaleManifestNotice();
+    _loadManifestEmptyNotice();
   }
 
   Future<void> _loadInitialRevisionNotice() async {
@@ -125,6 +128,16 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       );
       if (!mounted) return;
       setState(() => _staleManifestNotice = message);
+    } catch (_) {
+      // Keep the local fallback.
+    }
+  }
+
+  Future<void> _loadManifestEmptyNotice() async {
+    try {
+      final message = await nodeApi.shareManifestEmptyNotice();
+      if (!mounted) return;
+      setState(() => _manifestEmptyNotice = message);
     } catch (_) {
       // Keep the local fallback.
     }
@@ -301,7 +314,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   List<Widget> _manifestBody(ShareManifest manifest, String? peerId) {
     return [
       if (manifest.entries.isEmpty)
-        const Text('The manifest is empty; there is nothing to remove.')
+        Text(_manifestEmptyNotice)
       else ...[
         const Text('Select files to remove from the owner\'s manifest:'),
         for (final entry in manifest.entries) _entryRow(entry),

@@ -233,4 +233,12 @@ void main() {
       );
     },
   );
+
+  test('FakeNodeApi.shareManifestEmptyNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareManifestEmptyNotice(),
+      'The manifest is empty; there is nothing to remove.',
+    );
+  });
 }

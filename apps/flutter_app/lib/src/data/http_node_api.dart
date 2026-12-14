@@ -1180,6 +1180,10 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> shareManifestEmptyNotice() async =>
+      await _call('shareManifestEmptyNotice') as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

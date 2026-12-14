@@ -594,6 +594,10 @@ Future<String> shareManifestStaleForPublishNotice({required String shareId}) =>
       shareId: shareId,
     );
 
+/// Canonical notice shown when a share manifest has no entries to remove.
+Future<String> shareManifestEmptyNotice() =>
+    RustLib.instance.api.crateApiShareManifestEmptyNotice();
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

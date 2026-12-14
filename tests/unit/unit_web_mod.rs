@@ -313,6 +313,12 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         })
     );
     let response =
+        frame(r#"{"id": 1165, "method": "shareManifestEmptyNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1165, "ok": crate::fmt::share_manifest_empty_notice()})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]
@@ -1427,6 +1433,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "shareInitialRevisionNoPreviousNotice",
         "shareManifestRefreshRequiredNotice",
         "sharePublishPeerRequiredNotice",
+        "shareManifestEmptyNotice",
         "listLocationRecipients",
         "editedMarker",
     ] {

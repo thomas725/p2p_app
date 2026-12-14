@@ -756,6 +756,12 @@ pub fn share_manifest_stale_for_publish_notice(share_id: &str) -> String {
     crate::fmt::share_manifest_stale_for_publish_notice(share_id)
 }
 
+/// Canonical notice shown when a share manifest has no entries to remove.
+#[must_use]
+pub fn share_manifest_empty_notice() -> String {
+    crate::fmt::share_manifest_empty_notice().to_owned()
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

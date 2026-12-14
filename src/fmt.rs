@@ -351,6 +351,12 @@ pub fn share_manifest_stale_for_publish_notice(share_id: &str) -> String {
     format!("Manifest is stale for {share_id}. Refresh before publishing.")
 }
 
+/// Notice shown when a share manifest has no entries to remove.
+#[must_use]
+pub const fn share_manifest_empty_notice() -> &'static str {
+    "The manifest is empty; there is nothing to remove."
+}
+
 /// Notice shown when revoking a share grant with no selection.
 #[must_use]
 pub const fn no_share_grant_selected_notice() -> &'static str {
@@ -614,6 +620,10 @@ mod tests {
         assert_eq!(
             share_manifest_stale_for_publish_notice("share-a"),
             "Manifest is stale for share-a. Refresh before publishing."
+        );
+        assert_eq!(
+            share_manifest_empty_notice(),
+            "The manifest is empty; there is nothing to remove."
         );
         assert_eq!(
             no_share_grant_selected_notice(),
