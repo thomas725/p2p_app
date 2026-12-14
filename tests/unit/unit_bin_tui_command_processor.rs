@@ -1406,6 +1406,38 @@ fn test_process_swarm_event_friend_request_incoming_dedupes_request_id() {
 }
 
 #[test]
+fn test_process_swarm_event_group_invite_surfaces_db_error() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    // Point DB at a directory so open fails deterministically.
+    p2p_app::db::set_db_url(_dir.path().to_str().unwrap());
+
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let state = Arc::new(Mutex::new(test_app_state()));
+        let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(8);
+
+        process_swarm_event(
+            SwarmEvent::GroupInvite {
+                group_id: "group-bad".to_string(),
+                inviter_peer: "peer-1".to_string(),
+            },
+            &state,
+            &swarm_cmd_tx,
+        )
+        .await;
+
+        let s = state.lock().await;
+        let popup = s.popup.as_deref().unwrap_or_default();
+        assert!(popup.contains("Failed to accept group invite"));
+        assert!(swarm_cmd_rx.try_recv().is_err(), "no subscribe on failure");
+    });
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_process_swarm_event_dm_adds_message() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
