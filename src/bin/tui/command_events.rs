@@ -46,7 +46,7 @@ pub(super) async fn process_swarm_event(
         }
         SwarmEvent::Reaction { msg_id } => handle_reaction_event(state, msg_id).await,
         SwarmEvent::PeerConnected(peer_id) => {
-            handle_peer_connected(state, swarm_cmd_tx, peer_id).await;
+            handle_peer_connected(state, peer_id).await;
         }
         SwarmEvent::PeerDisconnected { peer_id, at } => {
             handle_peer_disconnected(state, peer_id, at).await;
@@ -500,11 +500,7 @@ pub(super) async fn handle_receipt(state: &SharedState, peer_id: String, ack_for
 ///
 /// Confirmed `p2p_app` peers are saved/greeted by the swarm identify handler;
 /// raw `PeerConnected` also fires for random public-DHT nodes.
-async fn handle_peer_connected(
-    state: &SharedState,
-    _swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
-    peer_id: String,
-) {
+async fn handle_peer_connected(state: &SharedState, peer_id: String) {
     let count = {
         let mut s = state.lock().await;
         let count = apply_peer_connected_count(&mut s);
