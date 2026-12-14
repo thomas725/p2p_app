@@ -250,6 +250,12 @@ pub struct LanOnlyParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct DhtModeParams {
+    pub mode: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct PublicDhtEnabledParams {
     pub enabled: bool,
 }

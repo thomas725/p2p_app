@@ -99,10 +99,9 @@ own archive entries.
 
 - [ ] **Optional router port mapping** (UPnP IGD / NAT-PMP / PCP): request mappings for the actual ephemeral listen ports (TCP + QUIC) and refresh/clean up on change/shutdown. The codebase currently has no UPnP behaviour (`src/behavior.rs` only wires TCP/QUIC/DNS + relay/AutoNAT/DCUtR); AutoNAT only measures reachability and DCUtR only upgrades relayed connections, neither opens router ports. Keep opt-in and best-effort (many networks disable UPnP). Revisit alongside AutoNAT "public addr" reporting so a successful mapping is reflected in diagnostics.
 
-### DHT mode 3-state + hide dead announcement UI
+### DHT mode 3-state + hide dead announcement UI — **shipped**
 
-- [ ] **Extend DHT/discovery mode to `public` / `private` / `off`** (folding the current `public_dht` + `lan_only` split into one clear selection, or an equivalent model). `public` = join public IPFS DHT for peer routing (`get_closest_peers`); `private` = future/private DHT swarm where custom value records make sense; `off` = no DHT (LAN/direct only).
-- [ ] **Hide "DHT announcement" status/row unless mode is `private`**. The custom `/p2p-chat/peer/<peer_id>` `put_record` is rejected by the public IPFS/Amino DHT (only `/pk/` and `/ipns/` are accepted) and is not required for peer routing; `d1e79029` disabled the failing put and reports an explicit status, but the UI/surface is still confusing in public mode. When re-enabled for private mode, gate `maybe_announce()` on private mode and keep the record format documented.
+Record: [`archive/2026-12-14_dht_mode_ui_cleanup.md`](archive/2026-12-14_dht_mode_ui_cleanup.md).
 
 ### Dependency bumps — nothing urgent right now
 

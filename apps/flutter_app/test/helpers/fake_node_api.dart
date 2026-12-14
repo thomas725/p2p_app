@@ -837,6 +837,24 @@ class FakeNodeApi implements NodeApi {
   Future<void> setLanOnly({required bool enabled}) async {
     _record('setLanOnly', enabled);
     lanOnly = enabled;
+    dhtMode = enabled ? 'off' : 'public';
+  }
+
+  /// In-memory DHT mode (`off`, `public`, `private`).
+  String dhtMode = 'public';
+
+  @override
+  Future<String> getDhtMode() async {
+    _record('getDhtMode');
+    return dhtMode;
+  }
+
+  @override
+  Future<void> setDhtMode({required String mode}) async {
+    _record('setDhtMode', mode);
+    dhtMode = mode;
+    lanOnly = mode == 'off';
+    publicDhtChoice = mode == 'public' ? 'enabled' : 'disabled';
   }
 
   /// In-memory public-DHT state; setters update it so tests can toggle and read

@@ -128,6 +128,24 @@ pub fn set_lan_only(enabled: bool) -> Result<(), String> {
     crate::settings::set_lan_only(enabled)
 }
 
+/// DHT/discovery mode (`off`, `public`, or `private`).
+#[must_use]
+pub fn get_dht_mode() -> String {
+    crate::settings::dht_mode().as_str().to_string()
+}
+
+/// Persist the DHT/discovery mode (`off`, `public`, or `private`).
+///
+/// Applies on the **next node start**.
+///
+/// # Errors
+/// Returns an error if the mode is invalid or the database write fails.
+pub fn set_dht_mode(mode: String) -> Result<(), String> {
+    let mode = crate::settings::DhtMode::parse(&mode)
+        .ok_or_else(|| format!("invalid DHT mode: {mode}"))?;
+    crate::settings::set_dht_mode(mode)
+}
+
 /// Public-DHT discovery choice as a stable frontend label.
 ///
 /// Returns `"unset"`, `"enabled"`, or `"disabled"`; `unset` means the first-run

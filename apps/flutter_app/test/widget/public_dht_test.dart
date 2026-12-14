@@ -49,14 +49,12 @@ bool _switchValue(WidgetTester tester, Key key) {
 }
 
 void main() {
-  testWidgets('Settings toggles public discovery through NodeApi', (
-    tester,
-  ) async {
+  testWidgets('Settings changes DHT mode through NodeApi', (tester) async {
     _useTallSurface(tester);
     final previous = nodeApi;
     addTearDown(() => nodeApi = previous);
     final fake = FakeNodeApi()
-      ..publicDhtChoice = 'enabled'
+      ..dhtMode = 'public'
       ..networkSizeLabelOverride = (_) async => 'Small';
     nodeApi = fake;
 
@@ -64,18 +62,14 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(_switchValue(tester, const Key('public-dht-toggle')), isTrue);
-    await tester.tap(find.byKey(const Key('public-dht-toggle')));
+    expect(find.byKey(const Key('dht-mode-selector')), findsOneWidget);
+    await tester.tap(find.text('Off'));
     await tester.pump();
     await tester.pump();
 
-    expect(_switchValue(tester, const Key('public-dht-toggle')), isFalse);
-    expect(fake.publicDhtChoice, 'disabled');
+    expect(fake.dhtMode, 'off');
     expect(
-      fake.calls.any(
-        (call) =>
-            call.method == 'setPublicDhtEnabled' && call.argument == false,
-      ),
+      fake.calls.any((call) => call.method == 'setDhtMode' && call.argument == 'off'),
       isTrue,
     );
   });

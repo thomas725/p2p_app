@@ -18,7 +18,7 @@ use serde_json::Value;
 use super::params::{
     AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
     AddUploadedFileToShareParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
-    DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DialParams,
+    DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DhtModeParams, DialParams,
     EditMessageParams, EmojiParams, FilterContactsParams, FormatClipboardMessageParams,
     FormatLogsForCopyParams, FormatTimeParams, FriendRequestDecisionParams,
     GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
@@ -153,6 +153,7 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "addNetworkPeer"
         | "removeNetworkPeer"
         | "setLanOnly"
+        | "setDhtMode"
         | "setPublicDhtEnabled"
         | "setPublicDhtAddresses"
         | "setDbEncryptionMode") => network_config(m, params),
@@ -202,6 +203,7 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
 fn no_param_helpers(method: &str) -> Option<Result<Value, String>> {
     let result = match method {
         "getLanOnly" => ok(api::get_lan_only()),
+        "getDhtMode" => ok(api::get_dht_mode()),
         "getPublicDhtChoice" => ok(api::get_public_dht_choice()),
         "getPublicDhtAddresses" => json(Ok(api::get_public_dht_addresses())),
         "quickReactions" => ok(api::quick_reactions()),
@@ -286,6 +288,10 @@ fn network_config(method: &str, params: Value) -> Result<Value, String> {
         "setLanOnly" => {
             let p: LanOnlyParams = parse(params)?;
             json(api::set_lan_only(p.enabled))
+        }
+        "setDhtMode" => {
+            let p: DhtModeParams = parse(params)?;
+            json(api::set_dht_mode(p.mode))
         }
         "setPublicDhtEnabled" => {
             let p: PublicDhtEnabledParams = parse(params)?;

@@ -119,6 +119,18 @@ Future<bool> getLanOnly() => RustLib.instance.api.crateApiGetLanOnly();
 Future<void> setLanOnly({required bool enabled}) =>
     RustLib.instance.api.crateApiSetLanOnly(enabled: enabled);
 
+/// DHT/discovery mode (`off`, `public`, or `private`).
+Future<String> getDhtMode() => RustLib.instance.api.crateApiGetDhtMode();
+
+/// Persist the DHT/discovery mode (`off`, `public`, or `private`).
+///
+/// Applies on the **next node start**.
+///
+/// # Errors
+/// Returns an error if the mode is invalid or the database write fails.
+Future<void> setDhtMode({required String mode}) =>
+    RustLib.instance.api.crateApiSetDhtMode(mode: mode);
+
 /// Public-DHT discovery choice as a stable frontend label.
 ///
 /// Returns `"unset"`, `"enabled"`, or `"disabled"`; `unset` means the first-run

@@ -913,6 +913,14 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> getDhtMode() async => await _call('getDhtMode') as String;
+
+  @override
+  Future<void> setDhtMode({required String mode}) async {
+    await _call('setDhtMode', {'mode': mode});
+  }
+
+  @override
   Future<String> getPublicDhtChoice() async =>
       await _call('getPublicDhtChoice') as String;
 

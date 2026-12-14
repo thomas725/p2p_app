@@ -288,10 +288,12 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
     )));
 
     lines.push(SettingsLine::plain(format!("  DHT: {}", net.dht_status)));
-    lines.push(SettingsLine::plain(format!(
-        "  DHT announcement: {}",
-        net.dht_announcement_summary
-    )));
+    if crate::settings::dht_mode() == crate::settings::DhtMode::Private {
+        lines.push(SettingsLine::plain(format!(
+            "  DHT announcement: {}",
+            net.dht_announcement_summary
+        )));
+    }
 
     if !net.external_addrs.is_empty() {
         lines.push(SettingsLine::plain("  External addresses:"));
@@ -351,25 +353,22 @@ fn settings_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
         "Nickname: {}  (n to edit)",
         state.own_nickname
     )));
-    let lan_only = crate::settings::lan_only();
-    settings.push(SettingsLine::plain(format!(
-        "LAN only: {}  (l to toggle; next node start)",
-        if lan_only { "yes" } else { "no" }
-    )));
-    let public_dht = crate::settings::public_dht_choice();
+    let dht_mode = crate::settings::dht_mode();
     let published_ips = crate::settings::public_dht_addresses();
     settings.push(SettingsLine::plain(format!(
-        "Public DHT: {}  (p to toggle; next node start)",
-        public_dht.as_str()
+        "DHT mode: {}  (m to cycle off/public/private; next node start)",
+        dht_mode.as_str()
     )));
-    settings.push(SettingsLine::plain(format!(
-        "Published IPs: {}  (a any, e edit; next node start)",
-        if published_ips.is_empty() {
-            "any available".to_owned()
-        } else {
-            published_ips.join(", ")
-        }
-    )));
+    if dht_mode == crate::settings::DhtMode::Public {
+        settings.push(SettingsLine::plain(format!(
+            "Published IPs: {}  (a any, e edit; next node start)",
+            if published_ips.is_empty() {
+                "any available".to_owned()
+            } else {
+                published_ips.join(", ")
+            }
+        )));
+    }
     settings.push(SettingsLine::plain(format!(
         "Theme: {} / {}  (t dark/light, c accent)",
         if state.palette.dark { "dark" } else { "light" },

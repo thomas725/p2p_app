@@ -15,8 +15,7 @@ use p2p_app::p2plog_debug;
 pub(super) fn handle_settings_shortcut(c: char, s: &mut super::state::AppState) {
     match c {
         'n' => handle_nickname_key(s, &p2p_app::tui_tabs::TabContent::Settings),
-        'l' => toggle_lan_only(s),
-        'p' => toggle_public_dht(s),
+        'm' | 'l' | 'p' => cycle_dht_mode(s),
         'a' => use_any_public_dht_addresses(s),
         'e' => s.begin_editing_public_dht_addresses(),
         't' => toggle_theme_dark(s),
@@ -80,23 +79,16 @@ pub(super) fn handle_add_network_peer_submission(s: &mut super::state::AppState)
     }
 }
 
-/// Toggle LAN-only mode (Settings `l`), persisting via the canonical settings
-/// accessor. Applies on next node start; the current run keeps its wiring.
-fn toggle_lan_only(s: &mut super::state::AppState) {
-    let next = !p2p_app::settings::lan_only();
-    match p2p_app::settings::set_lan_only(next) {
-        Ok(()) => p2plog_debug(format!("LAN-only mode set to {next}")),
-        Err(error) => s.popup = Some(format!("LAN-only setting not saved: {error}")),
-    }
-}
-
-/// Toggle public-DHT participation (Settings `p`) through the canonical
-/// setting. Unset counts as disabled so the first use is an explicit opt-in.
-fn toggle_public_dht(s: &mut super::state::AppState) {
-    let next = !p2p_app::settings::public_dht_enabled();
-    match p2p_app::settings::set_public_dht_enabled(next) {
-        Ok(()) => p2plog_debug(format!("Public DHT set to {next}")),
-        Err(error) => s.popup = Some(format!("Public DHT setting not saved: {error}")),
+/// Cycle DHT/discovery mode (`off` -> `public` -> `private`) for next start.
+fn cycle_dht_mode(s: &mut super::state::AppState) {
+    let next = match p2p_app::settings::dht_mode() {
+        p2p_app::settings::DhtMode::Off => p2p_app::settings::DhtMode::Public,
+        p2p_app::settings::DhtMode::Public => p2p_app::settings::DhtMode::Private,
+        p2p_app::settings::DhtMode::Private => p2p_app::settings::DhtMode::Off,
+    };
+    match p2p_app::settings::set_dht_mode(next) {
+        Ok(()) => p2plog_debug(format!("DHT mode set to {}", next.as_str())),
+        Err(error) => s.popup = Some(format!("DHT mode not saved: {error}")),
     }
 }
 

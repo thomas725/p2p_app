@@ -172,8 +172,7 @@ class _SettingsState extends State<Settings> {
   NetworkDetails? _network;
   List<NetworkPeer>? _networkPeers;
   String? _networkPeersError;
-  bool _lanOnly = false;
-  String _publicDhtChoice = 'unset';
+  String _dhtMode = 'public';
   bool _publicDhtAnyAddress = true;
   List<String> _publicDhtAddresses = const [];
   String _encryptionMode = 'identityDerived';
@@ -242,27 +241,27 @@ class _SettingsState extends State<Settings> {
     }
   }
 
-  /// Load the persisted LAN-only toggle. Best-effort: a transport error leaves
-  /// the default (off) in place.
+  /// Load the persisted DHT/discovery mode. Best-effort.
   Future<void> _refreshLanOnly() async {
     try {
-      final enabled = await nodeApi.getLanOnly();
-      if (mounted) setState(() => _lanOnly = enabled);
+      final mode = await nodeApi.getDhtMode();
+      if (mounted) setState(() => _dhtMode = mode);
     } catch (e) {
-      debugPrint('Failed to load LAN-only setting: $e');
+      debugPrint('Failed to load DHT mode: $e');
     }
   }
 
-  /// Persist the LAN-only toggle. It applies on the next node start.
-  Future<void> _setLanOnly(bool enabled) async {
-    setState(() => _lanOnly = enabled);
+  /// Persist the DHT/discovery mode. Applies on the next node start.
+  Future<void> _setDhtMode(String mode) async {
+    final previous = _dhtMode;
+    setState(() => _dhtMode = mode);
     try {
-      await nodeApi.setLanOnly(enabled: enabled);
+      await nodeApi.setDhtMode(mode: mode);
     } catch (e) {
       if (mounted) {
-        setState(() => _lanOnly = !enabled);
+        setState(() => _dhtMode = previous);
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('LAN-only setting not saved: $e')),
+          SnackBar(content: Text('DHT mode not saved: $e')),
         );
       }
     }
@@ -308,35 +307,19 @@ class _SettingsState extends State<Settings> {
 
   Future<void> _refreshPublicDht() async {
     try {
-      final choice = await nodeApi.getPublicDhtChoice();
+      final mode = await nodeApi.getDhtMode();
       final addresses = await nodeApi.getPublicDhtAddresses();
       if (!mounted) {
         return;
       }
       setState(() {
-        _publicDhtChoice = choice;
+        _dhtMode = mode;
         _publicDhtAddresses = List<String>.unmodifiable(addresses);
         _publicDhtAnyAddress = addresses.isEmpty;
         _publicDhtAddressController.text = addresses.join(', ');
       });
     } catch (e) {
       debugPrint('Failed to load public-DHT settings: $e');
-    }
-  }
-
-  /// Persist the participation toggle. It applies on the next node start.
-  Future<void> _setPublicDht(bool enabled) async {
-    final previous = _publicDhtChoice;
-    setState(() => _publicDhtChoice = enabled ? 'enabled' : 'disabled');
-    try {
-      await nodeApi.setPublicDhtEnabled(enabled: enabled);
-    } catch (e) {
-      if (mounted) {
-        setState(() => _publicDhtChoice = previous);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Public discovery setting not saved: $e')),
-        );
-      }
     }
   }
 
@@ -840,45 +823,41 @@ class _SettingsState extends State<Settings> {
   List<Widget> _discoverySection(BuildContext context) {
     return [
       const SizedBox(height: 8),
-      // LAN-only mode (US-051): toggles DHT/relay/internet bootstrap.
-      Card(
-        child: SwitchListTile(
-          key: const Key('lan-only-toggle'),
-          title: const Text('LAN only'),
-          subtitle: const Text(
-            'Disable DHT, relays and internet bootstrap. mDNS and direct '
-            'dials still work. Applies on the next node start.',
-          ),
-          value: _lanOnly,
-          onChanged: _setLanOnly,
-        ),
-      ),
-      const SizedBox(height: 8),
       Card(
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SwitchListTile(
-                key: const Key('public-dht-toggle'),
-                title: const Text('Public peer discovery'),
-                subtitle: Text(_publicDhtSubtitle()),
-                value: _publicDhtChoice == 'enabled',
-                onChanged: _setPublicDht,
+              Text('DHT / discovery mode', style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: 8),
+              SegmentedButton<String>(
+                key: const Key('dht-mode-selector'),
+                segments: const [
+                  ButtonSegment(value: 'off', label: Text('Off')),
+                  ButtonSegment(value: 'public', label: Text('Public')),
+                  ButtonSegment(value: 'private', label: Text('Private')),
+                ],
+                selected: {_dhtMode},
+                onSelectionChanged: (selection) => _setDhtMode(selection.first),
               ),
-              SwitchListTile(
-                key: const Key('public-dht-any-address-toggle'),
-                title: const Text('Publish any available address'),
-                subtitle: const Text(
-                  'Let Rust choose from live listen/external addresses. '
-                  'Turn off to publish only the IPs listed below.',
+              const SizedBox(height: 8),
+              Text(_dhtModeSubtitle(), style: Theme.of(context).textTheme.bodySmall),
+              if (_dhtMode == 'public') ...[
+                const SizedBox(height: 8),
+                SwitchListTile(
+                  key: const Key('public-dht-any-address-toggle'),
+                  title: const Text('Publish any available address'),
+                  subtitle: const Text(
+                    'Let Rust choose from live listen/external addresses. '
+                    'Turn off to publish only the IPs listed below.',
+                  ),
+                  value: _publicDhtAnyAddress,
+                  onChanged: (value) =>
+                      _savePublicDhtAddresses(anyAvailable: value),
                 ),
-                value: _publicDhtAnyAddress,
-                onChanged: (value) =>
-                    _savePublicDhtAddresses(anyAvailable: value),
-              ),
-              if (!_publicDhtAnyAddress) ..._publicDhtAddressFields(),
+                if (!_publicDhtAnyAddress) ..._publicDhtAddressFields(),
+              ],
             ],
           ),
         ),
@@ -886,14 +865,16 @@ class _SettingsState extends State<Settings> {
     ];
   }
 
-  String _publicDhtSubtitle() {
-    if (_publicDhtChoice == 'unset') {
-      return 'Not answered yet. Joining the public IPFS DHT '
-          'connects to third-party bootstrap nodes and '
-          'shares your reachable addresses.';
+  String _dhtModeSubtitle() {
+    switch (_dhtMode) {
+      case 'off':
+        return 'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies on next node start.';
+      case 'private':
+        return 'Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies on next node start.';
+      case 'public':
+      default:
+        return 'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies on next node start.';
     }
-    return 'Join the public IPFS DHT so friends can find this '
-        'peer by ID. Applies on the next node start.';
   }
 
   List<Widget> _publicDhtAddressFields() {
@@ -1390,12 +1371,13 @@ class _SettingsState extends State<Settings> {
               net.dhtStatus,
               key: const Key('network-dht'),
             ),
-            _statusRow(
-              Icons.campaign,
-              'DHT announcement',
-              net.dhtAnnouncementSummary,
-              key: const Key('network-dht-announcement'),
-            ),
+            if (_dhtMode == 'private')
+              _statusRow(
+                Icons.campaign,
+                'DHT announcement',
+                net.dhtAnnouncementSummary,
+                key: const Key('network-dht-announcement'),
+              ),
             if (net.externalAddrs.isNotEmpty) ...[
               ..._labeledAddresses('External addresses', net.externalAddrs),
               const SizedBox(height: 8),

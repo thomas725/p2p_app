@@ -20,6 +20,8 @@ use serde::{Deserialize, Serialize};
 const KEY_LAN_ONLY: &str = "lan_only";
 /// `app_settings.key` for public-DHT discovery opt-in.
 const KEY_PUBLIC_DHT: &str = "public_dht";
+/// `app_settings.key` for the DHT/discovery mode (`off`/`public`/`private`).
+const KEY_DHT_MODE: &str = "dht_mode";
 /// `app_settings.key` for the explicit IP list published to the public DHT.
 const KEY_PUBLIC_DHT_ADDRESSES: &str = "public_dht_addresses";
 /// `app_settings.key` for the dark/light theme (US-025).
@@ -115,6 +117,40 @@ impl PublicDhtChoice {
     }
 }
 
+/// DHT/discovery mode. `Public` uses the public IPFS DHT for peer routing;
+/// `Private` is reserved for a private DHT swarm; `Off` disables DHT/relays
+/// and internet bootstrap (LAN/direct only).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DhtMode {
+    Off,
+    Public,
+    Private,
+}
+
+impl DhtMode {
+    /// Stable wire/frontend label.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Off => "off",
+            Self::Public => "public",
+            Self::Private => "private",
+        }
+    }
+
+    /// Parse a stored/frontend label.
+    #[must_use]
+    pub fn parse(value: &str) -> Option<Self> {
+        match value.trim().to_ascii_lowercase().as_str() {
+            "off" => Some(Self::Off),
+            "public" => Some(Self::Public),
+            "private" => Some(Self::Private),
+            _ => None,
+        }
+    }
+}
+
 /// Read the persisted public-DHT choice.
 ///
 /// This is a next-start setting: the swarm is built once, so changing it only
@@ -133,6 +169,33 @@ pub fn public_dht_choice() -> PublicDhtChoice {
 #[must_use]
 pub fn public_dht_enabled() -> bool {
     public_dht_choice().is_enabled()
+}
+
+/// Current DHT/discovery mode, with legacy-key migration.
+#[must_use]
+pub fn dht_mode() -> DhtMode {
+    if let Some(value) = get(KEY_DHT_MODE) {
+        if let Some(mode) = DhtMode::parse(&value) {
+            return mode;
+        }
+    }
+    if lan_only() {
+        return DhtMode::Off;
+    }
+    match public_dht_choice() {
+        PublicDhtChoice::Enabled | PublicDhtChoice::Unset => DhtMode::Public,
+        PublicDhtChoice::Disabled => DhtMode::Off,
+    }
+}
+
+/// Set the DHT/discovery mode (next-start). Keeps legacy keys in sync.
+///
+/// # Errors
+/// Returns a human-readable error if the database write fails.
+pub fn set_dht_mode(mode: DhtMode) -> Result<(), String> {
+    set(KEY_DHT_MODE, mode.as_str())?;
+    set_lan_only(matches!(mode, DhtMode::Off))?;
+    set_public_dht_enabled(matches!(mode, DhtMode::Public))
 }
 
 /// Explicit `P2P_PUBLIC_DHT` override, including the opt-out values.
