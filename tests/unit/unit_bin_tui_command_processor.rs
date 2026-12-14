@@ -2828,3 +2828,23 @@ async fn test_handle_peer_lookup_result_failure_reopens_prompt() {
             .contains("Peer lookup failed for 12D3KooWpeer: timed out")
     );
 }
+
+#[tokio::test]
+async fn test_handle_peer_lookup_result_ignores_stale_query() {
+    let mut state = test_app_state();
+    state.arm_peer_lookup("12D3KooWexpected".to_string());
+    let state = Arc::new(Mutex::new(state));
+
+    handle_peer_lookup_result(
+        &state,
+        "12D3KooWother",
+        &["/ip4/1.2.3.4/tcp/4001/p2p/12D3KooWother".to_string()],
+        None,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert_eq!(s.pending_peer_lookup.as_deref(), Some("12D3KooWexpected"));
+    assert!(s.last_peer_lookup.is_none());
+    assert!(s.popup.is_none());
+}
