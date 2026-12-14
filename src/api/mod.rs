@@ -678,10 +678,16 @@ pub fn share_created_notice(name: &str) -> String {
     crate::fmt::share_created_notice(name)
 }
 
-/// Canonical error text shown when binding or clearing a share folder fails.
+/// Canonical error text shown when binding a share folder fails.
 #[must_use]
 pub fn share_bind_folder_failed_notice(err: &str) -> String {
     crate::fmt::share_bind_folder_failed_notice(err)
+}
+
+/// Canonical error text shown when clearing a share folder binding fails.
+#[must_use]
+pub fn share_clear_folder_failed_notice(err: &str) -> String {
+    crate::fmt::share_clear_folder_failed_notice(err)
 }
 
 /// Canonical error text shown when snapshotting a share folder fails.

@@ -470,6 +470,10 @@ class FrbNodeApi implements NodeApi {
       bridge.shareBindFolderFailedNotice(err: error);
 
   @override
+  Future<String> shareClearFolderFailedNotice({required String error}) =>
+      bridge.shareClearFolderFailedNotice(err: error);
+
+  @override
   Future<String> shareSnapshotFailedNotice({required String error}) =>
       bridge.shareSnapshotFailedNotice(err: error);
 

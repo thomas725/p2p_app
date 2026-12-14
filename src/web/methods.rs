@@ -125,6 +125,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "shareCreateFailedNotice"
         | "shareCreatedNotice"
         | "shareBindFolderFailedNotice"
+        | "shareClearFolderFailedNotice"
         | "shareSnapshotFailedNotice"
         | "shareAddFilesFailedNotice"
         | "shareBindFolderRequiredNotice"
@@ -689,6 +690,9 @@ fn share_notices(method: &str, params: Value) -> Result<Value, String> {
         "shareCreateFailedNotice" => error_notice(params, api::share_create_failed_notice),
         "shareCreatedNotice" => name_notice(params, api::share_created_notice),
         "shareBindFolderFailedNotice" => error_notice(params, api::share_bind_folder_failed_notice),
+        "shareClearFolderFailedNotice" => {
+            error_notice(params, api::share_clear_folder_failed_notice)
+        }
         "shareSnapshotFailedNotice" => error_notice(params, api::share_snapshot_failed_notice),
         "shareAddFilesFailedNotice" => error_notice(params, api::share_add_files_failed_notice),
         "shareBindFolderRequiredNotice" => ok(api::share_bind_folder_required_notice()),

@@ -388,8 +388,11 @@ abstract class NodeApi {
   /// Canonical notice shown after a local share was created.
   Future<String> shareCreatedNotice({required String name});
 
-  /// Canonical error text shown when binding or clearing a share folder fails.
+  /// Canonical error text shown when binding a share folder fails.
   Future<String> shareBindFolderFailedNotice({required String error});
+
+  /// Canonical error text shown when clearing a share folder binding fails.
+  Future<String> shareClearFolderFailedNotice({required String error});
 
   /// Canonical error text shown when snapshotting a share folder fails.
   Future<String> shareSnapshotFailedNotice({required String error});

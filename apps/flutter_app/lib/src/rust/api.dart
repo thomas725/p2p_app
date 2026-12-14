@@ -540,9 +540,13 @@ Future<String> shareCreateFailedNotice({required String err}) =>
 Future<String> shareCreatedNotice({required String name}) =>
     RustLib.instance.api.crateApiShareCreatedNotice(name: name);
 
-/// Canonical error text shown when binding or clearing a share folder fails.
+/// Canonical error text shown when binding a share folder fails.
 Future<String> shareBindFolderFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiShareBindFolderFailedNotice(err: err);
+
+/// Canonical error text shown when clearing a share folder binding fails.
+Future<String> shareClearFolderFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiShareClearFolderFailedNotice(err: err);
 
 /// Canonical error text shown when snapshotting a share folder fails.
 Future<String> shareSnapshotFailedNotice({required String err}) =>

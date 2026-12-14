@@ -237,10 +237,16 @@ pub fn share_created_notice(name: &str) -> String {
     format!("Share created: {name}")
 }
 
-/// Error shown when binding or clearing a share folder fails.
+/// Error shown when binding a share folder fails.
 #[must_use]
 pub fn share_bind_folder_failed_notice(err: &str) -> String {
     format!("Could not bind share folder: {err}")
+}
+
+/// Error shown when clearing a share folder binding fails.
+#[must_use]
+pub fn share_clear_folder_failed_notice(err: &str) -> String {
+    format!("Could not clear share folder: {err}")
 }
 
 /// Notice shown after a share folder was bound.
@@ -581,6 +587,10 @@ mod tests {
         assert_eq!(
             share_bind_folder_failed_notice("bad path"),
             "Could not bind share folder: bad path"
+        );
+        assert_eq!(
+            share_clear_folder_failed_notice("db"),
+            "Could not clear share folder: db"
         );
         assert_eq!(
             share_folder_bound_notice("share-1"),

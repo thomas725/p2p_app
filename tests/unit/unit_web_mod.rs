@@ -514,6 +514,22 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 132, "ok": "Could not bind share folder: bad path"})
     );
     let response =
+        frame(r#"{"id": 1321, "method": "shareClearFolderFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1322, "method": "shareClearFolderFailedNotice", "params": {"error": "db"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1322, "ok": "Could not clear share folder: db"})
+    );
+    let response =
         frame(r#"{"id": 133, "method": "shareSnapshotFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

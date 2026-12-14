@@ -260,7 +260,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   Future<void> _runFolderAction(
     Future<void> Function() action, {
     required String failureLabel,
-    Future<String> Function(String error)? failureNotice,
+    required Future<String> Function(String error) failureNotice,
   }) async {
     try {
       await action();
@@ -268,13 +268,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       await _reload();
     } catch (e) {
       String message;
-      if (failureNotice != null) {
-        try {
-          message = await failureNotice(e.toString());
-        } catch (_) {
-          message = 'Failed to $failureLabel: $e';
-        }
-      } else {
+      try {
+        message = await failureNotice(e.toString());
+      } catch (_) {
         message = 'Failed to $failureLabel: $e';
       }
       if (!mounted) return;
@@ -342,7 +338,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       },
       failureLabel: 'clear folder binding',
       failureNotice: (error) =>
-          nodeApi.shareBindFolderFailedNotice(error: error),
+          nodeApi.shareClearFolderFailedNotice(error: error),
     );
   }
 

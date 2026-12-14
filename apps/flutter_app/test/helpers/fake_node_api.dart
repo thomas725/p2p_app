@@ -1270,6 +1270,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Could not bind share folder: $error');
   }
 
+  Future<String> Function(String error)? shareClearFolderFailedNoticeOverride;
+
+  @override
+  Future<String> shareClearFolderFailedNotice({required String error}) {
+    _record('shareClearFolderFailedNotice', error);
+    final override = shareClearFolderFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not clear share folder: $error');
+  }
+
   Future<String> Function(String error)? shareSnapshotFailedNoticeOverride;
 
   @override

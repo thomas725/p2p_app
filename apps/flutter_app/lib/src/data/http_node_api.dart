@@ -1129,6 +1129,10 @@ class HttpNodeApi implements NodeApi {
       await _call('shareBindFolderFailedNotice', {'error': error}) as String;
 
   @override
+  Future<String> shareClearFolderFailedNotice({required String error}) async =>
+      await _call('shareClearFolderFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> shareSnapshotFailedNotice({required String error}) async =>
       await _call('shareSnapshotFailedNotice', {'error': error}) as String;
 

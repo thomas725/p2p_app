@@ -120,6 +120,17 @@ void main() {
     },
   );
 
+  test(
+    'FakeNodeApi.shareClearFolderFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareClearFolderFailedNotice(error: 'db'),
+        'Could not clear share folder: db',
+      );
+    },
+  );
+
   test('FakeNodeApi.shareSnapshotFailedNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(
