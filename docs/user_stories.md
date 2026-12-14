@@ -25,9 +25,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   draft is kept so I can retry. (Flutter DM/group/broadcast text+attachment
   send-failure and reply-draft-preserved tests; TUI queue/save failure tests)
 - **Group chat:** As a user, I can create/join/leave a group, receive invites,
-  send and receive group messages, keep group history in sync, and copy/delete
-  my own local copies. (`group_chat_session_test.dart` incl. select-copy/delete
-  simulations, TUI group + delete-flow usage-simulation tests)
+  send and receive group messages, keep group history in sync, reply/react,
+  edit/delete my own local copies, and see unread state. (`group_chat_session_test.dart`
+  incl. select-copy/delete simulations, TUI group + delete-flow usage-simulation tests)
 
 ## Identity, contacts & safety
 - **Identity/account:** As a user, my install has a local identity and can be
