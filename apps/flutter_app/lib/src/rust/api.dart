@@ -520,6 +520,14 @@ Future<String> shareDeleteFailedNotice({required String err}) =>
 Future<String> shareDeletedNotice({required String name}) =>
     RustLib.instance.api.crateApiShareDeletedNotice(name: name);
 
+/// Canonical error text shown when creating a local share fails.
+Future<String> shareCreateFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiShareCreateFailedNotice(err: err);
+
+/// Canonical notice shown after a local share was created.
+Future<String> shareCreatedNotice({required String name}) =>
+    RustLib.instance.api.crateApiShareCreatedNotice(name: name);
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

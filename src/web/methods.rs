@@ -121,7 +121,9 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "messageDeleteFailedNotice"
         | "messageDeleteSummaryNotice"
         | "shareDeleteFailedNotice"
-        | "shareDeletedNotice") => notices(m, params),
+        | "shareDeletedNotice"
+        | "shareCreateFailedNotice"
+        | "shareCreatedNotice") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -637,6 +639,19 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
             }
             let p: P = parse(params)?;
             ok(api::share_deleted_notice(&p.name))
+        }
+        "shareCreateFailedNotice" => {
+            let p: ErrorParam = parse(params)?;
+            ok(api::share_create_failed_notice(&p.error))
+        }
+        "shareCreatedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                name: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_created_notice(&p.name))
         }
         "groupJoinedNotice" => {
             let p: DisplayNameParam = parse(params)?;

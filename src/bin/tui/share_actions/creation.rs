@@ -30,11 +30,11 @@ pub fn confirm_create_share(s: &mut super::super::state::AppState) {
                 .position(|row| row.share_id == share.share_id)
                 .unwrap_or(fallback);
             s.select_share(position);
-            s.share_event_notice = Some(format!("Share created: {}", share.name));
+            s.share_event_notice = Some(p2p_app::fmt::share_created_notice(&share.name));
             p2plog_debug(format!("Created share: {}", share.share_id));
         }
         Err(error) => {
-            s.popup = Some(format!("Share not created: {error}"));
+            s.popup = Some(p2p_app::fmt::share_create_failed_notice(&error.to_string()));
         }
     }
 }

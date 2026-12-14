@@ -1222,6 +1222,26 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Share deleted: $name');
   }
 
+  Future<String> Function(String error)? shareCreateFailedNoticeOverride;
+
+  @override
+  Future<String> shareCreateFailedNotice({required String error}) {
+    _record('shareCreateFailedNotice', error);
+    final override = shareCreateFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not create share: $error');
+  }
+
+  Future<String> Function(String name)? shareCreatedNoticeOverride;
+
+  @override
+  Future<String> shareCreatedNotice({required String name}) {
+    _record('shareCreatedNotice', name);
+    final override = shareCreatedNoticeOverride;
+    if (override != null) return override(name);
+    return Future.value('Share created: $name');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

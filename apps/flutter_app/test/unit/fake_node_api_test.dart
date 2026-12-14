@@ -95,4 +95,17 @@ void main() {
     final api = FakeNodeApi();
     expect(await api.shareDeletedNotice(name: 'Docs'), 'Share deleted: Docs');
   });
+
+  test('FakeNodeApi.shareCreateFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareCreateFailedNotice(error: 'db locked'),
+      'Could not create share: db locked',
+    );
+  });
+
+  test('FakeNodeApi.shareCreatedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(await api.shareCreatedNotice(name: 'Docs'), 'Share created: Docs');
+  });
 }

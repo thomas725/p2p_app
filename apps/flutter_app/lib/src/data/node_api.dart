@@ -376,6 +376,12 @@ abstract class NodeApi {
   /// Canonical notice shown after a local share was deleted.
   Future<String> shareDeletedNotice({required String name});
 
+  /// Canonical error text shown when creating a local share fails.
+  Future<String> shareCreateFailedNotice({required String error});
+
+  /// Canonical notice shown after a local share was created.
+  Future<String> shareCreatedNotice({required String name});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

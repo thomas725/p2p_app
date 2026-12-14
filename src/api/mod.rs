@@ -648,6 +648,18 @@ pub fn share_deleted_notice(name: &str) -> String {
     crate::fmt::share_deleted_notice(name)
 }
 
+/// Canonical error text shown when creating a local share fails.
+#[must_use]
+pub fn share_create_failed_notice(err: &str) -> String {
+    crate::fmt::share_create_failed_notice(err)
+}
+
+/// Canonical notice shown after a local share was created.
+#[must_use]
+pub fn share_created_notice(name: &str) -> String {
+    crate::fmt::share_created_notice(name)
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

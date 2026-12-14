@@ -440,7 +440,10 @@ void main() {
 
     expect(find.text('Create private share'), findsOneWidget);
     expect(find.byKey(const Key('share-create-dialog-error')), findsOneWidget);
-    expect(find.textContaining('Failed to create share'), findsOneWidget);
+    expect(
+      find.text('Could not create share: Exception: invalid name'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('detail shows overview, grants and manifest files', (
