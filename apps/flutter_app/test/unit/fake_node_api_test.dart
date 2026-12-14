@@ -17,4 +17,12 @@ void main() {
     final api = FakeNodeApi();
     await api.clearLogs();
   });
+
+  test('FakeNodeApi.groupJoinedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.groupJoinedNotice(displayName: 'Team Rocket'),
+      'Joined group: Team Rocket',
+    );
+  });
 }
