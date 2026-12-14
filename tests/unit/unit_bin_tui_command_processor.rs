@@ -12,7 +12,8 @@
 
 use super::*;
 use crate::tui::command_events::{
-    handle_group_invite, handle_group_message, handle_receipt, process_swarm_event,
+    handle_group_invite, handle_group_message, handle_peer_lookup_result, handle_receipt,
+    process_swarm_event,
 };
 #[cfg(feature = "mdns")]
 use crate::tui::event_appliers::apply_peer_discovered_state;
@@ -2781,4 +2782,49 @@ fn test_share_offered_event_records_discovery_without_persisting() {
 
     p2p_app::db::release_db_lock();
     p2p_app::db::reset_db_url();
+}
+
+#[tokio::test]
+async fn test_handle_peer_lookup_result_success_stores_target_and_popup() {
+    let mut state = test_app_state();
+    state.arm_peer_lookup("12D3KooWpeer".to_string());
+    let state = Arc::new(Mutex::new(state));
+
+    handle_peer_lookup_result(
+        &state,
+        "12D3KooWpeer",
+        &["/ip4/1.2.3.4/tcp/4001/p2p/12D3KooWpeer".to_string()],
+        None,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert_eq!(s.last_peer_lookup.as_deref(), Some("12D3KooWpeer"));
+    assert!(s.pending_peer_lookup.is_none());
+    assert!(
+        s.popup
+            .as_deref()
+            .unwrap_or_default()
+            .contains("Found 12D3KooWpeer")
+    );
+}
+
+#[tokio::test]
+async fn test_handle_peer_lookup_result_failure_reopens_prompt() {
+    let mut state = test_app_state();
+    state.arm_peer_lookup("12D3KooWpeer".to_string());
+    let state = Arc::new(Mutex::new(state));
+
+    handle_peer_lookup_result(&state, "12D3KooWpeer", &[], Some("timed out")).await;
+
+    let s = state.lock().await;
+    assert!(s.last_peer_lookup.is_none());
+    assert!(s.pending_peer_lookup.is_none());
+    assert!(s.is_looking_up_peer());
+    assert!(
+        s.popup
+            .as_deref()
+            .unwrap_or_default()
+            .contains("Peer lookup failed for 12D3KooWpeer: timed out")
+    );
 }

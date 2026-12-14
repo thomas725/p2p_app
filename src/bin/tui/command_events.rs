@@ -176,7 +176,7 @@ fn handle_log_only_event(ev: SwarmEvent) {
 /// Close a completed lookup. A failed query reopens the prompt with the exact
 /// submitted ID so the user can correct it; the popup carries Rust's canonical
 /// result line in both cases.
-async fn handle_peer_lookup_result(
+pub(super) async fn handle_peer_lookup_result(
     state: &SharedState,
     peer_id: &str,
     addresses: &[String],
