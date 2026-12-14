@@ -134,7 +134,7 @@ pub fn apply_share_visibility(
         Err(error) => {
             s.popup = Some(p2p_app::fmt::share_visibility_change_failed_notice(
                 &error.to_string(),
-            ))
+            ));
         }
     }
 }

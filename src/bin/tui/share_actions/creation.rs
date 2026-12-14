@@ -201,9 +201,13 @@ pub fn confirm_share_binding(s: &mut super::super::state::AppState) {
             p2plog_debug(format!("Share binding: {notice}"));
         }
         Err(error) => {
-            s.popup = Some(p2p_app::fmt::share_bind_folder_failed_notice(
-                &error.to_string(),
-            ));
+            let err = error.to_string();
+            let popup = if binding.is_some() {
+                p2p_app::fmt::share_bind_folder_failed_notice(&err)
+            } else {
+                p2p_app::fmt::share_clear_folder_failed_notice(&err)
+            };
+            s.popup = Some(popup);
         }
     }
 }
