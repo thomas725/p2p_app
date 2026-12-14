@@ -85,6 +85,8 @@ the smallest footprint (reads stdin, prints to stderr).
   status so I can tell whether discovery is working.
 * As a user I want unknown peers to be shown by a stable short identifier so
   they remain recognizable before a nickname is known.
+* As a user I want to mute/block a peer so I stop receiving their traffic without
+  removing them from my contact list.
 * As a user I want DMs and call prompts to show the peer's resolved display
   name (nickname/petname or short identifier) instead of a raw peer ID.
 * As a user I want device-binding requests to show the requesting device's
