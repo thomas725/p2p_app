@@ -1,5 +1,5 @@
 use p2p_app::fmt::{
-    device_binding_received_notice, share_bind_folder_failed_notice,
+    device_binding_received_notice, group_create_failed_notice, share_bind_folder_failed_notice,
     share_clear_folder_failed_notice, share_grant_revoke_failed_notice,
     share_grant_set_failed_notice, share_visibility_change_failed_notice,
 };
@@ -13,6 +13,14 @@ fn share_folder_failure_notices_distinguish_bind_and_clear() {
     assert_eq!(
         share_clear_folder_failed_notice("db locked"),
         "Could not clear share folder: db locked"
+    );
+}
+
+#[test]
+fn group_create_failed_notice_is_canonical() {
+    assert_eq!(
+        group_create_failed_notice("db locked"),
+        "Could not create/join group: db locked"
     );
 }
 
