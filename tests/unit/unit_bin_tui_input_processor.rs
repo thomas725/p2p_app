@@ -10574,6 +10574,29 @@ fn test_share_binding_keeps_captured_target_after_reload_and_rejects_bad_root() 
 
 #[test]
 #[serial]
+fn test_share_add_files_without_selected_share_shows_notice() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_db_dir, state) = empty_share_db_state();
+        let mut session = KeySession::new(state);
+
+        assert!(!session.press_char('A').await);
+
+        let s = session.state.lock().await;
+        assert_eq!(
+            s.popup.as_deref(),
+            Some(p2p_app::fmt::no_share_selected_notice())
+        );
+        assert!(!s.is_adding_share_files());
+    });
+    close_share_grant_db();
+}
+
+#[test]
+#[serial]
 fn test_share_add_files_empty_path_shows_notice() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
