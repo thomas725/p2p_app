@@ -82,4 +82,17 @@ void main() {
       'Deleted 2 sent messages on this device; 1 failed',
     );
   });
+
+  test('FakeNodeApi.shareDeleteFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareDeleteFailedNotice(error: 'db locked'),
+      'Could not delete share: db locked',
+    );
+  });
+
+  test('FakeNodeApi.shareDeletedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(await api.shareDeletedNotice(name: 'Docs'), 'Share deleted: Docs');
+  });
 }

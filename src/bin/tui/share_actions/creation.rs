@@ -74,7 +74,7 @@ pub async fn confirm_share_delete(state: &SharedState) {
                 s.share_delete_prompt = None;
             }
             s.reload_shares();
-            s.share_event_notice = Some(format!("Share deleted: {}", prompt.name));
+            s.share_event_notice = Some(p2p_app::fmt::share_deleted_notice(&prompt.name));
             drop(s);
             p2plog_debug(format!(
                 "Deleted share locally: {} ({})",
@@ -83,7 +83,7 @@ pub async fn confirm_share_delete(state: &SharedState) {
         }
         Err(error) => {
             let mut s = state.lock().await;
-            s.popup = Some(format!("Could not delete share: {error}"));
+            s.popup = Some(p2p_app::fmt::share_delete_failed_notice(&error));
             drop(s);
             p2plog_debug(format!(
                 "Failed to delete share {}: {error}",

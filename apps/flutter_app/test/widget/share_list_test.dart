@@ -1384,7 +1384,10 @@ void main() {
     expect(ids, ['share-a']);
     expect(find.text('Delete "Docs"?'), findsOneWidget);
     expect(find.byKey(const Key('share-delete-dialog-error')), findsOneWidget);
-    expect(find.textContaining('Failed to delete share'), findsOneWidget);
+    expect(
+      find.text('Could not delete share: Exception: database locked'),
+      findsOneWidget,
+    );
     expect(find.text('Share ID'), findsOneWidget);
   });
 

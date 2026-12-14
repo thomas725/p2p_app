@@ -213,6 +213,18 @@ pub const fn no_sent_message_to_edit_notice() -> &'static str {
     "No sent message to edit in this conversation"
 }
 
+/// Error shown when deleting a local share fails.
+#[must_use]
+pub fn share_delete_failed_notice(err: &str) -> String {
+    format!("Could not delete share: {err}")
+}
+
+/// Notice shown after a local share was deleted.
+#[must_use]
+pub fn share_deleted_notice(name: &str) -> String {
+    format!("Share deleted: {name}")
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -268,6 +280,11 @@ mod tests {
             message_delete_summary_notice(1, 2),
             "Deleted 1 sent message on this device; 2 failed"
         );
+        assert_eq!(
+            share_delete_failed_notice("db locked"),
+            "Could not delete share: db locked"
+        );
+        assert_eq!(share_deleted_notice("Docs"), "Share deleted: Docs");
     }
 }
 

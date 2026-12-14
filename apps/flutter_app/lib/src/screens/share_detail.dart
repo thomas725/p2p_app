@@ -937,10 +937,16 @@ class _DeleteShareDialogState extends State<_DeleteShareDialog> {
       await widget.onSubmit();
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
+      String message;
+      try {
+        message = await nodeApi.shareDeleteFailedNotice(error: e.toString());
+      } catch (_) {
+        message = 'Could not delete share: $e';
+      }
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        _error = 'Failed to delete share: $e';
+        _error = message;
       });
     }
   }
