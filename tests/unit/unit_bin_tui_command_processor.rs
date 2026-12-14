@@ -2474,6 +2474,42 @@ fn test_handle_group_invite_surfaces_db_error() {
 }
 
 #[test]
+fn test_handle_group_invite_surfaces_subscribe_failure() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = tempfile::TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    rt.block_on(async {
+        let state = Arc::new(Mutex::new(test_app_state()));
+        let (swarm_cmd_tx, swarm_cmd_rx) = mpsc::channel(1);
+        drop(swarm_cmd_rx); // force subscribe send failure
+
+        handle_group_invite(
+            &state,
+            &swarm_cmd_tx,
+            "group-sub-fail".to_string(),
+            "peer-1".to_string(),
+        )
+        .await;
+
+        let s = state.lock().await;
+        let popup = s.popup.as_deref().unwrap_or_default();
+        assert_eq!(
+            popup,
+            p2p_app::fmt::group_invite_failed_notice(
+                "failed to subscribe group (node not running)"
+            )
+        );
+    });
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_handle_group_invite_keeps_an_existing_group_name() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()

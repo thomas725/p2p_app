@@ -478,8 +478,9 @@ pub(super) async fn handle_group_invite(
         .await
         .is_err()
     {
+        let err = "failed to subscribe group (node not running)";
         p2plog_error(format!("Failed to subscribe to invited group {group_id}"));
-        set_popup(state, "Failed to subscribe to invited group".to_string()).await;
+        set_popup(state, p2p_app::fmt::group_invite_failed_notice(err)).await;
         return;
     }
 
