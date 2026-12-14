@@ -21,6 +21,17 @@ import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
+Future<String> _resolveNotice(
+  Future<String> Function() load, {
+  required String fallback,
+}) async {
+  try {
+    return await load();
+  } catch (_) {
+    return fallback;
+  }
+}
+
 class ShareDetailScreen extends StatefulWidget {
   const ShareDetailScreen({
     super.key,
@@ -254,17 +265,6 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     Navigator.of(context).pop(true);
   }
 
-  Future<String> _resolveNotice(
-    Future<String> Function() load, {
-    required String fallback,
-  }) async {
-    try {
-      return await load();
-    } catch (_) {
-      return fallback;
-    }
-  }
-
   /// Apply a native folder action and keep the visible share in step with the
   /// canonical store. Rust owns path validation, blob storage and versioning;
   /// this only reports the returned row or the failure inline.
@@ -421,12 +421,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     try {
       paths = await pick();
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.sharePickFilesFailedNotice(error: e.toString());
-      } catch (_) {
-        message = 'Failed to pick files: $e';
-      }
+      final message = await _resolveNotice(
+        () => nodeApi.sharePickFilesFailedNotice(error: e.toString()),
+        fallback: 'Failed to pick files: $e',
+      );
       if (!mounted) return;
       setState(() {
         _folderBusy = false;
@@ -459,14 +457,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         }
         setState(() => _folderError = null);
       } else {
-        String message;
-        try {
-          message = await nodeApi.shareAddFilesFailedNotice(
-            error: e.toString(),
-          );
-        } catch (_) {
-          message = 'Could not add share file: $e';
-        }
+        final message = await _resolveNotice(
+          () => nodeApi.shareAddFilesFailedNotice(error: e.toString()),
+          fallback: 'Could not add share file: $e',
+        );
         setState(() => _folderError = message);
       }
     } finally {
@@ -491,12 +485,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       final bytes = picked.bytes;
       if (bytes == null) {
         // On native transports the picker yields a path; web uploads bytes.
-        String message;
-        try {
-          message = await nodeApi.shareUploadNoBytesNotice();
-        } catch (_) {
-          message = 'No bytes to upload.';
-        }
+        final message = await _resolveNotice(
+          () => nodeApi.shareUploadNoBytesNotice(),
+          fallback: 'No bytes to upload.',
+        );
         if (!mounted) return;
         setState(() => _folderError = message);
         return;
@@ -508,14 +500,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.shareUploadFileFailedNotice(
-          error: e.toString(),
-        );
-      } catch (_) {
-        message = 'Failed to upload file: $e';
-      }
+      final message = await _resolveNotice(
+        () => nodeApi.shareUploadFileFailedNotice(error: e.toString()),
+        fallback: 'Failed to upload file: $e',
+      );
       if (!mounted) return;
       setState(() => _folderError = message);
     } finally {
@@ -857,14 +845,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       setState(() => _share = updated);
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.shareVisibilityChangeFailedNotice(
-          error: e.toString(),
-        );
-      } catch (_) {
-        message = 'Could not change share visibility: $e';
-      }
+      final message = await _resolveNotice(
+        () => nodeApi.shareVisibilityChangeFailedNotice(error: e.toString()),
+        fallback: 'Could not change share visibility: $e',
+      );
       if (!mounted) return;
       setState(() => _visibilityError = message);
     }
@@ -932,15 +916,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.shareGrantRevokeFailedNotice(
+      final message = await _resolveNotice(
+        () => nodeApi.shareGrantRevokeFailedNotice(
           userId: grant.userId,
           error: e.toString(),
-        );
-      } catch (_) {
-        message = 'Could not revoke ${grant.userId}: $e';
-      }
+        ),
+        fallback: 'Could not revoke ${grant.userId}: $e',
+      );
       if (!mounted) return;
       setState(() => _actionError = message);
     }
@@ -1022,12 +1004,10 @@ class _DeleteShareDialogState extends State<_DeleteShareDialog> {
       await widget.onSubmit();
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.shareDeleteFailedNotice(error: e.toString());
-      } catch (_) {
-        message = 'Could not delete share: $e';
-      }
+      final message = await _resolveNotice(
+        () => nodeApi.shareDeleteFailedNotice(error: e.toString()),
+        fallback: 'Could not delete share: $e',
+      );
       if (!mounted) return;
       setState(() {
         _submitting = false;
@@ -1124,12 +1104,10 @@ class _AddGrantDialogState extends State<_AddGrantDialog> {
       await widget.onSubmit(userId, _mode);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.shareGrantSetFailedNotice(error: e.toString());
-      } catch (_) {
-        message = 'Could not set grant: $e';
-      }
+      final message = await _resolveNotice(
+        () => nodeApi.shareGrantSetFailedNotice(error: e.toString()),
+        fallback: 'Could not set grant: $e',
+      );
       if (!mounted) return;
       setState(() {
         _submitting = false;
