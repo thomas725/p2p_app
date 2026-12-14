@@ -56,20 +56,23 @@ pub(super) fn group_message_to_mobile(
 /// row exists yet one is materialized with the id as fallback display name.
 ///
 /// # Errors
-/// Returns an error if the group row cannot be materialized/loaded.
+/// Returns an error if the group row cannot be materialized/loaded, membership
+/// cannot be recorded, or the group cannot be subscribed.
 #[flutter_rust_bridge::frb(ignore)]
 pub fn accept_group_invite(group_id: String) -> Result<MobileGroup, String> {
     let group = crate::groups::ensure_group_for_invite(&group_id).map_err(|e| e.to_string())?;
     let local_peer_id = crate::get_local_peer_id()
         .map_err(|e| e.to_string())?
         .to_string();
-    let _ = crate::groups::record_group_member(&group_id, &local_peer_id);
+    crate::groups::record_group_member(&group_id, &local_peer_id).map_err(|e| e.to_string())?;
     // The swarm only receives traffic for subscribed topics, so (like
     // `create_group`) re-subscribe now or the accepted group stays silent
     // until the next restart re-joins saved groups.
-    let _ = blocking_send_cmd(crate::types::SwarmCommand::SubscribeGroup {
+    if !blocking_send_cmd(crate::types::SwarmCommand::SubscribeGroup {
         group_id: group_id.clone(),
-    });
+    }) {
+        return Err("failed to subscribe group (node not running)".to_string());
+    }
     let member_count = crate::groups::get_group_member_count(&group_id)
         .unwrap_or_default()
         .max(0);
@@ -83,13 +86,16 @@ pub fn accept_group_invite(group_id: String) -> Result<MobileGroup, String> {
 /// # Errors
 ///
 /// Returns an error if the group name has no non-whitespace content (the
-/// canonical `create_public_group` rule) or the group cannot be inserted.
+/// canonical `create_public_group` rule), the group cannot be inserted, or the
+/// group cannot be subscribed.
 #[flutter_rust_bridge::frb(ignore)]
 pub fn create_group(name: &str) -> Result<MobileGroup, String> {
     let group = crate::groups::create_public_group(name).map_err(|e| e.to_string())?;
-    let _ = blocking_send_cmd(crate::types::SwarmCommand::SubscribeGroup {
+    if !blocking_send_cmd(crate::types::SwarmCommand::SubscribeGroup {
         group_id: group.group_id.clone(),
-    });
+    }) {
+        return Err("failed to subscribe group (node not running)".to_string());
+    }
     let member_count = crate::groups::get_group_member_count(&group.group_id)
         .unwrap_or_default()
         .max(0);
