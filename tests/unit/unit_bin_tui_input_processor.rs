@@ -9167,6 +9167,33 @@ fn test_share_creation_requires_a_provisioned_owner() {
 
 #[test]
 #[serial]
+fn test_share_delete_without_selected_share_shows_notice() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let (_db_dir, state) = empty_share_db_state();
+        let mut session = KeySession::new(state);
+
+        assert!(
+            !session
+                .press_key(KeyEvent::new(KeyCode::Char('D'), KeyModifiers::SHIFT))
+                .await
+        );
+
+        let s = session.state.lock().await;
+        assert_eq!(
+            s.popup.as_deref(),
+            Some(p2p_app::fmt::no_share_selected_notice())
+        );
+        assert!(s.share_delete_prompt.is_none());
+    });
+    close_share_grant_db();
+}
+
+#[test]
+#[serial]
 fn test_share_delete_key_arms_confirmation_and_captures_the_share() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
