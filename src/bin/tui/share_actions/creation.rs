@@ -125,7 +125,7 @@ pub fn confirm_add_share_files(s: &mut super::super::state::AppState) {
     };
     let source = s.chat_input.lines().join("\n").trim().to_string();
     if source.is_empty() {
-        s.popup = Some("Enter a local file path to add".to_string());
+        s.popup = Some(p2p_app::fmt::share_add_file_path_required_notice().to_string());
         return;
     }
     confirm_add_share_files_source(s, &prompt.share_id, source, false);

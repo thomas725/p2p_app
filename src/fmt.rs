@@ -297,6 +297,12 @@ pub const fn local_user_not_provisioned_notice() -> &'static str {
     "Local user is not provisioned"
 }
 
+/// Notice shown when adding a share file but no path was entered.
+#[must_use]
+pub const fn share_add_file_path_required_notice() -> &'static str {
+    "Enter a local file path to add"
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -398,6 +404,10 @@ mod tests {
         assert_eq!(
             local_user_not_provisioned_notice(),
             "Local user is not provisioned"
+        );
+        assert_eq!(
+            share_add_file_path_required_notice(),
+            "Enter a local file path to add"
         );
     }
 }
