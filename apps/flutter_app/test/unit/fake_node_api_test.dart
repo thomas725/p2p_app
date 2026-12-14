@@ -33,4 +33,20 @@ void main() {
       'Failed to accept group invite: db locked',
     );
   });
+
+  test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.groupLeftNotice(displayName: 'Team Rocket'),
+      'Left group "Team Rocket".',
+    );
+  });
+
+  test('FakeNodeApi.groupLeaveFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.groupLeaveFailedNotice(error: 'db locked'),
+      'Failed to leave group: db locked',
+    );
+  });
 }

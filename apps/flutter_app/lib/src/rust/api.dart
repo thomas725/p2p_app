@@ -492,6 +492,14 @@ Future<String> groupJoinedNotice({required String displayName}) =>
 Future<String> groupInviteFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiGroupInviteFailedNotice(err: err);
 
+/// Canonical confirmation text shown after leaving a group locally.
+Future<String> groupLeftNotice({required String displayName}) =>
+    RustLib.instance.api.crateApiGroupLeftNotice(displayName: displayName);
+
+/// Canonical error text shown when leaving a group fails.
+Future<String> groupLeaveFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiGroupLeaveFailedNotice(err: err);
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

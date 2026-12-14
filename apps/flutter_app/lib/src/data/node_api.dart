@@ -349,6 +349,12 @@ abstract class NodeApi {
   /// Canonical error text shown when a group invite cannot be accepted.
   Future<String> groupInviteFailedNotice({required String error});
 
+  /// Canonical confirmation text shown after leaving a group locally.
+  Future<String> groupLeftNotice({required String displayName});
+
+  /// Canonical error text shown when leaving a group fails.
+  Future<String> groupLeaveFailedNotice({required String error});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all
