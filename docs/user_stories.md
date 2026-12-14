@@ -24,18 +24,19 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Send failure feedback:** As a user, when sending fails I see an error and my
   draft is kept so I can retry. (Flutter DM/group/broadcast text+attachment
   send-failure and reply-draft-preserved tests; TUI queue/save failure tests)
-- **Group chat:** As a user, I can create/join a group, receive invites, send
-  and receive group messages, keep group history in sync, and copy/delete my
-  own local copies. (`group_chat_session_test.dart` incl. select-copy/delete
+- **Group chat:** As a user, I can create/join/leave a group, receive invites,
+  send and receive group messages, keep group history in sync, and copy/delete
+  my own local copies. (`group_chat_session_test.dart` incl. select-copy/delete
   simulations, TUI group + delete-flow usage-simulation tests)
 
 ## Identity, contacts & safety
 - **Identity/account:** As a user, my install has a local identity and can be
   bound to a user account; I can see my user id/bound devices in Settings/Info.
   (identity tests; Flutter settings/TUI Info)
-- **Contacts/Peer Info:** As a user, I can see discovered contacts/devices, open
-  Peer Info, inspect name origin/stats/connection quality, and manage local or
-  contact nicknames. (Flutter peer info tests; TUI peer-info/settings tests)
+- **Contacts/Peer Info:** As a user, I can see discovered contacts/devices,
+  filter them by name or id, open Peer Info, inspect name origin/stats/
+  connection quality, and manage local or contact nicknames. (Flutter peer info/
+  contact list tests; TUI peer-info/settings tests)
 - **Friend request / direct invite:** As a user, I can send/accept a signed
   friend request or direct-address invite so a known peer can connect without
   guessing. (Rust friend_request/direct_invite tests; Flutter/TUI/web dispatch)
