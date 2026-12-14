@@ -968,7 +968,10 @@ fn test_confirm_edit_message_rejects_empty_body() {
         state.input_mode,
         p2p_app::InputMode::EditingMessage
     ));
-    assert_eq!(state.popup.as_deref(), Some("Message body cannot be empty"));
+    assert_eq!(
+        state.popup.as_deref(),
+        Some(p2p_app::fmt::message_body_empty_notice())
+    );
 }
 
 #[test]
