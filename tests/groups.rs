@@ -62,7 +62,7 @@ fn delete_group_removes_group_from_list() {
         delete_group(&group.group_id).unwrap();
 
         assert!(find_group(&group.group_id).unwrap().is_none());
-        assert!(list_groups().unwrap().is_empty());
-        assert!(list_groups_with_member_counts().unwrap().is_empty());
+        assert_eq!(list_groups().unwrap().len(), 0);
+        assert_eq!(list_groups_with_member_counts().unwrap().len(), 0);
     });
 }
