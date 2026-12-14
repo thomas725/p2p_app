@@ -4,6 +4,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
+import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
 
@@ -127,15 +128,14 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   }
 
   Future<void> _loadStaleManifestNotice() async {
-    try {
-      final message = await nodeApi.shareManifestStaleForPublishNotice(
+    final message = await resolveNotice(
+      () => nodeApi.shareManifestStaleForPublishNotice(
         shareId: widget.share.shareId,
-      );
-      if (!mounted) return;
-      setState(() => _staleManifestNotice = message);
-    } catch (_) {
-      // Keep the local fallback.
-    }
+      ),
+      fallback: _staleManifestNotice,
+    );
+    if (!mounted) return;
+    setState(() => _staleManifestNotice = message);
   }
 
   @override
