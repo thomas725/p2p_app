@@ -931,6 +931,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _refreshRoster();
         break;
       case 'peer_lookup_result':
+        if (!mounted) break;
         // Rust owns the wording and the canonical dial decision. The query is
         // ephemeral: no roster write happens until an explicit friend request.
         // Rust fills `address` only when it found a dial candidate, so a failed
