@@ -1062,6 +1062,10 @@ class HttpNodeApi implements NodeApi {
       await _call('networkSizeLabel', {'peerCount': peerCount}) as String;
 
   @override
+  Future<String> groupJoinedNotice({required String displayName}) async =>
+      await _call('groupJoinedNotice', {'displayName': displayName}) as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

@@ -343,6 +343,9 @@ abstract class NodeApi {
 
   Future<String> networkSizeLabel({required int peerCount});
 
+  /// Canonical confirmation text shown after a group invite is accepted.
+  Future<String> groupJoinedNotice({required String displayName});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

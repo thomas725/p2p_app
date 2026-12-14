@@ -1115,6 +1115,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Large');
   }
 
+  Future<String> Function(String displayName)? groupJoinedNoticeOverride;
+
+  @override
+  Future<String> groupJoinedNotice({required String displayName}) {
+    _record('groupJoinedNotice', displayName);
+    final override = groupJoinedNoticeOverride;
+    if (override != null) return override(displayName);
+    return Future.value('Joined group: $displayName');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

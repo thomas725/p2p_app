@@ -765,6 +765,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _acceptInvite(String groupId) async {
     try {
       final group = await nodeApi.acceptGroupInvite(groupId: groupId);
+      final notice = await nodeApi.groupJoinedNotice(
+        displayName: group.displayName,
+      );
       if (mounted) {
         setState(() {
           final updated = List<MobileGroup>.from(_groups);
@@ -774,10 +777,7 @@ class _HomeScreenState extends State<HomeScreen> {
           _applyGroups(updated);
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Joined group: ${group.displayName}'),
-            duration: const Duration(seconds: 2),
-          ),
+          SnackBar(content: Text(notice), duration: const Duration(seconds: 2)),
         );
       }
     } catch (e) {

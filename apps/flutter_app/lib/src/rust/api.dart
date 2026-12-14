@@ -484,6 +484,10 @@ Future<MobileGroup> acceptGroupInvite({required String groupId}) =>
 Future<void> deleteGroup({required String groupId}) =>
     RustLib.instance.api.crateApiDeleteGroup(groupId: groupId);
 
+/// Canonical confirmation text shown after a group invite is accepted.
+Future<String> groupJoinedNotice({required String displayName}) =>
+    RustLib.instance.api.crateApiGroupJoinedNotice(displayName: displayName);
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

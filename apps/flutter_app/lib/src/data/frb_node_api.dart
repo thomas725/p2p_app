@@ -410,6 +410,10 @@ class FrbNodeApi implements NodeApi {
       bridge.networkSizeLabel(peerCount: PlatformInt64Util.from(peerCount));
 
   @override
+  Future<String> groupJoinedNotice({required String displayName}) =>
+      bridge.groupJoinedNotice(displayName: displayName);
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);
