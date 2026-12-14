@@ -19,11 +19,12 @@ pub(super) async fn create_or_join_group(
         Ok(group) => {
             let group_id = group.group_id.clone();
             let display_name = group.display_name.clone();
-            let _ = swarm_cmd_tx
+            let subscribe_ok = swarm_cmd_tx
                 .send(SwarmCommand::SubscribeGroup {
                     group_id: group_id.clone(),
                 })
-                .await;
+                .await
+                .is_ok();
             state.reload_group_summaries();
             state.group_selection = state
                 .group_summaries
@@ -33,7 +34,14 @@ pub(super) async fn create_or_join_group(
             super::click_handlers::open_group_chat(state, &group_id, &display_name);
             state.input_mode = InputMode::Chat;
             state.chat_input = super::TextArea::default();
-            state.popup = None;
+            state.popup = if subscribe_ok {
+                None
+            } else {
+                p2p_app::p2plog_error(format!(
+                    "Failed to subscribe to created/joined group {group_id}"
+                ));
+                Some("Failed to subscribe group (node not running)".to_string())
+            };
             p2plog_debug(format!("Created/joined group: {display_name} ({group_id})"));
         }
         // Rust is the single validation choke point for group names. Keep the
