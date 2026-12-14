@@ -291,6 +291,12 @@ pub const fn no_share_selected_notice() -> &'static str {
     "No share selected"
 }
 
+/// Notice shown when the local user identity has not been provisioned.
+#[must_use]
+pub const fn local_user_not_provisioned_notice() -> &'static str {
+    "Local user is not provisioned"
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -389,6 +395,10 @@ mod tests {
             "Bind a local folder before taking a snapshot."
         );
         assert_eq!(no_share_selected_notice(), "No share selected");
+        assert_eq!(
+            local_user_not_provisioned_notice(),
+            "Local user is not provisioned"
+        );
     }
 }
 

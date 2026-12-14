@@ -10,7 +10,7 @@ use p2p_app::p2plog_debug;
 pub fn confirm_create_share(s: &mut super::super::state::AppState) {
     let name = s.chat_input.lines().join("\n");
     let Some(owner) = s.own_user_id.clone() else {
-        s.popup = Some("Local user is not provisioned".to_string());
+        s.popup = Some(p2p_app::fmt::local_user_not_provisioned_notice().to_string());
         return;
     };
     match p2p_app::shares::create_share(

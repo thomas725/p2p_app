@@ -109,7 +109,7 @@ pub fn apply_share_visibility(
         return;
     };
     let Some(owner) = s.own_user_id.clone() else {
-        s.popup = Some("Local user is not provisioned".to_string());
+        s.popup = Some(p2p_app::fmt::local_user_not_provisioned_notice().to_string());
         return;
     };
     if share.owner_user_id != owner {
