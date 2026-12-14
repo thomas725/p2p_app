@@ -201,6 +201,18 @@ pub const fn message_delete_stale_notice() -> &'static str {
     "Message deleted, but its line is no longer loaded"
 }
 
+/// Notice shown when there is no sent message to delete in the conversation.
+#[must_use]
+pub const fn no_sent_message_to_delete_notice() -> &'static str {
+    "No sent message to delete in this conversation"
+}
+
+/// Notice shown when there is no sent message to edit in the conversation.
+#[must_use]
+pub const fn no_sent_message_to_edit_notice() -> &'static str {
+    "No sent message to edit in this conversation"
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(

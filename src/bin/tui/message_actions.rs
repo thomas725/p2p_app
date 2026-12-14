@@ -20,7 +20,7 @@ pub(super) fn arm_delete_prompt(
     use p2p_app::tui_tabs::TabContent;
 
     let Some((id, preview)) = s.target_sent_message(tab) else {
-        s.popup = Some("No sent message to delete in this conversation".to_string());
+        s.popup = Some(p2p_app::fmt::no_sent_message_to_delete_notice().to_string());
         return;
     };
     let is_group = matches!(tab, TabContent::GroupChat(_));
@@ -78,7 +78,7 @@ pub(super) fn arm_edit_prompt(s: &mut super::state::AppState, tab: &p2p_app::tui
     use p2p_app::tui_tabs::TabContent;
 
     let Some((id, fallback)) = s.target_sent_message_raw(tab) else {
-        s.popup = Some("No sent message to edit in this conversation".to_string());
+        s.popup = Some(p2p_app::fmt::no_sent_message_to_edit_notice().to_string());
         return;
     };
     let is_group = matches!(tab, TabContent::GroupChat(_));
