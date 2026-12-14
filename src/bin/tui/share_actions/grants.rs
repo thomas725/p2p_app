@@ -64,7 +64,7 @@ pub fn arm_add_share_grant(s: &mut super::super::state::AppState) {
         return;
     };
     if kind != p2p_app::shares::ShareKind::Private {
-        s.popup = Some("Grants only apply to private shares".to_string());
+        s.popup = Some(p2p_app::fmt::share_grants_private_only_notice().to_string());
         return;
     }
     s.begin_add_share_grant(share_id);
@@ -81,7 +81,7 @@ pub fn arm_revoke_share_grant(s: &mut super::super::state::AppState) {
         return;
     };
     if kind != p2p_app::shares::ShareKind::Private {
-        s.popup = Some("Grants only apply to private shares".to_string());
+        s.popup = Some(p2p_app::fmt::share_grants_private_only_notice().to_string());
         return;
     }
     let Some(user_id) = s
@@ -113,7 +113,7 @@ pub fn apply_share_visibility(
         return;
     };
     if share.owner_user_id != owner {
-        s.popup = Some("Only the share owner can change visibility".to_string());
+        s.popup = Some(p2p_app::fmt::share_owner_visibility_only_notice().to_string());
         return;
     }
     match p2p_app::shares::set_visibility(&share.share_id, &owner, kind, public_write) {
@@ -156,7 +156,7 @@ pub fn toggle_share_public_write(s: &mut super::super::state::AppState) {
         return;
     };
     if share.kind != p2p_app::shares::ShareKind::Public {
-        s.popup = Some("Only public shares can allow anonymous writes".to_string());
+        s.popup = Some(p2p_app::fmt::share_public_write_public_only_notice().to_string());
         return;
     }
     apply_share_visibility(s, p2p_app::shares::ShareKind::Public, !share.public_write);

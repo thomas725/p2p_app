@@ -393,6 +393,30 @@ pub const fn share_snapshot_stale_notice() -> &'static str {
     "Snapshot is stale: refresh it with r or s"
 }
 
+/// Notice shown when a grant action is used on a non-private share.
+#[must_use]
+pub const fn share_grants_private_only_notice() -> &'static str {
+    "Grants only apply to private shares"
+}
+
+/// Notice shown when a non-owner tries to change share visibility.
+#[must_use]
+pub const fn share_owner_visibility_only_notice() -> &'static str {
+    "Only the share owner can change visibility"
+}
+
+/// Notice shown when anonymous writes are toggled on a non-public share.
+#[must_use]
+pub const fn share_public_write_public_only_notice() -> &'static str {
+    "Only public shares can allow anonymous writes"
+}
+
+/// Notice shown when a share publish needs a share and connected peer.
+#[must_use]
+pub const fn share_and_peer_required_notice() -> &'static str {
+    "Select a share and a connected peer"
+}
+
 /// Notice shown when a web upload has no bytes.
 #[must_use]
 pub const fn share_upload_no_bytes_notice() -> &'static str {
@@ -585,6 +609,22 @@ mod tests {
         assert_eq!(
             share_snapshot_stale_notice(),
             "Snapshot is stale: refresh it with r or s"
+        );
+        assert_eq!(
+            share_grants_private_only_notice(),
+            "Grants only apply to private shares"
+        );
+        assert_eq!(
+            share_owner_visibility_only_notice(),
+            "Only the share owner can change visibility"
+        );
+        assert_eq!(
+            share_public_write_public_only_notice(),
+            "Only public shares can allow anonymous writes"
+        );
+        assert_eq!(
+            share_and_peer_required_notice(),
+            "Select a share and a connected peer"
         );
         assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
         assert_eq!(

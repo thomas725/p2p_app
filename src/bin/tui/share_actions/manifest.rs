@@ -159,7 +159,7 @@ pub fn publish_share_deletions(
         return;
     };
     let Some((share_id, peer_id)) = super::peers::share_action_target(s) else {
-        s.popup = Some("Select a share and a connected peer".to_string());
+        s.popup = Some(p2p_app::fmt::share_and_peer_required_notice().to_string());
         return;
     };
     let paths: Vec<String> = s.share_deleted_paths.iter().cloned().collect();
