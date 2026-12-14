@@ -296,10 +296,18 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     try {
       root = await pick();
     } catch (e) {
+      String message;
+      try {
+        message = await nodeApi.sharePickFolderFailedNotice(
+          error: e.toString(),
+        );
+      } catch (_) {
+        message = 'Failed to pick folder: $e';
+      }
       if (!mounted) return;
       setState(() {
         _folderBusy = false;
-        _folderError = 'Failed to pick folder: $e';
+        _folderError = message;
       });
       return;
     }
@@ -414,10 +422,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     try {
       paths = await pick();
     } catch (e) {
+      String message;
+      try {
+        message = await nodeApi.sharePickFilesFailedNotice(error: e.toString());
+      } catch (_) {
+        message = 'Failed to pick files: $e';
+      }
       if (!mounted) return;
       setState(() {
         _folderBusy = false;
-        _folderError = 'Failed to pick files: $e';
+        _folderError = message;
       });
       return;
     }
@@ -495,8 +509,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
+      String message;
+      try {
+        message = await nodeApi.shareUploadFileFailedNotice(
+          error: e.toString(),
+        );
+      } catch (_) {
+        message = 'Failed to upload file: $e';
+      }
       if (!mounted) return;
-      setState(() => _folderError = 'Failed to upload file: $e');
+      setState(() => _folderError = message);
     } finally {
       if (mounted) setState(() => _folderBusy = false);
     }

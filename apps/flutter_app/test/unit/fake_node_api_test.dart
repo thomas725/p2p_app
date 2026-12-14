@@ -151,4 +151,34 @@ void main() {
     final api = FakeNodeApi();
     expect(await api.shareUploadNoBytesNotice(), 'No bytes to upload.');
   });
+
+  test(
+    'FakeNodeApi.sharePickFolderFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.sharePickFolderFailedNotice(error: 'denied'),
+        'Failed to pick folder: denied',
+      );
+    },
+  );
+
+  test('FakeNodeApi.sharePickFilesFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.sharePickFilesFailedNotice(error: 'denied'),
+      'Failed to pick files: denied',
+    );
+  });
+
+  test(
+    'FakeNodeApi.shareUploadFileFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareUploadFileFailedNotice(error: 'io'),
+        'Failed to upload file: io',
+      );
+    },
+  );
 }

@@ -397,6 +397,15 @@ abstract class NodeApi {
   /// Canonical notice shown when a web upload has no bytes.
   Future<String> shareUploadNoBytesNotice();
 
+  /// Canonical error text shown when picking a folder for a share fails.
+  Future<String> sharePickFolderFailedNotice({required String error});
+
+  /// Canonical error text shown when picking files for a share fails.
+  Future<String> sharePickFilesFailedNotice({required String error});
+
+  /// Canonical error text shown when uploading a file to a share fails.
+  Future<String> shareUploadFileFailedNotice({required String error});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

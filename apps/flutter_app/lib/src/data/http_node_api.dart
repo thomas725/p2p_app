@@ -1137,6 +1137,18 @@ class HttpNodeApi implements NodeApi {
       await _call('shareUploadNoBytesNotice') as String;
 
   @override
+  Future<String> sharePickFolderFailedNotice({required String error}) async =>
+      await _call('sharePickFolderFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> sharePickFilesFailedNotice({required String error}) async =>
+      await _call('sharePickFilesFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> shareUploadFileFailedNotice({required String error}) async =>
+      await _call('shareUploadFileFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

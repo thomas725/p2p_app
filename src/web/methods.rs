@@ -128,7 +128,10 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "shareSnapshotFailedNotice"
         | "shareAddFilesFailedNotice"
         | "shareBindFolderRequiredNotice"
-        | "shareUploadNoBytesNotice") => notices(m, params),
+        | "shareUploadNoBytesNotice"
+        | "sharePickFolderFailedNotice"
+        | "sharePickFilesFailedNotice"
+        | "shareUploadFileFailedNotice") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -672,6 +675,18 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "shareBindFolderRequiredNotice" => ok(api::share_bind_folder_required_notice()),
         "shareUploadNoBytesNotice" => ok(api::share_upload_no_bytes_notice()),
+        "sharePickFolderFailedNotice" => {
+            let p: ErrorParam = parse(params)?;
+            ok(api::share_pick_folder_failed_notice(&p.error))
+        }
+        "sharePickFilesFailedNotice" => {
+            let p: ErrorParam = parse(params)?;
+            ok(api::share_pick_files_failed_notice(&p.error))
+        }
+        "shareUploadFileFailedNotice" => {
+            let p: ErrorParam = parse(params)?;
+            ok(api::share_upload_file_failed_notice(&p.error))
+        }
         "groupJoinedNotice" => {
             let p: DisplayNameParam = parse(params)?;
             ok(crate::fmt::group_joined_notice(&p.display_name))

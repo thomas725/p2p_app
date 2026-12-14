@@ -309,6 +309,24 @@ pub const fn share_upload_no_bytes_notice() -> &'static str {
     "No bytes to upload."
 }
 
+/// Error shown when picking a folder for a share fails.
+#[must_use]
+pub fn share_pick_folder_failed_notice(err: &str) -> String {
+    format!("Failed to pick folder: {err}")
+}
+
+/// Error shown when picking files for a share fails.
+#[must_use]
+pub fn share_pick_files_failed_notice(err: &str) -> String {
+    format!("Failed to pick files: {err}")
+}
+
+/// Error shown when uploading a file to a share fails.
+#[must_use]
+pub fn share_upload_file_failed_notice(err: &str) -> String {
+    format!("Failed to upload file: {err}")
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -416,6 +434,18 @@ mod tests {
             "Enter a local file path to add"
         );
         assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
+        assert_eq!(
+            share_pick_folder_failed_notice("denied"),
+            "Failed to pick folder: denied"
+        );
+        assert_eq!(
+            share_pick_files_failed_notice("denied"),
+            "Failed to pick files: denied"
+        );
+        assert_eq!(
+            share_upload_file_failed_notice("io"),
+            "Failed to upload file: io"
+        );
     }
 }
 

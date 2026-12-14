@@ -690,6 +690,24 @@ pub fn share_upload_no_bytes_notice() -> String {
     crate::fmt::share_upload_no_bytes_notice().to_owned()
 }
 
+/// Canonical error text shown when picking a folder for a share fails.
+#[must_use]
+pub fn share_pick_folder_failed_notice(err: &str) -> String {
+    crate::fmt::share_pick_folder_failed_notice(err)
+}
+
+/// Canonical error text shown when picking files for a share fails.
+#[must_use]
+pub fn share_pick_files_failed_notice(err: &str) -> String {
+    crate::fmt::share_pick_files_failed_notice(err)
+}
+
+/// Canonical error text shown when uploading a file to a share fails.
+#[must_use]
+pub fn share_upload_file_failed_notice(err: &str) -> String {
+    crate::fmt::share_upload_file_failed_notice(err)
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

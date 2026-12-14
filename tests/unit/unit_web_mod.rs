@@ -200,6 +200,54 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1151, "ok": crate::fmt::share_upload_no_bytes_notice()})
     );
     let response =
+        frame(r#"{"id": 1152, "method": "sharePickFolderFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1153, "method": "sharePickFolderFailedNotice", "params": {"error": "denied"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1153, "ok": "Failed to pick folder: denied"})
+    );
+    let response =
+        frame(r#"{"id": 1154, "method": "sharePickFilesFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1155, "method": "sharePickFilesFailedNotice", "params": {"error": "denied"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1155, "ok": "Failed to pick files: denied"})
+    );
+    let response =
+        frame(r#"{"id": 1156, "method": "shareUploadFileFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1157, "method": "shareUploadFileFailedNotice", "params": {"error": "io"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1157, "ok": "Failed to upload file: io"})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]
