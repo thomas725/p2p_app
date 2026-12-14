@@ -603,10 +603,10 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
     }
 
     match method {
-        "messageBodyEmptyNotice" => ok(api::message_body_empty_notice()),
+        "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
         "messageEditFailedNotice" => {
             let p: ErrorParam = parse(params)?;
-            ok(api::message_edit_failed_notice(&p.error))
+            ok(crate::fmt::message_edit_failed_notice(&p.error))
         }
         "messageDeleteFailedNotice" => {
             let p: ErrorParam = parse(params)?;
@@ -614,19 +614,19 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "groupJoinedNotice" => {
             let p: DisplayNameParam = parse(params)?;
-            ok(api::group_joined_notice(&p.display_name))
+            ok(crate::fmt::group_joined_notice(&p.display_name))
         }
         "groupInviteFailedNotice" => {
             let p: ErrorParam = parse(params)?;
-            ok(api::group_invite_failed_notice(&p.error))
+            ok(crate::fmt::group_invite_failed_notice(&p.error))
         }
         "groupLeftNotice" => {
             let p: DisplayNameParam = parse(params)?;
-            ok(api::group_left_notice(&p.display_name))
+            ok(crate::fmt::group_left_notice(&p.display_name))
         }
         "groupLeaveFailedNotice" => {
             let p: ErrorParam = parse(params)?;
-            ok(api::group_leave_failed_notice(&p.error))
+            ok(crate::fmt::group_leave_failed_notice(&p.error))
         }
         other => Err(format!("method not routed to notices: {other}")),
     }
