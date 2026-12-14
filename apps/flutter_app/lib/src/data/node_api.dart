@@ -433,6 +433,9 @@ abstract class NodeApi {
   /// Canonical notice shown after a share revision was submitted for owner review.
   Future<String> shareRevisionSubmittedNotice({required int revision});
 
+  /// Canonical hint shown when selecting manifest files to remove before publishing.
+  Future<String> sharePublishSelectFilesHint();
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

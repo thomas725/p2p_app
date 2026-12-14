@@ -335,6 +335,12 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1167, "ok": crate::fmt::share_revision_submitted_notice(2)})
     );
     let response =
+        frame(r#"{"id": 1168, "method": "sharePublishSelectFilesHint", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1168, "ok": crate::fmt::share_publish_select_files_hint()})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]
@@ -1450,6 +1456,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "shareManifestRefreshRequiredNotice",
         "sharePublishPeerRequiredNotice",
         "shareManifestEmptyNotice",
+        "sharePublishSelectFilesHint",
         "listLocationRecipients",
         "editedMarker",
     ] {

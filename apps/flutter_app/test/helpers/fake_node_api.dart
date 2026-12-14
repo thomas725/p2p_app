@@ -1417,6 +1417,16 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  Future<String> Function()? sharePublishSelectFilesHintOverride;
+
+  @override
+  Future<String> sharePublishSelectFilesHint() {
+    _record('sharePublishSelectFilesHint');
+    final override = sharePublishSelectFilesHintOverride;
+    if (override != null) return override();
+    return Future.value("Select files to remove from the owner's manifest:");
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

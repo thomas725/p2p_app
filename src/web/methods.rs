@@ -138,7 +138,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "sharePublishPeerRequiredNotice"
         | "shareManifestStaleForPublishNotice"
         | "shareManifestEmptyNotice"
-        | "shareRevisionSubmittedNotice") => notices(m, params),
+        | "shareRevisionSubmittedNotice"
+        | "sharePublishSelectFilesHint") => notices(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"

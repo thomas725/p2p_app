@@ -527,6 +527,10 @@ class FrbNodeApi implements NodeApi {
       bridge.shareRevisionSubmittedNotice(revision: BigInt.from(revision));
 
   @override
+  Future<String> sharePublishSelectFilesHint() =>
+      bridge.sharePublishSelectFilesHint();
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);

@@ -78,6 +78,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   String _staleManifestNotice = '';
   String _manifestEmptyNotice =
       'The manifest is empty; there is nothing to remove.';
+  String _selectFilesHint = "Select files to remove from the owner's manifest:";
 
   @override
   void initState() {
@@ -89,6 +90,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     _loadPublishPeerRequiredNotice();
     _loadStaleManifestNotice();
     _loadManifestEmptyNotice();
+    _loadSelectFilesHint();
   }
 
   Future<void> _loadInitialRevisionNotice() async {
@@ -138,6 +140,16 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       final message = await nodeApi.shareManifestEmptyNotice();
       if (!mounted) return;
       setState(() => _manifestEmptyNotice = message);
+    } catch (_) {
+      // Keep the local fallback.
+    }
+  }
+
+  Future<void> _loadSelectFilesHint() async {
+    try {
+      final message = await nodeApi.sharePublishSelectFilesHint();
+      if (!mounted) return;
+      setState(() => _selectFilesHint = message);
     } catch (_) {
       // Keep the local fallback.
     }
@@ -324,7 +336,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       if (manifest.entries.isEmpty)
         Text(_manifestEmptyNotice)
       else ...[
-        const Text('Select files to remove from the owner\'s manifest:'),
+        Text(_selectFilesHint),
         for (final entry in manifest.entries) _entryRow(entry),
       ],
       const SizedBox(height: 8),

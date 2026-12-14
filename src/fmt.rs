@@ -363,6 +363,12 @@ pub fn share_revision_submitted_notice(revision: u64) -> String {
     format!("Submitted revision {revision}; the owner may still reject it.")
 }
 
+/// Hint shown when selecting manifest files to remove before publishing.
+#[must_use]
+pub const fn share_publish_select_files_hint() -> &'static str {
+    "Select files to remove from the owner's manifest:"
+}
+
 /// Notice shown when revoking a share grant with no selection.
 #[must_use]
 pub const fn no_share_grant_selected_notice() -> &'static str {
@@ -634,6 +640,10 @@ mod tests {
         assert_eq!(
             share_revision_submitted_notice(2),
             "Submitted revision 2; the owner may still reject it."
+        );
+        assert_eq!(
+            share_publish_select_files_hint(),
+            "Select files to remove from the owner's manifest:"
         );
         assert_eq!(
             no_share_grant_selected_notice(),

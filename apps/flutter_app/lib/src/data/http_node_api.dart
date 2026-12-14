@@ -1189,6 +1189,10 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> sharePublishSelectFilesHint() async =>
+      await _call('sharePublishSelectFilesHint') as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

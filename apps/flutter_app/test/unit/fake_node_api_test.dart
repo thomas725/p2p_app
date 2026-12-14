@@ -252,4 +252,15 @@ void main() {
       );
     },
   );
+
+  test(
+    'FakeNodeApi.sharePublishSelectFilesHint mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.sharePublishSelectFilesHint(),
+        "Select files to remove from the owner's manifest:",
+      );
+    },
+  );
 }

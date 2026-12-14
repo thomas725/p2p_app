@@ -604,6 +604,10 @@ Future<String> shareRevisionSubmittedNotice({required BigInt revision}) =>
       revision: revision,
     );
 
+/// Canonical hint shown when selecting manifest files to remove before publishing.
+Future<String> sharePublishSelectFilesHint() =>
+    RustLib.instance.api.crateApiSharePublishSelectFilesHint();
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,
