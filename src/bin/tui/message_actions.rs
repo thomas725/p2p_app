@@ -54,7 +54,7 @@ pub(super) async fn confirm_delete_message(state: &SharedState) {
                 // The row vanished from the in-memory queues (e.g. a reload
                 // happened while the popup was open); the DB tombstone still
                 // applies, so tell the user why nothing was removed on screen.
-                s.popup = Some("Message deleted, but its line is no longer loaded".to_string());
+                s.popup = Some(p2p_app::fmt::message_delete_stale_notice().to_string());
             }
         }
         Err(e) => {
@@ -172,7 +172,7 @@ pub(super) fn confirm_edit_message(s: &mut super::state::AppState) {
             s.chat_input = super::TextArea::default();
             s.popup = None;
             if !applied {
-                s.popup = Some("Message edited, but its line is no longer loaded".to_string());
+                s.popup = Some(p2p_app::fmt::message_edit_stale_notice().to_string());
             }
             p2plog_debug(format!("Edited message {} locally", prompt.message_id));
         }

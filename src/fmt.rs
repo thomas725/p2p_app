@@ -189,6 +189,18 @@ pub fn message_delete_failed_notice(err: &str) -> String {
     format!("Could not delete message: {err}")
 }
 
+/// Notice shown when an edited message is no longer loaded in memory.
+#[must_use]
+pub const fn message_edit_stale_notice() -> &'static str {
+    "Message edited, but its line is no longer loaded"
+}
+
+/// Notice shown when a deleted message is no longer loaded in memory.
+#[must_use]
+pub const fn message_delete_stale_notice() -> &'static str {
+    "Message deleted, but its line is no longer loaded"
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(
