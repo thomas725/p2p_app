@@ -201,15 +201,13 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       });
       await widget.onCompleted?.call();
     } catch (e) {
-      String message;
-      try {
-        final formatter = widget.publishFailedNotice;
-        message = formatter != null
-            ? await formatter(error: e.toString())
-            : await nodeApi.sharePublishFailedNotice(error: e.toString());
-      } catch (_) {
-        message = 'Publish failed: $e';
-      }
+      final formatter = widget.publishFailedNotice;
+      final message = await resolveNotice(
+        () => formatter != null
+            ? formatter(error: e.toString())
+            : nodeApi.sharePublishFailedNotice(error: e.toString()),
+        fallback: 'Publish failed: $e',
+      );
       if (!mounted) return;
       setState(() => _error = message);
     } finally {
