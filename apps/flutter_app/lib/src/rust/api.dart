@@ -508,6 +508,10 @@ Future<String> messageBodyEmptyNotice() =>
 Future<String> messageEditFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiMessageEditFailedNotice(err: err);
 
+/// Canonical error text shown when deleting a message fails.
+Future<String> messageDeleteFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiMessageDeleteFailedNotice(err: err);
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

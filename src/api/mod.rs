@@ -630,6 +630,12 @@ pub fn message_edit_failed_notice(err: &str) -> String {
     crate::fmt::message_edit_failed_notice(err)
 }
 
+/// Canonical error text shown when deleting a message fails.
+#[must_use]
+pub fn message_delete_failed_notice(err: &str) -> String {
+    crate::fmt::message_delete_failed_notice(err)
+}
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

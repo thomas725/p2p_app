@@ -433,6 +433,10 @@ class FrbNodeApi implements NodeApi {
       bridge.messageEditFailedNotice(err: error);
 
   @override
+  Future<String> messageDeleteFailedNotice({required String error}) =>
+      bridge.messageDeleteFailedNotice(err: error);
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);

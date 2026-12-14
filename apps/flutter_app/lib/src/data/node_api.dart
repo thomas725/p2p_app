@@ -361,6 +361,9 @@ abstract class NodeApi {
   /// Canonical error text shown when editing a message fails.
   Future<String> messageEditFailedNotice({required String error});
 
+  /// Canonical error text shown when deleting a message fails.
+  Future<String> messageDeleteFailedNotice({required String error});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

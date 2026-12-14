@@ -610,7 +610,7 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "messageDeleteFailedNotice" => {
             let p: ErrorParam = parse(params)?;
-            ok(crate::fmt::message_delete_failed_notice(&p.error))
+            ok(api::message_delete_failed_notice(&p.error))
         }
         "groupJoinedNotice" => {
             let p: DisplayNameParam = parse(params)?;
