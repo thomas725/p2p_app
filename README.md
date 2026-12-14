@@ -89,6 +89,10 @@ the smallest footprint (reads stdin, prints to stderr).
   removing them from my contact list.
 * As a user I want to share my location with selected devices and view received
   location tracks.
+* As a user I want to bind another of my devices to my account so my devices
+  share one identity.
+* As a user I want to send and accept friend requests so I can connect with
+  known peers.
 * As a user I want DMs and call prompts to show the peer's resolved display
   name (nickname/petname or short identifier) instead of a raw peer ID.
 * As a user I want device-binding requests to show the requesting device's
