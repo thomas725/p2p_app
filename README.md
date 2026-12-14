@@ -87,6 +87,8 @@ the smallest footprint (reads stdin, prints to stderr).
   they remain recognizable before a nickname is known.
 * As a user I want to mute/block a peer so I stop receiving their traffic without
   removing them from my contact list.
+* As a user I want to share my location with selected devices and view received
+  location tracks.
 * As a user I want DMs and call prompts to show the peer's resolved display
   name (nickname/petname or short identifier) instead of a raw peer ID.
 * As a user I want device-binding requests to show the requesting device's
