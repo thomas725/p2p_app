@@ -370,15 +370,17 @@ fn maybe_announce(_swarm: &mut Swarm<AppBehaviour>) {
     if !crate::net_diag::announce_due() {
         return;
     }
-    // The public IPFS/Amino DHT rejects custom /p2p-chat/peer/... records, so
-    // put_record cannot succeed there. Peer discovery uses Kademlia peer routing
-    // (get_closest_peers -> PeerInfo) instead; see docs/peer_discovery_by_id.md.
-    // Keep the status explicit rather than spamming failed put_record attempts.
+    // Private DHT mode is reserved for a future private swarm where custom
+    // records may be valid. Public IPFS/Amino DHT rejects /p2p-chat/peer/...
+    // records, so do not spam put_record there; peer routing is used instead.
     crate::net_diag::record_dht_announce_attempt();
-    crate::net_diag::record_dht_announce_result(
-        false,
-        "Not published: public IPFS DHT rejects custom records (peer routing is used)",
-    );
+    let message = match crate::settings::dht_mode() {
+        crate::settings::DhtMode::Private => {
+            "Private DHT announcement not implemented yet (peer routing is used)"
+        }
+        _ => "Not published: public IPFS DHT rejects custom records (peer routing is used)",
+    };
+    crate::net_diag::record_dht_announce_result(false, message);
 }
 
 /// Circuit-relay reservation bookkeeping for one running node.
