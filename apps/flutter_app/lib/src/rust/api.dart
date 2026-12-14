@@ -488,6 +488,10 @@ Future<void> deleteGroup({required String groupId}) =>
 Future<String> groupJoinedNotice({required String displayName}) =>
     RustLib.instance.api.crateApiGroupJoinedNotice(displayName: displayName);
 
+/// Canonical error text shown when a group invite cannot be accepted.
+Future<String> groupInviteFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiGroupInviteFailedNotice(err: err);
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

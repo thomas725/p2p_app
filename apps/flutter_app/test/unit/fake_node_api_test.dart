@@ -25,4 +25,12 @@ void main() {
       'Joined group: Team Rocket',
     );
   });
+
+  test('FakeNodeApi.groupInviteFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.groupInviteFailedNotice(error: 'db locked'),
+      'Failed to accept group invite: db locked',
+    );
+  });
 }

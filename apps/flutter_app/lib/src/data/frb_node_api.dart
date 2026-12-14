@@ -414,6 +414,10 @@ class FrbNodeApi implements NodeApi {
       bridge.groupJoinedNotice(displayName: displayName);
 
   @override
+  Future<String> groupInviteFailedNotice({required String error}) =>
+      bridge.groupInviteFailedNotice(err: error);
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);

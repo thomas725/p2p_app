@@ -600,6 +600,12 @@ pub fn group_joined_notice(display_name: &str) -> String {
     crate::fmt::group_joined_notice(display_name)
 }
 
+/// Canonical error text shown when a group invite cannot be accepted.
+#[must_use]
+pub fn group_invite_failed_notice(err: &str) -> String {
+    crate::fmt::group_invite_failed_notice(err)
+}
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

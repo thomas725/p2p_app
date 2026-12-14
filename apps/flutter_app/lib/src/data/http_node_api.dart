@@ -1066,6 +1066,10 @@ class HttpNodeApi implements NodeApi {
       await _call('groupJoinedNotice', {'displayName': displayName}) as String;
 
   @override
+  Future<String> groupInviteFailedNotice({required String error}) async =>
+      await _call('groupInviteFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

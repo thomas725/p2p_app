@@ -1776,3 +1776,28 @@ async fn dispatch_group_joined_notice_returns_notice() {
         json!({"id": 10, "ok": "Joined group: Team Rocket"})
     );
 }
+
+#[tokio::test]
+async fn dispatch_group_invite_failed_notice_requires_params() {
+    let response =
+        frame(r#"{"id": 11, "method": "groupInviteFailedNotice", "params": null}"#).await;
+    assert_eq!(response["id"], 11);
+    assert!(
+        response["err"]
+            .as_str()
+            .expect("err")
+            .starts_with("invalid params:")
+    );
+}
+
+#[tokio::test]
+async fn dispatch_group_invite_failed_notice_returns_notice() {
+    let response = frame(
+        r#"{"id": 12, "method": "groupInviteFailedNotice", "params": {"error": "db locked"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 12, "ok": "Failed to accept group invite: db locked"})
+    );
+}

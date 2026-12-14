@@ -787,10 +787,16 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (e) {
       debugPrint('Failed to accept group invite: $e');
+      String notice;
+      try {
+        notice = await nodeApi.groupInviteFailedNotice(error: e.toString());
+      } catch (_) {
+        notice = 'Failed to accept group invite: $e';
+      }
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to accept group invite: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(notice)));
       }
     } finally {
       _refreshGroups();
