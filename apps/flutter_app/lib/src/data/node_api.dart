@@ -415,6 +415,9 @@ abstract class NodeApi {
   /// Canonical error text shown when publishing a share revision fails.
   Future<String> sharePublishFailedNotice({required String error});
 
+  /// Canonical notice shown when publishing the initial share revision is requested.
+  Future<String> shareInitialRevisionNoPreviousNotice();
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

@@ -315,6 +315,12 @@ pub const fn no_discovered_share_selected_notice() -> &'static str {
     "No discovered share selected"
 }
 
+/// Notice shown when publishing the initial share revision is requested.
+#[must_use]
+pub const fn share_initial_revision_no_previous_notice() -> &'static str {
+    "The initial revision has no previous version to publish."
+}
+
 /// Notice shown when a web upload has no bytes.
 #[must_use]
 pub const fn share_upload_no_bytes_notice() -> &'static str {
@@ -458,6 +464,10 @@ mod tests {
         assert_eq!(
             no_discovered_share_selected_notice(),
             "No discovered share selected"
+        );
+        assert_eq!(
+            share_initial_revision_no_previous_notice(),
+            "The initial revision has no previous version to publish."
         );
         assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
         assert_eq!(

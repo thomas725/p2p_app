@@ -69,6 +69,24 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   bool _busy = false;
   String? _error;
   String? _status;
+  String _initialRevisionNotice =
+      'The initial revision has no previous version to publish.';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadInitialRevisionNotice();
+  }
+
+  Future<void> _loadInitialRevisionNotice() async {
+    try {
+      final message = await nodeApi.shareInitialRevisionNoPreviousNotice();
+      if (!mounted) return;
+      setState(() => _initialRevisionNotice = message);
+    } catch (_) {
+      // Keep the local fallback.
+    }
+  }
 
   @override
   void didUpdateWidget(covariant SharePublishSection oldWidget) {
@@ -248,8 +266,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       else
         _peerDropdown(peerId),
       const SizedBox(height: 8),
-      if (!_hasPreviousRevision(manifest))
-        const Text('The initial revision has no previous version to publish.'),
+      if (!_hasPreviousRevision(manifest)) Text(_initialRevisionNotice),
       _publishActions(manifest),
     ];
   }

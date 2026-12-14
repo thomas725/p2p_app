@@ -502,6 +502,10 @@ class FrbNodeApi implements NodeApi {
       bridge.sharePublishFailedNotice(err: error);
 
   @override
+  Future<String> shareInitialRevisionNoPreviousNotice() =>
+      bridge.shareInitialRevisionNoPreviousNotice();
+
+  @override
   Future<String> buildLocationMessage({
     required location.LocationShareInput input,
   }) => RustLib.instance.api.crateApiLocationBuildLocationMessage(input: input);

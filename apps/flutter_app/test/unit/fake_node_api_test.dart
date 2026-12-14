@@ -189,4 +189,15 @@ void main() {
       'Publish failed: rejected',
     );
   });
+
+  test(
+    'FakeNodeApi.shareInitialRevisionNoPreviousNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareInitialRevisionNoPreviousNotice(),
+        'The initial revision has no previous version to publish.',
+      );
+    },
+  );
 }

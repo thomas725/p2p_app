@@ -732,6 +732,12 @@ pub fn share_publish_failed_notice(err: &str) -> String {
     crate::fmt::share_publish_failed_notice(err)
 }
 
+/// Canonical notice shown when publishing the initial share revision is requested.
+#[must_use]
+pub fn share_initial_revision_no_previous_notice() -> String {
+    crate::fmt::share_initial_revision_no_previous_notice().to_owned()
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

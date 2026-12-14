@@ -576,6 +576,10 @@ Future<String> shareUploadFileFailedNotice({required String err}) =>
 Future<String> sharePublishFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiSharePublishFailedNotice(err: err);
 
+/// Canonical notice shown when publishing the initial share revision is requested.
+Future<String> shareInitialRevisionNoPreviousNotice() =>
+    RustLib.instance.api.crateApiShareInitialRevisionNoPreviousNotice();
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

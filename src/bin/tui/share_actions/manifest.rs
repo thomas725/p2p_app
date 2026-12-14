@@ -247,7 +247,7 @@ pub fn publish_share_snapshot(
         return;
     }
     let Some(base_revision) = manifest.revision.checked_sub(1) else {
-        s.popup = Some("The initial revision has no previous version to publish".to_string());
+        s.popup = Some(p2p_app::fmt::share_initial_revision_no_previous_notice().to_string());
         return;
     };
     let Some(peer_id) = s.selected_share_peer_id() else {
