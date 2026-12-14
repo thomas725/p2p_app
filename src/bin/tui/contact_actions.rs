@@ -199,18 +199,26 @@ pub(super) fn toggle_peer_block(
                     })
                     .is_err()
                 {
-                    s.popup = Some(format!(
-                        "Blocked {peer_id}, but failed to queue disconnect (node not running)"
-                    ));
+                    s.popup = Some(
+                        "Peer blocked, but disconnect could not be queued (node not running)"
+                            .to_string(),
+                    );
                     p2plog_debug(format!(
                         "Blocked peer {peer_id} but failed to queue disconnect"
                     ));
                     return;
                 }
             }
-            let action = if now_blocked { "Blocked" } else { "Unblocked" };
-            s.popup = Some(format!("{action} {peer_id}"));
-            p2plog_debug(format!("{action} peer {peer_id}"));
+            let message = if now_blocked {
+                "Peer blocked: its traffic is now dropped.".to_string()
+            } else {
+                "Peer unblocked.".to_string()
+            };
+            s.popup = Some(message);
+            p2plog_debug(format!(
+                "{} peer {peer_id}",
+                if now_blocked { "Blocked" } else { "Unblocked" }
+            ));
         }
         Err(e) => {
             s.popup = Some(format!("Blocklist error: {e}"));

@@ -991,12 +991,9 @@ fn test_blocklist_toggle_from_peer_info_tab() {
     ));
     assert!(state.blocked_peers.contains(&peer_id));
     assert!(p2p_app::blocklist::is_blocked(&peer_id));
-    assert!(
-        state
-            .popup
-            .as_deref()
-            .unwrap_or_default()
-            .contains("Blocked")
+    assert_eq!(
+        state.popup.as_deref(),
+        Some("Peer blocked: its traffic is now dropped.")
     );
 
     // Second press unmutes it again (and queues no disconnect).
@@ -1004,13 +1001,7 @@ fn test_blocklist_toggle_from_peer_info_tab() {
     assert!(swarm_cmd_rx.try_recv().is_err());
     assert!(!state.blocked_peers.contains(&peer_id));
     assert!(!p2p_app::blocklist::is_blocked(&peer_id));
-    assert!(
-        state
-            .popup
-            .as_deref()
-            .unwrap_or_default()
-            .contains("Unblocked")
-    );
+    assert_eq!(state.popup.as_deref(), Some("Peer unblocked."));
 
     p2p_app::db::reset_db_url();
 }
@@ -1041,8 +1032,10 @@ fn test_blocklist_toggle_reports_disconnect_queue_failure() {
     assert!(state.blocked_peers.contains(&peer_id));
     assert!(p2p_app::blocklist::is_blocked(&peer_id));
     let popup = state.popup.as_deref().unwrap_or_default();
-    assert!(popup.contains("Blocked"), "{popup}");
-    assert!(popup.contains("failed to queue disconnect"), "{popup}");
+    assert_eq!(
+        popup,
+        "Peer blocked, but disconnect could not be queued (node not running)"
+    );
 
     p2p_app::db::reset_db_url();
 }
