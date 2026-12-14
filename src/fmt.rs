@@ -159,6 +159,18 @@ pub fn group_invite_failed_notice(err: &str) -> String {
     format!("Failed to accept group invite: {err}")
 }
 
+/// Confirmation shown after leaving a group locally.
+#[must_use]
+pub fn group_left_notice(display_name: &str) -> String {
+    format!("Left group \"{display_name}\".")
+}
+
+/// Error shown when leaving a group fails.
+#[must_use]
+pub fn group_leave_failed_notice(err: &str) -> String {
+    format!("Failed to leave group: {err}")
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(

@@ -438,7 +438,7 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
         device_pubkey: vec![1],
     });
     let text = render_popup_text(&state).expect("device prompt wins");
-    assert!(text.contains("Device-binding intro"));
+    assert!(text.contains("Link device to my account?"));
     assert!(!text.contains("Leave group"));
 }
 

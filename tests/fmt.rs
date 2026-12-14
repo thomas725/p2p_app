@@ -396,3 +396,19 @@ fn test_group_invite_failed_notice() {
         "Failed to accept group invite: db locked"
     );
 }
+
+#[test]
+fn test_group_left_notice() {
+    assert_eq!(
+        p2p_app::fmt::group_left_notice("Team Rocket"),
+        "Left group \"Team Rocket\"."
+    );
+}
+
+#[test]
+fn test_group_leave_failed_notice() {
+    assert_eq!(
+        p2p_app::fmt::group_leave_failed_notice("db locked"),
+        "Failed to leave group: db locked"
+    );
+}

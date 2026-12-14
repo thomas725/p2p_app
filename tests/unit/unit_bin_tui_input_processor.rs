@@ -3800,6 +3800,11 @@ fn test_group_leave_confirmation_deletes_and_unsubscribes() {
 
         let s = state.lock().await;
         assert!(s.group_leave_prompt.is_none(), "prompt consumed");
+        assert_eq!(
+            s.popup.as_deref(),
+            Some("Left group \"Team Rocket\"."),
+            "successful leave shows confirmation"
+        );
         assert!(
             s.group_summaries
                 .iter()
@@ -3862,7 +3867,7 @@ fn test_group_leave_failure_keeps_confirmation_for_retry() {
         assert!(
             s.popup
                 .as_deref()
-                .is_some_and(|popup| popup.contains("Could not leave group")),
+                .is_some_and(|popup| popup.contains("Failed to leave group")),
             "failure should be visible: {:?}",
             s.popup
         );

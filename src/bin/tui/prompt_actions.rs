@@ -204,6 +204,7 @@ async fn confirm_group_leave(state: &SharedState, swarm_cmd_tx: &mpsc::Sender<Sw
                 s.group_leave_prompt = None;
             }
             s.apply_group_leave(&prompt.group_id);
+            s.popup = Some(p2p_app::fmt::group_left_notice(&prompt.display_name));
             drop(s);
             p2plog_debug(format!(
                 "Left group: {} ({})",
@@ -211,7 +212,7 @@ async fn confirm_group_leave(state: &SharedState, swarm_cmd_tx: &mpsc::Sender<Sw
             ));
         }
         Err(e) => {
-            let message = format!("Could not leave group: {e}");
+            let message = p2p_app::fmt::group_leave_failed_notice(&e.to_string());
             state.lock().await.popup = Some(message.clone());
             p2plog_debug(message);
         }

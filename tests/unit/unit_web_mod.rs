@@ -1801,3 +1801,51 @@ async fn dispatch_group_invite_failed_notice_returns_notice() {
         json!({"id": 12, "ok": "Failed to accept group invite: db locked"})
     );
 }
+
+#[tokio::test]
+async fn dispatch_group_left_notice_requires_params() {
+    let response = frame(r#"{"id": 13, "method": "groupLeftNotice", "params": null}"#).await;
+    assert_eq!(response["id"], 13);
+    assert!(
+        response["err"]
+            .as_str()
+            .expect("err")
+            .starts_with("invalid params:")
+    );
+}
+
+#[tokio::test]
+async fn dispatch_group_left_notice_returns_notice() {
+    let response = frame(
+        r#"{"id": 14, "method": "groupLeftNotice", "params": {"displayName": "Team Rocket"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 14, "ok": "Left group \"Team Rocket\"."})
+    );
+}
+
+#[tokio::test]
+async fn dispatch_group_leave_failed_notice_requires_params() {
+    let response = frame(r#"{"id": 15, "method": "groupLeaveFailedNotice", "params": null}"#).await;
+    assert_eq!(response["id"], 15);
+    assert!(
+        response["err"]
+            .as_str()
+            .expect("err")
+            .starts_with("invalid params:")
+    );
+}
+
+#[tokio::test]
+async fn dispatch_group_leave_failed_notice_returns_notice() {
+    let response = frame(
+        r#"{"id": 16, "method": "groupLeaveFailedNotice", "params": {"error": "db locked"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 16, "ok": "Failed to leave group: db locked"})
+    );
+}

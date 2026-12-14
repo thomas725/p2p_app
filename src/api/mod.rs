@@ -606,6 +606,18 @@ pub fn group_invite_failed_notice(err: &str) -> String {
     crate::fmt::group_invite_failed_notice(err)
 }
 
+/// Canonical confirmation text shown after leaving a group locally.
+#[must_use]
+pub fn group_left_notice(display_name: &str) -> String {
+    crate::fmt::group_left_notice(display_name)
+}
+
+/// Canonical error text shown when leaving a group fails.
+#[must_use]
+pub fn group_leave_failed_notice(err: &str) -> String {
+    crate::fmt::group_leave_failed_notice(err)
+}
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

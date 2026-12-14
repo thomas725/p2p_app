@@ -619,6 +619,24 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
             let p: P = parse(params)?;
             ok(api::group_invite_failed_notice(&p.error))
         }
+        "groupLeftNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                display_name: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::group_left_notice(&p.display_name))
+        }
+        "groupLeaveFailedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                error: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::group_leave_failed_notice(&p.error))
+        }
         "networkSizeLabel" => {
             let p: PeerCountParams = parse(params)?;
             ok(api::network_size_label(p.peer_count))
