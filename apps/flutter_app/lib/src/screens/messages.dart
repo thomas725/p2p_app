@@ -11,6 +11,7 @@ import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart'
     show openRemoteUrlOverride;
 import 'package:p2p_app_flutter/src/util/reply.dart';
+import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 
 // ────────────────────────────────────────────────────────────────────────────
@@ -246,19 +247,18 @@ Future<List<int>> deleteSelectedMessages(
     }
   }
 
-  String summary;
-  try {
-    summary = await nodeApi.messageDeleteSummaryNotice(
+  final noun = deleted.length == 1 ? 'message' : 'messages';
+  var fallback = 'Deleted ${deleted.length} sent $noun on this device';
+  if (failed != 0) {
+    fallback = '$fallback; $failed failed';
+  }
+  final summary = await resolveNotice(
+    () => nodeApi.messageDeleteSummaryNotice(
       deleted: deleted.length,
       failed: failed,
-    );
-  } catch (_) {
-    final noun = deleted.length == 1 ? 'message' : 'messages';
-    summary = 'Deleted ${deleted.length} sent $noun on this device';
-    if (failed != 0) {
-      summary = '$summary; $failed failed';
-    }
-  }
+    ),
+    fallback: fallback,
+  );
   if (messenger.mounted) {
     messenger.showSnackBar(
       SnackBar(content: Text(summary), duration: const Duration(seconds: 3)),
@@ -303,12 +303,10 @@ Future<ChatMessage?> editSelectedMessage(
   );
   if (content == null) return null;
   if (content.isEmpty) {
-    String notice;
-    try {
-      notice = await nodeApi.messageBodyEmptyNotice();
-    } catch (_) {
-      notice = 'Message body cannot be empty';
-    }
+    final notice = await resolveNotice(
+      nodeApi.messageBodyEmptyNotice,
+      fallback: 'Message body cannot be empty',
+    );
     if (messenger.mounted) {
       messenger.showSnackBar(SnackBar(content: Text(notice)));
     }
@@ -322,12 +320,10 @@ Future<ChatMessage?> editSelectedMessage(
     );
     return original.withEditedBody(content);
   } catch (e) {
-    String notice;
-    try {
-      notice = await nodeApi.messageEditFailedNotice(error: e.toString());
-    } catch (_) {
-      notice = 'Could not edit message: $e';
-    }
+    final notice = await resolveNotice(
+      () => nodeApi.messageEditFailedNotice(error: e.toString()),
+      fallback: 'Could not edit message: $e',
+    );
     if (messenger.mounted) {
       messenger.showSnackBar(SnackBar(content: Text(notice)));
     }
