@@ -5018,6 +5018,88 @@ fn test_delete_key_then_esc_cancels_group_delete() {
 }
 
 #[test]
+#[serial]
+fn test_delete_message_failure_keeps_confirmation_for_retry() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("delete-fail.db");
+    p2p_app::db::set_db_url(db_path.to_str().expect("db path"));
+    p2p_app::db::init_database().expect("init db");
+
+    let rt = tokio::runtime::Runtime::new().expect("runtime");
+    rt.block_on(async {
+        let saved = p2p_app::save_message_with_meta(
+            "dm delete fail",
+            Some("peer-fail-dm"),
+            "test-net",
+            true,
+            Some("peer-fail-dm"),
+            saved_broadcast_meta(),
+        )
+        .expect("save dm message");
+        p2p_app::messages::mark_message_sent(saved.id).expect("mark sent");
+
+        let mut s = test_app_state();
+        let tab = s.dynamic_tabs.add_dm_tab("peer-fail-dm".to_string());
+        s.active_tab = tab;
+        s.dm_messages.insert(
+            "peer-fail-dm".to_string(),
+            std::collections::VecDeque::from(["dm delete fail".to_string()]),
+        );
+        s.dm_message_ids.insert(
+            "peer-fail-dm".to_string(),
+            std::collections::VecDeque::from([Some("dm-fail-wire".to_string())]),
+        );
+        s.dm_message_db_ids.insert(
+            "peer-fail-dm".to_string(),
+            std::collections::VecDeque::from([Some(saved.id)]),
+        );
+        let state = Arc::new(Mutex::new(s));
+        let (swarm_cmd_tx, _) = mpsc::channel(4);
+        let (render_tx, _) = mpsc::channel(4);
+
+        let _ = process_key_event(delete_key(), &state, &swarm_cmd_tx, &render_tx).await;
+        assert!(state.lock().await.delete_message_prompt.is_some());
+
+        let moved_db_path = dir.path().join("delete-fail.db.saved");
+        std::fs::rename(&db_path, &moved_db_path).expect("move db out of the way");
+        std::fs::create_dir(&db_path).expect("block db path");
+
+        let _ = process_key_event(
+            KeyEvent::new(KeyCode::Enter, KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+
+        let s = state.lock().await;
+        let prompt = s
+            .delete_message_prompt
+            .as_ref()
+            .expect("failed delete keeps confirmation open");
+        assert_eq!(prompt.message_id, saved.id);
+        assert!(
+            s.popup
+                .as_deref()
+                .is_some_and(|popup| popup.contains("Could not delete message")),
+            "failure should be visible: {:?}",
+            s.popup
+        );
+        drop(s);
+
+        // Restore the DB path so the lock reset below can clean up.
+        std::fs::remove_dir(&db_path).expect("remove blocking dir");
+        std::fs::rename(&moved_db_path, &db_path).expect("restore db");
+    });
+
+    p2p_app::db::release_db_lock();
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_delete_key_then_enter_deletes_sent_group_message() {
     with_local_delete_db(|| {
         let rt = tokio::runtime::Runtime::new().expect("runtime");

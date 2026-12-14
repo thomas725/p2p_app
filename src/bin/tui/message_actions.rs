@@ -33,8 +33,8 @@ pub(super) fn arm_delete_prompt(
 /// is sent over the swarm — other peers keep their copy (US-005).
 pub(super) async fn confirm_delete_message(state: &SharedState) {
     let prompt = {
-        let mut s = state.lock().await;
-        s.delete_message_prompt.take()
+        let s = state.lock().await;
+        s.delete_message_prompt.clone()
     };
     let Some(prompt) = prompt else {
         return;
@@ -42,6 +42,12 @@ pub(super) async fn confirm_delete_message(state: &SharedState) {
     match p2p_app::api::delete_message(prompt.message_id, prompt.is_group) {
         Ok(()) => {
             let mut s = state.lock().await;
+            if s.delete_message_prompt
+                .as_ref()
+                .is_some_and(|active| active.message_id == prompt.message_id)
+            {
+                s.delete_message_prompt = None;
+            }
             if s.remove_deleted_message(&prompt) {
                 p2plog_debug(format!("Deleted message {} locally", prompt.message_id));
             } else {
