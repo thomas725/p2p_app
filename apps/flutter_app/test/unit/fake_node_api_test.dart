@@ -135,4 +135,15 @@ void main() {
       'Could not add share file: missing',
     );
   });
+
+  test(
+    'FakeNodeApi.shareBindFolderRequiredNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareBindFolderRequiredNotice(),
+        'Bind a local folder before taking a snapshot.',
+      );
+    },
+  );
 }

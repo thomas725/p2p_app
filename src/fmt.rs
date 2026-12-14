@@ -279,6 +279,12 @@ pub fn share_files_added_notice(file_count: usize, name: &str, revision: u64) ->
     format!("Added {file_count} file(s) to {name} (revision {revision})")
 }
 
+/// Notice shown when a share snapshot is requested before a folder is bound.
+#[must_use]
+pub const fn share_bind_folder_required_notice() -> &'static str {
+    "Bind a local folder before taking a snapshot."
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -371,6 +377,10 @@ mod tests {
         assert_eq!(
             share_files_added_notice(2, "Docs", 4),
             "Added 2 file(s) to Docs (revision 4)"
+        );
+        assert_eq!(
+            share_bind_folder_required_notice(),
+            "Bind a local folder before taking a snapshot."
         );
     }
 }

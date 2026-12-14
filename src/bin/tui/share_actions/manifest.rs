@@ -205,7 +205,7 @@ pub fn snapshot_share_folder(s: &mut super::super::state::AppState) {
         return;
     };
     let Some(root) = share.local_root.clone() else {
-        s.popup = Some("Bind a local folder with b first".to_string());
+        s.popup = Some(p2p_app::fmt::share_bind_folder_required_notice().to_string());
         return;
     };
     match p2p_app::shares::snapshot_share(&share.share_id, std::path::Path::new(&root)) {

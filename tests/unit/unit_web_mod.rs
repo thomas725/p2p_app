@@ -188,6 +188,12 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 115, "ok": crate::fmt::message_body_empty_notice()})
     );
     let response =
+        frame(r#"{"id": 1150, "method": "shareBindFolderRequiredNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1150, "ok": crate::fmt::share_bind_folder_required_notice()})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]
@@ -1295,6 +1301,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getLocationDefaults",
         "getDbEncryptionMode",
         "messageBodyEmptyNotice",
+        "shareBindFolderRequiredNotice",
         "listLocationRecipients",
         "editedMarker",
     ] {

@@ -343,9 +343,14 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     if (_folderBusy || snapshot == null) return;
     final root = _share.localRoot;
     if (root == null) {
-      setState(
-        () => _folderError = 'Bind a local folder before taking a snapshot.',
-      );
+      String message;
+      try {
+        message = await nodeApi.shareBindFolderRequiredNotice();
+      } catch (_) {
+        message = 'Bind a local folder before taking a snapshot.';
+      }
+      if (!mounted) return;
+      setState(() => _folderError = message);
       return;
     }
     setState(() {
