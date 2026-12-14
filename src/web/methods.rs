@@ -621,26 +621,37 @@ fn groups(method: &str, params: Value) -> Result<Value, String> {
 }
 
 /// Shared user-facing notice strings.
-fn notices(method: &str, params: Value) -> Result<Value, String> {
+fn error_notice(params: Value, f: fn(&str) -> String) -> Result<Value, String> {
     #[derive(serde::Deserialize)]
     #[serde(rename_all = "camelCase")]
-    struct DisplayNameParam {
-        display_name: String,
-    }
-    #[derive(serde::Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct ErrorParam {
+    struct P {
         error: String,
     }
-    let error_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
-        let p: ErrorParam = parse(params)?;
-        ok(f(&p.error))
-    };
-    let display_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
-        let p: DisplayNameParam = parse(params)?;
-        ok(f(&p.display_name))
-    };
+    let p: P = parse(params)?;
+    ok(f(&p.error))
+}
 
+fn name_notice(params: Value, f: fn(&str) -> String) -> Result<Value, String> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct P {
+        name: String,
+    }
+    let p: P = parse(params)?;
+    ok(f(&p.name))
+}
+
+fn display_notice(params: Value, f: fn(&str) -> String) -> Result<Value, String> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct P {
+        display_name: String,
+    }
+    let p: P = parse(params)?;
+    ok(f(&p.display_name))
+}
+
+fn notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
         "messageEditFailedNotice" => error_notice(params, crate::fmt::message_edit_failed_notice),
@@ -666,24 +677,6 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
 }
 
 fn share_notices(method: &str, params: Value) -> Result<Value, String> {
-    #[derive(serde::Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct ErrorParam {
-        error: String,
-    }
-    #[derive(serde::Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct NameParam {
-        name: String,
-    }
-    let error_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
-        let p: ErrorParam = parse(params)?;
-        ok(f(&p.error))
-    };
-    let name_notice = |params: Value, f: fn(&str) -> String| -> Result<Value, String> {
-        let p: NameParam = parse(params)?;
-        ok(f(&p.name))
-    };
     match method {
         "shareDeleteFailedNotice" => error_notice(params, api::share_delete_failed_notice),
         "shareDeletedNotice" => name_notice(params, api::share_deleted_notice),
