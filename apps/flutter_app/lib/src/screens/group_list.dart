@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
+import 'package:p2p_app_flutter/src/util/notice.dart';
 
 /// Groups tab: the list of joined group chats plus a create/join button.
 /// Tapping a group opens its full-screen chat via [onOpenGroup]; creating a
@@ -87,14 +88,10 @@ class _GroupListState extends State<GroupList> {
         ).showSnackBar(SnackBar(content: Text(notice)));
       }
     } catch (e) {
-      String notice;
-      try {
-        notice = await widget.nodeApi.groupLeaveFailedNotice(
-          error: e.toString(),
-        );
-      } catch (_) {
-        notice = 'Failed to leave group: $e';
-      }
+      final notice = await resolveNotice(
+        () => widget.nodeApi.groupLeaveFailedNotice(error: e.toString()),
+        fallback: 'Failed to leave group: $e',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
@@ -228,14 +225,10 @@ class _CreateGroupDialogState extends State<_CreateGroupDialog> {
       await widget.onCreateGroup(name);
       if (mounted) Navigator.of(context).pop(name);
     } catch (e) {
-      String message;
-      try {
-        message = await widget.nodeApi.groupCreateFailedNotice(
-          error: e.toString(),
-        );
-      } catch (_) {
-        message = 'Could not create/join group: $e';
-      }
+      final message = await resolveNotice(
+        () => widget.nodeApi.groupCreateFailedNotice(error: e.toString()),
+        fallback: 'Could not create/join group: $e',
+      );
       if (!mounted) return;
       setState(() {
         _submitting = false;

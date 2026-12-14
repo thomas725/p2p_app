@@ -17,20 +17,10 @@ import 'package:p2p_app_flutter/src/util/attachments.dart'
     show pickFileOverride;
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride, PickFilesOverride;
+import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
-
-Future<String> _resolveNotice(
-  Future<String> Function() load, {
-  required String fallback,
-}) async {
-  try {
-    return await load();
-  } catch (_) {
-    return fallback;
-  }
-}
 
 class ShareDetailScreen extends StatefulWidget {
   const ShareDetailScreen({
@@ -279,7 +269,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       await _reload();
     } catch (e) {
       final error = e.toString();
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => failureNotice(error),
         fallback: fallbackMessage(error),
       );
@@ -302,7 +292,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     try {
       root = await pick();
     } catch (e) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.sharePickFolderFailedNotice(error: e.toString()),
         fallback: 'Failed to pick folder: $e',
       );
@@ -353,7 +343,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     if (_folderBusy || snapshot == null) return;
     final root = _share.localRoot;
     if (root == null) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.shareBindFolderRequiredNotice(),
         fallback: 'Bind a local folder before taking a snapshot.',
       );
@@ -422,7 +412,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     try {
       paths = await pick();
     } catch (e) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.sharePickFilesFailedNotice(error: e.toString()),
         fallback: 'Failed to pick files: $e',
       );
@@ -458,7 +448,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         }
         setState(() => _folderError = null);
       } else {
-        final message = await _resolveNotice(
+        final message = await resolveNotice(
           () => nodeApi.shareAddFilesFailedNotice(error: e.toString()),
           fallback: 'Could not add share file: $e',
         );
@@ -486,7 +476,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       final bytes = picked.bytes;
       if (bytes == null) {
         // On native transports the picker yields a path; web uploads bytes.
-        final message = await _resolveNotice(
+        final message = await resolveNotice(
           () => nodeApi.shareUploadNoBytesNotice(),
           fallback: 'No bytes to upload.',
         );
@@ -501,7 +491,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.shareUploadFileFailedNotice(error: e.toString()),
         fallback: 'Failed to upload file: $e',
       );
@@ -846,7 +836,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       setState(() => _share = updated);
     } catch (e) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.shareVisibilityChangeFailedNotice(error: e.toString()),
         fallback: 'Could not change share visibility: $e',
       );
@@ -917,7 +907,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.shareGrantRevokeFailedNotice(
           userId: grant.userId,
           error: e.toString(),
@@ -1005,7 +995,7 @@ class _DeleteShareDialogState extends State<_DeleteShareDialog> {
       await widget.onSubmit();
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.shareDeleteFailedNotice(error: e.toString()),
         fallback: 'Could not delete share: $e',
       );
@@ -1105,7 +1095,7 @@ class _AddGrantDialogState extends State<_AddGrantDialog> {
       await widget.onSubmit(userId, _mode);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      final message = await _resolveNotice(
+      final message = await resolveNotice(
         () => nodeApi.shareGrantSetFailedNotice(error: e.toString()),
         fallback: 'Could not set grant: $e',
       );
