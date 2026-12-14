@@ -5,7 +5,7 @@
 //! prompt text and opens the resulting chat tab.
 
 use super::state::AppState;
-use p2p_app::{InputMode, SwarmCommand, p2plog_debug};
+use p2p_app::{InputMode, SwarmCommand, p2plog_debug, p2plog_error};
 use tokio::sync::mpsc;
 
 /// Creates or joins a public group by name: persists it, subscribes to its
@@ -37,7 +37,7 @@ pub(super) async fn create_or_join_group(
             state.popup = if subscribe_ok {
                 None
             } else {
-                p2p_app::p2plog_error(format!(
+                p2plog_error(format!(
                     "Failed to subscribe to created/joined group {group_id}"
                 ));
                 Some("Failed to subscribe group (node not running)".to_string())
