@@ -285,6 +285,12 @@ pub const fn share_bind_folder_required_notice() -> &'static str {
     "Bind a local folder before taking a snapshot."
 }
 
+/// Notice shown when a share action needs a selected share.
+#[must_use]
+pub const fn no_share_selected_notice() -> &'static str {
+    "No share selected"
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -382,6 +388,7 @@ mod tests {
             share_bind_folder_required_notice(),
             "Bind a local folder before taking a snapshot."
         );
+        assert_eq!(no_share_selected_notice(), "No share selected");
     }
 }
 

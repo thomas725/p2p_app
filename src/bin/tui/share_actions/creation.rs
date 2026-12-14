@@ -45,7 +45,7 @@ pub fn confirm_create_share(s: &mut super::super::state::AppState) {
 /// now; while the prompt is open no key can move the share selection.
 pub fn arm_share_delete(s: &mut super::super::state::AppState) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     s.begin_share_delete(share.share_id.clone(), share.name);
@@ -98,7 +98,7 @@ pub async fn confirm_share_delete(state: &SharedState) {
 /// Rust validates and canonicalises the folder when the prompt is committed.
 pub fn arm_bind_share(s: &mut super::super::state::AppState) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     s.begin_bind_share(share.share_id, share.local_root.as_deref());
@@ -109,7 +109,7 @@ pub fn arm_bind_share(s: &mut super::super::state::AppState) {
 /// here; Rust validates the source and stores the blob when the prompt commits.
 pub fn arm_add_share_files(s: &mut super::super::state::AppState) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     s.begin_add_share_files(share.share_id);

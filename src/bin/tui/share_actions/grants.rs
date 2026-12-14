@@ -60,7 +60,7 @@ pub fn arm_add_share_grant(s: &mut super::super::state::AppState) {
         .get(s.share_selection)
         .map(|share| (share.share_id.clone(), share.kind))
     else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     if kind != p2p_app::shares::ShareKind::Private {
@@ -77,7 +77,7 @@ pub fn arm_revoke_share_grant(s: &mut super::super::state::AppState) {
         .get(s.share_selection)
         .map(|share| (share.share_id.clone(), share.kind))
     else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     if kind != p2p_app::shares::ShareKind::Private {
@@ -105,7 +105,7 @@ pub fn apply_share_visibility(
     public_write: bool,
 ) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     let Some(owner) = s.own_user_id.clone() else {
@@ -138,7 +138,7 @@ pub fn apply_share_visibility(
 /// `p` flips private/public; `w` toggles anonymous writes only on public shares.
 pub fn toggle_share_visibility(s: &mut super::super::state::AppState) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     let next = if share.kind == p2p_app::shares::ShareKind::Private {
@@ -152,7 +152,7 @@ pub fn toggle_share_visibility(s: &mut super::super::state::AppState) {
 
 pub fn toggle_share_public_write(s: &mut super::super::state::AppState) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     if share.kind != p2p_app::shares::ShareKind::Public {

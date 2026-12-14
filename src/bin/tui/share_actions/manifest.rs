@@ -64,7 +64,7 @@ pub fn arm_share_rename(s: &mut super::super::state::AppState) {
         .get(s.share_selection)
         .map(|share| share.share_id.clone())
     else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     let Some(path) = s
@@ -201,7 +201,7 @@ pub fn publish_share_deletions(
 /// path; all folder walking and blob storage live in Rust.
 pub fn snapshot_share_folder(s: &mut super::super::state::AppState) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     let Some(root) = share.local_root.clone() else {
@@ -235,7 +235,7 @@ pub fn publish_share_snapshot(
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) {
     let Some(share) = s.shares.get(s.share_selection).cloned() else {
-        s.popup = Some("No share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_share_selected_notice().to_string());
         return;
     };
     let Some(manifest) = share.manifest.clone() else {
