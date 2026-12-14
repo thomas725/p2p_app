@@ -1155,6 +1155,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Failed to leave group: $error');
   }
 
+  Future<String> Function()? messageBodyEmptyNoticeOverride;
+
+  @override
+  Future<String> messageBodyEmptyNotice() {
+    _record('messageBodyEmptyNotice');
+    final override = messageBodyEmptyNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Message body cannot be empty');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

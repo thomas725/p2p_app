@@ -111,7 +111,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "acceptDeviceBinding"
         | "getUserDevices"
         | "sendFriendRequest"
-        | "respondFriendRequest") => identity(m, params),
+        | "respondFriendRequest"
+        | "messageBodyEmptyNotice") => identity(m, params),
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
@@ -601,6 +602,7 @@ fn identity(method: &str, params: Value) -> Result<Value, String> {
             let p: NameParams = parse(params)?;
             ok(api::validate_nickname(&p.name))
         }
+        "messageBodyEmptyNotice" => ok(api::message_body_empty_notice()),
         "groupJoinedNotice" => {
             #[derive(serde::Deserialize)]
             #[serde(rename_all = "camelCase")]

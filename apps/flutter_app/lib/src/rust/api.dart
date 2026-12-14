@@ -500,6 +500,10 @@ Future<String> groupLeftNotice({required String displayName}) =>
 Future<String> groupLeaveFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiGroupLeaveFailedNotice(err: err);
 
+/// Canonical validation notice shown when a message body is empty.
+Future<String> messageBodyEmptyNotice() =>
+    RustLib.instance.api.crateApiMessageBodyEmptyNotice();
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

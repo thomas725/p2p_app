@@ -618,6 +618,12 @@ pub fn group_leave_failed_notice(err: &str) -> String {
     crate::fmt::group_leave_failed_notice(err)
 }
 
+/// Canonical validation notice shown when a message body is empty.
+#[must_use]
+pub fn message_body_empty_notice() -> String {
+    crate::fmt::message_body_empty_notice().to_owned()
+}
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

@@ -181,6 +181,12 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         response,
         json!({"id": 11, "ok": ["👍", "❤️", "😂", "🎉", "😮", "😢"]})
     );
+    let response =
+        frame(r#"{"id": 115, "method": "messageBodyEmptyNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 115, "ok": p2p_app::fmt::message_body_empty_notice()})
+    );
 
     // Network-size buckets (the label rule lives in Rust only).
     let response =
@@ -1133,6 +1139,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "listShares",
         "getLocationDefaults",
         "getDbEncryptionMode",
+        "messageBodyEmptyNotice",
         "listLocationRecipients",
         "editedMarker",
     ] {

@@ -1078,6 +1078,10 @@ class HttpNodeApi implements NodeApi {
       await _call('groupLeaveFailedNotice', {'error': error}) as String;
 
   @override
+  Future<String> messageBodyEmptyNotice() async =>
+      await _call('messageBodyEmptyNotice') as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>

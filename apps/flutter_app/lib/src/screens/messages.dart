@@ -295,10 +295,14 @@ Future<ChatMessage?> editSelectedMessage(
   );
   if (content == null) return null;
   if (content.isEmpty) {
+    String notice;
+    try {
+      notice = await nodeApi.messageBodyEmptyNotice();
+    } catch (_) {
+      notice = 'Message body cannot be empty';
+    }
     if (messenger.mounted) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Message body cannot be empty')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(notice)));
     }
     return null;
   }
