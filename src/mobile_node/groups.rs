@@ -10,6 +10,16 @@ use super::{
 };
 use crate::{current_timestamp, gen_msg_id};
 
+fn subscribe_group(group_id: &str) -> Result<(), String> {
+    if blocking_send_cmd(crate::types::SwarmCommand::SubscribeGroup {
+        group_id: group_id.to_owned(),
+    }) {
+        Ok(())
+    } else {
+        Err("failed to subscribe group (node not running)".to_string())
+    }
+}
+
 #[flutter_rust_bridge::frb(ignore)]
 pub(super) fn group_to_mobile(
     group: crate::generated::models_queryable::Group,
@@ -68,11 +78,7 @@ pub fn accept_group_invite(group_id: String) -> Result<MobileGroup, String> {
     // The swarm only receives traffic for subscribed topics, so (like
     // `create_group`) re-subscribe now or the accepted group stays silent
     // until the next restart re-joins saved groups.
-    if !blocking_send_cmd(crate::types::SwarmCommand::SubscribeGroup {
-        group_id: group_id.clone(),
-    }) {
-        return Err("failed to subscribe group (node not running)".to_string());
-    }
+    subscribe_group(&group_id)?;
     let member_count = crate::groups::get_group_member_count(&group_id)
         .unwrap_or_default()
         .max(0);
@@ -91,11 +97,7 @@ pub fn accept_group_invite(group_id: String) -> Result<MobileGroup, String> {
 #[flutter_rust_bridge::frb(ignore)]
 pub fn create_group(name: &str) -> Result<MobileGroup, String> {
     let group = crate::groups::create_public_group(name).map_err(|e| e.to_string())?;
-    if !blocking_send_cmd(crate::types::SwarmCommand::SubscribeGroup {
-        group_id: group.group_id.clone(),
-    }) {
-        return Err("failed to subscribe group (node not running)".to_string());
-    }
+    subscribe_group(&group.group_id)?;
     let member_count = crate::groups::get_group_member_count(&group.group_id)
         .unwrap_or_default()
         .max(0);
