@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
+import 'package:p2p_app_flutter/src/util/notice.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
@@ -263,12 +264,10 @@ class _CreateShareDialogState extends State<_CreateShareDialog> {
       await widget.onSubmit(name);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.shareCreateFailedNotice(error: e.toString());
-      } catch (_) {
-        message = 'Could not create share: $e';
-      }
+      final message = await resolveNotice(
+        () => nodeApi.shareCreateFailedNotice(error: e.toString()),
+        fallback: 'Could not create share: $e',
+      );
       if (!mounted) return;
       setState(() {
         _submitting = false;
