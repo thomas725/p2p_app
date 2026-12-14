@@ -878,7 +878,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('share-folder-error')), findsOneWidget);
-    expect(find.textContaining('Failed to bind folder'), findsOneWidget);
+    expect(find.textContaining('Could not bind share folder:'), findsOneWidget);
   });
 
   testWidgets('public shares do not render a grants section', (tester) async {

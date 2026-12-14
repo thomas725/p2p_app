@@ -270,7 +270,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   /// this only reports the returned row or the failure inline.
   Future<void> _runFolderAction(
     Future<void> Function() action, {
-    required String failureLabel,
+    required String Function(String error) fallbackMessage,
     required Future<String> Function(String error) failureNotice,
   }) async {
     try {
@@ -278,9 +278,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
+      final error = e.toString();
       final message = await _resolveNotice(
-        () => failureNotice(e.toString()),
-        fallback: 'Failed to $failureLabel: $e',
+        () => failureNotice(error),
+        fallback: fallbackMessage(error),
       );
       if (!mounted) return;
       setState(() => _folderError = message);
@@ -322,7 +323,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         if (!mounted) return;
         setState(() => _share = updated);
       },
-      failureLabel: 'bind folder',
+      fallbackMessage: (error) => 'Could not bind share folder: $error',
       failureNotice: (error) =>
           nodeApi.shareBindFolderFailedNotice(error: error),
     );
@@ -341,7 +342,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         if (!mounted) return;
         setState(() => _share = updated);
       },
-      failureLabel: 'clear folder binding',
+      fallbackMessage: (error) => 'Could not clear share folder: $error',
       failureNotice: (error) =>
           nodeApi.shareClearFolderFailedNotice(error: error),
     );
@@ -370,7 +371,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         if (!mounted) return;
         setState(() => _share = updated);
       },
-      failureLabel: 'snapshot folder',
+      fallbackMessage: (error) => 'Could not snapshot share folder: $error',
       failureNotice: (error) => nodeApi.shareSnapshotFailedNotice(error: error),
     );
   }
@@ -449,7 +450,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         if (allow) {
           await _runFolderAction(
             () => add(_share.shareId, pickedPaths, allowSymlinks: true),
-            failureLabel: 'add files',
+            fallbackMessage: (error) => 'Could not add share file: $error',
             failureNotice: (error) =>
                 nodeApi.shareAddFilesFailedNotice(error: error),
           );
