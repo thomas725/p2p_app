@@ -39,6 +39,7 @@ import 'package:p2p_app_flutter/src/screens/identity_prompts.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/blocklist.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
+import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show setFocusedConversation;
 import 'package:p2p_app_flutter/src/util/attachments.dart';
@@ -765,14 +766,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _acceptInvite(String groupId) async {
     try {
       final group = await nodeApi.acceptGroupInvite(groupId: groupId);
-      String notice;
-      try {
-        notice = await nodeApi.groupJoinedNotice(
-          displayName: group.displayName,
-        );
-      } catch (_) {
-        notice = 'Joined group: ${group.displayName}';
-      }
+      final notice = await resolveNotice(
+        () => nodeApi.groupJoinedNotice(displayName: group.displayName),
+        fallback: 'Joined group: ${group.displayName}',
+      );
       if (mounted) {
         setState(() {
           final updated = List<MobileGroup>.from(_groups);
@@ -787,12 +784,10 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (e) {
       debugPrint('Failed to accept group invite: $e');
-      String notice;
-      try {
-        notice = await nodeApi.groupInviteFailedNotice(error: e.toString());
-      } catch (_) {
-        notice = 'Failed to accept group invite: $e';
-      }
+      final notice = await resolveNotice(
+        () => nodeApi.groupInviteFailedNotice(error: e.toString()),
+        fallback: 'Failed to accept group invite: $e',
+      );
       if (mounted) {
         ScaffoldMessenger.of(
           context,

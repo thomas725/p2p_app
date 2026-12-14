@@ -74,14 +74,10 @@ class _GroupListState extends State<GroupList> {
     if (confirmed != true) return;
     try {
       await leave(group);
-      String notice;
-      try {
-        notice = await widget.nodeApi.groupLeftNotice(
-          displayName: group.displayName,
-        );
-      } catch (_) {
-        notice = 'Left group "${group.displayName}".';
-      }
+      final notice = await resolveNotice(
+        () => widget.nodeApi.groupLeftNotice(displayName: group.displayName),
+        fallback: 'Left group "${group.displayName}".',
+      );
       if (mounted) {
         ScaffoldMessenger.of(
           context,
