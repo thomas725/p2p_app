@@ -234,7 +234,7 @@ class _CreateGroupDialogState extends State<_CreateGroupDialog> {
           error: e.toString(),
         );
       } catch (_) {
-        message = 'Failed to create group: $e';
+        message = 'Could not create/join group: $e';
       }
       if (!mounted) return;
       setState(() {

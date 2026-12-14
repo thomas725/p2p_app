@@ -120,7 +120,7 @@ void main() {
     // The error is inline (a SnackBar would sit behind the dialog barrier) and
     // the dialog stays open with the rejected name for a retry.
     expect(
-      find.text('Failed to create group: Exception: boom'),
+      find.text('Could not create/join group: Exception: boom'),
       findsOneWidget,
     );
     expect(find.text('Create or join a group'), findsOneWidget);
