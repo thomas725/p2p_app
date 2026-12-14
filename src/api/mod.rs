@@ -636,6 +636,12 @@ pub fn message_delete_failed_notice(err: &str) -> String {
     crate::fmt::message_delete_failed_notice(err)
 }
 
+/// Canonical summary shown after deleting selected sent messages locally.
+#[must_use]
+pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
+    crate::fmt::message_delete_summary_notice(deleted, failed)
+}
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

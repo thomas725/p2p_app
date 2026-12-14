@@ -246,14 +246,22 @@ Future<List<int>> deleteSelectedMessages(
     }
   }
 
-  final noun = deleted.length == 1 ? 'message' : 'messages';
-  final summary = 'Deleted ${deleted.length} sent $noun on this device';
+  String summary;
+  try {
+    summary = await nodeApi.messageDeleteSummaryNotice(
+      deleted: deleted.length,
+      failed: failed,
+    );
+  } catch (_) {
+    final noun = deleted.length == 1 ? 'message' : 'messages';
+    summary = 'Deleted ${deleted.length} sent $noun on this device';
+    if (failed != 0) {
+      summary = '$summary; $failed failed';
+    }
+  }
   if (messenger.mounted) {
     messenger.showSnackBar(
-      SnackBar(
-        content: Text(failed == 0 ? summary : '$summary; $failed failed'),
-        duration: const Duration(seconds: 3),
-      ),
+      SnackBar(content: Text(summary), duration: const Duration(seconds: 3)),
     );
   }
   return deleted;

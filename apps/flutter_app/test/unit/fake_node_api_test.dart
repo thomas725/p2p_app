@@ -70,4 +70,16 @@ void main() {
       'Could not delete message: db locked',
     );
   });
+
+  test('FakeNodeApi.messageDeleteSummaryNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.messageDeleteSummaryNotice(deleted: 1, failed: 0),
+      'Deleted 1 sent message on this device',
+    );
+    expect(
+      await api.messageDeleteSummaryNotice(deleted: 2, failed: 1),
+      'Deleted 2 sent messages on this device; 1 failed',
+    );
+  });
 }

@@ -213,6 +213,18 @@ pub const fn no_sent_message_to_edit_notice() -> &'static str {
     "No sent message to edit in this conversation"
 }
 
+/// Summary shown after deleting selected sent messages locally.
+#[must_use]
+pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
+    let noun = if deleted == 1 { "message" } else { "messages" };
+    let summary = format!("Deleted {deleted} sent {noun} on this device");
+    if failed == 0 {
+        summary
+    } else {
+        format!("{summary}; {failed} failed")
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -243,6 +255,18 @@ mod tests {
         assert_eq!(
             no_sent_message_to_edit_notice(),
             "No sent message to edit in this conversation"
+        );
+        assert_eq!(
+            message_delete_summary_notice(1, 0),
+            "Deleted 1 sent message on this device"
+        );
+        assert_eq!(
+            message_delete_summary_notice(2, 0),
+            "Deleted 2 sent messages on this device"
+        );
+        assert_eq!(
+            message_delete_summary_notice(1, 2),
+            "Deleted 1 sent message on this device; 2 failed"
         );
     }
 }

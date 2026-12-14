@@ -512,6 +512,15 @@ Future<String> messageEditFailedNotice({required String err}) =>
 Future<String> messageDeleteFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiMessageDeleteFailedNotice(err: err);
 
+/// Canonical summary shown after deleting selected sent messages locally.
+Future<String> messageDeleteSummaryNotice({
+  required int deleted,
+  required int failed,
+}) => RustLib.instance.api.crateApiMessageDeleteSummaryNotice(
+  deleted: deleted,
+  failed: failed,
+);
+
 /// Set the local user's nickname.
 ///
 /// Validated against the canonical nickname rules ([`validate_nickname`]) just

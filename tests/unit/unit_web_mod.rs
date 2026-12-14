@@ -219,6 +219,30 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         response,
         json!({"id": 119, "ok": "Could not delete message: db locked"})
     );
+    let response =
+        frame(r#"{"id": 120, "method": "messageDeleteSummaryNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 121, "method": "messageDeleteSummaryNotice", "params": {"deleted": 2, "failed": 0}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 121, "ok": "Deleted 2 sent messages on this device"})
+    );
+    let response = frame(
+        r#"{"id": 122, "method": "messageDeleteSummaryNotice", "params": {"deleted": 1, "failed": 2}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 122, "ok": "Deleted 1 sent message on this device; 2 failed"})
+    );
 
     // Network-size buckets (the label rule lives in Rust only).
     let response =

@@ -1090,6 +1090,17 @@ class HttpNodeApi implements NodeApi {
       await _call('messageDeleteFailedNotice', {'error': error}) as String;
 
   @override
+  Future<String> messageDeleteSummaryNotice({
+    required int deleted,
+    required int failed,
+  }) async =>
+      await _call('messageDeleteSummaryNotice', {
+            'deleted': deleted,
+            'failed': failed,
+          })
+          as String;
+
+  @override
   Future<String> buildLocationMessage({
     required LocationShareInput input,
   }) async =>
