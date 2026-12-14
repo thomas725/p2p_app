@@ -2024,7 +2024,7 @@ async fn test_command_processor_stops_on_input_exit() {
 // ── process_swarm_event: PeerConnected ─────────────────────────────────
 
 #[test]
-fn test_process_swarm_event_peer_connected_increments_and_sends_dm() {
+fn test_process_swarm_event_peer_connected_increments_count() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -2048,17 +2048,18 @@ fn test_process_swarm_event_peer_connected_increments_and_sends_dm() {
 
         let s = state.lock().await;
         assert_eq!(s.concurrent_peers, 1);
-        assert!(s.peers.iter().any(|p| p.peer_id == "new-peer"));
+        // Raw PeerConnected is transport-level (may be a random public-DHT node);
+        // confirmed peers are added by the identify/discovery handlers.
+        assert!(!s.peers.iter().any(|p| p.peer_id == "new-peer"));
         drop(s);
 
-        let cmd = tokio::time::timeout(std::time::Duration::from_millis(100), swarm_cmd_rx.recv())
-            .await
-            .expect("timeout")
-            .expect("expected SendDm");
-        match cmd {
-            SwarmCommand::SendDm { peer_id, .. } => assert_eq!(peer_id, "new-peer"),
-            _ => panic!("expected SendDm"),
-        }
+        // No DM is sent on raw connect.
+        assert!(
+            tokio::time::timeout(std::time::Duration::from_millis(100), swarm_cmd_rx.recv())
+                .await
+                .is_err(),
+            "peer connect should not send a DM"
+        );
     });
 
     p2p_app::db::release_db_lock();
