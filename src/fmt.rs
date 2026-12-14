@@ -303,6 +303,18 @@ pub const fn share_add_file_path_required_notice() -> &'static str {
     "Enter a local file path to add"
 }
 
+/// Notice shown when share discovery is requested without a connected peer.
+#[must_use]
+pub const fn share_discovery_no_peer_notice() -> &'static str {
+    "Connect a peer before discovering shares"
+}
+
+/// Notice shown when accepting a discovered share with no selection.
+#[must_use]
+pub const fn no_discovered_share_selected_notice() -> &'static str {
+    "No discovered share selected"
+}
+
 /// Notice shown when a web upload has no bytes.
 #[must_use]
 pub const fn share_upload_no_bytes_notice() -> &'static str {
@@ -438,6 +450,14 @@ mod tests {
         assert_eq!(
             share_add_file_path_required_notice(),
             "Enter a local file path to add"
+        );
+        assert_eq!(
+            share_discovery_no_peer_notice(),
+            "Connect a peer before discovering shares"
+        );
+        assert_eq!(
+            no_discovered_share_selected_notice(),
+            "No discovered share selected"
         );
         assert_eq!(share_upload_no_bytes_notice(), "No bytes to upload.");
         assert_eq!(

@@ -62,7 +62,7 @@ pub fn discover_peer_shares(
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) {
     let Some(peer_id) = s.selected_share_peer_id() else {
-        s.popup = Some("Connect a peer before discovering shares".to_string());
+        s.popup = Some(p2p_app::fmt::share_discovery_no_peer_notice().to_string());
         return;
     };
     match swarm_cmd_tx.try_send(SwarmCommand::ListShares {
@@ -82,7 +82,7 @@ pub fn discover_peer_shares(
 /// have bound to a folder.
 pub fn accept_discovered_share(s: &mut super::super::state::AppState) {
     let Some(discovered) = s.selected_discovered_share().cloned() else {
-        s.popup = Some("No discovered share selected".to_string());
+        s.popup = Some(p2p_app::fmt::no_discovered_share_selected_notice().to_string());
         return;
     };
     match p2p_app::shares::accept_offer(&discovered.offer, None) {
