@@ -950,6 +950,28 @@ fn test_handle_incoming_dm_with_attachment_clears_typing_indicator() {
 }
 
 #[test]
+fn test_confirm_edit_message_rejects_empty_body() {
+    let mut state = test_app_state();
+    state.editing_message = Some(crate::tui::state::EditMessagePrompt {
+        message_id: 1,
+        is_group: false,
+        tab_content: p2p_app::tui_tabs::TabContent::Chat,
+    });
+    state.chat_input = Default::default();
+    state.chat_input.insert_str("   ");
+    state.input_mode = p2p_app::InputMode::EditingMessage;
+
+    crate::tui::message_actions::confirm_edit_message(&mut state);
+
+    assert!(state.editing_message.is_some());
+    assert!(matches!(
+        state.input_mode,
+        p2p_app::InputMode::EditingMessage
+    ));
+    assert_eq!(state.popup.as_deref(), Some("Message body cannot be empty"));
+}
+
+#[test]
 fn test_handle_incoming_empty_content_with_nickname_returns_early() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
