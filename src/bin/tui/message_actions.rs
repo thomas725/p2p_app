@@ -161,7 +161,7 @@ pub(super) fn confirm_edit_message(s: &mut super::state::AppState) {
         .trim()
         .to_string();
     if content.is_empty() {
-        s.popup = Some("Message body cannot be empty".to_string());
+        s.popup = Some(p2p_app::fmt::message_body_empty_notice().to_string());
         return;
     }
     match p2p_app::api::edit_message(prompt.message_id, prompt.is_group, &content) {

@@ -171,6 +171,12 @@ pub fn group_leave_failed_notice(err: &str) -> String {
     format!("Failed to leave group: {err}")
 }
 
+/// Validation notice when a message body is empty.
+#[must_use]
+pub const fn message_body_empty_notice() -> &'static str {
+    "Message body cannot be empty"
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(
