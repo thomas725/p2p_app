@@ -496,6 +496,10 @@ Future<MobileGroup> acceptGroupInvite({required String groupId}) =>
 Future<void> deleteGroup({required String groupId}) =>
     RustLib.instance.api.crateApiDeleteGroup(groupId: groupId);
 
+/// Canonical error text shown when creating a group fails.
+Future<String> groupCreateFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiGroupCreateFailedNotice(err: err);
+
 /// Canonical confirmation text shown after a group invite is accepted.
 Future<String> groupJoinedNotice({required String displayName}) =>
     RustLib.instance.api.crateApiGroupJoinedNotice(displayName: displayName);

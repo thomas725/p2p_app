@@ -2143,6 +2143,30 @@ async fn websocket_upgrade_requires_credentials() {
 }
 
 #[tokio::test]
+async fn dispatch_group_create_failed_notice_requires_params() {
+    let response = frame(r#"{"id": 329, "method": "groupCreateFailedNotice", "params": null}"#).await;
+    assert_eq!(response["id"], 329);
+    assert!(
+        response["err"]
+            .as_str()
+            .expect("err")
+            .starts_with("invalid params:")
+    );
+}
+
+#[tokio::test]
+async fn dispatch_group_create_failed_notice_returns_notice() {
+    let response = frame(
+        r#"{"id": 330, "method": "groupCreateFailedNotice", "params": {"error": "db locked"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 330, "ok": "Failed to create group: db locked"})
+    );
+}
+
+#[tokio::test]
 async fn dispatch_group_joined_notice_requires_params() {
     let response = frame(r#"{"id": 9, "method": "groupJoinedNotice", "params": null}"#).await;
     assert_eq!(response["id"], 9);

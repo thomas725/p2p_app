@@ -112,7 +112,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "getUserDevices"
         | "sendFriendRequest"
         | "respondFriendRequest") => identity(m, params),
-        m @ ("groupJoinedNotice"
+        m @ ("groupCreateFailedNotice"
+        | "groupJoinedNotice"
         | "groupInviteFailedNotice"
         | "groupLeftNotice"
         | "groupLeaveFailedNotice"
@@ -668,6 +669,7 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
             let p: P = parse(params)?;
             ok(api::message_delete_summary_notice(p.deleted, p.failed))
         }
+        "groupCreateFailedNotice" => error_notice(params, crate::fmt::group_create_failed_notice),
         "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
         "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),

@@ -33,7 +33,10 @@ class _GroupListState extends State<GroupList> {
   Future<void> _openCreateDialog() async {
     final created = await showDialog<String>(
       context: context,
-      builder: (_) => _CreateGroupDialog(onCreateGroup: widget.onCreateGroup),
+      builder: (_) => _CreateGroupDialog(
+        onCreateGroup: widget.onCreateGroup,
+        nodeApi: widget.nodeApi,
+      ),
     );
     if (created != null && mounted) {
       ScaffoldMessenger.of(
@@ -190,8 +193,12 @@ class _GroupListState extends State<GroupList> {
 /// calls [onCreateGroup] and pops with the group name on success, or shows an
 /// error snackbar (and stays open) on failure.
 class _CreateGroupDialog extends StatefulWidget {
-  const _CreateGroupDialog({required this.onCreateGroup});
+  const _CreateGroupDialog({
+    required this.onCreateGroup,
+    required this.nodeApi,
+  });
   final Future<void> Function(String) onCreateGroup;
+  final NodeApi nodeApi;
 
   @override
   State<_CreateGroupDialog> createState() => _CreateGroupDialogState();
@@ -221,10 +228,18 @@ class _CreateGroupDialogState extends State<_CreateGroupDialog> {
       await widget.onCreateGroup(name);
       if (mounted) Navigator.of(context).pop(name);
     } catch (e) {
+      String message;
+      try {
+        message = await widget.nodeApi.groupCreateFailedNotice(
+          error: e.toString(),
+        );
+      } catch (_) {
+        message = 'Failed to create group: $e';
+      }
       if (!mounted) return;
       setState(() {
         _submitting = false;
-        _error = 'Failed to create group: $e';
+        _error = message;
       });
     }
   }

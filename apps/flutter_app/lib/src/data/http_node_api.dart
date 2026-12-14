@@ -1070,6 +1070,10 @@ class HttpNodeApi implements NodeApi {
       await _call('networkSizeLabel', {'peerCount': peerCount}) as String;
 
   @override
+  Future<String> groupCreateFailedNotice({required String error}) async =>
+      await _call('groupCreateFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> groupJoinedNotice({required String displayName}) async =>
       await _call('groupJoinedNotice', {'displayName': displayName}) as String;
 

@@ -1133,6 +1133,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Large');
   }
 
+  Future<String> Function(String error)? groupCreateFailedNoticeOverride;
+
+  @override
+  Future<String> groupCreateFailedNotice({required String error}) {
+    _record('groupCreateFailedNotice', error);
+    final override = groupCreateFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Failed to create group: $error');
+  }
+
   Future<String> Function(String displayName)? groupJoinedNoticeOverride;
 
   @override

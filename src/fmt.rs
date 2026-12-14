@@ -147,6 +147,12 @@ pub fn device_binding_received_notice(user_id: &str) -> String {
     )
 }
 
+/// Error shown when creating a group fails.
+#[must_use]
+pub fn group_create_failed_notice(err: &str) -> String {
+    format!("Failed to create group: {err}")
+}
+
 /// Confirmation shown after a group invite is accepted locally.
 #[must_use]
 pub fn group_joined_notice(display_name: &str) -> String {

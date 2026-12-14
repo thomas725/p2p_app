@@ -612,6 +612,12 @@ pub fn delete_group(group_id: String) -> Result<(), String> {
     crate::mobile_node::delete_group(group_id)
 }
 
+/// Canonical error text shown when creating a group fails.
+#[must_use]
+pub fn group_create_failed_notice(err: &str) -> String {
+    crate::fmt::group_create_failed_notice(err)
+}
+
 /// Canonical confirmation text shown after a group invite is accepted.
 #[must_use]
 pub fn group_joined_notice(display_name: &str) -> String {

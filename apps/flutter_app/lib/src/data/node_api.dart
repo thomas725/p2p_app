@@ -349,6 +349,9 @@ abstract class NodeApi {
 
   Future<String> networkSizeLabel({required int peerCount});
 
+  /// Canonical error text shown when creating a group fails.
+  Future<String> groupCreateFailedNotice({required String error});
+
   /// Canonical confirmation text shown after a group invite is accepted.
   Future<String> groupJoinedNotice({required String displayName});
 
