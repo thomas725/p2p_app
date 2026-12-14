@@ -430,6 +430,9 @@ abstract class NodeApi {
   /// Canonical notice shown when a share manifest has no entries to remove.
   Future<String> shareManifestEmptyNotice();
 
+  /// Canonical notice shown after a share revision was submitted for owner review.
+  Future<String> shareRevisionSubmittedNotice({required int revision});
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

@@ -319,6 +319,22 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1165, "ok": crate::fmt::share_manifest_empty_notice()})
     );
     let response =
+        frame(r#"{"id": 1166, "method": "shareRevisionSubmittedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1167, "method": "shareRevisionSubmittedNotice", "params": {"revision": 2}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1167, "ok": crate::fmt::share_revision_submitted_notice(2)})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

@@ -357,6 +357,12 @@ pub const fn share_manifest_empty_notice() -> &'static str {
     "The manifest is empty; there is nothing to remove."
 }
 
+/// Notice shown after a share revision was submitted for owner review.
+#[must_use]
+pub fn share_revision_submitted_notice(revision: u64) -> String {
+    format!("Submitted revision {revision}; the owner may still reject it.")
+}
+
 /// Notice shown when revoking a share grant with no selection.
 #[must_use]
 pub const fn no_share_grant_selected_notice() -> &'static str {
@@ -624,6 +630,10 @@ mod tests {
         assert_eq!(
             share_manifest_empty_notice(),
             "The manifest is empty; there is nothing to remove."
+        );
+        assert_eq!(
+            share_revision_submitted_notice(2),
+            "Submitted revision 2; the owner may still reject it."
         );
         assert_eq!(
             no_share_grant_selected_notice(),

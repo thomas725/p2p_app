@@ -598,6 +598,12 @@ Future<String> shareManifestStaleForPublishNotice({required String shareId}) =>
 Future<String> shareManifestEmptyNotice() =>
     RustLib.instance.api.crateApiShareManifestEmptyNotice();
 
+/// Canonical notice shown after a share revision was submitted for owner review.
+Future<String> shareRevisionSubmittedNotice({required BigInt revision}) =>
+    RustLib.instance.api.crateApiShareRevisionSubmittedNotice(
+      revision: revision,
+    );
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

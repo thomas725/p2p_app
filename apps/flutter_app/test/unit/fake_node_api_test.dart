@@ -241,4 +241,15 @@ void main() {
       'The manifest is empty; there is nothing to remove.',
     );
   });
+
+  test(
+    'FakeNodeApi.shareRevisionSubmittedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareRevisionSubmittedNotice(revision: 2),
+        'Submitted revision 2; the owner may still reject it.',
+      );
+    },
+  );
 }

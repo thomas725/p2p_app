@@ -762,6 +762,12 @@ pub fn share_manifest_empty_notice() -> String {
     crate::fmt::share_manifest_empty_notice().to_owned()
 }
 
+/// Canonical notice shown after a share revision was submitted for owner review.
+#[must_use]
+pub fn share_revision_submitted_notice(revision: u64) -> String {
+    crate::fmt::share_revision_submitted_notice(revision)
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
