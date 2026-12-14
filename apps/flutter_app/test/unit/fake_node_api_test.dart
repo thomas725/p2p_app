@@ -108,4 +108,15 @@ void main() {
     final api = FakeNodeApi();
     expect(await api.shareCreatedNotice(name: 'Docs'), 'Share created: Docs');
   });
+
+  test(
+    'FakeNodeApi.shareBindFolderFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareBindFolderFailedNotice(error: 'bad path'),
+        'Could not bind share folder: bad path',
+      );
+    },
+  );
 }

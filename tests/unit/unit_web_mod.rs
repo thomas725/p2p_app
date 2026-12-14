@@ -295,6 +295,22 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 130, "method": "shareCreatedNotice", "params": {"name": "Docs"}}"#).await;
     assert_eq!(response, json!({"id": 130, "ok": "Share created: Docs"}));
+    let response =
+        frame(r#"{"id": 131, "method": "shareBindFolderFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 132, "method": "shareBindFolderFailedNotice", "params": {"error": "bad path"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 132, "ok": "Could not bind share folder: bad path"})
+    );
 
     // Network-size buckets (the label rule lives in Rust only).
     let response =

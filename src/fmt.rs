@@ -237,6 +237,24 @@ pub fn share_created_notice(name: &str) -> String {
     format!("Share created: {name}")
 }
 
+/// Error shown when binding or clearing a share folder fails.
+#[must_use]
+pub fn share_bind_folder_failed_notice(err: &str) -> String {
+    format!("Could not bind share folder: {err}")
+}
+
+/// Notice shown after a share folder was bound.
+#[must_use]
+pub fn share_folder_bound_notice(share_id: &str) -> String {
+    format!("Folder bound for {share_id}")
+}
+
+/// Notice shown after a share folder binding was cleared.
+#[must_use]
+pub fn share_folder_cleared_notice(share_id: &str) -> String {
+    format!("Local folder cleared for {share_id}")
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
@@ -302,6 +320,18 @@ mod tests {
             "Could not create share: db locked"
         );
         assert_eq!(share_created_notice("Docs"), "Share created: Docs");
+        assert_eq!(
+            share_bind_folder_failed_notice("bad path"),
+            "Could not bind share folder: bad path"
+        );
+        assert_eq!(
+            share_folder_bound_notice("share-1"),
+            "Folder bound for share-1"
+        );
+        assert_eq!(
+            share_folder_cleared_notice("share-1"),
+            "Local folder cleared for share-1"
+        );
     }
 }
 

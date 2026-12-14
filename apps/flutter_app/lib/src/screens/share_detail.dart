@@ -260,14 +260,25 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   Future<void> _runFolderAction(
     Future<void> Function() action, {
     required String failureLabel,
+    Future<String> Function(String error)? failureNotice,
   }) async {
     try {
       await action();
       if (!mounted) return;
       await _reload();
     } catch (e) {
+      String message;
+      if (failureNotice != null) {
+        try {
+          message = await failureNotice(e.toString());
+        } catch (_) {
+          message = 'Failed to $failureLabel: $e';
+        }
+      } else {
+        message = 'Failed to $failureLabel: $e';
+      }
       if (!mounted) return;
-      setState(() => _folderError = 'Failed to $failureLabel: $e');
+      setState(() => _folderError = message);
     } finally {
       if (mounted) setState(() => _folderBusy = false);
     }
@@ -296,11 +307,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (mounted) setState(() => _folderBusy = false);
       return;
     }
-    await _runFolderAction(() async {
-      final updated = await bind(_share.shareId, root);
-      if (!mounted) return;
-      setState(() => _share = updated);
-    }, failureLabel: 'bind folder');
+    await _runFolderAction(
+      () async {
+        final updated = await bind(_share.shareId, root);
+        if (!mounted) return;
+        setState(() => _share = updated);
+      },
+      failureLabel: 'bind folder',
+      failureNotice: (error) =>
+          nodeApi.shareBindFolderFailedNotice(error: error),
+    );
   }
 
   Future<void> _clearBinding() async {
@@ -310,11 +326,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       _folderBusy = true;
       _folderError = null;
     });
-    await _runFolderAction(() async {
-      final updated = await bind(_share.shareId, null);
-      if (!mounted) return;
-      setState(() => _share = updated);
-    }, failureLabel: 'clear folder binding');
+    await _runFolderAction(
+      () async {
+        final updated = await bind(_share.shareId, null);
+        if (!mounted) return;
+        setState(() => _share = updated);
+      },
+      failureLabel: 'clear folder binding',
+      failureNotice: (error) =>
+          nodeApi.shareBindFolderFailedNotice(error: error),
+    );
   }
 
   Future<void> _snapshotFolder() async {

@@ -189,9 +189,9 @@ pub fn confirm_share_binding(s: &mut super::super::state::AppState) {
     let root = s.chat_input.lines().join("\n").trim().to_string();
     let binding = (!root.is_empty()).then_some(root.as_str());
     let notice = if binding.is_some() {
-        format!("Folder bound for {}", prompt.share_id)
+        p2p_app::fmt::share_folder_bound_notice(&prompt.share_id)
     } else {
-        format!("Local folder cleared for {}", prompt.share_id)
+        p2p_app::fmt::share_folder_cleared_notice(&prompt.share_id)
     };
     match p2p_app::shares::set_local_root(&prompt.share_id, binding) {
         Ok(()) => {
@@ -202,7 +202,9 @@ pub fn confirm_share_binding(s: &mut super::super::state::AppState) {
             p2plog_debug(format!("Share binding: {notice}"));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not bind share folder: {error}"));
+            s.popup = Some(p2p_app::fmt::share_bind_folder_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
