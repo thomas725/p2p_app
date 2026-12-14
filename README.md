@@ -75,6 +75,7 @@ the smallest footprint (reads stdin, prints to stderr).
 * As a user I want my identity, peers and message history persisted across
   restarts in SQLite, and two instances never clobber the same database.
 * As a user I want to send a file to a peer and see it in the conversation.
+* As a user I want to reply to, react to, and delete my own messages in chats.
 * As a mobile user I want the app to keep running in the background (Android
   foreground service holding the mDNS multicast lock) so I stay reachable.
 * As a user I want Settings/Info to show my network/topic and last-connection
