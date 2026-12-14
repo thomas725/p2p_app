@@ -440,14 +440,22 @@ pub(super) async fn handle_group_invite(
     // references `groups`, and the group must show up in the Groups tab.
     if let Err(err) = p2p_app::groups::ensure_group_for_invite(&group_id) {
         p2plog_error(format!("Failed to accept group invite {group_id}: {err}"));
-        set_popup(state, format!("Failed to accept group invite: {err}")).await;
+        set_popup(
+            state,
+            p2p_app::fmt::group_invite_failed_notice(&err.to_string()),
+        )
+        .await;
         return;
     }
     if let Err(err) = p2p_app::groups::record_group_member(&group_id, &local_peer_id) {
         p2plog_error(format!(
             "Failed to record group membership {group_id}: {err}"
         ));
-        set_popup(state, format!("Failed to accept group invite: {err}")).await;
+        set_popup(
+            state,
+            p2p_app::fmt::group_invite_failed_notice(&err.to_string()),
+        )
+        .await;
         return;
     }
     let display_name = p2p_app::groups::find_group(&group_id)

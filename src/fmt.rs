@@ -153,6 +153,12 @@ pub fn group_joined_notice(display_name: &str) -> String {
     format!("Joined group: {display_name}")
 }
 
+/// Error shown when a group invite cannot be accepted.
+#[must_use]
+pub fn group_invite_failed_notice(err: &str) -> String {
+    format!("Failed to accept group invite: {err}")
+}
+
 /// Get display name for a peer - uses local nickname if set, else received nickname, else short ID
 #[must_use]
 pub fn peer_display_name(

@@ -388,3 +388,11 @@ fn test_group_joined_notice() {
         "Joined group: Team Rocket"
     );
 }
+
+#[test]
+fn test_group_invite_failed_notice() {
+    assert_eq!(
+        p2p_app::fmt::group_invite_failed_notice("db locked"),
+        "Failed to accept group invite: db locked"
+    );
+}
