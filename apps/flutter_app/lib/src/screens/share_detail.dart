@@ -254,6 +254,17 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     Navigator.of(context).pop(true);
   }
 
+  Future<String> _resolveNotice(
+    Future<String> Function() load, {
+    required String fallback,
+  }) async {
+    try {
+      return await load();
+    } catch (_) {
+      return fallback;
+    }
+  }
+
   /// Apply a native folder action and keep the visible share in step with the
   /// canonical store. Rust owns path validation, blob storage and versioning;
   /// this only reports the returned row or the failure inline.
@@ -267,12 +278,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (!mounted) return;
       await _reload();
     } catch (e) {
-      String message;
-      try {
-        message = await failureNotice(e.toString());
-      } catch (_) {
-        message = 'Failed to $failureLabel: $e';
-      }
+      final message = await _resolveNotice(
+        () => failureNotice(e.toString()),
+        fallback: 'Failed to $failureLabel: $e',
+      );
       if (!mounted) return;
       setState(() => _folderError = message);
     } finally {
@@ -292,14 +301,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     try {
       root = await pick();
     } catch (e) {
-      String message;
-      try {
-        message = await nodeApi.sharePickFolderFailedNotice(
-          error: e.toString(),
-        );
-      } catch (_) {
-        message = 'Failed to pick folder: $e';
-      }
+      final message = await _resolveNotice(
+        () => nodeApi.sharePickFolderFailedNotice(error: e.toString()),
+        fallback: 'Failed to pick folder: $e',
+      );
       if (!mounted) return;
       setState(() {
         _folderBusy = false;
@@ -347,12 +352,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     if (_folderBusy || snapshot == null) return;
     final root = _share.localRoot;
     if (root == null) {
-      String message;
-      try {
-        message = await nodeApi.shareBindFolderRequiredNotice();
-      } catch (_) {
-        message = 'Bind a local folder before taking a snapshot.';
-      }
+      final message = await _resolveNotice(
+        () => nodeApi.shareBindFolderRequiredNotice(),
+        fallback: 'Bind a local folder before taking a snapshot.',
+      );
       if (!mounted) return;
       setState(() => _folderError = message);
       return;
