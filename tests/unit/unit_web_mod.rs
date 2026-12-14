@@ -274,6 +274,16 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         })
     );
     let response =
+        frame(r#"{"id": 1161, "method": "shareManifestRefreshRequiredNotice", "params": null}"#)
+            .await;
+    assert_eq!(
+        response,
+        json!({
+            "id": 1161,
+            "ok": crate::fmt::share_manifest_refresh_required_notice()
+        })
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]
@@ -1386,6 +1396,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "shareBindFolderRequiredNotice",
         "shareUploadNoBytesNotice",
         "shareInitialRevisionNoPreviousNotice",
+        "shareManifestRefreshRequiredNotice",
         "listLocationRecipients",
         "editedMarker",
     ] {

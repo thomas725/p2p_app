@@ -71,11 +71,14 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   String? _status;
   String _initialRevisionNotice =
       'The initial revision has no previous version to publish.';
+  String _manifestRefreshRequiredNotice =
+      'No manifest received yet. Refresh before publishing.';
 
   @override
   void initState() {
     super.initState();
     _loadInitialRevisionNotice();
+    _loadManifestRefreshRequiredNotice();
   }
 
   Future<void> _loadInitialRevisionNotice() async {
@@ -83,6 +86,16 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       final message = await nodeApi.shareInitialRevisionNoPreviousNotice();
       if (!mounted) return;
       setState(() => _initialRevisionNotice = message);
+    } catch (_) {
+      // Keep the local fallback.
+    }
+  }
+
+  Future<void> _loadManifestRefreshRequiredNotice() async {
+    try {
+      final message = await nodeApi.shareManifestRefreshRequiredNotice();
+      if (!mounted) return;
+      setState(() => _manifestRefreshRequiredNotice = message);
     } catch (_) {
       // Keep the local fallback.
     }
@@ -218,7 +231,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
             ),
             const SizedBox(height: 12),
             if (manifest == null)
-              const Text('No manifest received yet. Refresh before publishing.')
+              Text(_manifestRefreshRequiredNotice)
             else if (!usable)
               Text(
                 'Manifest is stale for ${widget.share.shareId}. Refresh before '

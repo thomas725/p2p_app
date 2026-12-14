@@ -200,4 +200,15 @@ void main() {
       );
     },
   );
+
+  test(
+    'FakeNodeApi.shareManifestRefreshRequiredNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareManifestRefreshRequiredNotice(),
+        'No manifest received yet. Refresh before publishing.',
+      );
+    },
+  );
 }

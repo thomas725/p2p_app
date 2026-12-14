@@ -580,6 +580,10 @@ Future<String> sharePublishFailedNotice({required String err}) =>
 Future<String> shareInitialRevisionNoPreviousNotice() =>
     RustLib.instance.api.crateApiShareInitialRevisionNoPreviousNotice();
 
+/// Canonical notice shown when a share publish needs a manifest to be refreshed.
+Future<String> shareManifestRefreshRequiredNotice() =>
+    RustLib.instance.api.crateApiShareManifestRefreshRequiredNotice();
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

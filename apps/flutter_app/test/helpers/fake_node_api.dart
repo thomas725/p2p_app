@@ -1362,6 +1362,16 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  Future<String> Function()? shareManifestRefreshRequiredNoticeOverride;
+
+  @override
+  Future<String> shareManifestRefreshRequiredNotice() {
+    _record('shareManifestRefreshRequiredNotice');
+    final override = shareManifestRefreshRequiredNoticeOverride;
+    if (override != null) return override();
+    return Future.value('No manifest received yet. Refresh before publishing.');
+  }
+
   /// Rust-owned location helpers. Tests override these rather than formatting
   /// coordinates or URLs in Dart.
   Future<String> Function(LocationShareInput input)?

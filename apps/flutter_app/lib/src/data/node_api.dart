@@ -418,6 +418,9 @@ abstract class NodeApi {
   /// Canonical notice shown when publishing the initial share revision is requested.
   Future<String> shareInitialRevisionNoPreviousNotice();
 
+  /// Canonical notice shown when a share publish needs a manifest to be refreshed.
+  Future<String> shareManifestRefreshRequiredNotice();
+
   // --- Location sharing ---
 
   /// Validate a location share and build the canonical DM body. Rust owns all

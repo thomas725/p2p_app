@@ -333,6 +333,12 @@ pub const fn share_initial_revision_no_previous_notice() -> &'static str {
     "The initial revision has no previous version to publish."
 }
 
+/// Notice shown when a share publish needs a manifest to be refreshed.
+#[must_use]
+pub const fn share_manifest_refresh_required_notice() -> &'static str {
+    "No manifest received yet. Refresh before publishing."
+}
+
 /// Notice shown when revoking a share grant with no selection.
 #[must_use]
 pub const fn no_share_grant_selected_notice() -> &'static str {
@@ -584,6 +590,10 @@ mod tests {
         assert_eq!(
             share_initial_revision_no_previous_notice(),
             "The initial revision has no previous version to publish."
+        );
+        assert_eq!(
+            share_manifest_refresh_required_notice(),
+            "No manifest received yet. Refresh before publishing."
         );
         assert_eq!(
             no_share_grant_selected_notice(),
