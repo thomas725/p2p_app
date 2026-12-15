@@ -371,6 +371,7 @@ mod render_tests {
             },
         ];
         state.pending_friend_request_count = 2;
+        state.pending_friend_request_from = Some("alice".to_string());
 
         terminal
             .draw(|f| render_peers_content(f, f.area(), &state))
@@ -384,6 +385,7 @@ mod render_tests {
             .collect();
         assert!(text.contains("Friend requests"), "got: {text:?}");
         assert!(text.contains("2 pending"), "got: {text:?}");
+        assert!(text.contains("from alice"), "got: {text:?}");
         assert!(text.contains("Friends (1)"), "got: {text:?}");
         assert!(text.contains("Discovered peers (1)"), "got: {text:?}");
     }

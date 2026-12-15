@@ -40,6 +40,8 @@ pub struct TuiRenderState {
     pub contact_search_total: Option<usize>,
     /// Pending incoming friend requests waiting for an explicit decision.
     pub pending_friend_request_count: usize,
+    /// Display label for the current pending friend request, if any.
+    pub pending_friend_request_from: Option<String>,
     /// Contact IDs expanded into their device sub-rows on the Contacts tab.
     pub expanded_contact_ids: std::collections::HashSet<String>,
     /// Peers muted on this install (US-054), shown on the Peer Info tab.
@@ -213,6 +215,7 @@ impl TuiRenderState {
             contacts_all: Vec::new(),
             contact_search_total: None,
             pending_friend_request_count: 0,
+            pending_friend_request_from: None,
             expanded_contact_ids: std::collections::HashSet::new(),
             blocked_peers: std::collections::HashSet::new(),
             broadcast_sent_to_peer: HashMap::new(),

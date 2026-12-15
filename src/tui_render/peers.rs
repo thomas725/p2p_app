@@ -19,7 +19,12 @@ use ratatui::{
     widgets::{Block, Borders, Cell, Paragraph, Row, Table, TableState},
 };
 
-fn render_friend_requests_block(f: &mut ratatui::Frame, area: Rect, pending_count: usize) -> Rect {
+fn render_friend_requests_block(
+    f: &mut ratatui::Frame,
+    area: Rect,
+    pending_count: usize,
+    pending_from: Option<&str>,
+) -> Rect {
     let req_h = contacts_requests_block_height(area.height, pending_count, 1);
     if req_h == 0 {
         return area;
@@ -31,7 +36,8 @@ fn render_friend_requests_block(f: &mut ratatui::Frame, area: Rect, pending_coun
     let text = if pending_count == 0 {
         "No pending friend requests.".to_string()
     } else {
-        format!("{pending_count} pending - press a to accept, d to decline")
+        let from = pending_from.unwrap_or("unknown");
+        format!("{pending_count} pending (from {from}) - press a to accept, d to decline")
     };
     let req = Paragraph::new(text).block(
         Block::default()
@@ -207,7 +213,12 @@ fn render_contact_table_rows(
 
 /// Render the Contacts tab with selection support
 pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
-    let contacts_area = render_friend_requests_block(f, area, state.pending_friend_request_count);
+    let contacts_area = render_friend_requests_block(
+        f,
+        area,
+        state.pending_friend_request_count,
+        state.pending_friend_request_from.as_deref(),
+    );
     let page_height = usize::from(contacts_area.height.saturating_sub(4)).max(1);
     let plan = contact_table_plan(&state.contacts, &state.expanded_contact_ids);
     let friend_plan_len =
