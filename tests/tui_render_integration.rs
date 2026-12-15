@@ -383,7 +383,7 @@ mod render_tests {
             .iter()
             .map(ratatui::buffer::Cell::symbol)
             .collect();
-        assert!(text.contains("Friend requests"), "got: {text:?}");
+        assert!(text.contains("Friend requests (2)"), "got: {text:?}");
         assert!(text.contains("2 pending"), "got: {text:?}");
         assert!(text.contains("from alice"), "got: {text:?}");
         assert!(text.contains("Friends (1)"), "got: {text:?}");

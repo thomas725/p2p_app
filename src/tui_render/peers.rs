@@ -41,7 +41,7 @@ fn render_friend_requests_block(
     };
     let req = Paragraph::new(text).block(
         Block::default()
-            .title("Friend requests")
+            .title(format!("Friend requests ({pending_count})"))
             .borders(Borders::ALL),
     );
     if let Some(req_area) = chunks.first() {
