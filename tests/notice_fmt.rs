@@ -1,5 +1,6 @@
 use p2p_app::fmt::{
-    device_binding_received_notice, group_create_failed_notice, share_add_files_failed_notice,
+    device_binding_received_notice, group_create_failed_notice, message_body_empty_notice,
+    message_delete_summary_notice, message_edit_failed_notice, share_add_files_failed_notice,
     share_bind_folder_failed_notice, share_clear_folder_failed_notice,
     share_grant_revoke_failed_notice, share_grant_set_failed_notice, share_publish_failed_notice,
     share_snapshot_failed_notice, share_visibility_change_failed_notice,
@@ -74,4 +75,21 @@ fn device_binding_received_notice_handles_short_id() {
 fn device_binding_received_notice_handles_empty_id() {
     let notice = device_binding_received_notice("");
     assert_eq!(notice, "This device was bound into user ");
+}
+
+#[test]
+fn message_action_notices_are_canonical() {
+    assert_eq!(message_body_empty_notice(), "Message body cannot be empty");
+    assert_eq!(
+        message_edit_failed_notice("db locked"),
+        "Could not edit message: db locked"
+    );
+    assert_eq!(
+        message_delete_summary_notice(1, 0),
+        "Deleted 1 sent message on this device"
+    );
+    assert_eq!(
+        message_delete_summary_notice(2, 1),
+        "Deleted 2 sent messages on this device; 1 failed"
+    );
 }
