@@ -631,6 +631,10 @@ pub struct AppBehaviour {
     /// `DCUtR` (when nat feature is enabled): hole punching through relays.
     #[cfg(feature = "nat")]
     pub dcutr: libp2p::dcutr::Behaviour,
+    /// UPnP port mapping (when upnp feature is enabled): requests router port
+    /// mappings for listen addresses.
+    #[cfg(feature = "upnp")]
+    pub upnp: libp2p::upnp::tokio::Behaviour,
     /// Ping protocol for connection liveness: detects dead peers (e.g. a node
     /// that was killed without closing the connection) and closes the
     /// connection so `ConnectionClosed` fires and the peer is marked offline.
@@ -807,6 +811,9 @@ pub fn build_behaviour(
     #[cfg(feature = "nat")]
     let dcutr = libp2p::dcutr::Behaviour::new(key.public().to_peer_id());
 
+    #[cfg(feature = "upnp")]
+    let upnp = libp2p::upnp::tokio::Behaviour::default();
+
     let connection_limits = libp2p::connection_limits::Behaviour::new(
         libp2p::connection_limits::ConnectionLimits::default()
             .with_max_established(Some(24))
@@ -842,6 +849,8 @@ pub fn build_behaviour(
         autonat,
         #[cfg(feature = "nat")]
         dcutr,
+        #[cfg(feature = "upnp")]
+        upnp,
         ping,
         connection_limits,
     })

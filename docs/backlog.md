@@ -115,10 +115,10 @@ own archive entries.
 ### NAT traversal / reachability (AutoNAT + relay + DCUtR)
 
 Plan (in order):
-- [ ] **Apply AutoNAT-confirmed public addresses**: when AutoNAT reports `Public(addr)` (and/or on `ExternalAddrConfirmed`), call `swarm.add_external_address(addr)` (deduped) so Identify/Kademlia advertise a reachable address; currently the handlers only record net_diag/events (`src/swarm_handler.rs`).
+- [x] **Apply AutoNAT-confirmed public addresses**: when AutoNAT reports `Public(addr)`, call `swarm.add_external_address(addr)` so Identify/Kademlia advertise a reachable address (`src/swarm_handler.rs`, `a4cbc4b4`).
 - [ ] **Default/configured relay-v2 for hole punching**: document/configure a reservable libp2p circuit-relay-v2 endpoint (`P2P_RELAY` / persisted `relay` network peer). DCUtR only upgrades existing relayed connections, so no relay reservation means no hole punch.
 - [ ] **Surface relay/DCUtR/AutoNAT status clearly**: make Network details show reservation/listen `/p2p-circuit` address, AutoNAT probes/result, and DCUtR outcomes so failures are diagnosable.
-- [ ] **Optional router port mapping** (UPnP IGD / NAT-PMP / PCP): request mappings for the actual ephemeral listen ports (TCP + QUIC) and refresh/clean up on change/shutdown. Keep opt-in and best-effort.
+- [ ] **Optional router port mapping** (UPnP IGD / NAT-PMP / PCP): request mappings for the actual ephemeral listen ports (TCP + QUIC) and refresh/clean up on change/shutdown. Keep opt-in and best-effort. UPnP behaviour wired behind `upnp` feature (default/mobile) as first step.
 
 ### DHT mode 3-state + hide dead announcement UI — **shipped**
 

@@ -52,12 +52,13 @@ strip = false
 panic = 'unwind'
 
 [features]
-default = [ "mdns", "kad", "relay", "nat", "tracing", "quic", "dns", "tui", "attachment-gc", "web" ]
+default = [ "mdns", "kad", "relay", "nat", "upnp", "tracing", "quic", "dns", "tui", "attachment-gc", "web" ]
 basic = [ "dep:libp2p" ]
 mdns = [ "dep:libp2p", "libp2p/mdns" ]
 kad = [ "dep:libp2p", "libp2p/kad", "libp2p/identify" ]
 relay = [ "dep:libp2p", "libp2p/relay" ]
 nat = [ "dep:libp2p", "libp2p/autonat", "libp2p/dcutr" ]
+upnp = [ "dep:libp2p", "libp2p/upnp" ]
 sqlite_bundled = [ "dep:libp2p", "dep:libsqlite3-sys" ]
 db-encryption = [ "sqlite_bundled", "libsqlite3-sys/bundled-sqlcipher", "dep:keyring" ]
 quic = [ "dep:libp2p", "libp2p/quic" ]
@@ -69,7 +70,7 @@ tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-wid
 # (ALSA on Linux) that the headless server and the Android lib neither need nor
 # want. Without it the TUI compiles a no-op handle and keeps its frame counter.
 tui-audio = [ "dep:cpal" ]
-mobile = [ "basic", "sqlite_bundled", "quic", "dns", "kad", "relay", "nat", "flutter_rust_bridge", "attachment-gc" ]
+mobile = [ "basic", "sqlite_bundled", "quic", "dns", "kad", "relay", "nat", "upnp", "flutter_rust_bridge", "attachment-gc" ]
 calls = []
 # Blob lifecycle (files lane §12): on-by-default switch for attachment GC —
 # remove stale `.part` partials (incomplete pulls) and orphaned blobs/rows
