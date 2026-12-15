@@ -97,7 +97,8 @@ fn test_swarm_command_variants() {
         | SwarmCommand::ListShares { .. }
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }
-        | SwarmCommand::PublishShareSnapshot { .. } => panic!("Expected Publish"),
+        | SwarmCommand::PublishShareSnapshot { .. }
+        | SwarmCommand::RetryOutbox { .. } => panic!("Expected Publish"),
     }
 
     // Test SendDm

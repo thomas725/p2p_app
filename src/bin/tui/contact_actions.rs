@@ -163,7 +163,9 @@ fn send_device_intro_for_tab(
             }
         }
         Err(e) => {
-            s.popup = Some(p2p_app::fmt::device_intro_send_failed_notice(&e.to_string()));
+            s.popup = Some(p2p_app::fmt::device_intro_send_failed_notice(
+                &e.to_string(),
+            ));
             p2plog_debug(format!("Failed to build device-binding intro: {e}"));
         }
     }

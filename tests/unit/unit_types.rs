@@ -137,7 +137,8 @@ fn test_swarm_command_publish() {
         | SwarmCommand::ListShares { .. }
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }
-        | SwarmCommand::PublishShareSnapshot { .. } => panic!("expected Publish"),
+        | SwarmCommand::PublishShareSnapshot { .. }
+        | SwarmCommand::RetryOutbox { .. } => panic!("expected Publish"),
     }
 }
 
@@ -183,7 +184,8 @@ fn test_swarm_command_send_dm() {
         | SwarmCommand::ListShares { .. }
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }
-        | SwarmCommand::PublishShareSnapshot { .. } => panic!("expected SendDm"),
+        | SwarmCommand::PublishShareSnapshot { .. }
+        | SwarmCommand::RetryOutbox { .. } => panic!("expected SendDm"),
     }
 }
 
@@ -269,7 +271,8 @@ fn test_swarm_command_clone() {
         | SwarmCommand::ListShares { .. }
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }
-        | SwarmCommand::PublishShareSnapshot { .. } => panic!("expected Publish"),
+        | SwarmCommand::PublishShareSnapshot { .. }
+        | SwarmCommand::RetryOutbox { .. } => panic!("expected Publish"),
     }
 }
 
