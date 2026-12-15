@@ -29,6 +29,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   send and receive group messages, keep group history in sync, reply/react,
   edit/delete my own local copies, and see unread state. (`group_chat_session_test.dart`
   incl. select-copy/delete simulations, TUI group + delete-flow usage-simulation tests)
+- **Validation feedback:** As a user, invalid group/share/network/nickname input
+  shows a clear error and keeps my entered text so I can correct it. (Flutter
+  dialog/inline-error tests; TUI prompt tests)
 
 ## Identity, contacts & safety
 - **Identity/account:** As a user, my install has a local identity and can be
