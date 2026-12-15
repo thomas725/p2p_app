@@ -106,6 +106,7 @@ use event_json::default_event;
 use event_json::event_to_json;
 
 static NODE: OnceLock<Mutex<MobileNode>> = OnceLock::new();
+static START_NODE_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
 
 /// Live set of peers currently connected to this node. Used to attribute
 /// broadcasts we send to the peers that were online to receive them, and to
@@ -146,7 +147,7 @@ pub fn start_node_auto() -> Result<String, String> {
     start_node_impl(None)
 }
 
-fn lock_node_mutex(mu: &Mutex<MobileNode>) -> MutexGuard<'_, MobileNode> {
+fn lock_node_mutex<T>(mu: &Mutex<T>) -> MutexGuard<'_, T> {
     match mu.lock() {
         Ok(g) => g,
         Err(poisoned) => poisoned.into_inner(),
@@ -180,6 +181,7 @@ fn blocking_send_cmd(cmd: SwarmCommand) -> bool {
 }
 
 fn start_node_impl(db_path: Option<String>) -> Result<String, String> {
+    let _start_guard = lock_node_mutex(&START_NODE_LOCK);
     if let Some(existing) = NODE.get() {
         let node = lock_node_mutex(existing);
         if node.cmd_tx.is_some() {
