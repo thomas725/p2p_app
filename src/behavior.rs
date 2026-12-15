@@ -631,7 +631,7 @@ pub struct AppBehaviour {
     /// `DCUtR` (when nat feature is enabled): hole punching through relays.
     #[cfg(feature = "nat")]
     pub dcutr: libp2p::dcutr::Behaviour,
-    /// UPnP port mapping (when upnp feature is enabled): requests router port
+    /// `UPnP` port mapping (when upnp feature is enabled): requests router port
     /// mappings for listen addresses.
     #[cfg(feature = "upnp")]
     pub upnp: libp2p::upnp::tokio::Behaviour,

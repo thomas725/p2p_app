@@ -161,7 +161,11 @@ async fn handle_identify_received(
     event_tx: &mpsc::Sender<SwarmEvent>,
     announced: &mut AnnouncedConnections,
 ) {
-    for addr in info.listen_addrs.iter().filter(|a| is_supported_dial_addr(a)) {
+    for addr in info
+        .listen_addrs
+        .iter()
+        .filter(|a| is_supported_dial_addr(a))
+    {
         swarm
             .behaviour_mut()
             .kad
@@ -539,6 +543,18 @@ async fn handle_behaviour_event(
         })) => {
             handle_gossipsub_message(message, propagation_source, event_tx, swarm).await;
         }
+        other => handle_behaviour_rr_event(other, event_tx, swarm, announced, media).await,
+    }
+}
+
+async fn handle_behaviour_rr_event(
+    swarm_event: Libp2pSwarmEvent<AppEv>,
+    event_tx: &mpsc::Sender<SwarmEvent>,
+    swarm: &mut Swarm<AppBehaviour>,
+    announced: &mut AnnouncedConnections,
+    media: &mut Option<MediaSession>,
+) {
+    match swarm_event {
         Libp2pSwarmEvent::Behaviour(AppEv::RequestResponse(
             libp2p::request_response::Event::Message { peer, message, .. },
         )) => {
@@ -566,7 +582,9 @@ async fn handle_behaviour_event(
         Libp2pSwarmEvent::Behaviour(AppEv::DeviceBinding(
             libp2p::request_response::Event::OutboundFailure { peer, error, .. },
         )) => {
-            p2plog_debug(format!("Device-binding outbound failure to {peer}: {error}"));
+            p2plog_debug(format!(
+                "Device-binding outbound failure to {peer}: {error}"
+            ));
         }
         Libp2pSwarmEvent::Behaviour(AppEv::FriendRequest(
             libp2p::request_response::Event::Message { peer, message, .. },
@@ -724,6 +742,16 @@ async fn handle_discovery_event(
         }
         #[cfg(feature = "kad")]
         Libp2pSwarmEvent::Behaviour(AppEv::Identify(_)) => {}
+        other => handle_discovery_event_tail(other, event_tx, swarm).await,
+    }
+}
+
+async fn handle_discovery_event_tail(
+    swarm_event: Libp2pSwarmEvent<AppEv>,
+    event_tx: &mpsc::Sender<SwarmEvent>,
+    swarm: &mut Swarm<AppBehaviour>,
+) {
+    match swarm_event {
         #[cfg(feature = "kad")]
         Libp2pSwarmEvent::Behaviour(AppEv::Kad(libp2p::kad::Event::RoutingUpdated { .. })) => {
             refresh_dht_routing(swarm);
@@ -800,7 +828,9 @@ async fn handle_discovery_event(
                 local_addr,
                 external_addr,
             } => {
-                crate::p2plog_info(format!("UPnP mapping expired {local_addr} -> {external_addr}"));
+                crate::p2plog_info(format!(
+                    "UPnP mapping expired {local_addr} -> {external_addr}"
+                ));
                 swarm.remove_external_address(external_addr);
             }
             libp2p::upnp::Event::GatewayNotFound => {
