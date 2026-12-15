@@ -813,6 +813,69 @@ fn test_resort_peers_keeps_selected_contact_across_sort_flip() {
     p2p_app::db::reset_db_url();
 }
 
+/// Friends (user-bound contacts) must sort before discovered peers, matching
+/// Flutter's Contacts section order.
+#[test]
+fn test_resort_peers_groups_friends_before_discovered() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::TempDir::new().unwrap();
+    let db_path = dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+
+    let account = libp2p_identity::Keypair::generate_ed25519();
+    let account_pubkey = account.public().encode_protobuf();
+    p2p_app::identity::save_user("user-a", &account_pubkey, Some("Alice"), Some("Alice")).unwrap();
+    let device_key = libp2p_identity::Keypair::generate_ed25519();
+    let device_pubkey = device_key.public().encode_protobuf();
+    let mut message = Vec::new();
+    message.extend_from_slice(b"user-a");
+    message.extend_from_slice(&device_pubkey);
+    message.extend_from_slice(b"claim-1");
+    let claim = account.sign(&message).unwrap();
+    p2p_app::peers::save_peer("peer-friend", &[]).unwrap();
+    p2p_app::identity::save_device_binding(
+        "user-a",
+        "peer-friend",
+        &device_pubkey,
+        "claim-1",
+        &claim,
+        None,
+    )
+    .unwrap();
+    p2p_app::peers::save_peer("peer-discovered", &[]).unwrap();
+
+    let mut state = test_app_state();
+    // Insert discovered first so ordering must come from grouping, not input.
+    for (peer_id, seen) in [
+        ("peer-discovered", "2024-01-05 12:00:00"),
+        ("peer-friend", "2024-01-01 12:00:00"),
+    ] {
+        state.peers.push_back(p2p_app::PeerRecord {
+            peer_id: peer_id.to_string(),
+            first_seen: "2024-01-01 12:00:00".to_string(),
+            last_seen: seen.to_string(),
+        });
+    }
+    state.peer_sort_column = 3;
+    state.peer_sort_ascending = false;
+    state.resort_peers();
+
+    assert_eq!(state.contacts.len(), 2);
+    assert!(
+        state.contacts[0].is_user,
+        "friend/user contact should come first"
+    );
+    assert!(
+        !state.contacts[1].is_user,
+        "discovered peer should come second"
+    );
+
+    p2p_app::db::reset_db_url();
+}
+
 /// The canonical Contacts sort must keep every peer even when the live
 /// `VecDeque` ring buffer has wrapped. The legacy in-place sort used
 /// `peers.as_slices().0` and silently dropped the wrapped segment; the current
