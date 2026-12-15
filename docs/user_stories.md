@@ -37,10 +37,12 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Identity/account:** As a user, my install has a local identity and can be
   bound to a user account; I can see my user id/bound devices in Settings/Info.
   (identity tests; Flutter settings/TUI Info)
-- **Contacts/Peer Info:** As a user, I can see discovered contacts/devices,
-  filter them by name or id, open Peer Info, inspect name origin/stats/
-  connection quality, and manage local or contact nicknames. (Flutter peer info/
-  contact list tests; TUI peer-info/settings tests)
+- **Contacts/Peer Info:** As a user, I can see contacts/devices grouped as
+  friends (bound user contacts) first and discovered peers after, filter them by
+  name or id, open Peer Info, inspect name origin/stats/connection quality, and
+  manage local or contact nicknames. Pending friend requests are visible and can
+  be accepted/declined. (Flutter peer info/contact list tests; TUI peer-info/
+  settings tests; `friends_first` contact grouping test)
 - **Friend request / direct invite:** As a user, I can send/accept a signed
   friend request or direct-address invite so a known peer can connect without
   guessing. (Rust friend_request/direct_invite tests; Flutter/TUI/web dispatch)
