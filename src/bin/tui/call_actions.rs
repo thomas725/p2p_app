@@ -49,7 +49,7 @@ async fn start_call_to_peer(
     if let Err(error) =
         send_call_signal(swarm_cmd_tx, peer_id, &call_id, CallSignalKind::Invite).await
     {
-        state.popup = Some(format!("Failed to start call: {error}"));
+        state.popup = Some(p2p_app::fmt::call_start_failed_notice(&error));
         p2plog_debug(format!("Failed to start call to {peer_id}: {error}"));
         return;
     }

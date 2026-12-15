@@ -219,6 +219,18 @@ pub fn broadcast_attachment_send_failed_notice(err: &str) -> String {
     format!("Failed to send broadcast attachment: {err}")
 }
 
+/// Error shown when starting a call fails.
+#[must_use]
+pub fn call_start_failed_notice(err: &str) -> String {
+    format!("Failed to start call: {err}")
+}
+
+/// Error shown when sending a device-binding intro fails.
+#[must_use]
+pub fn device_intro_send_failed_notice(err: &str) -> String {
+    format!("Failed to send device intro: {err}")
+}
+
 /// Error shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

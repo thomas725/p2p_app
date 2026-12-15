@@ -1291,6 +1291,24 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Failed to send broadcast attachment: $error');
   }
 
+  Future<String> Function(String error)? callStartFailedNoticeOverride;
+  @override
+  Future<String> callStartFailedNotice({required String error}) {
+    _record('callStartFailedNotice', error);
+    final override = callStartFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Failed to start call: $error');
+  }
+
+  Future<String> Function(String error)? deviceIntroSendFailedNoticeOverride;
+  @override
+  Future<String> deviceIntroSendFailedNotice({required String error}) {
+    _record('deviceIntroSendFailedNotice', error);
+    final override = deviceIntroSendFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Failed to send device intro: $error');
+  }
+
   Future<String> Function(String error)? messageEditFailedNoticeOverride;
 
   @override

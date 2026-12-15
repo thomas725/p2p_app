@@ -397,6 +397,12 @@ abstract class NodeApi {
   /// Canonical error text shown when sending a broadcast attachment fails.
   Future<String> broadcastAttachmentSendFailedNotice({required String error});
 
+  /// Canonical error text shown when starting a call fails.
+  Future<String> callStartFailedNotice({required String error});
+
+  /// Canonical error text shown when sending a device-binding intro fails.
+  Future<String> deviceIntroSendFailedNotice({required String error});
+
   /// Canonical error text shown when editing a message fails.
   Future<String> messageEditFailedNotice({required String error});
 

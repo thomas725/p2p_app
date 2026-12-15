@@ -506,6 +506,37 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1149, "ok": "Failed to send broadcast attachment: offline"})
     );
     let response =
+        frame(r#"{"id": 1146, "method": "callStartFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response =
+        frame(r#"{"id": 1147, "method": "callStartFailedNotice", "params": {"error": "busy"}}"#)
+            .await;
+    assert_eq!(
+        response,
+        json!({"id": 1147, "ok": "Failed to start call: busy"})
+    );
+    let response =
+        frame(r#"{"id": 1144, "method": "deviceIntroSendFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1145, "method": "deviceIntroSendFailedNotice", "params": {"error": "no route"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1145, "ok": "Failed to send device intro: no route"})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

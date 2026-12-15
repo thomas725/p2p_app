@@ -1,5 +1,7 @@
 use p2p_app::fmt::{
-    device_binding_received_notice, dm_send_failed_notice, group_attachment_send_failed_notice,
+    broadcast_attachment_send_failed_notice, broadcast_send_failed_notice,
+    call_start_failed_notice, device_binding_received_notice, device_intro_send_failed_notice,
+    dm_attachment_send_failed_notice, dm_send_failed_notice, group_attachment_send_failed_notice,
     group_create_failed_notice, group_send_failed_notice, logs_clear_failed_notice,
     logs_copied_notice, logs_copy_failed_notice, message_body_empty_notice,
     message_delete_summary_notice, message_edit_failed_notice, messages_copy_failed_notice,
@@ -85,6 +87,34 @@ fn message_action_notices_are_canonical() {
     assert_eq!(
         dm_send_failed_notice("offline"),
         "Failed to send DM: offline"
+    );
+    assert_eq!(
+        group_send_failed_notice("offline"),
+        "Failed to send group message: offline"
+    );
+    assert_eq!(
+        group_attachment_send_failed_notice("offline"),
+        "Failed to send group attachment: offline"
+    );
+    assert_eq!(
+        dm_attachment_send_failed_notice("offline"),
+        "Failed to send DM attachment: offline"
+    );
+    assert_eq!(
+        broadcast_send_failed_notice("offline"),
+        "Failed to send broadcast: offline"
+    );
+    assert_eq!(
+        broadcast_attachment_send_failed_notice("offline"),
+        "Failed to send broadcast attachment: offline"
+    );
+    assert_eq!(
+        call_start_failed_notice("busy"),
+        "Failed to start call: busy"
+    );
+    assert_eq!(
+        device_intro_send_failed_notice("no route"),
+        "Failed to send device intro: no route"
     );
     assert_eq!(message_body_empty_notice(), "Message body cannot be empty");
     assert_eq!(

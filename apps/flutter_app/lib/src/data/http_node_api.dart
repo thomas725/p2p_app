@@ -1140,6 +1140,14 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> callStartFailedNotice({required String error}) async =>
+      await _call('callStartFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> deviceIntroSendFailedNotice({required String error}) async =>
+      await _call('deviceIntroSendFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> messageEditFailedNotice({required String error}) async =>
       await _call('messageEditFailedNotice', {'error': error}) as String;
 

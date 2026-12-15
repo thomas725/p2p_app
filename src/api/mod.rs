@@ -684,6 +684,18 @@ pub fn broadcast_attachment_send_failed_notice(err: &str) -> String {
     crate::fmt::broadcast_attachment_send_failed_notice(err)
 }
 
+/// Canonical error text shown when starting a call fails.
+#[must_use]
+pub fn call_start_failed_notice(err: &str) -> String {
+    crate::fmt::call_start_failed_notice(err)
+}
+
+/// Canonical error text shown when sending a device-binding intro fails.
+#[must_use]
+pub fn device_intro_send_failed_notice(err: &str) -> String {
+    crate::fmt::device_intro_send_failed_notice(err)
+}
+
 /// Canonical error text shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

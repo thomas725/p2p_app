@@ -1480,10 +1480,14 @@ class _HomeScreenState extends State<HomeScreen> {
       );
       if (mounted) setState(() => _activeCallId = null);
     } catch (e) {
+      final notice = await resolveNotice(
+        () => nodeApi.callStartFailedNotice(error: e.toString()),
+        fallback: 'Failed to start call: $e',
+      );
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to start call: $e')));
+        ).showSnackBar(SnackBar(content: Text(notice)));
       }
     }
   }
@@ -1528,9 +1532,11 @@ class _HomeScreenState extends State<HomeScreen> {
         SnackBar(content: Text('Device intro sent to $displayName')),
       );
     } catch (e) {
-      messenger?.showSnackBar(
-        SnackBar(content: Text('Failed to send device intro: $e')),
+      final notice = await resolveNotice(
+        () => nodeApi.deviceIntroSendFailedNotice(error: e.toString()),
+        fallback: 'Failed to send device intro: $e',
       );
+      messenger?.showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 

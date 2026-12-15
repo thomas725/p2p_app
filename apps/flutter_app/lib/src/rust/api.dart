@@ -544,6 +544,14 @@ Future<String> broadcastSendFailedNotice({required String err}) =>
 Future<String> broadcastAttachmentSendFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiBroadcastAttachmentSendFailedNotice(err: err);
 
+/// Canonical error text shown when starting a call fails.
+Future<String> callStartFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiCallStartFailedNotice(err: err);
+
+/// Canonical error text shown when sending a device-binding intro fails.
+Future<String> deviceIntroSendFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiDeviceIntroSendFailedNotice(err: err);
+
 /// Canonical error text shown when editing a message fails.
 Future<String> messageEditFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiMessageEditFailedNotice(err: err);
