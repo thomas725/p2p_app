@@ -233,39 +233,56 @@ class ContactListState extends State<ContactList> {
     MobileContactDevice device, {
     Future<void> Function(String? nickname)? onEditNickname,
   }) {
+    Widget compactButton({
+      required Key key,
+      required IconData icon,
+      required String tooltip,
+      required VoidCallback onPressed,
+    }) {
+      return IconButton(
+        key: key,
+        icon: Icon(icon, size: 20),
+        tooltip: tooltip,
+        onPressed: onPressed,
+        visualDensity: VisualDensity.compact,
+        padding: EdgeInsets.zero,
+        constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+      );
+    }
+
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
+        compactButton(
           key: Key('info-$keyPrefix'),
-          icon: const Icon(Icons.info_outline),
+          icon: Icons.info_outline,
           tooltip: 'Peer info',
           onPressed: () => widget.onOpenInfo(c, device),
         ),
-        IconButton(
+        compactButton(
           key: Key('dm-$keyPrefix'),
-          icon: const Icon(Icons.chat),
+          icon: Icons.chat,
           tooltip: 'Direct message',
           onPressed: () => widget.onOpenDm(c, device),
         ),
         if (onEditNickname != null)
-          IconButton(
+          compactButton(
             key: Key('edit-contact-nickname-${c.contactId}'),
-            icon: const Icon(Icons.edit),
+            icon: Icons.edit,
             tooltip: 'Set contact nickname',
             onPressed: () => _editContactNickname(c, onEditNickname),
           ),
         if (widget.onLinkDevice != null)
-          IconButton(
+          compactButton(
             key: Key('link-$keyPrefix'),
-            icon: const Icon(Icons.person_add_alt_1),
+            icon: Icons.person_add_alt_1,
             tooltip: 'Send device intro',
             onPressed: () => widget.onLinkDevice!(device),
           ),
         if (widget.onCallDevice != null)
-          IconButton(
+          compactButton(
             key: Key('call-$keyPrefix'),
-            icon: const Icon(Icons.phone),
+            icon: Icons.phone,
             tooltip: 'Call',
             onPressed: () => widget.onCallDevice!(device),
           ),
@@ -273,64 +290,98 @@ class ContactListState extends State<ContactList> {
     );
   }
 
-  DataRow _contactRow(MobileContactRow c) {
+  List<int> _visibleColumns(double width) {
+    if (width >= 800) return const [0, 1, 2, 3, 4];
+    if (width >= 560) return const [0, 1, 2, 3];
+    return const [0, 1, 3];
+  }
+
+  DataRow _contactRow(MobileContactRow c, List<int> visibleColumns) {
+    final cells = <DataCell>[];
+    for (final col in visibleColumns) {
+      switch (col) {
+        case 0:
+          cells.add(DataCell(
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _mutedMarker('contact-${c.contactId}', _contactIsMuted(c)),
+                if (c.deviceCount.toInt() > 1) _expandButton(c),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 220),
+                  child: Text(_label(c), overflow: TextOverflow.ellipsis),
+                ),
+              ],
+            ),
+          ));
+        case 1:
+          cells.add(DataCell(Text('${_dmCount(c)}')));
+        case 2:
+          cells.add(DataCell(Text('${_broadcastCount(c)}')));
+        case 3:
+          cells.add(DataCell(Text(c.lastSeen)));
+        case 4:
+          cells.add(DataCell(Text(c.firstSeen)));
+      }
+    }
+    cells.add(DataCell(
+      _actionButtons(
+        '${c.contactId}.best',
+        c,
+        c.deviceRows.first,
+        // Only another bound user has an owner-side override; device rows
+        // and this install's own user never receive the action (the Rust
+        // writer rejects both).
+        onEditNickname:
+            c.isUser &&
+                c.contactId != widget.ownUserId &&
+                widget.onEditContactNickname != null
+            ? (nickname) => widget.onEditContactNickname!(c, nickname)
+            : null,
+      ),
+    ));
     return DataRow(
       key: ValueKey('contact-row-${c.contactId}'),
-      cells: [
-        DataCell(
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _mutedMarker('contact-${c.contactId}', _contactIsMuted(c)),
-              if (c.deviceCount.toInt() > 1) _expandButton(c),
-              Text(_label(c)),
-            ],
-          ),
-        ),
-        DataCell(Text('${_dmCount(c)}')),
-        DataCell(Text('${_broadcastCount(c)}')),
-        DataCell(Text(c.lastSeen)),
-        DataCell(Text(c.firstSeen)),
-        DataCell(
-          _actionButtons(
-            '${c.contactId}.best',
-            c,
-            c.deviceRows.first,
-            // Only another bound user has an owner-side override; device rows
-            // and this install's own user never receive the action (the Rust
-            // writer rejects both).
-            onEditNickname:
-                c.isUser &&
-                    c.contactId != widget.ownUserId &&
-                    widget.onEditContactNickname != null
-                ? (nickname) => widget.onEditContactNickname!(c, nickname)
-                : null,
-          ),
-        ),
-      ],
+      cells: cells,
     );
   }
 
-  DataRow _deviceRow(MobileContactRow c, MobileContactDevice d) {
+  DataRow _deviceRow(
+    MobileContactRow c,
+    MobileContactDevice d,
+    List<int> visibleColumns,
+  ) {
+    final cells = <DataCell>[];
+    for (final col in visibleColumns) {
+      switch (col) {
+        case 0:
+          cells.add(DataCell(
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(width: 24),
+                _mutedMarker(d.peerId, _isMuted(d.peerId)),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 196),
+                  child: Text(d.displayName, overflow: TextOverflow.ellipsis),
+                ),
+              ],
+            ),
+          ));
+        case 1:
+          cells.add(const DataCell(Text(_kDeviceStatPlaceholder)));
+        case 2:
+          cells.add(const DataCell(Text(_kDeviceStatPlaceholder)));
+        case 3:
+          cells.add(DataCell(Text(d.lastSeen)));
+        case 4:
+          cells.add(DataCell(Text(d.firstSeen)));
+      }
+    }
+    cells.add(DataCell(_actionButtons(d.peerId, c, d)));
     return DataRow(
       key: ValueKey('device-row-${d.peerId}'),
-      cells: [
-        DataCell(
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const SizedBox(width: 24),
-              _mutedMarker(d.peerId, _isMuted(d.peerId)),
-              Text(d.displayName),
-            ],
-          ),
-        ),
-        const DataCell(Text(_kDeviceStatPlaceholder)),
-        const DataCell(Text(_kDeviceStatPlaceholder)),
-        DataCell(Text(d.lastSeen)),
-        DataCell(Text(d.firstSeen)),
-        DataCell(_actionButtons(d.peerId, c, d)),
-      ],
+      cells: cells,
     );
   }
 
@@ -427,21 +478,44 @@ class ContactListState extends State<ContactList> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       color: cs.primaryContainer,
-      child: Row(
-        children: [
-          const Icon(Icons.people, size: 20),
-          const SizedBox(width: 8),
-          Text(
-            _query.isEmpty
-                ? 'Contacts (${widget.rows.length})'
-                : 'Contacts ($visibleCount/${widget.rows.length})',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
-          ),
-          const Spacer(),
-          SizedBox(width: 220, child: _searchField(cs)),
-        ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final narrow = constraints.maxWidth < 520;
+          final title = Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.people, size: 20),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  _query.isEmpty
+                      ? 'Contacts (${widget.rows.length})'
+                      : 'Contacts ($visibleCount/${widget.rows.length})',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(color: cs.onPrimaryContainer),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          );
+          final search = SizedBox(
+            width: narrow ? constraints.maxWidth : 220,
+            child: _searchField(cs),
+          );
+          if (narrow) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                title,
+                const SizedBox(height: 8),
+                search,
+              ],
+            );
+          }
+          return Row(children: [title, const Spacer(), search]);
+        },
       ),
     );
   }
@@ -484,28 +558,46 @@ class ContactListState extends State<ContactList> {
     );
   }
 
+  DataColumn _column(int col, String label) =>
+      DataColumn(label: Text(label), onSort: _sort);
+
   Widget _contactsTable(List<MobileContactRow> sorted) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: DataTable(
-        sortColumnIndex: _sortColumn,
-        sortAscending: _ascending,
-        columns: [
-          DataColumn(label: const Text('Name'), onSort: _sort),
-          DataColumn(label: const Text('DMs'), onSort: _sort),
-          DataColumn(label: const Text('Broadcasts'), onSort: _sort),
-          DataColumn(label: const Text('Last seen'), onSort: _sort),
-          DataColumn(label: const Text('First seen'), onSort: _sort),
-          const DataColumn(label: Text('')),
-        ],
-        rows: [
-          for (final c in sorted) ...[
-            _contactRow(c),
-            if (_expanded.contains(c.contactId))
-              for (final d in c.deviceRows) _deviceRow(c, d),
-          ],
-        ],
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final visibleColumns = _visibleColumns(constraints.maxWidth);
+        final sortIndex = visibleColumns.indexOf(_sortColumn);
+        final columnLabels = <int, String>{
+          0: 'Name',
+          1: 'DMs',
+          2: 'Broadcasts',
+          3: 'Last seen',
+          4: 'First seen',
+        };
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minWidth: constraints.maxWidth),
+            child: DataTable(
+              sortColumnIndex: sortIndex == -1 ? null : sortIndex,
+              sortAscending: _ascending,
+              columnSpacing: constraints.maxWidth < 560 ? 20 : null,
+              horizontalMargin: constraints.maxWidth < 560 ? 12 : null,
+              columns: [
+                for (final col in visibleColumns)
+                  _column(col, columnLabels[col]!),
+                const DataColumn(label: Text('')),
+              ],
+              rows: [
+                for (final c in sorted) ...[
+                  _contactRow(c, visibleColumns),
+                  if (_expanded.contains(c.contactId))
+                    for (final d in c.deviceRows) _deviceRow(c, d, visibleColumns),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
