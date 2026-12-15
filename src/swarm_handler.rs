@@ -1048,11 +1048,14 @@ async fn handle_autonat_status_changed(
     event_tx: &mpsc::Sender<SwarmEvent>,
     swarm: &mut Swarm<AppBehaviour>,
 ) {
-    let (label, public_addr) = match new {
+    let (label, public_addr) = match &new {
         libp2p::autonat::NatStatus::Public(addr) => ("Public", Some(addr.to_string())),
         libp2p::autonat::NatStatus::Private => ("Private", None),
         libp2p::autonat::NatStatus::Unknown => ("Unknown", None),
     };
+    if let libp2p::autonat::NatStatus::Public(addr) = new {
+        swarm.add_external_address(addr);
+    }
     crate::net_diag::record_nat_status(label, public_addr.as_deref());
     let _ = event_tx
         .send(SwarmEvent::NatStatusChanged(label.to_string()))
