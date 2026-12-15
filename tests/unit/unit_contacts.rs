@@ -489,6 +489,7 @@ fn contact_matches_fields_is_case_insensitive_and_checks_all_fields() {
     ));
 }
 
+
 #[test]
 fn contact_row_matches_query_uses_canonical_rule() {
     let rows = crate::contacts::build_contact_rows(
