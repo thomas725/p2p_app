@@ -71,18 +71,30 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
             .into_iter()
             .map(|w| Constraint::Length(u16::try_from(w).unwrap_or(u16::MAX)))
             .collect();
-    // Mirror Flutter's Contacts count: bare total with no filter, `visible/total`
-    // while a search is active. Kept as a single expression so the two frontends
-    // cannot drift on the format.
+    // Mirror Flutter's Contacts classification: friends (bound users) first,
+    // discovered peers after. Counts make the split visible without breaking the
+    // flat table selection/click mapping.
+    let friends = state.contacts.iter().filter(|c| c.is_user).count();
+    let discovered = state.contacts.len().saturating_sub(friends);
     let title = state.contact_search_total.map_or_else(
-        || format!("Contacts ({})", state.contacts.len()),
-        |all| format!("Contacts ({}/{all})", state.contacts.len()),
+        || {
+            format!(
+                "Contacts ({}) - Friends {friends} / Discovered {discovered}",
+                state.contacts.len()
+            )
+        },
+        |all| {
+            format!(
+                "Contacts ({}/{all}) - Friends {friends} / Discovered {discovered}",
+                state.contacts.len()
+            )
+        },
     );
     let title = if state.pending_friend_request_count == 0 {
         title
     } else {
         format!(
-            "{title} · {} friend request{}",
+            "{title} · {} request{}",
             state.pending_friend_request_count,
             if state.pending_friend_request_count == 1 {
                 ""
