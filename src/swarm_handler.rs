@@ -126,6 +126,33 @@ fn is_p2p_app_peer(info: &libp2p::identify::Info) -> bool {
         .any(|p| p.as_ref().starts_with("/p2p-chat/"))
 }
 
+/// Filter out addresses for transports this build does not support, to avoid
+/// noisy failed dials and useless address propagation.
+fn is_supported_dial_addr(addr: &libp2p::Multiaddr) -> bool {
+    let s = addr.to_string();
+    if s.contains("/webtransport")
+        || s.contains("/webrtc")
+        || s.contains("/ws/")
+        || s.ends_with("/ws")
+        || s.contains("/wss/")
+        || s.ends_with("/wss")
+    {
+        return false;
+    }
+    addr.iter().any(|p| {
+        matches!(
+            p,
+            libp2p::multiaddr::Protocol::Tcp(_)
+                | libp2p::multiaddr::Protocol::Udp(_)
+                | libp2p::multiaddr::Protocol::Dns(_)
+                | libp2p::multiaddr::Protocol::Dns4(_)
+                | libp2p::multiaddr::Protocol::Dns6(_)
+                | libp2p::multiaddr::Protocol::Dnsaddr(_)
+                | libp2p::multiaddr::Protocol::P2pCircuit
+        )
+    })
+}
+
 #[cfg(feature = "kad")]
 async fn handle_identify_received(
     peer_id: libp2p::PeerId,
@@ -134,7 +161,7 @@ async fn handle_identify_received(
     event_tx: &mpsc::Sender<SwarmEvent>,
     announced: &mut AnnouncedConnections,
 ) {
-    for addr in &info.listen_addrs {
+    for addr in info.listen_addrs.iter().filter(|a| is_supported_dial_addr(a)) {
         swarm
             .behaviour_mut()
             .kad
@@ -144,7 +171,12 @@ async fn handle_identify_received(
         return;
     }
     let peer_str = peer_id.to_string();
-    let addrs: Vec<String> = info.listen_addrs.iter().map(ToString::to_string).collect();
+    let addrs: Vec<String> = info
+        .listen_addrs
+        .iter()
+        .filter(|a| is_supported_dial_addr(a))
+        .map(ToString::to_string)
+        .collect();
     if let Err(e) = crate::save_peer(&peer_str, &addrs) {
         p2plog_debug(format!("Failed to save peer on identify: {e}"));
     }
