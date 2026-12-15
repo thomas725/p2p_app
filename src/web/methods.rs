@@ -121,6 +121,9 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "dmSendFailedNotice"
         | "groupSendFailedNotice"
         | "groupAttachmentSendFailedNotice"
+        | "dmAttachmentSendFailedNotice"
+        | "broadcastSendFailedNotice"
+        | "broadcastAttachmentSendFailedNotice"
         | "messageEditFailedNotice"
         | "messageDeleteFailedNotice"
         | "messageDeleteSummaryNotice"
@@ -662,6 +665,15 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "groupSendFailedNotice" => error_notice(params, crate::fmt::group_send_failed_notice),
         "groupAttachmentSendFailedNotice" => {
             error_notice(params, crate::fmt::group_attachment_send_failed_notice)
+        }
+        "dmAttachmentSendFailedNotice" => {
+            error_notice(params, crate::fmt::dm_attachment_send_failed_notice)
+        }
+        "broadcastSendFailedNotice" => {
+            error_notice(params, crate::fmt::broadcast_send_failed_notice)
+        }
+        "broadcastAttachmentSendFailedNotice" => {
+            error_notice(params, crate::fmt::broadcast_attachment_send_failed_notice)
         }
         "messageEditFailedNotice" => error_notice(params, crate::fmt::message_edit_failed_notice),
         "messageDeleteFailedNotice" => {

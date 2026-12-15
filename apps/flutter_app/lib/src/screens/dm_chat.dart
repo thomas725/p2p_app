@@ -512,10 +512,14 @@ class _DmChatScreenState extends State<DmChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send DM attachment: $e')),
+      final notice = await resolveNotice(
+        () => nodeApi.dmAttachmentSendFailedNotice(error: e.toString()),
+        fallback: 'Failed to send DM attachment: $e',
       );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } finally {
       if (mounted) setState(() => _sending = false);
     }

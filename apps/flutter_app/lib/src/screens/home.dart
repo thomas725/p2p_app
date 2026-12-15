@@ -1246,10 +1246,14 @@ class _HomeScreenState extends State<HomeScreen> {
       _forceScrollToBottom();
       return true;
     } catch (e) {
+      final notice = await resolveNotice(
+        () => nodeApi.broadcastSendFailedNotice(error: e.toString()),
+        fallback: 'Failed to send broadcast: $e',
+      );
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Failed to send broadcast: $e')));
+        ).showSnackBar(SnackBar(content: Text(notice)));
       }
       return false;
     } finally {
@@ -1280,10 +1284,14 @@ class _HomeScreenState extends State<HomeScreen> {
       });
       _forceScrollToBottom();
     } catch (e) {
+      final notice = await resolveNotice(
+        () => nodeApi.broadcastAttachmentSendFailedNotice(error: e.toString()),
+        fallback: 'Failed to send broadcast attachment: $e',
+      );
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to send broadcast attachment: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(notice)));
       }
     } finally {
       if (mounted) setState(() => _broadcastSending = false);

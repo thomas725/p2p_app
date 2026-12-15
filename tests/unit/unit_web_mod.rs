@@ -435,6 +435,55 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1155, "ok": "Failed to send group attachment: offline"})
     );
     let response =
+        frame(r#"{"id": 1152, "method": "dmAttachmentSendFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1153, "method": "dmAttachmentSendFailedNotice", "params": {"error": "offline"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1153, "ok": "Failed to send DM attachment: offline"})
+    );
+    let response =
+        frame(r#"{"id": 1150, "method": "broadcastSendFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1151, "method": "broadcastSendFailedNotice", "params": {"error": "offline"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1151, "ok": "Failed to send broadcast: offline"})
+    );
+    let response =
+        frame(r#"{"id": 1148, "method": "broadcastAttachmentSendFailedNotice", "params": null}"#)
+            .await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1149, "method": "broadcastAttachmentSendFailedNotice", "params": {"error": "offline"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1149, "ok": "Failed to send broadcast attachment: offline"})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

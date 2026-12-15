@@ -666,6 +666,24 @@ pub fn group_attachment_send_failed_notice(err: &str) -> String {
     crate::fmt::group_attachment_send_failed_notice(err)
 }
 
+/// Canonical error text shown when sending a direct-message attachment fails.
+#[must_use]
+pub fn dm_attachment_send_failed_notice(err: &str) -> String {
+    crate::fmt::dm_attachment_send_failed_notice(err)
+}
+
+/// Canonical error text shown when sending a broadcast fails.
+#[must_use]
+pub fn broadcast_send_failed_notice(err: &str) -> String {
+    crate::fmt::broadcast_send_failed_notice(err)
+}
+
+/// Canonical error text shown when sending a broadcast attachment fails.
+#[must_use]
+pub fn broadcast_attachment_send_failed_notice(err: &str) -> String {
+    crate::fmt::broadcast_attachment_send_failed_notice(err)
+}
+
 /// Canonical error text shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

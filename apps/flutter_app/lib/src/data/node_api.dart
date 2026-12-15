@@ -376,6 +376,15 @@ abstract class NodeApi {
   /// Canonical error text shown when sending a group attachment fails.
   Future<String> groupAttachmentSendFailedNotice({required String error});
 
+  /// Canonical error text shown when sending a direct-message attachment fails.
+  Future<String> dmAttachmentSendFailedNotice({required String error});
+
+  /// Canonical error text shown when sending a broadcast fails.
+  Future<String> broadcastSendFailedNotice({required String error});
+
+  /// Canonical error text shown when sending a broadcast attachment fails.
+  Future<String> broadcastAttachmentSendFailedNotice({required String error});
+
   /// Canonical error text shown when editing a message fails.
   Future<String> messageEditFailedNotice({required String error});
 

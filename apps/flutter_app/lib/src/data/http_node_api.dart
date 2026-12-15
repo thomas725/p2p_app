@@ -1109,6 +1109,21 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> dmAttachmentSendFailedNotice({required String error}) async =>
+      await _call('dmAttachmentSendFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> broadcastSendFailedNotice({required String error}) async =>
+      await _call('broadcastSendFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> broadcastAttachmentSendFailedNotice({
+    required String error,
+  }) async =>
+      await _call('broadcastAttachmentSendFailedNotice', {'error': error})
+          as String;
+
+  @override
   Future<String> messageEditFailedNotice({required String error}) async =>
       await _call('messageEditFailedNotice', {'error': error}) as String;
 

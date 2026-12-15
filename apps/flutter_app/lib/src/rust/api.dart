@@ -532,6 +532,18 @@ Future<String> groupSendFailedNotice({required String err}) =>
 Future<String> groupAttachmentSendFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiGroupAttachmentSendFailedNotice(err: err);
 
+/// Canonical error text shown when sending a direct-message attachment fails.
+Future<String> dmAttachmentSendFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiDmAttachmentSendFailedNotice(err: err);
+
+/// Canonical error text shown when sending a broadcast fails.
+Future<String> broadcastSendFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiBroadcastSendFailedNotice(err: err);
+
+/// Canonical error text shown when sending a broadcast attachment fails.
+Future<String> broadcastAttachmentSendFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiBroadcastAttachmentSendFailedNotice(err: err);
+
 /// Canonical error text shown when editing a message fails.
 Future<String> messageEditFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiMessageEditFailedNotice(err: err);
