@@ -403,6 +403,9 @@ abstract class NodeApi {
   /// Canonical error text shown when sending a device-binding intro fails.
   Future<String> deviceIntroSendFailedNotice({required String error});
 
+  /// Canonical notice shown when a device-binding intro was sent.
+  Future<String> deviceIntroSentNotice({required String label});
+
   /// Canonical error text shown when editing a message fails.
   Future<String> messageEditFailedNotice({required String error});
 

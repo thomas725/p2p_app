@@ -1309,6 +1309,15 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Failed to send device intro: $error');
   }
 
+  Future<String> Function(String label)? deviceIntroSentNoticeOverride;
+  @override
+  Future<String> deviceIntroSentNotice({required String label}) {
+    _record('deviceIntroSentNotice', label);
+    final override = deviceIntroSentNoticeOverride;
+    if (override != null) return override(label);
+    return Future.value('Device intro sent to $label');
+  }
+
   Future<String> Function(String error)? messageEditFailedNoticeOverride;
 
   @override

@@ -1,11 +1,11 @@
 use p2p_app::fmt::{
     broadcast_attachment_send_failed_notice, broadcast_send_failed_notice,
     call_start_failed_notice, device_binding_received_notice, device_intro_send_failed_notice,
-    dm_attachment_send_failed_notice, dm_send_failed_notice, group_attachment_send_failed_notice,
-    group_create_failed_notice, group_send_failed_notice, logs_clear_failed_notice,
-    logs_copied_notice, logs_copy_failed_notice, message_body_empty_notice,
-    message_delete_summary_notice, message_edit_failed_notice, messages_copy_failed_notice,
-    share_add_files_failed_notice, share_bind_folder_failed_notice,
+    device_intro_sent_notice, dm_attachment_send_failed_notice, dm_send_failed_notice,
+    group_attachment_send_failed_notice, group_create_failed_notice, group_send_failed_notice,
+    logs_clear_failed_notice, logs_copied_notice, logs_copy_failed_notice,
+    message_body_empty_notice, message_delete_summary_notice, message_edit_failed_notice,
+    messages_copy_failed_notice, share_add_files_failed_notice, share_bind_folder_failed_notice,
     share_clear_folder_failed_notice, share_grant_revoke_failed_notice,
     share_grant_set_failed_notice, share_publish_failed_notice, share_snapshot_failed_notice,
     share_visibility_change_failed_notice,
@@ -115,6 +115,10 @@ fn message_action_notices_are_canonical() {
     assert_eq!(
         device_intro_send_failed_notice("no route"),
         "Failed to send device intro: no route"
+    );
+    assert_eq!(
+        device_intro_sent_notice("Alice"),
+        "Device intro sent to Alice"
     );
     assert_eq!(message_body_empty_notice(), "Message body cannot be empty");
     assert_eq!(

@@ -552,6 +552,10 @@ Future<String> callStartFailedNotice({required String err}) =>
 Future<String> deviceIntroSendFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiDeviceIntroSendFailedNotice(err: err);
 
+/// Canonical notice shown when a device-binding intro was sent.
+Future<String> deviceIntroSentNotice({required String label}) =>
+    RustLib.instance.api.crateApiDeviceIntroSentNotice(label: label);
+
 /// Canonical error text shown when editing a message fails.
 Future<String> messageEditFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiMessageEditFailedNotice(err: err);

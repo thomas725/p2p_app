@@ -1528,9 +1528,11 @@ class _HomeScreenState extends State<HomeScreen> {
     final messenger = ScaffoldMessenger.maybeOf(context);
     try {
       await nodeApi.sendDeviceBindingIntro(peerId: peerId);
-      messenger?.showSnackBar(
-        SnackBar(content: Text('Device intro sent to $displayName')),
+      final notice = await resolveNotice(
+        () => nodeApi.deviceIntroSentNotice(label: displayName),
+        fallback: 'Device intro sent to $displayName',
       );
+      messenger?.showSnackBar(SnackBar(content: Text(notice)));
     } catch (e) {
       final notice = await resolveNotice(
         () => nodeApi.deviceIntroSendFailedNotice(error: e.toString()),

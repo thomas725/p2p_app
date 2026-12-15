@@ -231,6 +231,12 @@ pub fn device_intro_send_failed_notice(err: &str) -> String {
     format!("Failed to send device intro: {err}")
 }
 
+/// Notice shown when a device-binding intro was sent.
+#[must_use]
+pub fn device_intro_sent_notice(label: &str) -> String {
+    format!("Device intro sent to {label}")
+}
+
 /// Error shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

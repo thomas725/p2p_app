@@ -691,6 +691,18 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "broadcastAttachmentSendFailedNotice" => {
             error_notice(params, crate::fmt::broadcast_attachment_send_failed_notice)
         }
+        "callStartFailedNotice" => error_notice(params, crate::fmt::call_start_failed_notice),
+        "deviceIntroSendFailedNotice" => {
+            error_notice(params, crate::fmt::device_intro_send_failed_notice)
+        }
+        "deviceIntroSentNotice" => {
+            #[derive(serde::Deserialize)]
+            struct P {
+                label: String,
+            }
+            let p: P = parse(params)?;
+            ok(crate::fmt::device_intro_sent_notice(&p.label))
+        }
         "messageEditFailedNotice" => error_notice(params, crate::fmt::message_edit_failed_notice),
         "messageDeleteFailedNotice" => {
             error_notice(params, crate::fmt::message_delete_failed_notice)

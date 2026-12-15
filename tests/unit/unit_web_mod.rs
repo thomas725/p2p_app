@@ -537,6 +537,13 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1145, "ok": "Failed to send device intro: no route"})
     );
     let response =
+        frame(r#"{"id": 11451, "method": "deviceIntroSentNotice", "params": {"label": "Alice"}}"#)
+            .await;
+    assert_eq!(
+        response,
+        json!({"id": 11451, "ok": "Device intro sent to Alice"})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

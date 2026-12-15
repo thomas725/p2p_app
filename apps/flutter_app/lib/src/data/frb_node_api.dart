@@ -485,6 +485,10 @@ class FrbNodeApi implements NodeApi {
       bridge.deviceIntroSendFailedNotice(err: error);
 
   @override
+  Future<String> deviceIntroSentNotice({required String label}) =>
+      bridge.deviceIntroSentNotice(label: label);
+
+  @override
   Future<String> messageEditFailedNotice({required String error}) =>
       bridge.messageEditFailedNotice(err: error);
 

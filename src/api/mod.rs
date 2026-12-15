@@ -696,6 +696,12 @@ pub fn device_intro_send_failed_notice(err: &str) -> String {
     crate::fmt::device_intro_send_failed_notice(err)
 }
 
+/// Canonical notice shown when a device-binding intro was sent.
+#[must_use]
+pub fn device_intro_sent_notice(label: &str) -> String {
+    crate::fmt::device_intro_sent_notice(label)
+}
+
 /// Canonical error text shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

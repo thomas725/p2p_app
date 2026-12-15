@@ -150,20 +150,20 @@ fn send_device_intro_for_tab(
                 request: Box::new(request),
             }) {
                 Ok(()) => {
-                    s.popup = Some(format!(
-                        "Device intro sent to {}",
-                        p2p_app::fmt::peer_id_suffix(&peer_id)
-                    ));
+                    let label = p2p_app::fmt::peer_id_suffix(&peer_id);
+                    s.popup = Some(p2p_app::fmt::device_intro_sent_notice(&label));
                     p2plog_debug(format!("Sent device-binding intro to {peer_id}"));
                 }
                 Err(e) => {
-                    s.popup = Some(format!("Could not queue device intro: {e}"));
+                    s.popup = Some(p2p_app::fmt::device_intro_send_failed_notice(
+                        &e.to_string(),
+                    ));
                     p2plog_debug(format!("Failed to queue device-binding intro: {e}"));
                 }
             }
         }
         Err(e) => {
-            s.popup = Some(format!("Could not build device intro: {e}"));
+            s.popup = Some(p2p_app::fmt::device_intro_send_failed_notice(&e.to_string()));
             p2plog_debug(format!("Failed to build device-binding intro: {e}"));
         }
     }
