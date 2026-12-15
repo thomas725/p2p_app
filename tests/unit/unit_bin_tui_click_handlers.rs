@@ -352,6 +352,38 @@ fn test_peer_row_click_ignores_section_headers_and_empty_placeholders() {
 }
 
 #[test]
+fn test_peer_row_click_opens_discovered_peer_after_friend_section() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let _dir = TempDir::new().unwrap();
+    let db_path = _dir.path().join("test.db");
+    p2p_app::db::set_db_url(db_path.to_str().unwrap());
+    p2p_app::db::init_database().unwrap();
+
+    let mut state = app_state_with_peers(2);
+    state.chat_area_height = 20;
+    state.contacts[0].is_user = true;
+    state.contacts[0].contact_id = "friend".to_string();
+    let friend_peer = state.contacts[0].device_rows[0].peer_id.clone();
+    state.contacts[1].is_user = false;
+    state.contacts[1].contact_id = "discovered".to_string();
+    let discovered_peer = state.contacts[1].device_rows[0].peer_id.clone();
+    state.contacts_all = state.contacts.clone();
+
+    // req_h=0, row_start=3:
+    // visual 0 Friends header, 1 friend row, 2 Discovered header, 3 discovered row.
+    assert!(handle_peer_row_click(&mut state, 6, 0));
+    assert!(state.dm_messages.contains_key(&discovered_peer));
+    assert_eq!(
+        state.dynamic_tabs.tab_index_to_content(state.active_tab),
+        TabContent::Direct(discovered_peer)
+    );
+
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn test_peer_row_click_respects_scrolled_viewport() {
     let mut state = app_state_with_peers(30);
     state.chat_area_height = 18; // page height = 16 rows
