@@ -272,7 +272,7 @@ fn test_peer_row_click_opens_dm_tab() {
 
     let mut state = app_state_with_peers(3);
     let dm_count_before = state.dynamic_tabs.dm_tab_count();
-    handle_peer_row_click(&mut state, 3, 0); // row 3 = first peer (data starts after the header at row 2)
+    handle_peer_row_click(&mut state, 4, 0); // row 4 = first peer (section header at row 3)
     assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before + 1);
 
     p2p_app::db::reset_db_url();
@@ -296,7 +296,7 @@ fn test_peer_row_click_finalizes_contacts_search() {
     state.set_contact_search("peer1");
     assert_eq!(state.contacts.len(), 1);
 
-    assert!(handle_peer_row_click(&mut state, 3, 0));
+    assert!(handle_peer_row_click(&mut state, 4, 0));
     assert_eq!(
         state.dynamic_tabs.tab_index_to_content(state.active_tab),
         TabContent::Direct("peer1".to_string())
@@ -320,7 +320,7 @@ fn test_peer_row_click_selects_correct_peer() {
 
     let mut state = app_state_with_peers(3);
     let peer_id = state.peers[1].peer_id.clone(); // second peer
-    handle_peer_row_click(&mut state, 4, 0); // data starts at row 3 (header at row 2), so row 4 = second peer
+    handle_peer_row_click(&mut state, 5, 0); // section header at row 3, first peer at row 4, second at row 5
     assert!(state.dm_messages.contains_key(&peer_id));
 
     p2p_app::db::reset_db_url();
@@ -337,7 +337,7 @@ fn test_peer_row_click_respects_scrolled_viewport() {
     let mut state = app_state_with_peers(30);
     state.chat_area_height = 18; // page size = 16 visible data rows
     state.peer_selection = 25; // near the bottom: viewport starts at row 10
-    handle_peer_row_click(&mut state, 4, 0); // first visible row = absolute peer 11
+    handle_peer_row_click(&mut state, 5, 0); // first visible data row after friends header
     assert_eq!(state.peer_selection, 11);
     // After the click the selection (11) is inside the first page, so the
     // viewport re-anchors to rows 0..16 and row 12 now maps to absolute 9.
@@ -358,7 +358,7 @@ fn test_peer_row_click_accounts_for_friend_request_block_offset() {
     let mut state = app_state_with_peers(3);
     let peer_id = state.peers[0].peer_id.clone();
     // With a 3-row request block, header is at 5 and first data row at 6.
-    handle_peer_row_click(&mut state, 6, 3);
+    handle_peer_row_click(&mut state, 7, 3);
     assert!(state.dm_messages.contains_key(&peer_id));
 
     p2p_app::db::reset_db_url();

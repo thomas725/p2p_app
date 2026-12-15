@@ -446,3 +446,61 @@ fn contacts_requests_block_height_matches_render_click_layout() {
     // Never starve the contacts table below.
     assert_eq!(contacts_requests_block_height(8, 2, 10), 3);
 }
+
+#[test]
+fn contact_table_friends_plan_len_counts_friend_prefix() {
+    use crate::tui_helpers::contact_table_friends_plan_len;
+    use std::collections::HashSet;
+
+    let mut contacts = vec![
+        contact_fixture("friend", "Friend", vec![("f1", "Phone", "s", "l")]),
+        contact_fixture(
+            "disc",
+            "Discovered",
+            vec![("d1", "Laptop", "s", "l"), ("d2", "Phone", "s", "l")],
+        ),
+    ];
+    contacts[0].is_user = true;
+    contacts[1].is_user = false;
+
+    assert_eq!(
+        contact_table_friends_plan_len(&contacts, &HashSet::new()),
+        1
+    );
+    let expanded = HashSet::from(["friend".to_string()]);
+    assert_eq!(contact_table_friends_plan_len(&contacts, &expanded), 2);
+}
+
+#[test]
+fn contacts_visual_plan_mapping_round_trips_and_skips_headers() {
+    use crate::tui_helpers::{
+        contacts_plan_to_visual, contacts_visual_row_count, contacts_visual_to_plan,
+    };
+
+    let friend_len = 2;
+    let discovered_len = 1;
+    assert_eq!(contacts_visual_row_count(friend_len, discovered_len), 5);
+
+    // Headers
+    assert_eq!(contacts_visual_to_plan(0, friend_len, discovered_len), None);
+    assert_eq!(contacts_visual_to_plan(3, friend_len, discovered_len), None);
+
+    // Friend rows
+    assert_eq!(contacts_plan_to_visual(0, friend_len), 1);
+    assert_eq!(contacts_plan_to_visual(1, friend_len), 2);
+    assert_eq!(
+        contacts_visual_to_plan(1, friend_len, discovered_len),
+        Some(0)
+    );
+    assert_eq!(
+        contacts_visual_to_plan(2, friend_len, discovered_len),
+        Some(1)
+    );
+
+    // Discovered rows
+    assert_eq!(contacts_plan_to_visual(2, friend_len), 4);
+    assert_eq!(
+        contacts_visual_to_plan(4, friend_len, discovered_len),
+        Some(2)
+    );
+}

@@ -306,6 +306,27 @@ pub fn contact_table_plan_len(
     contact_table_plan(contacts, expanded).len()
 }
 
+/// Number of flattened rows belonging to friend/user contacts at the front of
+/// the contacts list (the Friends section). Contacts are ordered friends-first.
+#[must_use]
+pub fn contact_table_friends_plan_len(
+    contacts: &[crate::contacts::ContactRow],
+    expanded: &StringSet,
+) -> usize {
+    contacts
+        .iter()
+        .take_while(|contact| contact.is_user)
+        .map(|contact| {
+            let expanded_rows = if expanded.contains(&contact.contact_id) {
+                contact.device_rows.len()
+            } else {
+                0
+            };
+            1usize.saturating_add(expanded_rows)
+        })
+        .sum()
+}
+
 /// Map a canonical contact row to a peers-table row.
 ///
 /// The Contacts tab renders through the same 5-column `PeerTableRow` layout as
@@ -402,6 +423,53 @@ pub fn contact_table_rows_range(
 /// Visible window `(start, end)` of the peers table for the given cursor model.
 ///
 /// This mirrors ratatui's `Table::visible_rows` for single-line rows: the
+/// Total rendered rows in the contacts table including section headers.
+#[must_use]
+pub const fn contacts_visual_row_count(
+    friend_plan_len: usize,
+    discovered_plan_len: usize,
+) -> usize {
+    // "Friends" header + friend rows + "Discovered peers" header + discovered rows.
+    friend_plan_len
+        .saturating_add(discovered_plan_len)
+        .saturating_add(2)
+}
+
+/// Map a plan row index (into the flat contacts plan) to a rendered table row index.
+#[must_use]
+pub const fn contacts_plan_to_visual(plan_idx: usize, friend_plan_len: usize) -> usize {
+    if plan_idx < friend_plan_len {
+        plan_idx.saturating_add(1)
+    } else {
+        plan_idx.saturating_add(2)
+    }
+}
+
+/// Map a rendered table row index to a plan row index, or `None` for section headers.
+#[must_use]
+pub const fn contacts_visual_to_plan(
+    visual_idx: usize,
+    friend_plan_len: usize,
+    discovered_plan_len: usize,
+) -> Option<usize> {
+    if visual_idx == 0 {
+        return None; // Friends header
+    }
+    let friends_end = friend_plan_len.saturating_add(1);
+    if visual_idx < friends_end {
+        return Some(visual_idx.saturating_sub(1));
+    }
+    if visual_idx == friends_end {
+        return None; // Discovered header
+    }
+    let discovered_start = friends_end.saturating_add(1);
+    let discovered_end = discovered_start.saturating_add(discovered_plan_len);
+    if visual_idx < discovered_end {
+        return Some(friend_plan_len.saturating_add(visual_idx.saturating_sub(discovered_start)));
+    }
+    None
+}
+
 /// Height of the non-selectable friend-requests block shown above the Contacts
 /// table. Returns 0 when there are no pending requests.
 #[must_use]

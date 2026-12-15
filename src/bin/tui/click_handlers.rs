@@ -294,31 +294,45 @@ fn handle_peer_row_click(state: &mut AppState, row: u16, req_h: u16) -> bool {
     if state.contacts.is_empty() {
         return false;
     }
-    // Map the clicked screen row to an absolute row of the flattened contacts
-    // table (contact rows plus any expanded device rows), honoring the
-    // scrolling viewport: data rows start at global row 3 (tab + block
-    // border + table header) and are offset by the first visible row.
+    // Map the clicked screen row to a visual row (including section headers),
+    // then to the underlying plan row. Section headers are non-selectable.
     let plan =
         p2p_app::tui_helpers::contact_table_plan(&state.contacts, &state.expanded_contact_ids);
+    let friend_plan_len = p2p_app::tui_helpers::contact_table_friends_plan_len(
+        &state.contacts,
+        &state.expanded_contact_ids,
+    );
+    let discovered_plan_len = plan.len().saturating_sub(friend_plan_len);
+    let visual_total =
+        p2p_app::tui_helpers::contacts_visual_row_count(friend_plan_len, discovered_plan_len);
     let page_height = state
         .chat_area_height
         .saturating_sub(2)
         .saturating_sub(usize::from(req_h))
         .max(1);
-    let selected = state.peer_selection.min(plan.len().saturating_sub(1));
+    let selected_plan = state.peer_selection.min(plan.len().saturating_sub(1));
+    let selected_visual =
+        p2p_app::tui_helpers::contacts_plan_to_visual(selected_plan, friend_plan_len);
     let (start, _end) = p2p_app::tui_helpers::peer_table_visible_range(
         state.peer_table_offset,
-        Some(selected),
-        plan.len(),
+        Some(selected_visual),
+        visual_total,
         page_height,
     );
     let row_start = 3u16.saturating_add(req_h);
-    let flat_row = start.saturating_add(usize::from(row).saturating_sub(usize::from(row_start)));
-    if let Some(contact_row) = plan.get(flat_row)
+    let visual_row = start.saturating_add(usize::from(row).saturating_sub(usize::from(row_start)));
+    let Some(plan_idx) = p2p_app::tui_helpers::contacts_visual_to_plan(
+        visual_row,
+        friend_plan_len,
+        discovered_plan_len,
+    ) else {
+        return false;
+    };
+    if let Some(contact_row) = plan.get(plan_idx)
         && let Some(peer_id) = contact_row.peer_id(&state.contacts)
     {
         let peer_id = peer_id.to_string();
-        state.peer_selection = flat_row;
+        state.peer_selection = plan_idx;
         load_dm_messages(state, &peer_id);
         let tab_idx = state.open_dm_tab(&peer_id);
         state.switch_to_tab(tab_idx);
@@ -610,19 +624,41 @@ fn handle_peer_header_click(state: &mut AppState, column: u16, req_h: u16) -> bo
         .max(1);
     let plan_len =
         p2p_app::tui_helpers::contact_table_plan_len(&state.contacts, &state.expanded_contact_ids);
-    let selected = state.peer_selection.min(plan_len.saturating_sub(1));
-    let (start, end) = p2p_app::tui_helpers::peer_table_visible_range(
-        state.peer_table_offset,
-        Some(selected),
-        plan_len,
-        page_height,
-    );
-    let rows = p2p_app::tui_helpers::contact_table_rows_range(
+    let friend_plan_len = p2p_app::tui_helpers::contact_table_friends_plan_len(
         &state.contacts,
         &state.expanded_contact_ids,
-        start,
-        end,
     );
+    let discovered_plan_len = plan_len.saturating_sub(friend_plan_len);
+    let visual_total =
+        p2p_app::tui_helpers::contacts_visual_row_count(friend_plan_len, discovered_plan_len);
+    let selected_plan = state.peer_selection.min(plan_len.saturating_sub(1));
+    let selected_visual =
+        p2p_app::tui_helpers::contacts_plan_to_visual(selected_plan, friend_plan_len);
+    let (start, end) = p2p_app::tui_helpers::peer_table_visible_range(
+        state.peer_table_offset,
+        Some(selected_visual),
+        visual_total,
+        page_height,
+    );
+    let rows: Vec<_> = (start..end)
+        .filter_map(|visual_idx| {
+            let plan_idx = p2p_app::tui_helpers::contacts_visual_to_plan(
+                visual_idx,
+                friend_plan_len,
+                discovered_plan_len,
+            )?;
+            let plan = p2p_app::tui_helpers::contact_table_plan(
+                &state.contacts,
+                &state.expanded_contact_ids,
+            );
+            let row_ref = *plan.get(plan_idx)?;
+            Some(p2p_app::tui_helpers::contact_table_row(
+                &state.contacts,
+                &state.expanded_contact_ids,
+                row_ref,
+            ))
+        })
+        .collect();
     let widths = p2p_app::tui_helpers::peer_table_column_widths(
         &rows,
         state.peer_sort_column,

@@ -7,7 +7,8 @@
 //! viewport index into the flattened `contact_table_plan`.
 
 use crate::tui_helpers::{
-    ContactTableRowRef, contact_table_plan, contact_table_row, contacts_requests_block_height,
+    ContactTableRowRef, contact_table_friends_plan_len, contact_table_plan, contact_table_row,
+    contacts_plan_to_visual, contacts_requests_block_height, contacts_visual_row_count,
     peer_count_display, peer_table_column_widths, peer_table_header_labels,
     peer_table_visible_range,
 };
@@ -18,11 +19,7 @@ use ratatui::{
     widgets::{Block, Borders, Cell, Paragraph, Row, Table, TableState},
 };
 
-fn render_friend_requests_block(
-    f: &mut ratatui::Frame,
-    area: Rect,
-    pending_count: usize,
-) -> Rect {
+fn render_friend_requests_block(f: &mut ratatui::Frame, area: Rect, pending_count: usize) -> Rect {
     let req_h = contacts_requests_block_height(area.height, pending_count, 1);
     if req_h == 0 {
         return area;
@@ -45,35 +42,94 @@ fn render_friend_requests_block(
     chunks.get(1).copied().unwrap_or(area)
 }
 
+fn contacts_section_header_row(label: &str) -> Row<'static> {
+    Row::new([
+        Cell::from(label.to_string()),
+        Cell::from(String::new()),
+        Cell::from(String::new()),
+        Cell::from(String::new()),
+        Cell::from(String::new()),
+    ])
+    .style(Style::default().add_modifier(Modifier::BOLD | Modifier::DIM))
+}
+
+fn render_contact_table_rows(
+    state: &TuiRenderState,
+    plan: &[ContactTableRowRef],
+    friend_plan_len: usize,
+    discovered_plan_len: usize,
+    start: usize,
+    end: usize,
+) -> Vec<Row<'static>> {
+    let friend_count = state.contacts.iter().filter(|c| c.is_user).count();
+    let discovered_count = state.contacts.len().saturating_sub(friend_count);
+    let mut rows = Vec::new();
+    for visual_idx in start..end {
+        if visual_idx == 0 {
+            rows.push(contacts_section_header_row(&format!(
+                "Friends ({friend_count})"
+            )));
+            continue;
+        }
+        let friends_end = 1usize.saturating_add(friend_plan_len);
+        if visual_idx == friends_end {
+            rows.push(contacts_section_header_row(&format!(
+                "Discovered peers ({discovered_count})"
+            )));
+            continue;
+        }
+        let plan_idx = if visual_idx < friends_end {
+            visual_idx.saturating_sub(1)
+        } else {
+            friend_plan_len.saturating_add(visual_idx.saturating_sub(friends_end.saturating_add(1)))
+        };
+        if let Some(&row_ref) = plan.get(plan_idx) {
+            let mut built =
+                contact_table_row(&state.contacts, &state.expanded_contact_ids, row_ref);
+            if row_is_blocked(state, row_ref) {
+                built.display_name = format!("\u{2298} {}", built.display_name);
+            }
+            rows.push(Row::new([
+                Cell::from(built.display_name),
+                Cell::from(peer_count_display(built.dm_count)),
+                Cell::from(peer_count_display(built.broadcast_count)),
+                Cell::from(built.last_seen),
+                Cell::from(built.first_seen),
+            ]));
+        } else if friend_plan_len == 0 && discovered_plan_len == 0 && visual_idx == 1 {
+            // unreachable when no contacts, kept for safety
+        }
+    }
+    rows
+}
+
 /// Render the Contacts tab with selection support
 pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
     let contacts_area = render_friend_requests_block(f, area, state.pending_friend_request_count);
-
-    // The table body is content_height - 1 (hint) - 2 (borders) - 1 (header)
-    // rows tall; a stateful `TableState` scrolls the viewport to keep the
-    // selected row visible, so PageUp/PageDown step the selection by a page.
     let page_height = usize::from(contacts_area.height.saturating_sub(4)).max(1);
     let plan = contact_table_plan(&state.contacts, &state.expanded_contact_ids);
-    let total = plan.len();
-    let selected = (total > 0).then(|| state.peer_selection.min(total.saturating_sub(1)));
-    let (start, end) =
-        peer_table_visible_range(state.peer_table_offset, selected, total, page_height);
+    let friend_plan_len =
+        contact_table_friends_plan_len(&state.contacts, &state.expanded_contact_ids);
+    let discovered_plan_len = plan.len().saturating_sub(friend_plan_len);
+    let visual_total = contacts_visual_row_count(friend_plan_len, discovered_plan_len);
+    let selected_plan =
+        (!plan.is_empty()).then(|| state.peer_selection.min(plan.len().saturating_sub(1)));
+    let selected_visual = selected_plan.map(|p| contacts_plan_to_visual(p, friend_plan_len));
+    let (start, end) = peer_table_visible_range(
+        state.peer_table_offset,
+        selected_visual,
+        visual_total,
+        page_height,
+    );
 
-    // Materialize only the visible window: display-name lookups are the
-    // expensive per-frame cost, so paged rendering stays O(page) no matter how
-    // many contacts are known.
-    let rows: Vec<_> = plan
-        .iter()
-        .skip(start)
-        .take(end.saturating_sub(start))
-        .map(|&row| {
-            let mut built = contact_table_row(&state.contacts, &state.expanded_contact_ids, row);
-            if row_is_blocked(state, row) {
-                built.display_name = format!("\u{2298} {}", built.display_name);
-            }
-            built
-        })
-        .collect();
+    let body = render_contact_table_rows(
+        state,
+        &plan,
+        friend_plan_len,
+        discovered_plan_len,
+        start,
+        end,
+    );
 
     let header_cells: Vec<Cell> =
         peer_table_header_labels(state.peer_sort_column, state.peer_sort_ascending)
@@ -82,28 +138,31 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
             .collect();
     let header = Row::new(header_cells).style(Style::default().add_modifier(Modifier::BOLD));
 
-    let body: Vec<Row> = rows
-        .iter()
-        .map(|r| {
-            let cells = [
-                Cell::from(r.display_name.clone()),
-                Cell::from(peer_count_display(r.dm_count)),
-                Cell::from(peer_count_display(r.broadcast_count)),
-                Cell::from(r.last_seen.clone()),
-                Cell::from(r.first_seen.clone()),
-            ];
-            Row::new(cells)
+    // Widths based on visible data rows only.
+    let data_rows: Vec<_> = (start..end)
+        .filter_map(|visual_idx| {
+            let plan_idx = crate::tui_helpers::contacts_visual_to_plan(
+                visual_idx,
+                friend_plan_len,
+                discovered_plan_len,
+            )?;
+            let row_ref = *plan.get(plan_idx)?;
+            let mut built =
+                contact_table_row(&state.contacts, &state.expanded_contact_ids, row_ref);
+            if row_is_blocked(state, row_ref) {
+                built.display_name = format!("\u{2298} {}", built.display_name);
+            }
+            Some(built)
         })
         .collect();
-
-    let widths: Vec<Constraint> =
-        peer_table_column_widths(&rows, state.peer_sort_column, state.peer_sort_ascending)
-            .into_iter()
-            .map(|w| Constraint::Length(u16::try_from(w).unwrap_or(u16::MAX)))
-            .collect();
-    // Mirror Flutter's Contacts classification: friends (bound users) first,
-    // discovered peers after. Counts make the split visible without breaking the
-    // flat table selection/click mapping.
+    let widths: Vec<Constraint> = peer_table_column_widths(
+        &data_rows,
+        state.peer_sort_column,
+        state.peer_sort_ascending,
+    )
+    .into_iter()
+    .map(|w| Constraint::Length(u16::try_from(w).unwrap_or(u16::MAX)))
+    .collect();
     let friends = state.contacts.iter().filter(|c| c.is_user).count();
     let discovered = state.contacts.len().saturating_sub(friends);
     let title = state.contact_search_total.map_or_else(
@@ -125,7 +184,6 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
         .block(Block::default().title(title).borders(Borders::ALL))
         .row_highlight_style(Style::default().bg(state.palette.selection_bg()));
 
-    // Reserve the last row of the block's inner area for a sort hint.
     let inner = Layout::default()
         .direction(Direction::Vertical)
         .constraints([Constraint::Min(1), Constraint::Length(1)])
@@ -134,13 +192,11 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
     let hint_area = *inner.get(1).unwrap_or(&contacts_area);
 
     let mut table_state = TableState::new();
-    table_state.select(selected.map(|sel| sel.saturating_sub(start)));
+    table_state.select(selected_visual.map(|sel| sel.saturating_sub(start)));
     *table_state.offset_mut() = 0;
     f.render_stateful_widget(table, table_area, &mut table_state);
 
-    // Match Flutter's empty-state hint: a no-match search says so explicitly;
-    // an empty roster with no query says "No contacts yet.".
-    let hint_text = if total == 0 {
+    let hint_text = if plan.is_empty() {
         match state.contact_search_total {
             Some(_) => "No contacts match.",
             None => "No contacts yet.",
