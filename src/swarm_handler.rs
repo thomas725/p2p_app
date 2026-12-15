@@ -515,6 +515,13 @@ async fn handle_behaviour_event(
             }
             handle_request_response(message, peer, event_tx, swarm).await;
         }
+        Libp2pSwarmEvent::Behaviour(AppEv::RequestResponse(
+            libp2p::request_response::Event::OutboundFailure { peer, error, .. },
+        )) => {
+            p2plog_debug(format!(
+                "DM outbound failure to {peer}: {error}; pending outbox will retry"
+            ));
+        }
         Libp2pSwarmEvent::Behaviour(AppEv::DeviceBinding(
             libp2p::request_response::Event::Message { peer, message, .. },
         )) => {

@@ -317,13 +317,15 @@ pub fn push_log(message: impl Into<String>) {
     //  - on Android, write directly to logcat (stderr is not routed to logcat),
     //    so `adb logcat` / `flutter run` actually receive them;
     //  - elsewhere (desktop), print to stderr so run_flutter_desktop.sh shows them.
-    // Excluded under `cfg(test)` so the test harness stays quiet.
+    // Excluded under `cfg(test)` so the test harness stays quiet. This is
+    // intentionally not gated by CONSOLE_LOG_MIRROR: that switch is for
+    // full-screen TUI console ownership, not the mobile diagnostic sinks.
     #[cfg(all(feature = "mobile", target_os = "android", not(test)))]
-    if CONSOLE_LOG_MIRROR.load(Ordering::Relaxed) {
+    {
         android_log::write(&formatted);
     }
     #[cfg(all(feature = "mobile", not(target_os = "android"), not(test)))]
-    if CONSOLE_LOG_MIRROR.load(Ordering::Relaxed) {
+    {
         eprintln!("[{ts}] {msg}");
     }
 }
