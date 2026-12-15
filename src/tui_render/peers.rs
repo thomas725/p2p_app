@@ -124,7 +124,7 @@ fn contacts_width_rows(
     {
         data_rows.push(crate::tui_helpers::PeerTableRow {
             peer_id: String::new(),
-            display_name: "  No discovered peers yet.".to_string(),
+            display_name: "  No discovered peers.".to_string(),
             dm_count: 0,
             broadcast_count: 0,
             last_seen: String::new(),
@@ -183,7 +183,7 @@ fn render_contact_table_rows(
             if friend_plan_len == 0 && visual_idx == 1 {
                 rows.push(contacts_empty_row("No friends yet."));
             } else if discovered_plan_len == 0 && visual_idx == friends_end.saturating_add(1) {
-                rows.push(contacts_empty_row("No discovered peers yet."));
+                rows.push(contacts_empty_row("No discovered peers."));
             }
             continue;
         };

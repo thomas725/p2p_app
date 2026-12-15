@@ -411,7 +411,7 @@ mod render_tests {
         assert!(text.contains("Friends (0)"), "got: {text:?}");
         assert!(text.contains("No friends yet."), "got: {text:?}");
         assert!(text.contains("Discovered peers (0)"), "got: {text:?}");
-        assert!(text.contains("No discovered peers yet."), "got: {text:?}");
+        assert!(text.contains("No discovered peers."), "got: {text:?}");
     }
 
     #[test]
