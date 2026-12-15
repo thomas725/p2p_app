@@ -104,6 +104,10 @@ own archive entries.
   isolated fix in build/FRB wiring or test target split (careful: must keep
   Android/Flutter `cdylib` builds working).
 
+### DHT peer/bootstrap persistence (startup)
+
+- [ ] **Persist and reload DHT routing/bootstrap peers across restarts**: on the laptop the network view shows many connected DHT routing peers / bootstrap nodes, but they appear not to survive restart (repro/expectation to confirm). Audit whether discovered Kademlia peers/bootstrap contacts are persisted to the DB and reloaded on node start (and whether the "bootstrap nodes" count reflects persisted vs live state); if missing, store them and seed Kademlia/bootstrap from DB on startup so DHT reconnects without a long cold-start.
+
 ### UPnP / NAT port mapping (reachability)
 
 - [ ] **Optional router port mapping** (UPnP IGD / NAT-PMP / PCP): request mappings for the actual ephemeral listen ports (TCP + QUIC) and refresh/clean up on change/shutdown. The codebase currently has no UPnP behaviour (`src/behavior.rs` only wires TCP/QUIC/DNS + relay/AutoNAT/DCUtR); AutoNAT only measures reachability and DCUtR only upgrades relayed connections, neither opens router ports. Keep opt-in and best-effort (many networks disable UPnP). Revisit alongside AutoNAT "public addr" reporting so a successful mapping is reflected in diagnostics.
