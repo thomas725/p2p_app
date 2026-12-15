@@ -92,6 +92,10 @@ own archive entries.
 - [ ] **Generate direct invite should render a QR code**: the Settings action is labeled/iconed as a QR flow (`Generate direct invite`, `apps/flutter_app/lib/src/screens/settings.dart`) but currently only copies the invite text to the clipboard; render the invite as a QR code the other device can scan.
 - [ ] **Accept direct invite should scan a QR code from camera**: add camera-based QR scanning (any connected/available camera) as an input path alongside pasting invite text, so a scanned invite feeds the existing accept/validation flow.
 
+### Contacts tab parity (TUI)
+
+- [ ] **Adapt TUI contacts to match the new Friends/Requests/Discovered split**: Flutter contacts now shows one tab with three sections in order — established friends (top), pending friend requests (middle), discovered other `p2p_app` peers (bottom). Update the TUI contacts rendering/interaction to match this structure and classification (and keep friend-request accept/decline reachable).
+
 ### FRB lib-test link conflict (test coverage blocker)
 
 - [ ] `cargo test -p p2p_app --lib ...` (e.g. `--features web --lib web::methods`)
