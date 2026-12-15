@@ -470,19 +470,22 @@ pub const fn contacts_visual_to_plan(
     None
 }
 
-/// Height of the non-selectable friend-requests block shown above the Contacts
-/// table. Returns 0 when there are no pending requests.
+/// Height of the friend-requests block shown above the Contacts table.
+///
+/// The block is always shown (matching Flutter's always-visible section) so
+/// request state is discoverable; empty state uses a compact 3-row block.
 #[must_use]
 pub fn contacts_requests_block_height(
     area_height: u16,
     pending_count: usize,
     notice_lines: usize,
 ) -> u16 {
-    if pending_count == 0 {
-        return 0;
-    }
-    let wanted = u16::try_from(notice_lines.saturating_add(2)).unwrap_or(3);
-    wanted.min(area_height.saturating_sub(6)).max(3)
+    let wanted = if pending_count == 0 {
+        3
+    } else {
+        u16::try_from(notice_lines.saturating_add(2)).unwrap_or(3)
+    };
+    wanted.min(area_height.saturating_sub(6))
 }
 
 /// Returns the visible `(start, end)` row range for a paged table.

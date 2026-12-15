@@ -28,10 +28,12 @@ fn render_friend_requests_block(f: &mut ratatui::Frame, area: Rect, pending_coun
         .direction(Direction::Vertical)
         .constraints([Constraint::Length(req_h), Constraint::Min(5)])
         .split(area);
-    let req = Paragraph::new(format!(
-        "{pending_count} pending - press a to accept, d to decline"
-    ))
-    .block(
+    let text = if pending_count == 0 {
+        "No pending friend requests.".to_string()
+    } else {
+        format!("{pending_count} pending - press a to accept, d to decline")
+    };
+    let req = Paragraph::new(text).block(
         Block::default()
             .title("Friend requests")
             .borders(Borders::ALL),
