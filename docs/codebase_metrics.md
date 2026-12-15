@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       117 |
-| Total Rust Lines      |    56,435 |
-| Total Rust Chars      | 2,150,821 |
-| Avg Lines/Rust File   |       482 |
-| Avg Chars/Rust File   |    18,383 |
+| Total Rust Lines      |    56,521 |
+| Total Rust Chars      | 2,153,520 |
+| Avg Lines/Rust File   |       483 |
+| Avg Chars/Rust File   |    18,406 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    36,604 |
 | Total Dart Chars      | 1,169,818 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 194 files, 94,105 lines, 3,360,395 characters
+**Grand Total:** 194 files, 94,191 lines, 3,363,094 characters
 
 ## Rust Source Files
 
@@ -70,8 +70,8 @@
 | src                     | swarm_handler.rs       |     6 | 71767 |  1932 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
-| src                     | tui_helpers.rs         |     5 | 19394 |   597 |        - |       - | TUI helper functions & utilities                   |
-| src                     | tui_render_state.rs    |     4 | 32444 |   833 |        - |       - | TUI render state & tab content                     |
+| src                     | tui_helpers.rs         |     5 | 19948 |   613 |        - |       - | TUI helper functions & utilities                   |
+| src                     | tui_render_state.rs    |     4 | 32614 |   836 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26710 |   682 |        - |       - | Event & command type defs                          |
 | src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
@@ -116,7 +116,7 @@
 | src/bin/tui             | state.rs               |     4 | 35084 |   773 |        - |       - | Shared application state                           |
 | src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5260 |   132 |        - |       - | UI layout component rendering                      |
-| src/bin/tui/render_loop | mod.rs                 |     6 | 18904 |   470 |        - |       - | Render loop orchestration (60 FPS)                 |
+| src/bin/tui/render_loop | mod.rs                 |     6 | 19180 |   476 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs                 |     0 |   488 |    11 |        - |       - | Module declarations                                |
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
@@ -136,7 +136,7 @@
 | src/tui_render          | groups.rs              |     5 |  5197 |   139 |        - |       - | TUI groups renderer                                |
 | src/tui_render          | mod.rs                 |     4 | 16976 |   379 |        - |       - | TUI render chrome & dispatch                       |
 | src/tui_render          | peer_info.rs           |     3 |  2792 |    76 |        - |       - | TUI peer-info renderer                             |
-| src/tui_render          | peers.rs               |     5 | 10484 |   277 |        - |       - | TUI peers-table renderer                           |
+| src/tui_render          | peers.rs               |     5 | 12183 |   338 |        - |       - | TUI peers-table renderer                           |
 | src/tui_render          | settings.rs            |     5 | 20129 |   578 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  8601 |   230 |        - |       - | TUI shares renderer                                |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
@@ -144,7 +144,7 @@
 | src/web                 | mod.rs                 |     7 | 20645 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 117 files, 56,435 lines, 2,150,821 characters
+**Total:** 117 files, 56,521 lines, 2,153,520 characters
 
 ## Rust Test Files
 
@@ -157,7 +157,7 @@
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   447 | 15785 |     5 | Test file                             |
-| tests  | fmt.rs                             |   416 | 11445 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   421 | 11696 |     2 | fmt module tests                      |
 | tests  | groups.rs                          |    68 |  2062 |     2 | Test file                             |
 | tests  | location_integration.rs            |   379 | 13062 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
@@ -174,14 +174,14 @@
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
-| tests  | tui_render_integration.rs          |  2764 | 100009 |     6 | TUI render integration tests          |
+| tests  | tui_render_integration.rs          |  2768 | 100288 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
-| unit   | unit_bin_tui_click_handlers.rs     |  1134 | 41768 |     4 | Unit tests for TUI click handlers     |
-| unit   | unit_bin_tui_command_processor.rs  |  2998 | 101441 |     5 | Unit tests for TUI command processor  |
+| unit   | unit_bin_tui_click_handlers.rs     |  1176 | 43533 |     4 | Unit tests for TUI click handlers     |
+| unit   | unit_bin_tui_command_processor.rs  |  3033 | 102664 |     5 | Unit tests for TUI command processor  |
 | unit   | unit_bin_tui_input_processor.rs    | 11420 | 405828 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
@@ -189,13 +189,13 @@
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   686 | 24729 |     4 | Unit tests for TUI render loop        |
 | unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
-| unit   | unit_bin_tui_state.rs              |  2051 | 69461 |     3 | Unit tests for TUI state              |
+| unit   | unit_bin_tui_state.rs              |  2114 | 71689 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8612 |     5 | Unit tests for TUI test helpers       |
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
 | unit   | unit_connected.rs                  |   166 |  5463 |     3 | Unit tests for connected module       |
-| unit   | unit_contacts.rs                   |   535 | 17943 |     4 | contacts module tests                 |
+| unit   | unit_contacts.rs                   |   580 | 19035 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 |  9860 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
@@ -209,7 +209,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   701 | 22320 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   726 | 23026 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1293 | 41541 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   509 | 16720 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
@@ -224,14 +224,14 @@
 | unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
 | unit   | unit_swarm_handler.rs              |   582 | 19438 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_transcript.rs                 |   120 |  3371 |     3 | Test file                             |
-| unit   | unit_tui_helpers.rs                |   507 | 16410 |     5 | Unit tests for TUI helpers            |
+| unit   | unit_tui_helpers.rs                |   531 | 17558 |     5 | Unit tests for TUI helpers            |
 | unit   | unit_tui_render_state.rs           |   416 | 13173 |     2 | Unit tests for TUI render state       |
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3111 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2423 | 82159 |     9 | Test file                             |
 
-**Total:** 80 test files, 51,656 lines, 1,770,890 characters
+**Total:** 80 test files, 51,899 lines, 1,779,582 characters
 
 ## Dart Source Files
 
@@ -342,9 +342,9 @@
 | util    | notifications_platform_linux_test.dart  |   122 |  3820 |     5 | Dart test file                        |
 | util    | reply_test.dart                         |   339 |  8978 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart               |    91 |  2630 |     7 | Attachment chip widget tests          |
-| widget  | broadcast_chat_test.dart                |   329 | 10507 |    12 | Dart test file                        |
+| widget  | broadcast_chat_test.dart                |   398 | 12835 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                   |   741 | 22445 |    12 | Call screen widget tests              |
-| widget  | contact_list_test.dart                  |   989 | 32501 |     7 | Contacts roster widget tests          |
+| widget  | contact_list_test.dart                  |  1015 | 33518 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart                |    75 |  2138 |     3 | Device-binding prompt tests           |
 | widget  | dm_chat_session_test.dart               |   983 | 30734 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart                |   289 |  9160 |     6 | Dart test file                        |
@@ -378,7 +378,7 @@
 | widget  | share_upload_test.dart                  |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 61 test files, 21,583 lines, 673,521 characters
+**Total:** 61 test files, 21,678 lines, 676,866 characters
 
 ## Kotlin Source Files
 
