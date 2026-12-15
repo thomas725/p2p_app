@@ -16,6 +16,7 @@ void main() {
   testWidgets('Log tab copies all logs to clipboard', (tester) async {
     final fake = FakeNodeApi()
       ..getLogsOverride = () => const ['line 1', 'line 2'];
+    fake.logsCopiedNoticeOverride = () async => 'COPIED_OK';
     nodeApi = fake;
 
     String? clipboardText;
@@ -44,12 +45,13 @@ void main() {
     await tester.pump();
 
     expect(clipboardText, 'line 1\nline 2');
-    expect(find.text('Logs copied to clipboard'), findsOneWidget);
+    expect(find.text('COPIED_OK'), findsOneWidget);
   });
 
   testWidgets('Log tab shows snackbar when copy fails', (tester) async {
     final fake = FakeNodeApi()
       ..getLogsOverride = () => const ['line 1', 'line 2'];
+    fake.logsCopyFailedNoticeOverride = () async => 'COPY_FAILED';
     fake.formatLogsForCopyOverride = ({required List<String> logs}) async {
       throw StateError('boom');
     };
@@ -72,12 +74,13 @@ void main() {
     await tester.tap(find.byTooltip('Copy All'));
     await tester.pump();
 
-    expect(find.text('Failed to copy logs'), findsOneWidget);
+    expect(find.text('COPY_FAILED'), findsOneWidget);
   });
 
   testWidgets('Log tab shows snackbar when clear fails', (tester) async {
     final fake = FakeNodeApi()
       ..getLogsOverride = () => const ['line 1', 'line 2'];
+    fake.logsClearFailedNoticeOverride = () async => 'CLEAR_FAILED';
     fake.clearLogsOverride = () async {
       throw StateError('boom');
     };
@@ -90,7 +93,7 @@ void main() {
     await tester.tap(find.byTooltip('Clear'));
     await tester.pump();
 
-    expect(find.text('Failed to clear logs'), findsOneWidget);
+    expect(find.text('CLEAR_FAILED'), findsOneWidget);
     expect(find.text('line 1\nline 2'), findsOneWidget);
   });
 
