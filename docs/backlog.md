@@ -87,6 +87,11 @@ own archive entries.
 
 ## P2 — polish
 
+### Direct-invite QR code (Flutter)
+
+- [ ] **Generate direct invite should render a QR code**: the Settings action is labeled/iconed as a QR flow (`Generate direct invite`, `apps/flutter_app/lib/src/screens/settings.dart`) but currently only copies the invite text to the clipboard; render the invite as a QR code the other device can scan.
+- [ ] **Accept direct invite should scan a QR code from camera**: add camera-based QR scanning (any connected/available camera) as an input path alongside pasting invite text, so a scanned invite feeds the existing accept/validation flow.
+
 ### FRB lib-test link conflict (test coverage blocker)
 
 - [ ] `cargo test -p p2p_app --lib ...` (e.g. `--features web --lib web::methods`)
