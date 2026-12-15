@@ -438,6 +438,45 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peers_shows_no_discovered_placeholder_when_only_friends_exist() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        state.contacts = vec![p2p_app::contacts::ContactRow {
+            contact_id: "friend-1".to_string(),
+            is_user: true,
+            display_name: "Alice".to_string(),
+            device_count: 1,
+            device_rows: vec![p2p_app::contacts::ContactDevice {
+                peer_id: "alice-d1".to_string(),
+                display_name: "Laptop".to_string(),
+                first_seen: "2026-08-01 10:00:00".to_string(),
+                last_seen: "2026-08-28 15:26:41".to_string(),
+                received_nickname: None,
+                local_nickname: None,
+            }],
+            first_seen: "2026-08-01 10:00:00".to_string(),
+            last_seen: "2026-08-28 15:26:41".to_string(),
+            dm_count: 0,
+            broadcast_sent_to_peer: 0,
+        }];
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Friends (1)"), "got: {text:?}");
+        assert!(text.contains("Alice"), "got: {text:?}");
+        assert!(text.contains("No discovered peers."), "got: {text:?}");
+        assert!(!text.contains("No friends yet."), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_peers_scrolls_viewport_but_keeps_selection_visible() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
