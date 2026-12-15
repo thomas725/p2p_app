@@ -986,4 +986,30 @@ void _muteMarkerTests() {
     await tester.pump();
     expect(find.byIcon(Icons.block), findsNothing);
   });
+
+  testWidgets('shows Friends, Friend requests, and Discovered sections', (
+    tester,
+  ) async {
+    final rows = [
+      contact(id: 'friend-1', name: 'Alice', isUser: true),
+      contact(id: 'disc-1', name: 'Bob', isUser: false),
+    ];
+    await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
+    await tester.pump();
+
+    expect(find.text('Friends (1)'), findsOneWidget);
+    expect(find.text('Friend requests (0)'), findsOneWidget);
+    expect(find.text('Discovered peers (1)'), findsOneWidget);
+    expect(find.text('Alice'), findsOneWidget);
+    expect(find.text('Bob'), findsOneWidget);
+  });
+
+  testWidgets('shows empty-state labels for empty sections', (tester) async {
+    final rows = [contact(id: 'friend-1', name: 'Alice', isUser: true)];
+    await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
+    await tester.pump();
+
+    expect(find.text('No pending friend requests.'), findsOneWidget);
+    expect(find.text('No discovered peers.'), findsOneWidget);
+  });
 }
