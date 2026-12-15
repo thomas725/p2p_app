@@ -873,7 +873,11 @@ pub fn build_swarm(
     #[cfg(feature = "quic")]
     let base = base.with_quic();
 
-    #[cfg(feature = "dns")]
+    // hickory-resolver's system DNS reads Android config via ndk-context,
+    // which is not initialized in this Flutter embedding and panics.
+    // Skip the DNS transport on Android; bootstrap/connectivity still works via
+    // IP multiaddrs and mDNS/relay.
+    #[cfg(all(feature = "dns", not(target_os = "android")))]
     let base = base.with_dns()?;
 
     #[cfg(feature = "relay")]

@@ -208,6 +208,7 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
     let () = PANIC_HOOK_SET.get_or_init(|| {
         let prev = std::panic::take_hook();
         std::panic::set_hook(Box::new(move |info| {
+            crate::logging::p2plog_debug(format!("[DB] panic: {info}"));
             if let Some(db_path) = DB_URL.with(|u| u.borrow().clone()) {
                 let lock_path = format!("{db_path}.lock");
                 let _ = std::fs::remove_file(&lock_path);
