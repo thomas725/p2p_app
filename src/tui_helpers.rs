@@ -402,7 +402,24 @@ pub fn contact_table_rows_range(
 /// Visible window `(start, end)` of the peers table for the given cursor model.
 ///
 /// This mirrors ratatui's `Table::visible_rows` for single-line rows: the
-/// window begins at `offset` (clamped to the last row, never after the
+/// Height of the non-selectable friend-requests block shown above the Contacts
+/// table. Returns 0 when there are no pending requests.
+#[must_use]
+pub fn contacts_requests_block_height(
+    area_height: u16,
+    pending_count: usize,
+    notice_lines: usize,
+) -> u16 {
+    if pending_count == 0 {
+        return 0;
+    }
+    let wanted = u16::try_from(notice_lines.saturating_add(2)).unwrap_or(3);
+    wanted.min(area_height.saturating_sub(6)).max(3)
+}
+
+/// Returns the visible `(start, end)` row range for a paged table.
+///
+/// The window begins at `offset` (clamped to the last row, never after the
 /// selection), fills down to `page_height` rows, then scrolls page-by-page
 /// until the selected row is on screen, and finally includes a trailing
 /// partial row if space remains.

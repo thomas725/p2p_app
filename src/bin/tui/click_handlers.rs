@@ -290,7 +290,7 @@ pub fn load_group_messages_for(state: &mut AppState, group_id: &str) {
 }
 
 /// Handles peer row clicks in the Contacts tab
-fn handle_peer_row_click(state: &mut AppState, row: u16) -> bool {
+fn handle_peer_row_click(state: &mut AppState, row: u16, req_h: u16) -> bool {
     if state.contacts.is_empty() {
         return false;
     }
@@ -300,7 +300,11 @@ fn handle_peer_row_click(state: &mut AppState, row: u16) -> bool {
     // border + table header) and are offset by the first visible row.
     let plan =
         p2p_app::tui_helpers::contact_table_plan(&state.contacts, &state.expanded_contact_ids);
-    let page_height = state.chat_area_height.saturating_sub(2).max(1);
+    let page_height = state
+        .chat_area_height
+        .saturating_sub(2)
+        .saturating_sub(usize::from(req_h))
+        .max(1);
     let selected = state.peer_selection.min(plan.len().saturating_sub(1));
     let (start, _end) = p2p_app::tui_helpers::peer_table_visible_range(
         state.peer_table_offset,
@@ -308,7 +312,8 @@ fn handle_peer_row_click(state: &mut AppState, row: u16) -> bool {
         plan.len(),
         page_height,
     );
-    let flat_row = start.saturating_add(usize::from(row).saturating_sub(3));
+    let row_start = 3u16.saturating_add(req_h);
+    let flat_row = start.saturating_add(usize::from(row).saturating_sub(usize::from(row_start)));
     if let Some(contact_row) = plan.get(flat_row)
         && let Some(peer_id) = contact_row.peer_id(&state.contacts)
     {
@@ -517,12 +522,23 @@ pub fn handle_mouse_left_click(
         );
     if clickable && mouse_row > 1 && usize::from(mouse_row) <= max_row {
         if is_peers_tab {
-            // The peers view is a table; the row just inside the border (global
-            // row 2) is the header, which toggles/sets the sort column.
-            if mouse_row == 2 {
-                return handle_peer_header_click(state, mouse_column);
+            let pending = usize::from(state.friend_request_prompt.is_some())
+                .saturating_add(state.friend_request_queue.len());
+            let req_h = p2p_app::tui_helpers::contacts_requests_block_height(
+                u16::try_from(state.chat_area_height.saturating_add(2)).unwrap_or(u16::MAX),
+                pending,
+                1,
+            );
+            // The peers view is a table; the row just inside the border is the
+            // header (shifted down when friend requests are shown).
+            let header_row = 2u16.saturating_add(req_h);
+            if mouse_row == header_row {
+                return handle_peer_header_click(state, mouse_column, req_h);
             }
-            return handle_peer_row_click(state, mouse_row);
+            if mouse_row > header_row {
+                return handle_peer_row_click(state, mouse_row, req_h);
+            }
+            return false;
         }
         if is_groups_tab {
             return handle_group_row_click(state, mouse_row);
@@ -581,13 +597,17 @@ fn handle_share_row_click(state: &mut AppState, row: u16, column: u16) -> bool {
 
 /// Handles a click on the peers-table header, mapping the column under the
 /// cursor to a sort column (mirroring Flutter's `_PeerList` header tap).
-fn handle_peer_header_click(state: &mut AppState, column: u16) -> bool {
+fn handle_peer_header_click(state: &mut AppState, column: u16, req_h: u16) -> bool {
     // Resolve the column geometry with ratatui's own `Layout` so the sort
     // column matches exactly what the `Table` widget rendered: the columns are
     // sized to fit their longest header/cell (`peer_table_column_widths`) over
     // the same visible window the renderer materializes, with the same block
     // borders and `column_spacing`.
-    let page_height = state.chat_area_height.saturating_sub(2).max(1);
+    let page_height = state
+        .chat_area_height
+        .saturating_sub(2)
+        .saturating_sub(usize::from(req_h))
+        .max(1);
     let plan_len =
         p2p_app::tui_helpers::contact_table_plan_len(&state.contacts, &state.expanded_contact_ids);
     let selected = state.peer_selection.min(plan_len.saturating_sub(1));

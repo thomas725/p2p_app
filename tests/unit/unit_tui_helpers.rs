@@ -435,3 +435,14 @@ fn contact_table_rows_range_is_flattened_and_windowed() {
     assert_eq!(window.len(), 2);
     assert!(window[0].display_name.starts_with("  "));
 }
+
+#[test]
+fn contacts_requests_block_height_matches_render_click_layout() {
+    use crate::tui_helpers::contacts_requests_block_height;
+
+    assert_eq!(contacts_requests_block_height(40, 0, 1), 0);
+    assert_eq!(contacts_requests_block_height(40, 2, 1), 3);
+    assert_eq!(contacts_requests_block_height(40, 2, 4), 6);
+    // Never starve the contacts table below.
+    assert_eq!(contacts_requests_block_height(8, 2, 10), 3);
+}

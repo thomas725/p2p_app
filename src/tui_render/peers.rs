@@ -7,8 +7,9 @@
 //! viewport index into the flattened `contact_table_plan`.
 
 use crate::tui_helpers::{
-    ContactTableRowRef, contact_table_plan, contact_table_row, peer_count_display,
-    peer_table_column_widths, peer_table_header_labels, peer_table_visible_range,
+    ContactTableRowRef, contact_table_plan, contact_table_row, contacts_requests_block_height,
+    peer_count_display, peer_table_column_widths, peer_table_header_labels,
+    peer_table_visible_range,
 };
 use crate::tui_render_state::TuiRenderState;
 use ratatui::{
@@ -17,12 +18,41 @@ use ratatui::{
     widgets::{Block, Borders, Cell, Paragraph, Row, Table, TableState},
 };
 
+fn render_friend_requests_block(
+    f: &mut ratatui::Frame,
+    area: Rect,
+    pending_count: usize,
+) -> Rect {
+    let req_h = contacts_requests_block_height(area.height, pending_count, 1);
+    if req_h == 0 {
+        return area;
+    }
+    let chunks = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([Constraint::Length(req_h), Constraint::Min(5)])
+        .split(area);
+    let req = Paragraph::new(format!(
+        "{pending_count} pending - press a to accept, d to decline"
+    ))
+    .block(
+        Block::default()
+            .title("Friend requests")
+            .borders(Borders::ALL),
+    );
+    if let Some(req_area) = chunks.first() {
+        f.render_widget(req, *req_area);
+    }
+    chunks.get(1).copied().unwrap_or(area)
+}
+
 /// Render the Contacts tab with selection support
 pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
+    let contacts_area = render_friend_requests_block(f, area, state.pending_friend_request_count);
+
     // The table body is content_height - 1 (hint) - 2 (borders) - 1 (header)
     // rows tall; a stateful `TableState` scrolls the viewport to keep the
     // selected row visible, so PageUp/PageDown step the selection by a page.
-    let page_height = usize::from(area.height.saturating_sub(4)).max(1);
+    let page_height = usize::from(contacts_area.height.saturating_sub(4)).max(1);
     let plan = contact_table_plan(&state.contacts, &state.expanded_contact_ids);
     let total = plan.len();
     let selected = (total > 0).then(|| state.peer_selection.min(total.saturating_sub(1)));
@@ -90,19 +120,6 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
             )
         },
     );
-    let title = if state.pending_friend_request_count == 0 {
-        title
-    } else {
-        format!(
-            "{title} · {} request{}",
-            state.pending_friend_request_count,
-            if state.pending_friend_request_count == 1 {
-                ""
-            } else {
-                "s"
-            }
-        )
-    };
     let table = Table::new(body, widths)
         .header(header)
         .block(Block::default().title(title).borders(Borders::ALL))
@@ -112,9 +129,9 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
     let inner = Layout::default()
         .direction(Direction::Vertical)
         .constraints([Constraint::Min(1), Constraint::Length(1)])
-        .split(area);
-    let table_area = *inner.first().unwrap_or(&area);
-    let hint_area = *inner.get(1).unwrap_or(&area);
+        .split(contacts_area);
+    let table_area = *inner.first().unwrap_or(&contacts_area);
+    let hint_area = *inner.get(1).unwrap_or(&contacts_area);
 
     let mut table_state = TableState::new();
     table_state.select(selected.map(|sel| sel.saturating_sub(start)));
