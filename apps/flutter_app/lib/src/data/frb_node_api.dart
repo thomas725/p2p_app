@@ -440,6 +440,10 @@ class FrbNodeApi implements NodeApi {
   Future<String> messageBodyEmptyNotice() => bridge.messageBodyEmptyNotice();
 
   @override
+  Future<String> dmSendFailedNotice({required String error}) =>
+      bridge.dmSendFailedNotice(err: error);
+
+  @override
   Future<String> messageEditFailedNotice({required String error}) =>
       bridge.messageEditFailedNotice(err: error);
 

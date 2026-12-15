@@ -367,6 +367,9 @@ abstract class NodeApi {
   /// Canonical validation notice shown when a message body is empty.
   Future<String> messageBodyEmptyNotice();
 
+  /// Canonical error text shown when sending a direct message fails.
+  Future<String> dmSendFailedNotice({required String error});
+
   /// Canonical error text shown when editing a message fails.
   Future<String> messageEditFailedNotice({required String error});
 

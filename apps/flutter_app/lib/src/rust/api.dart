@@ -520,6 +520,10 @@ Future<String> groupLeaveFailedNotice({required String err}) =>
 Future<String> messageBodyEmptyNotice() =>
     RustLib.instance.api.crateApiMessageBodyEmptyNotice();
 
+/// Canonical error text shown when sending a direct message fails.
+Future<String> dmSendFailedNotice({required String err}) =>
+    RustLib.instance.api.crateApiDmSendFailedNotice(err: err);
+
 /// Canonical error text shown when editing a message fails.
 Future<String> messageEditFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiMessageEditFailedNotice(err: err);

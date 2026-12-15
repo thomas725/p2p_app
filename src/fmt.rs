@@ -183,6 +183,12 @@ pub const fn message_body_empty_notice() -> &'static str {
     "Message body cannot be empty"
 }
 
+/// Error shown when sending a direct message fails.
+#[must_use]
+pub fn dm_send_failed_notice(err: &str) -> String {
+    format!("Failed to send DM: {err}")
+}
+
 /// Error shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

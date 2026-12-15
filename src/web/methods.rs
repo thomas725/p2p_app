@@ -118,6 +118,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "groupLeftNotice"
         | "groupLeaveFailedNotice"
         | "messageBodyEmptyNotice"
+        | "dmSendFailedNotice"
         | "messageEditFailedNotice"
         | "messageDeleteFailedNotice"
         | "messageDeleteSummaryNotice"
@@ -655,6 +656,7 @@ fn display_notice(params: Value, f: fn(&str) -> String) -> Result<Value, String>
 fn notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
+        "dmSendFailedNotice" => error_notice(params, crate::fmt::dm_send_failed_notice),
         "messageEditFailedNotice" => error_notice(params, crate::fmt::message_edit_failed_notice),
         "messageDeleteFailedNotice" => {
             error_notice(params, crate::fmt::message_delete_failed_notice)

@@ -1193,6 +1193,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Message body cannot be empty');
   }
 
+  Future<String> Function(String error)? dmSendFailedNoticeOverride;
+
+  @override
+  Future<String> dmSendFailedNotice({required String error}) {
+    _record('dmSendFailedNotice', error);
+    final override = dmSendFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Failed to send DM: $error');
+  }
+
   Future<String> Function(String error)? messageEditFailedNoticeOverride;
 
   @override

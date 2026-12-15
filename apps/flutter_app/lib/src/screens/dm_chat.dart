@@ -24,6 +24,7 @@ import 'package:p2p_app_flutter/src/util/notifications.dart'
     show ConversationFocusGuard, pushFocusedConversation;
 import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
+import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 /// How long an incoming "is typing" indicator stays visible without a refresh.
@@ -473,10 +474,14 @@ class _DmChatScreenState extends State<DmChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
+      final notice = await resolveNotice(
+        () => nodeApi.dmSendFailedNotice(error: e.toString()),
+        fallback: 'Failed to send DM: $e',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Failed to send DM: $e')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
