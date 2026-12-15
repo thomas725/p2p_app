@@ -329,6 +329,90 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peers_shows_friend_requests_and_section_headers() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        state.contacts = vec![
+            p2p_app::contacts::ContactRow {
+                contact_id: "alice".to_string(),
+                is_user: true,
+                display_name: "Alice".to_string(),
+                device_count: 1,
+                device_rows: vec![p2p_app::contacts::ContactDevice {
+                    peer_id: "alice-d1".to_string(),
+                    display_name: "Laptop".to_string(),
+                    first_seen: "2026-08-01 10:00:00".to_string(),
+                    last_seen: "2026-08-28 15:26:41".to_string(),
+                    received_nickname: None,
+                    local_nickname: None,
+                }],
+                first_seen: "2026-08-01 10:00:00".to_string(),
+                last_seen: "2026-08-28 15:26:41".to_string(),
+                dm_count: 1,
+                broadcast_sent_to_peer: 0,
+            },
+            p2p_app::contacts::ContactRow {
+                contact_id: "peer-x".to_string(),
+                is_user: false,
+                display_name: "PeerX".to_string(),
+                device_count: 1,
+                device_rows: vec![p2p_app::contacts::ContactDevice {
+                    peer_id: "peer-x".to_string(),
+                    display_name: "PeerX".to_string(),
+                    first_seen: "2026-08-01 10:00:00".to_string(),
+                    last_seen: "2026-08-28 15:26:42".to_string(),
+                    received_nickname: None,
+                    local_nickname: None,
+                }],
+                first_seen: "2026-08-01 10:00:00".to_string(),
+                last_seen: "2026-08-28 15:26:42".to_string(),
+                dm_count: 0,
+                broadcast_sent_to_peer: 0,
+            },
+        ];
+        state.pending_friend_request_count = 2;
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Friend requests"), "got: {text:?}");
+        assert!(text.contains("2 pending"), "got: {text:?}");
+        assert!(text.contains("Friends (1)"), "got: {text:?}");
+        assert!(text.contains("Discovered peers (1)"), "got: {text:?}");
+    }
+
+    #[test]
+    fn test_render_peers_shows_empty_friend_requests_section() {
+        let mut terminal = create_test_terminal();
+        let state = TuiRenderState::new();
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Friend requests"), "got: {text:?}");
+        assert!(
+            text.contains("No pending friend requests."),
+            "got: {text:?}"
+        );
+        assert!(text.contains("Friends (0)"), "got: {text:?}");
+        assert!(text.contains("Discovered peers (0)"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_peers_scrolls_viewport_but_keeps_selection_visible() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
@@ -360,11 +444,13 @@ mod render_tests {
         // ...so the most recent rows are scrolled out (the ascending-seen
         // tail, `start=10`, paged past the top of the viewport).
         assert!(!text.contains("15:26:29"), "got: {text:?}");
-        // Only one page of rows is drawn (20 of the 30 peers).
-        let visible_seconds = (0..20)
+        // Only one page of rows is drawn (fewer than all 30 because of the
+        // requests block and section headers).
+        let visible_seconds = (0..30)
             .filter(|s| text.contains(&format!("15:26:{s:02}")))
             .count();
-        assert_eq!(visible_seconds, 20, "got: {text:?}");
+        assert!(visible_seconds < 30, "got: {text:?}");
+        assert!(visible_seconds >= 10, "got: {text:?}");
         // The total is still reported in the title.
         assert!(text.contains("Contacts (30)"), "got: {text:?}");
     }

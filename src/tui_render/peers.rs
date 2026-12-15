@@ -55,6 +55,56 @@ fn contacts_section_header_row(label: &str) -> Row<'static> {
     .style(Style::default().add_modifier(Modifier::BOLD | Modifier::DIM))
 }
 
+fn contacts_width_rows(
+    state: &TuiRenderState,
+    plan: &[ContactTableRowRef],
+    friend_plan_len: usize,
+    discovered_plan_len: usize,
+    start: usize,
+    end: usize,
+) -> Vec<crate::tui_helpers::PeerTableRow> {
+    let friends = state.contacts.iter().filter(|c| c.is_user).count();
+    let discovered = state.contacts.len().saturating_sub(friends);
+    let mut data_rows: Vec<_> = (start..end)
+        .filter_map(|visual_idx| {
+            let plan_idx = crate::tui_helpers::contacts_visual_to_plan(
+                visual_idx,
+                friend_plan_len,
+                discovered_plan_len,
+            )?;
+            let row_ref = *plan.get(plan_idx)?;
+            let mut built =
+                contact_table_row(&state.contacts, &state.expanded_contact_ids, row_ref);
+            if row_is_blocked(state, row_ref) {
+                built.display_name = format!("\u{2298} {}", built.display_name);
+            }
+            Some(built)
+        })
+        .collect();
+    if start == 0 {
+        data_rows.push(crate::tui_helpers::PeerTableRow {
+            peer_id: String::new(),
+            display_name: format!("Friends ({friends})"),
+            dm_count: 0,
+            broadcast_count: 0,
+            last_seen: String::new(),
+            first_seen: String::new(),
+        });
+    }
+    let discovered_header = 1usize.saturating_add(friend_plan_len);
+    if start <= discovered_header && discovered_header < end {
+        data_rows.push(crate::tui_helpers::PeerTableRow {
+            peer_id: String::new(),
+            display_name: format!("Discovered peers ({discovered})"),
+            dm_count: 0,
+            broadcast_count: 0,
+            last_seen: String::new(),
+            first_seen: String::new(),
+        });
+    }
+    data_rows
+}
+
 fn render_contact_table_rows(
     state: &TuiRenderState,
     plan: &[ContactTableRowRef],
@@ -140,23 +190,14 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
             .collect();
     let header = Row::new(header_cells).style(Style::default().add_modifier(Modifier::BOLD));
 
-    // Widths based on visible data rows only.
-    let data_rows: Vec<_> = (start..end)
-        .filter_map(|visual_idx| {
-            let plan_idx = crate::tui_helpers::contacts_visual_to_plan(
-                visual_idx,
-                friend_plan_len,
-                discovered_plan_len,
-            )?;
-            let row_ref = *plan.get(plan_idx)?;
-            let mut built =
-                contact_table_row(&state.contacts, &state.expanded_contact_ids, row_ref);
-            if row_is_blocked(state, row_ref) {
-                built.display_name = format!("\u{2298} {}", built.display_name);
-            }
-            Some(built)
-        })
-        .collect();
+    let data_rows = contacts_width_rows(
+        state,
+        &plan,
+        friend_plan_len,
+        discovered_plan_len,
+        start,
+        end,
+    );
     let widths: Vec<Constraint> = peer_table_column_widths(
         &data_rows,
         state.peer_sort_column,

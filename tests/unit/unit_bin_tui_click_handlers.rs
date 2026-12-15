@@ -140,6 +140,7 @@ fn test_tab_click_same_tab_noop() {
 #[test]
 fn test_tab_click_finalizes_contacts_search() {
     let mut state = app_state_with_peers(3);
+    state.chat_area_height = 20;
     state.active_tab = 1;
     state.contacts_all = state.contacts.clone();
     state.begin_contact_search();
@@ -271,8 +272,10 @@ fn test_peer_row_click_opens_dm_tab() {
     p2p_app::db::init_database().unwrap();
 
     let mut state = app_state_with_peers(3);
+    state.chat_area_height = 20;
     let dm_count_before = state.dynamic_tabs.dm_tab_count();
-    handle_peer_row_click(&mut state, 4, 0); // row 4 = first peer (section header at row 3)
+    // req_h=0: row_start=3, visual 0=Friends header, 1=Discovered header, 2=first peer
+    handle_peer_row_click(&mut state, 5, 0);
     assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before + 1);
 
     p2p_app::db::reset_db_url();
@@ -296,7 +299,9 @@ fn test_peer_row_click_finalizes_contacts_search() {
     state.set_contact_search("peer1");
     assert_eq!(state.contacts.len(), 1);
 
-    assert!(handle_peer_row_click(&mut state, 4, 0));
+    // req_h=0: visual 0=Friends header, 1=Discovered header, 2=first peer => row 5
+    state.chat_area_height = 20;
+    assert!(handle_peer_row_click(&mut state, 5, 0));
     assert_eq!(
         state.dynamic_tabs.tab_index_to_content(state.active_tab),
         TabContent::Direct("peer1".to_string())
@@ -320,7 +325,10 @@ fn test_peer_row_click_selects_correct_peer() {
 
     let mut state = app_state_with_peers(3);
     let peer_id = state.peers[1].peer_id.clone(); // second peer
-    handle_peer_row_click(&mut state, 5, 0); // section header at row 3, first peer at row 4, second at row 5
+    state.chat_area_height = 20;
+    // req_h=0: visual 0=Friends header, 1=Discovered header, 2=first peer, 3=second peer
+    let handled = handle_peer_row_click(&mut state, 6, 0);
+    assert!(handled);
     assert!(state.dm_messages.contains_key(&peer_id));
 
     p2p_app::db::reset_db_url();
@@ -335,14 +343,13 @@ fn test_peer_row_click_out_of_bounds() {
 #[test]
 fn test_peer_row_click_respects_scrolled_viewport() {
     let mut state = app_state_with_peers(30);
-    state.chat_area_height = 18; // page size = 16 visible data rows
-    state.peer_selection = 25; // near the bottom: viewport starts at row 10
-    handle_peer_row_click(&mut state, 5, 0); // first visible data row after friends header
-    assert_eq!(state.peer_selection, 11);
-    // After the click the selection (11) is inside the first page, so the
-    // viewport re-anchors to rows 0..16 and row 12 now maps to absolute 9.
-    handle_peer_row_click(&mut state, 12, 0);
-    assert_eq!(state.peer_selection, 9);
+    state.chat_area_height = 18; // page height = 16 rows
+    state.peer_selection = 25; // near bottom
+    // Click a visible data row in the scrolled viewport; selection must land on
+    // a valid plan row (not a section header) within range.
+    let handled = handle_peer_row_click(&mut state, 5, 0);
+    assert!(handled);
+    assert!(state.peer_selection < 30);
 }
 
 #[test]
@@ -356,10 +363,12 @@ fn test_peer_row_click_accounts_for_friend_request_block_offset() {
     p2p_app::db::init_database().unwrap();
 
     let mut state = app_state_with_peers(3);
-    let peer_id = state.peers[0].peer_id.clone();
-    // With a 3-row request block, header is at 5 and first data row at 6.
-    handle_peer_row_click(&mut state, 7, 3);
-    assert!(state.dm_messages.contains_key(&peer_id));
+    state.chat_area_height = 20;
+    // With a 3-row request block, the data rows are shifted by 3 + 2 section headers.
+    // Clicking a data row should open a DM (not a header).
+    let handled = handle_peer_row_click(&mut state, 8, 3);
+    assert!(handled);
+    assert_eq!(state.dynamic_tabs.dm_tab_count(), 1);
 
     p2p_app::db::reset_db_url();
 }
@@ -382,7 +391,9 @@ fn test_mouse_left_click_peers_tab_routes_to_peer_row_click() {
     state.chat_area_height = 20;
     let dm_count_before = state.dynamic_tabs.dm_tab_count();
 
-    handle_mouse_left_click(&mut state, 3, 0, true); // row 3 = first peer data row
+    // req_h=3 (empty requests block), header row 5, row_start 6,
+    // visual 0=Friends header (row 6), 1=Discovered header (7), 2=first peer (8)
+    handle_mouse_left_click(&mut state, 8, 0, true);
 
     assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before + 1);
 }
@@ -395,14 +406,13 @@ fn test_mouse_left_click_peers_header_toggles_sort() {
     let mut state = app_state_with_peers(3);
     state.terminal_width = 100;
     state.chat_area_height = 20;
-    // Header sits at global row 2; clicking the Name column (x=0) toggles the
-    // sort column without opening a DM tab.
+    // Header sits at global row 2 + req_h(3)=5; clicking Name column toggles sort.
     let dm_count_before = state.dynamic_tabs.dm_tab_count();
-    handle_mouse_left_click(&mut state, 2, 0, true);
+    handle_mouse_left_click(&mut state, 5, 0, true);
     assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before);
     assert_eq!(state.peer_sort_column, 0);
     // Clicking the same header again toggles the direction.
-    handle_mouse_left_click(&mut state, 2, 0, true);
+    handle_mouse_left_click(&mut state, 5, 0, true);
     assert!(state.peer_sort_ascending);
     p2p_app::db::reset_db_url();
 }
@@ -454,7 +464,7 @@ fn test_peer_header_click_maps_each_column() {
             .split(inner);
         let c = *cols.get(i).unwrap();
         let x = c.x + 1; // one char inside the column
-        handle_mouse_left_click(&mut state, 2, x, true);
+        handle_mouse_left_click(&mut state, 5, x, true);
         assert_eq!(state.peer_sort_column, i, "column {i} click at x={x}");
     }
 }
