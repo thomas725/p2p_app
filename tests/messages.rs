@@ -570,3 +570,28 @@ fn test_incoming_nickname_only_message_is_rejected() {
         assert_eq!(chat.content, "hi");
     });
 }
+
+#[serial]
+#[test]
+fn test_edit_then_delete_outgoing_message_flow() {
+    with_test_db(|| {
+        let meta = MessageMeta {
+            msg_id: Some("m1".into()),
+            ..MessageMeta::default()
+        };
+        let msg =
+            p2p_app::save_message_with_meta("hello", None, "chat", false, None, meta).unwrap();
+        p2p_app::messages::mark_message_sent(msg.id).unwrap();
+        assert_eq!(msg.content, "hello");
+
+        let edited = p2p_app::messages::edit_message(msg.id, "hello edited").unwrap();
+        assert!(edited);
+
+        let deleted = p2p_app::messages::mark_message_deleted(msg.id).unwrap();
+        assert!(deleted);
+
+        // Deleting an already-deleted message is a no-op.
+        let deleted_again = p2p_app::messages::mark_message_deleted(msg.id).unwrap();
+        assert!(!deleted_again);
+    });
+}
