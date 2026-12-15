@@ -1098,6 +1098,17 @@ class HttpNodeApi implements NodeApi {
       await _call('dmSendFailedNotice', {'error': error}) as String;
 
   @override
+  Future<String> groupSendFailedNotice({required String error}) async =>
+      await _call('groupSendFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> groupAttachmentSendFailedNotice({
+    required String error,
+  }) async =>
+      await _call('groupAttachmentSendFailedNotice', {'error': error})
+          as String;
+
+  @override
   Future<String> messageEditFailedNotice({required String error}) async =>
       await _call('messageEditFailedNotice', {'error': error}) as String;
 

@@ -404,6 +404,37 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1159, "ok": "Failed to send DM: offline"})
     );
     let response =
+        frame(r#"{"id": 1156, "method": "groupSendFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response =
+        frame(r#"{"id": 1157, "method": "groupSendFailedNotice", "params": {"error": "offline"}}"#)
+            .await;
+    assert_eq!(
+        response,
+        json!({"id": 1157, "ok": "Failed to send group message: offline"})
+    );
+    let response =
+        frame(r#"{"id": 1154, "method": "groupAttachmentSendFailedNotice", "params": null}"#).await;
+    assert!(
+        response["error"]
+            .as_str()
+            .unwrap()
+            .starts_with("invalid params:")
+    );
+    let response = frame(
+        r#"{"id": 1155, "method": "groupAttachmentSendFailedNotice", "params": {"error": "offline"}}"#,
+    )
+    .await;
+    assert_eq!(
+        response,
+        json!({"id": 1155, "ok": "Failed to send group attachment: offline"})
+    );
+    let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
         response["error"]

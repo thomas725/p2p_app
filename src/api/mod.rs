@@ -654,6 +654,18 @@ pub fn dm_send_failed_notice(err: &str) -> String {
     crate::fmt::dm_send_failed_notice(err)
 }
 
+/// Canonical error text shown when sending a group message fails.
+#[must_use]
+pub fn group_send_failed_notice(err: &str) -> String {
+    crate::fmt::group_send_failed_notice(err)
+}
+
+/// Canonical error text shown when sending a group attachment fails.
+#[must_use]
+pub fn group_attachment_send_failed_notice(err: &str) -> String {
+    crate::fmt::group_attachment_send_failed_notice(err)
+}
+
 /// Canonical error text shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

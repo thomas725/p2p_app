@@ -1203,6 +1203,27 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Failed to send DM: $error');
   }
 
+  Future<String> Function(String error)? groupSendFailedNoticeOverride;
+
+  @override
+  Future<String> groupSendFailedNotice({required String error}) {
+    _record('groupSendFailedNotice', error);
+    final override = groupSendFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Failed to send group message: $error');
+  }
+
+  Future<String> Function(String error)?
+  groupAttachmentSendFailedNoticeOverride;
+
+  @override
+  Future<String> groupAttachmentSendFailedNotice({required String error}) {
+    _record('groupAttachmentSendFailedNotice', error);
+    final override = groupAttachmentSendFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Failed to send group attachment: $error');
+  }
+
   Future<String> Function(String error)? messageEditFailedNoticeOverride;
 
   @override

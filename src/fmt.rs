@@ -189,6 +189,18 @@ pub fn dm_send_failed_notice(err: &str) -> String {
     format!("Failed to send DM: {err}")
 }
 
+/// Error shown when sending a group message fails.
+#[must_use]
+pub fn group_send_failed_notice(err: &str) -> String {
+    format!("Failed to send group message: {err}")
+}
+
+/// Error shown when sending a group attachment fails.
+#[must_use]
+pub fn group_attachment_send_failed_notice(err: &str) -> String {
+    format!("Failed to send group attachment: {err}")
+}
+
 /// Error shown when editing a message fails.
 #[must_use]
 pub fn message_edit_failed_notice(err: &str) -> String {

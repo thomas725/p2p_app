@@ -444,6 +444,14 @@ class FrbNodeApi implements NodeApi {
       bridge.dmSendFailedNotice(err: error);
 
   @override
+  Future<String> groupSendFailedNotice({required String error}) =>
+      bridge.groupSendFailedNotice(err: error);
+
+  @override
+  Future<String> groupAttachmentSendFailedNotice({required String error}) =>
+      bridge.groupAttachmentSendFailedNotice(err: error);
+
+  @override
   Future<String> messageEditFailedNotice({required String error}) =>
       bridge.messageEditFailedNotice(err: error);
 

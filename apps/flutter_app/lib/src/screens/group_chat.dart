@@ -10,6 +10,7 @@ import 'package:p2p_app_flutter/src/screens/messages.dart';
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
+import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
@@ -303,10 +304,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send group message: $e')),
+      final notice = await resolveNotice(
+        () => nodeApi.groupSendFailedNotice(error: e.toString()),
+        fallback: 'Failed to send group message: $e',
       );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -336,10 +341,14 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       });
       forceJumpToBottom(_scrollController);
     } catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send group attachment: $e')),
+      final notice = await resolveNotice(
+        () => nodeApi.groupAttachmentSendFailedNotice(error: e.toString()),
+        fallback: 'Failed to send group attachment: $e',
       );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
