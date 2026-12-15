@@ -510,3 +510,25 @@ fn contact_row_matches_query_uses_canonical_rule() {
     assert!(row.matches_query("peer"));
     assert!(!row.matches_query("zzz"));
 }
+
+#[test]
+#[serial]
+fn friends_first_groups_user_contacts_before_discovered_peers() {
+    with_test_db(|| {
+        let account = make_account("user-a");
+        let device_key = libp2p_identity::Keypair::generate_ed25519();
+        let pubkey = device_key.public().encode_protobuf();
+        bind_device(&account, "user-a", "12D3Kooofriend", &pubkey, "claim-1");
+        crate::peers::save_peer("12D3Kooostranger", &[]).expect("save stranger");
+
+        let rows = crate::contacts::load_contacts().expect("load contacts");
+        assert_eq!(rows.len(), 2);
+        // put discovered before friend to prove grouping reorders
+        let mut mixed = rows;
+        mixed.sort_by_key(|r| i32::from(r.is_user)); // discovered(false) first
+        assert!(!mixed[0].is_user);
+        let grouped = crate::contacts::friends_first(mixed);
+        assert!(grouped[0].is_user);
+        assert!(!grouped[1].is_user);
+    });
+}

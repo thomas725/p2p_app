@@ -78,6 +78,19 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
         || format!("Contacts ({})", state.contacts.len()),
         |all| format!("Contacts ({}/{all})", state.contacts.len()),
     );
+    let title = if state.pending_friend_request_count == 0 {
+        title
+    } else {
+        format!(
+            "{title} · {} friend request{}",
+            state.pending_friend_request_count,
+            if state.pending_friend_request_count == 1 {
+                ""
+            } else {
+                "s"
+            }
+        )
+    };
     let table = Table::new(body, widths)
         .header(header)
         .block(Block::default().title(title).borders(Borders::ALL))

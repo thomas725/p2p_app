@@ -28,11 +28,14 @@ impl AppState {
                     .collect()
             });
         self.rebuild_contacts();
-        self.contacts = p2p_app::contacts::sort_canonical_rows(
+        let sorted = p2p_app::contacts::sort_canonical_rows(
             &self.contacts,
             self.peer_sort_column,
             self.peer_sort_ascending,
         );
+        // Match Flutter's Contacts classification: friends first, then
+        // discovered/unbound peers, preserving sort within each section.
+        self.contacts = p2p_app::contacts::friends_first(sorted);
         self.contacts_all.clone_from(&self.contacts);
         self.apply_contact_search_with(selected_contact_id);
     }

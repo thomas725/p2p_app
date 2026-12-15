@@ -231,6 +231,8 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
         contacts_all: state.contacts_all.clone(),
         contact_search_total: (!state.contact_search.is_empty())
             .then_some(state.contacts_all.len()),
+        pending_friend_request_count: usize::from(state.friend_request_prompt.is_some())
+            .saturating_add(state.friend_request_queue.len()),
         expanded_contact_ids: state.expanded_contact_ids.clone(),
         blocked_peers: state.blocked_peers.clone(),
         connected_peer_ids: state

@@ -432,6 +432,17 @@ pub fn sort_canonical_rows(
     )
 }
 
+/// Group contacts by classification: friends (user contacts) first, then
+/// discovered/unbound peers, preserving the existing relative order within
+/// each section.
+#[must_use]
+pub fn friends_first(rows: Vec<ContactRow>) -> Vec<ContactRow> {
+    let (friends, discovered): (Vec<_>, Vec<_>) = rows.into_iter().partition(|c| c.is_user);
+    let mut out = friends;
+    out.extend(discovered);
+    out
+}
+
 #[cfg(test)]
 #[path = "../tests/unit/unit_contacts.rs"]
 mod tests;

@@ -38,6 +38,8 @@ pub struct TuiRenderState {
     /// `No contacts match.` hint when this is `Some` (mirroring Flutter); using
     /// `Option` makes an active search without a known total unrepresentable.
     pub contact_search_total: Option<usize>,
+    /// Pending incoming friend requests waiting for an explicit decision.
+    pub pending_friend_request_count: usize,
     /// Contact IDs expanded into their device sub-rows on the Contacts tab.
     pub expanded_contact_ids: std::collections::HashSet<String>,
     /// Peers muted on this install (US-054), shown on the Peer Info tab.
@@ -210,6 +212,7 @@ impl TuiRenderState {
             contacts: Vec::new(),
             contacts_all: Vec::new(),
             contact_search_total: None,
+            pending_friend_request_count: 0,
             expanded_contact_ids: std::collections::HashSet::new(),
             blocked_peers: std::collections::HashSet::new(),
             broadcast_sent_to_peer: HashMap::new(),
