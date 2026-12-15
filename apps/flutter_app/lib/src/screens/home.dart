@@ -728,6 +728,15 @@ class _HomeScreenState extends State<HomeScreen> {
   ) async {
     if (_deviceBindingPromptActive) {
       debugPrint('Device-binding intro dropped: a prompt is already active');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Device-binding intro received, but another prompt is already active.',
+            ),
+          ),
+        );
+      }
       return;
     }
     _deviceBindingPromptActive = true;
