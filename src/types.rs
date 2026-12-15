@@ -521,6 +521,11 @@ pub enum SwarmCommand {
         /// Immutable reply snapshot (US-006); `None` for an ordinary message.
         reply_to: Option<ReplyRef>,
     },
+    /// Retry pending sealed DMs for a peer after an outbound failure (backoff).
+    RetryOutbox {
+        /// Recipient's peer ID
+        peer_id: String,
+    },
     /// Publish a message to a group's per-group gossipsub topic
     PublishGroup {
         /// The group to send to

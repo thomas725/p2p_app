@@ -25,7 +25,7 @@ mod signaling;
 
 use self::dm::{
     flush_pending_outbox, handle_request_response, make_ack_dm, prune_dm_dispatch_markers,
-    retry_outbox_rows, send_dm,
+    retry_outbox_for_peer_backoff, retry_outbox_rows, send_dm,
 };
 pub use self::groups::build_group_message_with_reply;
 use self::groups::{
@@ -519,8 +519,9 @@ async fn handle_behaviour_event(
             libp2p::request_response::Event::OutboundFailure { peer, error, .. },
         )) => {
             p2plog_debug(format!(
-                "DM outbound failure to {peer}: {error}; pending outbox will retry"
+                "DM outbound failure to {peer}: {error}; scheduling outbox backoff retry"
             ));
+            retry_outbox_for_peer_backoff(&peer.to_string(), swarm);
         }
         Libp2pSwarmEvent::Behaviour(AppEv::DeviceBinding(
             libp2p::request_response::Event::Message { peer, message, .. },
@@ -1346,6 +1347,12 @@ async fn handle_command(
             },
             swarm,
         ),
+        SwarmCommand::RetryOutbox { peer_id } => match crate::dm_outbox::pending_for(&peer_id) {
+            Ok(rows) => retry_outbox_rows(rows, swarm),
+            Err(e) => {
+                crate::p2plog_debug(format!("Failed to load pending DMs for retry: {e}"));
+            }
+        },
         SwarmCommand::PublishGroup {
             group_id,
             content,

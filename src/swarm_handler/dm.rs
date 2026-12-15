@@ -302,6 +302,31 @@ pub(super) fn make_ack_dm(content: String, ack_for: Option<String>) -> crate::Di
     }
 }
 
+static LAST_OUTBOX_RETRY: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
+const OUTBOX_RETRY_BACKOFF: Duration = Duration::from_secs(3);
+
+/// Retry pending outbox rows for a peer, rate-limited to avoid tight loops on
+/// repeated outbound failures. Used by the OutboundFailure handler.
+pub(super) fn retry_outbox_for_peer_backoff(peer_id: &str, swarm: &mut Swarm<AppBehaviour>) {
+    let now = Instant::now();
+    let mut map = LAST_OUTBOX_RETRY
+        .get_or_init(|| Mutex::new(HashMap::new()))
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner);
+    if let Some(last) = map.get(peer_id) {
+        if now.duration_since(*last) < OUTBOX_RETRY_BACKOFF {
+            return;
+        }
+    }
+    map.insert(peer_id.to_owned(), now);
+    drop(map);
+    match crate::dm_outbox::pending_for(peer_id) {
+        Ok(rows) if !rows.is_empty() => retry_outbox_rows(rows, swarm),
+        Ok(_) => {}
+        Err(e) => p2plog_debug(format!("Failed to load pending DMs for backoff retry: {e}")),
+    }
+}
+
 /// Retry a batch of sealed envelopes from the store-and-forward outbox.
 ///
 /// Best-effort: libp2p queues the request when the peer is connected (or has a
