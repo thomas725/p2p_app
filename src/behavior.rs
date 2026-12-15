@@ -873,12 +873,23 @@ pub fn build_swarm(
     #[cfg(feature = "quic")]
     let base = base.with_quic();
 
-    // hickory-resolver's system DNS reads Android config via ndk-context,
-    // which is not initialized in this Flutter embedding and panics.
-    // Skip the DNS transport on Android; bootstrap/connectivity still works via
-    // IP multiaddrs and mDNS/relay.
-    #[cfg(all(feature = "dns", not(target_os = "android")))]
-    let base = base.with_dns()?;
+    #[cfg(feature = "dns")]
+    let base = {
+        #[cfg(target_os = "android")]
+        {
+            // hickory-resolver's system DNS reads Android config via ndk-context,
+            // which is not initialized in this Flutter embedding and panics.
+            // Use a fixed public resolver instead of the system resolver.
+            let config = hickory_resolver::config::ResolverConfig::udp_and_tcp(
+                &hickory_resolver::config::CLOUDFLARE,
+            );
+            base.with_dns_config(config, hickory_resolver::config::ResolverOpts::default())
+        }
+        #[cfg(not(target_os = "android"))]
+        {
+            base.with_dns()?
+        }
+    };
 
     #[cfg(feature = "relay")]
     let swarm = base

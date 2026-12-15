@@ -61,7 +61,7 @@ nat = [ "dep:libp2p", "libp2p/autonat", "libp2p/dcutr" ]
 sqlite_bundled = [ "dep:libp2p", "dep:libsqlite3-sys" ]
 db-encryption = [ "sqlite_bundled", "libsqlite3-sys/bundled-sqlcipher", "dep:keyring" ]
 quic = [ "dep:libp2p", "libp2p/quic" ]
-dns = [ "dep:libp2p", "libp2p/dns" ]
+dns = [ "dep:libp2p", "libp2p/dns", "dep:hickory-resolver" ]
 tracing = [ "dep:libp2p", "dep:tracing", "dep:tracing-subscriber", "tracing-subscriber/env-filter" ]
 tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-width" ]
 # Desktop microphone/speaker adapter for the TUI calls overlay. Deliberately
@@ -119,6 +119,7 @@ num-traits = "0.2"
 clap = { version = "4", features = ["derive", "env"], optional = true }
 
 # feature set copied from chat example
+hickory-resolver = { version = "=0.26.3", optional = true, default-features = false, features = ["tokio"] }
 libp2p = { version = "=0.57.1", features = [
     "tokio",
     "gossipsub",

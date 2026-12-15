@@ -3937,6 +3937,7 @@ dependencies = [
  "flutter_rust_bridge",
  "futures-util",
  "getrandom 0.4.3",
+ "hickory-resolver",
  "hkdf",
  "keyring",
  "libp2p",
