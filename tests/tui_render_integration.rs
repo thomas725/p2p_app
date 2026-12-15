@@ -391,6 +391,27 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peers_friend_request_without_sender_label_shows_unknown() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        state.pending_friend_request_count = 1;
+        state.pending_friend_request_from = None;
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Friend requests (1)"), "got: {text:?}");
+        assert!(text.contains("from unknown"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_peers_shows_empty_friend_requests_section() {
         let mut terminal = create_test_terminal();
         let state = TuiRenderState::new();
