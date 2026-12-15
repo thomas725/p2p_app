@@ -65,6 +65,12 @@ fn contacts_width_rows(
 ) -> Vec<crate::tui_helpers::PeerTableRow> {
     let friends = state.contacts.iter().filter(|c| c.is_user).count();
     let discovered = state.contacts.len().saturating_sub(friends);
+    let friends_slot = if friend_plan_len == 0 {
+        1
+    } else {
+        friend_plan_len
+    };
+    let friends_end = 1usize.saturating_add(friends_slot);
     let mut data_rows: Vec<_> = (start..end)
         .filter_map(|visual_idx| {
             let plan_idx = crate::tui_helpers::contacts_visual_to_plan(
@@ -91,7 +97,17 @@ fn contacts_width_rows(
             first_seen: String::new(),
         });
     }
-    let discovered_header = 1usize.saturating_add(friend_plan_len);
+    if friend_plan_len == 0 && start <= 1 && 1 < end {
+        data_rows.push(crate::tui_helpers::PeerTableRow {
+            peer_id: String::new(),
+            display_name: "  No friends yet.".to_string(),
+            dm_count: 0,
+            broadcast_count: 0,
+            last_seen: String::new(),
+            first_seen: String::new(),
+        });
+    }
+    let discovered_header = friends_end;
     if start <= discovered_header && discovered_header < end {
         data_rows.push(crate::tui_helpers::PeerTableRow {
             peer_id: String::new(),
@@ -102,7 +118,31 @@ fn contacts_width_rows(
             first_seen: String::new(),
         });
     }
+    if discovered_plan_len == 0
+        && start <= discovered_header.saturating_add(1)
+        && discovered_header.saturating_add(1) < end
+    {
+        data_rows.push(crate::tui_helpers::PeerTableRow {
+            peer_id: String::new(),
+            display_name: "  No discovered peers yet.".to_string(),
+            dm_count: 0,
+            broadcast_count: 0,
+            last_seen: String::new(),
+            first_seen: String::new(),
+        });
+    }
     data_rows
+}
+
+fn contacts_empty_row(label: &str) -> Row<'static> {
+    Row::new([
+        Cell::from(format!("  {label}")),
+        Cell::from(String::new()),
+        Cell::from(String::new()),
+        Cell::from(String::new()),
+        Cell::from(String::new()),
+    ])
+    .style(Style::default().add_modifier(Modifier::DIM))
 }
 
 fn render_contact_table_rows(
@@ -115,6 +155,12 @@ fn render_contact_table_rows(
 ) -> Vec<Row<'static>> {
     let friend_count = state.contacts.iter().filter(|c| c.is_user).count();
     let discovered_count = state.contacts.len().saturating_sub(friend_count);
+    let friends_slot = if friend_plan_len == 0 {
+        1
+    } else {
+        friend_plan_len
+    };
+    let friends_end = 1usize.saturating_add(friends_slot);
     let mut rows = Vec::new();
     for visual_idx in start..end {
         if visual_idx == 0 {
@@ -123,34 +169,38 @@ fn render_contact_table_rows(
             )));
             continue;
         }
-        let friends_end = 1usize.saturating_add(friend_plan_len);
         if visual_idx == friends_end {
             rows.push(contacts_section_header_row(&format!(
                 "Discovered peers ({discovered_count})"
             )));
             continue;
         }
-        let plan_idx = if visual_idx < friends_end {
-            visual_idx.saturating_sub(1)
-        } else {
-            friend_plan_len.saturating_add(visual_idx.saturating_sub(friends_end.saturating_add(1)))
-        };
-        if let Some(&row_ref) = plan.get(plan_idx) {
-            let mut built =
-                contact_table_row(&state.contacts, &state.expanded_contact_ids, row_ref);
-            if row_is_blocked(state, row_ref) {
-                built.display_name = format!("\u{2298} {}", built.display_name);
+        let Some(plan_idx) = crate::tui_helpers::contacts_visual_to_plan(
+            visual_idx,
+            friend_plan_len,
+            discovered_plan_len,
+        ) else {
+            if friend_plan_len == 0 && visual_idx == 1 {
+                rows.push(contacts_empty_row("No friends yet."));
+            } else if discovered_plan_len == 0 && visual_idx == friends_end.saturating_add(1) {
+                rows.push(contacts_empty_row("No discovered peers yet."));
             }
-            rows.push(Row::new([
-                Cell::from(built.display_name),
-                Cell::from(peer_count_display(built.dm_count)),
-                Cell::from(peer_count_display(built.broadcast_count)),
-                Cell::from(built.last_seen),
-                Cell::from(built.first_seen),
-            ]));
-        } else if friend_plan_len == 0 && discovered_plan_len == 0 && visual_idx == 1 {
-            // unreachable when no contacts, kept for safety
+            continue;
+        };
+        let Some(&row_ref) = plan.get(plan_idx) else {
+            continue;
+        };
+        let mut built = contact_table_row(&state.contacts, &state.expanded_contact_ids, row_ref);
+        if row_is_blocked(state, row_ref) {
+            built.display_name = format!("\u{2298} {}", built.display_name);
         }
+        rows.push(Row::new([
+            Cell::from(built.display_name),
+            Cell::from(peer_count_display(built.dm_count)),
+            Cell::from(peer_count_display(built.broadcast_count)),
+            Cell::from(built.last_seen),
+            Cell::from(built.first_seen),
+        ]));
     }
     rows
 }

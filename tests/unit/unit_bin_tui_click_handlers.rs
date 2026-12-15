@@ -274,8 +274,8 @@ fn test_peer_row_click_opens_dm_tab() {
     let mut state = app_state_with_peers(3);
     state.chat_area_height = 20;
     let dm_count_before = state.dynamic_tabs.dm_tab_count();
-    // req_h=0: row_start=3, visual 0=Friends header, 1=Discovered header, 2=first peer
-    handle_peer_row_click(&mut state, 5, 0);
+    // req_h=0: row_start=3, visual 0=Friends header, 1=No friends yet, 2=Discovered header, 3=first peer
+    handle_peer_row_click(&mut state, 6, 0);
     assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before + 1);
 
     p2p_app::db::reset_db_url();
@@ -299,9 +299,9 @@ fn test_peer_row_click_finalizes_contacts_search() {
     state.set_contact_search("peer1");
     assert_eq!(state.contacts.len(), 1);
 
-    // req_h=0: visual 0=Friends header, 1=Discovered header, 2=first peer => row 5
+    // req_h=0: visual 0=Friends header, 1=No friends yet, 2=Discovered header, 3=first peer => row 6
     state.chat_area_height = 20;
-    assert!(handle_peer_row_click(&mut state, 5, 0));
+    assert!(handle_peer_row_click(&mut state, 6, 0));
     assert_eq!(
         state.dynamic_tabs.tab_index_to_content(state.active_tab),
         TabContent::Direct("peer1".to_string())
@@ -326,8 +326,8 @@ fn test_peer_row_click_selects_correct_peer() {
     let mut state = app_state_with_peers(3);
     let peer_id = state.peers[1].peer_id.clone(); // second peer
     state.chat_area_height = 20;
-    // req_h=0: visual 0=Friends header, 1=Discovered header, 2=first peer, 3=second peer
-    let handled = handle_peer_row_click(&mut state, 6, 0);
+    // req_h=0: visual 0=Friends header, 1=No friends yet, 2=Discovered header, 3=first peer, 4=second peer
+    let handled = handle_peer_row_click(&mut state, 7, 0);
     assert!(handled);
     assert!(state.dm_messages.contains_key(&peer_id));
 
@@ -364,9 +364,8 @@ fn test_peer_row_click_accounts_for_friend_request_block_offset() {
 
     let mut state = app_state_with_peers(3);
     state.chat_area_height = 20;
-    // With a 3-row request block, the data rows are shifted by 3 + 2 section headers.
-    // Clicking a data row should open a DM (not a header).
-    let handled = handle_peer_row_click(&mut state, 8, 3);
+    // With a 3-row request block and empty Friends section, first peer is at row 9.
+    let handled = handle_peer_row_click(&mut state, 9, 3);
     assert!(handled);
     assert_eq!(state.dynamic_tabs.dm_tab_count(), 1);
 
@@ -392,8 +391,8 @@ fn test_mouse_left_click_peers_tab_routes_to_peer_row_click() {
     let dm_count_before = state.dynamic_tabs.dm_tab_count();
 
     // req_h=3 (empty requests block), header row 5, row_start 6,
-    // visual 0=Friends header (row 6), 1=Discovered header (7), 2=first peer (8)
-    handle_mouse_left_click(&mut state, 8, 0, true);
+    // visual 0=Friends header (6), 1=No friends yet (7), 2=Discovered header (8), 3=first peer (9)
+    handle_mouse_left_click(&mut state, 9, 0, true);
 
     assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before + 1);
 }

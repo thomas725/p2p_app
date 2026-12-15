@@ -94,8 +94,7 @@ own archive entries.
 
 ### Contacts tab parity (TUI)
 
-- [x] **Show Friends/Requests/Discovered structure in TUI contacts**: friends-first ordering, a visible Friend requests block (empty-state included), and `Friends (N)` / `Discovered peers (M)` section headers with click/selection-safe visual-row mapping (`9e9efc10`, `d829b1da`, `5b3eb4a1`, `706c1b7e`, `91428d2e`).
-- [ ] **Finish remaining TUI contacts parity details**: match Flutter's section behavior more closely where safe (e.g. explicit empty-state rows/labels per section and any remaining interaction differences), while keeping friend-request accept/decline reachable and selection/click mapping covered by idempotent tests.
+- [x] **Show Friends/Requests/Discovered structure in TUI contacts**: friends-first ordering, a visible Friend requests block (empty-state included), `Friends (N)` / `Discovered peers (M)` section headers, and explicit "No friends yet." / "No discovered peers yet." empty-state rows with click/selection-safe visual-row mapping (`9e9efc10`, `d829b1da`, `5b3eb4a1`, `706c1b7e`, `91428d2e`, `a86354c3`).
 
 ### FRB lib-test link conflict (test coverage blocker)
 

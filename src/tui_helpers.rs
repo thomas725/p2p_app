@@ -422,16 +422,19 @@ pub fn contact_table_rows_range(
 
 /// Visible window `(start, end)` of the peers table for the given cursor model.
 ///
-/// This mirrors ratatui's `Table::visible_rows` for single-line rows: the
-/// Total rendered rows in the contacts table including section headers.
+const fn contacts_section_slot_len(plan_len: usize) -> usize {
+    if plan_len == 0 { 1 } else { plan_len }
+}
+
+/// Total rendered rows in the contacts table including section headers and
+/// empty-state placeholder rows.
 #[must_use]
 pub const fn contacts_visual_row_count(
     friend_plan_len: usize,
     discovered_plan_len: usize,
 ) -> usize {
-    // "Friends" header + friend rows + "Discovered peers" header + discovered rows.
-    friend_plan_len
-        .saturating_add(discovered_plan_len)
+    contacts_section_slot_len(friend_plan_len)
+        .saturating_add(contacts_section_slot_len(discovered_plan_len))
         .saturating_add(2)
 }
 
@@ -441,11 +444,16 @@ pub const fn contacts_plan_to_visual(plan_idx: usize, friend_plan_len: usize) ->
     if plan_idx < friend_plan_len {
         plan_idx.saturating_add(1)
     } else {
-        plan_idx.saturating_add(2)
+        plan_idx
+            .saturating_sub(friend_plan_len)
+            .saturating_add(1)
+            .saturating_add(contacts_section_slot_len(friend_plan_len))
+            .saturating_add(1)
     }
 }
 
-/// Map a rendered table row index to a plan row index, or `None` for section headers.
+/// Map a rendered table row index to a plan row index, or `None` for section
+/// headers and empty-state placeholder rows.
 #[must_use]
 pub const fn contacts_visual_to_plan(
     visual_idx: usize,
@@ -455,16 +463,24 @@ pub const fn contacts_visual_to_plan(
     if visual_idx == 0 {
         return None; // Friends header
     }
-    let friends_end = friend_plan_len.saturating_add(1);
+    let friends_slot = contacts_section_slot_len(friend_plan_len);
+    let friends_end = friends_slot.saturating_add(1);
     if visual_idx < friends_end {
+        if friend_plan_len == 0 {
+            return None; // "No friends yet" placeholder
+        }
         return Some(visual_idx.saturating_sub(1));
     }
     if visual_idx == friends_end {
         return None; // Discovered header
     }
     let discovered_start = friends_end.saturating_add(1);
-    let discovered_end = discovered_start.saturating_add(discovered_plan_len);
+    let discovered_end =
+        discovered_start.saturating_add(contacts_section_slot_len(discovered_plan_len));
     if visual_idx < discovered_end {
+        if discovered_plan_len == 0 {
+            return None; // "No discovered peers yet" placeholder
+        }
         return Some(friend_plan_len.saturating_add(visual_idx.saturating_sub(discovered_start)));
     }
     None

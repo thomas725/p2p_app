@@ -505,3 +505,27 @@ fn contacts_visual_plan_mapping_round_trips_and_skips_headers() {
         Some(2)
     );
 }
+
+#[test]
+fn contacts_visual_plan_mapping_includes_empty_section_placeholders() {
+    use crate::tui_helpers::{
+        contacts_plan_to_visual, contacts_visual_row_count, contacts_visual_to_plan,
+    };
+
+    // No friends, two discovered: Friends header + "No friends yet" + Discovered header + 2 rows.
+    assert_eq!(contacts_visual_row_count(0, 2), 5);
+    assert_eq!(contacts_visual_to_plan(0, 0, 2), None); // Friends header
+    assert_eq!(contacts_visual_to_plan(1, 0, 2), None); // No friends yet
+    assert_eq!(contacts_visual_to_plan(2, 0, 2), None); // Discovered header
+    assert_eq!(contacts_visual_to_plan(3, 0, 2), Some(0));
+    assert_eq!(contacts_visual_to_plan(4, 0, 2), Some(1));
+    assert_eq!(contacts_plan_to_visual(0, 0), 3);
+    assert_eq!(contacts_plan_to_visual(1, 0), 4);
+
+    // Two friends, no discovered.
+    assert_eq!(contacts_visual_row_count(2, 0), 5);
+    assert_eq!(contacts_visual_to_plan(3, 2, 0), None); // Discovered header
+    assert_eq!(contacts_visual_to_plan(4, 2, 0), None); // No discovered peers yet
+    assert_eq!(contacts_plan_to_visual(0, 2), 1);
+    assert_eq!(contacts_plan_to_visual(1, 2), 2);
+}
