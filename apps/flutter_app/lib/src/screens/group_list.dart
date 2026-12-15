@@ -117,25 +117,31 @@ class _GroupListState extends State<GroupList> {
   Widget _header(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       color: cs.primaryContainer,
-      child: Row(
-        children: [
-          const Icon(Icons.groups, size: 20),
-          const SizedBox(width: 8),
-          Text(
-            'Groups (${widget.groups.length})',
-            style: Theme.of(
-              context,
-            ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Row(
+            children: [
+              const Icon(Icons.groups, size: 20),
+              const SizedBox(width: 8),
+              Text(
+                'Groups (${widget.groups.length})',
+                style: Theme.of(context)
+                    .textTheme
+                    .titleMedium
+                    ?.copyWith(color: cs.onPrimaryContainer),
+              ),
+              const Spacer(),
+              IconButton(
+                icon: const Icon(Icons.add),
+                tooltip: 'Create or join a group',
+                onPressed: _openCreateDialog,
+              ),
+            ],
           ),
-          const Spacer(),
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: 'Create or join a group',
-            onPressed: _openCreateDialog,
-          ),
-        ],
+        ),
       ),
     );
   }

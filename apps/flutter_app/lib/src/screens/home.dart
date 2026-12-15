@@ -189,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// Request ids with an open decision dialog; retransmits are idempotent and
   /// must not stack a second prompt on top of the first.
-  final Set<String> _activeFriendRequests = {};
+  final Map<String, PendingFriendRequestView> _pendingFriendRequests = {};
   final Map<String, VoidCallback> _friendRequestDismissers = {};
 
   /// Periodic refresh while the Settings tab is visible.
@@ -948,16 +948,24 @@ class _HomeScreenState extends State<HomeScreen> {
         // is the explicit consent step; no contact is persisted before it.
         if (event.requestId != null &&
             event.peerId != null &&
-            _activeFriendRequests.add(event.requestId!)) {
+            !_pendingFriendRequests.containsKey(event.requestId!)) {
+          final requestId = event.requestId!;
+          final responder = event.peerId!;
+          final notice =
+              event.notice ?? event.content ?? 'Friend request received';
+          setState(() {
+            _pendingFriendRequests[requestId] = PendingFriendRequestView(
+              requestId: requestId,
+              responder: responder,
+              notice: notice,
+            );
+          });
           unawaited(
             promptFriendRequest(
                   context,
-                  requestId: event.requestId!,
-                  responder: event.peerId!,
-                  notice:
-                      event.notice ??
-                      event.content ??
-                      'Friend request received',
+                  requestId: requestId,
+                  responder: responder,
+                  notice: notice,
                   respond: _respondFriendRequest,
                   activeDismissers: _friendRequestDismissers,
                 )
@@ -970,8 +978,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   }
                 })
                 .whenComplete(() {
-                  _activeFriendRequests.remove(event.requestId);
-                  _friendRequestDismissers.remove(event.requestId);
+                  _friendRequestDismissers.remove(requestId);
                 }),
           );
         }
@@ -980,7 +987,7 @@ class _HomeScreenState extends State<HomeScreen> {
         final requestId = event.requestId;
         if (requestId != null) {
           _friendRequestDismissers.remove(requestId)?.call();
-          _activeFriendRequests.remove(requestId);
+          setState(() => _pendingFriendRequests.remove(requestId));
         }
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -1870,6 +1877,8 @@ class _HomeScreenState extends State<HomeScreen> {
         onEditContactNickname: _setContactNickname,
         ownUserId: _ownUserId,
         blockedPeerIds: _blockedPeerIds,
+        pendingFriendRequests: _pendingFriendRequests.values.toList(),
+        onRespondFriendRequest: _respondFriendRequest,
       ),
       GroupList(
         groups: _groups,

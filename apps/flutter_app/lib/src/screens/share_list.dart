@@ -48,28 +48,34 @@ class _ShareListState extends State<ShareList> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           color: cs.primaryContainer,
-          child: Row(
-            children: [
-              const Icon(Icons.folder_shared, size: 20),
-              const SizedBox(width: 8),
-              Text(
-                'Shares (${widget.shares.length})',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                children: [
+                  const Icon(Icons.folder_shared, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Shares (${widget.shares.length})',
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(color: cs.onPrimaryContainer),
+                  ),
+                  const Spacer(),
+                  if (widget.onCreateShare != null)
+                    IconButton(
+                      key: const Key('shares-create'),
+                      icon: const Icon(Icons.add),
+                      tooltip: 'Create private share',
+                      color: cs.onPrimaryContainer,
+                      onPressed: _showCreateDialog,
+                    ),
+                ],
               ),
-              const Spacer(),
-              if (widget.onCreateShare != null)
-                IconButton(
-                  key: const Key('shares-create'),
-                  icon: const Icon(Icons.add),
-                  tooltip: 'Create private share',
-                  color: cs.onPrimaryContainer,
-                  onPressed: _showCreateDialog,
-                ),
-            ],
+            ),
           ),
         ),
         if (notice != null && notice.isNotEmpty)

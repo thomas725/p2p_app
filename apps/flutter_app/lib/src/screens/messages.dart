@@ -956,28 +956,34 @@ class _BroadcastChatState extends State<BroadcastChat> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          color: Theme.of(context).colorScheme.primaryContainer,
-          child: Row(
-            children: [
-              const Icon(Icons.public, size: 20),
-              const SizedBox(width: 8),
-              Text(
-                'Broadcast',
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                ),
+          color: cs.primaryContainer,
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              child: Row(
+                children: [
+                  const Icon(Icons.public, size: 20),
+                  const SizedBox(width: 8),
+                  Text(
+                    'Broadcast',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: cs.onPrimaryContainer,
+                    ),
+                  ),
+                  const Spacer(),
+                  if (!widget.serviceRunning)
+                    const Text(
+                      'Offline',
+                      style: TextStyle(fontSize: 12, color: Colors.orange),
+                    ),
+                ],
               ),
-              const Spacer(),
-              if (!widget.serviceRunning)
-                const Text(
-                  'Offline',
-                  style: TextStyle(fontSize: 12, color: Colors.orange),
-                ),
-            ],
+            ),
           ),
         ),
         MessageChatBody(

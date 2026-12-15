@@ -15,6 +15,19 @@ typedef SortContactsFn =
       bool ascending,
     );
 
+/// A pending incoming friend request shown in the contacts list.
+class PendingFriendRequestView {
+  const PendingFriendRequestView({
+    required this.requestId,
+    required this.responder,
+    required this.notice,
+  });
+
+  final String requestId;
+  final String responder;
+  final String notice;
+}
+
 /// Contacts tab: a sortable table (Rust `sortContacts`-backed) of roster
 /// contacts. One row per contact — a single discovered device or the aggregated
 /// best-device row of a multi-device user. Multi-device contacts expand into
@@ -31,6 +44,8 @@ class ContactList extends StatefulWidget {
     this.onEditContactNickname,
     this.ownUserId,
     this.blockedPeerIds = const <String>{},
+    this.pendingFriendRequests = const <PendingFriendRequestView>[],
+    this.onRespondFriendRequest,
     this.sortOverride,
   });
   final List<MobileContactRow> rows;
@@ -63,6 +78,13 @@ class ContactList extends StatefulWidget {
   /// sub-rows carry the marker — the same rule as the TUI's `⊘` marker.
   /// Muted contacts stay listed; existing history is kept.
   final Set<String> blockedPeerIds;
+
+  /// Pending incoming friend requests to show between friends and discovered peers.
+  final List<PendingFriendRequestView> pendingFriendRequests;
+
+  /// Accept/decline callback for a pending friend request.
+  final Future<void> Function(String requestId, String responder, bool accepted)?
+  onRespondFriendRequest;
 
   /// Optional sort implementation; defaults to Rust-backed `nodeApi.sortContacts`.
   final SortContactsFn? sortOverride;
@@ -462,60 +484,161 @@ class ContactListState extends State<ContactList> {
   @override
   Widget build(BuildContext context) {
     final sorted = _sortedCache ?? _visibleRowsLocal();
+    final friends = sorted.where((c) => c.isUser).toList();
+    final discovered = sorted.where((c) => !c.isUser).toList();
+    final hasRequests = widget.pendingFriendRequests.isNotEmpty;
+    final hasAny = friends.isNotEmpty || discovered.isNotEmpty || hasRequests;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _header(context, sorted.length),
         Expanded(
-          child: sorted.isEmpty ? _emptyState() : _contactsTable(sorted),
+          child: !hasAny
+              ? _emptyState()
+              : ListView(
+                  children: [
+                    _sectionHeader(context, 'Friends', friends.length),
+                    if (friends.isEmpty)
+                      _sectionEmpty('No friends yet.')
+                    else
+                      _contactsTable(friends),
+                    _sectionHeader(
+                      context,
+                      'Friend requests',
+                      widget.pendingFriendRequests.length,
+                    ),
+                    if (!hasRequests)
+                      _sectionEmpty('No pending friend requests.')
+                    else
+                      ...widget.pendingFriendRequests.map(
+                        _friendRequestRow,
+                      ),
+                    _sectionHeader(
+                      context,
+                      'Discovered peers',
+                      discovered.length,
+                    ),
+                    if (discovered.isEmpty)
+                      _sectionEmpty('No discovered peers.')
+                    else
+                      _contactsTable(discovered),
+                  ],
+                ),
         ),
       ],
+    );
+  }
+
+  Widget _sectionHeader(BuildContext context, String title, int count) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+      child: Text(
+        '$title ($count)',
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+      ),
+    );
+  }
+
+  Widget _sectionEmpty(String text) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Text(text, style: TextStyle(color: Colors.grey[500])),
+    );
+  }
+
+  Widget _friendRequestRow(PendingFriendRequestView req) {
+    final respond = widget.onRespondFriendRequest;
+    return Card(
+      key: Key('friend-request-${req.requestId}'),
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(req.notice),
+            const SizedBox(height: 4),
+            Text(
+              req.responder,
+              style: TextStyle(fontSize: 12, color: Colors.grey[600]),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  key: Key('friend-request-decline-${req.requestId}'),
+                  onPressed: respond == null
+                      ? null
+                      : () => respond(req.requestId, req.responder, false),
+                  child: const Text('Decline'),
+                ),
+                const SizedBox(width: 8),
+                FilledButton(
+                  key: Key('friend-request-accept-${req.requestId}'),
+                  onPressed: respond == null
+                      ? null
+                      : () => respond(req.requestId, req.responder, true),
+                  child: const Text('Accept'),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 
   Widget _header(BuildContext context, int visibleCount) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       color: cs.primaryContainer,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final narrow = constraints.maxWidth < 520;
-          final title = Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.people, size: 20),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  _query.isEmpty
-                      ? 'Contacts (${widget.rows.length})'
-                      : 'Contacts ($visibleCount/${widget.rows.length})',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleMedium
-                      ?.copyWith(color: cs.onPrimaryContainer),
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-          );
-          final search = SizedBox(
-            width: narrow ? constraints.maxWidth : 220,
-            child: _searchField(cs),
-          );
-          if (narrow) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                title,
-                const SizedBox(height: 8),
-                search,
-              ],
-            );
-          }
-          return Row(children: [title, const Spacer(), search]);
-        },
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final narrow = constraints.maxWidth < 520;
+              final title = Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.people, size: 20),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      _query.isEmpty
+                          ? 'Contacts (${widget.rows.length})'
+                          : 'Contacts ($visibleCount/${widget.rows.length})',
+                      style: Theme.of(context)
+                          .textTheme
+                          .titleMedium
+                          ?.copyWith(color: cs.onPrimaryContainer),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              );
+              final search = SizedBox(
+                width: narrow ? constraints.maxWidth : 220,
+                child: _searchField(cs),
+              );
+              if (narrow) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    title,
+                    const SizedBox(height: 8),
+                    search,
+                  ],
+                );
+              }
+              return Row(children: [title, const Spacer(), search]);
+            },
+          ),
+        ),
       ),
     );
   }
