@@ -341,6 +341,17 @@ fn test_peer_row_click_out_of_bounds() {
 }
 
 #[test]
+fn test_peer_row_click_ignores_section_headers_and_empty_placeholders() {
+    let mut state = app_state_with_peers(3);
+    state.chat_area_height = 20;
+    let dm_count_before = state.dynamic_tabs.dm_tab_count();
+    // req_h=0: row_start=3. visual 0=Friends header, 1=No friends yet placeholder.
+    assert!(!handle_peer_row_click(&mut state, 3, 0));
+    assert!(!handle_peer_row_click(&mut state, 4, 0));
+    assert_eq!(state.dynamic_tabs.dm_tab_count(), dm_count_before);
+}
+
+#[test]
 fn test_peer_row_click_respects_scrolled_viewport() {
     let mut state = app_state_with_peers(30);
     state.chat_area_height = 18; // page height = 16 rows
