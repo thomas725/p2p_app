@@ -1,6 +1,6 @@
 {
-    "name": "p2p_app_flutter",
-    "short_name": "p2p_app_flutter",
+    "name": "p2p_app",
+    "short_name": "p2p_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

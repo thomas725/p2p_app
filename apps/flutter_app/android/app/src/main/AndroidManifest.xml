@@ -30,7 +30,7 @@
     <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <application
-        android:label="p2p_app_flutter"
+        android:label="p2p_app"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
