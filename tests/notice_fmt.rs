@@ -1,10 +1,12 @@
 use p2p_app::fmt::{
     device_binding_received_notice, dm_send_failed_notice, group_attachment_send_failed_notice,
-    group_create_failed_notice, group_send_failed_notice, message_body_empty_notice,
-    message_delete_summary_notice, message_edit_failed_notice, share_add_files_failed_notice,
-    share_bind_folder_failed_notice, share_clear_folder_failed_notice,
-    share_grant_revoke_failed_notice, share_grant_set_failed_notice, share_publish_failed_notice,
-    share_snapshot_failed_notice, share_visibility_change_failed_notice,
+    group_create_failed_notice, group_send_failed_notice, logs_clear_failed_notice,
+    logs_copied_notice, logs_copy_failed_notice, message_body_empty_notice,
+    message_delete_summary_notice, message_edit_failed_notice, messages_copy_failed_notice,
+    share_add_files_failed_notice, share_bind_folder_failed_notice,
+    share_clear_folder_failed_notice, share_grant_revoke_failed_notice,
+    share_grant_set_failed_notice, share_publish_failed_notice, share_snapshot_failed_notice,
+    share_visibility_change_failed_notice,
 };
 
 #[test]
@@ -97,4 +99,12 @@ fn message_action_notices_are_canonical() {
         message_delete_summary_notice(2, 1),
         "Deleted 2 sent messages on this device; 1 failed"
     );
+}
+
+#[test]
+fn log_and_copy_action_notices_are_canonical() {
+    assert_eq!(logs_copied_notice(), "Logs copied to clipboard");
+    assert_eq!(logs_copy_failed_notice(), "Failed to copy logs");
+    assert_eq!(logs_clear_failed_notice(), "Failed to clear logs");
+    assert_eq!(messages_copy_failed_notice(), "Failed to copy messages");
 }

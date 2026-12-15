@@ -840,6 +840,30 @@ pub fn share_publish_select_files_hint() -> String {
     crate::fmt::share_publish_select_files_hint().to_owned()
 }
 
+/// Canonical notice shown when logs were copied to the clipboard.
+#[must_use]
+pub fn logs_copied_notice() -> String {
+    crate::fmt::logs_copied_notice().to_owned()
+}
+
+/// Canonical error text shown when copying logs fails.
+#[must_use]
+pub fn logs_copy_failed_notice() -> String {
+    crate::fmt::logs_copy_failed_notice().to_owned()
+}
+
+/// Canonical error text shown when clearing logs fails.
+#[must_use]
+pub fn logs_clear_failed_notice() -> String {
+    crate::fmt::logs_clear_failed_notice().to_owned()
+}
+
+/// Canonical error text shown when copying selected messages fails.
+#[must_use]
+pub fn messages_copy_failed_notice() -> String {
+    crate::fmt::messages_copy_failed_notice().to_owned()
+}
+
 /// Canonical summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

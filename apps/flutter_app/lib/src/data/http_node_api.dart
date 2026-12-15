@@ -1094,6 +1094,22 @@ class HttpNodeApi implements NodeApi {
       await _call('messageBodyEmptyNotice') as String;
 
   @override
+  Future<String> logsCopiedNotice() async =>
+      await _call('logsCopiedNotice') as String;
+
+  @override
+  Future<String> logsCopyFailedNotice() async =>
+      await _call('logsCopyFailedNotice') as String;
+
+  @override
+  Future<String> logsClearFailedNotice() async =>
+      await _call('logsClearFailedNotice') as String;
+
+  @override
+  Future<String> messagesCopyFailedNotice() async =>
+      await _call('messagesCopyFailedNotice') as String;
+
+  @override
   Future<String> dmSendFailedNotice({required String error}) async =>
       await _call('dmSendFailedNotice', {'error': error}) as String;
 

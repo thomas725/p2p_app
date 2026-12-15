@@ -440,6 +440,19 @@ class FrbNodeApi implements NodeApi {
   Future<String> messageBodyEmptyNotice() => bridge.messageBodyEmptyNotice();
 
   @override
+  Future<String> logsCopiedNotice() => bridge.logsCopiedNotice();
+
+  @override
+  Future<String> logsCopyFailedNotice() => bridge.logsCopyFailedNotice();
+
+  @override
+  Future<String> logsClearFailedNotice() => bridge.logsClearFailedNotice();
+
+  @override
+  Future<String> messagesCopyFailedNotice() =>
+      bridge.messagesCopyFailedNotice();
+
+  @override
   Future<String> dmSendFailedNotice({required String error}) =>
       bridge.dmSendFailedNotice(err: error);
 

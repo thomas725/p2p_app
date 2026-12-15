@@ -367,6 +367,18 @@ abstract class NodeApi {
   /// Canonical validation notice shown when a message body is empty.
   Future<String> messageBodyEmptyNotice();
 
+  /// Canonical notice shown when logs were copied to the clipboard.
+  Future<String> logsCopiedNotice();
+
+  /// Canonical error shown when copying logs fails.
+  Future<String> logsCopyFailedNotice();
+
+  /// Canonical error shown when clearing logs fails.
+  Future<String> logsClearFailedNotice();
+
+  /// Canonical error shown when copying selected messages fails.
+  Future<String> messagesCopyFailedNotice();
+
   /// Canonical error text shown when sending a direct message fails.
   Future<String> dmSendFailedNotice({required String error});
 

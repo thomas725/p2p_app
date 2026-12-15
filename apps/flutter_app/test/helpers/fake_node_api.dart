@@ -1193,6 +1193,42 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Message body cannot be empty');
   }
 
+  Future<String> Function()? logsCopiedNoticeOverride;
+  @override
+  Future<String> logsCopiedNotice() {
+    _record('logsCopiedNotice');
+    final override = logsCopiedNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Logs copied to clipboard');
+  }
+
+  Future<String> Function()? logsCopyFailedNoticeOverride;
+  @override
+  Future<String> logsCopyFailedNotice() {
+    _record('logsCopyFailedNotice');
+    final override = logsCopyFailedNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Failed to copy logs');
+  }
+
+  Future<String> Function()? logsClearFailedNoticeOverride;
+  @override
+  Future<String> logsClearFailedNotice() {
+    _record('logsClearFailedNotice');
+    final override = logsClearFailedNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Failed to clear logs');
+  }
+
+  Future<String> Function()? messagesCopyFailedNoticeOverride;
+  @override
+  Future<String> messagesCopyFailedNotice() {
+    _record('messagesCopyFailedNotice');
+    final override = messagesCopyFailedNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Failed to copy messages');
+  }
+
   Future<String> Function(String error)? dmSendFailedNoticeOverride;
 
   @override

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/screens/messages.dart';
+import 'package:p2p_app_flutter/src/util/notice.dart';
 
 /// Log tab: polls the Rust log buffer every second with copy-all and clear
 /// actions.
@@ -73,10 +74,14 @@ class _LogTabState extends State<LogTab> {
       setState(() => _logs = []);
     } catch (e) {
       debugPrint('Failed to clear logs: $e');
+      final notice = await resolveNotice(
+        nodeApi.logsClearFailedNotice,
+        fallback: 'Failed to clear logs',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Failed to clear logs')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 
@@ -124,15 +129,23 @@ class _LogTabState extends State<LogTab> {
       final text = await nodeApi.formatLogsForCopy(logs: _logs);
       if (text == null || !mounted) return;
       await Clipboard.setData(ClipboardData(text: text));
+      final notice = await resolveNotice(
+        nodeApi.logsCopiedNotice,
+        fallback: 'Logs copied to clipboard',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Logs copied to clipboard')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } catch (_) {
+      final notice = await resolveNotice(
+        nodeApi.logsCopyFailedNotice,
+        fallback: 'Failed to copy logs',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Failed to copy logs')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 }

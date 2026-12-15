@@ -187,6 +187,28 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         response,
         json!({"id": 115, "ok": crate::fmt::message_body_empty_notice()})
     );
+    let response = frame(r#"{"id": 1131, "method": "logsCopiedNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1131, "ok": crate::fmt::logs_copied_notice()})
+    );
+    let response = frame(r#"{"id": 1132, "method": "logsCopyFailedNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1132, "ok": crate::fmt::logs_copy_failed_notice()})
+    );
+    let response =
+        frame(r#"{"id": 1133, "method": "logsClearFailedNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1133, "ok": crate::fmt::logs_clear_failed_notice()})
+    );
+    let response =
+        frame(r#"{"id": 1134, "method": "messagesCopyFailedNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1134, "ok": crate::fmt::messages_copy_failed_notice()})
+    );
     let response =
         frame(r#"{"id": 1150, "method": "shareBindFolderRequiredNotice", "params": null}"#).await;
     assert_eq!(
@@ -1609,6 +1631,10 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getLocationDefaults",
         "getDbEncryptionMode",
         "messageBodyEmptyNotice",
+        "logsCopiedNotice",
+        "logsCopyFailedNotice",
+        "logsClearFailedNotice",
+        "messagesCopyFailedNotice",
         "shareBindFolderRequiredNotice",
         "shareUploadNoBytesNotice",
         "shareInitialRevisionNoPreviousNotice",

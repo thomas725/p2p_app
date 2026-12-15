@@ -375,10 +375,12 @@ Future<int> _copyMessages(
     }
     return sorted.length;
   } catch (_) {
+    final notice = await resolveNotice(
+      nodeApi.messagesCopyFailedNotice,
+      fallback: 'Failed to copy messages',
+    );
     if (messenger.mounted) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Failed to copy messages')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(notice)));
     }
     return 0;
   }

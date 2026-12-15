@@ -561,6 +561,30 @@ pub fn share_publish_failed_notice(err: &str) -> String {
     format!("Publish failed: {err}")
 }
 
+/// Notice shown when logs were copied to the clipboard.
+#[must_use]
+pub const fn logs_copied_notice() -> &'static str {
+    "Logs copied to clipboard"
+}
+
+/// Error shown when copying logs fails.
+#[must_use]
+pub const fn logs_copy_failed_notice() -> &'static str {
+    "Failed to copy logs"
+}
+
+/// Error shown when clearing logs fails.
+#[must_use]
+pub const fn logs_clear_failed_notice() -> &'static str {
+    "Failed to clear logs"
+}
+
+/// Error shown when copying selected messages fails.
+#[must_use]
+pub const fn messages_copy_failed_notice() -> &'static str {
+    "Failed to copy messages"
+}
+
 /// Summary shown after deleting selected sent messages locally.
 #[must_use]
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {

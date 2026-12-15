@@ -659,6 +659,22 @@ Future<String> shareRevisionSubmittedNotice({required BigInt revision}) =>
 Future<String> sharePublishSelectFilesHint() =>
     RustLib.instance.api.crateApiSharePublishSelectFilesHint();
 
+/// Canonical notice shown when logs were copied to the clipboard.
+Future<String> logsCopiedNotice() =>
+    RustLib.instance.api.crateApiLogsCopiedNotice();
+
+/// Canonical error text shown when copying logs fails.
+Future<String> logsCopyFailedNotice() =>
+    RustLib.instance.api.crateApiLogsCopyFailedNotice();
+
+/// Canonical error text shown when clearing logs fails.
+Future<String> logsClearFailedNotice() =>
+    RustLib.instance.api.crateApiLogsClearFailedNotice();
+
+/// Canonical error text shown when copying selected messages fails.
+Future<String> messagesCopyFailedNotice() =>
+    RustLib.instance.api.crateApiMessagesCopyFailedNotice();
+
 /// Canonical summary shown after deleting selected sent messages locally.
 Future<String> messageDeleteSummaryNotice({
   required int deleted,

@@ -118,6 +118,10 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "groupLeftNotice"
         | "groupLeaveFailedNotice"
         | "messageBodyEmptyNotice"
+        | "logsCopiedNotice"
+        | "logsCopyFailedNotice"
+        | "logsClearFailedNotice"
+        | "messagesCopyFailedNotice"
         | "dmSendFailedNotice"
         | "groupSendFailedNotice"
         | "groupAttachmentSendFailedNotice"
@@ -661,6 +665,10 @@ fn display_notice(params: Value, f: fn(&str) -> String) -> Result<Value, String>
 fn notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
+        "logsCopiedNotice" => ok(crate::fmt::logs_copied_notice().to_owned()),
+        "logsCopyFailedNotice" => ok(crate::fmt::logs_copy_failed_notice().to_owned()),
+        "logsClearFailedNotice" => ok(crate::fmt::logs_clear_failed_notice().to_owned()),
+        "messagesCopyFailedNotice" => ok(crate::fmt::messages_copy_failed_notice().to_owned()),
         "dmSendFailedNotice" => error_notice(params, crate::fmt::dm_send_failed_notice),
         "groupSendFailedNotice" => error_notice(params, crate::fmt::group_send_failed_notice),
         "groupAttachmentSendFailedNotice" => {
