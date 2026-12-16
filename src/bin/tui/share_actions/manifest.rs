@@ -184,11 +184,11 @@ pub fn publish_share_deletions(
     }) {
         Ok(()) => {
             let count = paths.len();
-            let noun = if count == 1 { "file" } else { "files" };
             s.reset_share_manifest_draft();
             s.sync_share_manifest_draft();
-            s.share_event_notice =
-                Some(format!("Deletion of {count} {noun} submitted to {peer_id}"));
+            s.share_event_notice = Some(p2p_app::fmt::share_deletion_submitted_notice(
+                count, &peer_id,
+            ));
         }
         Err(error) => {
             s.popup = Some(format!("Could not publish share deletion: {error}"));
@@ -261,7 +261,9 @@ pub fn publish_share_snapshot(
         manifest: Box::new(manifest),
     }) {
         Ok(()) => {
-            s.share_event_notice = Some(format!("Revision {revision} submitted to {peer_id}"));
+            s.share_event_notice = Some(p2p_app::fmt::share_snapshot_submitted_notice(
+                revision, &peer_id,
+            ));
         }
         Err(error) => {
             s.popup = Some(format!("Could not publish share snapshot: {error}"));

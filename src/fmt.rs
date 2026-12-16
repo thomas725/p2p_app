@@ -456,6 +456,19 @@ pub fn share_rename_submitted_notice(old_path: &str, new_path: &str, peer_id: &s
     format!("Renamed {old_path} to {new_path}; submitted to {peer_id}")
 }
 
+/// Notice shown after a share snapshot revision was submitted.
+#[must_use]
+pub fn share_snapshot_submitted_notice(revision: u64, peer_id: &str) -> String {
+    format!("Revision {revision} submitted to {peer_id}")
+}
+
+/// Notice shown after a share deletion revision was submitted.
+#[must_use]
+pub fn share_deletion_submitted_notice(count: usize, peer_id: &str) -> String {
+    let noun = if count == 1 { "file" } else { "files" };
+    format!("Deletion of {count} {noun} submitted to {peer_id}")
+}
+
 /// Error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {
@@ -937,6 +950,18 @@ mod tests {
         assert_eq!(
             share_rename_submitted_notice("old.txt", "new.txt", "peer-1"),
             "Renamed old.txt to new.txt; submitted to peer-1"
+        );
+        assert_eq!(
+            share_snapshot_submitted_notice(3, "peer-1"),
+            "Revision 3 submitted to peer-1"
+        );
+        assert_eq!(
+            share_deletion_submitted_notice(1, "peer-1"),
+            "Deletion of 1 file submitted to peer-1"
+        );
+        assert_eq!(
+            share_deletion_submitted_notice(2, "peer-1"),
+            "Deletion of 2 files submitted to peer-1"
         );
         assert_eq!(
             share_visibility_change_failed_notice("denied"),
