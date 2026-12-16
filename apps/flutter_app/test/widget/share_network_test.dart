@@ -49,8 +49,8 @@ void main() {
   testWidgets('no peers explains why actions are unavailable', (tester) async {
     final previous = nodeApi;
     final fake = FakeNodeApi();
-    fake.shareNetworkNoPeersPlaceholderOverride =
-        () async => 'RUST-OWNED: connect a peer for share actions';
+    fake.shareNetworkNoPeersPlaceholderOverride = () async =>
+        'RUST-OWNED: connect a peer for share actions';
     nodeApi = fake;
     addTearDown(() => nodeApi = previous);
 
@@ -226,5 +226,30 @@ void main() {
       findsOneWidget,
     );
     expect(completions, 0);
+  });
+
+  testWidgets('manifest refresh shows Rust-owned success notice', (
+    tester,
+  ) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi();
+    fake.shareManifestRequestedNoticeOverride =
+        ({required String peerId}) async => 'RUST-OWNED requested: $peerId';
+    nodeApi = fake;
+    addTearDown(() => nodeApi = previous);
+
+    await tester.pumpWidget(
+      networkApp(
+        peerIds: const ['peer-1'],
+        onRequestManifest: (_, _) async {},
+        onReadvertise: (_, _) async {},
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('share-network-refresh')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED requested: peer-1'), findsOneWidget);
   });
 }
