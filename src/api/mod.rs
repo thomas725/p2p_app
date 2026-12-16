@@ -864,6 +864,12 @@ pub fn logs_copied_notice() -> String {
     crate::fmt::logs_copied_notice().to_owned()
 }
 
+/// Canonical notice shown when there are no logs to copy.
+#[must_use]
+pub fn logs_nothing_to_copy_notice() -> String {
+    crate::fmt::logs_nothing_to_copy_notice().to_owned()
+}
+
 /// Canonical error text shown when copying logs fails.
 #[must_use]
 pub fn logs_copy_failed_notice() -> String {

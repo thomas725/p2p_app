@@ -144,7 +144,7 @@ pub(super) fn handle_clipboard_shortcut(
                 s.popup = Some(p2p_app::api::logs_copied_notice());
                 p2plog_debug("Copied all logs to clipboard".to_string());
             } else {
-                s.popup = Some("No logs to copy".to_string());
+                s.popup = Some(p2p_app::fmt::logs_nothing_to_copy_notice().to_string());
             }
             true
         }

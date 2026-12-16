@@ -595,6 +595,12 @@ pub const fn logs_copied_notice() -> &'static str {
     "Logs copied to clipboard"
 }
 
+/// Notice shown when there are no logs to copy.
+#[must_use]
+pub const fn logs_nothing_to_copy_notice() -> &'static str {
+    "No logs to copy"
+}
+
 /// Error shown when copying logs fails.
 #[must_use]
 pub const fn logs_copy_failed_notice() -> &'static str {
