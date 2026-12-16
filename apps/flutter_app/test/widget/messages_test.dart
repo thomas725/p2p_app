@@ -713,6 +713,8 @@ void main() {
         localPeerId: 'me',
       )
       ..broadcastUnreadCount = 2
+      ..unreadCountLabelOverride = (({required int count}) async =>
+          'RUST_UNREAD_$count')
       ..loadBroadcastMessagesOverride = (_) => [
         chatMessage(id: 1, msgId: 'old', content: 'old'),
         chatMessage(id: 2, msgId: 'new-1', content: 'new one'),
@@ -726,11 +728,12 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(find.text('2 new messages'), findsOneWidget);
+    expect(find.text('RUST_UNREAD_2'), findsOneWidget);
     expect(
       fake.calls.map((call) => call.method),
       contains('getBroadcastUnreadCount'),
     );
+    expect(fake.calls.where((c) => c.method == 'unreadCountLabel'), isNotEmpty);
     // Showing unread rows must not silently clear the shared marker.
     expect(
       fake.calls.map((call) => call.method),
