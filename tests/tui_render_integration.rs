@@ -2817,6 +2817,45 @@ fn test_render_shares_empty_manifest_shows_placeholder() {
     );
 }
 
+#[test]
+fn test_render_shares_no_local_root_shows_rust_placeholder() {
+    use p2p_app::tui_render::render_shares_content;
+    use p2p_app::tui_render_state::TuiRenderState;
+    use ratatui::{Terminal, backend::TestBackend};
+
+    let mut terminal = Terminal::new(TestBackend::new(120, 24)).expect("terminal");
+    let mut state = TuiRenderState::with_sample_data();
+    state.shares = vec![p2p_app::shares::Share {
+        share_id: "share-noroot".to_string(),
+        owner_user_id: "owner".to_string(),
+        name: "NoRoot".to_string(),
+        kind: p2p_app::shares::ShareKind::Private,
+        public_write: false,
+        local_root: None,
+        revision: 0,
+        manifest: None,
+    }];
+    state.share_selection = 0;
+
+    terminal
+        .draw(|f| render_shares_content(f, f.area(), &state))
+        .expect("draw");
+    let text: String = terminal
+        .backend()
+        .buffer()
+        .content
+        .iter()
+        .map(ratatui::buffer::Cell::symbol)
+        .collect();
+    assert!(
+        text.contains(&format!(
+            "Local root: {}",
+            p2p_app::fmt::share_local_root_not_bound()
+        )),
+        "got: {text:?}"
+    );
+}
+
 // ── TuiRenderState builder methods + get_tab_content ─────────────────────────
 
 #[test]
