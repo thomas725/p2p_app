@@ -671,6 +671,18 @@ Future<String> shareRevisionSubmittedNotice({required BigInt revision}) =>
 Future<String> sharePublishSelectFilesHint() =>
     RustLib.instance.api.crateApiSharePublishSelectFilesHint();
 
+/// Placeholder shown when a chat has no messages yet.
+Future<String> noMessagesYetPlaceholder() =>
+    RustLib.instance.api.crateApiNoMessagesYetPlaceholder();
+
+/// Placeholder shown when a DM conversation has no messages yet.
+Future<String> noDmMessagesPlaceholder() =>
+    RustLib.instance.api.crateApiNoDmMessagesPlaceholder();
+
+/// Placeholder shown when a group conversation has no messages yet.
+Future<String> noGroupMessagesPlaceholder() =>
+    RustLib.instance.api.crateApiNoGroupMessagesPlaceholder();
+
 /// Canonical notice shown when logs were copied to the clipboard.
 Future<String> logsCopiedNotice() =>
     RustLib.instance.api.crateApiLogsCopiedNotice();

@@ -1094,6 +1094,18 @@ class HttpNodeApi implements NodeApi {
       await _call('messageBodyEmptyNotice') as String;
 
   @override
+  Future<String> noMessagesYetPlaceholder() async =>
+      await _call('noMessagesYetPlaceholder') as String;
+
+  @override
+  Future<String> noDmMessagesPlaceholder() async =>
+      await _call('noDmMessagesPlaceholder') as String;
+
+  @override
+  Future<String> noGroupMessagesPlaceholder() async =>
+      await _call('noGroupMessagesPlaceholder') as String;
+
+  @override
   Future<String> logsCopiedNotice() async =>
       await _call('logsCopiedNotice') as String;
 

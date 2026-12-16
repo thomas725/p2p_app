@@ -368,6 +368,9 @@ abstract class NodeApi {
   Future<String> messageBodyEmptyNotice();
 
   /// Canonical notice shown when logs were copied to the clipboard.
+  Future<String> noMessagesYetPlaceholder();
+  Future<String> noDmMessagesPlaceholder();
+  Future<String> noGroupMessagesPlaceholder();
   Future<String> logsCopiedNotice();
 
   /// Canonical error shown when copying logs fails.

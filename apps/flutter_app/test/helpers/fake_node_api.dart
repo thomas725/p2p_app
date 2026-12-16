@@ -1193,6 +1193,33 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Message body cannot be empty');
   }
 
+  Future<String> Function()? noMessagesYetPlaceholderOverride;
+  @override
+  Future<String> noMessagesYetPlaceholder() {
+    _record('noMessagesYetPlaceholder');
+    final override = noMessagesYetPlaceholderOverride;
+    if (override != null) return override();
+    return Future.value('No messages yet. Send one!');
+  }
+
+  Future<String> Function()? noDmMessagesPlaceholderOverride;
+  @override
+  Future<String> noDmMessagesPlaceholder() {
+    _record('noDmMessagesPlaceholder');
+    final override = noDmMessagesPlaceholderOverride;
+    if (override != null) return override();
+    return Future.value('No messages with this peer.');
+  }
+
+  Future<String> Function()? noGroupMessagesPlaceholderOverride;
+  @override
+  Future<String> noGroupMessagesPlaceholder() {
+    _record('noGroupMessagesPlaceholder');
+    final override = noGroupMessagesPlaceholderOverride;
+    if (override != null) return override();
+    return Future.value('No messages in this group yet.');
+  }
+
   Future<String> Function()? logsCopiedNoticeOverride;
   @override
   Future<String> logsCopiedNotice() {

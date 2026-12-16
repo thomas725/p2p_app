@@ -187,6 +187,24 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         response,
         json!({"id": 115, "ok": crate::fmt::message_body_empty_notice()})
     );
+    let response =
+        frame(r#"{"id": 1151, "method": "noMessagesYetPlaceholder", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1151, "ok": crate::fmt::no_messages_yet_placeholder()})
+    );
+    let response =
+        frame(r#"{"id": 1152, "method": "noDmMessagesPlaceholder", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1152, "ok": crate::fmt::no_dm_messages_placeholder()})
+    );
+    let response =
+        frame(r#"{"id": 1153, "method": "noGroupMessagesPlaceholder", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1153, "ok": crate::fmt::no_group_messages_placeholder()})
+    );
     let response = frame(r#"{"id": 1131, "method": "logsCopiedNotice", "params": null}"#).await;
     assert_eq!(
         response,
@@ -1675,6 +1693,9 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getLocationDefaults",
         "getDbEncryptionMode",
         "messageBodyEmptyNotice",
+        "noMessagesYetPlaceholder",
+        "noDmMessagesPlaceholder",
+        "noGroupMessagesPlaceholder",
         "logsCopiedNotice",
         "logsNothingToCopyNotice",
         "logsCopyFailedNotice",

@@ -858,6 +858,24 @@ pub fn share_publish_select_files_hint() -> String {
     crate::fmt::share_publish_select_files_hint().to_owned()
 }
 
+/// Placeholder shown when a chat has no messages yet.
+#[must_use]
+pub fn no_messages_yet_placeholder() -> String {
+    crate::fmt::no_messages_yet_placeholder().to_owned()
+}
+
+/// Placeholder shown when a DM conversation has no messages yet.
+#[must_use]
+pub fn no_dm_messages_placeholder() -> String {
+    crate::fmt::no_dm_messages_placeholder().to_owned()
+}
+
+/// Placeholder shown when a group conversation has no messages yet.
+#[must_use]
+pub fn no_group_messages_placeholder() -> String {
+    crate::fmt::no_group_messages_placeholder().to_owned()
+}
+
 /// Canonical notice shown when logs were copied to the clipboard.
 #[must_use]
 pub fn logs_copied_notice() -> String {
