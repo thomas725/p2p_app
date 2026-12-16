@@ -630,6 +630,7 @@ fn is_notice_method(method: &str) -> bool {
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
             | "logsCopiedNotice"
+            | "logsNothingToCopyNotice"
             | "logsCopyFailedNotice"
             | "logsClearFailedNotice"
             | "messagesCopyFailedNotice"
@@ -674,6 +675,7 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
         "logsCopiedNotice" => ok(crate::fmt::logs_copied_notice().to_owned()),
+        "logsNothingToCopyNotice" => ok(crate::fmt::logs_nothing_to_copy_notice().to_owned()),
         "logsCopyFailedNotice" => ok(crate::fmt::logs_copy_failed_notice().to_owned()),
         "logsClearFailedNotice" => ok(crate::fmt::logs_clear_failed_notice().to_owned()),
         "messagesCopyFailedNotice" => ok(crate::fmt::messages_copy_failed_notice().to_owned()),

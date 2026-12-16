@@ -192,6 +192,12 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         response,
         json!({"id": 1131, "ok": crate::fmt::logs_copied_notice()})
     );
+    let response =
+        frame(r#"{"id": 1131, "method": "logsNothingToCopyNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1131, "ok": crate::fmt::logs_nothing_to_copy_notice()})
+    );
     let response = frame(r#"{"id": 1132, "method": "logsCopyFailedNotice", "params": null}"#).await;
     assert_eq!(
         response,
@@ -1670,6 +1676,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getDbEncryptionMode",
         "messageBodyEmptyNotice",
         "logsCopiedNotice",
+        "logsNothingToCopyNotice",
         "logsCopyFailedNotice",
         "logsClearFailedNotice",
         "messagesCopyFailedNotice",
