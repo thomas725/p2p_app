@@ -213,6 +213,30 @@ pub fn location_track_export_failed_notice(error: &str) -> String {
     format!("Could not export location track: {error}")
 }
 
+/// Error shown when notification settings cannot be saved.
+#[must_use]
+pub fn settings_notification_not_saved_notice(error: &str) -> String {
+    format!("Notification setting not saved: {error}")
+}
+
+/// Error shown when the DHT mode cannot be saved.
+#[must_use]
+pub fn settings_dht_mode_not_saved_notice(error: &str) -> String {
+    format!("DHT mode not saved: {error}")
+}
+
+/// Error shown when public DHT addresses cannot be saved.
+#[must_use]
+pub fn settings_dht_addresses_not_saved_notice(error: &str) -> String {
+    format!("DHT addresses not saved: {error}")
+}
+
+/// Error shown when the theme cannot be saved.
+#[must_use]
+pub fn settings_theme_not_saved_notice(error: &str) -> String {
+    format!("Theme not saved: {error}")
+}
+
 /// Confirmation shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {
@@ -1157,6 +1181,26 @@ mod tests {
         assert_eq!(
             direct_invite_generate_failed_notice("boom"),
             "Could not generate invite: boom"
+        );
+    }
+
+    #[test]
+    fn settings_not_saved_notice_strings_are_stable() {
+        assert_eq!(
+            settings_notification_not_saved_notice("boom"),
+            "Notification setting not saved: boom"
+        );
+        assert_eq!(
+            settings_dht_mode_not_saved_notice("boom"),
+            "DHT mode not saved: boom"
+        );
+        assert_eq!(
+            settings_dht_addresses_not_saved_notice("boom"),
+            "DHT addresses not saved: boom"
+        );
+        assert_eq!(
+            settings_theme_not_saved_notice("boom"),
+            "Theme not saved: boom"
         );
     }
 

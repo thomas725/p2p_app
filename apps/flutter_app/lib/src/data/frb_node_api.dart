@@ -443,6 +443,22 @@ class FrbNodeApi implements NodeApi {
       bridge.locationTrackExportFailedNotice(error: error);
 
   @override
+  Future<String> settingsNotificationNotSavedNotice({required String error}) =>
+      bridge.settingsNotificationNotSavedNotice(error: error);
+
+  @override
+  Future<String> settingsDhtModeNotSavedNotice({required String error}) =>
+      bridge.settingsDhtModeNotSavedNotice(error: error);
+
+  @override
+  Future<String> settingsDhtAddressesNotSavedNotice({required String error}) =>
+      bridge.settingsDhtAddressesNotSavedNotice(error: error);
+
+  @override
+  Future<String> settingsThemeNotSavedNotice({required String error}) =>
+      bridge.settingsThemeNotSavedNotice(error: error);
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) =>
       bridge.groupLeftNotice(displayName: displayName);
 

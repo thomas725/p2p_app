@@ -233,12 +233,16 @@ class _SettingsState extends State<Settings> {
         unawaited(requestNotificationPermission());
       }
     } catch (e) {
-      if (mounted) {
-        setState(() => _notifications = previous);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Notification setting not saved: $e')),
-        );
-      }
+      if (!mounted) return;
+      setState(() => _notifications = previous);
+      final notice = await resolveNotice(
+        () => nodeApi.settingsNotificationNotSavedNotice(error: e.toString()),
+        fallback: 'Notification setting not saved: $e',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 
@@ -259,12 +263,16 @@ class _SettingsState extends State<Settings> {
     try {
       await nodeApi.setDhtMode(mode: mode);
     } catch (e) {
-      if (mounted) {
-        setState(() => _dhtMode = previous);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('DHT mode not saved: $e')));
-      }
+      if (!mounted) return;
+      setState(() => _dhtMode = previous);
+      final notice = await resolveNotice(
+        () => nodeApi.settingsDhtModeNotSavedNotice(error: e.toString()),
+        fallback: 'DHT mode not saved: $e',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 
@@ -370,16 +378,20 @@ class _SettingsState extends State<Settings> {
     try {
       await nodeApi.setPublicDhtAddresses(addresses: addresses);
     } catch (e) {
-      if (mounted) {
-        setState(() {
-          _publicDhtAnyAddress = previousAny;
-          _publicDhtAddresses = previousAddresses;
-          _publicDhtAddressController.text = previousText;
-        });
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('DHT addresses not saved: $e')));
-      }
+      if (!mounted) return;
+      setState(() {
+        _publicDhtAnyAddress = previousAny;
+        _publicDhtAddresses = previousAddresses;
+        _publicDhtAddressController.text = previousText;
+      });
+      final notice = await resolveNotice(
+        () => nodeApi.settingsDhtAddressesNotSavedNotice(error: e.toString()),
+        fallback: 'DHT addresses not saved: $e',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 
@@ -405,11 +417,13 @@ class _SettingsState extends State<Settings> {
     required String accentName,
   }) async {
     final error = await setTheme(dark: dark, accentName: accentName);
-    if (error != null && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Theme not saved: $error')));
-    }
+    if (error == null || !mounted) return;
+    final notice = await resolveNotice(
+      () => nodeApi.settingsThemeNotSavedNotice(error: error),
+      fallback: 'Theme not saved: $error',
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(notice)));
   }
 
   void _onLive() {

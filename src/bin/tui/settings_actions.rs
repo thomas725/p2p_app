@@ -88,7 +88,9 @@ fn cycle_dht_mode(s: &mut super::state::AppState) {
     };
     match p2p_app::settings::set_dht_mode(next) {
         Ok(()) => p2plog_debug(format!("DHT mode set to {}", next.as_str())),
-        Err(error) => s.popup = Some(format!("DHT mode not saved: {error}")),
+        Err(error) => {
+            s.popup = Some(p2p_app::fmt::settings_dht_mode_not_saved_notice(&error));
+        }
     }
 }
 
@@ -96,7 +98,11 @@ fn cycle_dht_mode(s: &mut super::state::AppState) {
 fn use_any_public_dht_addresses(s: &mut super::state::AppState) {
     match p2p_app::settings::set_public_dht_addresses(Vec::new()) {
         Ok(()) => p2plog_debug("Public DHT addresses set to any available".to_string()),
-        Err(error) => s.popup = Some(format!("DHT addresses not saved: {error}")),
+        Err(error) => {
+            s.popup = Some(p2p_app::fmt::settings_dht_addresses_not_saved_notice(
+                &error,
+            ));
+        }
     }
 }
 
@@ -115,7 +121,9 @@ pub(super) fn submit_public_dht_addresses(s: &mut super::state::AppState) {
             p2plog_debug(format!("Public DHT addresses saved: {addresses:?}"));
         }
         Err(error) => {
-            s.popup = Some(format!("DHT addresses not saved: {error}"));
+            s.popup = Some(p2p_app::fmt::settings_dht_addresses_not_saved_notice(
+                &error,
+            ));
         }
     }
 }
@@ -126,7 +134,9 @@ fn toggle_notification_sound(s: &mut super::state::AppState) {
     let next = !p2p_app::settings::notification_sound();
     match p2p_app::notifications::set_settings(next, p2p_app::settings::notification_desktop()) {
         Ok(()) => p2plog_debug(format!("Notification sound set to {next}")),
-        Err(error) => s.popup = Some(format!("Notification setting not saved: {error}")),
+        Err(error) => {
+            s.popup = Some(p2p_app::fmt::settings_notification_not_saved_notice(&error));
+        }
     }
 }
 
@@ -136,7 +146,9 @@ fn toggle_notification_desktop(s: &mut super::state::AppState) {
     let next = !p2p_app::settings::notification_desktop();
     match p2p_app::notifications::set_settings(p2p_app::settings::notification_sound(), next) {
         Ok(()) => p2plog_debug(format!("Desktop notifications set to {next}")),
-        Err(error) => s.popup = Some(format!("Notification setting not saved: {error}")),
+        Err(error) => {
+            s.popup = Some(p2p_app::fmt::settings_notification_not_saved_notice(&error));
+        }
     }
 }
 
@@ -149,7 +161,9 @@ fn toggle_theme_dark(s: &mut super::state::AppState) {
             s.palette.dark = next;
             p2plog_debug(format!("Theme set to dark={next}"));
         }
-        Err(error) => s.popup = Some(format!("Theme not saved: {error}")),
+        Err(error) => {
+            s.popup = Some(p2p_app::fmt::settings_theme_not_saved_notice(&error));
+        }
     }
 }
 
@@ -162,7 +176,9 @@ fn cycle_theme_accent(s: &mut super::state::AppState) {
             s.palette.accent = next;
             p2plog_debug(format!("Accent set to {}", next.as_str()));
         }
-        Err(error) => s.popup = Some(format!("Theme not saved: {error}")),
+        Err(error) => {
+            s.popup = Some(p2p_app::fmt::settings_theme_not_saved_notice(&error));
+        }
     }
 }
 

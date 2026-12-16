@@ -654,6 +654,10 @@ fn is_notice_method(method: &str) -> bool {
             | "directInviteGenerateFailedNotice"
             | "locationTrackLoadFailedNotice"
             | "locationTrackExportFailedNotice"
+            | "settingsNotificationNotSavedNotice"
+            | "settingsDhtModeNotSavedNotice"
+            | "settingsDhtAddressesNotSavedNotice"
+            | "settingsThemeNotSavedNotice"
             | "groupLeftNotice"
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
@@ -727,6 +731,22 @@ fn is_notice_method(method: &str) -> bool {
             | "shareGrantRevokeFailedNotice"
     )
 }
+fn settings_notices(method: &str, params: Value) -> Result<Value, String> {
+    match method {
+        "settingsNotificationNotSavedNotice" => {
+            error_notice(params, api::settings_notification_not_saved_notice)
+        }
+        "settingsDhtModeNotSavedNotice" => {
+            error_notice(params, api::settings_dht_mode_not_saved_notice)
+        }
+        "settingsDhtAddressesNotSavedNotice" => {
+            error_notice(params, api::settings_dht_addresses_not_saved_notice)
+        }
+        "settingsThemeNotSavedNotice" => error_notice(params, api::settings_theme_not_saved_notice),
+        _ => Err(format!("unknown method: {method}")),
+    }
+}
+
 fn location_track_notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "locationTrackLoadFailedNotice" => {
@@ -834,6 +854,10 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "locationTrackLoadFailedNotice" | "locationTrackExportFailedNotice" => {
             location_track_notices(method, params)
         }
+        "settingsNotificationNotSavedNotice"
+        | "settingsDhtModeNotSavedNotice"
+        | "settingsDhtAddressesNotSavedNotice"
+        | "settingsThemeNotSavedNotice" => settings_notices(method, params),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         other => share_notices(other, params),

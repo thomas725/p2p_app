@@ -370,6 +370,18 @@ abstract class NodeApi {
   /// Canonical error text shown when a location track cannot be exported.
   Future<String> locationTrackExportFailedNotice({required String error});
 
+  /// Canonical error text shown when notification settings cannot be saved.
+  Future<String> settingsNotificationNotSavedNotice({required String error});
+
+  /// Canonical error text shown when the DHT mode cannot be saved.
+  Future<String> settingsDhtModeNotSavedNotice({required String error});
+
+  /// Canonical error text shown when public DHT addresses cannot be saved.
+  Future<String> settingsDhtAddressesNotSavedNotice({required String error});
+
+  /// Canonical error text shown when the theme cannot be saved.
+  Future<String> settingsThemeNotSavedNotice({required String error});
+
   /// Canonical confirmation text shown after leaving a group locally.
   Future<String> groupLeftNotice({required String displayName});
 

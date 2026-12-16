@@ -849,9 +849,13 @@ class FakeNodeApi implements NodeApi {
     return dhtMode;
   }
 
+  Future<void> Function(String mode)? setDhtModeOverride;
+
   @override
   Future<void> setDhtMode({required String mode}) async {
     _record('setDhtMode', mode);
+    final override = setDhtModeOverride;
+    if (override != null) return override(mode);
     dhtMode = mode;
     lanOnly = mode == 'off';
     publicDhtChoice = mode == 'public' ? 'enabled' : 'disabled';
@@ -1200,6 +1204,48 @@ class FakeNodeApi implements NodeApi {
     final override = locationTrackExportFailedNoticeOverride;
     if (override != null) return override(error);
     return Future.value('Could not export location track: $error');
+  }
+
+  Future<String> Function(String error)?
+  settingsNotificationNotSavedNoticeOverride;
+
+  @override
+  Future<String> settingsNotificationNotSavedNotice({required String error}) {
+    _record('settingsNotificationNotSavedNotice', error);
+    final override = settingsNotificationNotSavedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Notification setting not saved: $error');
+  }
+
+  Future<String> Function(String error)? settingsDhtModeNotSavedNoticeOverride;
+
+  @override
+  Future<String> settingsDhtModeNotSavedNotice({required String error}) {
+    _record('settingsDhtModeNotSavedNotice', error);
+    final override = settingsDhtModeNotSavedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('DHT mode not saved: $error');
+  }
+
+  Future<String> Function(String error)?
+  settingsDhtAddressesNotSavedNoticeOverride;
+
+  @override
+  Future<String> settingsDhtAddressesNotSavedNotice({required String error}) {
+    _record('settingsDhtAddressesNotSavedNotice', error);
+    final override = settingsDhtAddressesNotSavedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('DHT addresses not saved: $error');
+  }
+
+  Future<String> Function(String error)? settingsThemeNotSavedNoticeOverride;
+
+  @override
+  Future<String> settingsThemeNotSavedNotice({required String error}) {
+    _record('settingsThemeNotSavedNotice', error);
+    final override = settingsThemeNotSavedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Theme not saved: $error');
   }
 
   Future<String> Function(String displayName)? groupLeftNoticeOverride;

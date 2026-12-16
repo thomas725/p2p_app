@@ -1107,6 +1107,28 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> settingsNotificationNotSavedNotice({
+    required String error,
+  }) async =>
+      await _call('settingsNotificationNotSavedNotice', {'error': error})
+          as String;
+
+  @override
+  Future<String> settingsDhtModeNotSavedNotice({required String error}) async =>
+      await _call('settingsDhtModeNotSavedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> settingsDhtAddressesNotSavedNotice({
+    required String error,
+  }) async =>
+      await _call('settingsDhtAddressesNotSavedNotice', {'error': error})
+          as String;
+
+  @override
+  Future<String> settingsThemeNotSavedNotice({required String error}) async =>
+      await _call('settingsThemeNotSavedNotice', {'error': error}) as String;
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) async =>
       await _call('groupLeftNotice', {'displayName': displayName}) as String;
 

@@ -69,9 +69,39 @@ void main() {
 
     expect(fake.dhtMode, 'off');
     expect(
-      fake.calls.any((call) => call.method == 'setDhtMode' && call.argument == 'off'),
+      fake.calls.any(
+        (call) => call.method == 'setDhtMode' && call.argument == 'off',
+      ),
       isTrue,
     );
+  });
+
+  testWidgets('Settings DHT mode failure shows the Rust-owned notice', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    final previous = nodeApi;
+    addTearDown(() => nodeApi = previous);
+    final fake = FakeNodeApi()
+      ..dhtMode = 'public'
+      ..networkSizeLabelOverride = (_) async => 'Small';
+    fake.settingsDhtModeNotSavedNoticeOverride = (error) async =>
+        'RUST-OWNED dht fail: $error';
+    fake.setDhtModeOverride = (_) async => throw StateError('db locked');
+    nodeApi = fake;
+
+    await tester.pumpWidget(_settings());
+    await tester.pump();
+    await tester.pump();
+
+    await tester.tap(find.text('Off'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('RUST-OWNED dht fail: Bad state: db locked'),
+      findsOneWidget,
+    );
+    expect(fake.dhtMode, 'public');
   });
 
   testWidgets('Settings saves an explicit DHT address allow-list', (

@@ -173,6 +173,28 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::location_track_export_failed_notice("boom")),
         ),
         (
+            "settingsNotificationNotSavedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::settings_notification_not_saved_notice("boom")),
+        ),
+        (
+            "settingsDhtModeNotSavedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::settings_dht_mode_not_saved_notice("boom")),
+        ),
+        (
+            "settingsDhtAddressesNotSavedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::settings_dht_addresses_not_saved_notice(
+                "boom"
+            )),
+        ),
+        (
+            "settingsThemeNotSavedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::settings_theme_not_saved_notice("boom")),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),

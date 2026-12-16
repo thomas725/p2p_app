@@ -525,6 +525,26 @@ Future<String> locationTrackLoadFailedNotice({
 Future<String> locationTrackExportFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiLocationTrackExportFailedNotice(error: error);
 
+/// Canonical error text shown when notification settings cannot be saved.
+Future<String> settingsNotificationNotSavedNotice({required String error}) =>
+    RustLib.instance.api.crateApiSettingsNotificationNotSavedNotice(
+      error: error,
+    );
+
+/// Canonical error text shown when the DHT mode cannot be saved.
+Future<String> settingsDhtModeNotSavedNotice({required String error}) =>
+    RustLib.instance.api.crateApiSettingsDhtModeNotSavedNotice(error: error);
+
+/// Canonical error text shown when public DHT addresses cannot be saved.
+Future<String> settingsDhtAddressesNotSavedNotice({required String error}) =>
+    RustLib.instance.api.crateApiSettingsDhtAddressesNotSavedNotice(
+      error: error,
+    );
+
+/// Canonical error text shown when the theme cannot be saved.
+Future<String> settingsThemeNotSavedNotice({required String error}) =>
+    RustLib.instance.api.crateApiSettingsThemeNotSavedNotice(error: error);
+
 /// Canonical confirmation text shown after leaving a group locally.
 Future<String> groupLeftNotice({required String displayName}) =>
     RustLib.instance.api.crateApiGroupLeftNotice(displayName: displayName);

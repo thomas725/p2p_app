@@ -78,6 +78,50 @@ void main() {
     },
   );
 
+  test(
+    'FakeNodeApi.settingsNotificationNotSavedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.settingsNotificationNotSavedNotice(error: 'boom'),
+        'Notification setting not saved: boom',
+      );
+    },
+  );
+
+  test(
+    'FakeNodeApi.settingsDhtModeNotSavedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.settingsDhtModeNotSavedNotice(error: 'boom'),
+        'DHT mode not saved: boom',
+      );
+    },
+  );
+
+  test(
+    'FakeNodeApi.settingsDhtAddressesNotSavedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.settingsDhtAddressesNotSavedNotice(error: 'boom'),
+        'DHT addresses not saved: boom',
+      );
+    },
+  );
+
+  test(
+    'FakeNodeApi.settingsThemeNotSavedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.settingsThemeNotSavedNotice(error: 'boom'),
+        'Theme not saved: boom',
+      );
+    },
+  );
+
   test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(
