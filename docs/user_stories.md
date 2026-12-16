@@ -33,6 +33,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   see a clear unread count and can jump to the latest messages. (TUI unread
   banner render/label tests; Flutter `messages_test.dart`,
   `dm_chat_session_test.dart`, `group_chat_session_test.dart`)
+- **Empty chat states:** As a user, an empty broadcast/DM/group chat shows a
+  clear placeholder. (TUI render tests; Flutter chat screens use Rust-owned
+  placeholder strings)
 - **Validation feedback:** As a user, invalid group/share/network/nickname input
   shows a clear error and keeps my entered text so I can correct it. (Flutter
   dialog/inline-error tests; TUI prompt tests)
