@@ -582,6 +582,41 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_log_clear_shows_empty_placeholder() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        state.log_messages = std::collections::VecDeque::from(["first".to_string()]);
+
+        terminal
+            .draw(|f| p2p_app::tui_render::render_log_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Log (1)"), "got: {text:?}");
+        assert!(text.contains("first"), "got: {text:?}");
+
+        state.log_messages.clear();
+        terminal
+            .draw(|f| p2p_app::tui_render::render_log_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Log (0)"), "got: {text:?}");
+        assert!(text.contains("No logs yet"), "got: {text:?}");
+        assert!(!text.contains("first"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_peers_search_no_match_keeps_friend_requests_visible() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
