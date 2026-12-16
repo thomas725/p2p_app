@@ -1867,6 +1867,16 @@ class FakeNodeApi implements NodeApi {
   }
 
   Future<String> Function({required String error})?
+  shareOfferBuildFailedNoticeOverride;
+  @override
+  Future<String> shareOfferBuildFailedNotice({required String error}) {
+    _record('shareOfferBuildFailedNotice', {'error': error});
+    final override = shareOfferBuildFailedNoticeOverride;
+    if (override != null) return override(error: error);
+    return Future.value('Could not build share offer: $error');
+  }
+
+  Future<String> Function({required String error})?
   shareVisibilityChangeFailedNoticeOverride;
 
   @override

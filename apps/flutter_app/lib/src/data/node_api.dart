@@ -538,6 +538,9 @@ abstract class NodeApi {
   /// Canonical notice shown when re-advertising a share fails.
   Future<String> shareReadvertiseFailedNotice({required String error});
 
+  /// Canonical notice shown when building a share offer fails.
+  Future<String> shareOfferBuildFailedNotice({required String error});
+
   /// Canonical error shown when changing share visibility fails.
   Future<String> shareVisibilityChangeFailedNotice({required String error});
 

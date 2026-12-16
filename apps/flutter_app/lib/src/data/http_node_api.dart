@@ -1400,6 +1400,10 @@ class HttpNodeApi implements NodeApi {
       await _call('shareReadvertiseFailedNotice', {'error': error}) as String;
 
   @override
+  Future<String> shareOfferBuildFailedNotice({required String error}) async =>
+      await _call('shareOfferBuildFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({
     required String error,
   }) async =>

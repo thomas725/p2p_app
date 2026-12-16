@@ -707,6 +707,10 @@ class FrbNodeApi implements NodeApi {
       bridge.shareReadvertiseFailedNotice(error: error);
 
   @override
+  Future<String> shareOfferBuildFailedNotice({required String error}) =>
+      bridge.shareOfferBuildFailedNotice(error: error);
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
       bridge.shareVisibilityChangeFailedNotice(error: error);
 
