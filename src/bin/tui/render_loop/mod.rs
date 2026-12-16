@@ -16,8 +16,8 @@ use std::io::{Stdout, Write};
 use tokio::sync::mpsc;
 
 /// The popup to render, highest precedence first: device-binding intro, friend
-/// request, group leave, message deletion, share deletion, live call overlay,
-/// then ad-hoc `state.popup` text.
+/// request, group leave, message deletion, share deletion, share symlink
+/// override, live call overlay, then ad-hoc `state.popup` text.
 const PROMPT_CONFIRM_HINT: &str = "Confirm with y/Enter \u{b7} cancel with n/Esc";
 
 fn render_popup_text(state: &AppState) -> Option<String> {
