@@ -276,7 +276,7 @@ class ShareListScreen extends StatelessWidget {
   ) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('File shares'),
+        title: Text('File shares (${shares.length})'),
         actions: [
           if (onDiscoverShares != null)
             IconButton(
