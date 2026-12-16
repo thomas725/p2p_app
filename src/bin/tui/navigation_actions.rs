@@ -141,7 +141,7 @@ pub(super) fn handle_clipboard_shortcut(
         TabContent::Log => {
             if let Some(payload) = p2p_app::clipboard::copy_all_logs(&p2p_app::get_tui_logs()) {
                 s.pending_clipboard.push(payload);
-                s.popup = Some(p2p_app::api::logs_copied_notice());
+                s.popup = Some(p2p_app::fmt::logs_copied_notice().to_string());
                 p2plog_debug("Copied all logs to clipboard".to_string());
             } else {
                 s.popup = Some(p2p_app::fmt::logs_nothing_to_copy_notice().to_string());

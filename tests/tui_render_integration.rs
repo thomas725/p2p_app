@@ -756,10 +756,6 @@ mod render_tests {
             p2p_app::fmt::logs_nothing_to_copy_notice(),
             "No logs to copy"
         );
-        assert_eq!(
-            p2p_app::api::logs_nothing_to_copy_notice(),
-            "No logs to copy"
-        );
     }
 
     #[test]
