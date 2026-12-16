@@ -180,6 +180,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
 
+    expect(find.text('Log (0)'), findsOneWidget);
     expect(find.text('No logs yet'), findsOneWidget);
     expect(find.byTooltip('Copy All'), findsNothing);
     final clearFinder = find.widgetWithIcon(IconButton, Icons.clear);
