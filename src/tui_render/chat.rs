@@ -8,18 +8,15 @@ use crate::tui_render_state::{
 use ratatui::{
     layout::{Constraint, Direction, Layout, Rect},
     style::Style,
-    widgets::{Block, Borders, List, ListItem, ListState, Paragraph},
+    widgets::{List, ListItem, ListState, Paragraph},
 };
 use std::collections::VecDeque;
 
 /// Render chat messages with scroll support and receipt markers
 pub fn render_chat_content(f: &mut ratatui::Frame, area: Rect, state: &mut TuiRenderState) {
     if state.messages.is_empty() {
-        let para = Paragraph::new(crate::fmt::no_messages_yet_placeholder()).block(
-            Block::default()
-                .title("Broadcast Chat")
-                .borders(Borders::ALL),
-        );
+        let para = Paragraph::new(crate::fmt::no_messages_yet_placeholder())
+            .block(bordered_block("Broadcast Chat".to_string()));
         f.render_widget(para, area);
         render_unread_banner(f, area, state.chat_unread_count, state.palette.accent());
         return;
@@ -54,11 +51,7 @@ pub fn render_chat_content(f: &mut ratatui::Frame, area: Rect, state: &mut TuiRe
         .collect();
 
     let messages_list = List::new(visible_messages)
-        .block(
-            Block::default()
-                .title("Broadcast Chat")
-                .borders(Borders::ALL),
-        )
+        .block(bordered_block("Broadcast Chat".to_string()))
         .highlight_style(Style::default().bg(state.palette.selection_bg()));
     let mut list_state = ListState::default();
     list_state.select(selected);
