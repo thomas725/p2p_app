@@ -441,6 +441,15 @@ pub const fn share_publish_peer_required_notice() -> &'static str {
     "No connected peers. Publishing needs a peer."
 }
 
+/// Notice shown after share visibility changes.
+#[must_use]
+pub fn share_visibility_notice(kind: &str, public_write: bool) -> String {
+    format!(
+        "Share is {kind} (public write: {})",
+        if public_write { "yes" } else { "no" }
+    )
+}
+
 /// Error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {
@@ -898,6 +907,14 @@ mod tests {
         assert_eq!(
             share_publish_select_files_hint(),
             "Select files to remove from the owner's manifest:"
+        );
+        assert_eq!(
+            share_visibility_notice("public", false),
+            "Share is public (public write: no)"
+        );
+        assert_eq!(
+            share_visibility_notice("private", true),
+            "Share is private (public write: yes)"
         );
         assert_eq!(
             share_visibility_change_failed_notice("denied"),

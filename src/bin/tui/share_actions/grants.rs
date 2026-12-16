@@ -118,10 +118,9 @@ pub fn apply_share_visibility(
     }
     match p2p_app::shares::set_visibility(&share.share_id, &owner, kind, public_write) {
         Ok(updated) => {
-            let notice = format!(
-                "Share is {} (public write: {})",
+            let notice = p2p_app::fmt::share_visibility_notice(
                 p2p_app::shares::kind_label(updated.kind),
-                if updated.public_write { "yes" } else { "no" }
+                updated.public_write,
             );
             s.share_event_notice = Some(notice.clone());
             s.reload_shares();
