@@ -61,6 +61,9 @@ fn detail_lines(share: Option<&Share>, state: &TuiRenderState) -> Vec<String> {
         push_manifest_lines(&mut lines, share, state);
     } else {
         lines.push("No shares yet.".to_string());
+        lines.push(
+            "Press c to create a private share, or wait for a peer to offer one.".to_string(),
+        );
     }
     push_peer_lines(&mut lines, state);
     push_discovered_lines(&mut lines, state);

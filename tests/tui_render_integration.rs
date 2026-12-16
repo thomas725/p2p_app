@@ -3149,5 +3149,9 @@ fn test_render_shares_shows_discovered_offers_even_without_a_local_share() {
         text.contains("No shares yet."),
         "the local and discovered panes are independent: {text:?}"
     );
+    assert!(
+        text.contains("Press c to create a private share"),
+        "got: {text:?}"
+    );
     assert!(text.contains("Connected peers (2):"), "got: {text:?}");
 }
