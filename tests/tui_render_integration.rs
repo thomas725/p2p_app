@@ -252,6 +252,9 @@ mod render_tests {
             .collect();
         assert!(text.contains("Contacts (0/3)"), "got: {text:?}");
         assert!(text.contains("No contacts match."), "got: {text:?}");
+        assert!(!text.contains("Friends (0)"), "got: {text:?}");
+        assert!(!text.contains("Discovered peers (0)"), "got: {text:?}");
+        assert!(!text.contains("No friends yet."), "got: {text:?}");
     }
 
     #[test]
@@ -270,6 +273,8 @@ mod render_tests {
             .collect();
         assert!(text.contains("Contacts (0)"), "got: {text:?}");
         assert!(text.contains("No contacts yet."), "got: {text:?}");
+        assert!(!text.contains("Friends (0)"), "got: {text:?}");
+        assert!(!text.contains("Discovered peers (0)"), "got: {text:?}");
     }
 
     #[test]
