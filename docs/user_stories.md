@@ -76,6 +76,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   public-write setting shows a clear Rust-owned success/error notice in
   supported frontends. (TUI share visibility action; Flutter share detail
   visibility widget test; fmt/web dispatch tests)
+- **Share publish feedback:** As a user, share rename/snapshot/deletion publish
+  actions show clear Rust-owned submission or peer-required/error notices across
+  supported frontends. (Flutter share publish/detail widget + fake-API tests;
+  TUI share actions; web dispatch/fmt tests)
 - **Share deletion:** As a user, I can delete a local share copy after explicit
   confirmation; the share record/entries/grants are removed locally while bound
   files and stored blobs remain, and peers that already accepted the share keep
