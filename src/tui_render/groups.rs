@@ -19,16 +19,22 @@ pub fn render_groups_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRend
     let selected = (total > 0).then(|| state.group_selection.min(total.saturating_sub(1)));
     let (start, end) = peer_table_visible_range(0, selected, total, page_height);
 
-    let items: Vec<ListItem> = state
-        .group_summaries
-        .iter()
-        .skip(start)
-        .take(end.saturating_sub(start))
-        .map(|g| {
-            ListItem::from(format!("{} ({})", g.group.display_name, g.member_count))
-                .style(Style::default().add_modifier(Modifier::BOLD))
-        })
-        .collect();
+    let items: Vec<ListItem> = if state.group_summaries.is_empty() {
+        vec![ListItem::from(
+            "No groups yet. Press g to create or join one.",
+        )]
+    } else {
+        state
+            .group_summaries
+            .iter()
+            .skip(start)
+            .take(end.saturating_sub(start))
+            .map(|g| {
+                ListItem::from(format!("{} ({})", g.group.display_name, g.member_count))
+                    .style(Style::default().add_modifier(Modifier::BOLD))
+            })
+            .collect()
+    };
 
     let list = List::new(items)
         .block(

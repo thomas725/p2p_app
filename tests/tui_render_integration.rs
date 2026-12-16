@@ -634,6 +634,28 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_groups_empty_shows_placeholder() {
+        let mut terminal = create_test_terminal();
+        let state = TuiRenderState::new();
+        terminal
+            .draw(|f| p2p_app::tui_render::render_groups_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("No groups yet."), "got: {text:?}");
+        assert!(
+            text.contains("Press g to create or join one."),
+            "got: {text:?}"
+        );
+        assert!(text.contains("Groups (0)"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_logs_nothing_to_copy_notice() {
         assert_eq!(
             p2p_app::fmt::logs_nothing_to_copy_notice(),
