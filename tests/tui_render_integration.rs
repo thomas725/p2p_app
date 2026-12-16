@@ -541,6 +541,37 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_status_bar_shows_disconnected_and_connected() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        terminal
+            .draw(|f| p2p_app::tui_render::render_status_bar(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Disconnected [Mouse: OFF]"), "got: {text:?}");
+
+        state.local_peer_id = "12D3KooWlocal".to_string();
+        state.mouse_capture = true;
+        terminal
+            .draw(|f| p2p_app::tui_render::render_status_bar(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Connected [Mouse: ON]"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_unread_banner_label() {
         assert_eq!(p2p_app::tui_render::unread_banner_label(0), None);
         assert_eq!(
