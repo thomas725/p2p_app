@@ -864,6 +864,18 @@ mod render_tests {
     }
 
     #[test]
+    fn test_share_last_event_label() {
+        assert_eq!(
+            p2p_app::fmt::share_last_event_label("share updated"),
+            "Last event: share updated"
+        );
+        assert_eq!(
+            p2p_app::api::share_last_event_label("share updated"),
+            "Last event: share updated"
+        );
+    }
+
+    #[test]
     fn test_share_discovery_placeholders() {
         assert_eq!(
             p2p_app::fmt::share_discovery_no_peers_placeholder(),
