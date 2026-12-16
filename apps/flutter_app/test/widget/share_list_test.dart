@@ -1,9 +1,10 @@
 // Widget tests for the file-share list and detail routes, including the
 // optional private-share grant editor.
 //
-// Both widgets are pure UI: the list takes share rows from Home, and the detail
-// page takes injected manifest/grant loaders and edit callbacks (the same seam
-// pattern as PeerInfoScreen). No Rust library or NodeApi is needed here.
+// The list/detail pages are mostly pure UI: share rows come from Home and detail
+// loaders/edit callbacks are injected (the same seam pattern as PeerInfoScreen).
+// ShareList's empty state resolves Rust-owned placeholder strings via NodeApi,
+// so tests install a FakeNodeApi.
 
 import 'dart:async' show Completer;
 
