@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       483 |
 | Avg Chars/Rust File   |    18,415 |
 | Total Dart Files      |        72 |
-| Total Dart Lines      |    36,604 |
-| Total Dart Chars      | 1,169,818 |
+| Total Dart Lines      |    36,611 |
+| Total Dart Chars      | 1,170,217 |
 | Avg Lines/Dart File   |       508 |
-| Avg Chars/Dart File   |    16,247 |
+| Avg Chars/Dart File   |    16,253 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 194 files, 94,221 lines, 3,364,155 characters
+**Grand Total:** 194 files, 94,228 lines, 3,364,554 characters
 
 ## Rust Source Files
 
@@ -174,7 +174,7 @@
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
-| tests  | tui_render_integration.rs          |  2907 | 105381 |     6 | TUI render integration tests          |
+| tests  | tui_render_integration.rs          |  2912 | 105728 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
@@ -231,7 +231,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2423 | 82159 |     9 | Test file                             |
 
-**Total:** 80 test files, 52,038 lines, 1,784,675 characters
+**Total:** 80 test files, 52,043 lines, 1,785,022 characters
 
 ## Dart Source Files
 
@@ -264,7 +264,7 @@
 | lib/src/rust | shares.dart                      |     5 |  4405 |   159 |        - |       - | Dart source file                 |
 | lib/src/rust | theme.dart                       |     5 |  1851 |    68 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                 |     9 | 16054 |   499 |        - |       - | Call overlay screen              |
-| lib          | contact_list.dart                |    13 | 27819 |   840 |        - |       - | Contacts roster screen           |
+| lib          | contact_list.dart                |    13 | 28218 |   847 |        - |       - | Contacts roster screen           |
 | lib          | dm_chat.dart                     |     8 | 30845 |   866 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                  |     8 | 16138 |   465 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                  |    10 |  8380 |   276 |        - |       - | Group list screen                |
@@ -310,7 +310,7 @@
 | lib          | ui_utils.dart                    |     3 |  3120 |    88 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 72 files, 36,604 lines, 1,169,818 characters
+**Total:** 72 files, 36,611 lines, 1,170,217 characters
 
 ## Dart Test Files
 
