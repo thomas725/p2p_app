@@ -1267,6 +1267,15 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  Future<String> Function()? shareLocalRootNotBoundOverride;
+  @override
+  Future<String> shareLocalRootNotBound() {
+    _record('shareLocalRootNotBound');
+    final override = shareLocalRootNotBoundOverride;
+    if (override != null) return override();
+    return Future.value('Not bound on this device');
+  }
+
   Future<String> Function({required bool hasDiscoveredOffers})?
   emptySharesHintNeutralOverride;
   @override

@@ -691,6 +691,12 @@ pub const fn share_discovery_no_offers_tui_hint() -> &'static str {
     "  none | f: ask selected peer for shares"
 }
 
+/// Placeholder shown when a share has no local root bound on this device.
+#[must_use]
+pub const fn share_local_root_not_bound() -> &'static str {
+    "Not bound on this device"
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

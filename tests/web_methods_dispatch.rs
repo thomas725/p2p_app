@@ -42,6 +42,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::share_discovery_no_offers_placeholder()),
         ),
         (
+            "shareLocalRootNotBound",
+            json!(null),
+            json!(p2p_app::fmt::share_local_root_not_bound()),
+        ),
+        (
             "emptySharesHintNeutral",
             json!({"hasDiscoveredOffers": true}),
             json!(p2p_app::fmt::empty_shares_hint_neutral(true)),

@@ -160,6 +160,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   bool _folderBusy = false;
   late final Future<String> _noManifestPlaceholderFuture;
   late final Future<String> _emptyManifestPlaceholderFuture;
+  late final Future<String> _localRootNotBoundFuture;
 
   /// A row notice can start a second load while the first is still in flight.
   /// Only the newest load may write the snapshot; otherwise a slow read of the
@@ -172,6 +173,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     _share = widget.share;
     _noManifestPlaceholderFuture = nodeApi.noShareManifestPlaceholder();
     _emptyManifestPlaceholderFuture = nodeApi.shareManifestEmptyPlaceholder();
+    _localRootNotBoundFuture = nodeApi.shareLocalRootNotBound();
     widget.shareRows?.addListener(_onShareRowsChanged);
     widget.notice?.addListener(_onNoticeChanged);
     unawaited(_reload());
@@ -682,7 +684,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       _row('Owner', _share.ownerUserId),
       _row('Revision', '${_share.revision.toInt()}'),
       _row('Public write', _share.publicWrite ? 'yes' : 'no'),
-      _row('Local root', _share.localRoot ?? 'Not bound on this device'),
+      FutureBuilder<String>(
+        future: _localRootNotBoundFuture,
+        builder: (context, snapshot) => _row(
+          'Local root',
+          _share.localRoot ?? snapshot.data ?? 'Not bound on this device',
+        ),
+      ),
       if (_notice != null)
         KeyedSubtree(
           key: const Key('share-detail-last-event'),

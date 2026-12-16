@@ -1125,6 +1125,10 @@ class HttpNodeApi implements NodeApi {
       await _call('shareDiscoveryNoOffersPlaceholder') as String;
 
   @override
+  Future<String> shareLocalRootNotBound() async =>
+      await _call('shareLocalRootNotBound') as String;
+
+  @override
   Future<String> emptySharesHintNeutral({
     required bool hasDiscoveredOffers,
   }) async =>

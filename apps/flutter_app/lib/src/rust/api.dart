@@ -706,6 +706,10 @@ Future<String> shareDiscoveryNoPeersPlaceholder() =>
 Future<String> shareDiscoveryNoOffersPlaceholder() =>
     RustLib.instance.api.crateApiShareDiscoveryNoOffersPlaceholder();
 
+/// Placeholder shown when a share has no local root bound on this device.
+Future<String> shareLocalRootNotBound() =>
+    RustLib.instance.api.crateApiShareLocalRootNotBound();
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
     RustLib.instance.api.crateApiEmptySharesHintNeutral(

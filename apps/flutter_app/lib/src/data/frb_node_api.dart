@@ -470,6 +470,9 @@ class FrbNodeApi implements NodeApi {
       bridge.shareDiscoveryNoOffersPlaceholder();
 
   @override
+  Future<String> shareLocalRootNotBound() => bridge.shareLocalRootNotBound();
+
+  @override
   Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
       bridge.emptySharesHintNeutral(hasDiscoveredOffers: hasDiscoveredOffers);
 

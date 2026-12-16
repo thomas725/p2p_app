@@ -47,7 +47,10 @@ fn detail_lines(share: Option<&Share>, state: &TuiRenderState) -> Vec<String> {
         lines.push(format!("Owner: {}", share.owner_user_id));
         lines.push(format!(
             "Local root: {}",
-            share.local_root.as_deref().unwrap_or("not bound")
+            share
+                .local_root
+                .as_deref()
+                .unwrap_or(crate::fmt::share_local_root_not_bound())
         ));
         lines.push(format!("Revision: {}", share.revision));
         if state

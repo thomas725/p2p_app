@@ -912,6 +912,12 @@ pub fn share_discovery_no_offers_placeholder() -> String {
     crate::fmt::share_discovery_no_offers_placeholder().to_owned()
 }
 
+/// Placeholder shown when a share has no local root bound on this device.
+#[must_use]
+pub fn share_local_root_not_bound() -> String {
+    crate::fmt::share_local_root_not_bound().to_owned()
+}
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 #[must_use]
 pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {
