@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       119 |
-| Total Rust Lines      |    57,737 |
-| Total Rust Chars      | 2,198,901 |
+| Total Rust Lines      |    57,740 |
+| Total Rust Chars      | 2,198,980 |
 | Avg Lines/Rust File   |       485 |
 | Avg Chars/Rust File   |    18,478 |
 | Total Dart Files      |        72 |
-| Total Dart Lines      |    37,755 |
-| Total Dart Chars      | 1,205,324 |
+| Total Dart Lines      |    37,749 |
+| Total Dart Chars      | 1,205,230 |
 | Avg Lines/Dart File   |       524 |
-| Avg Chars/Dart File   |    16,740 |
+| Avg Chars/Dart File   |    16,739 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 196 files, 96,558 lines, 3,443,981 characters
+**Grand Total:** 196 files, 96,555 lines, 3,443,966 characters
 
 ## Rust Source Files
 
@@ -139,14 +139,14 @@
 | src/tui_render          | peer_info.rs           |     3 |  2792 |    76 |        - |       - | TUI peer-info renderer                             |
 | src/tui_render          | peers.rs               |     5 | 12618 |   348 |        - |       - | TUI peers-table renderer                           |
 | src/tui_render          | settings.rs            |     5 | 20417 |   585 |        - |       - | TUI settings renderer                              |
-| src/tui_render          | shares.rs              |     4 |  9041 |   240 |        - |       - | TUI shares renderer                                |
+| src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | methods.rs             |     5 | 56343 |  1457 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 119 files, 57,737 lines, 2,198,901 characters
+**Total:** 119 files, 57,740 lines, 2,198,980 characters
 
 ## Rust Test Files
 
@@ -166,7 +166,7 @@
 | tests  | messages.rs                        |   597 | 19320 |     5 | messages module tests                 |
 | tests  | network.rs                         |    49 |  1638 |     1 | network module tests                  |
 | tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
-| tests  | nickname_display_fallback.rs       |   175 |  7446 |     4 | Test file                             |
+| tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | notice_fmt.rs                      |   144 |  4699 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
@@ -176,7 +176,7 @@
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
-| tests  | tui_render_integration.rs          |  3515 | 125185 |     6 | TUI render integration tests          |
+| tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | tests  | web_methods_dispatch.rs            |   101 |  3135 |     3 | Test file                             |
@@ -234,7 +234,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2465 | 83767 |     9 | Test file                             |
 
-**Total:** 81 test files, 52,634 lines, 1,804,803 characters
+**Total:** 81 test files, 52,659 lines, 1,805,495 characters
 
 ## Dart Source Files
 
@@ -284,7 +284,7 @@
 | lib          | share_discovery.dart             |    11 |  7651 |   236 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    16 | 14186 |   420 |        - |       - | Dart source file                 |
 | lib          | share_network.dart               |    11 |  4779 |   149 |        - |       - | Dart source file                 |
-| lib          | share_publish.dart               |     9 | 12459 |   378 |        - |       - | Dart source file                 |
+| lib          | share_publish.dart               |     9 | 12349 |   371 |        - |       - | Dart source file                 |
 | lib          | attachments.dart                 |     4 |  3656 |    92 |        - |       - | File picker & opener seams       |
 | lib          | blocklist.dart                   |     2 |   755 |    19 |        - |       - | Dart source file                 |
 | lib          | call_audio.dart                  |     4 |  4139 |   104 |        - |       - | Dart source file                 |
@@ -303,7 +303,7 @@
 | lib          | location_export.dart             |     2 |  1230 |    35 |        - |       - | Dart source file                 |
 | lib          | location_session.dart            |     7 | 12925 |   388 |        - |       - | Dart source file                 |
 | lib          | notifications.dart               |     3 |  7063 |   203 |        - |       - | Dart source file                 |
-| lib          | notifications_platform.dart      |     3 |  3142 |   102 |        - |       - | Dart source file                 |
+| lib          | notifications_platform.dart      |     3 |  3158 |   103 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart  |     3 |  2742 |    65 |        - |       - | Dart source file                 |
 | lib          | reply.dart                       |     4 |  2991 |    80 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart               |     1 |  1171 |    29 |        - |       - | Dart source file                 |
@@ -313,7 +313,7 @@
 | lib          | ui_utils.dart                    |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 72 files, 37,755 lines, 1,205,324 characters
+**Total:** 72 files, 37,749 lines, 1,205,230 characters
 
 ## Dart Test Files
 
@@ -376,12 +376,12 @@
 | widget  | share_discovery_test.dart               |   250 |  7977 |     4 | Dart test file                        |
 | widget  | share_flow_test.dart                    |   165 |  5223 |     9 | Dart test file                        |
 | widget  | share_list_test.dart                    |  1503 | 46390 |     9 | Dart test file                        |
-| widget  | share_network_test.dart                 |   211 |  6387 |     7 | Dart test file                        |
-| widget  | share_publish_test.dart                 |   461 | 13988 |     6 | Dart test file                        |
+| widget  | share_network_test.dart                 |   221 |  6739 |     7 | Dart test file                        |
+| widget  | share_publish_test.dart                 |   484 | 14723 |     6 | Dart test file                        |
 | widget  | share_upload_test.dart                  |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 61 test files, 21,980 lines, 688,552 characters
+**Total:** 61 test files, 22,013 lines, 689,639 characters
 
 ## Kotlin Source Files
 
