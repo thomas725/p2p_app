@@ -556,6 +556,29 @@ mod render_tests {
             .map(ratatui::buffer::Cell::symbol)
             .collect();
         assert!(text.contains("No logs yet"), "got: {text:?}");
+        assert!(text.contains("Logs (0)"), "got: {text:?}");
+    }
+
+    #[test]
+    fn test_render_log_shows_count_and_messages() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        state.log_messages =
+            std::collections::VecDeque::from(["first".to_string(), "second".to_string()]);
+
+        terminal
+            .draw(|f| p2p_app::tui_render::render_log_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Logs (2)"), "got: {text:?}");
+        assert!(text.contains("first"), "got: {text:?}");
+        assert!(text.contains("second"), "got: {text:?}");
     }
 
     #[test]

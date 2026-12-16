@@ -27,6 +27,10 @@ pub fn render_log_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderS
             .collect();
         List::new(visible_logs)
     }
-    .block(Block::default().title("Logs").borders(Borders::ALL));
+    .block(
+        Block::default()
+            .title(format!("Logs ({})", state.log_messages.len()))
+            .borders(Borders::ALL),
+    );
     f.render_widget(log_list, area);
 }
