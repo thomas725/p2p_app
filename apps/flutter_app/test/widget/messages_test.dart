@@ -152,6 +152,12 @@ List<String> _mockClipboard(WidgetTester tester) {
 }
 
 void main() {
+  test('unread banner label formats singular and plural', () {
+    expect(unreadBannerLabel(1), '1 new message');
+    expect(unreadBannerLabel(2), '2 new messages');
+    expect(unreadBannerLabel(0), '0 new messages');
+  });
+
   // The node transport, event bus and URL opener are globals; leaving any of
   // them patched would leak into the next test (and into the pump of the next
   // screen). Start every test from a clean fake transport.
