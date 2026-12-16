@@ -9408,7 +9408,7 @@ fn test_share_visibility_keys_persist_and_reload() {
             let s = session.state.lock().await;
             assert_eq!(
                 s.share_event_notice.as_deref(),
-                Some("Share is public (writes: no)")
+                Some("Share is public (public write: no)")
             );
         }
         let frame = session.frame_text().await;
