@@ -731,6 +731,19 @@ mod render_tests {
     }
 
     #[test]
+    fn test_network_details_circuit_listen_addrs_filters() {
+        let mut net = p2p_app::net_diag::NetworkDetails::default();
+        net.listen_addrs = vec![
+            "/ip4/127.0.0.1/tcp/4001".to_string(),
+            "/ip4/203.0.113.10/tcp/4001/p2p/12D3KooWrelay/p2p-circuit".to_string(),
+        ];
+        assert_eq!(
+            net.circuit_listen_addrs(),
+            vec!["/ip4/203.0.113.10/tcp/4001/p2p/12D3KooWrelay/p2p-circuit".to_string()]
+        );
+    }
+
+    #[test]
     fn test_empty_chat_placeholders() {
         assert_eq!(
             p2p_app::fmt::no_messages_yet_placeholder(),
