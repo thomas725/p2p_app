@@ -91,6 +91,13 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"kind": "public", "publicWrite": false}),
             json!(p2p_app::fmt::share_visibility_notice("public", false)),
         ),
+        (
+            "shareRenameSubmittedNotice",
+            json!({"oldPath": "a.txt", "newPath": "b.txt", "peerId": "peer-1"}),
+            json!(p2p_app::fmt::share_rename_submitted_notice(
+                "a.txt", "b.txt", "peer-1"
+            )),
+        ),
     ];
 
     for (method, params, expected) in cases {

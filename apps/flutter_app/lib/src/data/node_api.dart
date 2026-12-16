@@ -504,6 +504,13 @@ abstract class NodeApi {
     required bool publicWrite,
   });
 
+  /// Canonical notice shown after a share rename was submitted.
+  Future<String> shareRenameSubmittedNotice({
+    required String oldPath,
+    required String newPath,
+    required String peerId,
+  });
+
   /// Canonical error shown when changing share visibility fails.
   Future<String> shareVisibilityChangeFailedNotice({required String error});
 

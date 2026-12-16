@@ -600,6 +600,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       await publish(peer, BigInt.from(_share.revision.toInt()), revised);
       if (!mounted) return;
       await _reload();
+      final notice = await resolveNotice(
+        () => nodeApi.shareRenameSubmittedNotice(
+          oldPath: entry.path,
+          newPath: newPath,
+          peerId: peer,
+        ),
+        fallback: 'Renamed ${entry.path} to $newPath; submitted to $peer',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(notice)));
     } catch (e) {
       if (!mounted) return;
       _showActionMessage('Rename failed: $e');

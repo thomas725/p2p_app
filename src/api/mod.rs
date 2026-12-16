@@ -822,6 +822,12 @@ pub fn share_visibility_notice(kind: &str, public_write: bool) -> String {
     crate::fmt::share_visibility_notice(kind, public_write)
 }
 
+/// Canonical notice shown after a share rename was submitted.
+#[must_use]
+pub fn share_rename_submitted_notice(old_path: &str, new_path: &str, peer_id: &str) -> String {
+    crate::fmt::share_rename_submitted_notice(old_path, new_path, peer_id)
+}
+
 /// Canonical error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {

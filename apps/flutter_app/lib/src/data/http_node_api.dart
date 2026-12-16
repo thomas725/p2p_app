@@ -1342,6 +1342,19 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> shareRenameSubmittedNotice({
+    required String oldPath,
+    required String newPath,
+    required String peerId,
+  }) async =>
+      await _call('shareRenameSubmittedNotice', {
+            'oldPath': oldPath,
+            'newPath': newPath,
+            'peerId': peerId,
+          })
+          as String;
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({
     required String error,
   }) async =>

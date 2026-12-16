@@ -641,6 +641,17 @@ Future<String> shareVisibilityNotice({
   publicWrite: publicWrite,
 );
 
+/// Canonical notice shown after a share rename was submitted.
+Future<String> shareRenameSubmittedNotice({
+  required String oldPath,
+  required String newPath,
+  required String peerId,
+}) => RustLib.instance.api.crateApiShareRenameSubmittedNotice(
+  oldPath: oldPath,
+  newPath: newPath,
+  peerId: peerId,
+);
+
 /// Canonical error shown when changing share visibility fails.
 Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiShareVisibilityChangeFailedNotice(

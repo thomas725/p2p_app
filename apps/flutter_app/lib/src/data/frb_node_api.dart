@@ -657,6 +657,17 @@ class FrbNodeApi implements NodeApi {
   }) => bridge.shareVisibilityNotice(kind: kind, publicWrite: publicWrite);
 
   @override
+  Future<String> shareRenameSubmittedNotice({
+    required String oldPath,
+    required String newPath,
+    required String peerId,
+  }) => bridge.shareRenameSubmittedNotice(
+    oldPath: oldPath,
+    newPath: newPath,
+    peerId: peerId,
+  );
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
       bridge.shareVisibilityChangeFailedNotice(error: error);
 

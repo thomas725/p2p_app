@@ -1756,6 +1756,30 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  Future<String> Function({
+    required String oldPath,
+    required String newPath,
+    required String peerId,
+  })? shareRenameSubmittedNoticeOverride;
+
+  @override
+  Future<String> shareRenameSubmittedNotice({
+    required String oldPath,
+    required String newPath,
+    required String peerId,
+  }) {
+    _record('shareRenameSubmittedNotice', {
+      'oldPath': oldPath,
+      'newPath': newPath,
+      'peerId': peerId,
+    });
+    final override = shareRenameSubmittedNoticeOverride;
+    if (override != null) {
+      return override(oldPath: oldPath, newPath: newPath, peerId: peerId);
+    }
+    return Future.value('Renamed $oldPath to $newPath; submitted to $peerId');
+  }
+
   Future<String> Function({required String error})?
   shareVisibilityChangeFailedNoticeOverride;
 

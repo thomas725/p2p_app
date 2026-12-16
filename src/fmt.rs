@@ -450,6 +450,12 @@ pub fn share_visibility_notice(kind: &str, public_write: bool) -> String {
     )
 }
 
+/// Notice shown after a share rename was submitted to a peer.
+#[must_use]
+pub fn share_rename_submitted_notice(old_path: &str, new_path: &str, peer_id: &str) -> String {
+    format!("Renamed {old_path} to {new_path}; submitted to {peer_id}")
+}
+
 /// Error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {
@@ -927,6 +933,10 @@ mod tests {
         assert_eq!(
             share_visibility_notice("private", true),
             "Share is private (public write: yes)"
+        );
+        assert_eq!(
+            share_rename_submitted_notice("old.txt", "new.txt", "peer-1"),
+            "Renamed old.txt to new.txt; submitted to peer-1"
         );
         assert_eq!(
             share_visibility_change_failed_notice("denied"),

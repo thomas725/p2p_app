@@ -126,8 +126,8 @@ pub fn confirm_share_rename(
     }) {
         Ok(()) => {
             s.cancel_share_rename();
-            s.share_event_notice = Some(format!(
-                "Renamed {old_path} to {new_path}; submitted to {peer_id}"
+            s.share_event_notice = Some(p2p_app::fmt::share_rename_submitted_notice(
+                &old_path, &new_path, &peer_id,
             ));
             s.reload_shares();
             select_share_by_id(s, &prompt.share_id);
