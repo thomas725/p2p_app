@@ -511,4 +511,29 @@ void main() {
 
     expect(find.text('RUST-OWNED deletion: 1 to peer-1'), findsOneWidget);
   });
+
+  testWidgets('snapshot publish shows Rust-owned snapshot notice', (
+    tester,
+  ) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi();
+    fake.shareSnapshotSubmittedNoticeOverride =
+        ({required int revision, required String peerId}) async =>
+            'RUST-OWNED snapshot: $revision to $peerId';
+    nodeApi = fake;
+    addTearDown(() => nodeApi = previous);
+
+    await tester.pumpWidget(
+      publishApp(
+        manifest: makeManifest(revision: 2),
+        peerIds: const ['peer-1'],
+        onPublish: (peerId, base, manifest) async {},
+      ),
+    );
+    await tester.pumpAndSettle();
+    await submitSnapshot(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED snapshot: 2 to peer-1'), findsOneWidget);
+  });
 }
