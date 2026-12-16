@@ -435,6 +435,26 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peers_empty_roster_shows_global_empty_state() {
+        let mut terminal = create_test_terminal();
+        let state = TuiRenderState::new();
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("No contacts yet."), "got: {text:?}");
+        assert!(!text.contains("Friends (0)"), "got: {text:?}");
+        assert!(!text.contains("Discovered peers (0)"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_peers_shows_no_discovered_placeholder_when_only_friends_exist() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
