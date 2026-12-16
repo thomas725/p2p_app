@@ -17,6 +17,7 @@ Start here if you do not know which file to open.
 | [dependencies.md](dependencies.md) | Direct dependencies, versions, and why each one is here | yes |
 | [ci_pipeline.md](ci_pipeline.md) | The GitHub Actions workflows and what each gate means | yes |
 | [web_frontend.md](web_frontend.md) | The Flutter Web display client over a Rust node server | yes |
+| [files_attachments.md](files_attachments.md) | File attachments over chat (files lane) | yes |
 | [identity.md](identity.md) | Users, devices, signed claims, and the contacts roster | yes |
 | [peer_discovery_by_id.md](peer_discovery_by_id.md) | Shipped public-DHT `PeerId` → address resolution, friend-request consent, and signed account proofs | yes (design) |
 | [e2e_encryption.md](e2e_encryption.md) | The end-to-end DM lane (US-042), its sealed store-and-forward outbox, threat model and limits | yes |
