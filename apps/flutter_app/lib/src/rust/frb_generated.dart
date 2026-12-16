@@ -78,7 +78,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -2144888804;
+  int get rustContentHash => -742164722;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -650,6 +650,8 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<bool> crateApiUnblockPeer({required String peerId});
+
+  Future<String?> crateApiUnreadCountLabel({required int count});
 
   Future<bool> crateApiValidateEmoji({required String emoji});
 
@@ -6270,6 +6272,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "unblock_peer", argNames: ["peerId"]);
 
   @override
+  Future<String?> crateApiUnreadCountLabel({required int count}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_u_32(count, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 183,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiUnreadCountLabelConstMeta,
+        argValues: [count],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiUnreadCountLabelConstMeta =>
+      const TaskConstMeta(debugName: "unread_count_label", argNames: ["count"]);
+
+  @override
   Future<bool> crateApiValidateEmoji({required String emoji}) {
     return handler.executeNormal(
       NormalTask(
@@ -6279,7 +6309,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 183,
+            funcId: 184,
             port: port_,
           );
         },
@@ -6307,7 +6337,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 184,
+            funcId: 185,
             port: port_,
           );
         },

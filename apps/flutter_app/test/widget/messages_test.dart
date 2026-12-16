@@ -153,10 +153,11 @@ List<String> _mockClipboard(WidgetTester tester) {
 }
 
 void main() {
-  test('unread banner label formats singular and plural', () {
-    expect(unreadBannerLabel(1), '1 new message');
-    expect(unreadBannerLabel(2), '2 new messages');
-    expect(unreadBannerLabel(0), '0 new messages');
+  test('unread banner label formats singular and plural', () async {
+    final api = FakeNodeApi();
+    expect(await api.unreadCountLabel(count: 1), '1 new message');
+    expect(await api.unreadCountLabel(count: 2), '2 new messages');
+    expect(await api.unreadCountLabel(count: 0), isNull);
   });
 
   // The node transport, event bus and URL opener are globals; leaving any of
@@ -2315,7 +2316,6 @@ void main() {
             onCopySelected: () {},
             onDeleteSelected: () {},
             unreadCount: 0,
-            unreadLabel: '',
             onJumpToBottom: () {},
             onBubbleBodyTap: onBody,
           ),

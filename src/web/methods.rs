@@ -175,6 +175,14 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "locationTrackPointRows"
         | "sendLocationToDevices"
         | "setLocationDefaults") => location::dispatch(m, params),
+        "unreadCountLabel" => {
+            #[derive(serde::Deserialize)]
+            struct P {
+                count: u32,
+            }
+            let p: P = parse(params)?;
+            ok(api::unread_count_label(p.count))
+        }
         m if is_ui_helper(m) => ui_helpers(m, params),
         other => Err(format!("unknown method: {other}")),
     }

@@ -687,6 +687,10 @@ Future<String> noDmMessagesPlaceholder() =>
 Future<String> noGroupMessagesPlaceholder() =>
     RustLib.instance.api.crateApiNoGroupMessagesPlaceholder();
 
+/// Neutral unread-count label shared by frontends.
+Future<String?> unreadCountLabel({required int count}) =>
+    RustLib.instance.api.crateApiUnreadCountLabel(count: count);
+
 /// Canonical notice shown when messages were copied to the clipboard.
 Future<String> messagesCopiedNotice({required int count}) =>
     RustLib.instance.api.crateApiMessagesCopiedNotice(count: count);

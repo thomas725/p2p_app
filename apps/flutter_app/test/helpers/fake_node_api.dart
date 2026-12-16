@@ -1229,6 +1229,17 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No messages in this group yet.');
   }
 
+  Future<String?> Function({required int count})? unreadCountLabelOverride;
+  @override
+  Future<String?> unreadCountLabel({required int count}) {
+    _record('unreadCountLabel', {'count': count});
+    final override = unreadCountLabelOverride;
+    if (override != null) return override(count: count);
+    if (count <= 0) return Future<String?>.value(null);
+    final label = count == 1 ? '1 new message' : '$count new messages';
+    return Future<String?>.value(label);
+  }
+
   Future<String> Function({required int count})? messagesCopiedNoticeOverride;
   @override
   Future<String> messagesCopiedNotice({required int count}) {

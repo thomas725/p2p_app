@@ -15,12 +15,6 @@ import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 
-/// Label for the unread-messages jump banner.
-String unreadBannerLabel(int count) {
-  if (count == 1) return '1 new message';
-  return '$count new messages';
-}
-
 // ────────────────────────────────────────────────────────────────────────────
 // Shared chat-list behavior (at-bottom tracking, unread counting, selection)
 // ────────────────────────────────────────────────────────────────────────────
@@ -441,7 +435,7 @@ Future<void> applyReactionEvent(
 /// The scrollable message list with its overlays — tap-selection toolbar or the
 /// unread "jump to latest" banner — shared by the broadcast tab, DM chat, and
 /// group chat.
-class MessageChatBody extends StatelessWidget {
+class MessageChatBody extends StatefulWidget {
   const MessageChatBody({
     super.key,
     required this.messages,
@@ -458,7 +452,6 @@ class MessageChatBody extends StatelessWidget {
     this.onReply,
     this.onEdit,
     required this.unreadCount,
-    required this.unreadLabel,
     required this.onJumpToBottom,
     this.onOpenPeerInfo,
     this.onBubbleBodyTap,
@@ -487,7 +480,6 @@ class MessageChatBody extends StatelessWidget {
   /// selected (a local-only edit); the owning screen already holds that list.
   final VoidCallback? onEdit;
   final int unreadCount;
-  final String unreadLabel;
   final VoidCallback onJumpToBottom;
   final void Function(String)? onOpenPeerInfo;
 
@@ -506,7 +498,51 @@ class MessageChatBody extends StatelessWidget {
   final void Function(String)? onLocationLinkError;
 
   @override
+  State<MessageChatBody> createState() => _MessageChatBodyState();
+}
+
+class _MessageChatBodyState extends State<MessageChatBody> {
+  String? _unreadLabel;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshUnreadLabel();
+  }
+
+  @override
+  void didUpdateWidget(covariant MessageChatBody oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.unreadCount != widget.unreadCount) {
+      _refreshUnreadLabel();
+    }
+  }
+
+  Future<void> _refreshUnreadLabel() async {
+    final count = widget.unreadCount;
+    if (count <= 0) {
+      if (mounted && _unreadLabel != null) {
+        setState(() => _unreadLabel = null);
+      } else {
+        _unreadLabel = null;
+      }
+      return;
+    }
+    try {
+      final label = await nodeApi.unreadCountLabel(count: count);
+      if (!mounted || widget.unreadCount != count) return;
+      setState(() => _unreadLabel = label);
+    } catch (_) {
+      if (!mounted || widget.unreadCount != count) return;
+      setState(() => _unreadLabel = null);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final messages = widget.messages;
+    final selectionMode = widget.selectionMode;
+    final selectedIndices = widget.selectedIndices;
     final canDelete = selectedIndices.any(
       (i) => i >= 0 && i < messages.length && messages[i].sent,
     );
@@ -516,12 +552,14 @@ class MessageChatBody extends StatelessWidget {
         selectedIndices.first < messages.length;
     final int? replyIndex =
         singleSelected &&
-            onReply != null &&
+            widget.onReply != null &&
             messages[selectedIndices.first].msgId?.isNotEmpty == true
         ? selectedIndices.first
         : null;
     final int? editIndex =
-        singleSelected && onEdit != null && messages[selectedIndices.first].sent
+        singleSelected &&
+            widget.onEdit != null &&
+            messages[selectedIndices.first].sent
         ? selectedIndices.first
         : null;
     return Expanded(
@@ -532,30 +570,36 @@ class MessageChatBody extends StatelessWidget {
           if (selectionMode)
             SelectionToolbar(
               count: selectedIndices.length,
-              onCancel: onCancelSelection,
-              onCopy: onCopySelected,
+              onCancel: widget.onCancelSelection,
+              onCopy: widget.onCopySelected,
               canDelete: canDelete,
-              onDelete: onDeleteSelected,
-              onReply: replyIndex == null ? null : () => onReply!(replyIndex),
-              onEdit: editIndex == null ? null : onEdit,
+              onDelete: widget.onDeleteSelected,
+              onReply: replyIndex == null
+                  ? null
+                  : () => widget.onReply!(replyIndex),
+              onEdit: editIndex == null ? null : widget.onEdit,
             )
-          else if (unreadCount > 0)
-            _unreadButton(),
+          else if (widget.unreadCount > 0 && _unreadLabel != null)
+            _unreadButton(_unreadLabel!),
         ],
       ),
     );
   }
 
   Widget _messagesView() {
-    if (loading) return const Center(child: CircularProgressIndicator());
+    if (widget.loading) return const Center(child: CircularProgressIndicator());
+    final messages = widget.messages;
     if (messages.isEmpty) {
       return Center(
-        child: Text(emptyText, style: TextStyle(color: Colors.grey[500])),
+        child: Text(
+          widget.emptyText,
+          style: TextStyle(color: Colors.grey[500]),
+        ),
       );
     }
     return SelectionArea(
       child: SingleChildScrollView(
-        controller: scrollController,
+        controller: widget.scrollController,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         child: Column(
           children: [
@@ -567,34 +611,37 @@ class MessageChatBody extends StatelessWidget {
   }
 
   Widget _messageBubble(int i) {
-    final message = messages[i];
-    final canReact = onReact != null && message.msgId?.isNotEmpty == true;
+    final message = widget.messages[i];
+    final canReact =
+        widget.onReact != null && message.msgId?.isNotEmpty == true;
     return MessageBubble(
       message: message,
       isOwn: message.peerId == null,
-      selected: selectedIndices.contains(i),
-      selectionMode: selectionMode,
-      onDoubleTap: () => onBubbleDoubleTap(i),
-      onTap: () => onBubbleTap(i),
-      onBodyTap: !selectionMode && onBubbleBodyTap != null
-          ? () => onBubbleBodyTap!(message)
+      selected: widget.selectedIndices.contains(i),
+      selectionMode: widget.selectionMode,
+      onDoubleTap: () => widget.onBubbleDoubleTap(i),
+      onTap: () => widget.onBubbleTap(i),
+      onBodyTap: !widget.selectionMode && widget.onBubbleBodyTap != null
+          ? () => widget.onBubbleBodyTap!(message)
           : null,
-      onOpenPeerInfo: onOpenPeerInfo,
-      onOpenAttachment: onOpenAttachment == null
+      onOpenPeerInfo: widget.onOpenPeerInfo,
+      onOpenAttachment: widget.onOpenAttachment == null
           ? null
-          : () => onOpenAttachment!(message),
-      onReact: canReact ? (emoji) => onReact!(message.msgId!, emoji) : null,
-      onLocationLinkError: onLocationLinkError,
+          : () => widget.onOpenAttachment!(message),
+      onReact: canReact
+          ? (emoji) => widget.onReact!(message.msgId!, emoji)
+          : null,
+      onLocationLinkError: widget.onLocationLinkError,
     );
   }
 
-  Widget _unreadButton() {
+  Widget _unreadButton(String label) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: FilledButton.icon(
-        onPressed: onJumpToBottom,
+        onPressed: widget.onJumpToBottom,
         icon: const Icon(Icons.arrow_downward, size: 16),
-        label: Text(unreadLabel, style: const TextStyle(fontSize: 12)),
+        label: Text(label, style: const TextStyle(fontSize: 12)),
         style: FilledButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           visualDensity: VisualDensity.compact,
@@ -1011,7 +1058,6 @@ class _BroadcastChatState extends State<BroadcastChat> {
           onReply: widget.onReply,
           onEdit: widget.onEdit,
           unreadCount: widget.unreadCount,
-          unreadLabel: unreadBannerLabel(widget.unreadCount),
           onJumpToBottom: widget.onJumpToBottom,
           onOpenPeerInfo: widget.onOpenPeerInfo,
           onBubbleBodyTap: widget.onBubbleBodyTap,

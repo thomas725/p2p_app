@@ -754,7 +754,6 @@ class _DmChatScreenState extends State<DmChatScreen>
             onReply: _onReply,
             onEdit: () => editSelection(_messages, isGroup: false),
             unreadCount: unreadCount,
-            unreadLabel: unreadBannerLabel(unreadCount),
             onJumpToBottom: () => forceJumpToBottom(_scrollController),
             onOpenPeerInfo: _openPeerInfo,
             onBubbleBodyTap: (_) => _openPeerInfo(_peerId),

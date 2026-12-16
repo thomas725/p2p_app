@@ -882,6 +882,12 @@ pub fn no_group_messages_placeholder() -> String {
     crate::fmt::no_group_messages_placeholder().to_owned()
 }
 
+/// Neutral unread-count label shared by frontends.
+#[must_use]
+pub fn unread_count_label(count: u32) -> Option<String> {
+    crate::fmt::unread_count_label(usize::try_from(count).unwrap_or(usize::MAX))
+}
+
 /// Canonical notice shown when messages were copied to the clipboard.
 #[must_use]
 pub fn messages_copied_notice(count: u32) -> String {

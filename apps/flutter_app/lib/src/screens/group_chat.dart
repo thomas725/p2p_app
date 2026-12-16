@@ -440,7 +440,6 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             onReply: _onReply,
             onEdit: () => editSelection(_messages, isGroup: true),
             unreadCount: unreadCount,
-            unreadLabel: unreadBannerLabel(unreadCount),
             onJumpToBottom: () => forceJumpToBottom(_scrollController),
             onOpenPeerInfo: widget.onOpenPeerInfo,
             onBubbleBodyTap: _openMessageSenderPeerInfo,
