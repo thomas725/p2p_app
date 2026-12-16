@@ -426,7 +426,7 @@ mod render_tests {
             .iter()
             .map(ratatui::buffer::Cell::symbol)
             .collect();
-        assert!(text.contains("Friend requests"), "got: {text:?}");
+        assert!(text.contains("Friend requests (0)"), "got: {text:?}");
         assert!(
             text.contains("No pending friend requests."),
             "got: {text:?}"
