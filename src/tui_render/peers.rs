@@ -7,11 +7,12 @@
 //! viewport index into the flattened `contact_table_plan`.
 
 use crate::tui_helpers::{
-    CONTACTS_NO_DISCOVERED_LABEL, CONTACTS_NO_FRIENDS_LABEL, ContactTableRowRef,
-    contact_table_friends_plan_len, contact_table_plan, contact_table_row,
-    contacts_discovered_section_label, contacts_friends_section_label, contacts_plan_to_visual,
-    contacts_requests_block_height, contacts_visual_row_count, peer_count_display,
-    peer_table_column_widths, peer_table_header_labels, peer_table_visible_range,
+    CONTACTS_EMPTY_LABEL, CONTACTS_NO_DISCOVERED_LABEL, CONTACTS_NO_FRIENDS_LABEL,
+    CONTACTS_NO_MATCH_LABEL, ContactTableRowRef, contact_table_friends_plan_len,
+    contact_table_plan, contact_table_row, contacts_discovered_section_label,
+    contacts_friends_section_label, contacts_plan_to_visual, contacts_requests_block_height,
+    contacts_visual_row_count, peer_count_display, peer_table_column_widths,
+    peer_table_header_labels, peer_table_visible_range,
 };
 use crate::tui_render_state::TuiRenderState;
 use ratatui::{
@@ -262,8 +263,8 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
 
     if plan.is_empty() {
         let msg = match state.contact_search_total {
-            Some(_) => "No contacts match.",
-            None => "No contacts yet.",
+            Some(_) => CONTACTS_NO_MATCH_LABEL,
+            None => CONTACTS_EMPTY_LABEL,
         };
         let empty = Paragraph::new(msg)
             .block(Block::default().title(title).borders(Borders::ALL))

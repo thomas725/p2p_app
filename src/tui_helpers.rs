@@ -424,6 +424,8 @@ pub fn contact_table_rows_range(
 ///
 pub const CONTACTS_NO_FRIENDS_LABEL: &str = "No friends yet.";
 pub const CONTACTS_NO_DISCOVERED_LABEL: &str = "No discovered peers.";
+pub const CONTACTS_EMPTY_LABEL: &str = "No contacts yet.";
+pub const CONTACTS_NO_MATCH_LABEL: &str = "No contacts match.";
 
 #[must_use]
 pub fn contacts_friends_section_label(count: usize) -> String {
