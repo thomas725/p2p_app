@@ -800,6 +800,12 @@ mod render_tests {
             p2p_app::fmt::unread_count_label(3).as_deref(),
             Some("3 new messages")
         );
+        // API wrapper matches the canonical fmt rule.
+        assert_eq!(p2p_app::api::unread_count_label(0), None);
+        assert_eq!(
+            p2p_app::api::unread_count_label(2).as_deref(),
+            Some("2 new messages")
+        );
     }
 
     #[test]
