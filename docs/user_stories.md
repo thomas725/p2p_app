@@ -86,9 +86,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 ## Diagnostics & logs
 - **Logs:** As a user, I can inspect recent logs, see the current log count,
   and copy/clear logs from both frontends; an empty log view shows a clear
-  placeholder. (TUI Log tab `Log (N)` title, `Ctrl+C` copy-all / `c` clear;
-  Flutter Log tab `Log (N)` title and copy/clear; covered by TUI render tests
-  and Flutter widget tests)
+  placeholder. (TUI Log tab `Log (N)` title, `Ctrl+C` copy-all / `c` clear,
+  with copy confirmation/empty notice; Flutter Log tab `Log (N)` title and
+  copy/clear; covered by TUI render tests and Flutter widget tests)
 
 ## Quality expectations
 - TUI and Flutter expose the same core behavior where platform-appropriate; Rust
