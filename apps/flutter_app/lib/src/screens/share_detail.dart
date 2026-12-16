@@ -619,7 +619,12 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       ).showSnackBar(SnackBar(content: Text(notice)));
     } catch (e) {
       if (!mounted) return;
-      _showActionMessage('Rename failed: $e');
+      final notice = await resolveNotice(
+        () => nodeApi.sharePublishFailedNotice(error: e.toString()),
+        fallback: 'Rename failed: $e',
+      );
+      if (!mounted) return;
+      _showActionMessage(notice);
     } finally {
       if (mounted) setState(() => _folderBusy = false);
     }
