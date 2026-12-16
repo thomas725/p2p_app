@@ -219,8 +219,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('share-discovery-error')), findsOneWidget);
-    expect(find.textContaining('Discovery failed'), findsOneWidget);
-    expect(find.textContaining('node not running'), findsOneWidget);
+    expect(
+      find.text('Could not request share list: Exception: node not running'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('accept failure shows an inline error and offers stay', (
@@ -244,7 +246,55 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('share-discovery-error')), findsOneWidget);
-    expect(find.textContaining('Add share failed'), findsOneWidget);
+    expect(
+      find.text('Could not add discovered share: Exception: invalid share'),
+      findsOneWidget,
+    );
     expect(find.text('Docs'), findsOneWidget);
+  });
+
+  testWidgets('discovery shows Rust-owned requested notice', (tester) async {
+    (nodeApi as FakeNodeApi).shareDiscoveryRequestedNoticeOverride =
+        ({required String peerId}) async => 'RUST-OWNED discovery: $peerId';
+    final offers = ValueNotifier<List<DiscoveredShare>>(const []);
+    addTearDown(offers.dispose);
+    await tester.pumpWidget(
+      discoveryApp(
+        peerIds: const ['peer-1'],
+        offers: offers,
+        onDiscover: (_) async {},
+        onAccept: (_) async {},
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('share-discovery-search')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED discovery: peer-1'), findsOneWidget);
+  });
+
+  testWidgets('accept shows Rust-owned added notice', (tester) async {
+    (nodeApi as FakeNodeApi).shareDiscoveredAddedNoticeOverride =
+        ({required String name, required String peerId}) async =>
+            'RUST-OWNED added: $name from $peerId';
+    final offers = ValueNotifier<List<DiscoveredShare>>([
+      (peerId: 'peer-1', offer: offer('share-a', 'Docs')),
+    ]);
+    addTearDown(offers.dispose);
+    await tester.pumpWidget(
+      discoveryApp(
+        peerIds: const ['peer-1'],
+        offers: offers,
+        onDiscover: (_) async {},
+        onAccept: (_) async {},
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('discovered-accept-peer-1-share-a')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED added: Docs from peer-1'), findsOneWidget);
   });
 }

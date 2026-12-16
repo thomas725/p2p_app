@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareOffer;
 import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show resolveNotice;
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
 
@@ -47,7 +48,13 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
     _noOffersFuture = nodeApi.shareDiscoveryNoOffersPlaceholder();
   }
 
-  Future<void> _perform(String label, Future<void> Function() action) async {
+  Future<void> _perform(
+    Future<void> Function() action, {
+    required Future<String> Function() successNotice,
+    required Future<String> Function(String error) failureNotice,
+    required String fallbackSuccess,
+    required String fallbackFailurePrefix,
+  }) async {
     if (_busy) return;
     setState(() {
       _busy = true;
@@ -55,9 +62,23 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
     });
     try {
       await action();
+      if (!mounted) return;
+      final notice = await resolveNotice(
+        successNotice,
+        fallback: fallbackSuccess,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = '$label failed: $e');
+      final notice = await resolveNotice(
+        () => failureNotice(e.toString()),
+        fallback: '$fallbackFailurePrefix: $e',
+      );
+      if (!mounted) return;
+      setState(() => _error = notice);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -66,11 +87,28 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
   Future<void> _discover() async {
     final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
     if (peerId == null) return;
-    await _perform('Discovery', () => widget.onDiscover(peerId));
+    await _perform(
+      () => widget.onDiscover(peerId),
+      successNotice: () =>
+          nodeApi.shareDiscoveryRequestedNotice(peerId: peerId),
+      failureNotice: (error) =>
+          nodeApi.shareDiscoveryRequestFailedNotice(error: error),
+      fallbackSuccess: 'Share discovery requested',
+      fallbackFailurePrefix: 'Discovery failed',
+    );
   }
 
-  Future<void> _accept(DiscoveredShare discovered) =>
-      _perform('Add share', () => widget.onAccept(discovered));
+  Future<void> _accept(DiscoveredShare discovered) => _perform(
+    () => widget.onAccept(discovered),
+    successNotice: () => nodeApi.shareDiscoveredAddedNotice(
+      name: discovered.offer.name,
+      peerId: discovered.peerId,
+    ),
+    failureNotice: (error) =>
+        nodeApi.shareDiscoveredAddFailedNotice(error: error),
+    fallbackSuccess: 'Added ${discovered.offer.name}',
+    fallbackFailurePrefix: 'Add share failed',
+  );
 
   @override
   Widget build(BuildContext context) {

@@ -1404,6 +1404,37 @@ class HttpNodeApi implements NodeApi {
       await _call('shareOfferBuildFailedNotice', {'error': error}) as String;
 
   @override
+  Future<String> shareDiscoveryRequestedNotice({
+    required String peerId,
+  }) async =>
+      await _call('shareDiscoveryRequestedNotice', {'peerId': peerId})
+          as String;
+
+  @override
+  Future<String> shareDiscoveryRequestFailedNotice({
+    required String error,
+  }) async =>
+      await _call('shareDiscoveryRequestFailedNotice', {'error': error})
+          as String;
+
+  @override
+  Future<String> shareDiscoveredAddedNotice({
+    required String name,
+    required String peerId,
+  }) async =>
+      await _call('shareDiscoveredAddedNotice', {
+            'name': name,
+            'peerId': peerId,
+          })
+          as String;
+
+  @override
+  Future<String> shareDiscoveredAddFailedNotice({
+    required String error,
+  }) async =>
+      await _call('shareDiscoveredAddFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({
     required String error,
   }) async =>

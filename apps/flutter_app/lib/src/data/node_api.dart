@@ -541,6 +541,21 @@ abstract class NodeApi {
   /// Canonical notice shown when building a share offer fails.
   Future<String> shareOfferBuildFailedNotice({required String error});
 
+  /// Canonical notice shown after share discovery was requested from a peer.
+  Future<String> shareDiscoveryRequestedNotice({required String peerId});
+
+  /// Canonical notice shown when requesting a share list fails.
+  Future<String> shareDiscoveryRequestFailedNotice({required String error});
+
+  /// Canonical notice shown after accepting a discovered share offer.
+  Future<String> shareDiscoveredAddedNotice({
+    required String name,
+    required String peerId,
+  });
+
+  /// Canonical notice shown when accepting a discovered share offer fails.
+  Future<String> shareDiscoveredAddFailedNotice({required String error});
+
   /// Canonical error shown when changing share visibility fails.
   Future<String> shareVisibilityChangeFailedNotice({required String error});
 

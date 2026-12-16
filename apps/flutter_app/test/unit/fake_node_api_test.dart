@@ -375,4 +375,45 @@ void main() {
       );
     },
   );
+
+  test(
+    'FakeNodeApi.shareDiscoveryRequestedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareDiscoveryRequestedNotice(peerId: 'peer-1'),
+        'Share discovery requested from peer-1',
+      );
+    },
+  );
+
+  test(
+    'FakeNodeApi.shareDiscoveryRequestFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareDiscoveryRequestFailedNotice(error: 'boom'),
+        'Could not request share list: boom',
+      );
+    },
+  );
+
+  test('FakeNodeApi.shareDiscoveredAddedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareDiscoveredAddedNotice(name: 'Docs', peerId: 'peer-1'),
+      'Added Docs from peer-1',
+    );
+  });
+
+  test(
+    'FakeNodeApi.shareDiscoveredAddFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareDiscoveredAddFailedNotice(error: 'boom'),
+        'Could not add discovered share: boom',
+      );
+    },
+  );
 }

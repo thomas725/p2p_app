@@ -423,6 +423,18 @@ pub fn share_discovery_request_failed_notice(error: &str) -> String {
     format!("Could not request share list: {error}")
 }
 
+/// Notice shown after accepting a discovered share offer.
+#[must_use]
+pub fn share_discovered_added_notice(name: &str, peer_id: &str) -> String {
+    format!("Added {name} from {peer_id}")
+}
+
+/// Error shown when accepting a discovered share offer fails.
+#[must_use]
+pub fn share_discovered_add_failed_notice(error: &str) -> String {
+    format!("Could not add discovered share: {error}")
+}
+
 /// Notice shown when publishing the initial share revision is requested.
 #[must_use]
 pub const fn share_initial_revision_no_previous_notice() -> &'static str {
@@ -940,6 +952,14 @@ mod tests {
         assert_eq!(
             share_discovery_request_failed_notice("boom"),
             "Could not request share list: boom"
+        );
+        assert_eq!(
+            share_discovered_added_notice("Docs", "peer-a"),
+            "Added Docs from peer-a"
+        );
+        assert_eq!(
+            share_discovered_add_failed_notice("boom"),
+            "Could not add discovered share: boom"
         );
         assert_eq!(
             share_initial_revision_no_previous_notice(),

@@ -694,6 +694,29 @@ Future<String> shareReadvertiseFailedNotice({required String error}) =>
 Future<String> shareOfferBuildFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiShareOfferBuildFailedNotice(error: error);
 
+/// Canonical notice shown after share discovery was requested from a peer.
+Future<String> shareDiscoveryRequestedNotice({required String peerId}) =>
+    RustLib.instance.api.crateApiShareDiscoveryRequestedNotice(peerId: peerId);
+
+/// Canonical notice shown when requesting a share list fails.
+Future<String> shareDiscoveryRequestFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiShareDiscoveryRequestFailedNotice(
+      error: error,
+    );
+
+/// Canonical notice shown after accepting a discovered share offer.
+Future<String> shareDiscoveredAddedNotice({
+  required String name,
+  required String peerId,
+}) => RustLib.instance.api.crateApiShareDiscoveredAddedNotice(
+  name: name,
+  peerId: peerId,
+);
+
+/// Canonical notice shown when accepting a discovered share offer fails.
+Future<String> shareDiscoveredAddFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiShareDiscoveredAddFailedNotice(error: error);
+
 /// Canonical error shown when changing share visibility fails.
 Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiShareVisibilityChangeFailedNotice(

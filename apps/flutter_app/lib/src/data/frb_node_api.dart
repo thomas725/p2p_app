@@ -711,6 +711,24 @@ class FrbNodeApi implements NodeApi {
       bridge.shareOfferBuildFailedNotice(error: error);
 
   @override
+  Future<String> shareDiscoveryRequestedNotice({required String peerId}) =>
+      bridge.shareDiscoveryRequestedNotice(peerId: peerId);
+
+  @override
+  Future<String> shareDiscoveryRequestFailedNotice({required String error}) =>
+      bridge.shareDiscoveryRequestFailedNotice(error: error);
+
+  @override
+  Future<String> shareDiscoveredAddedNotice({
+    required String name,
+    required String peerId,
+  }) => bridge.shareDiscoveredAddedNotice(name: name, peerId: peerId);
+
+  @override
+  Future<String> shareDiscoveredAddFailedNotice({required String error}) =>
+      bridge.shareDiscoveredAddFailedNotice(error: error);
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
       bridge.shareVisibilityChangeFailedNotice(error: error);
 

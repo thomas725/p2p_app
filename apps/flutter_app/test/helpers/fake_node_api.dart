@@ -1876,6 +1876,49 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Could not build share offer: $error');
   }
 
+  Future<String> Function({required String peerId})?
+  shareDiscoveryRequestedNoticeOverride;
+  @override
+  Future<String> shareDiscoveryRequestedNotice({required String peerId}) {
+    _record('shareDiscoveryRequestedNotice', {'peerId': peerId});
+    final override = shareDiscoveryRequestedNoticeOverride;
+    if (override != null) return override(peerId: peerId);
+    return Future.value('Share discovery requested from $peerId');
+  }
+
+  Future<String> Function({required String error})?
+  shareDiscoveryRequestFailedNoticeOverride;
+  @override
+  Future<String> shareDiscoveryRequestFailedNotice({required String error}) {
+    _record('shareDiscoveryRequestFailedNotice', {'error': error});
+    final override = shareDiscoveryRequestFailedNoticeOverride;
+    if (override != null) return override(error: error);
+    return Future.value('Could not request share list: $error');
+  }
+
+  Future<String> Function({required String name, required String peerId})?
+  shareDiscoveredAddedNoticeOverride;
+  @override
+  Future<String> shareDiscoveredAddedNotice({
+    required String name,
+    required String peerId,
+  }) {
+    _record('shareDiscoveredAddedNotice', {'name': name, 'peerId': peerId});
+    final override = shareDiscoveredAddedNoticeOverride;
+    if (override != null) return override(name: name, peerId: peerId);
+    return Future.value('Added $name from $peerId');
+  }
+
+  Future<String> Function({required String error})?
+  shareDiscoveredAddFailedNoticeOverride;
+  @override
+  Future<String> shareDiscoveredAddFailedNotice({required String error}) {
+    _record('shareDiscoveredAddFailedNotice', {'error': error});
+    final override = shareDiscoveredAddFailedNoticeOverride;
+    if (override != null) return override(error: error);
+    return Future.value('Could not add discovered share: $error');
+  }
+
   Future<String> Function({required String error})?
   shareVisibilityChangeFailedNoticeOverride;
 

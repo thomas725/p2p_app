@@ -97,12 +97,16 @@ pub fn accept_discovered_share(s: &mut super::super::state::AppState) {
                 .position(|row| row.share_id == share.share_id)
                 .unwrap_or(s.share_selection);
             s.select_share(position);
-            s.share_event_notice =
-                Some(format!("Added {} from {}", share.name, discovered.peer_id));
+            s.share_event_notice = Some(p2p_app::fmt::share_discovered_added_notice(
+                &share.name,
+                &discovered.peer_id,
+            ));
             p2plog_debug(format!("Accepted share offer: {}", share.share_id));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not add discovered share: {error}"));
+            s.popup = Some(p2p_app::fmt::share_discovered_add_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }

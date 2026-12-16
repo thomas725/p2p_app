@@ -879,6 +879,30 @@ pub fn share_offer_build_failed_notice(error: &str) -> String {
     crate::fmt::share_offer_build_failed_notice(error)
 }
 
+/// Canonical notice shown after share discovery was requested from a peer.
+#[must_use]
+pub fn share_discovery_requested_notice(peer_id: &str) -> String {
+    crate::fmt::share_discovery_requested_notice(peer_id)
+}
+
+/// Canonical notice shown when requesting a share list fails.
+#[must_use]
+pub fn share_discovery_request_failed_notice(error: &str) -> String {
+    crate::fmt::share_discovery_request_failed_notice(error)
+}
+
+/// Canonical notice shown after accepting a discovered share offer.
+#[must_use]
+pub fn share_discovered_added_notice(name: &str, peer_id: &str) -> String {
+    crate::fmt::share_discovered_added_notice(name, peer_id)
+}
+
+/// Canonical notice shown when accepting a discovered share offer fails.
+#[must_use]
+pub fn share_discovered_add_failed_notice(error: &str) -> String {
+    crate::fmt::share_discovered_add_failed_notice(error)
+}
+
 /// Canonical error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {

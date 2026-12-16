@@ -134,6 +134,28 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::share_offer_build_failed_notice("boom")),
         ),
         (
+            "shareDiscoveryRequestedNotice",
+            json!({"peerId": "peer-1"}),
+            json!(p2p_app::fmt::share_discovery_requested_notice("peer-1")),
+        ),
+        (
+            "shareDiscoveryRequestFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::share_discovery_request_failed_notice("boom")),
+        ),
+        (
+            "shareDiscoveredAddedNotice",
+            json!({"name": "Docs", "peerId": "peer-1"}),
+            json!(p2p_app::fmt::share_discovered_added_notice(
+                "Docs", "peer-1"
+            )),
+        ),
+        (
+            "shareDiscoveredAddFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::share_discovered_add_failed_notice("boom")),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),
