@@ -128,7 +128,7 @@ fn render_dm_broadcast_pane(
     }
 
     if broadcast_messages.is_empty() {
-        let para = Paragraph::new("No broadcast messages")
+        let para = Paragraph::new(crate::fmt::no_dm_broadcast_messages_placeholder())
             .block(bordered_block(format!("Broadcast from {short_id}")));
         f.render_widget(para, area);
         return;

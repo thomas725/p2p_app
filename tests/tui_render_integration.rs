@@ -744,6 +744,10 @@ mod render_tests {
             p2p_app::fmt::no_group_messages_placeholder(),
             "No messages in this group yet."
         );
+        assert_eq!(
+            p2p_app::fmt::no_dm_broadcast_messages_placeholder(),
+            "No broadcast messages"
+        );
     }
 
     #[test]

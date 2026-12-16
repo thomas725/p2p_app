@@ -629,6 +629,12 @@ pub const fn no_group_messages_placeholder() -> &'static str {
     "No messages in this group yet."
 }
 
+/// Placeholder shown when a DM has no broadcast messages from the peer.
+#[must_use]
+pub const fn no_dm_broadcast_messages_placeholder() -> &'static str {
+    "No broadcast messages"
+}
+
 /// Notice shown when logs were copied to the clipboard.
 #[must_use]
 pub const fn logs_copied_notice() -> &'static str {
