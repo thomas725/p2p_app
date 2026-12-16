@@ -10,7 +10,10 @@ import 'package:p2p_app_flutter/src/data/shares_json.dart'
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/screens/share_publish.dart';
+
+import '../helpers/fake_node_api.dart';
 
 MobileShare makeShare({String id = 'share-a', int revision = 2}) => MobileShare(
   shareId: id,
@@ -457,5 +460,25 @@ void main() {
           .value,
       isTrue,
     );
+  });
+
+  testWidgets('no peer shows Rust-owned publish notice after load', (tester) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi();
+    fake.sharePublishPeerRequiredNoticeOverride =
+        () async => 'RUST-OWNED: connect a peer to publish';
+    nodeApi = fake;
+    addTearDown(() => nodeApi = previous);
+
+    await tester.pumpWidget(
+      publishApp(
+        manifest: makeManifest(),
+        peerIds: const [],
+        onPublish: (_, _, _) async => throw Exception('unexpected'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED: connect a peer to publish'), findsOneWidget);
   });
 }
