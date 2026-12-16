@@ -944,7 +944,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Grants'), findsNothing);
-    expect(find.text('No manifest received yet.'), findsOneWidget);
+    expect(find.text('No manifest yet.'), findsOneWidget);
   });
 
   testWidgets('owner can change visibility through the injected setter', (

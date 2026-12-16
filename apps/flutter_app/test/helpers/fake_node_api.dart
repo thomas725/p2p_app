@@ -1229,6 +1229,15 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No shares yet.');
   }
 
+  Future<String> Function()? noShareManifestPlaceholderOverride;
+  @override
+  Future<String> noShareManifestPlaceholder() {
+    _record('noShareManifestPlaceholder');
+    final override = noShareManifestPlaceholderOverride;
+    if (override != null) return override();
+    return Future.value('No manifest yet.');
+  }
+
   Future<String> Function({required bool hasDiscoveredOffers})?
   emptySharesHintNeutralOverride;
   @override

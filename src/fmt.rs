@@ -661,6 +661,12 @@ pub fn share_last_event_label(notice: &str) -> String {
     format!("Last event: {notice}")
 }
 
+/// Placeholder shown when a share has no manifest yet.
+#[must_use]
+pub const fn no_share_manifest_placeholder() -> &'static str {
+    "No manifest yet."
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

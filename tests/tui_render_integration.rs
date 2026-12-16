@@ -828,6 +828,18 @@ mod render_tests {
     }
 
     #[test]
+    fn test_no_share_manifest_placeholder() {
+        assert_eq!(
+            p2p_app::fmt::no_share_manifest_placeholder(),
+            "No manifest yet."
+        );
+        assert_eq!(
+            p2p_app::api::no_share_manifest_placeholder(),
+            "No manifest yet."
+        );
+    }
+
+    #[test]
     fn test_unread_banner_label() {
         assert_eq!(p2p_app::tui_render::unread_banner_label(0), None);
         assert_eq!(

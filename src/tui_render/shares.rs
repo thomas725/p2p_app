@@ -102,7 +102,7 @@ fn push_grant_lines(
 /// plus the reload hint when the snapshot no longer matches the share revision.
 fn push_manifest_lines(lines: &mut Vec<String>, share: &Share, state: &TuiRenderState) {
     let Some(manifest) = share.manifest.as_ref() else {
-        lines.push("Files: no manifest yet".to_string());
+        lines.push(crate::fmt::no_share_manifest_placeholder().to_string());
         return;
     };
     lines.push(format!("Files ({}):", manifest.entries.len()));

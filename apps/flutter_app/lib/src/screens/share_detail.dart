@@ -691,7 +691,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     final manifest = _manifest;
     final children = <Widget>[];
     if (manifest == null) {
-      children.add(const Text('No manifest received yet.'));
+      children.add(
+        FutureBuilder<String>(
+          future: nodeApi.noShareManifestPlaceholder(),
+          builder: (context, snapshot) =>
+              Text(snapshot.data ?? 'No manifest yet.'),
+        ),
+      );
     } else if (manifest.entries.isEmpty) {
       children.add(const Text('The manifest is empty.'));
     } else {

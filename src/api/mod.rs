@@ -888,6 +888,12 @@ pub fn share_last_event_label(notice: &str) -> String {
     crate::fmt::share_last_event_label(notice)
 }
 
+/// Placeholder shown when a share has no manifest yet.
+#[must_use]
+pub fn no_share_manifest_placeholder() -> String {
+    crate::fmt::no_share_manifest_placeholder().to_owned()
+}
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 #[must_use]
 pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {
