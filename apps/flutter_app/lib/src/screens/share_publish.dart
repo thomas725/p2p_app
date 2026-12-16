@@ -89,30 +89,25 @@ class _SharePublishSectionState extends State<SharePublishSection> {
 
   Future<void> _loadNotices() async {
     final shareId = widget.share.shareId;
-    Future<String> safe(Future<String> Function() load, String fallback) async {
-      try {
-        return await load();
-      } catch (_) {
-        return fallback;
-      }
-    }
-
     final values = await Future.wait<String>([
-      safe(
+      resolveNotice(
         nodeApi.shareInitialRevisionNoPreviousNotice,
-        _initialRevisionNotice,
+        fallback: _initialRevisionNotice,
       ),
-      safe(
+      resolveNotice(
         nodeApi.shareManifestRefreshRequiredNotice,
-        _manifestRefreshRequiredNotice,
+        fallback: _manifestRefreshRequiredNotice,
       ),
-      safe(nodeApi.sharePublishPeerRequiredNotice, _publishPeerRequiredNotice),
-      safe(
+      resolveNotice(
+        nodeApi.sharePublishPeerRequiredNotice,
+        fallback: _publishPeerRequiredNotice,
+      ),
+      resolveNotice(
         () => nodeApi.shareManifestStaleForPublishNotice(shareId: shareId),
-        _staleManifestNotice,
+        fallback: _staleManifestNotice,
       ),
-      safe(nodeApi.shareManifestEmptyNotice, _manifestEmptyNotice),
-      safe(nodeApi.sharePublishSelectFilesHint, _selectFilesHint),
+      resolveNotice(nodeApi.shareManifestEmptyNotice, fallback: _manifestEmptyNotice),
+      resolveNotice(nodeApi.sharePublishSelectFilesHint, fallback: _selectFilesHint),
     ]);
     if (!mounted) return;
     setState(() {
