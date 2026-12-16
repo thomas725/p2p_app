@@ -664,6 +664,14 @@ mod render_tests {
     }
 
     #[test]
+    fn test_no_message_to_copy_notice() {
+        assert_eq!(
+            p2p_app::fmt::no_message_to_copy_notice(),
+            "No message to copy"
+        );
+    }
+
+    #[test]
     fn test_logs_nothing_to_copy_notice() {
         assert_eq!(
             p2p_app::fmt::logs_nothing_to_copy_notice(),

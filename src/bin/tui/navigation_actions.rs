@@ -155,6 +155,8 @@ pub(super) fn handle_clipboard_shortcut(
                 s.pending_clipboard.push(line);
                 s.popup = Some(p2p_app::fmt::message_copied_notice().to_string());
                 p2plog_debug("Copied message to clipboard".to_string());
+            } else {
+                s.popup = Some(p2p_app::fmt::no_message_to_copy_notice().to_string());
             }
             true
         }

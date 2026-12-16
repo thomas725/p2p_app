@@ -605,6 +605,12 @@ pub const fn message_copied_notice() -> &'static str {
     "Message copied to clipboard"
 }
 
+/// Notice shown when there is no message to copy.
+#[must_use]
+pub const fn no_message_to_copy_notice() -> &'static str {
+    "No message to copy"
+}
+
 /// Notice shown when logs were copied to the clipboard.
 #[must_use]
 pub const fn logs_copied_notice() -> &'static str {
