@@ -29,6 +29,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   send and receive group messages, keep group history in sync, reply/react,
   edit/delete my own local copies, and see unread state. (`group_chat_session_test.dart`
   incl. select-copy/delete simulations, TUI group + delete-flow usage-simulation tests)
+- **Unread banner:** As a user, when new messages arrive while scrolled up, I
+  see a clear unread count and can jump to the latest messages. (TUI unread
+  banner render/label tests; Flutter `messages_test.dart`,
+  `dm_chat_session_test.dart`, `group_chat_session_test.dart`)
 - **Validation feedback:** As a user, invalid group/share/network/nickname input
   shows a clear error and keeps my entered text so I can correct it. (Flutter
   dialog/inline-error tests; TUI prompt tests)
