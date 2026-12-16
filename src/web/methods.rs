@@ -1299,4 +1299,45 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn dispatches_new_placeholder_and_label_methods() {
+        let cases = [
+            (
+                "noMessagesYetPlaceholder",
+                json!(null),
+                json!(crate::fmt::no_messages_yet_placeholder()),
+            ),
+            (
+                "serviceNotRunningPlaceholder",
+                json!(null),
+                json!(crate::fmt::service_not_running_placeholder()),
+            ),
+            (
+                "noDmMessagesPlaceholder",
+                json!(null),
+                json!(crate::fmt::no_dm_messages_placeholder()),
+            ),
+            (
+                "noGroupMessagesPlaceholder",
+                json!(null),
+                json!(crate::fmt::no_group_messages_placeholder()),
+            ),
+            (
+                "messagesCopiedNotice",
+                json!({"count": 2}),
+                json!("2 messages copied"),
+            ),
+            ("unreadCountLabel", json!({"count": 0}), json!(null)),
+            (
+                "unreadCountLabel",
+                json!({"count": 3}),
+                json!("3 new messages"),
+            ),
+        ];
+        for (method, params, expected) in cases {
+            let value = dispatch(method, params).expect(method);
+            assert_eq!(value, expected, "{method}");
+        }
+    }
 }
