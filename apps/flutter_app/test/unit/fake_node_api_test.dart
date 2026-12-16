@@ -323,4 +323,56 @@ void main() {
       );
     },
   );
+
+  test(
+    'FakeNodeApi.shareManifestRequestedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareManifestRequestedNotice(peerId: 'peer-1'),
+        'Manifest requested from peer-1',
+      );
+    },
+  );
+
+  test(
+    'FakeNodeApi.shareManifestRequestFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareManifestRequestFailedNotice(error: 'boom'),
+        'Could not request share manifest: boom',
+      );
+    },
+  );
+
+  test('FakeNodeApi.shareReadvertisedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.shareReadvertisedNotice(peerId: 'peer-1'),
+      'Share re-advertised to peer-1',
+    );
+  });
+
+  test(
+    'FakeNodeApi.shareReadvertiseFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareReadvertiseFailedNotice(error: 'boom'),
+        'Could not re-advertise share: boom',
+      );
+    },
+  );
+
+  test(
+    'FakeNodeApi.shareOfferBuildFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareOfferBuildFailedNotice(error: 'boom'),
+        'Could not build share offer: boom',
+      );
+    },
+  );
 }
