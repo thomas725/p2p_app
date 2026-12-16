@@ -11,8 +11,7 @@ import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
-import 'package:p2p_app_flutter/src/util/notice.dart';
-import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show ConversationFocusGuard, pushFocusedConversation;

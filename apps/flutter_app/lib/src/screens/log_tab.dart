@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/screens/messages.dart';
-import 'package:p2p_app_flutter/src/util/notice.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
 /// Log tab: polls the Rust log buffer every second with copy-all and clear
 /// actions.

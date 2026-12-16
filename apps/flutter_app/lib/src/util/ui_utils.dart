@@ -86,3 +86,16 @@ NameOrigin _nameOriginFallback({
 String get defaultDbPath => isAndroid
     ? '/data/data/com.example.p2p_app_flutter/databases/p2p.db'
     : 'p2p.db';
+
+/// Resolves a Rust-owned notice, falling back to a local string only when the
+/// notice lookup itself fails (e.g. FRB not initialized in tests).
+Future<String> resolveNotice(
+  Future<String> Function() load, {
+  required String fallback,
+}) async {
+  try {
+    return await load();
+  } catch (_) {
+    return fallback;
+  }
+}

@@ -11,7 +11,7 @@ import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart'
     show openRemoteUrlOverride;
 import 'package:p2p_app_flutter/src/util/reply.dart';
-import 'package:p2p_app_flutter/src/util/notice.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 

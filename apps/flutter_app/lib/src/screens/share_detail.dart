@@ -17,10 +17,9 @@ import 'package:p2p_app_flutter/src/util/attachments.dart'
     show pickFileOverride;
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride, PickFilesOverride;
-import 'package:p2p_app_flutter/src/util/notice.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
-import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
 
 class ShareDetailScreen extends StatefulWidget {
   const ShareDetailScreen({
@@ -893,7 +892,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
             'Share is ${updated.kind} (public write: ${updated.publicWrite ? 'yes' : 'no'})',
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(notice)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } catch (e) {
       final message = await resolveNotice(
         () => nodeApi.shareVisibilityChangeFailedNotice(error: e.toString()),

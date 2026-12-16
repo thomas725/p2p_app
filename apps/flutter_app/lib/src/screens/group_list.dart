@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
-import 'package:p2p_app_flutter/src/util/notice.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
 /// Groups tab: the list of joined group chats plus a create/join button.
 /// Tapping a group opens its full-screen chat via [onOpenGroup]; creating a
@@ -128,10 +128,9 @@ class _GroupListState extends State<GroupList> {
               const SizedBox(width: 8),
               Text(
                 'Groups (${widget.groups.length})',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(color: cs.onPrimaryContainer),
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(color: cs.onPrimaryContainer),
               ),
               const Spacer(),
               IconButton(

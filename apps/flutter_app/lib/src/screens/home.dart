@@ -40,7 +40,6 @@ import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/blocklist.dart';
 import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
-import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show setFocusedConversation;
 import 'package:p2p_app_flutter/src/util/attachments.dart';

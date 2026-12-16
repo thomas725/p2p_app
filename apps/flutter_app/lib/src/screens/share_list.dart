@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
-import 'package:p2p_app_flutter/src/util/notice.dart';
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';

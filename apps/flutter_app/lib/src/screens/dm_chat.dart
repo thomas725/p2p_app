@@ -25,8 +25,7 @@ import 'package:p2p_app_flutter/src/util/notifications.dart'
 import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
-import 'package:p2p_app_flutter/src/util/notice.dart';
-import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
 /// How long an incoming "is typing" indicator stays visible without a refresh.
 const _typingTtl = Duration(seconds: 3);
