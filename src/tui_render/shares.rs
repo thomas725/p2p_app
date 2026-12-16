@@ -39,10 +39,10 @@ fn detail_lines(share: Option<&Share>, state: &TuiRenderState) -> Vec<String> {
             .map_or(&[], Vec::as_slice);
         lines.push(format!("Name: {}", share.name));
         lines.push(format!("ID: {}", share.share_id));
+        lines.push(format!("Kind: {}", kind_label(share.kind)));
         lines.push(format!(
-            "Kind: {} (writes: {})",
-            kind_label(share.kind),
-            if share.public_write { "allowed" } else { "no" },
+            "Public write: {}",
+            if share.public_write { "yes" } else { "no" }
         ));
         lines.push(format!("Owner: {}", share.owner_user_id));
         lines.push(format!(

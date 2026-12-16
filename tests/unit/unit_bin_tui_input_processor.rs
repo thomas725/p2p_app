@@ -9411,24 +9411,18 @@ fn test_share_visibility_keys_persist_and_reload() {
                 Some("Share is public (writes: no)")
             );
         }
-        assert!(
-            session
-                .frame_text()
-                .await
-                .contains("Kind: public (writes: no)")
-        );
+        let frame = session.frame_text().await;
+        assert!(frame.contains("Kind: public"), "got: {frame:?}");
+        assert!(frame.contains("Public write: no"), "got: {frame:?}");
 
         assert!(!session.press_char('w').await);
         assert_eq!(
             share_kind_and_write(&share_id),
             (p2p_app::shares::ShareKind::Public, true)
         );
-        assert!(
-            session
-                .frame_text()
-                .await
-                .contains("Kind: public (writes: allowed)")
-        );
+        let frame = session.frame_text().await;
+        assert!(frame.contains("Kind: public"), "got: {frame:?}");
+        assert!(frame.contains("Public write: yes"), "got: {frame:?}");
 
         assert!(!session.press_char('p').await);
         assert_eq!(
@@ -9436,12 +9430,9 @@ fn test_share_visibility_keys_persist_and_reload() {
             (p2p_app::shares::ShareKind::Private, false),
             "returning to private must clear anonymous writes"
         );
-        assert!(
-            session
-                .frame_text()
-                .await
-                .contains("Kind: private (writes: no)")
-        );
+        let frame = session.frame_text().await;
+        assert!(frame.contains("Kind: private"), "got: {frame:?}");
+        assert!(frame.contains("Public write: no"), "got: {frame:?}");
         assert_eq!(session.drain_commands().len(), 0);
     });
     close_share_grant_db();
