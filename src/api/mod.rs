@@ -720,6 +720,18 @@ pub fn location_share_stop_failed_notice(error: &str) -> String {
     crate::fmt::location_share_stop_failed_notice(error)
 }
 
+/// Canonical notice shown after a friend request was sent.
+#[must_use]
+pub fn friend_request_sent_notice(peer_id: &str) -> String {
+    crate::fmt::friend_request_sent_notice(peer_id)
+}
+
+/// Canonical error text shown when sending a friend request fails.
+#[must_use]
+pub fn friend_request_send_failed_notice(error: &str) -> String {
+    crate::fmt::friend_request_send_failed_notice(error)
+}
+
 /// Canonical notice shown when a peer ID lookup starts.
 #[must_use]
 pub fn peer_lookup_started_notice(peer_id: &str) -> String {

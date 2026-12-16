@@ -285,6 +285,18 @@ pub fn location_share_stop_failed_notice(error: &str) -> String {
     format!("Could not stop sharing: {error}")
 }
 
+/// Notice shown after a friend request was sent to a peer.
+#[must_use]
+pub fn friend_request_sent_notice(peer_id: &str) -> String {
+    format!("Friend request sent to {peer_id}")
+}
+
+/// Error shown when sending a friend request fails.
+#[must_use]
+pub fn friend_request_send_failed_notice(error: &str) -> String {
+    format!("Friend request failed: {error}")
+}
+
 /// Notice shown when a peer ID lookup starts.
 #[must_use]
 pub fn peer_lookup_started_notice(peer_id: &str) -> String {
@@ -1299,6 +1311,18 @@ mod tests {
         assert_eq!(
             location_share_stop_failed_notice("boom"),
             "Could not stop sharing: boom"
+        );
+    }
+
+    #[test]
+    fn friend_request_notice_strings_are_stable() {
+        assert_eq!(
+            friend_request_sent_notice("peer-1"),
+            "Friend request sent to peer-1"
+        );
+        assert_eq!(
+            friend_request_send_failed_notice("boom"),
+            "Friend request failed: boom"
         );
     }
 

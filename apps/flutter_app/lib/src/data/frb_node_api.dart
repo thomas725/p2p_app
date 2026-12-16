@@ -504,6 +504,14 @@ class FrbNodeApi implements NodeApi {
       bridge.locationShareStopFailedNotice(error: error);
 
   @override
+  Future<String> friendRequestSentNotice({required String peerId}) =>
+      bridge.friendRequestSentNotice(peerId: peerId);
+
+  @override
+  Future<String> friendRequestSendFailedNotice({required String error}) =>
+      bridge.friendRequestSendFailedNotice(error: error);
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) =>
       bridge.groupLeftNotice(displayName: displayName);
 

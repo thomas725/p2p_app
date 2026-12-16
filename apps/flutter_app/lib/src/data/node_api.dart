@@ -418,6 +418,12 @@ abstract class NodeApi {
   /// Canonical error text shown when location sharing cannot be stopped.
   Future<String> locationShareStopFailedNotice({required String error});
 
+  /// Canonical notice shown after a friend request was sent.
+  Future<String> friendRequestSentNotice({required String peerId});
+
+  /// Canonical error text shown when sending a friend request fails.
+  Future<String> friendRequestSendFailedNotice({required String error});
+
   /// Canonical confirmation text shown after leaving a group locally.
   Future<String> groupLeftNotice({required String displayName});
 

@@ -1370,6 +1370,27 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Could not stop sharing: $error');
   }
 
+  Future<String> Function({required String peerId})?
+  friendRequestSentNoticeOverride;
+
+  @override
+  Future<String> friendRequestSentNotice({required String peerId}) {
+    _record('friendRequestSentNotice', {'peerId': peerId});
+    final override = friendRequestSentNoticeOverride;
+    if (override != null) return override(peerId: peerId);
+    return Future.value('Friend request sent to $peerId');
+  }
+
+  Future<String> Function(String error)? friendRequestSendFailedNoticeOverride;
+
+  @override
+  Future<String> friendRequestSendFailedNotice({required String error}) {
+    _record('friendRequestSendFailedNotice', error);
+    final override = friendRequestSendFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Friend request failed: $error');
+  }
+
   Future<String> Function(String displayName)? groupLeftNoticeOverride;
 
   @override

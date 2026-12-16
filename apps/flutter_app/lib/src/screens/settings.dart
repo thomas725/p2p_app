@@ -1733,14 +1733,24 @@ class _SettingsState extends State<Settings> {
       await nodeApi.sendFriendRequest(peerId: peerId);
       widget.lastPeerLookup?.value = null;
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Friend request sent to $peerId')));
-    } catch (e) {
+      final notice = await resolveNotice(
+        () => nodeApi.friendRequestSentNotice(peerId: peerId),
+        fallback: 'Friend request sent to $peerId',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Friend request failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
+    } catch (e) {
+      if (!mounted) return;
+      final notice = await resolveNotice(
+        () => nodeApi.friendRequestSendFailedNotice(error: e.toString()),
+        fallback: 'Friend request failed: $e',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 

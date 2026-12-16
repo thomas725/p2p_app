@@ -582,6 +582,14 @@ Future<String> locationShareFailedNotice({required String error}) =>
 Future<String> locationShareStopFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiLocationShareStopFailedNotice(error: error);
 
+/// Canonical notice shown after a friend request was sent.
+Future<String> friendRequestSentNotice({required String peerId}) =>
+    RustLib.instance.api.crateApiFriendRequestSentNotice(peerId: peerId);
+
+/// Canonical error text shown when sending a friend request fails.
+Future<String> friendRequestSendFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiFriendRequestSendFailedNotice(error: error);
+
 /// Canonical notice shown when a peer ID lookup starts.
 Future<String> peerLookupStartedNotice({required String peerId}) =>
     RustLib.instance.api.crateApiPeerLookupStartedNotice(peerId: peerId);

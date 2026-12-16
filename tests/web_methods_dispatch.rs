@@ -253,6 +253,16 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::location_share_stop_failed_notice("boom")),
         ),
         (
+            "friendRequestSentNotice",
+            json!({"peerId": "peer-1"}),
+            json!(p2p_app::fmt::friend_request_sent_notice("peer-1")),
+        ),
+        (
+            "friendRequestSendFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::friend_request_send_failed_notice("boom")),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),

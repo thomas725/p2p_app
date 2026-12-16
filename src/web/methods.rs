@@ -669,6 +669,8 @@ fn is_notice_method(method: &str) -> bool {
             | "locationSettingsLoadFailedNotice"
             | "locationShareFailedNotice"
             | "locationShareStopFailedNotice"
+            | "friendRequestSentNotice"
+            | "friendRequestSendFailedNotice"
             | "groupLeftNotice"
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
@@ -742,7 +744,7 @@ fn is_notice_method(method: &str) -> bool {
             | "shareGrantRevokeFailedNotice"
     )
 }
-fn dial_lookup_notices(method: &str, params: Value) -> Result<Value, String> {
+fn peer_action_notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "dialingPeerNotice" => {
             #[derive(serde::Deserialize)]
@@ -780,6 +782,18 @@ fn dial_lookup_notices(method: &str, params: Value) -> Result<Value, String> {
         "locationShareFailedNotice" => error_notice(params, api::location_share_failed_notice),
         "locationShareStopFailedNotice" => {
             error_notice(params, api::location_share_stop_failed_notice)
+        }
+        "friendRequestSentNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                peer_id: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::friend_request_sent_notice(&p.peer_id))
+        }
+        "friendRequestSendFailedNotice" => {
+            error_notice(params, api::friend_request_send_failed_notice)
         }
         _ => Err(format!("unknown method: {method}")),
     }
@@ -958,7 +972,9 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         | "enterPeerIdToLookupNotice"
         | "locationSettingsLoadFailedNotice"
         | "locationShareFailedNotice"
-        | "locationShareStopFailedNotice" => dial_lookup_notices(method, params),
+        | "locationShareStopFailedNotice"
+        | "friendRequestSentNotice"
+        | "friendRequestSendFailedNotice" => peer_action_notices(method, params),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         other => share_notices(other, params),

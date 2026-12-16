@@ -219,6 +219,25 @@ void main() {
     },
   );
 
+  test('FakeNodeApi.friendRequestSentNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.friendRequestSentNotice(peerId: 'peer-1'),
+      'Friend request sent to peer-1',
+    );
+  });
+
+  test(
+    'FakeNodeApi.friendRequestSendFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.friendRequestSendFailedNotice(error: 'boom'),
+        'Friend request failed: boom',
+      );
+    },
+  );
+
   test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(
