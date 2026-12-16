@@ -673,6 +673,18 @@ pub const fn share_manifest_empty_placeholder() -> &'static str {
     "The manifest is empty."
 }
 
+/// Placeholder shown when share discovery has no connected peers.
+#[must_use]
+pub const fn share_discovery_no_peers_placeholder() -> &'static str {
+    "No connected peers. Discovery needs a peer."
+}
+
+/// Placeholder shown when no share offers were received yet.
+#[must_use]
+pub const fn share_discovery_no_offers_placeholder() -> &'static str {
+    "No offers received yet. Search a peer to see its shares."
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

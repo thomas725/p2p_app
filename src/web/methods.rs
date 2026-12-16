@@ -660,6 +660,8 @@ fn is_notice_method(method: &str) -> bool {
             | "noSharesYetPlaceholder"
             | "noShareManifestPlaceholder"
             | "shareManifestEmptyPlaceholder"
+            | "shareDiscoveryNoPeersPlaceholder"
+            | "shareDiscoveryNoOffersPlaceholder"
             | "noDmMessagesPlaceholder"
             | "noGroupMessagesPlaceholder"
             | "logsCopiedNotice"
@@ -717,6 +719,12 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "noShareManifestPlaceholder" => ok(crate::fmt::no_share_manifest_placeholder().to_owned()),
         "shareManifestEmptyPlaceholder" => {
             ok(crate::fmt::share_manifest_empty_placeholder().to_owned())
+        }
+        "shareDiscoveryNoPeersPlaceholder" => {
+            ok(crate::fmt::share_discovery_no_peers_placeholder().to_owned())
+        }
+        "shareDiscoveryNoOffersPlaceholder" => {
+            ok(crate::fmt::share_discovery_no_offers_placeholder().to_owned())
         }
         "noDmMessagesPlaceholder" => ok(crate::fmt::no_dm_messages_placeholder().to_owned()),
         "noGroupMessagesPlaceholder" => ok(crate::fmt::no_group_messages_placeholder().to_owned()),
@@ -1369,6 +1377,16 @@ mod tests {
                 "shareManifestEmptyPlaceholder",
                 json!(null),
                 json!(crate::fmt::share_manifest_empty_placeholder()),
+            ),
+            (
+                "shareDiscoveryNoPeersPlaceholder",
+                json!(null),
+                json!(crate::fmt::share_discovery_no_peers_placeholder()),
+            ),
+            (
+                "shareDiscoveryNoOffersPlaceholder",
+                json!(null),
+                json!(crate::fmt::share_discovery_no_offers_placeholder()),
             ),
             (
                 "emptySharesHintNeutral",

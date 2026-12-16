@@ -900,6 +900,18 @@ pub fn share_manifest_empty_placeholder() -> String {
     crate::fmt::share_manifest_empty_placeholder().to_owned()
 }
 
+/// Placeholder shown when share discovery has no connected peers.
+#[must_use]
+pub fn share_discovery_no_peers_placeholder() -> String {
+    crate::fmt::share_discovery_no_peers_placeholder().to_owned()
+}
+
+/// Placeholder shown when no share offers were received yet.
+#[must_use]
+pub fn share_discovery_no_offers_placeholder() -> String {
+    crate::fmt::share_discovery_no_offers_placeholder().to_owned()
+}
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 #[must_use]
 pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {

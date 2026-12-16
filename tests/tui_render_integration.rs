@@ -852,6 +852,26 @@ mod render_tests {
     }
 
     #[test]
+    fn test_share_discovery_placeholders() {
+        assert_eq!(
+            p2p_app::fmt::share_discovery_no_peers_placeholder(),
+            "No connected peers. Discovery needs a peer."
+        );
+        assert_eq!(
+            p2p_app::fmt::share_discovery_no_offers_placeholder(),
+            "No offers received yet. Search a peer to see its shares."
+        );
+        assert_eq!(
+            p2p_app::api::share_discovery_no_peers_placeholder(),
+            "No connected peers. Discovery needs a peer."
+        );
+        assert_eq!(
+            p2p_app::api::share_discovery_no_offers_placeholder(),
+            "No offers received yet. Search a peer to see its shares."
+        );
+    }
+
+    #[test]
     fn test_unread_banner_label() {
         assert_eq!(p2p_app::tui_render::unread_banner_label(0), None);
         assert_eq!(

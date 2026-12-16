@@ -10,6 +10,7 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
 import 'package:p2p_app_flutter/src/screens/share_discovery.dart';
 
 import '../helpers/fake_node_api.dart';
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 
 ShareOffer offer(String id, String name) => ShareOffer(
   shareId: id,
@@ -44,6 +45,8 @@ Future<void> selectPeer(WidgetTester tester, String peerId) async {
 }
 
 void main() {
+  setUp(() => nodeApi = FakeNodeApi());
+
   testWidgets('no peers explains why discovery is unavailable', (tester) async {
     final offers = ValueNotifier<List<DiscoveredShare>>(const []);
     addTearDown(offers.dispose);

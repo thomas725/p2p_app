@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/shares.dart' show ShareOffer;
+import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
@@ -36,6 +37,15 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
   String? _preferredPeerId;
   bool _busy = false;
   String? _error;
+  late final Future<String> _noPeersFuture;
+  late final Future<String> _noOffersFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _noPeersFuture = nodeApi.shareDiscoveryNoPeersPlaceholder();
+    _noOffersFuture = nodeApi.shareDiscoveryNoOffersPlaceholder();
+  }
 
   Future<void> _perform(String label, Future<void> Function() action) async {
     if (_busy) return;
@@ -97,7 +107,13 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
             ),
             const SizedBox(height: 12),
             if (widget.peerIds.isEmpty)
-              const Text('No connected peers. Discovery needs a peer.')
+              FutureBuilder<String>(
+                future: _noPeersFuture,
+                builder: (context, snapshot) => Text(
+                  snapshot.data ??
+                      'No connected peers. Discovery needs a peer.',
+                ),
+              )
             else ...[
               connectedPeerDropdown(
                 fieldKey: const Key('share-discovery-peer'),
@@ -128,9 +144,13 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
       valueListenable: widget.offers,
       builder: (context, offers, _) {
         if (offers.isEmpty) {
-          return const Center(
-            child: Text(
-              'No offers received yet. Search a peer to see its shares.',
+          return Center(
+            child: FutureBuilder<String>(
+              future: _noOffersFuture,
+              builder: (context, snapshot) => Text(
+                snapshot.data ??
+                    'No offers received yet. Search a peer to see its shares.',
+              ),
             ),
           );
         }

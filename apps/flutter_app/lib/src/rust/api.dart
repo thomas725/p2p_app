@@ -698,6 +698,14 @@ Future<String> noShareManifestPlaceholder() =>
 Future<String> shareManifestEmptyPlaceholder() =>
     RustLib.instance.api.crateApiShareManifestEmptyPlaceholder();
 
+/// Placeholder shown when share discovery has no connected peers.
+Future<String> shareDiscoveryNoPeersPlaceholder() =>
+    RustLib.instance.api.crateApiShareDiscoveryNoPeersPlaceholder();
+
+/// Placeholder shown when no share offers were received yet.
+Future<String> shareDiscoveryNoOffersPlaceholder() =>
+    RustLib.instance.api.crateApiShareDiscoveryNoOffersPlaceholder();
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
     RustLib.instance.api.crateApiEmptySharesHintNeutral(
