@@ -46,11 +46,14 @@ class ShareList extends StatefulWidget {
 
 class _ShareListState extends State<ShareList> {
   late Future<List<String>> _emptyStateFuture;
+  Future<String>? _lastEventFuture;
+  String? _lastEventNotice;
 
   @override
   void initState() {
     super.initState();
     _emptyStateFuture = _loadEmptyState();
+    _syncLastEventFuture();
   }
 
   @override
@@ -59,6 +62,21 @@ class _ShareListState extends State<ShareList> {
     if (oldWidget.hasDiscoveredOffers != widget.hasDiscoveredOffers) {
       _emptyStateFuture = _loadEmptyState();
     }
+    if (oldWidget.notice != widget.notice) {
+      _syncLastEventFuture();
+    }
+  }
+
+  void _syncLastEventFuture() {
+    final notice = widget.notice;
+    if (notice == null || notice.isEmpty) {
+      _lastEventNotice = null;
+      _lastEventFuture = null;
+      return;
+    }
+    if (_lastEventNotice == notice && _lastEventFuture != null) return;
+    _lastEventNotice = notice;
+    _lastEventFuture = nodeApi.shareLastEventLabel(notice: notice);
   }
 
   Future<List<String>> _loadEmptyState() => Future.wait<String>([
@@ -112,7 +130,7 @@ class _ShareListState extends State<ShareList> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             color: cs.surfaceContainerHighest,
             child: FutureBuilder<String>(
-              future: nodeApi.shareLastEventLabel(notice: notice),
+              future: _lastEventFuture,
               builder: (context, snapshot) => Text(
                 snapshot.data ?? 'Last event: $notice',
                 style: TextStyle(color: cs.onSurfaceVariant),
