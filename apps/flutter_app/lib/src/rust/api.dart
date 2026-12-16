@@ -632,6 +632,15 @@ Future<String> shareManifestRefreshRequiredNotice() =>
 Future<String> sharePublishPeerRequiredNotice() =>
     RustLib.instance.api.crateApiSharePublishPeerRequiredNotice();
 
+/// Canonical notice shown after share visibility changes.
+Future<String> shareVisibilityNotice({
+  required String kind,
+  required bool publicWrite,
+}) => RustLib.instance.api.crateApiShareVisibilityNotice(
+  kind: kind,
+  publicWrite: publicWrite,
+);
+
 /// Canonical error shown when changing share visibility fails.
 Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiShareVisibilityChangeFailedNotice(

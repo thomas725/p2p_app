@@ -496,6 +496,12 @@ abstract class NodeApi {
   /// Canonical hint shown when selecting manifest files to remove before publishing.
   Future<String> sharePublishSelectFilesHint();
 
+  /// Canonical notice shown after share visibility changes.
+  Future<String> shareVisibilityNotice({
+    required String kind,
+    required bool publicWrite,
+  });
+
   /// Canonical error shown when changing share visibility fails.
   Future<String> shareVisibilityChangeFailedNotice({required String error});
 

@@ -703,6 +703,7 @@ fn is_notice_method(method: &str) -> bool {
             | "shareManifestEmptyNotice"
             | "shareRevisionSubmittedNotice"
             | "sharePublishSelectFilesHint"
+            | "shareVisibilityNotice"
             | "shareVisibilityChangeFailedNotice"
             | "shareGrantSetFailedNotice"
             | "shareGrantRevokeFailedNotice"
@@ -833,6 +834,16 @@ fn share_notices(method: &str, params: Value) -> Result<Value, String> {
             }
             let p: P = parse(params)?;
             ok(api::share_revision_submitted_notice(p.revision))
+        }
+        "shareVisibilityNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                kind: String,
+                public_write: bool,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_visibility_notice(&p.kind, p.public_write))
         }
         "shareVisibilityChangeFailedNotice" => {
             error_notice(params, api::share_visibility_change_failed_notice)

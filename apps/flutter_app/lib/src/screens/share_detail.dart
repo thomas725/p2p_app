@@ -882,6 +882,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       final updated = await setter(_share.shareId, kind, publicWrite);
       if (!mounted) return;
       setState(() => _share = updated);
+      final notice = await resolveNotice(
+        () => nodeApi.shareVisibilityNotice(
+          kind: updated.kind,
+          publicWrite: updated.publicWrite,
+        ),
+        fallback:
+            'Share is ${updated.kind} (public write: ${updated.publicWrite ? 'yes' : 'no'})',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(notice)));
     } catch (e) {
       final message = await resolveNotice(
         () => nodeApi.shareVisibilityChangeFailedNotice(error: e.toString()),

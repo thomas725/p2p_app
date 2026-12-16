@@ -1722,6 +1722,22 @@ class FakeNodeApi implements NodeApi {
     return Future.value("Select files to remove from the owner's manifest:");
   }
 
+  Future<String> Function({required String kind, required bool publicWrite})?
+  shareVisibilityNoticeOverride;
+
+  @override
+  Future<String> shareVisibilityNotice({
+    required String kind,
+    required bool publicWrite,
+  }) {
+    _record('shareVisibilityNotice', {'kind': kind, 'publicWrite': publicWrite});
+    final override = shareVisibilityNoticeOverride;
+    if (override != null) return override(kind: kind, publicWrite: publicWrite);
+    return Future.value(
+      'Share is $kind (public write: ${publicWrite ? 'yes' : 'no'})',
+    );
+  }
+
   Future<String> Function({required String error})?
   shareVisibilityChangeFailedNoticeOverride;
 

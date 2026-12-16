@@ -816,6 +816,12 @@ pub fn share_publish_peer_required_notice() -> String {
     crate::fmt::share_publish_peer_required_notice().to_owned()
 }
 
+/// Canonical notice shown after share visibility changes.
+#[must_use]
+pub fn share_visibility_notice(kind: &str, public_write: bool) -> String {
+    crate::fmt::share_visibility_notice(kind, public_write)
+}
+
 /// Canonical error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {

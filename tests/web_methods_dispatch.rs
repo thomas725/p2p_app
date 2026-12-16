@@ -76,6 +76,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"notice": "share updated"}),
             json!("Last event: share updated"),
         ),
+        (
+            "shareVisibilityNotice",
+            json!({"kind": "public", "publicWrite": false}),
+            json!(p2p_app::fmt::share_visibility_notice("public", false)),
+        ),
     ];
 
     for (method, params, expected) in cases {

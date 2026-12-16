@@ -995,6 +995,32 @@ void main() {
     expect(tester.widget<Switch>(find.byType(Switch)).value, isTrue);
   });
 
+  testWidgets('visibility change shows Rust-owned notice', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: makeShare('share-a', name: 'Docs', kind: 'private'),
+          loadManifest: (_) async => null,
+          loadGrants: (_) async => const [],
+          ownUserId: 'user-owner',
+          onSetVisibility: (shareId, kind, publicWrite) async => makeShare(
+            shareId,
+            name: 'Docs',
+            kind: kind,
+            publicWrite: publicWrite,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('share-visibility-public')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.text('Share is public (public write: no)'), findsOneWidget);
+  });
+
   testWidgets('peer-owned shares have no visibility controls', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

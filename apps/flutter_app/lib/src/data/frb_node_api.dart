@@ -644,6 +644,12 @@ class FrbNodeApi implements NodeApi {
       bridge.sharePublishSelectFilesHint();
 
   @override
+  Future<String> shareVisibilityNotice({
+    required String kind,
+    required bool publicWrite,
+  }) => bridge.shareVisibilityNotice(kind: kind, publicWrite: publicWrite);
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
       bridge.shareVisibilityChangeFailedNotice(error: error);
 

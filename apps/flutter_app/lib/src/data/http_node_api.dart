@@ -1323,6 +1323,17 @@ class HttpNodeApi implements NodeApi {
       await _call('sharePublishSelectFilesHint') as String;
 
   @override
+  Future<String> shareVisibilityNotice({
+    required String kind,
+    required bool publicWrite,
+  }) async =>
+      await _call('shareVisibilityNotice', {
+            'kind': kind,
+            'publicWrite': publicWrite,
+          })
+          as String;
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({
     required String error,
   }) async =>
