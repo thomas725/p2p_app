@@ -1012,4 +1012,28 @@ void _muteMarkerTests() {
     expect(find.text('No pending friend requests.'), findsOneWidget);
     expect(find.text('No discovered peers.'), findsOneWidget);
   });
+
+  testWidgets('tapping discovered peer DM in sectioned list opens that peer', (
+    tester,
+  ) async {
+    final rows = [
+      contact(id: 'friend-1', name: 'Alice', isUser: true),
+      contact(id: 'disc-1', name: 'Bob', isUser: false),
+    ];
+    final openedDm = <String>[];
+    await tester.pumpWidget(
+      _app(
+        rows: rows,
+        sortOverride: _sortLikeRust,
+        onOpenDm: (_, d) => openedDm.add(d.peerId),
+      ),
+    );
+    await tester.pump();
+
+    await tester.ensureVisible(find.byKey(const Key('dm-disc-1.best')));
+    await tester.tap(find.byKey(const Key('dm-disc-1.best')));
+    await tester.pump();
+
+    expect(openedDm, ['disc-1']);
+  });
 }
