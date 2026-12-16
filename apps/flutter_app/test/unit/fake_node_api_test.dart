@@ -149,6 +149,46 @@ void main() {
     },
   );
 
+  test('FakeNodeApi.dialingPeerNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.dialingPeerNotice(address: '/ip4/1.2.3.4/tcp/4001'),
+      'Dialing /ip4/1.2.3.4/tcp/4001\u{2026}',
+    );
+  });
+
+  test('FakeNodeApi.dialPeerFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.dialPeerFailedNotice(
+        address: '/ip4/1.2.3.4/tcp/4001',
+        error: 'boom',
+      ),
+      'Could not dial /ip4/1.2.3.4/tcp/4001: boom',
+    );
+  });
+
+  test('FakeNodeApi.peerLookupStartedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.peerLookupStartedNotice(peerId: 'peer-1'),
+      'Looking up peer-1\u{2026}',
+    );
+  });
+
+  test('FakeNodeApi.peerLookupFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.peerLookupFailedNotice(error: 'boom'),
+      'Peer lookup failed: boom',
+    );
+  });
+
+  test('FakeNodeApi.enterPeerIdToLookupNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(await api.enterPeerIdToLookupNotice(), 'Enter a peer ID to look up');
+  });
+
   test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(

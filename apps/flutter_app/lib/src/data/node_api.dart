@@ -391,6 +391,24 @@ abstract class NodeApi {
   /// Canonical error text shown when a network peer cannot be removed.
   Future<String> networkPeerNotRemovedNotice({required String error});
 
+  /// Canonical notice shown while a manual dial starts.
+  Future<String> dialingPeerNotice({required String address});
+
+  /// Canonical error text shown when a manual dial fails.
+  Future<String> dialPeerFailedNotice({
+    required String address,
+    required String error,
+  });
+
+  /// Canonical notice shown when a peer ID lookup starts.
+  Future<String> peerLookupStartedNotice({required String peerId});
+
+  /// Canonical error text shown when a peer ID lookup fails.
+  Future<String> peerLookupFailedNotice({required String error});
+
+  /// Canonical notice shown when a peer lookup has no peer ID.
+  Future<String> enterPeerIdToLookupNotice();
+
   /// Canonical confirmation text shown after leaving a group locally.
   Future<String> groupLeftNotice({required String displayName});
 

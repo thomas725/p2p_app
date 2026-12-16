@@ -1577,37 +1577,63 @@ class _SettingsState extends State<Settings> {
     try {
       await nodeApi.dialPeer(address: address);
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Dialing $address…')));
-    } catch (e) {
+      final notice = await resolveNotice(
+        () => nodeApi.dialingPeerNotice(address: address),
+        fallback: 'Dialing $address…',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not dial $address: $e')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
+    } catch (e) {
+      if (!mounted) return;
+      final notice = await resolveNotice(
+        () =>
+            nodeApi.dialPeerFailedNotice(address: address, error: e.toString()),
+        fallback: 'Could not dial $address: $e',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 
   Future<void> _lookupPeer() async {
     final peerId = _peerLookupController.text.trim();
     if (peerId.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a peer ID to look up')),
+      final notice = await resolveNotice(
+        nodeApi.enterPeerIdToLookupNotice,
+        fallback: 'Enter a peer ID to look up',
       );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
       return;
     }
     try {
       await nodeApi.lookupPeer(peerId: peerId);
       _peerLookupController.clear();
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Looking up $peerId…')));
-    } catch (e) {
+      final notice = await resolveNotice(
+        () => nodeApi.peerLookupStartedNotice(peerId: peerId),
+        fallback: 'Looking up $peerId…',
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Peer lookup failed: $e')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
+    } catch (e) {
+      if (!mounted) return;
+      final notice = await resolveNotice(
+        () => nodeApi.peerLookupFailedNotice(error: e.toString()),
+        fallback: 'Peer lookup failed: $e',
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 

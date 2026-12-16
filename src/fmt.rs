@@ -255,6 +255,36 @@ pub fn network_peer_not_removed_notice(error: &str) -> String {
     format!("Network peer not removed: {error}")
 }
 
+/// Notice shown while a manual dial to a peer address starts.
+#[must_use]
+pub fn dialing_peer_notice(address: &str) -> String {
+    format!("Dialing {address}\u{2026}")
+}
+
+/// Error shown when a manual dial to a peer address fails.
+#[must_use]
+pub fn dial_peer_failed_notice(address: &str, error: &str) -> String {
+    format!("Could not dial {address}: {error}")
+}
+
+/// Notice shown when a peer ID lookup starts.
+#[must_use]
+pub fn peer_lookup_started_notice(peer_id: &str) -> String {
+    format!("Looking up {peer_id}\u{2026}")
+}
+
+/// Error shown when a peer ID lookup fails.
+#[must_use]
+pub fn peer_lookup_failed_notice(error: &str) -> String {
+    format!("Peer lookup failed: {error}")
+}
+
+/// Notice shown when a peer lookup is submitted without a peer ID.
+#[must_use]
+pub const fn enter_peer_id_to_lookup_notice() -> &'static str {
+    "Enter a peer ID to look up"
+}
+
 /// Confirmation shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {
@@ -1235,6 +1265,30 @@ mod tests {
         assert_eq!(
             network_peer_not_removed_notice("boom"),
             "Network peer not removed: boom"
+        );
+    }
+
+    #[test]
+    fn dial_and_lookup_notice_strings_are_stable() {
+        assert_eq!(
+            dialing_peer_notice("/ip4/1.2.3.4/tcp/4001"),
+            "Dialing /ip4/1.2.3.4/tcp/4001\u{2026}"
+        );
+        assert_eq!(
+            dial_peer_failed_notice("/ip4/1.2.3.4/tcp/4001", "boom"),
+            "Could not dial /ip4/1.2.3.4/tcp/4001: boom"
+        );
+        assert_eq!(
+            peer_lookup_started_notice("peer-1"),
+            "Looking up peer-1\u{2026}"
+        );
+        assert_eq!(
+            peer_lookup_failed_notice("boom"),
+            "Peer lookup failed: boom"
+        );
+        assert_eq!(
+            enter_peer_id_to_lookup_notice(),
+            "Enter a peer ID to look up"
         );
     }
 

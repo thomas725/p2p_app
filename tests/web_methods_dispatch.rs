@@ -210,6 +210,34 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::network_peer_not_removed_notice("boom")),
         ),
         (
+            "dialingPeerNotice",
+            json!({"address": "/ip4/1.2.3.4/tcp/4001"}),
+            json!(p2p_app::fmt::dialing_peer_notice("/ip4/1.2.3.4/tcp/4001")),
+        ),
+        (
+            "dialPeerFailedNotice",
+            json!({"address": "/ip4/1.2.3.4/tcp/4001", "error": "boom"}),
+            json!(p2p_app::fmt::dial_peer_failed_notice(
+                "/ip4/1.2.3.4/tcp/4001",
+                "boom"
+            )),
+        ),
+        (
+            "peerLookupStartedNotice",
+            json!({"peerId": "peer-1"}),
+            json!(p2p_app::fmt::peer_lookup_started_notice("peer-1")),
+        ),
+        (
+            "peerLookupFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::peer_lookup_failed_notice("boom")),
+        ),
+        (
+            "enterPeerIdToLookupNotice",
+            json!({}),
+            json!(p2p_app::fmt::enter_peer_id_to_lookup_notice()),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),

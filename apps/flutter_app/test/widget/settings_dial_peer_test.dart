@@ -70,7 +70,10 @@ void main() {
     await _openDialAndSubmit(tester, '/ip4/203.0.113.9/tcp/4001');
 
     expect(fake.calls.where((call) => call.method == 'dialPeer'), hasLength(1));
-    expect(fake.calls.last.argument, '/ip4/203.0.113.9/tcp/4001');
+    expect(
+      fake.calls.singleWhere((call) => call.method == 'dialPeer').argument,
+      '/ip4/203.0.113.9/tcp/4001',
+    );
     expect(find.textContaining('Dialing'), findsOneWidget);
   });
 
@@ -94,12 +97,56 @@ void main() {
   ) async {
     _useTallSurface(tester);
     fake.dialPeerOverride = (_) => throw StateError('invalid multiaddr');
+    fake.dialPeerFailedNoticeOverride =
+        ({required String address, required String error}) async =>
+            'RUST-OWNED dial fail: $address: $error';
 
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
     await _openDialAndSubmit(tester, 'not-a-multiaddr');
 
-    expect(find.textContaining('Could not dial'), findsOneWidget);
-    expect(find.textContaining('invalid multiaddr'), findsOneWidget);
+    expect(
+      find.text(
+        'RUST-OWNED dial fail: not-a-multiaddr: Bad state: invalid multiaddr',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('lookup failure shows the Rust-owned notice', (tester) async {
+    _useTallSurface(tester);
+    fake.lookupPeerOverride = (_) async => throw StateError('no route');
+    fake.peerLookupFailedNoticeOverride = (error) async =>
+        'RUST-OWNED lookup fail: $error';
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('peer-lookup-field')),
+      '12D3KooWpeer',
+    );
+    await tester.tap(find.byKey(const Key('peer-lookup-button')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('RUST-OWNED lookup fail: Bad state: no route'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('empty lookup shows the Rust-owned enter-peer-id notice', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    fake.enterPeerIdToLookupNoticeOverride = () async =>
+        'RUST-OWNED: enter a peer id';
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('peer-lookup-button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED: enter a peer id'), findsOneWidget);
+    expect(fake.calls.where((call) => call.method == 'lookupPeer'), isEmpty);
   });
 }

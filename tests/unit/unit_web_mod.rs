@@ -363,6 +363,15 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         })
     );
     let response =
+        frame(r#"{"id": 11623, "method": "enterPeerIdToLookupNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({
+            "id": 11623,
+            "ok": crate::fmt::enter_peer_id_to_lookup_notice()
+        })
+    );
+    let response =
         frame(r#"{"id": 1163, "method": "shareManifestStaleForPublishNotice", "params": null}"#)
             .await;
     assert!(
@@ -1740,6 +1749,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "sharePublishPeerRequiredNotice",
         "shareRenamePeerRequiredNotice",
         "networkPeerSavedNotice",
+        "enterPeerIdToLookupNotice",
         "shareManifestEmptyNotice",
         "sharePublishSelectFilesHint",
         "listLocationRecipients",

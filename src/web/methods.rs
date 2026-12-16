@@ -661,6 +661,11 @@ fn is_notice_method(method: &str) -> bool {
             | "networkPeerSavedNotice"
             | "networkPeerNotSavedNotice"
             | "networkPeerNotRemovedNotice"
+            | "dialingPeerNotice"
+            | "dialPeerFailedNotice"
+            | "peerLookupStartedNotice"
+            | "peerLookupFailedNotice"
+            | "enterPeerIdToLookupNotice"
             | "groupLeftNotice"
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
@@ -734,6 +739,42 @@ fn is_notice_method(method: &str) -> bool {
             | "shareGrantRevokeFailedNotice"
     )
 }
+fn dial_lookup_notices(method: &str, params: Value) -> Result<Value, String> {
+    match method {
+        "dialingPeerNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                address: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::dialing_peer_notice(&p.address))
+        }
+        "dialPeerFailedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                address: String,
+                error: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::dial_peer_failed_notice(&p.address, &p.error))
+        }
+        "peerLookupStartedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                peer_id: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::peer_lookup_started_notice(&p.peer_id))
+        }
+        "peerLookupFailedNotice" => error_notice(params, api::peer_lookup_failed_notice),
+        "enterPeerIdToLookupNotice" => ok(api::enter_peer_id_to_lookup_notice()),
+        _ => Err(format!("unknown method: {method}")),
+    }
+}
+
 fn settings_notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "networkPeerSavedNotice" => ok(api::network_peer_saved_notice()),
@@ -772,7 +813,31 @@ fn location_track_notices(method: &str, params: Value) -> Result<Value, String> 
     }
 }
 
-fn notices(method: &str, params: Value) -> Result<Value, String> {
+fn is_placeholder_notice(method: &str) -> bool {
+    matches!(
+        method,
+        |"messageBodyEmptyNotice"| "noMessagesYetPlaceholder"
+            | "serviceNotRunningPlaceholder"
+            | "offlineLabel"
+            | "noSharesYetPlaceholder"
+            | "noShareManifestPlaceholder"
+            | "shareManifestEmptyPlaceholder"
+            | "noShareGrantsPlaceholder"
+            | "shareNetworkNoPeersPlaceholder"
+            | "shareDiscoveryNoPeersPlaceholder"
+            | "shareDiscoveryNoOffersPlaceholder"
+            | "shareLocalRootNotBound"
+            | "noDmMessagesPlaceholder"
+            | "noGroupMessagesPlaceholder"
+            | "logsCopiedNotice"
+            | "logsNothingToCopyNotice"
+            | "logsCopyFailedNotice"
+            | "logsClearFailedNotice"
+            | "messagesCopyFailedNotice"
+    )
+}
+
+fn placeholder_notices(method: &str) -> Result<Value, String> {
     match method {
         "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
         "noMessagesYetPlaceholder" => ok(crate::fmt::no_messages_yet_placeholder().to_owned()),
@@ -803,6 +868,15 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "logsCopyFailedNotice" => ok(crate::fmt::logs_copy_failed_notice().to_owned()),
         "logsClearFailedNotice" => ok(crate::fmt::logs_clear_failed_notice().to_owned()),
         "messagesCopyFailedNotice" => ok(crate::fmt::messages_copy_failed_notice().to_owned()),
+        _ => Err(format!("unknown method: {method}")),
+    }
+}
+
+fn notices(method: &str, params: Value) -> Result<Value, String> {
+    if is_placeholder_notice(method) {
+        return placeholder_notices(method);
+    }
+    match method {
         "messagesCopiedNotice" => {
             #[derive(serde::Deserialize)]
             struct P {
@@ -867,6 +941,11 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         | "networkPeerNotSavedNotice"
         | "networkPeerNotRemovedNotice"
         | "networkPeerSavedNotice" => settings_notices(method, params),
+        "dialingPeerNotice"
+        | "dialPeerFailedNotice"
+        | "peerLookupStartedNotice"
+        | "peerLookupFailedNotice"
+        | "enterPeerIdToLookupNotice" => dial_lookup_notices(method, params),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         other => share_notices(other, params),

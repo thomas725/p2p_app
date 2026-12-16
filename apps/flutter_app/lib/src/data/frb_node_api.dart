@@ -470,6 +470,28 @@ class FrbNodeApi implements NodeApi {
       bridge.networkPeerNotRemovedNotice(error: error);
 
   @override
+  Future<String> dialingPeerNotice({required String address}) =>
+      bridge.dialingPeerNotice(address: address);
+
+  @override
+  Future<String> dialPeerFailedNotice({
+    required String address,
+    required String error,
+  }) => bridge.dialPeerFailedNotice(address: address, error: error);
+
+  @override
+  Future<String> peerLookupStartedNotice({required String peerId}) =>
+      bridge.peerLookupStartedNotice(peerId: peerId);
+
+  @override
+  Future<String> peerLookupFailedNotice({required String error}) =>
+      bridge.peerLookupFailedNotice(error: error);
+
+  @override
+  Future<String> enterPeerIdToLookupNotice() =>
+      bridge.enterPeerIdToLookupNotice();
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) =>
       bridge.groupLeftNotice(displayName: displayName);
 

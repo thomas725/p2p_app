@@ -557,6 +557,31 @@ Future<String> networkPeerNotSavedNotice({required String error}) =>
 Future<String> networkPeerNotRemovedNotice({required String error}) =>
     RustLib.instance.api.crateApiNetworkPeerNotRemovedNotice(error: error);
 
+/// Canonical notice shown while a manual dial starts.
+Future<String> dialingPeerNotice({required String address}) =>
+    RustLib.instance.api.crateApiDialingPeerNotice(address: address);
+
+/// Canonical error text shown when a manual dial fails.
+Future<String> dialPeerFailedNotice({
+  required String address,
+  required String error,
+}) => RustLib.instance.api.crateApiDialPeerFailedNotice(
+  address: address,
+  error: error,
+);
+
+/// Canonical notice shown when a peer ID lookup starts.
+Future<String> peerLookupStartedNotice({required String peerId}) =>
+    RustLib.instance.api.crateApiPeerLookupStartedNotice(peerId: peerId);
+
+/// Canonical error text shown when a peer ID lookup fails.
+Future<String> peerLookupFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiPeerLookupFailedNotice(error: error);
+
+/// Canonical notice shown when a peer lookup has no peer ID.
+Future<String> enterPeerIdToLookupNotice() =>
+    RustLib.instance.api.crateApiEnterPeerIdToLookupNotice();
+
 /// Canonical confirmation text shown after leaving a group locally.
 Future<String> groupLeftNotice({required String displayName}) =>
     RustLib.instance.api.crateApiGroupLeftNotice(displayName: displayName);

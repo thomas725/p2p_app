@@ -1141,6 +1141,30 @@ class HttpNodeApi implements NodeApi {
       await _call('networkPeerNotRemovedNotice', {'error': error}) as String;
 
   @override
+  Future<String> dialingPeerNotice({required String address}) async =>
+      await _call('dialingPeerNotice', {'address': address}) as String;
+
+  @override
+  Future<String> dialPeerFailedNotice({
+    required String address,
+    required String error,
+  }) async =>
+      await _call('dialPeerFailedNotice', {'address': address, 'error': error})
+          as String;
+
+  @override
+  Future<String> peerLookupStartedNotice({required String peerId}) async =>
+      await _call('peerLookupStartedNotice', {'peerId': peerId}) as String;
+
+  @override
+  Future<String> peerLookupFailedNotice({required String error}) async =>
+      await _call('peerLookupFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> enterPeerIdToLookupNotice() async =>
+      await _call('enterPeerIdToLookupNotice') as String;
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) async =>
       await _call('groupLeftNotice', {'displayName': displayName}) as String;
 

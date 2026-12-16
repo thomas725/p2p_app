@@ -1284,6 +1284,61 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Network peer not removed: $error');
   }
 
+  Future<String> Function({required String address})? dialingPeerNoticeOverride;
+
+  @override
+  Future<String> dialingPeerNotice({required String address}) {
+    _record('dialingPeerNotice', {'address': address});
+    final override = dialingPeerNoticeOverride;
+    if (override != null) return override(address: address);
+    return Future.value('Dialing $address\u{2026}');
+  }
+
+  Future<String> Function({required String address, required String error})?
+  dialPeerFailedNoticeOverride;
+
+  @override
+  Future<String> dialPeerFailedNotice({
+    required String address,
+    required String error,
+  }) {
+    _record('dialPeerFailedNotice', {'address': address, 'error': error});
+    final override = dialPeerFailedNoticeOverride;
+    if (override != null) return override(address: address, error: error);
+    return Future.value('Could not dial $address: $error');
+  }
+
+  Future<String> Function({required String peerId})?
+  peerLookupStartedNoticeOverride;
+
+  @override
+  Future<String> peerLookupStartedNotice({required String peerId}) {
+    _record('peerLookupStartedNotice', {'peerId': peerId});
+    final override = peerLookupStartedNoticeOverride;
+    if (override != null) return override(peerId: peerId);
+    return Future.value('Looking up $peerId\u{2026}');
+  }
+
+  Future<String> Function(String error)? peerLookupFailedNoticeOverride;
+
+  @override
+  Future<String> peerLookupFailedNotice({required String error}) {
+    _record('peerLookupFailedNotice', error);
+    final override = peerLookupFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Peer lookup failed: $error');
+  }
+
+  Future<String> Function()? enterPeerIdToLookupNoticeOverride;
+
+  @override
+  Future<String> enterPeerIdToLookupNotice() {
+    _record('enterPeerIdToLookupNotice');
+    final override = enterPeerIdToLookupNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Enter a peer ID to look up');
+  }
+
   Future<String> Function(String displayName)? groupLeftNoticeOverride;
 
   @override
