@@ -153,7 +153,7 @@ void main() {
     expect(find.text('3'), findsOneWidget);
     expect(find.byKey(const Key('share-detail-last-event')), findsOneWidget);
     expect(
-      find.text('Docs manifest updated by peer-1 (share-a, rev 3)'),
+      find.text('Last event: Docs manifest updated by peer-1 (share-a, rev 3)'),
       findsOneWidget,
     );
     expect(manifestLoads, 2);

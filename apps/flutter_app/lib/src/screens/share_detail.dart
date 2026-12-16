@@ -161,6 +161,8 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   late final Future<String> _noManifestPlaceholderFuture;
   late final Future<String> _emptyManifestPlaceholderFuture;
   late final Future<String> _localRootNotBoundFuture;
+  Future<String>? _lastEventFuture;
+  String? _lastEventNotice;
 
   /// A row notice can start a second load while the first is still in flight.
   /// Only the newest load may write the snapshot; otherwise a slow read of the
@@ -176,6 +178,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     _localRootNotBoundFuture = nodeApi.shareLocalRootNotBound();
     widget.shareRows?.addListener(_onShareRowsChanged);
     widget.notice?.addListener(_onNoticeChanged);
+    _syncLastEventFuture();
     unawaited(_reload());
   }
 
@@ -189,7 +192,20 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     if (oldWidget.notice != widget.notice) {
       oldWidget.notice?.removeListener(_onNoticeChanged);
       widget.notice?.addListener(_onNoticeChanged);
+      _syncLastEventFuture();
     }
+  }
+
+  void _syncLastEventFuture() {
+    final notice = widget.notice?.value;
+    if (notice == null || notice.isEmpty) {
+      _lastEventNotice = null;
+      _lastEventFuture = null;
+      return;
+    }
+    if (_lastEventNotice == notice && _lastEventFuture != null) return;
+    _lastEventNotice = notice;
+    _lastEventFuture = nodeApi.shareLastEventLabel(notice: notice);
   }
 
   @override
@@ -212,6 +228,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   }
 
   void _onNoticeChanged() {
+    _syncLastEventFuture();
     if (mounted) setState(() {});
   }
 
@@ -694,7 +711,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       if (_notice != null)
         KeyedSubtree(
           key: const Key('share-detail-last-event'),
-          child: _row('Last event', _notice!),
+          child: FutureBuilder<String>(
+            future: _lastEventFuture,
+            builder: (context, snapshot) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Text(snapshot.data ?? 'Last event: ${_notice!}'),
+            ),
+          ),
         ),
     ]);
   }
