@@ -134,7 +134,9 @@ pub fn confirm_share_rename(
             s.sync_share_manifest_draft();
         }
         Err(error) => {
-            s.popup = Some(format!("Could not publish share rename: {error}"));
+            s.popup = Some(p2p_app::fmt::share_publish_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
@@ -191,7 +193,9 @@ pub fn publish_share_deletions(
             ));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not publish share deletion: {error}"));
+            s.popup = Some(p2p_app::fmt::share_publish_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
@@ -266,7 +270,9 @@ pub fn publish_share_snapshot(
             ));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not publish share snapshot: {error}"));
+            s.popup = Some(p2p_app::fmt::share_publish_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
