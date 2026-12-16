@@ -1102,6 +1102,9 @@ class HttpNodeApi implements NodeApi {
       await _call('serviceNotRunningPlaceholder') as String;
 
   @override
+  Future<String> offlineLabel() async => await _call('offlineLabel') as String;
+
+  @override
   Future<String> noSharesYetPlaceholder() async =>
       await _call('noSharesYetPlaceholder') as String;
 

@@ -679,6 +679,9 @@ Future<String> noMessagesYetPlaceholder() =>
 Future<String> serviceNotRunningPlaceholder() =>
     RustLib.instance.api.crateApiServiceNotRunningPlaceholder();
 
+/// Short status label shown when the service is offline.
+Future<String> offlineLabel() => RustLib.instance.api.crateApiOfflineLabel();
+
 /// Placeholder shown when no file shares exist.
 Future<String> noSharesYetPlaceholder() =>
     RustLib.instance.api.crateApiNoSharesYetPlaceholder();

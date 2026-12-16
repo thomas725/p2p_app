@@ -451,7 +451,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             enabled: widget.serviceRunning,
             hintText: widget.serviceRunning
                 ? 'Message ${group.displayName}...'
-                : 'Offline',
+                : ChatPlaceholders.offline,
             onSend: _send,
             onPickFile: _pickAndSend,
             replyTo: _replyTo,

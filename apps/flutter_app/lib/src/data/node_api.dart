@@ -370,6 +370,7 @@ abstract class NodeApi {
   /// Canonical notice shown when logs were copied to the clipboard.
   Future<String> noMessagesYetPlaceholder();
   Future<String> serviceNotRunningPlaceholder();
+  Future<String> offlineLabel();
   Future<String> noSharesYetPlaceholder();
   Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers});
   Future<String> shareLastEventLabel({required String notice});

@@ -1211,6 +1211,15 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Start the service to chat.');
   }
 
+  Future<String> Function()? offlineLabelOverride;
+  @override
+  Future<String> offlineLabel() {
+    _record('offlineLabel');
+    final override = offlineLabelOverride;
+    if (override != null) return override();
+    return Future.value('Offline');
+  }
+
   Future<String> Function()? noSharesYetPlaceholderOverride;
   @override
   Future<String> noSharesYetPlaceholder() {

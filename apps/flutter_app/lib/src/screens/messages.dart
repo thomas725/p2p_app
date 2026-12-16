@@ -1036,9 +1036,12 @@ class _BroadcastChatState extends State<BroadcastChat> {
                   ),
                   const Spacer(),
                   if (!widget.serviceRunning)
-                    const Text(
-                      'Offline',
-                      style: TextStyle(fontSize: 12, color: Colors.orange),
+                    Text(
+                      ChatPlaceholders.offline,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Colors.orange,
+                      ),
                     ),
                 ],
               ),
@@ -1072,7 +1075,9 @@ class _BroadcastChatState extends State<BroadcastChat> {
         MessageInputBar(
           controller: _controller,
           enabled: widget.serviceRunning,
-          hintText: widget.serviceRunning ? 'Broadcast...' : 'Offline',
+          hintText: widget.serviceRunning
+              ? 'Broadcast...'
+              : ChatPlaceholders.offline,
           onSend: _send,
           onPickFile: widget.onPickFile,
           sending: widget.sending,

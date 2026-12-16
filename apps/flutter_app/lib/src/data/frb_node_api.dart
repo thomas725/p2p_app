@@ -448,6 +448,9 @@ class FrbNodeApi implements NodeApi {
       bridge.serviceNotRunningPlaceholder();
 
   @override
+  Future<String> offlineLabel() => bridge.offlineLabel();
+
+  @override
   Future<String> noSharesYetPlaceholder() => bridge.noSharesYetPlaceholder();
 
   @override

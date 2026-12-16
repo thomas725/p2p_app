@@ -656,6 +656,7 @@ fn is_notice_method(method: &str) -> bool {
             | "messageBodyEmptyNotice"
             | "noMessagesYetPlaceholder"
             | "serviceNotRunningPlaceholder"
+            | "offlineLabel"
             | "noSharesYetPlaceholder"
             | "noDmMessagesPlaceholder"
             | "noGroupMessagesPlaceholder"
@@ -709,6 +710,7 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "serviceNotRunningPlaceholder" => {
             ok(crate::fmt::service_not_running_placeholder().to_owned())
         }
+        "offlineLabel" => ok(crate::fmt::offline_label().to_owned()),
         "noSharesYetPlaceholder" => ok(crate::fmt::no_shares_yet_placeholder().to_owned()),
         "noDmMessagesPlaceholder" => ok(crate::fmt::no_dm_messages_placeholder().to_owned()),
         "noGroupMessagesPlaceholder" => ok(crate::fmt::no_group_messages_placeholder().to_owned()),
@@ -1331,6 +1333,11 @@ mod tests {
                 "serviceNotRunningPlaceholder",
                 json!(null),
                 json!(crate::fmt::service_not_running_placeholder()),
+            ),
+            (
+                "offlineLabel",
+                json!(null),
+                json!(crate::fmt::offline_label()),
             ),
             (
                 "noDmMessagesPlaceholder",

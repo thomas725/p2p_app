@@ -764,7 +764,9 @@ class _DmChatScreenState extends State<DmChatScreen>
           MessageInputBar(
             controller: _controller,
             enabled: widget.serviceRunning,
-            hintText: widget.serviceRunning ? 'Message $_label...' : 'Offline',
+            hintText: widget.serviceRunning
+                ? 'Message $_label...'
+                : ChatPlaceholders.offline,
             onSend: _send,
             onPickFile: _pickAndSend,
             onChanged: _onComposerChanged,

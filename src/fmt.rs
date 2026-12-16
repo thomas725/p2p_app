@@ -643,6 +643,12 @@ pub const fn service_not_running_placeholder() -> &'static str {
     "Start the service to chat."
 }
 
+/// Short status label shown when the service is offline.
+#[must_use]
+pub const fn offline_label() -> &'static str {
+    "Offline"
+}
+
 /// Placeholder shown when no file shares exist.
 #[must_use]
 pub const fn no_shares_yet_placeholder() -> &'static str {
