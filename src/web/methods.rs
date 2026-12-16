@@ -660,6 +660,7 @@ fn is_notice_method(method: &str) -> bool {
             | "noSharesYetPlaceholder"
             | "noShareManifestPlaceholder"
             | "shareManifestEmptyPlaceholder"
+            | "noShareGrantsPlaceholder"
             | "shareDiscoveryNoPeersPlaceholder"
             | "shareDiscoveryNoOffersPlaceholder"
             | "shareLocalRootNotBound"
@@ -722,6 +723,7 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "shareManifestEmptyPlaceholder" => {
             ok(crate::fmt::share_manifest_empty_placeholder().to_owned())
         }
+        "noShareGrantsPlaceholder" => ok(crate::fmt::no_share_grants_placeholder().to_owned()),
         "shareDiscoveryNoPeersPlaceholder" => {
             ok(crate::fmt::share_discovery_no_peers_placeholder().to_owned())
         }
@@ -1390,6 +1392,11 @@ mod tests {
                 "shareManifestEmptyPlaceholder",
                 json!(null),
                 json!(crate::fmt::share_manifest_empty_placeholder()),
+            ),
+            (
+                "noShareGrantsPlaceholder",
+                json!(null),
+                json!(crate::fmt::no_share_grants_placeholder()),
             ),
             (
                 "shareDiscoveryNoPeersPlaceholder",

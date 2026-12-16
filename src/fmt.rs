@@ -682,6 +682,12 @@ pub const fn share_manifest_empty_placeholder() -> &'static str {
     "The manifest is empty."
 }
 
+/// Placeholder shown when a private share has no explicit grants.
+#[must_use]
+pub const fn no_share_grants_placeholder() -> &'static str {
+    "No explicit grants."
+}
+
 /// Placeholder shown when share discovery has no connected peers.
 #[must_use]
 pub const fn share_discovery_no_peers_placeholder() -> &'static str {

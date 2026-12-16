@@ -707,6 +707,10 @@ Future<String> noShareManifestPlaceholder() =>
 Future<String> shareManifestEmptyPlaceholder() =>
     RustLib.instance.api.crateApiShareManifestEmptyPlaceholder();
 
+/// Placeholder shown when a private share has no explicit grants.
+Future<String> noShareGrantsPlaceholder() =>
+    RustLib.instance.api.crateApiNoShareGrantsPlaceholder();
+
 /// Placeholder shown when share discovery has no connected peers.
 Future<String> shareDiscoveryNoPeersPlaceholder() =>
     RustLib.instance.api.crateApiShareDiscoveryNoPeersPlaceholder();

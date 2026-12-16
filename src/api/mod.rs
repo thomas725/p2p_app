@@ -906,6 +906,12 @@ pub fn share_manifest_empty_placeholder() -> String {
     crate::fmt::share_manifest_empty_placeholder().to_owned()
 }
 
+/// Placeholder shown when a private share has no explicit grants.
+#[must_use]
+pub fn no_share_grants_placeholder() -> String {
+    crate::fmt::no_share_grants_placeholder().to_owned()
+}
+
 /// Placeholder shown when share discovery has no connected peers.
 #[must_use]
 pub fn share_discovery_no_peers_placeholder() -> String {

@@ -160,6 +160,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   bool _folderBusy = false;
   late final Future<String> _noManifestPlaceholderFuture;
   late final Future<String> _emptyManifestPlaceholderFuture;
+  late final Future<String> _noShareGrantsPlaceholderFuture;
   late final Future<String> _localRootNotBoundFuture;
   Future<String>? _lastEventFuture;
   String? _lastEventNotice;
@@ -175,6 +176,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     _share = widget.share;
     _noManifestPlaceholderFuture = nodeApi.noShareManifestPlaceholder();
     _emptyManifestPlaceholderFuture = nodeApi.shareManifestEmptyPlaceholder();
+    _noShareGrantsPlaceholderFuture = nodeApi.noShareGrantsPlaceholder();
     _localRootNotBoundFuture = nodeApi.shareLocalRootNotBound();
     widget.shareRows?.addListener(_onShareRowsChanged);
     widget.notice?.addListener(_onNoticeChanged);
@@ -907,7 +909,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   Widget _grantsSection() {
     final children = <Widget>[];
     if (_grants.isEmpty) {
-      children.add(const Text('No explicit grants.'));
+      children.add(
+        FutureBuilder<String>(
+          future: _noShareGrantsPlaceholderFuture,
+          builder: (context, snapshot) =>
+              Text(snapshot.data ?? 'No explicit grants.'),
+        ),
+      );
     } else {
       for (final grant in _grants) {
         children.add(

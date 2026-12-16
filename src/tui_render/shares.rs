@@ -84,7 +84,7 @@ fn push_grant_lines(
     }
     lines.push(format!("Grants ({}):", grants.len()));
     if grants.is_empty() {
-        lines.push("  none".to_string());
+        lines.push(format!("  {}", crate::fmt::no_share_grants_placeholder()));
     }
     for (index, grant) in grants.iter().enumerate() {
         let marker = if index == state.share_grant_selection {
