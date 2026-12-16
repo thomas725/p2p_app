@@ -533,8 +533,12 @@ class _MessageChatBodyState extends State<MessageChatBody> {
       if (!mounted || widget.unreadCount != count) return;
       setState(() => _unreadLabel = label);
     } catch (_) {
+      // Keep the previous label on transient errors; count > 0 still means
+      // there are unread messages.
       if (!mounted || widget.unreadCount != count) return;
-      setState(() => _unreadLabel = null);
+      if (_unreadLabel == null) {
+        setState(() {});
+      }
     }
   }
 
