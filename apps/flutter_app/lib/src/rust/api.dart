@@ -652,6 +652,24 @@ Future<String> shareRenameSubmittedNotice({
   peerId: peerId,
 );
 
+/// Canonical notice shown after a share snapshot revision was submitted.
+Future<String> shareSnapshotSubmittedNotice({
+  required BigInt revision,
+  required String peerId,
+}) => RustLib.instance.api.crateApiShareSnapshotSubmittedNotice(
+  revision: revision,
+  peerId: peerId,
+);
+
+/// Canonical notice shown after a share deletion revision was submitted.
+Future<String> shareDeletionSubmittedNotice({
+  required BigInt count,
+  required String peerId,
+}) => RustLib.instance.api.crateApiShareDeletionSubmittedNotice(
+  count: count,
+  peerId: peerId,
+);
+
 /// Canonical error shown when changing share visibility fails.
 Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiShareVisibilityChangeFailedNotice(

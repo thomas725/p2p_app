@@ -106,8 +106,14 @@ class _SharePublishSectionState extends State<SharePublishSection> {
         () => nodeApi.shareManifestStaleForPublishNotice(shareId: shareId),
         fallback: _staleManifestNotice,
       ),
-      resolveNotice(nodeApi.shareManifestEmptyNotice, fallback: _manifestEmptyNotice),
-      resolveNotice(nodeApi.sharePublishSelectFilesHint, fallback: _selectFilesHint),
+      resolveNotice(
+        nodeApi.shareManifestEmptyNotice,
+        fallback: _manifestEmptyNotice,
+      ),
+      resolveNotice(
+        nodeApi.sharePublishSelectFilesHint,
+        fallback: _selectFilesHint,
+      ),
     ]);
     if (!mounted) return;
     setState(() {
@@ -169,7 +175,10 @@ class _SharePublishSectionState extends State<SharePublishSection> {
 
   /// Shared busy/error/completion handling for both publish paths. The action
   /// returns the revision actually submitted so the status line names it.
-  Future<void> _submit(Future<BigInt> Function() action) async {
+  Future<void> _submit(
+    Future<BigInt> Function() action, {
+    required Future<String> Function(BigInt revision) successNotice,
+  }) async {
     setState(() {
       _busy = true;
       _error = null;
@@ -178,9 +187,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     try {
       final revision = await action();
       final status = await resolveNotice(
-        () => nodeApi.shareRevisionSubmittedNotice(
-          revision: revision.toInt(),
-        ),
+        () => successNotice(revision),
         fallback:
             'Submitted revision ${revision.toInt()}; '
             'the owner may still reject it.',
@@ -214,14 +221,21 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     }
     if (_removed.isEmpty) return;
 
-    await _submit(() async {
-      final revised = await widget.onReviseManifest(
-        base.shareId,
-        _removed.toList(),
-      );
-      await widget.onPublish(peerId, base.revision, revised);
-      return revised.revision;
-    });
+    final deletionCount = _removed.length;
+    await _submit(
+      () async {
+        final revised = await widget.onReviseManifest(
+          base.shareId,
+          _removed.toList(),
+        );
+        await widget.onPublish(peerId, base.revision, revised);
+        return revised.revision;
+      },
+      successNotice: (_) => nodeApi.shareDeletionSubmittedNotice(
+        count: deletionCount,
+        peerId: peerId,
+      ),
+    );
   }
 
   /// Submit the cached snapshot unchanged. The receiving peer accepts only a
@@ -235,10 +249,16 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     }
     if (!_hasPreviousRevision(base)) return;
 
-    await _submit(() async {
-      await widget.onPublish(peerId, base.revision - BigInt.one, base);
-      return base.revision;
-    });
+    await _submit(
+      () async {
+        await widget.onPublish(peerId, base.revision - BigInt.one, base);
+        return base.revision;
+      },
+      successNotice: (revision) => nodeApi.shareSnapshotSubmittedNotice(
+        revision: revision.toInt(),
+        peerId: peerId,
+      ),
+    );
   }
 
   /// Revision `0` is the initial share row with no snapshot: there is no

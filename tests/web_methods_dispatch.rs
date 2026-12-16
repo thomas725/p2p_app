@@ -98,6 +98,16 @@ fn dispatches_recent_placeholder_and_label_methods() {
                 "a.txt", "b.txt", "peer-1"
             )),
         ),
+        (
+            "shareSnapshotSubmittedNotice",
+            json!({"revision": 3, "peerId": "peer-1"}),
+            json!(p2p_app::fmt::share_snapshot_submitted_notice(3, "peer-1")),
+        ),
+        (
+            "shareDeletionSubmittedNotice",
+            json!({"count": 2, "peerId": "peer-1"}),
+            json!(p2p_app::fmt::share_deletion_submitted_notice(2, "peer-1")),
+        ),
     ];
 
     for (method, params, expected) in cases {

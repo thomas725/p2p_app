@@ -828,6 +828,21 @@ pub fn share_rename_submitted_notice(old_path: &str, new_path: &str, peer_id: &s
     crate::fmt::share_rename_submitted_notice(old_path, new_path, peer_id)
 }
 
+/// Canonical notice shown after a share snapshot revision was submitted.
+#[must_use]
+pub fn share_snapshot_submitted_notice(revision: u64, peer_id: &str) -> String {
+    crate::fmt::share_snapshot_submitted_notice(revision, peer_id)
+}
+
+/// Canonical notice shown after a share deletion revision was submitted.
+#[must_use]
+pub fn share_deletion_submitted_notice(count: u64, peer_id: &str) -> String {
+    crate::fmt::share_deletion_submitted_notice(
+        usize::try_from(count).unwrap_or(usize::MAX),
+        peer_id,
+    )
+}
+
 /// Canonical error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {

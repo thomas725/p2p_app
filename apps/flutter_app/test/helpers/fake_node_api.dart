@@ -1748,7 +1748,10 @@ class FakeNodeApi implements NodeApi {
     required String kind,
     required bool publicWrite,
   }) {
-    _record('shareVisibilityNotice', {'kind': kind, 'publicWrite': publicWrite});
+    _record('shareVisibilityNotice', {
+      'kind': kind,
+      'publicWrite': publicWrite,
+    });
     final override = shareVisibilityNoticeOverride;
     if (override != null) return override(kind: kind, publicWrite: publicWrite);
     return Future.value(
@@ -1760,7 +1763,8 @@ class FakeNodeApi implements NodeApi {
     required String oldPath,
     required String newPath,
     required String peerId,
-  })? shareRenameSubmittedNoticeOverride;
+  })?
+  shareRenameSubmittedNoticeOverride;
 
   @override
   Future<String> shareRenameSubmittedNotice({
@@ -1778,6 +1782,38 @@ class FakeNodeApi implements NodeApi {
       return override(oldPath: oldPath, newPath: newPath, peerId: peerId);
     }
     return Future.value('Renamed $oldPath to $newPath; submitted to $peerId');
+  }
+
+  Future<String> Function({required int revision, required String peerId})?
+  shareSnapshotSubmittedNoticeOverride;
+
+  @override
+  Future<String> shareSnapshotSubmittedNotice({
+    required int revision,
+    required String peerId,
+  }) {
+    _record('shareSnapshotSubmittedNotice', {
+      'revision': revision,
+      'peerId': peerId,
+    });
+    final override = shareSnapshotSubmittedNoticeOverride;
+    if (override != null) return override(revision: revision, peerId: peerId);
+    return Future.value('Revision $revision submitted to $peerId');
+  }
+
+  Future<String> Function({required int count, required String peerId})?
+  shareDeletionSubmittedNoticeOverride;
+
+  @override
+  Future<String> shareDeletionSubmittedNotice({
+    required int count,
+    required String peerId,
+  }) {
+    _record('shareDeletionSubmittedNotice', {'count': count, 'peerId': peerId});
+    final override = shareDeletionSubmittedNoticeOverride;
+    if (override != null) return override(count: count, peerId: peerId);
+    final noun = count == 1 ? 'file' : 'files';
+    return Future.value('Deletion of $count $noun submitted to $peerId');
   }
 
   Future<String> Function({required String error})?

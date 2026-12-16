@@ -462,11 +462,13 @@ void main() {
     );
   });
 
-  testWidgets('no peer shows Rust-owned publish notice after load', (tester) async {
+  testWidgets('no peer shows Rust-owned publish notice after load', (
+    tester,
+  ) async {
     final previous = nodeApi;
     final fake = FakeNodeApi();
-    fake.sharePublishPeerRequiredNoticeOverride =
-        () async => 'RUST-OWNED: connect a peer to publish';
+    fake.sharePublishPeerRequiredNoticeOverride = () async =>
+        'RUST-OWNED: connect a peer to publish';
     nodeApi = fake;
     addTearDown(() => nodeApi = previous);
 
@@ -480,5 +482,33 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('RUST-OWNED: connect a peer to publish'), findsOneWidget);
+  });
+
+  testWidgets('delete publish shows Rust-owned deletion notice', (
+    tester,
+  ) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi();
+    fake.shareDeletionSubmittedNoticeOverride =
+        ({required int count, required String peerId}) async =>
+            'RUST-OWNED deletion: $count to $peerId';
+    nodeApi = fake;
+    addTearDown(() => nodeApi = previous);
+
+    await tester.pumpWidget(
+      publishApp(
+        manifest: makeManifest(),
+        peerIds: const ['peer-1'],
+        onReviseManifest: (_, removedPaths) async =>
+            makeManifest(revision: 3, paths: const ['docs/a.md']),
+        onPublish: (peerId, base, manifest) async {},
+      ),
+    );
+    await tester.pumpAndSettle();
+    await selectFile(tester, 'docs/b.md');
+    await submit(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED deletion: 1 to peer-1'), findsOneWidget);
   });
 }

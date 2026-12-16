@@ -707,6 +707,8 @@ fn is_notice_method(method: &str) -> bool {
             | "sharePublishSelectFilesHint"
             | "shareVisibilityNotice"
             | "shareRenameSubmittedNotice"
+            | "shareSnapshotSubmittedNotice"
+            | "shareDeletionSubmittedNotice"
             | "shareVisibilityChangeFailedNotice"
             | "shareGrantSetFailedNotice"
             | "shareGrantRevokeFailedNotice"
@@ -800,8 +802,37 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
     }
 }
 
+fn share_submission_notices(method: &str, params: Value) -> Result<Value, String> {
+    match method {
+        "shareSnapshotSubmittedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                revision: u64,
+                peer_id: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_snapshot_submitted_notice(p.revision, &p.peer_id))
+        }
+        "shareDeletionSubmittedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                count: u64,
+                peer_id: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_deletion_submitted_notice(p.count, &p.peer_id))
+        }
+        _ => Err(format!("unknown method: {method}")),
+    }
+}
+
 fn share_notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
+        "shareSnapshotSubmittedNotice" | "shareDeletionSubmittedNotice" => {
+            share_submission_notices(method, params)
+        }
         "shareDeleteFailedNotice" => error_notice(params, api::share_delete_failed_notice),
         "shareDeletedNotice" => name_notice(params, api::share_deleted_notice),
         "shareCreateFailedNotice" => error_notice(params, api::share_create_failed_notice),

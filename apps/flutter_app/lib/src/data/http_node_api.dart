@@ -1355,6 +1355,28 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> shareSnapshotSubmittedNotice({
+    required int revision,
+    required String peerId,
+  }) async =>
+      await _call('shareSnapshotSubmittedNotice', {
+            'revision': revision,
+            'peerId': peerId,
+          })
+          as String;
+
+  @override
+  Future<String> shareDeletionSubmittedNotice({
+    required int count,
+    required String peerId,
+  }) async =>
+      await _call('shareDeletionSubmittedNotice', {
+            'count': count,
+            'peerId': peerId,
+          })
+          as String;
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({
     required String error,
   }) async =>

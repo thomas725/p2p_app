@@ -511,6 +511,18 @@ abstract class NodeApi {
     required String peerId,
   });
 
+  /// Canonical notice shown after a share snapshot revision was submitted.
+  Future<String> shareSnapshotSubmittedNotice({
+    required int revision,
+    required String peerId,
+  });
+
+  /// Canonical notice shown after a share deletion revision was submitted.
+  Future<String> shareDeletionSubmittedNotice({
+    required int count,
+    required String peerId,
+  });
+
   /// Canonical error shown when changing share visibility fails.
   Future<String> shareVisibilityChangeFailedNotice({required String error});
 

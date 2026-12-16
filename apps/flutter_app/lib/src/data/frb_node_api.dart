@@ -462,7 +462,8 @@ class FrbNodeApi implements NodeApi {
       bridge.shareManifestEmptyPlaceholder();
 
   @override
-  Future<String> noShareGrantsPlaceholder() => bridge.noShareGrantsPlaceholder();
+  Future<String> noShareGrantsPlaceholder() =>
+      bridge.noShareGrantsPlaceholder();
 
   @override
   Future<String> shareNetworkNoPeersPlaceholder() =>
@@ -664,6 +665,24 @@ class FrbNodeApi implements NodeApi {
   }) => bridge.shareRenameSubmittedNotice(
     oldPath: oldPath,
     newPath: newPath,
+    peerId: peerId,
+  );
+
+  @override
+  Future<String> shareSnapshotSubmittedNotice({
+    required int revision,
+    required String peerId,
+  }) => bridge.shareSnapshotSubmittedNotice(
+    revision: BigInt.from(revision),
+    peerId: peerId,
+  );
+
+  @override
+  Future<String> shareDeletionSubmittedNotice({
+    required int count,
+    required String peerId,
+  }) => bridge.shareDeletionSubmittedNotice(
+    count: BigInt.from(count),
     peerId: peerId,
   );
 
