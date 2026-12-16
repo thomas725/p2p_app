@@ -630,6 +630,12 @@ pub fn group_invite_failed_notice(err: &str) -> String {
     crate::fmt::group_invite_failed_notice(err)
 }
 
+/// Canonical error text shown when a direct invite cannot be generated.
+#[must_use]
+pub fn direct_invite_generate_failed_notice(error: &str) -> String {
+    crate::fmt::direct_invite_generate_failed_notice(error)
+}
+
 /// Canonical confirmation text shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {

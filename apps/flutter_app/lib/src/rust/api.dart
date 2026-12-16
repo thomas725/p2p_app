@@ -508,6 +508,10 @@ Future<String> groupJoinedNotice({required String displayName}) =>
 Future<String> groupInviteFailedNotice({required String err}) =>
     RustLib.instance.api.crateApiGroupInviteFailedNotice(err: err);
 
+/// Canonical error text shown when a direct invite cannot be generated.
+Future<String> directInviteGenerateFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiDirectInviteGenerateFailedNotice(error: error);
+
 /// Canonical confirmation text shown after leaving a group locally.
 Future<String> groupLeftNotice({required String displayName}) =>
     RustLib.instance.api.crateApiGroupLeftNotice(displayName: displayName);

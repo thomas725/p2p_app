@@ -195,6 +195,12 @@ pub fn group_invite_failed_notice(err: &str) -> String {
     format!("Failed to accept group invite: {err}")
 }
 
+/// Error shown when a direct invite cannot be generated.
+#[must_use]
+pub fn direct_invite_generate_failed_notice(error: &str) -> String {
+    format!("Could not generate invite: {error}")
+}
+
 /// Confirmation shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {
@@ -1131,6 +1137,14 @@ mod tests {
         assert_eq!(
             share_offer_build_failed_notice("boom"),
             "Could not build share offer: boom"
+        );
+    }
+
+    #[test]
+    fn direct_invite_generate_failed_notice_string_is_stable() {
+        assert_eq!(
+            direct_invite_generate_failed_notice("boom"),
+            "Could not generate invite: boom"
         );
     }
 }

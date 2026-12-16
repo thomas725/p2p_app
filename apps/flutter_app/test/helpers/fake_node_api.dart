@@ -1163,6 +1163,17 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Failed to accept group invite: $error');
   }
 
+  Future<String> Function(String error)?
+  directInviteGenerateFailedNoticeOverride;
+
+  @override
+  Future<String> directInviteGenerateFailedNotice({required String error}) {
+    _record('directInviteGenerateFailedNotice', error);
+    final override = directInviteGenerateFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not generate invite: $error');
+  }
+
   Future<String> Function(String displayName)? groupLeftNoticeOverride;
 
   @override

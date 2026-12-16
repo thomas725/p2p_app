@@ -165,4 +165,25 @@ void main() {
     );
     expect(field.controller?.text, '{"signed":"expired"}');
   });
+
+  testWidgets('generate failure shows the Rust-owned notice', (tester) async {
+    _useTallSurface(tester);
+    fake.directInviteCandidatesValue = const ['/ip4/203.0.113.9/tcp/4001'];
+    fake.directInviteGenerateFailedNoticeOverride = (error) async =>
+        'RUST-OWNED generate fail: $error';
+    fake.generateDirectInviteOverride = (_, _) =>
+        throw StateError('no addresses');
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('direct-invite-generate')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('direct-invite-generate-confirm')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('RUST-OWNED generate fail: Bad state: no addresses'),
+      findsOneWidget,
+    );
+  });
 }

@@ -15,7 +15,8 @@ import 'package:p2p_app_flutter/src/rust/theme.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show requestNotificationPermission, sendTestNotification;
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
-import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart'
+    show resolveNotice, shortIdTail;
 import 'package:p2p_app_flutter/src/util/theme.dart';
 
 /// Immutable snapshot of the live connection state shown on the Settings page.
@@ -1620,9 +1621,14 @@ class _SettingsState extends State<Settings> {
       );
     } catch (e) {
       if (!mounted) return;
+      final notice = await resolveNotice(
+        () => nodeApi.directInviteGenerateFailedNotice(error: e.toString()),
+        fallback: 'Could not generate invite: $e',
+      );
+      if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Could not generate invite: $e')));
+      ).showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 

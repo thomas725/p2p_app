@@ -225,7 +225,11 @@ async fn handle_info_tab_control_chord(
                     s.popup = Some(p2p_app::direct_invite::generated_notice(&summary));
                     p2plog_debug("Generated direct-address invite".to_string());
                 }
-                Err(err) => s.popup = Some(format!("Could not generate invite: {err}")),
+                Err(err) => {
+                    s.popup = Some(p2p_app::fmt::direct_invite_generate_failed_notice(
+                        &err.to_string(),
+                    ));
+                }
             }
             true
         }

@@ -358,6 +358,9 @@ abstract class NodeApi {
   /// Canonical error text shown when a group invite cannot be accepted.
   Future<String> groupInviteFailedNotice({required String error});
 
+  /// Canonical error text shown when a direct invite cannot be generated.
+  Future<String> directInviteGenerateFailedNotice({required String error});
+
   /// Canonical confirmation text shown after leaving a group locally.
   Future<String> groupLeftNotice({required String displayName});
 

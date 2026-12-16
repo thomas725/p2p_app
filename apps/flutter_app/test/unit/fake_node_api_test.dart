@@ -42,6 +42,17 @@ void main() {
     );
   });
 
+  test(
+    'FakeNodeApi.directInviteGenerateFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.directInviteGenerateFailedNotice(error: 'boom'),
+        'Could not generate invite: boom',
+      );
+    },
+  );
+
   test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(

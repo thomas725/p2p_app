@@ -1082,6 +1082,13 @@ class HttpNodeApi implements NodeApi {
       await _call('groupInviteFailedNotice', {'error': error}) as String;
 
   @override
+  Future<String> directInviteGenerateFailedNotice({
+    required String error,
+  }) async =>
+      await _call('directInviteGenerateFailedNotice', {'error': error})
+          as String;
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) async =>
       await _call('groupLeftNotice', {'displayName': displayName}) as String;
 

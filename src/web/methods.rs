@@ -651,6 +651,7 @@ fn is_notice_method(method: &str) -> bool {
         "groupCreateFailedNotice"
             | "groupJoinedNotice"
             | "groupInviteFailedNotice"
+            | "directInviteGenerateFailedNotice"
             | "groupLeftNotice"
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
@@ -806,6 +807,9 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "groupCreateFailedNotice" => error_notice(params, crate::fmt::group_create_failed_notice),
         "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
         "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
+        "directInviteGenerateFailedNotice" => {
+            error_notice(params, api::direct_invite_generate_failed_notice)
+        }
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         other => share_notices(other, params),

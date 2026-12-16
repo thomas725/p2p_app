@@ -429,6 +429,10 @@ class FrbNodeApi implements NodeApi {
       bridge.groupInviteFailedNotice(err: error);
 
   @override
+  Future<String> directInviteGenerateFailedNotice({required String error}) =>
+      bridge.directInviteGenerateFailedNotice(error: error);
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) =>
       bridge.groupLeftNotice(displayName: displayName);
 

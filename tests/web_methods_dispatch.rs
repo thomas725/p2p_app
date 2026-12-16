@@ -156,6 +156,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::share_discovered_add_failed_notice("boom")),
         ),
         (
+            "directInviteGenerateFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::direct_invite_generate_failed_notice("boom")),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),
