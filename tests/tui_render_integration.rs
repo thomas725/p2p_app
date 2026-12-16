@@ -668,6 +668,18 @@ mod render_tests {
     }
 
     #[test]
+    fn test_empty_shares_hint() {
+        assert_eq!(
+            p2p_app::fmt::empty_shares_hint(false),
+            "Press c to create a private share, or wait for a peer to offer one."
+        );
+        assert_eq!(
+            p2p_app::fmt::empty_shares_hint(true),
+            "Press c to create a private share, or accept a discovered offer below."
+        );
+    }
+
+    #[test]
     fn test_unread_count_label() {
         assert_eq!(p2p_app::fmt::unread_count_label(0), None);
         assert_eq!(

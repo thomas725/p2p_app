@@ -129,6 +129,16 @@ pub fn short_peer_id(id: &str) -> String {
     short_id_tail(id, 8)
 }
 
+/// Hint shown in the TUI Shares pane when no local share is selected.
+#[must_use]
+pub const fn empty_shares_hint(has_discovered_offers: bool) -> &'static str {
+    if has_discovered_offers {
+        "Press c to create a private share, or accept a discovered offer below."
+    } else {
+        "Press c to create a private share, or wait for a peer to offer one."
+    }
+}
+
 /// Neutral unread-count label shared by frontends.
 #[must_use]
 pub fn unread_count_label(count: usize) -> Option<String> {
