@@ -14,6 +14,12 @@ import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 
+/// Label for the unread-messages jump banner.
+String unreadBannerLabel(int count) {
+  if (count == 1) return '1 new message';
+  return '$count new messages';
+}
+
 // ────────────────────────────────────────────────────────────────────────────
 // Shared chat-list behavior (at-bottom tracking, unread counting, selection)
 // ────────────────────────────────────────────────────────────────────────────
@@ -1003,8 +1009,7 @@ class _BroadcastChatState extends State<BroadcastChat> {
           onReply: widget.onReply,
           onEdit: widget.onEdit,
           unreadCount: widget.unreadCount,
-          unreadLabel:
-              '${widget.unreadCount} new message${widget.unreadCount > 1 ? 's' : ''}',
+          unreadLabel: unreadBannerLabel(widget.unreadCount),
           onJumpToBottom: widget.onJumpToBottom,
           onOpenPeerInfo: widget.onOpenPeerInfo,
           onBubbleBodyTap: widget.onBubbleBodyTap,

@@ -430,11 +430,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('1 new'), findsOneWidget);
+    expect(find.text('1 new message'), findsOneWidget);
 
-    await tester.tap(find.text('1 new'));
+    await tester.tap(find.text('1 new message'));
     await tester.pumpAndSettle();
-    expect(find.text('1 new'), findsNothing);
+    expect(find.text('1 new message'), findsNothing);
     expect(find.text('while away'), findsOneWidget);
   });
 
