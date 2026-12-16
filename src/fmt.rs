@@ -969,6 +969,11 @@ mod tests {
             share_manifest_file_required_notice(),
             "Select a manifest file with Ctrl+Left/Right first"
         );
+        assert_eq!(no_share_grants_placeholder(), "No explicit grants.");
+        assert_eq!(
+            share_network_no_peers_placeholder(),
+            "No connected peers. Network actions need a peer."
+        );
         assert_eq!(
             share_manifest_new_path_required_notice(),
             "Enter the new manifest path"
