@@ -3485,6 +3485,8 @@ void main() {
         localPeerId: 'me',
       );
     fake.formatTimeHhmmOverride = (_) => '12:00';
+    fake.messagesCopiedNoticeOverride = ({required int count}) async =>
+        'RUST_COPIED_$count';
     fake.loadBroadcastMessagesOverride = (_) => [
       chatMessage(id: 1, msgId: 'old', content: 'old broadcast'),
     ];
@@ -3505,6 +3507,11 @@ void main() {
     expect(copied, isNotEmpty);
     expect(copied.single, contains('old broadcast'));
     expect(find.byTooltip('Copy'), findsNothing);
+    expect(find.text('RUST_COPIED_1'), findsOneWidget);
+    expect(
+      fake.calls.where((c) => c.method == 'messagesCopiedNotice'),
+      isNotEmpty,
+    );
   });
 
   testWidgets(
