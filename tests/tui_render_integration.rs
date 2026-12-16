@@ -3488,11 +3488,11 @@ fn test_render_shares_shows_discovered_offers_even_without_a_local_share() {
     assert!(text.contains("claimed-user (unverified)"), "got: {text:?}");
     assert!(text.contains("j/k: offer | Enter: accept"), "got: {text:?}");
     assert!(
-        text.contains("No shares yet."),
+        text.contains(p2p_app::fmt::no_shares_yet_placeholder()),
         "the local and discovered panes are independent: {text:?}"
     );
     assert!(
-        text.contains("Press c to create a private share, or accept a discovered offer below."),
+        text.contains(p2p_app::fmt::empty_shares_hint(true)),
         "got: {text:?}"
     );
     assert!(text.contains("Connected peers (2):"), "got: {text:?}");
