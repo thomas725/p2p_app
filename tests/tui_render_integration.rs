@@ -89,6 +89,25 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_chat_shows_singular_unread_banner() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::with_sample_data();
+        state.chat_unread_count = 1;
+
+        terminal
+            .draw(|f| render_chat_content(f, f.area(), &mut state))
+            .unwrap();
+        let buf = terminal.backend().buffer();
+        let text: String = buf
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("1 new message"), "buffer: {text}");
+        assert!(!text.contains("1 new messages"), "buffer: {text}");
+    }
+
+    #[test]
     fn test_render_chat_no_unread_banner_when_zero() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::with_sample_data();
