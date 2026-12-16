@@ -507,3 +507,17 @@ fn peer_quality_is_per_peer_and_cleared_on_disconnect() {
     reset();
     assert!(peer_quality("peer-b").rtt_ms.is_none());
 }
+
+#[test]
+#[serial(net_diag)]
+fn circuit_listen_addrs_filters_only_circuit_addresses() {
+    reset();
+    record_listen_addr("/ip4/127.0.0.1/tcp/4001");
+    record_listen_addr("/ip4/203.0.113.10/tcp/4001/p2p/12D3KooWrelay/p2p-circuit");
+    record_listen_addr("/ip6/::1/tcp/4001");
+    let details = snapshot();
+    assert_eq!(
+        details.circuit_listen_addrs(),
+        vec!["/ip4/203.0.113.10/tcp/4001/p2p/12D3KooWrelay/p2p-circuit".to_string()]
+    );
+}

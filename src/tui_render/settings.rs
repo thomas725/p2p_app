@@ -286,15 +286,10 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
         "  Relay: {}",
         net.relay_summary
     )));
-    let circuit_addrs: Vec<&str> = net
-        .listen_addrs
-        .iter()
-        .filter(|a| a.contains("/p2p-circuit"))
-        .map(String::as_str)
-        .collect();
+    let circuit_addrs = net.circuit_listen_addrs();
     if !circuit_addrs.is_empty() {
         lines.push(SettingsLine::plain("  Relay circuit listen addresses:"));
-        for addr in circuit_addrs {
+        for addr in &circuit_addrs {
             lines.push(SettingsLine::plain(format!("    - {addr}")));
         }
     }

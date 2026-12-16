@@ -224,6 +224,16 @@ impl NetworkDetails {
         addrs
     }
 
+    /// Listen addresses that are relayed circuit addresses.
+    #[must_use]
+    pub fn circuit_listen_addrs(&self) -> Vec<String> {
+        self.listen_addrs
+            .iter()
+            .filter(|a| a.contains("/p2p-circuit"))
+            .cloned()
+            .collect()
+    }
+
     /// Addresses to advertise in the DHT peer record.
     ///
     /// Behind NAT the only dialable addresses are the relayed circuits, so
