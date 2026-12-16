@@ -28,6 +28,15 @@ class PendingFriendRequestView {
   final String notice;
 }
 
+const _kFriendsLabel = 'Friends';
+const _kFriendRequestsLabel = 'Friend requests';
+const _kDiscoveredPeersLabel = 'Discovered peers';
+const _kNoFriendsLabel = 'No friends yet.';
+const _kNoPendingFriendRequestsLabel = 'No pending friend requests.';
+const _kNoDiscoveredPeersLabel = 'No discovered peers.';
+const _kNoContactsYetLabel = 'No contacts yet.';
+const _kNoContactsMatchLabel = 'No contacts match.';
+
 /// Contacts tab: a sortable table (Rust `sortContacts`-backed) of roster
 /// contacts. One row per contact — a single discovered device or the aggregated
 /// best-device row of a multi-device user. Multi-device contacts expand into
@@ -83,7 +92,11 @@ class ContactList extends StatefulWidget {
   final List<PendingFriendRequestView> pendingFriendRequests;
 
   /// Accept/decline callback for a pending friend request.
-  final Future<void> Function(String requestId, String responder, bool accepted)?
+  final Future<void> Function(
+    String requestId,
+    String responder,
+    bool accepted,
+  )?
   onRespondFriendRequest;
 
   /// Optional sort implementation; defaults to Rust-backed `nodeApi.sortContacts`.
@@ -323,19 +336,21 @@ class ContactListState extends State<ContactList> {
     for (final col in visibleColumns) {
       switch (col) {
         case 0:
-          cells.add(DataCell(
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _mutedMarker('contact-${c.contactId}', _contactIsMuted(c)),
-                if (c.deviceCount.toInt() > 1) _expandButton(c),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 220),
-                  child: Text(_label(c), overflow: TextOverflow.ellipsis),
-                ),
-              ],
+          cells.add(
+            DataCell(
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _mutedMarker('contact-${c.contactId}', _contactIsMuted(c)),
+                  if (c.deviceCount.toInt() > 1) _expandButton(c),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 220),
+                    child: Text(_label(c), overflow: TextOverflow.ellipsis),
+                  ),
+                ],
+              ),
             ),
-          ));
+          );
         case 1:
           cells.add(DataCell(Text('${_dmCount(c)}')));
         case 2:
@@ -346,26 +361,25 @@ class ContactListState extends State<ContactList> {
           cells.add(DataCell(Text(c.firstSeen)));
       }
     }
-    cells.add(DataCell(
-      _actionButtons(
-        '${c.contactId}.best',
-        c,
-        c.deviceRows.first,
-        // Only another bound user has an owner-side override; device rows
-        // and this install's own user never receive the action (the Rust
-        // writer rejects both).
-        onEditNickname:
-            c.isUser &&
-                c.contactId != widget.ownUserId &&
-                widget.onEditContactNickname != null
-            ? (nickname) => widget.onEditContactNickname!(c, nickname)
-            : null,
+    cells.add(
+      DataCell(
+        _actionButtons(
+          '${c.contactId}.best',
+          c,
+          c.deviceRows.first,
+          // Only another bound user has an owner-side override; device rows
+          // and this install's own user never receive the action (the Rust
+          // writer rejects both).
+          onEditNickname:
+              c.isUser &&
+                  c.contactId != widget.ownUserId &&
+                  widget.onEditContactNickname != null
+              ? (nickname) => widget.onEditContactNickname!(c, nickname)
+              : null,
+        ),
       ),
-    ));
-    return DataRow(
-      key: ValueKey('contact-row-${c.contactId}'),
-      cells: cells,
     );
+    return DataRow(key: ValueKey('contact-row-${c.contactId}'), cells: cells);
   }
 
   DataRow _deviceRow(
@@ -377,19 +391,21 @@ class ContactListState extends State<ContactList> {
     for (final col in visibleColumns) {
       switch (col) {
         case 0:
-          cells.add(DataCell(
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const SizedBox(width: 24),
-                _mutedMarker(d.peerId, _isMuted(d.peerId)),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 196),
-                  child: Text(d.displayName, overflow: TextOverflow.ellipsis),
-                ),
-              ],
+          cells.add(
+            DataCell(
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(width: 24),
+                  _mutedMarker(d.peerId, _isMuted(d.peerId)),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 196),
+                    child: Text(d.displayName, overflow: TextOverflow.ellipsis),
+                  ),
+                ],
+              ),
             ),
-          ));
+          );
         case 1:
           cells.add(const DataCell(Text(_kDeviceStatPlaceholder)));
         case 2:
@@ -401,10 +417,7 @@ class ContactListState extends State<ContactList> {
       }
     }
     cells.add(DataCell(_actionButtons(d.peerId, c, d)));
-    return DataRow(
-      key: ValueKey('device-row-${d.peerId}'),
-      cells: cells,
-    );
+    return DataRow(key: ValueKey('device-row-${d.peerId}'), cells: cells);
   }
 
   @override
@@ -497,29 +510,27 @@ class ContactListState extends State<ContactList> {
               ? _emptyState()
               : ListView(
                   children: [
-                    _sectionHeader(context, 'Friends', friends.length),
+                    _sectionHeader(context, _kFriendsLabel, friends.length),
                     if (friends.isEmpty)
-                      _sectionEmpty('No friends yet.')
+                      _sectionEmpty(_kNoFriendsLabel)
                     else
                       _contactsTable(friends),
                     _sectionHeader(
                       context,
-                      'Friend requests',
+                      _kFriendRequestsLabel,
                       widget.pendingFriendRequests.length,
                     ),
                     if (!hasRequests)
-                      _sectionEmpty('No pending friend requests.')
+                      _sectionEmpty(_kNoPendingFriendRequestsLabel)
                     else
-                      ...widget.pendingFriendRequests.map(
-                        _friendRequestRow,
-                      ),
+                      ...widget.pendingFriendRequests.map(_friendRequestRow),
                     _sectionHeader(
                       context,
-                      'Discovered peers',
+                      _kDiscoveredPeersLabel,
                       discovered.length,
                     ),
                     if (discovered.isEmpty)
-                      _sectionEmpty('No discovered peers.')
+                      _sectionEmpty(_kNoDiscoveredPeersLabel)
                     else
                       _contactsTable(discovered),
                   ],
@@ -534,9 +545,9 @@ class ContactListState extends State<ContactList> {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
       child: Text(
         '$title ($count)',
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -612,10 +623,9 @@ class ContactListState extends State<ContactList> {
                       _query.isEmpty
                           ? 'Contacts (${widget.rows.length})'
                           : 'Contacts ($visibleCount/${widget.rows.length})',
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium
-                          ?.copyWith(color: cs.onPrimaryContainer),
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: cs.onPrimaryContainer,
+                      ),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -628,11 +638,7 @@ class ContactListState extends State<ContactList> {
               if (narrow) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    title,
-                    const SizedBox(height: 8),
-                    search,
-                  ],
+                  children: [title, const SizedBox(height: 8), search],
                 );
               }
               return Row(children: [title, const Spacer(), search]);
@@ -675,7 +681,7 @@ class ContactListState extends State<ContactList> {
   Widget _emptyState() {
     return Center(
       child: Text(
-        _query.isEmpty ? 'No contacts yet.' : 'No contacts match.',
+        _query.isEmpty ? _kNoContactsYetLabel : _kNoContactsMatchLabel,
         style: TextStyle(color: Colors.grey[500]),
       ),
     );
@@ -714,7 +720,8 @@ class ContactListState extends State<ContactList> {
                 for (final c in sorted) ...[
                   _contactRow(c, visibleColumns),
                   if (_expanded.contains(c.contactId))
-                    for (final d in c.deviceRows) _deviceRow(c, d, visibleColumns),
+                    for (final d in c.deviceRows)
+                      _deviceRow(c, d, visibleColumns),
                 ],
               ],
             ),
