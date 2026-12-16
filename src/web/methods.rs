@@ -183,6 +183,15 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
             let p: P = parse(params)?;
             ok(api::unread_count_label(p.count))
         }
+        "emptySharesHintNeutral" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                has_discovered_offers: bool,
+            }
+            let p: P = parse(params)?;
+            ok(api::empty_shares_hint_neutral(p.has_discovered_offers))
+        }
         m if is_ui_helper(m) => ui_helpers(m, params),
         other => Err(format!("unknown method: {other}")),
     }
@@ -639,6 +648,7 @@ fn is_notice_method(method: &str) -> bool {
             | "messageBodyEmptyNotice"
             | "noMessagesYetPlaceholder"
             | "serviceNotRunningPlaceholder"
+            | "noSharesYetPlaceholder"
             | "noDmMessagesPlaceholder"
             | "noGroupMessagesPlaceholder"
             | "logsCopiedNotice"
@@ -691,6 +701,7 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "serviceNotRunningPlaceholder" => {
             ok(crate::fmt::service_not_running_placeholder().to_owned())
         }
+        "noSharesYetPlaceholder" => ok(crate::fmt::no_shares_yet_placeholder().to_owned()),
         "noDmMessagesPlaceholder" => ok(crate::fmt::no_dm_messages_placeholder().to_owned()),
         "noGroupMessagesPlaceholder" => ok(crate::fmt::no_group_messages_placeholder().to_owned()),
         "logsCopiedNotice" => ok(crate::fmt::logs_copied_notice().to_owned()),
@@ -1322,6 +1333,21 @@ mod tests {
                 "noGroupMessagesPlaceholder",
                 json!(null),
                 json!(crate::fmt::no_group_messages_placeholder()),
+            ),
+            (
+                "noSharesYetPlaceholder",
+                json!(null),
+                json!(crate::fmt::no_shares_yet_placeholder()),
+            ),
+            (
+                "emptySharesHintNeutral",
+                json!({"hasDiscoveredOffers": false}),
+                json!(crate::fmt::empty_shares_hint_neutral(false)),
+            ),
+            (
+                "emptySharesHintNeutral",
+                json!({"hasDiscoveredOffers": true}),
+                json!(crate::fmt::empty_shares_hint_neutral(true)),
             ),
             (
                 "messagesCopiedNotice",

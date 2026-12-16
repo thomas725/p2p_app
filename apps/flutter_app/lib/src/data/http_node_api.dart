@@ -1102,6 +1102,19 @@ class HttpNodeApi implements NodeApi {
       await _call('serviceNotRunningPlaceholder') as String;
 
   @override
+  Future<String> noSharesYetPlaceholder() async =>
+      await _call('noSharesYetPlaceholder') as String;
+
+  @override
+  Future<String> emptySharesHintNeutral({
+    required bool hasDiscoveredOffers,
+  }) async =>
+      await _call('emptySharesHintNeutral', {
+            'hasDiscoveredOffers': hasDiscoveredOffers,
+          })
+          as String;
+
+  @override
   Future<String> noDmMessagesPlaceholder() async =>
       await _call('noDmMessagesPlaceholder') as String;
 

@@ -870,6 +870,18 @@ pub fn service_not_running_placeholder() -> String {
     crate::fmt::service_not_running_placeholder().to_owned()
 }
 
+/// Placeholder shown when no file shares exist.
+#[must_use]
+pub fn no_shares_yet_placeholder() -> String {
+    crate::fmt::no_shares_yet_placeholder().to_owned()
+}
+
+/// Neutral empty-shares hint for UIs without TUI keybindings.
+#[must_use]
+pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {
+    crate::fmt::empty_shares_hint_neutral(has_discovered_offers).to_owned()
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub fn no_dm_messages_placeholder() -> String {

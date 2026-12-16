@@ -448,6 +448,13 @@ class FrbNodeApi implements NodeApi {
       bridge.serviceNotRunningPlaceholder();
 
   @override
+  Future<String> noSharesYetPlaceholder() => bridge.noSharesYetPlaceholder();
+
+  @override
+  Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
+      bridge.emptySharesHintNeutral(hasDiscoveredOffers: hasDiscoveredOffers);
+
+  @override
   Future<String> noDmMessagesPlaceholder() => bridge.noDmMessagesPlaceholder();
 
   @override

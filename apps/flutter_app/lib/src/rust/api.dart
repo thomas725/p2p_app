@@ -679,6 +679,16 @@ Future<String> noMessagesYetPlaceholder() =>
 Future<String> serviceNotRunningPlaceholder() =>
     RustLib.instance.api.crateApiServiceNotRunningPlaceholder();
 
+/// Placeholder shown when no file shares exist.
+Future<String> noSharesYetPlaceholder() =>
+    RustLib.instance.api.crateApiNoSharesYetPlaceholder();
+
+/// Neutral empty-shares hint for UIs without TUI keybindings.
+Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
+    RustLib.instance.api.crateApiEmptySharesHintNeutral(
+      hasDiscoveredOffers: hasDiscoveredOffers,
+    );
+
 /// Placeholder shown when a DM conversation has no messages yet.
 Future<String> noDmMessagesPlaceholder() =>
     RustLib.instance.api.crateApiNoDmMessagesPlaceholder();

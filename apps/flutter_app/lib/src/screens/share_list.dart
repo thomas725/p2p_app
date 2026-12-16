@@ -59,10 +59,9 @@ class _ShareListState extends State<ShareList> {
                   const SizedBox(width: 8),
                   Text(
                     'Shares (${widget.shares.length})',
-                    style: Theme.of(context)
-                        .textTheme
-                        .titleMedium
-                        ?.copyWith(color: cs.onPrimaryContainer),
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: cs.onPrimaryContainer,
+                    ),
                   ),
                   const Spacer(),
                   if (widget.onCreateShare != null)
@@ -101,11 +100,34 @@ class _ShareListState extends State<ShareList> {
                         color: Colors.grey[400],
                       ),
                       const SizedBox(height: 8),
-                      Text(
-                        'No shares yet. Create one here, or wait for a peer '
-                        'share to be accepted.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.grey[500]),
+                      FutureBuilder<List<String>>(
+                        future: Future.wait<String>([
+                          nodeApi.noSharesYetPlaceholder(),
+                          nodeApi.emptySharesHintNeutral(
+                            hasDiscoveredOffers: false,
+                          ),
+                        ]),
+                        builder: (context, snapshot) {
+                          final title = snapshot.data?[0] ?? 'No shares yet.';
+                          final hint =
+                              snapshot.data?[1] ??
+                              'Create a private share or wait for a peer to offer one.';
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                title,
+                                style: TextStyle(color: Colors.grey[600]),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                hint,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.grey[500]),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     ],
                   ),

@@ -370,6 +370,8 @@ abstract class NodeApi {
   /// Canonical notice shown when logs were copied to the clipboard.
   Future<String> noMessagesYetPlaceholder();
   Future<String> serviceNotRunningPlaceholder();
+  Future<String> noSharesYetPlaceholder();
+  Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers});
   Future<String> noDmMessagesPlaceholder();
   Future<String> noGroupMessagesPlaceholder();
   Future<String?> unreadCountLabel({required int count});

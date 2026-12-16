@@ -1211,6 +1211,33 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Start the service to chat.');
   }
 
+  Future<String> Function()? noSharesYetPlaceholderOverride;
+  @override
+  Future<String> noSharesYetPlaceholder() {
+    _record('noSharesYetPlaceholder');
+    final override = noSharesYetPlaceholderOverride;
+    if (override != null) return override();
+    return Future.value('No shares yet.');
+  }
+
+  Future<String> Function({required bool hasDiscoveredOffers})?
+  emptySharesHintNeutralOverride;
+  @override
+  Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) {
+    _record('emptySharesHintNeutral', {
+      'hasDiscoveredOffers': hasDiscoveredOffers,
+    });
+    final override = emptySharesHintNeutralOverride;
+    if (override != null) {
+      return override(hasDiscoveredOffers: hasDiscoveredOffers);
+    }
+    return Future.value(
+      hasDiscoveredOffers
+          ? 'Create a private share or accept a discovered offer.'
+          : 'Create a private share or wait for a peer to offer one.',
+    );
+  }
+
   Future<String> Function()? noDmMessagesPlaceholderOverride;
   @override
   Future<String> noDmMessagesPlaceholder() {

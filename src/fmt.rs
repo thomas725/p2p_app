@@ -139,6 +139,16 @@ pub const fn empty_shares_hint(has_discovered_offers: bool) -> &'static str {
     }
 }
 
+/// Neutral empty-shares hint for UIs without TUI keybindings.
+#[must_use]
+pub const fn empty_shares_hint_neutral(has_discovered_offers: bool) -> &'static str {
+    if has_discovered_offers {
+        "Create a private share or accept a discovered offer."
+    } else {
+        "Create a private share or wait for a peer to offer one."
+    }
+}
+
 /// Neutral unread-count label shared by frontends.
 #[must_use]
 pub fn unread_count_label(count: usize) -> Option<String> {
@@ -631,6 +641,12 @@ pub const fn no_messages_yet_placeholder() -> &'static str {
 #[must_use]
 pub const fn service_not_running_placeholder() -> &'static str {
     "Start the service to chat."
+}
+
+/// Placeholder shown when no file shares exist.
+#[must_use]
+pub const fn no_shares_yet_placeholder() -> &'static str {
+    "No shares yet."
 }
 
 /// Placeholder shown when a DM conversation has no messages yet.

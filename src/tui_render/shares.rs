@@ -60,7 +60,7 @@ fn detail_lines(share: Option<&Share>, state: &TuiRenderState) -> Vec<String> {
         push_grant_lines(&mut lines, share, grants, state);
         push_manifest_lines(&mut lines, share, state);
     } else {
-        lines.push("No shares yet.".to_string());
+        lines.push(crate::fmt::no_shares_yet_placeholder().to_string());
         lines.push(crate::fmt::empty_shares_hint(!state.discovered_shares.is_empty()).to_string());
     }
     push_peer_lines(&mut lines, state);

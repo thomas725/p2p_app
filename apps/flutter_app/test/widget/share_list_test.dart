@@ -17,6 +17,9 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
 import 'package:p2p_app_flutter/src/screens/share_list.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, connectedShareActionPeerIds, effectiveSharePeer;
+import 'package:p2p_app_flutter/src/data/node_api.dart';
+
+import '../helpers/fake_node_api.dart';
 
 MobileShare makeShare(
   String id, {
@@ -87,6 +90,10 @@ Widget detailApp({
 );
 
 void main() {
+  final previousNodeApi = nodeApi;
+  setUp(() => nodeApi = FakeNodeApi());
+  tearDown(() => nodeApi = previousNodeApi);
+
   test(
     'share action peers are the connected set in deterministic ID order',
     () {
@@ -254,13 +261,12 @@ void main() {
   testWidgets('empty state explains where shares come from', (tester) async {
     await tester.pumpWidget(listApp(shares: const [], onOpen: (_) {}));
     await tester.pump();
+    await tester.pump();
 
     expect(find.text('Shares (0)'), findsOneWidget);
+    expect(find.text('No shares yet.'), findsOneWidget);
     expect(
-      find.text(
-        'No shares yet. Create one here, or wait for a peer share to be '
-        'accepted.',
-      ),
+      find.text('Create a private share or wait for a peer to offer one.'),
       findsOneWidget,
     );
   });
@@ -361,11 +367,9 @@ void main() {
     rows.value = const [];
     await tester.pumpAndSettle();
 
+    expect(find.text('No shares yet.'), findsOneWidget);
     expect(
-      find.text(
-        'No shares yet. Create one here, or wait for a peer share to be '
-        'accepted.',
-      ),
+      find.text('Create a private share or wait for a peer to offer one.'),
       findsOneWidget,
     );
   });
