@@ -345,6 +345,15 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         })
     );
     let response =
+        frame(r#"{"id": 11621, "method": "shareRenamePeerRequiredNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({
+            "id": 11621,
+            "ok": crate::fmt::share_rename_peer_required_notice()
+        })
+    );
+    let response =
         frame(r#"{"id": 1163, "method": "shareManifestStaleForPublishNotice", "params": null}"#)
             .await;
     assert!(
@@ -1720,6 +1729,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "shareInitialRevisionNoPreviousNotice",
         "shareManifestRefreshRequiredNotice",
         "sharePublishPeerRequiredNotice",
+        "shareRenamePeerRequiredNotice",
         "shareManifestEmptyNotice",
         "sharePublishSelectFilesHint",
         "listLocationRecipients",
