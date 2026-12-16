@@ -116,14 +116,11 @@ pub fn render_input_section(
 
 /// Render the status bar with connection and mouse mode info
 pub fn render_status_bar(f: &mut Frame, status_area: Rect, state: &AppState) {
-    let mouse_mode = if state.env.mouse_capture { "ON" } else { "OFF" };
     let connected = state.concurrent_peers > 0 || state.local_peer_id != "unknown";
-    let conn = if connected {
-        "Connected"
-    } else {
-        "Disconnected"
-    };
-    let status = Paragraph::new(format!("{conn} [Mouse: {mouse_mode}]"));
+    let status = Paragraph::new(p2p_app::tui_render::status_bar_text(
+        connected,
+        state.env.mouse_capture,
+    ));
     f.render_widget(status, status_area);
 }
 
