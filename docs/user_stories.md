@@ -72,6 +72,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   clear empty-state, no-manifest, and last-event labels (Rust-owned) across
   frontends. (TUI shares render tests; Flutter share list/detail/discovery
   widget tests; web dispatch integration tests)
+- **Share visibility feedback:** As a user, changing a share's visibility or
+  public-write setting shows a clear Rust-owned success/error notice in
+  supported frontends. (TUI share visibility action; Flutter share detail
+  visibility widget test; fmt/web dispatch tests)
 - **Share deletion:** As a user, I can delete a local share copy after explicit
   confirmation; the share record/entries/grants are removed locally while bound
   files and stored blobs remain, and peers that already accepted the share keep
