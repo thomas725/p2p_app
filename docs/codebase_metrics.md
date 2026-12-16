@@ -11,16 +11,16 @@
 | Avg Chars/Rust File   |    18,419 |
 | Total Dart Files      |        73 |
 | Total Dart Lines      |    37,567 |
-| Total Dart Chars      | 1,199,743 |
+| Total Dart Chars      | 1,199,756 |
 | Avg Lines/Dart File   |       514 |
-| Avg Chars/Dart File   |    16,434 |
+| Avg Chars/Dart File   |    16,435 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 197 files, 96,190 lines, 3,431,451 characters
+**Grand Total:** 197 files, 96,190 lines, 3,431,464 characters
 
 ## Rust Source Files
 
@@ -159,7 +159,7 @@
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   447 | 15785 |     5 | Test file                             |
-| tests  | fmt.rs                             |   414 | 11443 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   416 | 11445 |     2 | fmt module tests                      |
 | tests  | groups.rs                          |    68 |  2062 |     2 | Test file                             |
 | tests  | location_integration.rs            |   379 | 13062 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
@@ -198,7 +198,7 @@
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
 | unit   | unit_connected.rs                  |   166 |  5463 |     3 | Unit tests for connected module       |
-| unit   | unit_contacts.rs                   |   534 | 17942 |     4 | contacts module tests                 |
+| unit   | unit_contacts.rs                   |   535 | 17943 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 |  9860 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
@@ -212,7 +212,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   700 | 22319 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   701 | 22320 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1293 | 41541 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   523 | 17181 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
@@ -234,7 +234,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2465 | 83767 |     9 | Test file                             |
 
-**Total:** 81 test files, 52,611 lines, 1,803,672 characters
+**Total:** 81 test files, 52,615 lines, 1,803,676 characters
 
 ## Dart Source Files
 
@@ -282,7 +282,7 @@
 | lib          | settings.dart                    |    14 | 67110 |  2074 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 40318 |  1223 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    11 |  7651 |   236 |        - |       - | Dart source file                 |
-| lib          | share_list.dart                  |    16 | 14171 |   420 |        - |       - | Dart source file                 |
+| lib          | share_list.dart                  |    16 | 14184 |   420 |        - |       - | Dart source file                 |
 | lib          | share_network.dart               |     8 |  4271 |   137 |        - |       - | Dart source file                 |
 | lib          | share_publish.dart               |     9 | 12457 |   378 |        - |       - | Dart source file                 |
 | lib          | attachments.dart                 |     4 |  3656 |    92 |        - |       - | File picker & opener seams       |
@@ -314,7 +314,7 @@
 | lib          | ui_utils.dart                    |     3 |  3120 |    88 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 73 files, 37,567 lines, 1,199,743 characters
+**Total:** 73 files, 37,567 lines, 1,199,756 characters
 
 ## Dart Test Files
 
