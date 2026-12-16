@@ -469,6 +469,36 @@ pub fn share_deletion_submitted_notice(count: usize, peer_id: &str) -> String {
     format!("Deletion of {count} {noun} submitted to {peer_id}")
 }
 
+/// Notice shown after requesting a share manifest from a peer.
+#[must_use]
+pub fn share_manifest_requested_notice(peer_id: &str) -> String {
+    format!("Manifest requested from {peer_id}")
+}
+
+/// Error shown when requesting a share manifest fails.
+#[must_use]
+pub fn share_manifest_request_failed_notice(err: &str) -> String {
+    format!("Could not request share manifest: {err}")
+}
+
+/// Notice shown after re-advertising a share to a peer.
+#[must_use]
+pub fn share_readvertised_notice(peer_id: &str) -> String {
+    format!("Share re-advertised to {peer_id}")
+}
+
+/// Error shown when re-advertising a share fails.
+#[must_use]
+pub fn share_readvertise_failed_notice(err: &str) -> String {
+    format!("Could not re-advertise share: {err}")
+}
+
+/// Error shown when building a share offer fails.
+#[must_use]
+pub fn share_offer_build_failed_notice(err: &str) -> String {
+    format!("Could not build share offer: {err}")
+}
+
 /// Error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {
@@ -1057,6 +1087,30 @@ mod tests {
         assert_eq!(
             share_publish_failed_notice("rejected"),
             "Publish failed: rejected"
+        );
+    }
+
+    #[test]
+    fn share_network_action_notice_strings_are_stable() {
+        assert_eq!(
+            share_manifest_requested_notice("peer-1"),
+            "Manifest requested from peer-1"
+        );
+        assert_eq!(
+            share_manifest_request_failed_notice("boom"),
+            "Could not request share manifest: boom"
+        );
+        assert_eq!(
+            share_readvertised_notice("peer-1"),
+            "Share re-advertised to peer-1"
+        );
+        assert_eq!(
+            share_readvertise_failed_notice("boom"),
+            "Could not re-advertise share: boom"
+        );
+        assert_eq!(
+            share_offer_build_failed_notice("boom"),
+            "Could not build share offer: boom"
         );
     }
 }

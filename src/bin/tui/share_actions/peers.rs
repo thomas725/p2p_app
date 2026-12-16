@@ -47,10 +47,12 @@ pub fn request_share_manifest(
         share_id,
     }) {
         Ok(()) => {
-            s.share_event_notice = Some(format!("Manifest requested from {peer_id}"));
+            s.share_event_notice = Some(p2p_app::fmt::share_manifest_requested_notice(&peer_id));
         }
         Err(error) => {
-            s.popup = Some(format!("Could not request share manifest: {error}"));
+            s.popup = Some(p2p_app::fmt::share_manifest_request_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
@@ -72,10 +74,12 @@ pub fn readvertise_share(
                 offer: Box::new(offer),
             }) {
                 Ok(()) => {
-                    s.share_event_notice = Some(format!("Share re-advertised to {peer_id}"));
+                    s.share_event_notice = Some(p2p_app::fmt::share_readvertised_notice(&peer_id));
                 }
                 Err(error) => {
-                    s.popup = Some(format!("Could not re-advertise share: {error}"));
+                    s.popup = Some(p2p_app::fmt::share_readvertise_failed_notice(
+                        &error.to_string(),
+                    ));
                 }
             }
         }
@@ -84,7 +88,9 @@ pub fn readvertise_share(
             s.reload_shares();
         }
         Err(error) => {
-            s.popup = Some(format!("Could not build share offer: {error}"));
+            s.popup = Some(p2p_app::fmt::share_offer_build_failed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }
