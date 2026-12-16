@@ -375,6 +375,7 @@ abstract class NodeApi {
   Future<String> noShareManifestPlaceholder();
   Future<String> shareManifestEmptyPlaceholder();
   Future<String> noShareGrantsPlaceholder();
+  Future<String> shareNetworkNoPeersPlaceholder();
   Future<String> shareDiscoveryNoPeersPlaceholder();
   Future<String> shareDiscoveryNoOffersPlaceholder();
   Future<String> shareLocalRootNotBound();

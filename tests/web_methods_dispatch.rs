@@ -57,6 +57,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::no_share_grants_placeholder()),
         ),
         (
+            "shareNetworkNoPeersPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::share_network_no_peers_placeholder()),
+        ),
+        (
             "shareDiscoveryNoPeersPlaceholder",
             json!(null),
             json!(p2p_app::fmt::share_discovery_no_peers_placeholder()),

@@ -465,6 +465,10 @@ class FrbNodeApi implements NodeApi {
   Future<String> noShareGrantsPlaceholder() => bridge.noShareGrantsPlaceholder();
 
   @override
+  Future<String> shareNetworkNoPeersPlaceholder() =>
+      bridge.shareNetworkNoPeersPlaceholder();
+
+  @override
   Future<String> shareDiscoveryNoPeersPlaceholder() =>
       bridge.shareDiscoveryNoPeersPlaceholder();
 

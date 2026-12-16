@@ -711,6 +711,10 @@ Future<String> shareManifestEmptyPlaceholder() =>
 Future<String> noShareGrantsPlaceholder() =>
     RustLib.instance.api.crateApiNoShareGrantsPlaceholder();
 
+/// Placeholder shown when share network actions have no connected peers.
+Future<String> shareNetworkNoPeersPlaceholder() =>
+    RustLib.instance.api.crateApiShareNetworkNoPeersPlaceholder();
+
 /// Placeholder shown when share discovery has no connected peers.
 Future<String> shareDiscoveryNoPeersPlaceholder() =>
     RustLib.instance.api.crateApiShareDiscoveryNoPeersPlaceholder();

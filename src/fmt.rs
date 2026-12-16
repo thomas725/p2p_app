@@ -688,6 +688,12 @@ pub const fn no_share_grants_placeholder() -> &'static str {
     "No explicit grants."
 }
 
+/// Placeholder shown when share network actions have no connected peers.
+#[must_use]
+pub const fn share_network_no_peers_placeholder() -> &'static str {
+    "No connected peers. Network actions need a peer."
+}
+
 /// Placeholder shown when share discovery has no connected peers.
 #[must_use]
 pub const fn share_discovery_no_peers_placeholder() -> &'static str {

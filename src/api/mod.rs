@@ -912,6 +912,12 @@ pub fn no_share_grants_placeholder() -> String {
     crate::fmt::no_share_grants_placeholder().to_owned()
 }
 
+/// Placeholder shown when share network actions have no connected peers.
+#[must_use]
+pub fn share_network_no_peers_placeholder() -> String {
+    crate::fmt::share_network_no_peers_placeholder().to_owned()
+}
+
 /// Placeholder shown when share discovery has no connected peers.
 #[must_use]
 pub fn share_discovery_no_peers_placeholder() -> String {

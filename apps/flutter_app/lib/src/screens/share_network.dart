@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
+import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedPeerDropdown, effectiveSharePeer;
 
@@ -37,6 +39,10 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
   String? _preferredPeerId;
   bool _busy = false;
   String? _error;
+  late final Future<String> _noPeersFuture = resolveNotice(
+    () => nodeApi.shareNetworkNoPeersPlaceholder(),
+    fallback: 'No connected peers. Network actions need a peer.',
+  );
 
   Future<void> _perform(
     String label,
@@ -117,7 +123,13 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
             Text('Network', style: Theme.of(context).textTheme.titleSmall),
             const SizedBox(height: 12),
             if (widget.peerIds.isEmpty)
-              const Text('No connected peers. Network actions need a peer.')
+              FutureBuilder<String>(
+                future: _noPeersFuture,
+                builder: (context, snapshot) => Text(
+                  snapshot.data ??
+                      'No connected peers. Network actions need a peer.',
+                ),
+              )
             else ...[
               connectedPeerDropdown(
                 fieldKey: const Key('share-network-peer'),

@@ -1121,6 +1121,10 @@ class HttpNodeApi implements NodeApi {
       await _call('noShareGrantsPlaceholder') as String;
 
   @override
+  Future<String> shareNetworkNoPeersPlaceholder() async =>
+      await _call('shareNetworkNoPeersPlaceholder') as String;
+
+  @override
   Future<String> shareDiscoveryNoPeersPlaceholder() async =>
       await _call('shareDiscoveryNoPeersPlaceholder') as String;
 

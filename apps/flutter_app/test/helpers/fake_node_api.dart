@@ -1256,6 +1256,15 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No explicit grants.');
   }
 
+  Future<String> Function()? shareNetworkNoPeersPlaceholderOverride;
+  @override
+  Future<String> shareNetworkNoPeersPlaceholder() {
+    _record('shareNetworkNoPeersPlaceholder');
+    final override = shareNetworkNoPeersPlaceholderOverride;
+    if (override != null) return override();
+    return Future.value('No connected peers. Network actions need a peer.');
+  }
+
   Future<String> Function()? shareDiscoveryNoPeersPlaceholderOverride;
   @override
   Future<String> shareDiscoveryNoPeersPlaceholder() {
