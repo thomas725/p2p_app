@@ -715,6 +715,12 @@ mod render_tests {
     }
 
     #[test]
+    fn test_messages_copied_notice() {
+        assert_eq!(p2p_app::fmt::messages_copied_notice(1), "1 message copied");
+        assert_eq!(p2p_app::fmt::messages_copied_notice(3), "3 messages copied");
+    }
+
+    #[test]
     fn test_message_copied_notice() {
         assert_eq!(
             p2p_app::fmt::message_copied_notice(),

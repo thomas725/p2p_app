@@ -605,6 +605,16 @@ pub const fn message_copied_notice() -> &'static str {
     "Message copied to clipboard"
 }
 
+/// Notice shown when messages were copied to the clipboard.
+#[must_use]
+pub fn messages_copied_notice(count: usize) -> String {
+    if count == 1 {
+        "1 message copied".to_string()
+    } else {
+        format!("{count} messages copied")
+    }
+}
+
 /// Notice shown when there is no message to copy.
 #[must_use]
 pub const fn no_message_to_copy_notice() -> &'static str {

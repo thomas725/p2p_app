@@ -636,6 +636,7 @@ fn is_notice_method(method: &str) -> bool {
             | "logsCopiedNotice"
             | "logsNothingToCopyNotice"
             | "logsCopyFailedNotice"
+            | "messagesCopiedNotice"
             | "logsClearFailedNotice"
             | "messagesCopyFailedNotice"
             | "dmSendFailedNotice"
@@ -689,6 +690,14 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "logsCopyFailedNotice" => ok(crate::fmt::logs_copy_failed_notice().to_owned()),
         "logsClearFailedNotice" => ok(crate::fmt::logs_clear_failed_notice().to_owned()),
         "messagesCopyFailedNotice" => ok(crate::fmt::messages_copy_failed_notice().to_owned()),
+        "messagesCopiedNotice" => {
+            #[derive(serde::Deserialize)]
+            struct P {
+                count: u32,
+            }
+            let p: P = parse(params)?;
+            ok(api::messages_copied_notice(p.count))
+        }
         "dmSendFailedNotice" => error_notice(params, crate::fmt::dm_send_failed_notice),
         "groupSendFailedNotice" => error_notice(params, crate::fmt::group_send_failed_notice),
         "groupAttachmentSendFailedNotice" => {

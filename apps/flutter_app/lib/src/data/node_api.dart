@@ -372,6 +372,7 @@ abstract class NodeApi {
   Future<String> serviceNotRunningPlaceholder();
   Future<String> noDmMessagesPlaceholder();
   Future<String> noGroupMessagesPlaceholder();
+  Future<String> messagesCopiedNotice({required int count});
   Future<String> logsCopiedNotice();
 
   /// Canonical error shown when copying logs fails.

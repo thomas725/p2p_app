@@ -882,6 +882,12 @@ pub fn no_group_messages_placeholder() -> String {
     crate::fmt::no_group_messages_placeholder().to_owned()
 }
 
+/// Canonical notice shown when messages were copied to the clipboard.
+#[must_use]
+pub fn messages_copied_notice(count: u32) -> String {
+    crate::fmt::messages_copied_notice(usize::try_from(count).unwrap_or(usize::MAX))
+}
+
 /// Canonical notice shown when logs were copied to the clipboard.
 #[must_use]
 pub fn logs_copied_notice() -> String {

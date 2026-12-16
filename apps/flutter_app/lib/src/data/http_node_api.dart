@@ -1110,6 +1110,10 @@ class HttpNodeApi implements NodeApi {
       await _call('noGroupMessagesPlaceholder') as String;
 
   @override
+  Future<String> messagesCopiedNotice({required int count}) async =>
+      await _call('messagesCopiedNotice', {'count': count}) as String;
+
+  @override
   Future<String> logsCopiedNotice() async =>
       await _call('logsCopiedNotice') as String;
 

@@ -370,12 +370,13 @@ Future<int> _copyMessages(
       if (i < sorted.length - 1) buf.writeln();
     }
     Clipboard.setData(ClipboardData(text: buf.toString()));
+    final copiedNotice = await nodeApi.messagesCopiedNotice(
+      count: sorted.length,
+    );
     if (messenger.mounted) {
       messenger.showSnackBar(
         SnackBar(
-          content: Text(
-            '${sorted.length} message${sorted.length > 1 ? 's' : ''} copied',
-          ),
+          content: Text(copiedNotice),
           duration: const Duration(seconds: 2),
         ),
       );

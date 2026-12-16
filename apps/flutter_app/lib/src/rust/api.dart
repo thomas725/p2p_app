@@ -687,6 +687,10 @@ Future<String> noDmMessagesPlaceholder() =>
 Future<String> noGroupMessagesPlaceholder() =>
     RustLib.instance.api.crateApiNoGroupMessagesPlaceholder();
 
+/// Canonical notice shown when messages were copied to the clipboard.
+Future<String> messagesCopiedNotice({required int count}) =>
+    RustLib.instance.api.crateApiMessagesCopiedNotice(count: count);
+
 /// Canonical notice shown when logs were copied to the clipboard.
 Future<String> logsCopiedNotice() =>
     RustLib.instance.api.crateApiLogsCopiedNotice();

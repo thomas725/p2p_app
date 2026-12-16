@@ -455,6 +455,10 @@ class FrbNodeApi implements NodeApi {
       bridge.noGroupMessagesPlaceholder();
 
   @override
+  Future<String> messagesCopiedNotice({required int count}) =>
+      bridge.messagesCopiedNotice(count: count);
+
+  @override
   Future<String> logsCopiedNotice() => bridge.logsCopiedNotice();
 
   @override
