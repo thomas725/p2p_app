@@ -15,7 +15,7 @@ use std::collections::VecDeque;
 /// Render chat messages with scroll support and receipt markers
 pub fn render_chat_content(f: &mut ratatui::Frame, area: Rect, state: &mut TuiRenderState) {
     if state.messages.is_empty() {
-        let para = Paragraph::new("No messages yet. Send one!").block(
+        let para = Paragraph::new(crate::fmt::no_messages_yet_placeholder()).block(
             Block::default()
                 .title("Broadcast Chat")
                 .borders(Borders::ALL),
@@ -182,13 +182,13 @@ fn render_dm_conversation_pane(
         (*offset, *auto_scroll)
     };
     let Some(msgs) = state.dm_messages.get(peer_id) else {
-        let para = Paragraph::new("No messages with this peer.")
+        let para = Paragraph::new(crate::fmt::no_dm_messages_placeholder())
             .block(bordered_block(dm_title.to_string()));
         f.render_widget(para, area);
         return;
     };
     if msgs.is_empty() {
-        let para = Paragraph::new("No messages with this peer.")
+        let para = Paragraph::new(crate::fmt::no_dm_messages_placeholder())
             .block(bordered_block(dm_title.to_string()));
         f.render_widget(para, area);
         return;

@@ -731,6 +731,22 @@ mod render_tests {
     }
 
     #[test]
+    fn test_empty_chat_placeholders() {
+        assert_eq!(
+            p2p_app::fmt::no_messages_yet_placeholder(),
+            "No messages yet. Send one!"
+        );
+        assert_eq!(
+            p2p_app::fmt::no_dm_messages_placeholder(),
+            "No messages with this peer."
+        );
+        assert_eq!(
+            p2p_app::fmt::no_group_messages_placeholder(),
+            "No messages in this group yet."
+        );
+    }
+
+    #[test]
     fn test_logs_nothing_to_copy_notice() {
         assert_eq!(
             p2p_app::fmt::logs_nothing_to_copy_notice(),

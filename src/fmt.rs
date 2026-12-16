@@ -611,6 +611,24 @@ pub const fn no_message_to_copy_notice() -> &'static str {
     "No message to copy"
 }
 
+/// Placeholder shown when a chat has no messages yet.
+#[must_use]
+pub const fn no_messages_yet_placeholder() -> &'static str {
+    "No messages yet. Send one!"
+}
+
+/// Placeholder shown when a DM conversation has no messages yet.
+#[must_use]
+pub const fn no_dm_messages_placeholder() -> &'static str {
+    "No messages with this peer."
+}
+
+/// Placeholder shown when a group conversation has no messages yet.
+#[must_use]
+pub const fn no_group_messages_placeholder() -> &'static str {
+    "No messages in this group yet."
+}
+
 /// Notice shown when logs were copied to the clipboard.
 #[must_use]
 pub const fn logs_copied_notice() -> &'static str {

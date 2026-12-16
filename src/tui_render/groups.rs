@@ -99,7 +99,8 @@ pub fn render_group_chat_content(
 
     let msgs = state.group_messages.get(group_id);
     if msgs.is_none_or(std::collections::VecDeque::is_empty) {
-        let para = Paragraph::new("No messages in this group yet.").block(bordered_block(title));
+        let para = Paragraph::new(crate::fmt::no_group_messages_placeholder())
+            .block(bordered_block(title));
         f.render_widget(para, area);
     } else if let Some(msgs) = msgs {
         let (scroll_offset, auto_scroll) = state
