@@ -666,6 +666,9 @@ fn is_notice_method(method: &str) -> bool {
             | "peerLookupStartedNotice"
             | "peerLookupFailedNotice"
             | "enterPeerIdToLookupNotice"
+            | "locationSettingsLoadFailedNotice"
+            | "locationShareFailedNotice"
+            | "locationShareStopFailedNotice"
             | "groupLeftNotice"
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
@@ -771,6 +774,13 @@ fn dial_lookup_notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "peerLookupFailedNotice" => error_notice(params, api::peer_lookup_failed_notice),
         "enterPeerIdToLookupNotice" => ok(api::enter_peer_id_to_lookup_notice()),
+        "locationSettingsLoadFailedNotice" => {
+            error_notice(params, api::location_settings_load_failed_notice)
+        }
+        "locationShareFailedNotice" => error_notice(params, api::location_share_failed_notice),
+        "locationShareStopFailedNotice" => {
+            error_notice(params, api::location_share_stop_failed_notice)
+        }
         _ => Err(format!("unknown method: {method}")),
     }
 }
@@ -945,7 +955,10 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         | "dialPeerFailedNotice"
         | "peerLookupStartedNotice"
         | "peerLookupFailedNotice"
-        | "enterPeerIdToLookupNotice" => dial_lookup_notices(method, params),
+        | "enterPeerIdToLookupNotice"
+        | "locationSettingsLoadFailedNotice"
+        | "locationShareFailedNotice"
+        | "locationShareStopFailedNotice" => dial_lookup_notices(method, params),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         other => share_notices(other, params),

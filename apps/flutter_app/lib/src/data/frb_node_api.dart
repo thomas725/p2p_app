@@ -492,6 +492,18 @@ class FrbNodeApi implements NodeApi {
       bridge.enterPeerIdToLookupNotice();
 
   @override
+  Future<String> locationSettingsLoadFailedNotice({required String error}) =>
+      bridge.locationSettingsLoadFailedNotice(error: error);
+
+  @override
+  Future<String> locationShareFailedNotice({required String error}) =>
+      bridge.locationShareFailedNotice(error: error);
+
+  @override
+  Future<String> locationShareStopFailedNotice({required String error}) =>
+      bridge.locationShareStopFailedNotice(error: error);
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) =>
       bridge.groupLeftNotice(displayName: displayName);
 

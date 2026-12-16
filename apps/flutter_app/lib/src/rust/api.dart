@@ -570,6 +570,18 @@ Future<String> dialPeerFailedNotice({
   error: error,
 );
 
+/// Canonical error text shown when location settings cannot be loaded.
+Future<String> locationSettingsLoadFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiLocationSettingsLoadFailedNotice(error: error);
+
+/// Canonical error text shown when location sharing cannot be started.
+Future<String> locationShareFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiLocationShareFailedNotice(error: error);
+
+/// Canonical error text shown when location sharing cannot be stopped.
+Future<String> locationShareStopFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiLocationShareStopFailedNotice(error: error);
+
 /// Canonical notice shown when a peer ID lookup starts.
 Future<String> peerLookupStartedNotice({required String peerId}) =>
     RustLib.instance.api.crateApiPeerLookupStartedNotice(peerId: peerId);

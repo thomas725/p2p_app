@@ -238,6 +238,21 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::enter_peer_id_to_lookup_notice()),
         ),
         (
+            "locationSettingsLoadFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::location_settings_load_failed_notice("boom")),
+        ),
+        (
+            "locationShareFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::location_share_failed_notice("boom")),
+        ),
+        (
+            "locationShareStopFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::location_share_stop_failed_notice("boom")),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),

@@ -267,6 +267,24 @@ pub fn dial_peer_failed_notice(address: &str, error: &str) -> String {
     format!("Could not dial {address}: {error}")
 }
 
+/// Error shown when location-sharing settings cannot be loaded.
+#[must_use]
+pub fn location_settings_load_failed_notice(error: &str) -> String {
+    format!("Could not load location settings: {error}")
+}
+
+/// Error shown when location sharing cannot be started.
+#[must_use]
+pub fn location_share_failed_notice(error: &str) -> String {
+    format!("Could not share location: {error}")
+}
+
+/// Error shown when location sharing cannot be stopped.
+#[must_use]
+pub fn location_share_stop_failed_notice(error: &str) -> String {
+    format!("Could not stop sharing: {error}")
+}
+
 /// Notice shown when a peer ID lookup starts.
 #[must_use]
 pub fn peer_lookup_started_notice(peer_id: &str) -> String {
@@ -1265,6 +1283,22 @@ mod tests {
         assert_eq!(
             network_peer_not_removed_notice("boom"),
             "Network peer not removed: boom"
+        );
+    }
+
+    #[test]
+    fn location_share_failed_notice_strings_are_stable() {
+        assert_eq!(
+            location_settings_load_failed_notice("boom"),
+            "Could not load location settings: boom"
+        );
+        assert_eq!(
+            location_share_failed_notice("boom"),
+            "Could not share location: boom"
+        );
+        assert_eq!(
+            location_share_stop_failed_notice("boom"),
+            "Could not stop sharing: boom"
         );
     }
 

@@ -702,6 +702,24 @@ pub fn dial_peer_failed_notice(address: &str, error: &str) -> String {
     crate::fmt::dial_peer_failed_notice(address, error)
 }
 
+/// Canonical error text shown when location settings cannot be loaded.
+#[must_use]
+pub fn location_settings_load_failed_notice(error: &str) -> String {
+    crate::fmt::location_settings_load_failed_notice(error)
+}
+
+/// Canonical error text shown when location sharing cannot be started.
+#[must_use]
+pub fn location_share_failed_notice(error: &str) -> String {
+    crate::fmt::location_share_failed_notice(error)
+}
+
+/// Canonical error text shown when location sharing cannot be stopped.
+#[must_use]
+pub fn location_share_stop_failed_notice(error: &str) -> String {
+    crate::fmt::location_share_stop_failed_notice(error)
+}
+
 /// Canonical notice shown when a peer ID lookup starts.
 #[must_use]
 pub fn peer_lookup_started_notice(peer_id: &str) -> String {

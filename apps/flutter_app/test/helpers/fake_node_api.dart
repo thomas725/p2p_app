@@ -1339,6 +1339,37 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Enter a peer ID to look up');
   }
 
+  Future<String> Function(String error)?
+  locationSettingsLoadFailedNoticeOverride;
+
+  @override
+  Future<String> locationSettingsLoadFailedNotice({required String error}) {
+    _record('locationSettingsLoadFailedNotice', error);
+    final override = locationSettingsLoadFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not load location settings: $error');
+  }
+
+  Future<String> Function(String error)? locationShareFailedNoticeOverride;
+
+  @override
+  Future<String> locationShareFailedNotice({required String error}) {
+    _record('locationShareFailedNotice', error);
+    final override = locationShareFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not share location: $error');
+  }
+
+  Future<String> Function(String error)? locationShareStopFailedNoticeOverride;
+
+  @override
+  Future<String> locationShareStopFailedNotice({required String error}) {
+    _record('locationShareStopFailedNotice', error);
+    final override = locationShareStopFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not stop sharing: $error');
+  }
+
   Future<String> Function(String displayName)? groupLeftNoticeOverride;
 
   @override

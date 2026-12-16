@@ -409,6 +409,15 @@ abstract class NodeApi {
   /// Canonical notice shown when a peer lookup has no peer ID.
   Future<String> enterPeerIdToLookupNotice();
 
+  /// Canonical error text shown when location settings cannot be loaded.
+  Future<String> locationSettingsLoadFailedNotice({required String error});
+
+  /// Canonical error text shown when location sharing cannot be started.
+  Future<String> locationShareFailedNotice({required String error});
+
+  /// Canonical error text shown when location sharing cannot be stopped.
+  Future<String> locationShareStopFailedNotice({required String error});
+
   /// Canonical confirmation text shown after leaving a group locally.
   Future<String> groupLeftNotice({required String displayName});
 

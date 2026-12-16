@@ -1165,6 +1165,21 @@ class HttpNodeApi implements NodeApi {
       await _call('enterPeerIdToLookupNotice') as String;
 
   @override
+  Future<String> locationSettingsLoadFailedNotice({
+    required String error,
+  }) async =>
+      await _call('locationSettingsLoadFailedNotice', {'error': error})
+          as String;
+
+  @override
+  Future<String> locationShareFailedNotice({required String error}) async =>
+      await _call('locationShareFailedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> locationShareStopFailedNotice({required String error}) async =>
+      await _call('locationShareStopFailedNotice', {'error': error}) as String;
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) async =>
       await _call('groupLeftNotice', {'displayName': displayName}) as String;
 

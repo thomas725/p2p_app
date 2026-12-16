@@ -189,6 +189,36 @@ void main() {
     expect(await api.enterPeerIdToLookupNotice(), 'Enter a peer ID to look up');
   });
 
+  test(
+    'FakeNodeApi.locationSettingsLoadFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.locationSettingsLoadFailedNotice(error: 'boom'),
+        'Could not load location settings: boom',
+      );
+    },
+  );
+
+  test('FakeNodeApi.locationShareFailedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.locationShareFailedNotice(error: 'boom'),
+      'Could not share location: boom',
+    );
+  });
+
+  test(
+    'FakeNodeApi.locationShareStopFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.locationShareStopFailedNotice(error: 'boom'),
+        'Could not stop sharing: boom',
+      );
+    },
+  );
+
   test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(

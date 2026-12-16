@@ -12,6 +12,7 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/material.dart';
 
+import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/rust/location.dart' show LocationRecipient;
 import 'package:p2p_app_flutter/src/rust/settings.dart' show LocationDefaults;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
@@ -19,6 +20,7 @@ import 'package:p2p_app_flutter/src/util/location.dart'
     show LocationAdapter, locationDeviceUnavailableReason;
 import 'package:p2p_app_flutter/src/util/location_session.dart'
     show LocationShareConfig;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show resolveNotice;
 
 /// Dialog asking where, how often and to which bound devices to share.
 class LocationShareDialog extends StatefulWidget {
@@ -98,7 +100,12 @@ class _LocationShareDialogState extends State<LocationShareDialog> {
       });
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = 'Could not load location settings: $e');
+      final notice = await resolveNotice(
+        () => nodeApi.locationSettingsLoadFailedNotice(error: e.toString()),
+        fallback: 'Could not load location settings: $e',
+      );
+      if (!mounted) return;
+      setState(() => _error = notice);
     }
   }
 
@@ -216,7 +223,12 @@ class _LocationShareDialogState extends State<LocationShareDialog> {
       Navigator.pop(context, config);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = 'Could not share location: $e');
+      final notice = await resolveNotice(
+        () => nodeApi.locationShareFailedNotice(error: e.toString()),
+        fallback: 'Could not share location: $e',
+      );
+      if (!mounted) return;
+      setState(() => _error = notice);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -231,7 +243,12 @@ class _LocationShareDialogState extends State<LocationShareDialog> {
       Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = 'Could not stop sharing: $e');
+      final notice = await resolveNotice(
+        () => nodeApi.locationShareStopFailedNotice(error: e.toString()),
+        fallback: 'Could not stop sharing: $e',
+      );
+      if (!mounted) return;
+      setState(() => _error = notice);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

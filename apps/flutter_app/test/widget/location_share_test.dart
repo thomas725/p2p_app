@@ -62,7 +62,11 @@ void main() {
 
   tearDown(() => nodeApi = previousApi);
 
-  Widget dialog({bool active = false}) => MaterialApp(
+  Widget dialog({
+    bool active = false,
+    Future<void> Function(LocationShareConfig config)? onStartOverride,
+    Future<void> Function()? onStopOverride,
+  }) => MaterialApp(
     home: Scaffold(
       body: LocationShareDialog(
         adapter: adapter,
@@ -70,8 +74,8 @@ void main() {
         saveDefaults: (input) => nodeApi.setLocationDefaults(input: input),
         loadRecipients: nodeApi.listLocationRecipients,
         onOnce: (config) async => onceConfig = config,
-        onStart: (config) async => startConfig = config,
-        onStop: () async => stops++,
+        onStart: onStartOverride ?? (config) async => startConfig = config,
+        onStop: onStopOverride ?? () async => stops++,
         active: active,
         activeLabel: active ? 'Sharing location · sample 2' : null,
       ),
@@ -184,5 +188,67 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Location permission was denied.'), findsOneWidget);
+  });
+
+  testWidgets('load failure shows the Rust-owned settings notice', (
+    tester,
+  ) async {
+    api.getLocationDefaultsOverride = () => throw StateError('db locked');
+    api.locationSettingsLoadFailedNoticeOverride = (error) async =>
+        'RUST-OWNED load fail: $error';
+
+    await tester.pumpWidget(dialog());
+    // The dialog stays in its loading state after a failed load, so settle
+    // with bounded pumps instead of waiting for animation to quiesce.
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(find.byKey(const Key('location-share-error')), findsOneWidget);
+    expect(
+      find.text('RUST-OWNED load fail: Bad state: db locked'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('start failure shows the Rust-owned share notice', (
+    tester,
+  ) async {
+    api.locationShareFailedNoticeOverride = (error) async =>
+        'RUST-OWNED share fail: $error';
+
+    await tester.pumpWidget(
+      dialog(onStartOverride: (_) async => throw StateError('no recipients')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('location-share-start')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('location-share-error')), findsOneWidget);
+    expect(
+      find.text('RUST-OWNED share fail: Bad state: no recipients'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('stop failure shows the Rust-owned stop notice', (tester) async {
+    api.locationShareStopFailedNoticeOverride = (error) async =>
+        'RUST-OWNED stop fail: $error';
+
+    await tester.pumpWidget(
+      dialog(
+        active: true,
+        onStopOverride: () async => throw StateError('session gone'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('location-share-stop')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('location-share-error')), findsOneWidget);
+    expect(
+      find.text('RUST-OWNED stop fail: Bad state: session gone'),
+      findsOneWidget,
+    );
   });
 }
