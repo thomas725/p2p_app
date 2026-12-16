@@ -1273,7 +1273,10 @@ mod render_tests {
     #[test]
     fn test_shortcuts_log_tab_documents_copy_and_clear() {
         let text = shortcuts_text(&TabContent::Log, false);
-        assert!(text.contains("Ctrl+C: copy all"), "missing copy-all hint: {text}");
+        assert!(
+            text.contains("Ctrl+C: copy all"),
+            "missing copy-all hint: {text}"
+        );
         assert!(text.contains("c: clear logs"), "missing clear hint: {text}");
     }
 
