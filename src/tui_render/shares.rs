@@ -144,7 +144,10 @@ fn push_peer_lines(lines: &mut Vec<String>, state: &TuiRenderState) {
     lines.push(String::new());
     lines.push(format!("Connected peers ({}):", state.share_peer_ids.len()));
     if state.share_peer_ids.is_empty() {
-        lines.push("  none".to_string());
+        lines.push(format!(
+            "  {}",
+            crate::fmt::share_network_no_peers_placeholder()
+        ));
         return;
     }
     for (index, peer_id) in state.share_peer_ids.iter().enumerate() {
