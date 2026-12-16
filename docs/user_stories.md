@@ -68,6 +68,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Share discovery:** As a user, I can discover shares offered by a connected
   peer and explicitly add one. (Flutter share discovery; TUI Shares
   `f`/`j`/`k`/Enter; `share_discovery_test.dart`, shares tests)
+- **Share empty states:** As a user, share list/detail/discovery views show
+  clear empty-state, no-manifest, and last-event labels (Rust-owned) across
+  frontends. (TUI shares render tests; Flutter share list/detail/discovery
+  widget tests; web dispatch integration tests)
 - **Share deletion:** As a user, I can delete a local share copy after explicit
   confirmation; the share record/entries/grants are removed locally while bound
   files and stored blobs remain, and peers that already accepted the share keep
