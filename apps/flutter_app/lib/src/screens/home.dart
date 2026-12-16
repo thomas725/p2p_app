@@ -38,6 +38,7 @@ import 'package:p2p_app_flutter/src/screens/settings.dart';
 import 'package:p2p_app_flutter/src/screens/identity_prompts.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/blocklist.dart';
+import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
 import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
@@ -275,6 +276,7 @@ class _HomeScreenState extends State<HomeScreen> {
     // the Chat tab is selected; DM/group screens override this on top.
     setFocusedConversation(_tabIndex == 0 ? 'broadcast' : null);
     _scrollController.addListener(_onScroll);
+    unawaited(ChatPlaceholders.load(nodeApi));
     _init();
   }
 

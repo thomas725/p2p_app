@@ -13,6 +13,7 @@ import 'package:p2p_app_flutter/src/util/attachments.dart'
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
+import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 
 /// Label for the unread-messages jump banner.
 String unreadBannerLabel(int count) {
@@ -997,7 +998,7 @@ class _BroadcastChatState extends State<BroadcastChat> {
           scrollController: widget.scrollController,
           loading: false,
           emptyText: widget.serviceRunning
-              ? 'No messages yet. Send one!'
+              ? ChatPlaceholders.noMessagesYet
               : 'Start the service to chat.',
           selectionMode: widget.selectionMode,
           selectedIndices: widget.selectedIndices,

@@ -23,6 +23,7 @@ import 'package:p2p_app_flutter/src/util/location_session.dart'
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show ConversationFocusGuard, pushFocusedConversation;
 import 'package:p2p_app_flutter/src/util/attachments.dart';
+import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
@@ -736,7 +737,7 @@ class _DmChatScreenState extends State<DmChatScreen>
             messages: _messages,
             scrollController: _scrollController,
             loading: _loading,
-            emptyText: 'No messages with this peer.',
+            emptyText: ChatPlaceholders.noDmMessages,
             selectionMode: selectionMode,
             selectedIndices: selectedIndices,
             onBubbleDoubleTap: onBubbleDoubleTap,

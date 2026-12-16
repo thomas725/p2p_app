@@ -9,6 +9,7 @@ import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/screens/messages.dart';
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart';
+import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/notice.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show shortIdTail;
@@ -422,7 +423,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
             messages: _messages,
             scrollController: _scrollController,
             loading: _loading,
-            emptyText: 'No messages in this group yet.',
+            emptyText: ChatPlaceholders.noGroupMessages,
             selectionMode: selectionMode,
             selectedIndices: selectedIndices,
             onBubbleDoubleTap: onBubbleDoubleTap,
