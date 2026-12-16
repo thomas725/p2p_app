@@ -775,6 +775,26 @@ void main() {
     expect(find.text('Contacts (3)'), findsOneWidget);
   });
 
+  testWidgets('search keeps friend/discovered section split', (tester) async {
+    final rows = [
+      contact(id: 'friend-1', name: 'Alice', isUser: true),
+      contact(id: 'disc-1', name: 'Bob', isUser: false),
+    ];
+    await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
+    await tester.pump();
+
+    await tester.enterText(find.byKey(const Key('contacts-search')), 'bob');
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Contacts (1/2)'), findsOneWidget);
+    expect(find.text('Friends (0)'), findsOneWidget);
+    expect(find.text('No friends yet.'), findsOneWidget);
+    expect(find.text('Discovered peers (1)'), findsOneWidget);
+    expect(find.text('Bob'), findsOneWidget);
+    expect(find.text('Alice'), findsNothing);
+  });
+
   testWidgets('search matches contact id and device name, case-insensitively', (
     tester,
   ) async {
