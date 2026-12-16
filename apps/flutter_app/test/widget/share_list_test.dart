@@ -492,6 +492,8 @@ void main() {
         ),
       ],
     );
+    (nodeApi as FakeNodeApi).shareLocalRootNotBoundOverride = () async =>
+        'RUST_NOT_BOUND';
     await tester.pumpWidget(
       MaterialApp(
         home: ShareDetailScreen(
@@ -515,7 +517,8 @@ void main() {
     expect(find.text('Owner'), findsOneWidget);
     expect(find.text('user-owner'), findsOneWidget);
     expect(find.text('Revision'), findsOneWidget);
-    expect(find.text('Not bound on this device'), findsOneWidget);
+    expect(find.text('RUST_NOT_BOUND'), findsOneWidget);
+    expect(find.text('Not bound on this device'), findsNothing);
     expect(find.text('Grants'), findsOneWidget);
     expect(find.text('user-friend'), findsOneWidget);
     expect(find.text('readonly'), findsOneWidget);
