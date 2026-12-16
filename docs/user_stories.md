@@ -39,11 +39,11 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   (identity tests; Flutter settings/TUI Info)
 - **Contacts/Peer Info:** As a user, I can see contacts/devices grouped into
   Friends, Friend requests, and Discovered peers sections (friends first),
-  filter them by name or id, open Peer Info, inspect name origin/stats/connection
-  quality, and manage local or contact nicknames. Pending friend requests show
-  the sender and can be accepted/declined. (Flutter contact list section/empty-
-  state widget tests; TUI render/click section+placeholder tests; `friends_first`
-  contact grouping test)
+  filter them by name or id, see a clear empty/no-match state, open Peer Info,
+  inspect name origin/stats/connection quality, and manage local or contact
+  nicknames. Pending friend requests show the sender and can be accepted/declined.
+  (Flutter contact list section/search/empty-state widget tests; TUI render/click
+  section+search+empty-state tests; `friends_first` contact grouping test)
 - **Friend request / direct invite:** As a user, I can send/accept a signed
   friend request or direct-address invite so a known peer can connect without
   guessing. (Rust friend_request/direct_invite tests; Flutter/TUI/web dispatch)
