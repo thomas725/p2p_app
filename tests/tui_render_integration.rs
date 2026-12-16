@@ -3280,9 +3280,12 @@ fn test_render_shares_empty_without_offers_shows_create_hint() {
         .iter()
         .map(ratatui::buffer::Cell::symbol)
         .collect();
-    assert!(text.contains("No shares yet."), "got: {text:?}");
     assert!(
-        text.contains("Press c to create a private share, or wait for a peer to offer one."),
+        text.contains(p2p_app::fmt::no_shares_yet_placeholder()),
+        "got: {text:?}"
+    );
+    assert!(
+        text.contains(p2p_app::fmt::empty_shares_hint(false)),
         "got: {text:?}"
     );
 }
