@@ -1,11 +1,14 @@
-// Widget tests for the share detail network actions. The widget only talks to
-// injected callbacks, so no NodeApi, Rust library or live peer is needed.
+// Widget tests for the share detail network actions. The widget uses injected
+// callbacks for network actions and the global NodeApi for Rust-owned notices.
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
+
+import '../helpers/fake_node_api.dart';
 
 MobileShare makeShare() => const MobileShare(
   shareId: 'share-a',
@@ -44,6 +47,13 @@ Future<void> selectPeer(WidgetTester tester, String peerId) async {
 
 void main() {
   testWidgets('no peers explains why actions are unavailable', (tester) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi();
+    fake.shareNetworkNoPeersPlaceholderOverride =
+        () async => 'RUST-OWNED: connect a peer for share actions';
+    nodeApi = fake;
+    addTearDown(() => nodeApi = previous);
+
     await tester.pumpWidget(
       networkApp(
         peerIds: const [],
@@ -51,10 +61,10 @@ void main() {
         onReadvertise: (_, _) async {},
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(
-      find.text('No connected peers. Network actions need a peer.'),
+      find.text('RUST-OWNED: connect a peer for share actions'),
       findsOneWidget,
     );
     expect(find.byKey(const Key('share-network-peer')), findsNothing);
