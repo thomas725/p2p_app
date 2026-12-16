@@ -97,7 +97,11 @@ pub fn render_group_chat_content(
     );
     let usable_height = usize::from(area.height.saturating_sub(2));
 
-    if let Some(msgs) = state.group_messages.get(group_id) {
+    let msgs = state.group_messages.get(group_id);
+    if msgs.is_none_or(std::collections::VecDeque::is_empty) {
+        let para = Paragraph::new("No messages in this group yet.").block(bordered_block(title));
+        f.render_widget(para, area);
+    } else if let Some(msgs) = msgs {
         let (scroll_offset, auto_scroll) = state
             .group_scroll_state
             .get(group_id)
@@ -131,9 +135,6 @@ pub fn render_group_chat_content(
         let mut list_state = ListState::default();
         list_state.select(selected);
         f.render_stateful_widget(list, area, &mut list_state);
-    } else {
-        let para = Paragraph::new("No messages in this group yet").block(bordered_block(title));
-        f.render_widget(para, area);
     }
 
     render_unread_banner(

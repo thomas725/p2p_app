@@ -14,6 +14,17 @@ use std::collections::VecDeque;
 
 /// Render chat messages with scroll support and receipt markers
 pub fn render_chat_content(f: &mut ratatui::Frame, area: Rect, state: &mut TuiRenderState) {
+    if state.messages.is_empty() {
+        let para = Paragraph::new("No messages yet. Send one!").block(
+            Block::default()
+                .title("Broadcast Chat")
+                .borders(Borders::ALL),
+        );
+        f.render_widget(para, area);
+        render_unread_banner(f, area, state.chat_unread_count, state.palette.accent());
+        return;
+    }
+
     let usable_height = usize::from(area.height.saturating_sub(2));
 
     let (visible, effective_offset) = calc_visible_list_items(
@@ -171,10 +182,17 @@ fn render_dm_conversation_pane(
         (*offset, *auto_scroll)
     };
     let Some(msgs) = state.dm_messages.get(peer_id) else {
-        let para = Paragraph::new("No direct messages").block(bordered_block(dm_title.to_string()));
+        let para = Paragraph::new("No messages with this peer.")
+            .block(bordered_block(dm_title.to_string()));
         f.render_widget(para, area);
         return;
     };
+    if msgs.is_empty() {
+        let para = Paragraph::new("No messages with this peer.")
+            .block(bordered_block(dm_title.to_string()));
+        f.render_widget(para, area);
+        return;
+    }
 
     let (visible, effective_offset) =
         calc_visible_list_items(msgs, auto_scroll, scroll_offset, usable_height);

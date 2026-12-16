@@ -61,6 +61,23 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_chat_empty_shows_placeholder() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        terminal
+            .draw(|f| render_chat_content(f, f.area(), &mut state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("No messages yet. Send one!"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_render_chat_content_library() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::with_sample_data();
@@ -631,6 +648,48 @@ mod render_tests {
             .map(ratatui::buffer::Cell::symbol)
             .collect();
         assert!(text.contains("Connected [Mouse: ON]"), "got: {text:?}");
+    }
+
+    #[test]
+    fn test_render_dm_empty_shows_placeholder() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        terminal
+            .draw(|f| p2p_app::tui_render::render_dm_content(f, f.area(), "peer-empty", &mut state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(
+            text.contains("No messages with this peer."),
+            "got: {text:?}"
+        );
+    }
+
+    #[test]
+    fn test_render_group_chat_empty_shows_placeholder() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        terminal
+            .draw(|f| {
+                p2p_app::tui_render::render_group_chat_content(f, f.area(), "grp-empty", &mut state)
+            })
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(
+            text.contains("No messages in this group yet."),
+            "got: {text:?}"
+        );
     }
 
     #[test]
