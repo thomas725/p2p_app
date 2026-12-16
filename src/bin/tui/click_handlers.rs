@@ -536,8 +536,7 @@ pub fn handle_mouse_left_click(
         );
     if clickable && mouse_row > 1 && usize::from(mouse_row) <= max_row {
         if is_peers_tab {
-            let pending = usize::from(state.friend_request_prompt.is_some())
-                .saturating_add(state.friend_request_queue.len());
+            let pending = state.pending_friend_request_count();
             let req_h = p2p_app::tui_helpers::contacts_requests_block_height(
                 u16::try_from(state.chat_area_height.saturating_add(2)).unwrap_or(u16::MAX),
                 pending,

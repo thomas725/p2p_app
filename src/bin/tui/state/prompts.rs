@@ -247,6 +247,13 @@ impl AppState {
         }
     }
 
+    /// Total pending friend requests (active prompt + queued).
+    #[must_use]
+    pub fn pending_friend_request_count(&self) -> usize {
+        usize::from(self.friend_request_prompt.is_some())
+            .saturating_add(self.friend_request_queue.len())
+    }
+
     /// Remove a resolved friend request from the active slot or queue. The
     /// resolved event carries the canonical request id, so a stale prompt never
     /// outlives the invite it represents.
