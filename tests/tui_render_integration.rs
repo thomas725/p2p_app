@@ -541,6 +541,30 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peers_search_no_match_keeps_friend_requests_visible() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        state.pending_friend_request_count = 1;
+        state.pending_friend_request_from = Some("alice".to_string());
+        state.contact_search_total = Some(2);
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Friend requests (1)"), "got: {text:?}");
+        assert!(text.contains("from alice"), "got: {text:?}");
+        assert!(text.contains("No contacts match."), "got: {text:?}");
+        assert!(text.contains("Contacts (0/2)"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_contacts_section_labels_match_shared_helpers() {
         assert_eq!(
             p2p_app::tui_helpers::contacts_friends_section_label(2),
