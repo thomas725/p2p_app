@@ -599,6 +599,12 @@ pub fn share_publish_failed_notice(err: &str) -> String {
     format!("Publish failed: {err}")
 }
 
+/// Notice shown when a message was copied to the clipboard.
+#[must_use]
+pub const fn message_copied_notice() -> &'static str {
+    "Message copied to clipboard"
+}
+
 /// Notice shown when logs were copied to the clipboard.
 #[must_use]
 pub const fn logs_copied_notice() -> &'static str {

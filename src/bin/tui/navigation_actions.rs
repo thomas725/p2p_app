@@ -153,6 +153,7 @@ pub(super) fn handle_clipboard_shortcut(
         {
             if let Some(line) = s.target_message_line(tab) {
                 s.pending_clipboard.push(line);
+                s.popup = Some(p2p_app::fmt::message_copied_notice().to_string());
                 p2plog_debug("Copied message to clipboard".to_string());
             }
             true
