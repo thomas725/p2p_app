@@ -168,7 +168,7 @@ fn push_discovered_lines(lines: &mut Vec<String>, state: &TuiRenderState) {
         state.discovered_shares.len()
     ));
     if state.discovered_shares.is_empty() {
-        lines.push("  none | f: ask selected peer for shares".to_string());
+        lines.push(crate::fmt::share_discovery_no_offers_tui_hint().to_string());
         return;
     }
     let last = state.discovered_shares.len().saturating_sub(1);

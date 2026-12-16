@@ -869,6 +869,10 @@ mod render_tests {
             p2p_app::api::share_discovery_no_offers_placeholder(),
             "No offers received yet. Search a peer to see its shares."
         );
+        assert_eq!(
+            p2p_app::fmt::share_discovery_no_offers_tui_hint(),
+            "  none | f: ask selected peer for shares"
+        );
     }
 
     #[test]
