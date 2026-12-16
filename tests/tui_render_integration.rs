@@ -634,6 +634,18 @@ mod render_tests {
     }
 
     #[test]
+    fn test_logs_nothing_to_copy_notice() {
+        assert_eq!(
+            p2p_app::fmt::logs_nothing_to_copy_notice(),
+            "No logs to copy"
+        );
+        assert_eq!(
+            p2p_app::api::logs_nothing_to_copy_notice(),
+            "No logs to copy"
+        );
+    }
+
+    #[test]
     fn test_unread_count_label() {
         assert_eq!(p2p_app::fmt::unread_count_label(0), None);
         assert_eq!(
