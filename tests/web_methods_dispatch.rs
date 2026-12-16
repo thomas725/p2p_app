@@ -17,6 +17,26 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::offline_label()),
         ),
         (
+            "noMessagesYetPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_messages_yet_placeholder()),
+        ),
+        (
+            "serviceNotRunningPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::service_not_running_placeholder()),
+        ),
+        (
+            "noDmMessagesPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_dm_messages_placeholder()),
+        ),
+        (
+            "noGroupMessagesPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_group_messages_placeholder()),
+        ),
+        (
             "noSharesYetPlaceholder",
             json!(null),
             json!(p2p_app::fmt::no_shares_yet_placeholder()),
