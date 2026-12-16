@@ -177,16 +177,14 @@ class _SharePublishSectionState extends State<SharePublishSection> {
     });
     try {
       final revision = await action();
-      String status;
-      try {
-        status = await nodeApi.shareRevisionSubmittedNotice(
+      final status = await resolveNotice(
+        () => nodeApi.shareRevisionSubmittedNotice(
           revision: revision.toInt(),
-        );
-      } catch (_) {
-        status =
+        ),
+        fallback:
             'Submitted revision ${revision.toInt()}; '
-            'the owner may still reject it.';
-      }
+            'the owner may still reject it.',
+      );
       if (!mounted) return;
       setState(() {
         _removed.clear();
