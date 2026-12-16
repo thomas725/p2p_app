@@ -153,6 +153,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
 
+    expect(find.text('Log (2)'), findsOneWidget);
     expect(find.text('line 1\nline 2'), findsOneWidget);
     await tester.tap(find.byTooltip('Copy All'));
     await tester.pump();
@@ -163,6 +164,7 @@ void main() {
 
     expect(cleared, isTrue);
     expect(find.text('No logs yet'), findsOneWidget);
+    expect(find.text('Log (0)'), findsOneWidget);
     expect(find.byTooltip('Copy All'), findsNothing);
     final clearFinder = find.widgetWithIcon(IconButton, Icons.clear);
     expect(tester.widget<IconButton>(clearFinder).onPressed, isNull);
