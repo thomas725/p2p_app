@@ -477,6 +477,48 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peers_search_filters_into_sections() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        // Simulate a search that matched only the discovered peer.
+        state.contacts = vec![p2p_app::contacts::ContactRow {
+            contact_id: "disc-1".to_string(),
+            is_user: false,
+            display_name: "Bob".to_string(),
+            device_count: 1,
+            device_rows: vec![p2p_app::contacts::ContactDevice {
+                peer_id: "bob-d1".to_string(),
+                display_name: "Phone".to_string(),
+                first_seen: "2026-08-01 10:00:00".to_string(),
+                last_seen: "2026-08-28 15:26:41".to_string(),
+                received_nickname: None,
+                local_nickname: None,
+            }],
+            first_seen: "2026-08-01 10:00:00".to_string(),
+            last_seen: "2026-08-28 15:26:41".to_string(),
+            dm_count: 0,
+            broadcast_sent_to_peer: 0,
+        }];
+        state.contact_search_total = Some(2);
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(text.contains("Contacts (1/2)"), "got: {text:?}");
+        assert!(text.contains("Friends (0)"), "got: {text:?}");
+        assert!(text.contains("No friends yet."), "got: {text:?}");
+        assert!(text.contains("Discovered peers (1)"), "got: {text:?}");
+        assert!(text.contains("Bob"), "got: {text:?}");
+    }
+
+    #[test]
     fn test_contacts_section_labels_match_shared_helpers() {
         assert_eq!(
             p2p_app::tui_helpers::contacts_friends_section_label(2),
