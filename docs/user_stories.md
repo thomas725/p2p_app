@@ -32,7 +32,8 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Unread banner:** As a user, when new messages arrive while scrolled up, I
   see a clear unread count and can jump to the latest messages. (TUI unread
   banner render/label tests; Flutter `messages_test.dart`,
-  `dm_chat_session_test.dart`, `group_chat_session_test.dart`)
+  `dm_chat_session_test.dart`, `group_chat_session_test.dart`; unread count
+  label sourced from Rust API)
 - **Empty chat states:** As a user, an empty broadcast/DM/group chat shows a
   clear placeholder. (TUI render tests; Flutter chat screens use Rust-owned
   placeholder strings)
