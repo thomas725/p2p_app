@@ -393,6 +393,7 @@ def get_dart_file_purpose(filepath: str) -> str:
         'settings.dart': 'Settings screen',
         # Utilities
         'attachments.dart': 'File picker & opener seams',
+        'chat_placeholders.dart': 'Rust-owned chat placeholders',
         'event_bus.dart': 'Node event fan-out',
         'ui_utils.dart': 'Shared formatting & env helpers',
     }
