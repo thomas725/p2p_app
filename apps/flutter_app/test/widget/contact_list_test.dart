@@ -1068,4 +1068,11 @@ void _muteMarkerTests() {
     expect(find.text('Discovered peers (1)'), findsOneWidget);
     expect(find.text('Bob'), findsOneWidget);
   });
+
+  testWidgets('shows global empty state when roster is empty', (tester) async {
+    await tester.pumpWidget(_app(rows: const [], sortOverride: _sortLikeRust));
+    await tester.pump();
+
+    expect(find.text('No contacts yet.'), findsOneWidget);
+  });
 }
