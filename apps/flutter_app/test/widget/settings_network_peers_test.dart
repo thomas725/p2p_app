@@ -123,7 +123,9 @@ void main() {
 
     expect(fake.networkPeers, isEmpty);
     expect(
-      find.text('relay address needs a /p2p/<peer-id> suffix'),
+      find.text(
+        'Network peer not saved: relay address needs a /p2p/<peer-id> suffix',
+      ),
       findsOneWidget,
     );
     // The editor stays open with the rejected address so it can be corrected.
@@ -131,5 +133,24 @@ void main() {
       find.byKey(const Key('network-peer-multiaddr')),
     );
     expect(field.controller?.text, '/ip4/1.2.3.4/tcp/4001');
+  });
+
+  testWidgets('remove failure shows the Rust-owned notice', (tester) async {
+    useTallSurface(tester);
+    fake.networkPeers = [
+      _peer(id: 1, kind: 'bootstrap', addr: '/ip4/1.2.3.4/tcp/4001'),
+    ];
+    fake.removeNetworkPeerError = 'db locked';
+    fake.networkPeerNotRemovedNoticeOverride = (error) async =>
+        'RUST-OWNED remove fail: $error';
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('network-peer-remove-1')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('RUST-OWNED remove fail: db locked'), findsOneWidget);
+    expect(fake.networkPeers, hasLength(1));
   });
 }

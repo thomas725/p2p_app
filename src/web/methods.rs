@@ -658,6 +658,9 @@ fn is_notice_method(method: &str) -> bool {
             | "settingsDhtModeNotSavedNotice"
             | "settingsDhtAddressesNotSavedNotice"
             | "settingsThemeNotSavedNotice"
+            | "networkPeerSavedNotice"
+            | "networkPeerNotSavedNotice"
+            | "networkPeerNotRemovedNotice"
             | "groupLeftNotice"
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
@@ -733,6 +736,7 @@ fn is_notice_method(method: &str) -> bool {
 }
 fn settings_notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
+        "networkPeerSavedNotice" => ok(api::network_peer_saved_notice()),
         "settingsNotificationNotSavedNotice" => {
             error_notice(params, api::settings_notification_not_saved_notice)
         }
@@ -743,6 +747,8 @@ fn settings_notices(method: &str, params: Value) -> Result<Value, String> {
             error_notice(params, api::settings_dht_addresses_not_saved_notice)
         }
         "settingsThemeNotSavedNotice" => error_notice(params, api::settings_theme_not_saved_notice),
+        "networkPeerNotSavedNotice" => error_notice(params, api::network_peer_not_saved_notice),
+        "networkPeerNotRemovedNotice" => error_notice(params, api::network_peer_not_removed_notice),
         _ => Err(format!("unknown method: {method}")),
     }
 }
@@ -857,7 +863,10 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "settingsNotificationNotSavedNotice"
         | "settingsDhtModeNotSavedNotice"
         | "settingsDhtAddressesNotSavedNotice"
-        | "settingsThemeNotSavedNotice" => settings_notices(method, params),
+        | "settingsThemeNotSavedNotice"
+        | "networkPeerNotSavedNotice"
+        | "networkPeerNotRemovedNotice"
+        | "networkPeerSavedNotice" => settings_notices(method, params),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         other => share_notices(other, params),

@@ -354,6 +354,15 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         })
     );
     let response =
+        frame(r#"{"id": 11622, "method": "networkPeerSavedNotice", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({
+            "id": 11622,
+            "ok": crate::fmt::network_peer_saved_notice()
+        })
+    );
+    let response =
         frame(r#"{"id": 1163, "method": "shareManifestStaleForPublishNotice", "params": null}"#)
             .await;
     assert!(
@@ -1730,6 +1739,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "shareManifestRefreshRequiredNotice",
         "sharePublishPeerRequiredNotice",
         "shareRenamePeerRequiredNotice",
+        "networkPeerSavedNotice",
         "shareManifestEmptyNotice",
         "sharePublishSelectFilesHint",
         "listLocationRecipients",

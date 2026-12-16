@@ -545,6 +545,18 @@ Future<String> settingsDhtAddressesNotSavedNotice({required String error}) =>
 Future<String> settingsThemeNotSavedNotice({required String error}) =>
     RustLib.instance.api.crateApiSettingsThemeNotSavedNotice(error: error);
 
+/// Canonical notice shown after a network peer was saved.
+Future<String> networkPeerSavedNotice() =>
+    RustLib.instance.api.crateApiNetworkPeerSavedNotice();
+
+/// Canonical error text shown when a network peer cannot be saved.
+Future<String> networkPeerNotSavedNotice({required String error}) =>
+    RustLib.instance.api.crateApiNetworkPeerNotSavedNotice(error: error);
+
+/// Canonical error text shown when a network peer cannot be removed.
+Future<String> networkPeerNotRemovedNotice({required String error}) =>
+    RustLib.instance.api.crateApiNetworkPeerNotRemovedNotice(error: error);
+
 /// Canonical confirmation text shown after leaving a group locally.
 Future<String> groupLeftNotice({required String displayName}) =>
     RustLib.instance.api.crateApiGroupLeftNotice(displayName: displayName);

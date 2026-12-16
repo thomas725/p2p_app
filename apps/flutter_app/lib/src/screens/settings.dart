@@ -479,6 +479,7 @@ class _SettingsState extends State<Settings> {
     var prefill = '';
     String? error;
     while (true) {
+      if (!mounted) return;
       final result = await showDialog<_NewNetworkPeer>(
         context: context,
         builder: (_) => _NetworkPeerDialog(
@@ -497,18 +498,23 @@ class _SettingsState extends State<Settings> {
         );
         await _refreshNetworkPeers();
         if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Network peer saved — applies on the next node start',
-            ),
-          ),
+        final savedNotice = await resolveNotice(
+          nodeApi.networkPeerSavedNotice,
+          fallback: 'Network peer saved — applies on the next node start',
         );
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(savedNotice)));
         return;
       } catch (e) {
         kind = result.kind;
         prefill = result.multiaddr;
-        error = _errorText(e);
+        final rawError = _errorText(e);
+        error = await resolveNotice(
+          () => nodeApi.networkPeerNotSavedNotice(error: rawError),
+          fallback: rawError,
+        );
       }
     }
   }
@@ -519,7 +525,12 @@ class _SettingsState extends State<Settings> {
       await nodeApi.removeNetworkPeer(id: peer.id);
       await _refreshNetworkPeers();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(_errorText(e))));
+      final rawError = _errorText(e);
+      final notice = await resolveNotice(
+        () => nodeApi.networkPeerNotRemovedNotice(error: rawError),
+        fallback: rawError,
+      );
+      messenger.showSnackBar(SnackBar(content: Text(notice)));
     }
   }
 

@@ -1129,6 +1129,18 @@ class HttpNodeApi implements NodeApi {
       await _call('settingsThemeNotSavedNotice', {'error': error}) as String;
 
   @override
+  Future<String> networkPeerSavedNotice() async =>
+      await _call('networkPeerSavedNotice') as String;
+
+  @override
+  Future<String> networkPeerNotSavedNotice({required String error}) async =>
+      await _call('networkPeerNotSavedNotice', {'error': error}) as String;
+
+  @override
+  Future<String> networkPeerNotRemovedNotice({required String error}) async =>
+      await _call('networkPeerNotRemovedNotice', {'error': error}) as String;
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) async =>
       await _call('groupLeftNotice', {'displayName': displayName}) as String;
 

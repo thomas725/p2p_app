@@ -237,6 +237,24 @@ pub fn settings_theme_not_saved_notice(error: &str) -> String {
     format!("Theme not saved: {error}")
 }
 
+/// Notice shown after a network peer was saved.
+#[must_use]
+pub const fn network_peer_saved_notice() -> &'static str {
+    "Network peer saved \u{2014} applies on the next node start"
+}
+
+/// Error shown when a network peer cannot be saved.
+#[must_use]
+pub fn network_peer_not_saved_notice(error: &str) -> String {
+    format!("Network peer not saved: {error}")
+}
+
+/// Error shown when a network peer cannot be removed.
+#[must_use]
+pub fn network_peer_not_removed_notice(error: &str) -> String {
+    format!("Network peer not removed: {error}")
+}
+
 /// Confirmation shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {
@@ -1201,6 +1219,22 @@ mod tests {
         assert_eq!(
             settings_theme_not_saved_notice("boom"),
             "Theme not saved: boom"
+        );
+    }
+
+    #[test]
+    fn network_peer_notice_strings_are_stable() {
+        assert_eq!(
+            network_peer_saved_notice(),
+            "Network peer saved \u{2014} applies on the next node start"
+        );
+        assert_eq!(
+            network_peer_not_saved_notice("boom"),
+            "Network peer not saved: boom"
+        );
+        assert_eq!(
+            network_peer_not_removed_notice("boom"),
+            "Network peer not removed: boom"
         );
     }
 

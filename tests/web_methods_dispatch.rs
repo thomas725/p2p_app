@@ -195,6 +195,21 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::settings_theme_not_saved_notice("boom")),
         ),
         (
+            "networkPeerSavedNotice",
+            json!({}),
+            json!(p2p_app::fmt::network_peer_saved_notice()),
+        ),
+        (
+            "networkPeerNotSavedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::network_peer_not_saved_notice("boom")),
+        ),
+        (
+            "networkPeerNotRemovedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::network_peer_not_removed_notice("boom")),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),

@@ -815,9 +815,13 @@ class FakeNodeApi implements NodeApi {
     return row;
   }
 
+  String? removeNetworkPeerError;
+
   @override
   Future<bool> removeNetworkPeer({required int id}) async {
     _record('removeNetworkPeer', id);
+    final removeError = removeNetworkPeerError;
+    if (removeError != null) throw Exception(removeError);
     final before = networkPeers.length;
     networkPeers.removeWhere((peer) => peer.id == id);
     return networkPeers.length != before;
@@ -1246,6 +1250,38 @@ class FakeNodeApi implements NodeApi {
     final override = settingsThemeNotSavedNoticeOverride;
     if (override != null) return override(error);
     return Future.value('Theme not saved: $error');
+  }
+
+  Future<String> Function()? networkPeerSavedNoticeOverride;
+
+  @override
+  Future<String> networkPeerSavedNotice() {
+    _record('networkPeerSavedNotice');
+    final override = networkPeerSavedNoticeOverride;
+    if (override != null) return override();
+    return Future.value(
+      'Network peer saved \u{2014} applies on the next node start',
+    );
+  }
+
+  Future<String> Function(String error)? networkPeerNotSavedNoticeOverride;
+
+  @override
+  Future<String> networkPeerNotSavedNotice({required String error}) {
+    _record('networkPeerNotSavedNotice', error);
+    final override = networkPeerNotSavedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Network peer not saved: $error');
+  }
+
+  Future<String> Function(String error)? networkPeerNotRemovedNoticeOverride;
+
+  @override
+  Future<String> networkPeerNotRemovedNotice({required String error}) {
+    _record('networkPeerNotRemovedNotice', error);
+    final override = networkPeerNotRemovedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Network peer not removed: $error');
   }
 
   Future<String> Function(String displayName)? groupLeftNoticeOverride;

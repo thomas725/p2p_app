@@ -122,6 +122,33 @@ void main() {
     },
   );
 
+  test('FakeNodeApi.networkPeerSavedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.networkPeerSavedNotice(),
+      'Network peer saved \u{2014} applies on the next node start',
+    );
+  });
+
+  test('FakeNodeApi.networkPeerNotSavedNotice mirrors Rust default', () async {
+    final api = FakeNodeApi();
+    expect(
+      await api.networkPeerNotSavedNotice(error: 'boom'),
+      'Network peer not saved: boom',
+    );
+  });
+
+  test(
+    'FakeNodeApi.networkPeerNotRemovedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.networkPeerNotRemovedNotice(error: 'boom'),
+        'Network peer not removed: boom',
+      );
+    },
+  );
+
   test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(

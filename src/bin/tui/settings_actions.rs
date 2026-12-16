@@ -74,7 +74,7 @@ pub(super) fn handle_add_network_peer_submission(s: &mut super::state::AppState)
                 .unwrap_or(s.network_peer_selection);
         }
         Err(error) => {
-            s.popup = Some(format!("Network peer not saved: {error}"));
+            s.popup = Some(p2p_app::fmt::network_peer_not_saved_notice(&error));
         }
     }
 }
@@ -197,7 +197,9 @@ pub(super) fn remove_selected_network_peer(s: &mut super::state::AppState) {
         }
         Ok(false) => {}
         Err(error) => {
-            s.popup = Some(format!("Network peer not removed: {error}"));
+            s.popup = Some(p2p_app::fmt::network_peer_not_removed_notice(
+                &error.to_string(),
+            ));
         }
     }
 }

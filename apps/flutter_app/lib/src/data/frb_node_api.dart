@@ -459,6 +459,17 @@ class FrbNodeApi implements NodeApi {
       bridge.settingsThemeNotSavedNotice(error: error);
 
   @override
+  Future<String> networkPeerSavedNotice() => bridge.networkPeerSavedNotice();
+
+  @override
+  Future<String> networkPeerNotSavedNotice({required String error}) =>
+      bridge.networkPeerNotSavedNotice(error: error);
+
+  @override
+  Future<String> networkPeerNotRemovedNotice({required String error}) =>
+      bridge.networkPeerNotRemovedNotice(error: error);
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) =>
       bridge.groupLeftNotice(displayName: displayName);
 

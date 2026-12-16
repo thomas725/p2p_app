@@ -382,6 +382,15 @@ abstract class NodeApi {
   /// Canonical error text shown when the theme cannot be saved.
   Future<String> settingsThemeNotSavedNotice({required String error});
 
+  /// Canonical notice shown after a network peer was saved.
+  Future<String> networkPeerSavedNotice();
+
+  /// Canonical error text shown when a network peer cannot be saved.
+  Future<String> networkPeerNotSavedNotice({required String error});
+
+  /// Canonical error text shown when a network peer cannot be removed.
+  Future<String> networkPeerNotRemovedNotice({required String error});
+
   /// Canonical confirmation text shown after leaving a group locally.
   Future<String> groupLeftNotice({required String displayName});
 

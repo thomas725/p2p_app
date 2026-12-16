@@ -672,6 +672,24 @@ pub fn settings_theme_not_saved_notice(error: &str) -> String {
     crate::fmt::settings_theme_not_saved_notice(error)
 }
 
+/// Canonical notice shown after a network peer was saved.
+#[must_use]
+pub fn network_peer_saved_notice() -> String {
+    crate::fmt::network_peer_saved_notice().to_owned()
+}
+
+/// Canonical error text shown when a network peer cannot be saved.
+#[must_use]
+pub fn network_peer_not_saved_notice(error: &str) -> String {
+    crate::fmt::network_peer_not_saved_notice(error)
+}
+
+/// Canonical error text shown when a network peer cannot be removed.
+#[must_use]
+pub fn network_peer_not_removed_notice(error: &str) -> String {
+    crate::fmt::network_peer_not_removed_notice(error)
+}
+
 /// Canonical confirmation text shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {
