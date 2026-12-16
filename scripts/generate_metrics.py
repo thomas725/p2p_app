@@ -148,6 +148,8 @@ def get_file_purpose(filepath: str) -> str:
         return 'TUI chat & DM pane renderer'
     if 'tui_render/log.rs' in filepath:
         return 'TUI log renderer'
+    if 'tui_render/shortcuts.rs' in filepath:
+        return 'TUI shortcuts/help renderer'
     if 'tui_render/groups.rs' in filepath:
         return 'TUI groups renderer'
     if 'tui_render/settings.rs' in filepath:
