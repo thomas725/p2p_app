@@ -636,6 +636,18 @@ pub fn direct_invite_generate_failed_notice(error: &str) -> String {
     crate::fmt::direct_invite_generate_failed_notice(error)
 }
 
+/// Canonical error text shown when a location track cannot be loaded.
+#[must_use]
+pub fn location_track_load_failed_notice(peer_id: &str, error: &str) -> String {
+    crate::fmt::location_track_load_failed_notice(peer_id, error)
+}
+
+/// Canonical error text shown when a location track cannot be exported.
+#[must_use]
+pub fn location_track_export_failed_notice(error: &str) -> String {
+    crate::fmt::location_track_export_failed_notice(error)
+}
+
 /// Canonical confirmation text shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {

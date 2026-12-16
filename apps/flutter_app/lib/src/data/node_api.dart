@@ -361,6 +361,15 @@ abstract class NodeApi {
   /// Canonical error text shown when a direct invite cannot be generated.
   Future<String> directInviteGenerateFailedNotice({required String error});
 
+  /// Canonical error text shown when a location track cannot be loaded.
+  Future<String> locationTrackLoadFailedNotice({
+    required String peerId,
+    required String error,
+  });
+
+  /// Canonical error text shown when a location track cannot be exported.
+  Future<String> locationTrackExportFailedNotice({required String error});
+
   /// Canonical confirmation text shown after leaving a group locally.
   Future<String> groupLeftNotice({required String displayName});
 

@@ -132,6 +132,24 @@ void main() {
     expect(savedGpx, '<gpx label="Phone A" />');
   });
 
+  testWidgets('export failure shows the Rust-owned notice', (tester) async {
+    api.locationTrackExportFailedNoticeOverride = (error) async =>
+        'RUST-OWNED export fail: $error';
+    saveGpxOverride = ({required fileName, required bytes}) async {
+      throw StateError('disk full');
+    };
+    await tester.pumpWidget(screen());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('location-track-export')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('RUST-OWNED export fail: Bad state: disk full'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('passes raw filter text to Rust without parsing it in Dart', (
     tester,
   ) async {
@@ -162,7 +180,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('location-track-error')), findsOneWidget);
-    expect(find.textContaining('bad filter'), findsOneWidget);
+    expect(
+      find.text(
+        'Could not load location track for sender-device: '
+        'Bad state: bad filter',
+      ),
+      findsOneWidget,
+    );
     expect(find.text('0 points from Phone A'), findsOneWidget);
     expect(find.byKey(const Key('location-map-link')), findsNothing);
   });

@@ -512,6 +512,19 @@ Future<String> groupInviteFailedNotice({required String err}) =>
 Future<String> directInviteGenerateFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiDirectInviteGenerateFailedNotice(error: error);
 
+/// Canonical error text shown when a location track cannot be loaded.
+Future<String> locationTrackLoadFailedNotice({
+  required String peerId,
+  required String error,
+}) => RustLib.instance.api.crateApiLocationTrackLoadFailedNotice(
+  peerId: peerId,
+  error: error,
+);
+
+/// Canonical error text shown when a location track cannot be exported.
+Future<String> locationTrackExportFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiLocationTrackExportFailedNotice(error: error);
+
 /// Canonical confirmation text shown after leaving a group locally.
 Future<String> groupLeftNotice({required String displayName}) =>
     RustLib.instance.api.crateApiGroupLeftNotice(displayName: displayName);

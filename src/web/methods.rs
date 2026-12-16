@@ -652,6 +652,8 @@ fn is_notice_method(method: &str) -> bool {
             | "groupJoinedNotice"
             | "groupInviteFailedNotice"
             | "directInviteGenerateFailedNotice"
+            | "locationTrackLoadFailedNotice"
+            | "locationTrackExportFailedNotice"
             | "groupLeftNotice"
             | "groupLeaveFailedNotice"
             | "messageBodyEmptyNotice"
@@ -725,6 +727,25 @@ fn is_notice_method(method: &str) -> bool {
             | "shareGrantRevokeFailedNotice"
     )
 }
+fn location_track_notices(method: &str, params: Value) -> Result<Value, String> {
+    match method {
+        "locationTrackLoadFailedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                peer_id: String,
+                error: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::location_track_load_failed_notice(&p.peer_id, &p.error))
+        }
+        "locationTrackExportFailedNotice" => {
+            error_notice(params, api::location_track_export_failed_notice)
+        }
+        _ => Err(format!("unknown method: {method}")),
+    }
+}
+
 fn notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "messageBodyEmptyNotice" => ok(crate::fmt::message_body_empty_notice().to_owned()),
@@ -809,6 +830,9 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
         "directInviteGenerateFailedNotice" => {
             error_notice(params, api::direct_invite_generate_failed_notice)
+        }
+        "locationTrackLoadFailedNotice" | "locationTrackExportFailedNotice" => {
+            location_track_notices(method, params)
         }
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),

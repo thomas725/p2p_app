@@ -161,6 +161,18 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::direct_invite_generate_failed_notice("boom")),
         ),
         (
+            "locationTrackLoadFailedNotice",
+            json!({"peerId": "peer-1", "error": "boom"}),
+            json!(p2p_app::fmt::location_track_load_failed_notice(
+                "peer-1", "boom"
+            )),
+        ),
+        (
+            "locationTrackExportFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::location_track_export_failed_notice("boom")),
+        ),
+        (
             "shareRenamePeerRequiredNotice",
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),

@@ -53,6 +53,31 @@ void main() {
     },
   );
 
+  test(
+    'FakeNodeApi.locationTrackLoadFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.locationTrackLoadFailedNotice(
+          peerId: 'peer-1',
+          error: 'boom',
+        ),
+        'Could not load location track for peer-1: boom',
+      );
+    },
+  );
+
+  test(
+    'FakeNodeApi.locationTrackExportFailedNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.locationTrackExportFailedNotice(error: 'boom'),
+        'Could not export location track: boom',
+      );
+    },
+  );
+
   test('FakeNodeApi.groupLeftNotice mirrors Rust default', () async {
     final api = FakeNodeApi();
     expect(

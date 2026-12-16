@@ -15,6 +15,7 @@ import 'package:p2p_app_flutter/src/rust/location.dart'
 import 'package:p2p_app_flutter/src/util/attachments.dart'
     show openRemoteUrlOverride;
 import 'package:p2p_app_flutter/src/util/location_export.dart' show saveGpxText;
+import 'package:p2p_app_flutter/src/util/ui_utils.dart' show resolveNotice;
 
 /// Full-screen track view for one sending device.
 class LocationTrackScreen extends StatefulWidget {
@@ -91,12 +92,20 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
       });
     } catch (e) {
       if (!mounted) return;
+      final notice = await resolveNotice(
+        () => nodeApi.locationTrackLoadFailedNotice(
+          peerId: widget.peerId,
+          error: e.toString(),
+        ),
+        fallback: 'Could not load location track: $e',
+      );
+      if (!mounted) return;
       setState(() {
         _points = const [];
         _rows = const [];
         _url = null;
         _loading = false;
-        _error = 'Could not load location track: $e';
+        _error = notice;
       });
     }
   }
@@ -125,7 +134,12 @@ class _LocationTrackScreenState extends State<LocationTrackScreen> {
       _showMessage('Saved $saved');
     } catch (e) {
       if (!mounted) return;
-      _showMessage('Could not export GPX: $e');
+      final notice = await resolveNotice(
+        () => nodeApi.locationTrackExportFailedNotice(error: e.toString()),
+        fallback: 'Could not export GPX: $e',
+      );
+      if (!mounted) return;
+      _showMessage(notice);
     }
   }
 

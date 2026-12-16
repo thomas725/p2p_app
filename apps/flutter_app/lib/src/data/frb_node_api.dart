@@ -433,6 +433,16 @@ class FrbNodeApi implements NodeApi {
       bridge.directInviteGenerateFailedNotice(error: error);
 
   @override
+  Future<String> locationTrackLoadFailedNotice({
+    required String peerId,
+    required String error,
+  }) => bridge.locationTrackLoadFailedNotice(peerId: peerId, error: error);
+
+  @override
+  Future<String> locationTrackExportFailedNotice({required String error}) =>
+      bridge.locationTrackExportFailedNotice(error: error);
+
+  @override
   Future<String> groupLeftNotice({required String displayName}) =>
       bridge.groupLeftNotice(displayName: displayName);
 

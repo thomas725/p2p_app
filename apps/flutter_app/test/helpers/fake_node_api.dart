@@ -1174,6 +1174,34 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Could not generate invite: $error');
   }
 
+  Future<String> Function({required String peerId, required String error})?
+  locationTrackLoadFailedNoticeOverride;
+
+  @override
+  Future<String> locationTrackLoadFailedNotice({
+    required String peerId,
+    required String error,
+  }) {
+    _record('locationTrackLoadFailedNotice', {
+      'peerId': peerId,
+      'error': error,
+    });
+    final override = locationTrackLoadFailedNoticeOverride;
+    if (override != null) return override(peerId: peerId, error: error);
+    return Future.value('Could not load location track for $peerId: $error');
+  }
+
+  Future<String> Function(String error)?
+  locationTrackExportFailedNoticeOverride;
+
+  @override
+  Future<String> locationTrackExportFailedNotice({required String error}) {
+    _record('locationTrackExportFailedNotice', error);
+    final override = locationTrackExportFailedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Could not export location track: $error');
+  }
+
   Future<String> Function(String displayName)? groupLeftNoticeOverride;
 
   @override

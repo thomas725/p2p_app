@@ -201,6 +201,18 @@ pub fn direct_invite_generate_failed_notice(error: &str) -> String {
     format!("Could not generate invite: {error}")
 }
 
+/// Error shown when a location track cannot be loaded for a device.
+#[must_use]
+pub fn location_track_load_failed_notice(peer_id: &str, error: &str) -> String {
+    format!("Could not load location track for {peer_id}: {error}")
+}
+
+/// Error shown when a location track cannot be exported.
+#[must_use]
+pub fn location_track_export_failed_notice(error: &str) -> String {
+    format!("Could not export location track: {error}")
+}
+
 /// Confirmation shown after leaving a group locally.
 #[must_use]
 pub fn group_left_notice(display_name: &str) -> String {
@@ -1145,6 +1157,18 @@ mod tests {
         assert_eq!(
             direct_invite_generate_failed_notice("boom"),
             "Could not generate invite: boom"
+        );
+    }
+
+    #[test]
+    fn location_track_failed_notice_strings_are_stable() {
+        assert_eq!(
+            location_track_load_failed_notice("peer-1", "boom"),
+            "Could not load location track for peer-1: boom"
+        );
+        assert_eq!(
+            location_track_export_failed_notice("boom"),
+            "Could not export location track: boom"
         );
     }
 }

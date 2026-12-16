@@ -112,8 +112,8 @@ where
     ) {
         Ok(points) => points,
         Err(error) => {
-            state.popup = Some(format!(
-                "Could not load location track for {peer_id}: {error}"
+            state.popup = Some(p2p_app::fmt::location_track_load_failed_notice(
+                &peer_id, &error,
             ));
             return;
         }
@@ -128,7 +128,7 @@ where
     let epoch_secs = match unix_seconds() {
         Ok(epoch) => epoch,
         Err(error) => {
-            state.popup = Some(format!("Could not export location track: {error}"));
+            state.popup = Some(p2p_app::fmt::location_track_export_failed_notice(&error));
             return;
         }
     };
