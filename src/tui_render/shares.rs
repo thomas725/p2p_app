@@ -60,7 +60,7 @@ fn detail_lines(share: Option<&Share>, state: &TuiRenderState) -> Vec<String> {
         push_grant_lines(&mut lines, share, grants, state);
         push_manifest_lines(&mut lines, share, state);
     } else {
-        lines.push("No shares known to this install.".to_string());
+        lines.push("No shares yet.".to_string());
     }
     push_peer_lines(&mut lines, state);
     push_discovered_lines(&mut lines, state);
