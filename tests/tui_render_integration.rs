@@ -556,7 +556,7 @@ mod render_tests {
             .map(ratatui::buffer::Cell::symbol)
             .collect();
         assert!(text.contains("No logs yet"), "got: {text:?}");
-        assert!(text.contains("Logs (0)"), "got: {text:?}");
+        assert!(text.contains("Log (0)"), "got: {text:?}");
     }
 
     #[test]
@@ -576,7 +576,7 @@ mod render_tests {
             .iter()
             .map(ratatui::buffer::Cell::symbol)
             .collect();
-        assert!(text.contains("Logs (2)"), "got: {text:?}");
+        assert!(text.contains("Log (2)"), "got: {text:?}");
         assert!(text.contains("first"), "got: {text:?}");
         assert!(text.contains("second"), "got: {text:?}");
     }
@@ -845,7 +845,7 @@ mod render_tests {
             .iter()
             .map(ratatui::buffer::Cell::symbol)
             .collect();
-        assert!(text.contains("Logs"), "buffer: {text}");
+        assert!(text.contains("Log (0)"), "buffer: {text}");
         assert!(text.contains("No logs yet"), "buffer: {text}");
     }
 
