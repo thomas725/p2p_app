@@ -129,6 +129,16 @@ pub fn short_peer_id(id: &str) -> String {
     short_id_tail(id, 8)
 }
 
+/// Neutral unread-count label shared by frontends.
+#[must_use]
+pub fn unread_count_label(count: usize) -> Option<String> {
+    match count {
+        0 => None,
+        1 => Some("1 new message".to_string()),
+        n => Some(format!("{n} new messages")),
+    }
+}
+
 /// The last 3 characters of a peer ID, used as a human-friendly `(suffix)` hint beside a nickname.
 ///
 /// Taking the *tail* (like Git short hashes) reads as a distinctive end marker

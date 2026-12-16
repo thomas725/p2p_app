@@ -634,6 +634,19 @@ mod render_tests {
     }
 
     #[test]
+    fn test_unread_count_label() {
+        assert_eq!(p2p_app::fmt::unread_count_label(0), None);
+        assert_eq!(
+            p2p_app::fmt::unread_count_label(1).as_deref(),
+            Some("1 new message")
+        );
+        assert_eq!(
+            p2p_app::fmt::unread_count_label(3).as_deref(),
+            Some("3 new messages")
+        );
+    }
+
+    #[test]
     fn test_unread_banner_label() {
         assert_eq!(p2p_app::tui_render::unread_banner_label(0), None);
         assert_eq!(

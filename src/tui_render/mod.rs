@@ -36,11 +36,7 @@ use ratatui::{
 /// Label for the shared unread-message banner. `None` means nothing to show.
 #[must_use]
 pub fn unread_banner_label(count: usize) -> Option<String> {
-    match count {
-        0 => None,
-        1 => Some("▼ 1 new message — End: jump to latest".to_string()),
-        n => Some(format!("▼ {n} new messages — End: jump to latest")),
-    }
+    crate::fmt::unread_count_label(count).map(|label| format!("▼ {label} — End: jump to latest"))
 }
 
 /// Render the shared "N new — End: jump to latest" overlay at the bottom of a
