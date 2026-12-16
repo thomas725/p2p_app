@@ -541,6 +541,18 @@ mod render_tests {
     }
 
     #[test]
+    fn test_status_bar_text_formats_connection_and_mouse() {
+        assert_eq!(
+            p2p_app::tui_render::status_bar_text(false, false),
+            "Disconnected [Mouse: OFF]"
+        );
+        assert_eq!(
+            p2p_app::tui_render::status_bar_text(true, true),
+            "Connected [Mouse: ON]"
+        );
+    }
+
+    #[test]
     fn test_render_status_bar_shows_disconnected_and_connected() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
