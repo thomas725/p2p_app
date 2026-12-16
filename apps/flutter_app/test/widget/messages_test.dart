@@ -18,6 +18,7 @@ import 'package:p2p_app_flutter/src/rust/reply.dart';
 import 'package:p2p_app_flutter/src/screens/dm_chat.dart';
 import 'package:p2p_app_flutter/src/screens/group_chat.dart';
 import 'package:p2p_app_flutter/src/screens/home.dart';
+import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/screens/messages.dart';
 import 'package:p2p_app_flutter/src/screens/peer_info.dart';
 import 'package:p2p_app_flutter/src/util/attachments.dart'
@@ -3569,4 +3570,22 @@ void main() {
       expect(find.text('keep bc'), findsOneWidget);
     },
   );
+
+  test('ChatPlaceholders.load uses Rust API values', () async {
+    final previousNoMessagesYet = ChatPlaceholders.noMessagesYet;
+    final previousNoDm = ChatPlaceholders.noDmMessages;
+    final previousNoGroup = ChatPlaceholders.noGroupMessages;
+    final fake = FakeNodeApi();
+    fake.noMessagesYetPlaceholderOverride = () async => 'RUST_EMPTY';
+    fake.noDmMessagesPlaceholderOverride = () async => 'RUST_DM';
+    fake.noGroupMessagesPlaceholderOverride = () async => 'RUST_GROUP';
+    await ChatPlaceholders.load(fake);
+    expect(ChatPlaceholders.noMessagesYet, 'RUST_EMPTY');
+    expect(ChatPlaceholders.noDmMessages, 'RUST_DM');
+    expect(ChatPlaceholders.noGroupMessages, 'RUST_GROUP');
+    // Restore defaults for other tests.
+    ChatPlaceholders.noMessagesYet = previousNoMessagesYet;
+    ChatPlaceholders.noDmMessages = previousNoDm;
+    ChatPlaceholders.noGroupMessages = previousNoGroup;
+  });
 }

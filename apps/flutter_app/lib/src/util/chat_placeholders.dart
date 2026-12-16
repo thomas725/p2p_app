@@ -7,14 +7,22 @@ class ChatPlaceholders {
   static String noGroupMessages = 'No messages in this group yet.';
 
   static Future<void> load(NodeApi api) async {
-    try {
-      noMessagesYet = await api.noMessagesYetPlaceholder();
-    } catch (_) {}
-    try {
-      noDmMessages = await api.noDmMessagesPlaceholder();
-    } catch (_) {}
-    try {
-      noGroupMessages = await api.noGroupMessagesPlaceholder();
-    } catch (_) {}
+    await Future.wait<void>([
+      () async {
+        try {
+          noMessagesYet = await api.noMessagesYetPlaceholder();
+        } catch (_) {}
+      }(),
+      () async {
+        try {
+          noDmMessages = await api.noDmMessagesPlaceholder();
+        } catch (_) {}
+      }(),
+      () async {
+        try {
+          noGroupMessages = await api.noGroupMessagesPlaceholder();
+        } catch (_) {}
+      }(),
+    ]);
   }
 }
