@@ -3430,6 +3430,10 @@ fn test_render_shares_empty_without_offers_shows_create_hint() {
         text.contains(p2p_app::fmt::empty_shares_hint(false)),
         "got: {text:?}"
     );
+    assert!(
+        text.contains(p2p_app::fmt::share_discovery_no_offers_tui_hint().trim()),
+        "got: {text:?}"
+    );
 }
 
 #[test]
