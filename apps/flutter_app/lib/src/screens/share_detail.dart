@@ -699,7 +699,13 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         ),
       );
     } else if (manifest.entries.isEmpty) {
-      children.add(const Text('The manifest is empty.'));
+      children.add(
+        FutureBuilder<String>(
+          future: nodeApi.shareManifestEmptyPlaceholder(),
+          builder: (context, snapshot) =>
+              Text(snapshot.data ?? 'The manifest is empty.'),
+        ),
+      );
     } else {
       for (final entry in manifest.entries) {
         children.add(

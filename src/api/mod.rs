@@ -894,6 +894,12 @@ pub fn no_share_manifest_placeholder() -> String {
     crate::fmt::no_share_manifest_placeholder().to_owned()
 }
 
+/// Placeholder shown when a share manifest has no entries.
+#[must_use]
+pub fn share_manifest_empty_placeholder() -> String {
+    crate::fmt::share_manifest_empty_placeholder().to_owned()
+}
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 #[must_use]
 pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {

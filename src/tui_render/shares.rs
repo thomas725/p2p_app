@@ -109,6 +109,12 @@ fn push_manifest_lines(lines: &mut Vec<String>, share: &Share, state: &TuiRender
     if !crate::shares::manifest_matches_share(share) {
         lines.push("  stale snapshot: r: reload before publishing".to_string());
     }
+    if manifest.entries.is_empty() {
+        lines.push(format!(
+            "  {}",
+            crate::fmt::share_manifest_empty_placeholder()
+        ));
+    }
     let last = manifest.entries.len().saturating_sub(1);
     for (index, entry) in manifest.entries.iter().enumerate() {
         let marker = if index == state.share_manifest_selection.min(last) {

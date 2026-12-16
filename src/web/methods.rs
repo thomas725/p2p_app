@@ -659,6 +659,7 @@ fn is_notice_method(method: &str) -> bool {
             | "offlineLabel"
             | "noSharesYetPlaceholder"
             | "noShareManifestPlaceholder"
+            | "shareManifestEmptyPlaceholder"
             | "noDmMessagesPlaceholder"
             | "noGroupMessagesPlaceholder"
             | "logsCopiedNotice"
@@ -714,6 +715,9 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "offlineLabel" => ok(crate::fmt::offline_label().to_owned()),
         "noSharesYetPlaceholder" => ok(crate::fmt::no_shares_yet_placeholder().to_owned()),
         "noShareManifestPlaceholder" => ok(crate::fmt::no_share_manifest_placeholder().to_owned()),
+        "shareManifestEmptyPlaceholder" => {
+            ok(crate::fmt::share_manifest_empty_placeholder().to_owned())
+        }
         "noDmMessagesPlaceholder" => ok(crate::fmt::no_dm_messages_placeholder().to_owned()),
         "noGroupMessagesPlaceholder" => ok(crate::fmt::no_group_messages_placeholder().to_owned()),
         "logsCopiedNotice" => ok(crate::fmt::logs_copied_notice().to_owned()),
@@ -1360,6 +1364,11 @@ mod tests {
                 "noShareManifestPlaceholder",
                 json!(null),
                 json!(crate::fmt::no_share_manifest_placeholder()),
+            ),
+            (
+                "shareManifestEmptyPlaceholder",
+                json!(null),
+                json!(crate::fmt::share_manifest_empty_placeholder()),
             ),
             (
                 "emptySharesHintNeutral",

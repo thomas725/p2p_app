@@ -373,6 +373,7 @@ abstract class NodeApi {
   Future<String> offlineLabel();
   Future<String> noSharesYetPlaceholder();
   Future<String> noShareManifestPlaceholder();
+  Future<String> shareManifestEmptyPlaceholder();
   Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers});
   Future<String> shareLastEventLabel({required String notice});
   Future<String> noDmMessagesPlaceholder();

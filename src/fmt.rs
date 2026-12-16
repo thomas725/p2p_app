@@ -667,6 +667,12 @@ pub const fn no_share_manifest_placeholder() -> &'static str {
     "No manifest yet."
 }
 
+/// Placeholder shown when a share manifest has no entries.
+#[must_use]
+pub const fn share_manifest_empty_placeholder() -> &'static str {
+    "The manifest is empty."
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

@@ -1704,6 +1704,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "offlineLabel",
         "noSharesYetPlaceholder",
         "noShareManifestPlaceholder",
+        "shareManifestEmptyPlaceholder",
         "noDmMessagesPlaceholder",
         "noGroupMessagesPlaceholder",
         "logsCopiedNotice",

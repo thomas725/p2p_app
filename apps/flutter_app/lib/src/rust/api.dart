@@ -694,6 +694,10 @@ Future<String> shareLastEventLabel({required String notice}) =>
 Future<String> noShareManifestPlaceholder() =>
     RustLib.instance.api.crateApiNoShareManifestPlaceholder();
 
+/// Placeholder shown when a share manifest has no entries.
+Future<String> shareManifestEmptyPlaceholder() =>
+    RustLib.instance.api.crateApiShareManifestEmptyPlaceholder();
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
     RustLib.instance.api.crateApiEmptySharesHintNeutral(

@@ -840,6 +840,18 @@ mod render_tests {
     }
 
     #[test]
+    fn test_share_manifest_empty_placeholder() {
+        assert_eq!(
+            p2p_app::fmt::share_manifest_empty_placeholder(),
+            "The manifest is empty."
+        );
+        assert_eq!(
+            p2p_app::api::share_manifest_empty_placeholder(),
+            "The manifest is empty."
+        );
+    }
+
+    #[test]
     fn test_unread_banner_label() {
         assert_eq!(p2p_app::tui_render::unread_banner_label(0), None);
         assert_eq!(
@@ -2724,6 +2736,49 @@ mod render_tests {
         assert!(text.contains("[ ] docs/a.md"), "got: {text:?}");
         assert!(text.contains("Ctrl+D: publish"), "got: {text:?}");
     }
+}
+
+#[test]
+fn test_render_shares_empty_manifest_shows_placeholder() {
+    use p2p_app::tui_render::render_shares_content;
+    use p2p_app::tui_render_state::TuiRenderState;
+    use ratatui::{Terminal, backend::TestBackend};
+
+    let mut terminal = Terminal::new(TestBackend::new(120, 24)).expect("terminal");
+    let mut state = TuiRenderState::with_sample_data();
+    let manifest = p2p_app::shares::ShareManifest {
+        share_id: "share-empty".to_string(),
+        name: "Empty".to_string(),
+        revision: 1,
+        entries: Vec::new(),
+    };
+    state.shares = vec![p2p_app::shares::Share {
+        share_id: "share-empty".to_string(),
+        owner_user_id: "owner".to_string(),
+        name: "Empty".to_string(),
+        kind: p2p_app::shares::ShareKind::Private,
+        public_write: false,
+        local_root: None,
+        revision: 1,
+        manifest: Some(manifest),
+    }];
+    state.share_selection = 0;
+
+    terminal
+        .draw(|f| render_shares_content(f, f.area(), &state))
+        .expect("draw");
+    let text: String = terminal
+        .backend()
+        .buffer()
+        .content
+        .iter()
+        .map(ratatui::buffer::Cell::symbol)
+        .collect();
+    assert!(text.contains("Files (0):"), "got: {text:?}");
+    assert!(
+        text.contains(p2p_app::fmt::share_manifest_empty_placeholder()),
+        "got: {text:?}"
+    );
 }
 
 // ── TuiRenderState builder methods + get_tab_content ─────────────────────────
