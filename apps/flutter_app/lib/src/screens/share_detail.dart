@@ -158,6 +158,8 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   String? _visibilityError;
   String? _folderError;
   bool _folderBusy = false;
+  late final Future<String> _noManifestPlaceholderFuture;
+  late final Future<String> _emptyManifestPlaceholderFuture;
 
   /// A row notice can start a second load while the first is still in flight.
   /// Only the newest load may write the snapshot; otherwise a slow read of the
@@ -168,6 +170,8 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   void initState() {
     super.initState();
     _share = widget.share;
+    _noManifestPlaceholderFuture = nodeApi.noShareManifestPlaceholder();
+    _emptyManifestPlaceholderFuture = nodeApi.shareManifestEmptyPlaceholder();
     widget.shareRows?.addListener(_onShareRowsChanged);
     widget.notice?.addListener(_onNoticeChanged);
     unawaited(_reload());
@@ -693,7 +697,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     if (manifest == null) {
       children.add(
         FutureBuilder<String>(
-          future: nodeApi.noShareManifestPlaceholder(),
+          future: _noManifestPlaceholderFuture,
           builder: (context, snapshot) =>
               Text(snapshot.data ?? 'No manifest yet.'),
         ),
@@ -701,7 +705,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     } else if (manifest.entries.isEmpty) {
       children.add(
         FutureBuilder<String>(
-          future: nodeApi.shareManifestEmptyPlaceholder(),
+          future: _emptyManifestPlaceholderFuture,
           builder: (context, snapshot) =>
               Text(snapshot.data ?? 'The manifest is empty.'),
         ),
