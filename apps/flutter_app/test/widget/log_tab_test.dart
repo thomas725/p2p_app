@@ -184,4 +184,15 @@ void main() {
     expect(clearFinder, findsOneWidget);
     expect(tester.widget<IconButton>(clearFinder).onPressed, isNull);
   });
+
+  testWidgets('Log tab shows log count in title', (tester) async {
+    final fake = FakeNodeApi()..getLogsOverride = () => const ['a', 'b', 'c'];
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: LogTab()));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump();
+
+    expect(find.text('Log (3)'), findsOneWidget);
+  });
 }

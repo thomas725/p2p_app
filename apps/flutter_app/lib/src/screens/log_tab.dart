@@ -89,7 +89,7 @@ class _LogTabState extends State<LogTab> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Log'),
+        title: Text('Log (${_logs.length})'),
         actions: [
           if (_logs.isNotEmpty)
             IconButton(
