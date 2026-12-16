@@ -1,0 +1,51 @@
+//! Integration coverage for web dispatch no-param/pure helper methods.
+//!
+//! Kept as an integration test (not in-crate lib test) because FRB's
+//! cdylib+rlib test link currently conflicts in `cargo test --lib`.
+
+#![cfg(feature = "web")]
+
+use p2p_app::web::methods;
+use serde_json::json;
+
+#[test]
+fn dispatches_recent_placeholder_and_label_methods() {
+    let cases = [
+        (
+            "offlineLabel",
+            json!(null),
+            json!(p2p_app::fmt::offline_label()),
+        ),
+        (
+            "noSharesYetPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_shares_yet_placeholder()),
+        ),
+        (
+            "noShareManifestPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_share_manifest_placeholder()),
+        ),
+        (
+            "shareManifestEmptyPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::share_manifest_empty_placeholder()),
+        ),
+        (
+            "emptySharesHintNeutral",
+            json!({"hasDiscoveredOffers": true}),
+            json!(p2p_app::fmt::empty_shares_hint_neutral(true)),
+        ),
+        (
+            "shareLastEventLabel",
+            json!({"notice": "share updated"}),
+            json!("Last event: share updated"),
+        ),
+    ];
+
+    for (method, params, expected) in cases {
+        let actual = methods::dispatch(method, params.clone())
+            .unwrap_or_else(|e| panic!("{method}({params}): {e}"));
+        assert_eq!(actual, expected, "method: {method}");
+    }
+}

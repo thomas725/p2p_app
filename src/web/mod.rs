@@ -11,7 +11,7 @@
 //! - push     `{"event": <SwarmEventJson>}` (server-side poller drains the
 //!   node's event queue and pushes, replacing the client-side poll loop)
 
-pub(crate) mod methods;
+pub mod methods;
 pub(crate) mod params;
 
 use axum::body::Bytes;
