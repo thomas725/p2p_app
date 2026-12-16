@@ -477,6 +477,26 @@ mod render_tests {
     }
 
     #[test]
+    fn test_contacts_section_labels_match_shared_helpers() {
+        assert_eq!(
+            p2p_app::tui_helpers::contacts_friends_section_label(2),
+            "Friends (2)"
+        );
+        assert_eq!(
+            p2p_app::tui_helpers::contacts_discovered_section_label(0),
+            "Discovered peers (0)"
+        );
+        assert_eq!(
+            p2p_app::tui_helpers::CONTACTS_NO_FRIENDS_LABEL,
+            "No friends yet."
+        );
+        assert_eq!(
+            p2p_app::tui_helpers::CONTACTS_NO_DISCOVERED_LABEL,
+            "No discovered peers."
+        );
+    }
+
+    #[test]
     fn test_render_peers_scrolls_viewport_but_keeps_selection_visible() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
