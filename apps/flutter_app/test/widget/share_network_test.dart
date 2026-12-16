@@ -275,4 +275,31 @@ void main() {
 
     expect(find.text('RUST-OWNED readvertised: peer-1'), findsOneWidget);
   });
+
+  testWidgets('re-advertise failure shows Rust-owned notice', (tester) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi();
+    fake.shareReadvertiseFailedNoticeOverride =
+        ({required String error}) async =>
+            'RUST-OWNED readvertise fail: $error';
+    nodeApi = fake;
+    addTearDown(() => nodeApi = previous);
+
+    await tester.pumpWidget(
+      networkApp(
+        peerIds: const ['peer-1'],
+        onRequestManifest: (_, _) async {},
+        onReadvertise: (_, _) async => throw Exception('nope'),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('share-network-readvertise')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('RUST-OWNED readvertise fail: Exception: nope'),
+      findsOneWidget,
+    );
+  });
 }
