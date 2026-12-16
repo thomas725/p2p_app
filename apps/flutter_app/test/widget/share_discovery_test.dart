@@ -48,6 +48,8 @@ void main() {
   setUp(() => nodeApi = FakeNodeApi());
 
   testWidgets('no peers explains why discovery is unavailable', (tester) async {
+    (nodeApi as FakeNodeApi).shareDiscoveryNoPeersPlaceholderOverride =
+        () async => 'RUST_NO_PEERS';
     final offers = ValueNotifier<List<DiscoveredShare>>(const []);
     addTearDown(offers.dispose);
     await tester.pumpWidget(
@@ -60,9 +62,10 @@ void main() {
     );
     await tester.pump();
 
+    expect(find.text('RUST_NO_PEERS'), findsOneWidget);
     expect(
       find.text('No connected peers. Discovery needs a peer.'),
-      findsOneWidget,
+      findsNothing,
     );
     expect(find.byKey(const Key('share-discovery-peer')), findsNothing);
     expect(find.byKey(const Key('share-discovery-search')), findsNothing);
@@ -118,6 +121,8 @@ void main() {
   });
 
   testWidgets('offers arriving later appear without a rebuild', (tester) async {
+    (nodeApi as FakeNodeApi).shareDiscoveryNoOffersPlaceholderOverride =
+        () async => 'RUST_NO_OFFERS';
     final offers = ValueNotifier<List<DiscoveredShare>>(const []);
     addTearDown(offers.dispose);
     await tester.pumpWidget(
@@ -129,9 +134,10 @@ void main() {
       ),
     );
     await tester.pump();
+    expect(find.text('RUST_NO_OFFERS'), findsOneWidget);
     expect(
       find.text('No offers received yet. Search a peer to see its shares.'),
-      findsOneWidget,
+      findsNothing,
     );
 
     offers.value = [(peerId: 'peer-1', offer: offer('share-a', 'Photos'))];
