@@ -3113,6 +3113,34 @@ mod contacts_blocklist_render_tests {
 }
 
 #[test]
+fn test_render_shares_empty_without_offers_shows_create_hint() {
+    use p2p_app::tui_render::render_shares_content;
+    use p2p_app::tui_render_state::TuiRenderState;
+    use ratatui::{Terminal, backend::TestBackend};
+
+    let mut terminal = Terminal::new(TestBackend::new(120, 20)).expect("terminal");
+    let mut state = TuiRenderState::with_sample_data();
+    state.shares.clear();
+    state.discovered_shares.clear();
+
+    terminal
+        .draw(|f| render_shares_content(f, f.area(), &state))
+        .expect("draw");
+    let text: String = terminal
+        .backend()
+        .buffer()
+        .content
+        .iter()
+        .map(ratatui::buffer::Cell::symbol)
+        .collect();
+    assert!(text.contains("No shares yet."), "got: {text:?}");
+    assert!(
+        text.contains("Press c to create a private share, or wait for a peer to offer one."),
+        "got: {text:?}"
+    );
+}
+
+#[test]
 fn test_render_shares_shows_discovered_offers_even_without_a_local_share() {
     use p2p_app::shares::{DiscoveredShare, ShareKind, ShareOffer};
     use p2p_app::tui_render::render_shares_content;
@@ -3172,7 +3200,7 @@ fn test_render_shares_shows_discovered_offers_even_without_a_local_share() {
         "the local and discovered panes are independent: {text:?}"
     );
     assert!(
-        text.contains("Press c to create a private share"),
+        text.contains("Press c to create a private share, or accept a discovered offer below."),
         "got: {text:?}"
     );
     assert!(text.contains("Connected peers (2):"), "got: {text:?}");
