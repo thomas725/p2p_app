@@ -22,6 +22,7 @@ class ShareList extends StatefulWidget {
     required this.onOpenShare,
     this.onCreateShare,
     this.notice,
+    this.hasDiscoveredOffers = false,
   });
 
   final List<MobileShare> shares;
@@ -34,6 +35,10 @@ class ShareList extends StatefulWidget {
   /// Rust-built line describing the most recent share event. Displayed
   /// verbatim so both frontends name offers, updates and rejections the same.
   final String? notice;
+
+  /// Whether peers have offered shares. Used to pick the neutral empty-state
+  /// hint (matches the TUI's discovered-offer branch).
+  final bool hasDiscoveredOffers;
 
   @override
   State<ShareList> createState() => _ShareListState();
@@ -104,7 +109,7 @@ class _ShareListState extends State<ShareList> {
                         future: Future.wait<String>([
                           nodeApi.noSharesYetPlaceholder(),
                           nodeApi.emptySharesHintNeutral(
-                            hasDiscoveredOffers: false,
+                            hasDiscoveredOffers: widget.hasDiscoveredOffers,
                           ),
                         ]),
                         builder: (context, snapshot) {
@@ -181,6 +186,7 @@ class ShareListScreen extends StatelessWidget {
     this.onDiscoverShares,
     this.shareRows,
     this.notice,
+    this.discoveredOffersAvailable,
     this.onNavigate,
     this.currentTab = 4,
   });
@@ -198,17 +204,28 @@ class ShareListScreen extends StatelessWidget {
   /// an already-open route shows the same notice as the TUI Shares tab.
   final ValueListenable<String?>? notice;
 
+  /// Whether at least one discovered offer is available (drives empty-state hint).
+  final ValueListenable<bool>? discoveredOffersAvailable;
+
   final void Function(int)? onNavigate;
   final int currentTab;
 
   @override
   Widget build(BuildContext context) {
-    final listens = <Listenable>[?shareRows, ?notice];
-    if (listens.isEmpty) return _buildScreen(context, shares, null);
+    final listens = <Listenable>[
+      ?shareRows,
+      ?notice,
+      ?discoveredOffersAvailable,
+    ];
+    if (listens.isEmpty) return _buildScreen(context, shares, null, false);
     return ListenableBuilder(
       listenable: Listenable.merge(listens),
-      builder: (context, _) =>
-          _buildScreen(context, shareRows?.value ?? shares, notice?.value),
+      builder: (context, _) => _buildScreen(
+        context,
+        shareRows?.value ?? shares,
+        notice?.value,
+        discoveredOffersAvailable?.value ?? false,
+      ),
     );
   }
 
@@ -216,6 +233,7 @@ class ShareListScreen extends StatelessWidget {
     BuildContext context,
     List<MobileShare> shares,
     String? notice,
+    bool hasDiscoveredOffers,
   ) {
     return Scaffold(
       appBar: AppBar(
@@ -235,6 +253,7 @@ class ShareListScreen extends StatelessWidget {
         onOpenShare: onOpenShare,
         onCreateShare: onCreateShare,
         notice: notice,
+        hasDiscoveredOffers: hasDiscoveredOffers,
       ),
       bottomNavigationBar: onNavigate == null
           ? null

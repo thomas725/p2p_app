@@ -271,6 +271,30 @@ void main() {
     );
   });
 
+  testWidgets('empty state hints at discovered offers when available', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ShareList(
+            shares: const [],
+            onOpenShare: (_) {},
+            hasDiscoveredOffers: true,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('No shares yet.'), findsOneWidget);
+    expect(
+      find.text('Create a private share or accept a discovered offer.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('renders share rows and opens the tapped share', (tester) async {
     final opened = <MobileShare>[];
     await tester.pumpWidget(

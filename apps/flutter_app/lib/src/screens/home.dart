@@ -131,6 +131,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final ValueNotifier<List<DiscoveredShare>> _discoveredShares = ValueNotifier(
     const [],
   );
+  final ValueNotifier<bool> _hasDiscoveredOffers = ValueNotifier(false);
   Future<void> _discoveredMergeQueue = Future<void>.value();
 
   /// The canonical connected-peer set for share actions, broadcast to any open
@@ -295,6 +296,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _contactRows.dispose();
     _groupRows.dispose();
     _discoveredShares.dispose();
+    _hasDiscoveredOffers.dispose();
     _sharePeerIds.dispose();
     _shareRows.dispose();
     _shareNotice.dispose();
@@ -666,6 +668,7 @@ class _HomeScreenState extends State<HomeScreen> {
         peerId: peerId,
         offer: offer,
       );
+      _hasDiscoveredOffers.value = _discoveredShares.value.isNotEmpty;
     });
   }
 
@@ -1594,6 +1597,7 @@ class _HomeScreenState extends State<HomeScreen> {
           shares: _shares,
           shareRows: _shareRows,
           notice: _shareNotice,
+          discoveredOffersAvailable: _hasDiscoveredOffers,
           onOpenShare: _openShareDetail,
           onCreateShare: _createShare,
           onDiscoverShares: _openShareDiscovery,
@@ -1672,6 +1676,7 @@ class _HomeScreenState extends State<HomeScreen> {
   /// avoids wiping offers that arrive while the queue call is still in flight.
   void _openShareDiscovery() {
     _discoveredShares.value = const [];
+    _hasDiscoveredOffers.value = false;
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -1705,6 +1710,7 @@ class _HomeScreenState extends State<HomeScreen> {
               entry.offer.shareId != discovered.offer.shareId,
         )
         .toList();
+    _hasDiscoveredOffers.value = _discoveredShares.value.isNotEmpty;
     await _refreshShares();
   }
 
