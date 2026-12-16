@@ -431,10 +431,7 @@ mod render_tests {
             text.contains("No pending friend requests."),
             "got: {text:?}"
         );
-        assert!(text.contains("Friends (0)"), "got: {text:?}");
-        assert!(text.contains("No friends yet."), "got: {text:?}");
-        assert!(text.contains("Discovered peers (0)"), "got: {text:?}");
-        assert!(text.contains("No discovered peers."), "got: {text:?}");
+        assert!(text.contains("No contacts yet."), "got: {text:?}");
     }
 
     #[test]

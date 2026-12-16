@@ -236,6 +236,42 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
         page_height,
     );
 
+    let friends = state.contacts.iter().filter(|c| c.is_user).count();
+    let discovered = state.contacts.len().saturating_sub(friends);
+    let title = state.contact_search_total.map_or_else(
+        || {
+            format!(
+                "Contacts ({}) - Friends {friends} / Discovered {discovered}",
+                state.contacts.len()
+            )
+        },
+        |all| {
+            format!(
+                "Contacts ({}/{all}) - Friends {friends} / Discovered {discovered}",
+                state.contacts.len()
+            )
+        },
+    );
+
+    let inner = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([Constraint::Min(1), Constraint::Length(1)])
+        .split(contacts_area);
+    let table_area = *inner.first().unwrap_or(&contacts_area);
+    let hint_area = *inner.get(1).unwrap_or(&contacts_area);
+
+    if plan.is_empty() {
+        let msg = match state.contact_search_total {
+            Some(_) => "No contacts match.",
+            None => "No contacts yet.",
+        };
+        let empty = Paragraph::new(msg)
+            .block(Block::default().title(title).borders(Borders::ALL))
+            .style(Style::default().add_modifier(Modifier::DIM));
+        f.render_widget(empty, table_area);
+        return;
+    }
+
     let body = render_contact_table_rows(
         state,
         &plan,
@@ -268,48 +304,20 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
     .into_iter()
     .map(|w| Constraint::Length(u16::try_from(w).unwrap_or(u16::MAX)))
     .collect();
-    let friends = state.contacts.iter().filter(|c| c.is_user).count();
-    let discovered = state.contacts.len().saturating_sub(friends);
-    let title = state.contact_search_total.map_or_else(
-        || {
-            format!(
-                "Contacts ({}) - Friends {friends} / Discovered {discovered}",
-                state.contacts.len()
-            )
-        },
-        |all| {
-            format!(
-                "Contacts ({}/{all}) - Friends {friends} / Discovered {discovered}",
-                state.contacts.len()
-            )
-        },
-    );
     let table = Table::new(body, widths)
         .header(header)
         .block(Block::default().title(title).borders(Borders::ALL))
         .row_highlight_style(Style::default().bg(state.palette.selection_bg()));
-
-    let inner = Layout::default()
-        .direction(Direction::Vertical)
-        .constraints([Constraint::Min(1), Constraint::Length(1)])
-        .split(contacts_area);
-    let table_area = *inner.first().unwrap_or(&contacts_area);
-    let hint_area = *inner.get(1).unwrap_or(&contacts_area);
 
     let mut table_state = TableState::new();
     table_state.select(selected_visual.map(|sel| sel.saturating_sub(start)));
     *table_state.offset_mut() = 0;
     f.render_stateful_widget(table, table_area, &mut table_state);
 
-    let hint_text = if plan.is_empty() {
-        match state.contact_search_total {
-            Some(_) => "No contacts match.",
-            None => "No contacts yet.",
-        }
-    } else {
-        "e: expand/collapse ×N · 1-5 (n/m/b/l/f): sort · o: order · click header · PgUp/PgDn: page"
-    };
-    let hint = Paragraph::new(hint_text).style(Style::default().add_modifier(Modifier::DIM));
+    let hint = Paragraph::new(
+        "e: expand/collapse ×N · 1-5 (n/m/b/l/f): sort · o: order · click header · PgUp/PgDn: page",
+    )
+    .style(Style::default().add_modifier(Modifier::DIM));
     f.render_widget(hint, hint_area);
 }
 
