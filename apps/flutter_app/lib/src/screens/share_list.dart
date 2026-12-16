@@ -45,6 +45,29 @@ class ShareList extends StatefulWidget {
 }
 
 class _ShareListState extends State<ShareList> {
+  late Future<List<String>> _emptyStateFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _emptyStateFuture = _loadEmptyState();
+  }
+
+  @override
+  void didUpdateWidget(covariant ShareList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.hasDiscoveredOffers != widget.hasDiscoveredOffers) {
+      _emptyStateFuture = _loadEmptyState();
+    }
+  }
+
+  Future<List<String>> _loadEmptyState() => Future.wait<String>([
+    nodeApi.noSharesYetPlaceholder(),
+    nodeApi.emptySharesHintNeutral(
+      hasDiscoveredOffers: widget.hasDiscoveredOffers,
+    ),
+  ]);
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
@@ -106,12 +129,7 @@ class _ShareListState extends State<ShareList> {
                       ),
                       const SizedBox(height: 8),
                       FutureBuilder<List<String>>(
-                        future: Future.wait<String>([
-                          nodeApi.noSharesYetPlaceholder(),
-                          nodeApi.emptySharesHintNeutral(
-                            hasDiscoveredOffers: widget.hasDiscoveredOffers,
-                          ),
-                        ]),
+                        future: _emptyStateFuture,
                         builder: (context, snapshot) {
                           final title = snapshot.data?[0] ?? 'No shares yet.';
                           final hint =
