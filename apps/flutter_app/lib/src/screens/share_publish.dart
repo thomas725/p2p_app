@@ -76,7 +76,7 @@ class _SharePublishSectionState extends State<SharePublishSection> {
       'No manifest received yet. Refresh before publishing.';
   String _publishPeerRequiredNotice =
       'No connected peers. Publishing needs a peer.';
-  String _staleManifestNotice = '';
+  String _staleManifestNotice = 'Manifest is stale. Refresh before publishing.';
   String _manifestEmptyNotice =
       'The manifest is empty; there is nothing to remove.';
   String _selectFilesHint = "Select files to remove from the owner's manifest:";
@@ -84,8 +84,6 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   @override
   void initState() {
     super.initState();
-    _staleManifestNotice =
-        'Manifest is stale for ${widget.share.shareId}. Refresh before publishing.';
     _loadNotices();
   }
 
