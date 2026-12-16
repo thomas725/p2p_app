@@ -852,6 +852,18 @@ mod render_tests {
     }
 
     #[test]
+    fn test_share_local_root_not_bound_placeholder() {
+        assert_eq!(
+            p2p_app::fmt::share_local_root_not_bound(),
+            "Not bound on this device"
+        );
+        assert_eq!(
+            p2p_app::api::share_local_root_not_bound(),
+            "Not bound on this device"
+        );
+    }
+
+    #[test]
     fn test_share_discovery_placeholders() {
         assert_eq!(
             p2p_app::fmt::share_discovery_no_peers_placeholder(),
