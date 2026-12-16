@@ -422,6 +422,19 @@ pub fn contact_table_rows_range(
 
 /// Visible window `(start, end)` of the peers table for the given cursor model.
 ///
+pub const CONTACTS_NO_FRIENDS_LABEL: &str = "No friends yet.";
+pub const CONTACTS_NO_DISCOVERED_LABEL: &str = "No discovered peers.";
+
+#[must_use]
+pub fn contacts_friends_section_label(count: usize) -> String {
+    format!("Friends ({count})")
+}
+
+#[must_use]
+pub fn contacts_discovered_section_label(count: usize) -> String {
+    format!("Discovered peers ({count})")
+}
+
 const fn contacts_section_slot_len(plan_len: usize) -> usize {
     if plan_len == 0 { 1 } else { plan_len }
 }

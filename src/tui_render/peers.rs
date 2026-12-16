@@ -7,10 +7,11 @@
 //! viewport index into the flattened `contact_table_plan`.
 
 use crate::tui_helpers::{
-    ContactTableRowRef, contact_table_friends_plan_len, contact_table_plan, contact_table_row,
-    contacts_plan_to_visual, contacts_requests_block_height, contacts_visual_row_count,
-    peer_count_display, peer_table_column_widths, peer_table_header_labels,
-    peer_table_visible_range,
+    CONTACTS_NO_DISCOVERED_LABEL, CONTACTS_NO_FRIENDS_LABEL, ContactTableRowRef,
+    contact_table_friends_plan_len, contact_table_plan, contact_table_row,
+    contacts_discovered_section_label, contacts_friends_section_label, contacts_plan_to_visual,
+    contacts_requests_block_height, contacts_visual_row_count, peer_count_display,
+    peer_table_column_widths, peer_table_header_labels, peer_table_visible_range,
 };
 use crate::tui_render_state::TuiRenderState;
 use ratatui::{
@@ -96,7 +97,7 @@ fn contacts_width_rows(
     if start == 0 {
         data_rows.push(crate::tui_helpers::PeerTableRow {
             peer_id: String::new(),
-            display_name: format!("Friends ({friends})"),
+            display_name: contacts_friends_section_label(friends),
             dm_count: 0,
             broadcast_count: 0,
             last_seen: String::new(),
@@ -106,7 +107,7 @@ fn contacts_width_rows(
     if friend_plan_len == 0 && start <= 1 && 1 < end {
         data_rows.push(crate::tui_helpers::PeerTableRow {
             peer_id: String::new(),
-            display_name: "  No friends yet.".to_string(),
+            display_name: format!("  {CONTACTS_NO_FRIENDS_LABEL}"),
             dm_count: 0,
             broadcast_count: 0,
             last_seen: String::new(),
@@ -117,7 +118,7 @@ fn contacts_width_rows(
     if start <= discovered_header && discovered_header < end {
         data_rows.push(crate::tui_helpers::PeerTableRow {
             peer_id: String::new(),
-            display_name: format!("Discovered peers ({discovered})"),
+            display_name: contacts_discovered_section_label(discovered),
             dm_count: 0,
             broadcast_count: 0,
             last_seen: String::new(),
@@ -130,7 +131,7 @@ fn contacts_width_rows(
     {
         data_rows.push(crate::tui_helpers::PeerTableRow {
             peer_id: String::new(),
-            display_name: "  No discovered peers.".to_string(),
+            display_name: format!("  {CONTACTS_NO_DISCOVERED_LABEL}"),
             dm_count: 0,
             broadcast_count: 0,
             last_seen: String::new(),
