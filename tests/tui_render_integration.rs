@@ -809,6 +809,25 @@ mod render_tests {
     }
 
     #[test]
+    fn test_no_shares_yet_placeholder_and_neutral_hint() {
+        assert_eq!(p2p_app::fmt::no_shares_yet_placeholder(), "No shares yet.");
+        assert_eq!(
+            p2p_app::fmt::empty_shares_hint_neutral(false),
+            "Create a private share or wait for a peer to offer one."
+        );
+        assert_eq!(
+            p2p_app::fmt::empty_shares_hint_neutral(true),
+            "Create a private share or accept a discovered offer."
+        );
+        // API wrappers match fmt.
+        assert_eq!(p2p_app::api::no_shares_yet_placeholder(), "No shares yet.");
+        assert_eq!(
+            p2p_app::api::empty_shares_hint_neutral(true),
+            "Create a private share or accept a discovered offer."
+        );
+    }
+
+    #[test]
     fn test_unread_banner_label() {
         assert_eq!(p2p_app::tui_render::unread_banner_label(0), None);
         assert_eq!(
