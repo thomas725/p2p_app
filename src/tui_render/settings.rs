@@ -286,6 +286,18 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
         "  Relay: {}",
         net.relay_summary
     )));
+    let circuit_addrs: Vec<&str> = net
+        .listen_addrs
+        .iter()
+        .filter(|a| a.contains("/p2p-circuit"))
+        .map(String::as_str)
+        .collect();
+    if !circuit_addrs.is_empty() {
+        lines.push(SettingsLine::plain("  Relay circuit listen addresses:"));
+        for addr in circuit_addrs {
+            lines.push(SettingsLine::plain(format!("    - {addr}")));
+        }
+    }
 
     lines.push(SettingsLine::plain(format!("  DHT: {}", net.dht_status)));
     if crate::settings::dht_mode() == crate::settings::DhtMode::Private {

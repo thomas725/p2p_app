@@ -260,9 +260,9 @@ class _SettingsState extends State<Settings> {
     } catch (e) {
       if (mounted) {
         setState(() => _dhtMode = previous);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('DHT mode not saved: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('DHT mode not saved: $e')));
       }
     }
   }
@@ -829,7 +829,10 @@ class _SettingsState extends State<Settings> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('DHT / discovery mode', style: Theme.of(context).textTheme.titleSmall),
+              Text(
+                'DHT / discovery mode',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
               const SizedBox(height: 8),
               SegmentedButton<String>(
                 key: const Key('dht-mode-selector'),
@@ -842,7 +845,10 @@ class _SettingsState extends State<Settings> {
                 onSelectionChanged: (selection) => _setDhtMode(selection.first),
               ),
               const SizedBox(height: 8),
-              Text(_dhtModeSubtitle(), style: Theme.of(context).textTheme.bodySmall),
+              Text(
+                _dhtModeSubtitle(),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
               if (_dhtMode == 'public') ...[
                 const SizedBox(height: 8),
                 SwitchListTile(
@@ -1365,6 +1371,16 @@ class _SettingsState extends State<Settings> {
               net.relaySummary,
               key: const Key('network-relay'),
             ),
+            ...() {
+              final circuit = net.listenAddrs
+                  .where((a) => a.contains('/p2p-circuit'))
+                  .toList();
+              if (circuit.isEmpty) return const <Widget>[];
+              return <Widget>[
+                ..._labeledAddresses('Relay circuit listen addresses', circuit),
+                const SizedBox(height: 8),
+              ];
+            }(),
             _statusRow(
               Icons.hub,
               'DHT',
