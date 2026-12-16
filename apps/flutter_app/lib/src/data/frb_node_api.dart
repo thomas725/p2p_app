@@ -444,6 +444,10 @@ class FrbNodeApi implements NodeApi {
       bridge.noMessagesYetPlaceholder();
 
   @override
+  Future<String> serviceNotRunningPlaceholder() =>
+      bridge.serviceNotRunningPlaceholder();
+
+  @override
   Future<String> noDmMessagesPlaceholder() => bridge.noDmMessagesPlaceholder();
 
   @override

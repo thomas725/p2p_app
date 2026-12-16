@@ -194,6 +194,12 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         json!({"id": 1151, "ok": crate::fmt::no_messages_yet_placeholder()})
     );
     let response =
+        frame(r#"{"id": 1154, "method": "serviceNotRunningPlaceholder", "params": null}"#).await;
+    assert_eq!(
+        response,
+        json!({"id": 1154, "ok": crate::fmt::service_not_running_placeholder()})
+    );
+    let response =
         frame(r#"{"id": 1152, "method": "noDmMessagesPlaceholder", "params": null}"#).await;
     assert_eq!(
         response,
@@ -1694,6 +1700,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "getDbEncryptionMode",
         "messageBodyEmptyNotice",
         "noMessagesYetPlaceholder",
+        "serviceNotRunningPlaceholder",
         "noDmMessagesPlaceholder",
         "noGroupMessagesPlaceholder",
         "logsCopiedNotice",

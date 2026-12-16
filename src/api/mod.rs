@@ -864,6 +864,12 @@ pub fn no_messages_yet_placeholder() -> String {
     crate::fmt::no_messages_yet_placeholder().to_owned()
 }
 
+/// Placeholder shown when the node/service is not running.
+#[must_use]
+pub fn service_not_running_placeholder() -> String {
+    crate::fmt::service_not_running_placeholder().to_owned()
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub fn no_dm_messages_placeholder() -> String {

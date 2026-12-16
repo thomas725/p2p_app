@@ -617,6 +617,12 @@ pub const fn no_messages_yet_placeholder() -> &'static str {
     "No messages yet. Send one!"
 }
 
+/// Placeholder shown when the node/service is not running.
+#[must_use]
+pub const fn service_not_running_placeholder() -> &'static str {
+    "Start the service to chat."
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

@@ -675,6 +675,10 @@ Future<String> sharePublishSelectFilesHint() =>
 Future<String> noMessagesYetPlaceholder() =>
     RustLib.instance.api.crateApiNoMessagesYetPlaceholder();
 
+/// Placeholder shown when the node/service is not running.
+Future<String> serviceNotRunningPlaceholder() =>
+    RustLib.instance.api.crateApiServiceNotRunningPlaceholder();
+
 /// Placeholder shown when a DM conversation has no messages yet.
 Future<String> noDmMessagesPlaceholder() =>
     RustLib.instance.api.crateApiNoDmMessagesPlaceholder();

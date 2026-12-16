@@ -999,7 +999,7 @@ class _BroadcastChatState extends State<BroadcastChat> {
           loading: false,
           emptyText: widget.serviceRunning
               ? ChatPlaceholders.noMessagesYet
-              : 'Start the service to chat.',
+              : ChatPlaceholders.serviceNotRunning,
           selectionMode: widget.selectionMode,
           selectedIndices: widget.selectedIndices,
           onBubbleDoubleTap: widget.onBubbleDoubleTap,

@@ -1098,6 +1098,10 @@ class HttpNodeApi implements NodeApi {
       await _call('noMessagesYetPlaceholder') as String;
 
   @override
+  Future<String> serviceNotRunningPlaceholder() async =>
+      await _call('serviceNotRunningPlaceholder') as String;
+
+  @override
   Future<String> noDmMessagesPlaceholder() async =>
       await _call('noDmMessagesPlaceholder') as String;
 

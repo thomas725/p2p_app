@@ -1202,6 +1202,15 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No messages yet. Send one!');
   }
 
+  Future<String> Function()? serviceNotRunningPlaceholderOverride;
+  @override
+  Future<String> serviceNotRunningPlaceholder() {
+    _record('serviceNotRunningPlaceholder');
+    final override = serviceNotRunningPlaceholderOverride;
+    if (override != null) return override();
+    return Future.value('Start the service to chat.');
+  }
+
   Future<String> Function()? noDmMessagesPlaceholderOverride;
   @override
   Future<String> noDmMessagesPlaceholder() {

@@ -369,6 +369,7 @@ abstract class NodeApi {
 
   /// Canonical notice shown when logs were copied to the clipboard.
   Future<String> noMessagesYetPlaceholder();
+  Future<String> serviceNotRunningPlaceholder();
   Future<String> noDmMessagesPlaceholder();
   Future<String> noGroupMessagesPlaceholder();
   Future<String> logsCopiedNotice();
