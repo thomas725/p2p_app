@@ -649,6 +649,12 @@ pub const fn no_shares_yet_placeholder() -> &'static str {
     "No shares yet."
 }
 
+/// Label for the latest share-lane event.
+#[must_use]
+pub fn share_last_event_label(notice: &str) -> String {
+    format!("Last event: {notice}")
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

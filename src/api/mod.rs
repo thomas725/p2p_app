@@ -876,6 +876,12 @@ pub fn no_shares_yet_placeholder() -> String {
     crate::fmt::no_shares_yet_placeholder().to_owned()
 }
 
+/// Label for the latest share-lane event.
+#[must_use]
+pub fn share_last_event_label(notice: &str) -> String {
+    crate::fmt::share_last_event_label(notice)
+}
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 #[must_use]
 pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {

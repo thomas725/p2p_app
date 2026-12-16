@@ -1115,6 +1115,10 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> shareLastEventLabel({required String notice}) async =>
+      await _call('shareLastEventLabel', {'notice': notice}) as String;
+
+  @override
   Future<String> noDmMessagesPlaceholder() async =>
       await _call('noDmMessagesPlaceholder') as String;
 

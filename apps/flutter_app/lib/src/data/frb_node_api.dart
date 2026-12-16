@@ -455,6 +455,10 @@ class FrbNodeApi implements NodeApi {
       bridge.emptySharesHintNeutral(hasDiscoveredOffers: hasDiscoveredOffers);
 
   @override
+  Future<String> shareLastEventLabel({required String notice}) =>
+      bridge.shareLastEventLabel(notice: notice);
+
+  @override
   Future<String> noDmMessagesPlaceholder() => bridge.noDmMessagesPlaceholder();
 
   @override

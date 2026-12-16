@@ -372,6 +372,7 @@ abstract class NodeApi {
   Future<String> serviceNotRunningPlaceholder();
   Future<String> noSharesYetPlaceholder();
   Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers});
+  Future<String> shareLastEventLabel({required String notice});
   Future<String> noDmMessagesPlaceholder();
   Future<String> noGroupMessagesPlaceholder();
   Future<String?> unreadCountLabel({required int count});

@@ -1238,6 +1238,16 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  Future<String> Function({required String notice})?
+  shareLastEventLabelOverride;
+  @override
+  Future<String> shareLastEventLabel({required String notice}) {
+    _record('shareLastEventLabel', {'notice': notice});
+    final override = shareLastEventLabelOverride;
+    if (override != null) return override(notice: notice);
+    return Future.value('Last event: $notice');
+  }
+
   Future<String> Function()? noDmMessagesPlaceholderOverride;
   @override
   Future<String> noDmMessagesPlaceholder() {

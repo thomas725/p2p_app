@@ -192,6 +192,14 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
             let p: P = parse(params)?;
             ok(api::empty_shares_hint_neutral(p.has_discovered_offers))
         }
+        "shareLastEventLabel" => {
+            #[derive(serde::Deserialize)]
+            struct P {
+                notice: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_last_event_label(&p.notice))
+        }
         m if is_ui_helper(m) => ui_helpers(m, params),
         other => Err(format!("unknown method: {other}")),
     }
@@ -1348,6 +1356,11 @@ mod tests {
                 "emptySharesHintNeutral",
                 json!({"hasDiscoveredOffers": true}),
                 json!(crate::fmt::empty_shares_hint_neutral(true)),
+            ),
+            (
+                "shareLastEventLabel",
+                json!({"notice": "share updated"}),
+                json!("Last event: share updated"),
             ),
             (
                 "messagesCopiedNotice",

@@ -27,7 +27,7 @@ fn share_row(share: &Share) -> String {
 fn detail_lines(share: Option<&Share>, state: &TuiRenderState) -> Vec<String> {
     let mut lines = Vec::new();
     if let Some(notice) = state.share_event_notice.as_deref() {
-        lines.push(format!("Last event: {notice}"));
+        lines.push(crate::fmt::share_last_event_label(notice));
         lines.push(String::new());
     }
     lines.push("c: create a private share".to_string());

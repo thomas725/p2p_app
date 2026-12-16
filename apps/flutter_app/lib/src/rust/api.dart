@@ -683,6 +683,10 @@ Future<String> serviceNotRunningPlaceholder() =>
 Future<String> noSharesYetPlaceholder() =>
     RustLib.instance.api.crateApiNoSharesYetPlaceholder();
 
+/// Label for the latest share-lane event.
+Future<String> shareLastEventLabel({required String notice}) =>
+    RustLib.instance.api.crateApiShareLastEventLabel(notice: notice);
+
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
     RustLib.instance.api.crateApiEmptySharesHintNeutral(

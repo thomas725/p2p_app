@@ -111,9 +111,12 @@ class _ShareListState extends State<ShareList> {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             color: cs.surfaceContainerHighest,
-            child: Text(
-              'Last event: $notice',
-              style: TextStyle(color: cs.onSurfaceVariant),
+            child: FutureBuilder<String>(
+              future: nodeApi.shareLastEventLabel(notice: notice),
+              builder: (context, snapshot) => Text(
+                snapshot.data ?? 'Last event: $notice',
+                style: TextStyle(color: cs.onSurfaceVariant),
+              ),
             ),
           ),
         Expanded(
