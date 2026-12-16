@@ -412,7 +412,7 @@ mod render_tests {
     }
 
     #[test]
-    fn test_render_peers_shows_empty_friend_requests_section() {
+    fn test_render_peers_empty_roster_shows_requests_block_and_no_contacts_message() {
         let mut terminal = create_test_terminal();
         let state = TuiRenderState::new();
 
