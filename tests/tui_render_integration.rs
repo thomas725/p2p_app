@@ -541,6 +541,19 @@ mod render_tests {
     }
 
     #[test]
+    fn test_unread_banner_label() {
+        assert_eq!(p2p_app::tui_render::unread_banner_label(0), None);
+        assert_eq!(
+            p2p_app::tui_render::unread_banner_label(1).as_deref(),
+            Some("▼ 1 new message — End: jump to latest")
+        );
+        assert_eq!(
+            p2p_app::tui_render::unread_banner_label(3).as_deref(),
+            Some("▼ 3 new messages — End: jump to latest")
+        );
+    }
+
+    #[test]
     fn test_render_log_empty_shows_placeholder() {
         let mut terminal = create_test_terminal();
         let state = TuiRenderState::new();

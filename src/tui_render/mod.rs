@@ -29,6 +29,16 @@ use ratatui::{
     widgets::{Block, Borders, Clear, Paragraph, Tabs, Wrap},
 };
 
+/// Label for the shared unread-message banner. `None` means nothing to show.
+#[must_use]
+pub fn unread_banner_label(count: usize) -> Option<String> {
+    match count {
+        0 => None,
+        1 => Some("▼ 1 new message — End: jump to latest".to_string()),
+        n => Some(format!("▼ {n} new messages — End: jump to latest")),
+    }
+}
+
 /// Render the shared "N new — End: jump to latest" overlay at the bottom of a
 /// message pane. Broadcast chat, DM and group panes all call this so the
 /// wording and placement cannot drift. A count of zero is a no-op.
@@ -38,13 +48,8 @@ pub(crate) fn render_unread_banner(
     count: usize,
     accent: ratatui::style::Color,
 ) {
-    if count == 0 {
+    let Some(label) = unread_banner_label(count) else {
         return;
-    }
-    let label = if count == 1 {
-        "▼ 1 new message — End: jump to latest".to_string()
-    } else {
-        format!("▼ {count} new messages — End: jump to latest")
     };
     let banner_y = area.y.saturating_add(area.height.saturating_sub(2));
     let banner_area = Rect::new(
