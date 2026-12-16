@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -33,6 +34,7 @@ class _LogTabState extends State<LogTab> {
       try {
         final logs = await nodeApi.getLogs();
         if (!mounted) return;
+        if (listEquals(_logs, logs)) return;
         setState(() => _logs = logs);
         if (_atBottom) _scrollToBottom();
       } catch (e) {
