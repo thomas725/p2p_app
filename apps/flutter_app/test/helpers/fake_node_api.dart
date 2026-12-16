@@ -1695,6 +1695,16 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No connected peers. Publishing needs a peer.');
   }
 
+  Future<String> Function()? shareRenamePeerRequiredNoticeOverride;
+
+  @override
+  Future<String> shareRenamePeerRequiredNotice() {
+    _record('shareRenamePeerRequiredNotice');
+    final override = shareRenamePeerRequiredNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Select a connected peer before renaming.');
+  }
+
   Future<String> Function(String shareId)?
   shareManifestStaleForPublishNoticeOverride;
 

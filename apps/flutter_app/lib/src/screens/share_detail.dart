@@ -588,7 +588,12 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     }
     final peer = effectiveSharePeer(widget.peerIds, preferredPeer);
     if (peer == null) {
-      _showActionMessage('No connected peer to publish to.');
+      final notice = await resolveNotice(
+        nodeApi.shareRenamePeerRequiredNotice,
+        fallback: 'Select a connected peer before renaming.',
+      );
+      if (!mounted) return;
+      _showActionMessage(notice);
       return;
     }
     setState(() {
@@ -609,7 +614,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         fallback: 'Renamed ${entry.path} to $newPath; submitted to $peer',
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(notice)));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
     } catch (e) {
       if (!mounted) return;
       _showActionMessage('Rename failed: $e');

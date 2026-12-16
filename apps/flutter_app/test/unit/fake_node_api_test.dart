@@ -243,6 +243,17 @@ void main() {
   );
 
   test(
+    'FakeNodeApi.shareRenamePeerRequiredNotice mirrors Rust default',
+    () async {
+      final api = FakeNodeApi();
+      expect(
+        await api.shareRenamePeerRequiredNotice(),
+        'Select a connected peer before renaming.',
+      );
+    },
+  );
+
+  test(
     'FakeNodeApi.shareManifestStaleForPublishNotice mirrors Rust default',
     () async {
       final api = FakeNodeApi();

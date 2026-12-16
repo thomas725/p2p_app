@@ -635,6 +635,10 @@ class FrbNodeApi implements NodeApi {
       bridge.sharePublishPeerRequiredNotice();
 
   @override
+  Future<String> shareRenamePeerRequiredNotice() =>
+      bridge.shareRenamePeerRequiredNotice();
+
+  @override
   Future<String> shareManifestStaleForPublishNotice({
     required String shareId,
   }) => bridge.shareManifestStaleForPublishNotice(shareId: shareId);

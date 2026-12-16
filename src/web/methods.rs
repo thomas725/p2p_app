@@ -701,6 +701,7 @@ fn is_notice_method(method: &str) -> bool {
             | "shareInitialRevisionNoPreviousNotice"
             | "shareManifestRefreshRequiredNotice"
             | "sharePublishPeerRequiredNotice"
+            | "shareRenamePeerRequiredNotice"
             | "shareManifestStaleForPublishNotice"
             | "shareManifestEmptyNotice"
             | "shareRevisionSubmittedNotice"
@@ -854,6 +855,7 @@ fn share_notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "shareManifestRefreshRequiredNotice" => ok(api::share_manifest_refresh_required_notice()),
         "sharePublishPeerRequiredNotice" => ok(api::share_publish_peer_required_notice()),
+        "shareRenamePeerRequiredNotice" => ok(api::share_rename_peer_required_notice()),
         "shareManifestStaleForPublishNotice" => {
             #[derive(serde::Deserialize)]
             #[serde(rename_all = "camelCase")]

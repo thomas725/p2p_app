@@ -816,6 +816,12 @@ pub fn share_publish_peer_required_notice() -> String {
     crate::fmt::share_publish_peer_required_notice().to_owned()
 }
 
+/// Canonical notice shown when a share rename needs a connected peer.
+#[must_use]
+pub fn share_rename_peer_required_notice() -> String {
+    crate::fmt::share_rename_peer_required_notice().to_owned()
+}
+
 /// Canonical notice shown after share visibility changes.
 #[must_use]
 pub fn share_visibility_notice(kind: &str, public_write: bool) -> String {

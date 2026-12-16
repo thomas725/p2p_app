@@ -632,6 +632,10 @@ Future<String> shareManifestRefreshRequiredNotice() =>
 Future<String> sharePublishPeerRequiredNotice() =>
     RustLib.instance.api.crateApiSharePublishPeerRequiredNotice();
 
+/// Canonical notice shown when a share rename needs a connected peer.
+Future<String> shareRenamePeerRequiredNotice() =>
+    RustLib.instance.api.crateApiShareRenamePeerRequiredNotice();
+
 /// Canonical notice shown after share visibility changes.
 Future<String> shareVisibilityNotice({
   required String kind,

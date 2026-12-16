@@ -108,6 +108,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"count": 2, "peerId": "peer-1"}),
             json!(p2p_app::fmt::share_deletion_submitted_notice(2, "peer-1")),
         ),
+        (
+            "shareRenamePeerRequiredNotice",
+            json!({}),
+            json!(p2p_app::fmt::share_rename_peer_required_notice()),
+        ),
     ];
 
     for (method, params, expected) in cases {

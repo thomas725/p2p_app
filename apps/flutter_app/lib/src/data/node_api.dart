@@ -486,6 +486,9 @@ abstract class NodeApi {
   /// Canonical notice shown when a share publish needs a connected peer.
   Future<String> sharePublishPeerRequiredNotice();
 
+  /// Canonical notice shown when a share rename needs a connected peer.
+  Future<String> shareRenamePeerRequiredNotice();
+
   /// Canonical notice shown when a cached share manifest is stale for publishing.
   Future<String> shareManifestStaleForPublishNotice({required String shareId});
 

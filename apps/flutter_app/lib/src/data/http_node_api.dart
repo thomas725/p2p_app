@@ -1311,6 +1311,10 @@ class HttpNodeApi implements NodeApi {
       await _call('sharePublishPeerRequiredNotice') as String;
 
   @override
+  Future<String> shareRenamePeerRequiredNotice() async =>
+      await _call('shareRenamePeerRequiredNotice') as String;
+
+  @override
   Future<String> shareManifestStaleForPublishNotice({
     required String shareId,
   }) async =>
