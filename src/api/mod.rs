@@ -849,6 +849,36 @@ pub fn share_deletion_submitted_notice(count: u64, peer_id: &str) -> String {
     )
 }
 
+/// Canonical notice shown after requesting a share manifest.
+#[must_use]
+pub fn share_manifest_requested_notice(peer_id: &str) -> String {
+    crate::fmt::share_manifest_requested_notice(peer_id)
+}
+
+/// Canonical notice shown when requesting a share manifest fails.
+#[must_use]
+pub fn share_manifest_request_failed_notice(error: &str) -> String {
+    crate::fmt::share_manifest_request_failed_notice(error)
+}
+
+/// Canonical notice shown after re-advertising a share.
+#[must_use]
+pub fn share_readvertised_notice(peer_id: &str) -> String {
+    crate::fmt::share_readvertised_notice(peer_id)
+}
+
+/// Canonical notice shown when re-advertising a share fails.
+#[must_use]
+pub fn share_readvertise_failed_notice(error: &str) -> String {
+    crate::fmt::share_readvertise_failed_notice(error)
+}
+
+/// Canonical notice shown when building a share offer fails.
+#[must_use]
+pub fn share_offer_build_failed_notice(error: &str) -> String {
+    crate::fmt::share_offer_build_failed_notice(error)
+}
+
 /// Canonical error shown when changing share visibility fails.
 #[must_use]
 pub fn share_visibility_change_failed_notice(error: &str) -> String {

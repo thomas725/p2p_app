@@ -674,6 +674,26 @@ Future<String> shareDeletionSubmittedNotice({
   peerId: peerId,
 );
 
+/// Canonical notice shown after requesting a share manifest.
+Future<String> shareManifestRequestedNotice({required String peerId}) =>
+    RustLib.instance.api.crateApiShareManifestRequestedNotice(peerId: peerId);
+
+/// Canonical notice shown when requesting a share manifest fails.
+Future<String> shareManifestRequestFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiShareManifestRequestFailedNotice(error: error);
+
+/// Canonical notice shown after re-advertising a share.
+Future<String> shareReadvertisedNotice({required String peerId}) =>
+    RustLib.instance.api.crateApiShareReadvertisedNotice(peerId: peerId);
+
+/// Canonical notice shown when re-advertising a share fails.
+Future<String> shareReadvertiseFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiShareReadvertiseFailedNotice(error: error);
+
+/// Canonical notice shown when building a share offer fails.
+Future<String> shareOfferBuildFailedNotice({required String error}) =>
+    RustLib.instance.api.crateApiShareOfferBuildFailedNotice(error: error);
+
 /// Canonical error shown when changing share visibility fails.
 Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
     RustLib.instance.api.crateApiShareVisibilityChangeFailedNotice(

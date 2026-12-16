@@ -1826,6 +1826,46 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Deletion of $count $noun submitted to $peerId');
   }
 
+  Future<String> Function({required String peerId})?
+  shareManifestRequestedNoticeOverride;
+  @override
+  Future<String> shareManifestRequestedNotice({required String peerId}) {
+    _record('shareManifestRequestedNotice', {'peerId': peerId});
+    final override = shareManifestRequestedNoticeOverride;
+    if (override != null) return override(peerId: peerId);
+    return Future.value('Manifest requested from $peerId');
+  }
+
+  Future<String> Function({required String error})?
+  shareManifestRequestFailedNoticeOverride;
+  @override
+  Future<String> shareManifestRequestFailedNotice({required String error}) {
+    _record('shareManifestRequestFailedNotice', {'error': error});
+    final override = shareManifestRequestFailedNoticeOverride;
+    if (override != null) return override(error: error);
+    return Future.value('Could not request share manifest: $error');
+  }
+
+  Future<String> Function({required String peerId})?
+  shareReadvertisedNoticeOverride;
+  @override
+  Future<String> shareReadvertisedNotice({required String peerId}) {
+    _record('shareReadvertisedNotice', {'peerId': peerId});
+    final override = shareReadvertisedNoticeOverride;
+    if (override != null) return override(peerId: peerId);
+    return Future.value('Share re-advertised to $peerId');
+  }
+
+  Future<String> Function({required String error})?
+  shareReadvertiseFailedNoticeOverride;
+  @override
+  Future<String> shareReadvertiseFailedNotice({required String error}) {
+    _record('shareReadvertiseFailedNotice', {'error': error});
+    final override = shareReadvertiseFailedNoticeOverride;
+    if (override != null) return override(error: error);
+    return Future.value('Could not re-advertise share: $error');
+  }
+
   Future<String> Function({required String error})?
   shareVisibilityChangeFailedNoticeOverride;
 

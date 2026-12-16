@@ -199,6 +199,13 @@ void main() {
   });
 
   testWidgets('network failures show an inline error', (tester) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi();
+    fake.shareManifestRequestFailedNoticeOverride =
+        ({required String error}) async => 'RUST-OWNED manifest fail: $error';
+    nodeApi = fake;
+    addTearDown(() => nodeApi = previous);
+
     var completions = 0;
     await tester.pumpWidget(
       networkApp(
@@ -214,8 +221,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('share-network-error')), findsOneWidget);
-    expect(find.textContaining('Manifest refresh failed'), findsOneWidget);
-    expect(find.textContaining('access denied'), findsOneWidget);
+    expect(
+      find.text('RUST-OWNED manifest fail: Exception: access denied'),
+      findsOneWidget,
+    );
     expect(completions, 0);
   });
 }

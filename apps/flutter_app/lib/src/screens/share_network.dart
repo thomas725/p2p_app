@@ -45,9 +45,12 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
   );
 
   Future<void> _perform(
-    String label,
-    Future<void> Function(String peerId) action,
-  ) async {
+    Future<void> Function(String peerId) action, {
+    required Future<String> Function(String peerId) successNotice,
+    required Future<String> Function(String error) failureNotice,
+    required String fallbackSuccess,
+    required String fallbackFailurePrefix,
+  }) async {
     final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
     if (peerId == null || _busy) return;
     setState(() {
@@ -56,23 +59,46 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
     });
     try {
       await action(peerId);
-      if (mounted) await widget.onCompleted?.call();
+      if (!mounted) return;
+      final notice = await resolveNotice(
+        () => successNotice(peerId),
+        fallback: fallbackSuccess,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(notice)));
+      await widget.onCompleted?.call();
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = '$label failed: $e');
+      final notice = await resolveNotice(
+        () => failureNotice(e.toString()),
+        fallback: '$fallbackFailurePrefix: $e',
+      );
+      if (!mounted) return;
+      setState(() => _error = notice);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _refreshManifest() => _perform(
-    'Manifest refresh',
     (peerId) => widget.onRequestManifest(widget.share.shareId, peerId),
+    successNotice: (peerId) =>
+        nodeApi.shareManifestRequestedNotice(peerId: peerId),
+    failureNotice: (error) =>
+        nodeApi.shareManifestRequestFailedNotice(error: error),
+    fallbackSuccess: 'Manifest requested',
+    fallbackFailurePrefix: 'Manifest refresh failed',
   );
 
   Future<void> _readvertise() => _perform(
-    'Re-advertise',
     (peerId) => widget.onReadvertise(widget.share.shareId, peerId),
+    successNotice: (peerId) => nodeApi.shareReadvertisedNotice(peerId: peerId),
+    failureNotice: (error) =>
+        nodeApi.shareReadvertiseFailedNotice(error: error),
+    fallbackSuccess: 'Share re-advertised',
+    fallbackFailurePrefix: 'Re-advertise failed',
   );
 
   void _selectPeer(String? value) {

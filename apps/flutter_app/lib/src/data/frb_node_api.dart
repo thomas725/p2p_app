@@ -691,6 +691,22 @@ class FrbNodeApi implements NodeApi {
   );
 
   @override
+  Future<String> shareManifestRequestedNotice({required String peerId}) =>
+      bridge.shareManifestRequestedNotice(peerId: peerId);
+
+  @override
+  Future<String> shareManifestRequestFailedNotice({required String error}) =>
+      bridge.shareManifestRequestFailedNotice(error: error);
+
+  @override
+  Future<String> shareReadvertisedNotice({required String peerId}) =>
+      bridge.shareReadvertisedNotice(peerId: peerId);
+
+  @override
+  Future<String> shareReadvertiseFailedNotice({required String error}) =>
+      bridge.shareReadvertiseFailedNotice(error: error);
+
+  @override
   Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
       bridge.shareVisibilityChangeFailedNotice(error: error);
 

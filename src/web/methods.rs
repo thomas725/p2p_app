@@ -710,6 +710,11 @@ fn is_notice_method(method: &str) -> bool {
             | "shareRenameSubmittedNotice"
             | "shareSnapshotSubmittedNotice"
             | "shareDeletionSubmittedNotice"
+            | "shareManifestRequestedNotice"
+            | "shareManifestRequestFailedNotice"
+            | "shareReadvertisedNotice"
+            | "shareReadvertiseFailedNotice"
+            | "shareOfferBuildFailedNotice"
             | "shareVisibilityChangeFailedNotice"
             | "shareGrantSetFailedNotice"
             | "shareGrantRevokeFailedNotice"
@@ -825,15 +830,47 @@ fn share_submission_notices(method: &str, params: Value) -> Result<Value, String
             let p: P = parse(params)?;
             ok(api::share_deletion_submitted_notice(p.count, &p.peer_id))
         }
+        "shareManifestRequestedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                peer_id: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_manifest_requested_notice(&p.peer_id))
+        }
+        "shareManifestRequestFailedNotice" => ok(error_notice(
+            params,
+            api::share_manifest_request_failed_notice,
+        )?),
+        "shareReadvertisedNotice" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                peer_id: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::share_readvertised_notice(&p.peer_id))
+        }
+        "shareReadvertiseFailedNotice" => {
+            ok(error_notice(params, api::share_readvertise_failed_notice)?)
+        }
+        "shareOfferBuildFailedNotice" => {
+            ok(error_notice(params, api::share_offer_build_failed_notice)?)
+        }
         _ => Err(format!("unknown method: {method}")),
     }
 }
 
 fn share_notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
-        "shareSnapshotSubmittedNotice" | "shareDeletionSubmittedNotice" => {
-            share_submission_notices(method, params)
-        }
+        "shareSnapshotSubmittedNotice"
+        | "shareDeletionSubmittedNotice"
+        | "shareManifestRequestedNotice"
+        | "shareManifestRequestFailedNotice"
+        | "shareReadvertisedNotice"
+        | "shareReadvertiseFailedNotice"
+        | "shareOfferBuildFailedNotice" => share_submission_notices(method, params),
         "shareDeleteFailedNotice" => error_notice(params, api::share_delete_failed_notice),
         "shareDeletedNotice" => name_notice(params, api::share_deleted_notice),
         "shareCreateFailedNotice" => error_notice(params, api::share_create_failed_notice),
