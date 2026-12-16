@@ -69,9 +69,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   peer and explicitly add one. (Flutter share discovery; TUI Shares
   `f`/`j`/`k`/Enter; `share_discovery_test.dart`, shares tests)
 - **Share empty states:** As a user, share list/detail/discovery views show
-  clear empty-state, no-manifest, and last-event labels (Rust-owned) across
-  frontends. (TUI shares render tests; Flutter share list/detail/discovery
-  widget tests; web dispatch integration tests)
+  clear empty-state, no-manifest, no-peers, and last-event labels (Rust-owned)
+  across frontends. (TUI shares render tests; Flutter share
+  list/detail/discovery/network widget tests; web dispatch integration tests)
 - **Share visibility feedback:** As a user, changing a share's visibility or
   public-write setting shows a clear Rust-owned success/error notice in
   supported frontends. (TUI share visibility action; Flutter share detail
