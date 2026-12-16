@@ -1036,4 +1036,16 @@ void _muteMarkerTests() {
 
     expect(openedDm, ['disc-1']);
   });
+
+  testWidgets('shows no friends placeholder when only discovered peers exist', (
+    tester,
+  ) async {
+    final rows = [contact(id: 'disc-1', name: 'Bob', isUser: false)];
+    await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
+    await tester.pump();
+
+    expect(find.text('No friends yet.'), findsOneWidget);
+    expect(find.text('Discovered peers (1)'), findsOneWidget);
+    expect(find.text('Bob'), findsOneWidget);
+  });
 }
