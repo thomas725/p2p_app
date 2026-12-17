@@ -622,7 +622,6 @@ fn short_id_tail_matches_fmt_rule() {
     assert_eq!(short_id_tail("abc", 8), "abc");
 }
 
-
 #[test]
 fn edited_marker_matches_canonical_label() {
     assert_eq!(edited_marker(), "(edited)");
