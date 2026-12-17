@@ -1,6 +1,7 @@
-//! Canonical user-facing strings for the FRB/web surface, split out of
-//! [`super`]. Every function delegates to the single source of truth in
-//! [`crate::fmt`]; re-exported through `crate::api` so FRB paths are unchanged.
+//! Canonical user-facing strings for the FRB/web surface.
+//!
+//! Split out of [`super`]. Every function delegates to [`crate::fmt`] and is
+//! re-exported through `crate::api` so FRB paths are unchanged.
 
 /// Canonical error text shown when creating a group fails.
 #[must_use]
@@ -24,6 +25,18 @@ pub fn group_invite_failed_notice(err: &str) -> String {
 #[must_use]
 pub fn direct_invite_generate_failed_notice(error: &str) -> String {
     crate::fmt::direct_invite_generate_failed_notice(error)
+}
+
+/// Canonical notice shown after a direct invite is copied.
+#[must_use]
+pub fn direct_invite_copied_notice() -> String {
+    crate::fmt::direct_invite_copied_notice()
+}
+
+/// Canonical error text shown when a pasted direct invite is rejected.
+#[must_use]
+pub fn direct_invite_not_accepted_notice(error: &str) -> String {
+    crate::fmt::direct_invite_not_accepted_notice(error)
 }
 
 /// Canonical error text shown when a location track cannot be loaded.

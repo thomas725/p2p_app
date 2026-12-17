@@ -652,6 +652,8 @@ fn is_notice_method(method: &str) -> bool {
             | "groupJoinedNotice"
             | "groupInviteFailedNotice"
             | "directInviteGenerateFailedNotice"
+            | "directInviteCopiedNotice"
+            | "directInviteNotAcceptedNotice"
             | "locationTrackLoadFailedNotice"
             | "locationTrackExportFailedNotice"
             | "settingsNotificationNotSavedNotice"
@@ -954,6 +956,10 @@ fn notices(method: &str, params: Value) -> Result<Value, String> {
         "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
         "directInviteGenerateFailedNotice" => {
             error_notice(params, api::direct_invite_generate_failed_notice)
+        }
+        "directInviteCopiedNotice" => ok(api::direct_invite_copied_notice()),
+        "directInviteNotAcceptedNotice" => {
+            error_notice(params, api::direct_invite_not_accepted_notice)
         }
         "locationTrackLoadFailedNotice" | "locationTrackExportFailedNotice" => {
             location_track_notices(method, params)

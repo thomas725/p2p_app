@@ -14,7 +14,7 @@
 use serde::{Deserialize, Serialize};
 use std::fmt::Write as _;
 
-mod track;
+pub mod track;
 
 pub use track::{
     LocationTrackPoint, LocationTrackPointRow, location_gpx, location_track_point_rows,

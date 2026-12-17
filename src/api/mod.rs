@@ -5,19 +5,19 @@
 pub mod location;
 pub use location::*;
 
-mod notices;
+pub mod notices;
 pub use notices::*;
 
-mod node;
+pub mod node;
 pub use node::*;
 
-mod messaging;
+pub mod messaging;
 pub use messaging::*;
 
-mod shares;
+pub mod shares;
 pub use shares::*;
 
-mod identity;
+pub mod identity;
 pub use identity::*;
 
 /// Read the persisted database encryption mode (defaults to identity-derived).

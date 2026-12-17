@@ -161,6 +161,16 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!(p2p_app::fmt::direct_invite_generate_failed_notice("boom")),
         ),
         (
+            "directInviteCopiedNotice",
+            serde_json::Value::Null,
+            json!(p2p_app::fmt::direct_invite_copied_notice()),
+        ),
+        (
+            "directInviteNotAcceptedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::direct_invite_not_accepted_notice("boom")),
+        ),
+        (
             "locationTrackLoadFailedNotice",
             json!({"peerId": "peer-1", "error": "boom"}),
             json!(p2p_app::fmt::location_track_load_failed_notice(
