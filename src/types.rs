@@ -2,7 +2,6 @@
 
 use crate::reply::ReplyRef;
 
-#[cfg(feature = "mdns")]
 use libp2p::Multiaddr;
 
 /// String-keyed map with the standard [`RandomState`] hasher.
@@ -319,8 +318,7 @@ pub enum SwarmEvent {
         /// Whether a direct connection was established
         success: bool,
     },
-    /// Peer discovered via mDNS
-    #[cfg(feature = "mdns")]
+    /// Peer discovered (via mDNS, or confirmed as a p2p-chat peer via Identify)
     PeerDiscovered {
         /// Discovered peer's ID
         peer_id: String,
@@ -328,7 +326,6 @@ pub enum SwarmEvent {
         addresses: Vec<Multiaddr>,
     },
     /// Peer expired via mDNS
-    #[cfg(feature = "mdns")]
     PeerExpired {
         /// Expired peer's ID
         peer_id: String,

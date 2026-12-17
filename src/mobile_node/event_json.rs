@@ -63,13 +63,11 @@ pub(super) fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
             msg_id: Some(ack_for),
             ..event_with_type("receipt")
         },
-        #[cfg(feature = "mdns")]
         SwarmEvent::PeerDiscovered { peer_id, addresses } => SwarmEventJson {
             peer_id: Some(peer_id),
             address: addresses.first().map(ToString::to_string),
             ..event_with_type("peer_discovered")
         },
-        #[cfg(feature = "mdns")]
         SwarmEvent::PeerExpired { peer_id } => SwarmEventJson {
             peer_id: Some(peer_id),
             ..event_with_type("peer_expired")

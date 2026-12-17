@@ -58,13 +58,11 @@ pub(super) async fn process_swarm_event(
         SwarmEvent::NatStatusChanged(_) | SwarmEvent::HolePunchResult { .. } => {
             handle_log_only_event(swarm_event);
         }
-        #[cfg(feature = "mdns")]
         SwarmEvent::PeerDiscovered { peer_id, .. } => {
             let mut s = state.lock().await;
             super::event_appliers::apply_peer_discovered_state(&mut s, &peer_id);
             drop(s);
         }
-        #[cfg(feature = "mdns")]
         SwarmEvent::PeerExpired { .. } => handle_log_only_event(swarm_event),
         SwarmEvent::DeviceBindingIntro {
             peer_id,
@@ -164,7 +162,6 @@ fn handle_log_only_event(ev: SwarmEvent) {
                 if success { "established" } else { "failed" }
             ));
         }
-        #[cfg(feature = "mdns")]
         SwarmEvent::PeerExpired { peer_id } => {
             p2plog_debug(format!("Peer expired: {peer_id}"));
         }

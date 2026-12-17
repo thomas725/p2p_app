@@ -529,13 +529,11 @@ fn process_event_for_mobile(ev: &SwarmEvent) -> Option<SwarmCommand> {
             ));
             None
         }
-        #[cfg(feature = "mdns")]
         SwarmEvent::PeerExpired { peer_id } => {
             // Mirrors the TUI's log line (mDNS's peer-expiry notice).
             p2plog_debug(format!("Peer expired: {peer_id}"));
             None
         }
-        #[cfg(feature = "mdns")]
         SwarmEvent::PeerDiscovered { peer_id, addresses } => {
             let addrs: Vec<String> = addresses.iter().map(ToString::to_string).collect();
             if let Err(e) = save_peer(peer_id, &addrs) {

@@ -294,7 +294,6 @@ pub(super) const fn apply_peer_disconnected_count(state: &mut AppState) -> usize
     state.concurrent_peers
 }
 
-#[cfg(feature = "mdns")]
 pub(super) fn apply_peer_discovered_state(state: &mut AppState, peer_id: &str) {
     if !state.peers.iter().any(|p| p.peer_id == peer_id) {
         let now = p2p_app::now_timestamp();
