@@ -328,3 +328,11 @@ fn dispatches_node_state_param_validation() {
         .expect_err("missing peerId should fail parse");
     assert!(err.contains("invalid params"), "{err}");
 }
+
+#[test]
+fn dispatches_contacts_param_validation() {
+    // Parse happens before DB/action, proving routing reaches the split dispatcher.
+    let err = methods::dispatch("filterContacts", json!({}))
+        .expect_err("missing params should fail parse");
+    assert!(err.contains("invalid params"), "{err}");
+}

@@ -10,12 +10,10 @@
 //! explicit error rather than a panic (panics are denied crate-wide).
 
 use crate::api;
-use crate::mobile_api;
 use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    FilterContactsParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
     WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
@@ -239,33 +237,8 @@ use identity::identity;
 mod calls;
 use calls::calls;
 
-/// Contacts roster and deterministic contact/device sorting.
-fn contacts(method: &str, params: Value) -> Result<Value, String> {
-    match method {
-        "getContactsWithStats" => json(api::get_contacts_with_stats()),
-        "sortContacts" => {
-            let p: SortContactsParams = parse(params)?;
-            ok(mobile_api::sort_contacts(
-                p.contacts,
-                p.sort_column,
-                p.ascending,
-            ))
-        }
-        "sortPeerIds" => {
-            let p: SortPeerIdsParams = parse(params)?;
-            ok(mobile_api::sort_peer_ids(p.peer_ids))
-        }
-        "sortDevices" => {
-            let p: SortDevicesParams = parse(params)?;
-            ok(mobile_api::sort_devices(p.devices))
-        }
-        "filterContacts" => {
-            let p: FilterContactsParams = parse(params)?;
-            ok(mobile_api::filter_contacts(p.contacts, p.query))
-        }
-        other => Err(format!("method not routed to contacts: {other}")),
-    }
-}
+mod contacts;
+use contacts::contacts;
 
 mod ui_helpers;
 use ui_helpers::ui_helpers;
