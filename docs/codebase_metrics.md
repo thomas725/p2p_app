@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       124 |
-| Total Rust Lines      |    59,570 |
-| Total Rust Chars      | 2,269,477 |
-| Avg Lines/Rust File   |       480 |
-| Avg Chars/Rust File   |    18,302 |
+| Total Rust Files      |       125 |
+| Total Rust Lines      |    59,586 |
+| Total Rust Chars      | 2,270,088 |
+| Avg Lines/Rust File   |       476 |
+| Avg Chars/Rust File   |    18,160 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,768 |
 | Total Dart Chars      | 1,269,189 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 201 files, 100,404 lines, 3,578,422 characters
+**Grand Total:** 202 files, 100,420 lines, 3,579,033 characters
 
 ## Rust Source Files
 
@@ -67,7 +67,7 @@
 | src                     | shares.rs              |     6 | 49839 |  1317 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
-| src                     | swarm_handler.rs       |     6 | 71767 |  1932 |        - |       - | Network event translation                          |
+| src                     | swarm_handler.rs       |     6 | 61062 |  1633 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs         |     5 | 20442 |   628 |        - |       - | TUI helper functions & utilities                   |
@@ -137,6 +137,7 @@
 | src/swarm_handler       | groups.rs              |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
 | src/swarm_handler       | shares.rs              |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/swarm_handler       | signaling.rs           |     6 | 13421 |   354 |        - |       - | Source file                                        |
+| src/swarm_handler       | trust.rs               |     5 | 11316 |   315 |        - |       - | Source file                                        |
 | src/tui_render          | chat.rs                |     4 |  7860 |   217 |        - |       - | TUI chat & DM pane renderer                        |
 | src/tui_render          | groups.rs              |     5 |  5502 |   147 |        - |       - | TUI groups renderer                                |
 | src/tui_render          | log.rs                 |     3 |  1153 |    36 |        - |       - | TUI log renderer                                   |
@@ -151,7 +152,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 124 files, 59,570 lines, 2,269,477 characters
+**Total:** 125 files, 59,586 lines, 2,270,088 characters
 
 ## Rust Test Files
 
