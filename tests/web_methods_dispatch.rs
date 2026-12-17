@@ -359,3 +359,13 @@ fn dispatches_share_manifest_revision_param_validation() {
         assert!(err.contains("invalid params"), "{method}: {err}");
     }
 }
+
+#[test]
+fn dispatches_chat_interaction_param_validation() {
+    // Parse happens before node/db action, proving routing reaches the messages dispatcher.
+    for method in ["sendTyping", "toggleReaction", "validateEmoji"] {
+        let err =
+            methods::dispatch(method, json!({})).expect_err("missing params should fail parse");
+        assert!(err.contains("invalid params"), "{method}: {err}");
+    }
+}
