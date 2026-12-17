@@ -306,11 +306,17 @@ fn dispatches_call_method_param_validation() {
 }
 
 #[test]
+fn dispatches_ui_helper_methods() {
+    let actual = methods::dispatch("editedMarker", json!(null)).expect("editedMarker");
+    assert_eq!(actual, json!(p2p_app::mobile_api::edited_marker()));
+}
+
+#[test]
 fn dispatches_network_and_blocklist_param_validation() {
     // Parse happens before DB/action, proving routing reaches the split dispatchers.
     for method in ["addNetworkPeer", "isPeerBlocked"] {
-        let err = methods::dispatch(method, json!({}))
-            .expect_err("missing params should fail parse");
+        let err =
+            methods::dispatch(method, json!({})).expect_err("missing params should fail parse");
         assert!(err.contains("invalid params"), "{method}: {err}");
     }
 }
