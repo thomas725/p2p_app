@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       160 |
-| Total Rust Lines      |    60,510 |
-| Total Rust Chars      | 2,297,751 |
-| Avg Lines/Rust File   |       378 |
-| Avg Chars/Rust File   |    14,360 |
+| Total Rust Files      |       161 |
+| Total Rust Lines      |    60,517 |
+| Total Rust Chars      | 2,297,945 |
+| Avg Lines/Rust File   |       375 |
+| Avg Chars/Rust File   |    14,272 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    41,926 |
 | Total Dart Chars      | 1,349,676 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 243 files, 103,502 lines, 3,687,183 characters
+**Grand Total:** 244 files, 103,509 lines, 3,687,377 characters
 
 ## Rust Source Files
 
@@ -64,7 +64,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 16403 |   439 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     6 | 49839 |  1317 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     6 | 47931 |  1259 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 |  9686 |   243 |        - |       - | Network event translation                          |
@@ -149,6 +149,7 @@
 | src/mobile_node         | groups.rs              |     4 |  7993 |   203 |        - |       - | Group management & persistence                     |
 | src/mobile_node         | interactions.rs        |     3 |  8755 |   223 |        - |       - | Source file                                        |
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
+| src/shares              | discovery.rs           |     2 |  2102 |    65 |        - |       - | Source file                                        |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
 | src/shares              | owners.rs              |     3 |  5677 |   143 |        - |       - | Source file                                        |
 | src/swarm_handler       | connection.rs          |     5 |  9243 |   235 |        - |       - | Source file                                        |
@@ -187,7 +188,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 160 files, 60,510 lines, 2,297,751 characters
+**Total:** 161 files, 60,517 lines, 2,297,945 characters
 
 ## Rust Test Files
 
@@ -220,7 +221,7 @@
 | tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |   338 | 11582 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |   371 | 12863 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -275,7 +276,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 81 test files, 52,931 lines, 1,815,317 characters
+**Total:** 81 test files, 52,964 lines, 1,816,598 characters
 
 ## Dart Source Files
 
