@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       135 |
-| Total Rust Lines      |    59,715 |
-| Total Rust Chars      | 2,275,515 |
-| Avg Lines/Rust File   |       442 |
-| Avg Chars/Rust File   |    16,855 |
+| Total Rust Files      |       136 |
+| Total Rust Lines      |    59,733 |
+| Total Rust Chars      | 2,275,952 |
+| Avg Lines/Rust File   |       439 |
+| Avg Chars/Rust File   |    16,734 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,768 |
 | Total Dart Chars      | 1,269,189 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 212 files, 100,549 lines, 3,584,460 characters
+**Grand Total:** 213 files, 100,567 lines, 3,584,897 characters
 
 ## Rust Source Files
 
@@ -67,7 +67,7 @@
 | src                     | shares.rs              |     6 | 49839 |  1317 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
-| src                     | swarm_handler.rs       |     6 | 13050 |   332 |        - |       - | Network event translation                          |
+| src                     | swarm_handler.rs       |     6 |  9686 |   243 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs         |     5 | 20442 |   628 |        - |       - | TUI helper functions & utilities                   |
@@ -142,9 +142,10 @@
 | src/swarm_handler       | discovery.rs           |     4 | 11598 |   327 |        - |       - | Source file                                        |
 | src/swarm_handler       | dispatch.rs            |     5 |  8033 |   223 |        - |       - | Source file                                        |
 | src/swarm_handler       | dm.rs                  |     5 | 17429 |   418 |        - |       - | Source file                                        |
-| src/swarm_handler       | events.rs              |     5 | 17458 |   448 |        - |       - | Source file                                        |
+| src/swarm_handler       | events.rs              |     5 | 16619 |   427 |        - |       - | Source file                                        |
 | src/swarm_handler       | groups.rs              |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
 | src/swarm_handler       | ingress.rs             |     4 |  5798 |   167 |        - |       - | Source file                                        |
+| src/swarm_handler       | relay_state.rs         |     5 |  4640 |   128 |        - |       - | Source file                                        |
 | src/swarm_handler       | shares.rs              |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/swarm_handler       | signaling.rs           |     6 | 13421 |   354 |        - |       - | Source file                                        |
 | src/swarm_handler       | trust.rs               |     5 | 11316 |   315 |        - |       - | Source file                                        |
@@ -162,7 +163,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 135 files, 59,715 lines, 2,275,515 characters
+**Total:** 136 files, 59,733 lines, 2,275,952 characters
 
 ## Rust Test Files
 
