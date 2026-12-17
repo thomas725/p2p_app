@@ -13,9 +13,7 @@ use crate::api;
 use serde::Serialize;
 use serde_json::Value;
 
-use super::params::{
-    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
-};
+use super::params::parse;
 
 mod location;
 
@@ -255,29 +253,9 @@ pub(super) fn ok<T: Serialize>(value: T) -> Result<Value, String> {
     serde_json::to_value(value).map_err(|e| e.to_string())
 }
 
-/// Build (but never persist) a revised manifest snapshot. Deletion and rename
-/// share the same JSON response shape; Rust still owns the stored snapshot.
-pub(super) fn revise_share_manifest(method: &str, params: Value) -> Result<Value, String> {
-    let manifest = if method == "reviseShareManifestForDeletion" {
-        let p: WebReviseShareManifestForDeletionParams = parse(params)?;
-        api::revise_share_manifest_for_deletion(api::ReviseShareManifestForDeletionParams {
-            share_id: p.share_id,
-            removed_paths: p.removed_paths,
-        })?
-    } else {
-        let p: WebRenameShareManifestEntryParams = parse(params)?;
-        api::revise_share_manifest_for_rename(api::RenameShareManifestEntryParams {
-            share_id: p.share_id,
-            old_path: p.old_path,
-            new_path: p.new_path,
-        })?
-    };
-    json(Ok(crate::shares_json::ShareManifestJson::from(&manifest)))
-}
-
 #[cfg(test)]
 mod tests {
-    use super::super::params::StartNodeParams;
+    use super::super::params::{StartNodeParams, WebReviseShareManifestForDeletionParams};
     use super::*;
     use serde_json::json;
 

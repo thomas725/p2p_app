@@ -9,6 +9,7 @@ use super::super::params::{
     MergeDiscoveredShareRowsParams, PeerIdParams, PublishShareSnapshotParams,
     RequestShareManifestParams, SaveShareManifestParams, ShareGrantParams, ShareIdParams,
     ShareVisibilityParams, SnapshotShareParams, WebCreateShareParams,
+    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams,
 };
 
 fn add_uploaded_file_to_share_arm(params: Value) -> Result<Value, String> {
@@ -89,7 +90,7 @@ pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
             json(api::remove_share_grant(&p.share_id, &p.user_id))
         }
         m @ ("reviseShareManifestForDeletion" | "reviseShareManifestForRename") => {
-            super::revise_share_manifest(m, params)
+            revise_share_manifest(m, params)
         }
         "saveShareManifest" => {
             // The raw store write bypasses ACLs and base_revision checks. Web
@@ -170,4 +171,24 @@ fn reject_web_share_root(root: Option<&str>) -> Result<(), String> {
         return Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into());
     }
     Ok(())
+}
+
+/// Build (but never persist) a revised manifest snapshot. Deletion and rename
+/// share the same JSON response shape; Rust still owns the stored snapshot.
+fn revise_share_manifest(method: &str, params: Value) -> Result<Value, String> {
+    let manifest = if method == "reviseShareManifestForDeletion" {
+        let p: WebReviseShareManifestForDeletionParams = parse(params)?;
+        api::revise_share_manifest_for_deletion(api::ReviseShareManifestForDeletionParams {
+            share_id: p.share_id,
+            removed_paths: p.removed_paths,
+        })?
+    } else {
+        let p: WebRenameShareManifestEntryParams = parse(params)?;
+        api::revise_share_manifest_for_rename(api::RenameShareManifestEntryParams {
+            share_id: p.share_id,
+            old_path: p.old_path,
+            new_path: p.new_path,
+        })?
+    };
+    json(Ok(crate::shares_json::ShareManifestJson::from(&manifest)))
 }
