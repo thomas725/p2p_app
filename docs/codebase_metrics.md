@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       121 |
-| Total Rust Lines      |    59,521 |
-| Total Rust Chars      | 2,267,566 |
-| Avg Lines/Rust File   |       491 |
-| Avg Chars/Rust File   |    18,740 |
+| Total Rust Files      |       122 |
+| Total Rust Lines      |    59,529 |
+| Total Rust Chars      | 2,267,821 |
+| Avg Lines/Rust File   |       487 |
+| Avg Chars/Rust File   |    18,588 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,768 |
 | Total Dart Chars      | 1,269,189 |
@@ -20,14 +20,14 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 198 files, 100,355 lines, 3,576,511 characters
+**Grand Total:** 199 files, 100,363 lines, 3,576,766 characters
 
 ## Rust Source Files
 
 | Folder                  | File                   | Depth | Chars | Lines | Testable | Covered | Purpose                                            |
 |:------------------------|:-----------------------|------:|------:|------:|---------:|--------:|---------------------------------------------------:|
 | /                       | build.rs               |     5 |  4068 |   117 |        - |       - | Build script                                       |
-| src                     | behavior.rs            |     6 | 37997 |   937 |        - |       - | Network behavior definitions                       |
+| src                     | behavior.rs            |     6 | 17861 |   438 |        - |       - | Network behavior definitions                       |
 | src                     | blocklist.rs           |     2 |  4185 |   110 |        - |       - | Source file                                        |
 | src                     | call_media.rs          |     3 |  8134 |   227 |        - |       - | Source file                                        |
 | src                     | calls.rs               |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
@@ -76,6 +76,7 @@
 | src                     | types.rs               |     4 | 26710 |   682 |        - |       - | Event & command type defs                          |
 | src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
 | src/api                 | mod.rs                 |     3 | 68055 |  1945 |        - |       - | FRB API surface                                    |
+| src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14415 |   401 |        - |       - | Main TUI application entry point                   |
@@ -148,7 +149,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 121 files, 59,521 lines, 2,267,566 characters
+**Total:** 122 files, 59,529 lines, 2,267,821 characters
 
 ## Rust Test Files
 
