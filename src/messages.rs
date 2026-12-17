@@ -6,10 +6,8 @@ use crate::{
 };
 use color_eyre::eyre::Context;
 use diesel::{
-    ExpressionMethods, OptionalExtension, QueryDsl, RunQueryDsl as _,
-    SelectableHelper as _,
+    ExpressionMethods, OptionalExtension, QueryDsl, RunQueryDsl as _, SelectableHelper as _,
 };
-use std::collections::HashMap;
 
 /// Optional metadata for message creation
 #[derive(Default)]
@@ -370,131 +368,10 @@ pub use receipts::{
     confirmed_message_ids, incoming_dm_exists, load_receipts, message_is_dm, save_receipt,
 };
 
-/// Per-peer message statistics shown in the peer-list table.
-#[derive(Debug, Clone)]
-pub struct PeerMessageStats {
-    /// Direct messages exchanged with this peer (sent + received).
-    pub dm_count: i64,
-    /// Broadcast messages we sent that this peer was a recipient of.
-    pub broadcast_sent_to_peer: i64,
-}
-
-/// One grouped row from [`get_all_peer_stats`]: the DM count for a single
-/// peer, produced by a single `GROUP BY` query over `messages`.
-#[derive(Debug, Clone, PartialEq, Eq, diesel::QueryableByName)]
-struct PeerMessageAggregate {
-    #[diesel(sql_type = diesel::sql_types::Text)]
-    peer_id: String,
-    #[diesel(sql_type = diesel::sql_types::BigInt)]
-    dm_count: i64,
-}
-
-/// Compute message statistics for **all** peers in two grouped queries.
-///
-/// Each DM is stored exactly once with the peer it is exchanged with in either
-/// `peer_id` or `target_peer` (inbound DMs set both to the sender), so
-/// `COALESCE(peer_id, target_peer)` yields one unattributed row per DM — no
-/// double counting. Local tombstones are excluded. A second grouped query
-/// over `broadcast_recipients` counts the broadcasts *we* sent that reached
-/// each peer (unaffected by message deletion).
-///
-/// # Errors
-/// Returns an error if the database query fails.
-pub fn get_all_peer_stats() -> color_eyre::eyre::Result<HashMap<String, PeerMessageStats>> {
-    use crate::generated::schema::broadcast_recipients::dsl as br;
-    use diesel::{dsl::count, sql_query};
-    let conn = &mut crate::sqlite_connect()?;
-
-    let dm_sql = "
-        SELECT peer_id, COALESCE(SUM(dm), 0) AS dm_count
-        FROM (
-            SELECT COALESCE(peer_id, target_peer) AS peer_id, 1 AS dm FROM messages
-                WHERE is_direct = 1 AND deleted_at IS NULL
-                  AND (peer_id IS NOT NULL OR target_peer IS NOT NULL)
-        )
-        GROUP BY peer_id";
-    let dm_aggregates = sql_query(dm_sql).load::<PeerMessageAggregate>(conn)?;
-
-    let recip_vec: Vec<(String, i64)> = br::broadcast_recipients
-        .group_by(br::peer_id)
-        .select((br::peer_id, count(br::peer_id)))
-        .load::<(String, i64)>(conn)?;
-
-    let mut result: HashMap<String, PeerMessageStats> = HashMap::with_capacity(dm_aggregates.len());
-    for a in dm_aggregates {
-        result.insert(
-            a.peer_id,
-            PeerMessageStats {
-                dm_count: a.dm_count,
-                broadcast_sent_to_peer: 0,
-            },
-        );
-    }
-    for (pid, count) in recip_vec {
-        result
-            .entry(pid)
-            .or_insert_with(|| PeerMessageStats {
-                dm_count: 0,
-                broadcast_sent_to_peer: 0,
-            })
-            .broadcast_sent_to_peer = count;
-    }
-
-    Ok(result)
-}
-
-/// Number of non-deleted broadcast rows newer than the viewed watermark.
-///
-/// A missing marker means this install has never viewed the broadcast chat, so
-/// nothing is reported as unread — a first launch must not flag all of history
-/// as new. Once a frontend writes the marker, only genuinely newer rows count.
-/// A database error degrades to zero rather than breaking startup.
-#[must_use]
-pub fn broadcast_unread_count() -> usize {
-    let Some(last_viewed_id) = crate::settings::broadcast_last_viewed_id() else {
-        return 0;
-    };
-    let Ok(mut conn) = crate::sqlite_connect() else {
-        return 0;
-    };
-    messages
-        .filter(crate::generated::schema::messages::topic.eq(crate::CHAT_TOPIC))
-        .filter(crate::generated::schema::messages::is_direct.eq(0))
-        .filter(crate::generated::schema::messages::deleted_at.is_null())
-        .filter(crate::generated::schema::messages::id.gt(last_viewed_id))
-        .count()
-        .get_result::<i64>(&mut conn)
-        .ok()
-        .and_then(|count| usize::try_from(count).ok())
-        .unwrap_or_default()
-}
-
-/// Advance the viewed watermark to the newest broadcast row currently stored.
-///
-/// Called when a frontend actually shows the latest broadcast (scroll to the
-/// bottom, send, or return to the chat tab). Writing `0` for an empty history
-/// is deliberate: it switches the marker to "viewed" so later rows count as
-/// unread. A redundant write of the same id is skipped.
-///
-/// # Errors
-/// Returns an error if the history query or the settings write fails.
-pub fn mark_broadcast_viewed() -> Result<(), String> {
-    let latest_id = {
-        let conn = &mut crate::sqlite_connect().map_err(|e| e.to_string())?;
-        messages
-            .filter(crate::generated::schema::messages::topic.eq(crate::CHAT_TOPIC))
-            .filter(crate::generated::schema::messages::is_direct.eq(0))
-            .filter(crate::generated::schema::messages::deleted_at.is_null())
-            .select(diesel::dsl::max(crate::generated::schema::messages::id))
-            .first::<Option<i32>>(conn)
-            .map_err(|e| format!("failed to read broadcast history: {e}"))?
-            .unwrap_or_default()
-    };
-    if crate::settings::broadcast_last_viewed_id() == Some(latest_id) {
-        return Ok(());
-    }
-    crate::settings::set_broadcast_last_viewed_id(latest_id)
-}
+mod stats;
+pub use stats::{
+    PeerMessageStats, broadcast_unread_count, get_all_peer_stats, mark_broadcast_viewed,
+};
 
 #[cfg(test)]
 #[path = "../tests/unit/unit_messages.rs"]
