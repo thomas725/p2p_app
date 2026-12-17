@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       153 |
-| Total Rust Lines      |    60,503 |
-| Total Rust Chars      | 2,297,608 |
-| Avg Lines/Rust File   |       395 |
-| Avg Chars/Rust File   |    15,017 |
+| Total Rust Files      |       160 |
+| Total Rust Lines      |    60,510 |
+| Total Rust Chars      | 2,297,751 |
+| Avg Lines/Rust File   |       378 |
+| Avg Chars/Rust File   |    14,360 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    41,926 |
 | Total Dart Chars      | 1,349,676 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 236 files, 103,495 lines, 3,687,040 characters
+**Grand Total:** 243 files, 103,502 lines, 3,687,183 characters
 
 ## Rust Source Files
 
@@ -126,7 +126,14 @@
 | src/file_transfer       | serve.rs               |     5 |  2431 |    63 |        - |       - | Source file                                        |
 | src/files               | gc.rs                  |     3 |  8029 |   197 |        - |       - | Source file                                        |
 | src/files               | receive.rs             |     6 |  6578 |   176 |        - |       - | Source file                                        |
-| src/fmt                 | notices.rs             |     2 | 24836 |   805 |        - |       - | Source file                                        |
+| src/fmt/notices         | direct_invite.rs       |     1 |   556 |    17 |        - |       - | Source file                                        |
+| src/fmt/notices         | group.rs               |     1 |  1395 |    47 |        - |       - | Source file                                        |
+| src/fmt/notices         | location.rs            |     1 |  1002 |    29 |        - |       - | Source file                                        |
+| src/fmt/notices         | message.rs             |     2 |  2568 |    87 |        - |       - | Source file                                        |
+| src/fmt/notices         | mod.rs                 |     0 |   286 |    17 |        - |       - | Module declarations                                |
+| src/fmt/notices         | peer.rs                |     2 |  2742 |    92 |        - |       - | Source file                                        |
+| src/fmt/notices         | settings.rs            |     1 |  1285 |    41 |        - |       - | Source file                                        |
+| src/fmt/notices         | share.rs               |     2 | 15125 |   483 |        - |       - | Source file                                        |
 | src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs                 |     0 |   488 |    11 |        - |       - | Module declarations                                |
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
@@ -171,16 +178,16 @@
 | src/web                 | identity.rs            |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs             |     5 | 22919 |   654 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 21950 |   632 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | network_config.rs      |     4 |  1660 |    48 |        - |       - | Source file                                        |
 | src/web                 | node_state.rs          |     3 |  2388 |    60 |        - |       - | Source file                                        |
 | src/web                 | notices.rs             |     4 | 23107 |   556 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
-| src/web                 | shares.rs              |     4 |  6850 |   173 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 153 files, 60,503 lines, 2,297,608 characters
+**Total:** 160 files, 60,510 lines, 2,297,751 characters
 
 ## Rust Test Files
 
