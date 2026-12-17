@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       145 |
-| Total Rust Lines      |    59,813 |
-| Total Rust Chars      | 2,277,374 |
-| Avg Lines/Rust File   |       412 |
-| Avg Chars/Rust File   |    15,706 |
+| Total Rust Files      |       146 |
+| Total Rust Lines      |    59,821 |
+| Total Rust Chars      | 2,277,511 |
+| Avg Lines/Rust File   |       409 |
+| Avg Chars/Rust File   |    15,599 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,800 |
 | Total Dart Chars      | 1,270,280 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 222 files, 100,679 lines, 3,587,410 characters
+**Grand Total:** 223 files, 100,687 lines, 3,587,547 characters
 
 ## Rust Source Files
 
@@ -164,15 +164,16 @@
 | src/tui_render          | settings.rs            |     5 | 20417 |   585 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
+| src/web                 | groups.rs              |     4 |  1289 |    39 |        - |       - | Group management & persistence                     |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs             |     5 | 35414 |   968 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 34262 |   937 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | notices.rs             |     4 | 23107 |   556 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 | src/web                 | shares.rs              |     4 |  6850 |   173 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 
-**Total:** 145 files, 59,813 lines, 2,277,374 characters
+**Total:** 146 files, 59,821 lines, 2,277,511 characters
 
 ## Rust Test Files
 
