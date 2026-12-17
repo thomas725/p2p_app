@@ -9,15 +9,13 @@ use super::connection::{AnnouncedConnections, handle_connection_event, record_pi
 use super::discovery::{handle_kad_query, maybe_announce, refresh_dht_routing};
 use super::dm::{handle_request_response, retry_outbox_for_peer_backoff};
 use super::groups::{handle_backfill_request, handle_group_message};
+use super::ingress::{handle_broadcast_message, handle_identify_received};
 use super::shares::handle_share_lane;
 use super::signaling::{
     handle_call_media, handle_call_signal, handle_reaction_signal, handle_typing_signal,
 };
 use super::trust::{handle_device_binding, handle_friend_request};
-use super::{
-    RelayState, gossipsub_author, handle_broadcast_message, handle_identify_received,
-    peer_is_blocked,
-};
+use super::{RelayState, gossipsub_author, peer_is_blocked};
 use crate::BroadcastMessage;
 use crate::behavior::AppBehaviour;
 use crate::behavior::AppBehaviourEvent as AppEv;
