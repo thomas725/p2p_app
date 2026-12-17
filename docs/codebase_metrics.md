@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       139 |
-| Total Rust Lines      |    59,763 |
-| Total Rust Chars      | 2,276,030 |
-| Avg Lines/Rust File   |       429 |
-| Avg Chars/Rust File   |    16,374 |
+| Total Rust Files      |       140 |
+| Total Rust Lines      |    59,771 |
+| Total Rust Chars      | 2,276,391 |
+| Avg Lines/Rust File   |       426 |
+| Avg Chars/Rust File   |    16,259 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,800 |
 | Total Dart Chars      | 1,270,280 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 216 files, 100,629 lines, 3,586,066 characters
+**Grand Total:** 217 files, 100,637 lines, 3,586,427 characters
 
 ## Rust Source Files
 
@@ -45,7 +45,7 @@
 | src                     | fmt.rs                 |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs       |     6 | 494317 | 12019 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
-| src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
+| src                     | groups.rs              |     3 | 19838 |   520 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs                 |     1 |  7384 |   202 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs            |     5 | 20747 |   574 |        - |       - | Source file                                        |
@@ -130,6 +130,7 @@
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
 | src/generated           | models_queryable.rs    |     1 | 15156 |   413 |        - |       - | Queryable data models                              |
 | src/generated           | schema.rs              |     2 | 10027 |   341 |        - |       - | Database schema (Diesel)                           |
+| src/groups              | topic.rs               |     3 |  4823 |   138 |        - |       - | Source file                                        |
 | src/identity            | binding.rs             |     4 | 15377 |   411 |        - |       - | Source file                                        |
 | src/location            | track.rs               |     5 | 10953 |   284 |        - |       - | Source file                                        |
 | src/messages            | receipts.rs            |     5 |  4350 |   122 |        - |       - | Source file                                        |
@@ -166,7 +167,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 139 files, 59,763 lines, 2,276,030 characters
+**Total:** 140 files, 59,771 lines, 2,276,391 characters
 
 ## Rust Test Files
 
