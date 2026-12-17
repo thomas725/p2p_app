@@ -10,12 +10,15 @@ use super::discovery::{handle_kad_query, maybe_announce, refresh_dht_routing};
 use super::dm::{handle_request_response, retry_outbox_for_peer_backoff};
 use super::groups::{handle_backfill_request, handle_group_message};
 use super::ingress::{handle_broadcast_message, handle_identify_received};
+use super::relay_state::RelayState;
+#[cfg(feature = "relay")]
+use super::relay_state::handle_relay_client_event;
 use super::shares::handle_share_lane;
 use super::signaling::{
     handle_call_media, handle_call_signal, handle_reaction_signal, handle_typing_signal,
 };
 use super::trust::{handle_device_binding, handle_friend_request};
-use super::{RelayState, gossipsub_author, peer_is_blocked};
+use super::{gossipsub_author, peer_is_blocked};
 use crate::BroadcastMessage;
 use crate::behavior::AppBehaviour;
 use crate::behavior::AppBehaviourEvent as AppEv;
@@ -421,28 +424,4 @@ async fn handle_autonat_status_changed(
         .await;
     #[cfg(feature = "kad")]
     maybe_announce(swarm);
-}
-
-#[cfg(feature = "relay")]
-fn handle_relay_client_event(event: &libp2p::relay::client::Event) {
-    match event {
-        libp2p::relay::client::Event::ReservationReqAccepted {
-            relay_peer_id,
-            renewal,
-            ..
-        } => {
-            crate::net_diag::record_relay_reservation(&relay_peer_id.to_string());
-            if *renewal {
-                crate::net_diag::record_relay_status(&format!(
-                    "Reservation renewed via {relay_peer_id}"
-                ));
-            }
-        }
-        libp2p::relay::client::Event::OutboundCircuitEstablished { relay_peer_id, .. } => {
-            crate::net_diag::record_relay_status(&format!("Outbound circuit via {relay_peer_id}"));
-        }
-        libp2p::relay::client::Event::InboundCircuitEstablished { src_peer_id, .. } => {
-            crate::net_diag::record_relay_status(&format!("Inbound circuit from {src_peer_id}"));
-        }
-    }
 }

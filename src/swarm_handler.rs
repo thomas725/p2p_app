@@ -20,6 +20,7 @@ mod dm;
 mod events;
 mod groups;
 mod ingress;
+mod relay_state;
 mod shares;
 mod signaling;
 mod trust;
@@ -37,6 +38,7 @@ use self::dm::{flush_pending_outbox, prune_dm_dispatch_markers, retry_outbox_row
 use self::events::drop_blocked_lane;
 use self::events::handle_swarm_event;
 pub use self::groups::build_group_message_with_reply;
+use self::relay_state::RelayState;
 #[cfg(test)]
 use libp2p::gossipsub;
 
@@ -74,97 +76,6 @@ pub const fn gossipsub_author(
     match source {
         Some(author) => author,
         None => propagation_source,
-    }
-}
-
-/// Circuit-relay reservation bookkeeping for one running node.
-///
-/// A reservation is requested by listening on the relayed address (see
-/// `crate::relay`); this tracks the configured relays, which ones we already
-/// asked, and the listeners we opened so a closed listener can free the relay
-/// for a retry.
-#[cfg_attr(not(feature = "relay"), allow(dead_code))]
-struct RelayState {
-    /// Configured relay multiaddrs (`P2P_RELAY` + the persisted list, each
-    /// with `/p2p/<relay-id>`).
-    addrs: Vec<libp2p::Multiaddr>,
-    /// Relays we have already asked for a reservation.
-    requested: std::collections::HashSet<libp2p::PeerId>,
-    /// Open relay listeners, so a close can clear its relay's reservation.
-    listeners: std::collections::HashMap<libp2p::core::transport::ListenerId, libp2p::PeerId>,
-}
-
-impl RelayState {
-    fn new() -> Self {
-        Self {
-            addrs: Vec::new(),
-            requested: std::collections::HashSet::new(),
-            listeners: std::collections::HashMap::new(),
-        }
-    }
-
-    /// Load the configured relays and request a reservation with each.
-    #[cfg(feature = "relay")]
-    fn configure(&mut self, swarm: &mut Swarm<AppBehaviour>) {
-        self.addrs = crate::relay::effective_relay_addrs();
-        let peers: Vec<libp2p::PeerId> = self
-            .addrs
-            .iter()
-            .filter_map(crate::network_config::multiaddr_peer_id)
-            .collect();
-        for peer_id in peers {
-            self.request_reservation(peer_id, swarm);
-        }
-    }
-
-    #[cfg(not(feature = "relay"))]
-    fn configure(&mut self, _swarm: &mut Swarm<AppBehaviour>) {}
-
-    /// Request a reservation if `peer_id` is one of the configured relays.
-    #[cfg(feature = "relay")]
-    fn request_reservation(&mut self, peer_id: libp2p::PeerId, swarm: &mut Swarm<AppBehaviour>) {
-        if self.requested.contains(&peer_id) {
-            return;
-        }
-        let Some(addr) = self
-            .addrs
-            .iter()
-            .find(|addr| crate::network_config::multiaddr_peer_id(addr) == Some(peer_id))
-        else {
-            return;
-        };
-        let Some(listen_addr) = crate::relay::relayed_listen_addr(addr) else {
-            return;
-        };
-        match swarm.listen_on(listen_addr) {
-            Ok(listener_id) => {
-                self.requested.insert(peer_id);
-                self.listeners.insert(listener_id, peer_id);
-                crate::net_diag::record_relay_status(&format!(
-                    "Requesting reservation via {peer_id}"
-                ));
-            }
-            Err(e) => crate::net_diag::record_relay_status(&format!(
-                "Reservation request via {peer_id} failed: {e}"
-            )),
-        }
-    }
-
-    #[cfg(not(feature = "relay"))]
-    fn request_reservation(&mut self, _peer_id: libp2p::PeerId, _swarm: &mut Swarm<AppBehaviour>) {}
-
-    /// A relay listener closed: drop the reservation and allow a retry.
-    fn on_listener_closed(
-        &mut self,
-        listener_id: libp2p::core::transport::ListenerId,
-        reason: &str,
-    ) {
-        let Some(peer_id) = self.listeners.remove(&listener_id) else {
-            return;
-        };
-        self.requested.remove(&peer_id);
-        crate::net_diag::expire_relay_reservation(&peer_id.to_string());
-        crate::net_diag::record_relay_status(&format!("Reservation via {peer_id} ended: {reason}"));
     }
 }
 
