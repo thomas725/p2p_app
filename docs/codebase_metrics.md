@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       122 |
-| Total Rust Lines      |    59,529 |
-| Total Rust Chars      | 2,267,821 |
-| Avg Lines/Rust File   |       487 |
-| Avg Chars/Rust File   |    18,588 |
+| Total Rust Files      |       123 |
+| Total Rust Lines      |    59,545 |
+| Total Rust Chars      | 2,268,450 |
+| Avg Lines/Rust File   |       484 |
+| Avg Chars/Rust File   |    18,442 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,768 |
 | Total Dart Chars      | 1,269,189 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 199 files, 100,363 lines, 3,576,766 characters
+**Grand Total:** 200 files, 100,379 lines, 3,577,395 characters
 
 ## Rust Source Files
 
@@ -48,7 +48,7 @@
 | src                     | groups.rs              |     3 | 24300 |   650 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 32890 |   863 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs                 |     1 |  7384 |   202 |        - |       - | Module declarations & re-exports                   |
-| src                     | location.rs            |     5 | 31067 |   842 |        - |       - | Source file                                        |
+| src                     | location.rs            |     5 | 20743 |   574 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     5 | 24974 |   630 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs          |     4 | 25039 |   685 |        - |       - | Mobile FRB API surface                             |
@@ -124,6 +124,7 @@
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
 | src/generated           | models_queryable.rs    |     1 | 15156 |   413 |        - |       - | Queryable data models                              |
 | src/generated           | schema.rs              |     2 | 10027 |   341 |        - |       - | Database schema (Diesel)                           |
+| src/location            | track.rs               |     5 | 10953 |   284 |        - |       - | Source file                                        |
 | src/mobile_node         | chat.rs                |     5 |  5363 |   160 |        - |       - | Source file                                        |
 | src/mobile_node         | event_json.rs          |     4 | 13305 |   366 |        - |       - | Source file                                        |
 | src/mobile_node         | groups.rs              |     4 |  7993 |   203 |        - |       - | Group management & persistence                     |
@@ -149,7 +150,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 122 files, 59,529 lines, 2,267,821 characters
+**Total:** 123 files, 59,545 lines, 2,268,450 characters
 
 ## Rust Test Files
 
