@@ -300,6 +300,22 @@ fn direct_invite_generate_failed_notice_string_is_stable() {
 }
 
 #[test]
+fn direct_invite_copied_notice_string_is_stable() {
+    assert_eq!(
+        direct_invite_copied_notice(),
+        "Direct invite copied to clipboard"
+    );
+}
+
+#[test]
+fn direct_invite_not_accepted_notice_string_is_stable() {
+    assert_eq!(
+        direct_invite_not_accepted_notice("boom"),
+        "Invite not accepted: boom"
+    );
+}
+
+#[test]
 fn settings_not_saved_notice_strings_are_stable() {
     assert_eq!(
         settings_notification_not_saved_notice("boom"),
