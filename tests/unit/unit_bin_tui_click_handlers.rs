@@ -373,6 +373,13 @@ fn test_peer_row_click_opens_discovered_peer_after_friend_section() {
 
     // req_h=0, row_start=3:
     // visual 0 Friends header, 1 friend row, 2 Discovered header, 3 discovered row.
+    assert!(handle_peer_row_click(&mut state, 4, 0));
+    assert!(state.dm_messages.contains_key(&friend_peer));
+    assert_eq!(
+        state.dynamic_tabs.tab_index_to_content(state.active_tab),
+        TabContent::Direct(friend_peer.clone())
+    );
+
     assert!(handle_peer_row_click(&mut state, 6, 0));
     assert!(state.dm_messages.contains_key(&discovered_peer));
     assert_eq!(
