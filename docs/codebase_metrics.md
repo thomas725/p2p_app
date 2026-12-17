@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       140 |
-| Total Rust Lines      |    59,771 |
-| Total Rust Chars      | 2,276,391 |
-| Avg Lines/Rust File   |       426 |
-| Avg Chars/Rust File   |    16,259 |
+| Total Rust Files      |       141 |
+| Total Rust Lines      |    59,776 |
+| Total Rust Chars      | 2,276,548 |
+| Avg Lines/Rust File   |       423 |
+| Avg Chars/Rust File   |    16,145 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,800 |
 | Total Dart Chars      | 1,270,280 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 217 files, 100,637 lines, 3,586,427 characters
+**Grand Total:** 218 files, 100,642 lines, 3,586,584 characters
 
 ## Rust Source Files
 
@@ -41,7 +41,7 @@
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
 | src                     | file_transfer.rs       |     5 | 20140 |   507 |        - |       - | Source file                                        |
-| src                     | files.rs               |     6 | 23537 |   629 |        - |       - | Content-addressed attachment store                 |
+| src                     | files.rs               |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                 |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs       |     6 | 494317 | 12019 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
@@ -124,6 +124,7 @@
 | src/bin/tui/render_loop | layout.rs              |     5 |  5150 |   129 |        - |       - | UI layout component rendering                      |
 | src/bin/tui/render_loop | mod.rs                 |     6 | 19128 |   475 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/files               | gc.rs                  |     3 |  8029 |   197 |        - |       - | Source file                                        |
+| src/files               | receive.rs             |     6 |  6578 |   176 |        - |       - | Source file                                        |
 | src/fmt                 | notices.rs             |     2 | 24836 |   805 |        - |       - | Source file                                        |
 | src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs                 |     0 |   488 |    11 |        - |       - | Module declarations                                |
@@ -167,7 +168,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 140 files, 59,771 lines, 2,276,391 characters
+**Total:** 141 files, 59,776 lines, 2,276,548 characters
 
 ## Rust Test Files
 
