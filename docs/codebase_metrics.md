@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       152 |
-| Total Rust Lines      |    60,494 |
-| Total Rust Chars      | 2,297,465 |
-| Avg Lines/Rust File   |       397 |
-| Avg Chars/Rust File   |    15,114 |
+| Total Rust Files      |       153 |
+| Total Rust Lines      |    60,503 |
+| Total Rust Chars      | 2,297,608 |
+| Avg Lines/Rust File   |       395 |
+| Avg Chars/Rust File   |    15,017 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    41,926 |
 | Total Dart Chars      | 1,349,676 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 235 files, 103,486 lines, 3,686,897 characters
+**Grand Total:** 236 files, 103,495 lines, 3,687,040 characters
 
 ## Rust Source Files
 
@@ -166,11 +166,12 @@
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/web                 | blocklist.rs           |     3 |   807 |    26 |        - |       - | Source file                                        |
 | src/web                 | calls.rs               |     3 |  1242 |    36 |        - |       - | Call session state machine (signaling)             |
+| src/web                 | contacts.rs            |     4 |  1206 |    36 |        - |       - | Canonical contacts-roster model                    |
 | src/web                 | groups.rs              |     4 |  1289 |    39 |        - |       - | Group management & persistence                     |
 | src/web                 | identity.rs            |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs             |     5 | 23982 |   681 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 22919 |   654 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | network_config.rs      |     4 |  1660 |    48 |        - |       - | Source file                                        |
 | src/web                 | node_state.rs          |     3 |  2388 |    60 |        - |       - | Source file                                        |
@@ -179,7 +180,7 @@
 | src/web                 | shares.rs              |     4 |  6850 |   173 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 152 files, 60,494 lines, 2,297,465 characters
+**Total:** 153 files, 60,503 lines, 2,297,608 characters
 
 ## Rust Test Files
 
@@ -212,7 +213,7 @@
 | tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |   330 | 11270 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |   338 | 11582 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -267,7 +268,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 81 test files, 52,923 lines, 1,815,005 characters
+**Total:** 81 test files, 52,931 lines, 1,815,317 characters
 
 ## Dart Source Files
 
