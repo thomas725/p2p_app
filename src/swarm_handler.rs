@@ -25,6 +25,8 @@ mod shares;
 mod signaling;
 mod trust;
 
+#[cfg(all(feature = "kad", test))]
+use self::discovery::parse_bootstrap_addrs;
 use self::discovery::start_peer_lookup;
 #[cfg(feature = "kad")]
 use self::discovery::{

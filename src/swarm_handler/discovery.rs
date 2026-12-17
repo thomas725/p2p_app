@@ -307,7 +307,7 @@ pub(super) fn dial_cached_dht_hints(swarm: &mut Swarm<AppBehaviour>) {
 
 /// Parse a comma-separated bootstrap list, dropping entries that do not parse.
 #[cfg(feature = "kad")]
-fn parse_bootstrap_addrs(list: &str) -> Vec<libp2p::Multiaddr> {
+pub(super) fn parse_bootstrap_addrs(list: &str) -> Vec<libp2p::Multiaddr> {
     let mut addrs: Vec<libp2p::Multiaddr> = Vec::new();
     for addr in list.split(',') {
         let addr = addr.trim();

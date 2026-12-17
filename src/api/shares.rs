@@ -61,7 +61,7 @@ impl From<crate::shares::ShareGrant> for MobileShareGrant {
     }
 }
 
-fn parse_share_kind(kind: &str) -> Result<crate::shares::ShareKind, String> {
+pub(super) fn parse_share_kind(kind: &str) -> Result<crate::shares::ShareKind, String> {
     match kind {
         "private" => Ok(crate::shares::ShareKind::Private),
         "public" => Ok(crate::shares::ShareKind::Public),
@@ -69,7 +69,7 @@ fn parse_share_kind(kind: &str) -> Result<crate::shares::ShareKind, String> {
     }
 }
 
-fn parse_share_mode(mode: &str) -> Result<crate::shares::ShareMode, String> {
+pub(super) fn parse_share_mode(mode: &str) -> Result<crate::shares::ShareMode, String> {
     match mode {
         "readonly" => Ok(crate::shares::ShareMode::ReadOnly),
         "readwrite" => Ok(crate::shares::ShareMode::ReadWrite),
