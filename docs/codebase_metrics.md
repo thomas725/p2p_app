@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       141 |
-| Total Rust Lines      |    59,776 |
-| Total Rust Chars      | 2,276,548 |
-| Avg Lines/Rust File   |       423 |
-| Avg Chars/Rust File   |    16,145 |
+| Total Rust Files      |       142 |
+| Total Rust Lines      |    59,781 |
+| Total Rust Chars      | 2,276,677 |
+| Avg Lines/Rust File   |       420 |
+| Avg Chars/Rust File   |    16,032 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,800 |
 | Total Dart Chars      | 1,270,280 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 218 files, 100,642 lines, 3,586,584 characters
+**Grand Total:** 219 files, 100,647 lines, 3,586,713 characters
 
 ## Rust Source Files
 
@@ -40,7 +40,7 @@
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
-| src                     | file_transfer.rs       |     5 | 20140 |   507 |        - |       - | Source file                                        |
+| src                     | file_transfer.rs       |     5 | 17881 |   451 |        - |       - | Source file                                        |
 | src                     | files.rs               |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                 |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs       |     6 | 494317 | 12019 |        - |       - | flutter_rust_bridge codegen                        |
@@ -111,7 +111,7 @@
 | src/bin/tui             | mod.rs                 |     0 |   230 |    13 |        - |       - | Module declarations                                |
 | src/bin/tui             | navigation_actions.rs  |     5 | 13071 |   315 |        - |       - | Source file                                        |
 | src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
-| src/bin/tui             | peer_lookup_actions.rs |     4 |  5135 |   138 |        - |       - | Source file                                        |
+| src/bin/tui             | peer_lookup_actions.rs |     3 |  5092 |   136 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_trust_actions.rs  |     5 |  6806 |   173 |        - |       - | Source file                                        |
 | src/bin/tui             | peers.rs               |     6 |  3313 |    96 |        - |       - | Peer management & tracking                         |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7813 |   220 |        - |       - | Source file                                        |
@@ -123,6 +123,7 @@
 | src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5150 |   129 |        - |       - | UI layout component rendering                      |
 | src/bin/tui/render_loop | mod.rs                 |     6 | 19128 |   475 |        - |       - | Render loop orchestration (60 FPS)                 |
+| src/file_transfer       | serve.rs               |     5 |  2431 |    63 |        - |       - | Source file                                        |
 | src/files               | gc.rs                  |     3 |  8029 |   197 |        - |       - | Source file                                        |
 | src/files               | receive.rs             |     6 |  6578 |   176 |        - |       - | Source file                                        |
 | src/fmt                 | notices.rs             |     2 | 24836 |   805 |        - |       - | Source file                                        |
@@ -168,7 +169,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 141 files, 59,776 lines, 2,276,548 characters
+**Total:** 142 files, 59,781 lines, 2,276,677 characters
 
 ## Rust Test Files
 
@@ -207,7 +208,7 @@
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1176 | 43533 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2998 | 101441 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11411 | 405920 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 11412 | 406087 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
@@ -256,7 +257,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 81 test files, 52,876 lines, 1,813,003 characters
+**Total:** 81 test files, 52,877 lines, 1,813,170 characters
 
 ## Dart Source Files
 
