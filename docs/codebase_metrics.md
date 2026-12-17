@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       163 |
-| Total Rust Lines      |    60,546 |
-| Total Rust Chars      | 2,298,986 |
-| Avg Lines/Rust File   |       371 |
-| Avg Chars/Rust File   |    14,104 |
+| Total Rust Files      |       164 |
+| Total Rust Lines      |    60,559 |
+| Total Rust Chars      | 2,299,311 |
+| Avg Lines/Rust File   |       369 |
+| Avg Chars/Rust File   |    14,020 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    41,926 |
 | Total Dart Chars      | 1,349,676 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 246 files, 103,538 lines, 3,688,418 characters
+**Grand Total:** 247 files, 103,551 lines, 3,688,743 characters
 
 ## Rust Source Files
 
@@ -52,7 +52,7 @@
 | src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     4 | 15037 |   378 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs          |     4 | 25039 |   685 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs         |     6 | 37079 |   901 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | mobile_node.rs         |     6 | 34063 |   823 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | net_diag.rs            |     4 | 30554 |   846 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
@@ -147,6 +147,7 @@
 | src/mobile_node         | chat.rs                |     5 |  5363 |   160 |        - |       - | Source file                                        |
 | src/mobile_node         | event_json.rs          |     4 | 13239 |   364 |        - |       - | Source file                                        |
 | src/mobile_node         | groups.rs              |     4 |  7993 |   203 |        - |       - | Group management & persistence                     |
+| src/mobile_node         | incoming.rs            |     2 |  3341 |    91 |        - |       - | Source file                                        |
 | src/mobile_node         | interactions.rs        |     3 |  8755 |   223 |        - |       - | Source file                                        |
 | src/mobile_node         | messages_io.rs         |     4 |  5997 |   166 |        - |       - | Source file                                        |
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
@@ -190,7 +191,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 163 files, 60,546 lines, 2,298,986 characters
+**Total:** 164 files, 60,559 lines, 2,299,311 characters
 
 ## Rust Test Files
 
