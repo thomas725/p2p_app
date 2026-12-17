@@ -108,6 +108,14 @@ own archive entries.
   isolated fix in build/FRB wiring or test target split (careful: must keep
   Android/Flutter `cdylib` builds working).
 
+- [ ] `apps/flutter_app/lib/src/data/frb_node_api.dart` still carries local
+  fallback strings for `directInviteCopiedNotice` /
+  `directInviteNotAcceptedNotice` because FRB regen produced inconsistent
+  module-qualified bindings for the split `api/` modules. The web/HTTP, TUI and
+  Rust/web-dispatch paths use the shared Rust notices; native FRB should be
+  regenerated/wired to the same `api::notices` functions when a clean regen is
+  possible.
+
 ### DHT peer/bootstrap persistence (startup)
 
 - [ ] **Persist and reload DHT routing/bootstrap peers across restarts**: on the laptop the network view shows many connected DHT routing peers / bootstrap nodes, but they appear not to survive restart (repro/expectation to confirm). Audit whether discovered Kademlia peers/bootstrap contacts are persisted to the DB and reloaded on node start (and whether the "bootstrap nodes" count reflects persisted vs live state); if missing, store them and seed Kademlia/bootstrap from DB on startup so DHT reconnects without a long cold-start.
