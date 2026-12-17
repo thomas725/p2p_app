@@ -221,7 +221,7 @@ pub struct ShareManifest {
 }
 
 mod discovery;
-pub use discovery::{DiscoveredShare, ShareOffer, merge_discovered_share};
+pub use discovery::{DiscoveredShare, ShareOffer, merge_discovered_share, offer_for};
 
 /// Human-readable line a share-lane event leaves in the frontend's share view.
 ///
@@ -326,27 +326,6 @@ pub struct ApplyStats {
     pub written: usize,
     /// Files removed because the new manifest no longer tracks them.
     pub removed: usize,
-}
-
-/// Convert a share into its advertised offer.
-///
-/// The share row is the authority for id/name/revision even when no manifest has
-/// been published yet, so an ownerless remote stub can still be advertised.
-#[must_use]
-pub fn offer_for(
-    share: &Share,
-    kind: ShareKind,
-    public_write: bool,
-    owner_user_id: Option<&str>,
-) -> ShareOffer {
-    ShareOffer {
-        share_id: share.share_id.clone(),
-        name: share.name.clone(),
-        kind,
-        revision: share.revision,
-        public_write,
-        owner_user_id: owner_user_id.map(str::to_string),
-    }
 }
 
 /// Create a new share row and return its domain view.
