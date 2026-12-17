@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       128 |
-| Total Rust Lines      |    59,610 |
-| Total Rust Chars      | 2,271,182 |
-| Avg Lines/Rust File   |       465 |
-| Avg Chars/Rust File   |    17,743 |
+| Total Rust Files      |       129 |
+| Total Rust Lines      |    59,639 |
+| Total Rust Chars      | 2,272,277 |
+| Avg Lines/Rust File   |       462 |
+| Avg Chars/Rust File   |    17,614 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,768 |
 | Total Dart Chars      | 1,269,189 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 205 files, 100,444 lines, 3,580,127 characters
+**Grand Total:** 206 files, 100,473 lines, 3,581,222 characters
 
 ## Rust Source Files
 
@@ -67,7 +67,7 @@
 | src                     | shares.rs              |     6 | 49839 |  1317 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
-| src                     | swarm_handler.rs       |     6 | 50292 |  1327 |        - |       - | Network event translation                          |
+| src                     | swarm_handler.rs       |     6 | 42123 |  1119 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs         |     5 | 20442 |   628 |        - |       - | TUI helper functions & utilities                   |
@@ -77,7 +77,7 @@
 | src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
 | src/api                 | mod.rs                 |     3 | 32722 |   915 |        - |       - | FRB API surface                                    |
 | src/api                 | notices.rs             |     2 | 19583 |   588 |        - |       - | Source file                                        |
-| src/api                 | shares.rs              |     3 | 16337 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
@@ -135,7 +135,8 @@
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
 | src/shares              | owners.rs              |     3 |  5677 |   143 |        - |       - | Source file                                        |
-| src/swarm_handler       | discovery.rs           |     4 | 11568 |   326 |        - |       - | Source file                                        |
+| src/swarm_handler       | connection.rs          |     5 |  9231 |   237 |        - |       - | Source file                                        |
+| src/swarm_handler       | discovery.rs           |     4 | 11579 |   326 |        - |       - | Source file                                        |
 | src/swarm_handler       | dm.rs                  |     5 | 17429 |   418 |        - |       - | Source file                                        |
 | src/swarm_handler       | groups.rs              |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
 | src/swarm_handler       | shares.rs              |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
@@ -155,7 +156,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 128 files, 59,610 lines, 2,271,182 characters
+**Total:** 129 files, 59,639 lines, 2,272,277 characters
 
 ## Rust Test Files
 
