@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       130 |
-| Total Rust Lines      |    59,648 |
-| Total Rust Chars      | 2,272,632 |
-| Avg Lines/Rust File   |       458 |
-| Avg Chars/Rust File   |    17,481 |
+| Total Rust Files      |       131 |
+| Total Rust Lines      |    59,657 |
+| Total Rust Chars      | 2,272,965 |
+| Avg Lines/Rust File   |       455 |
+| Avg Chars/Rust File   |    17,350 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,768 |
 | Total Dart Chars      | 1,269,189 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 207 files, 100,482 lines, 3,581,577 characters
+**Grand Total:** 208 files, 100,491 lines, 3,581,910 characters
 
 ## Rust Source Files
 
@@ -75,7 +75,8 @@
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26675 |   679 |        - |       - | Event & command type defs                          |
 | src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
-| src/api                 | mod.rs                 |     3 | 23698 |   651 |        - |       - | FRB API surface                                    |
+| src/api                 | messaging.rs           |     2 | 12236 |   344 |        - |       - | Source file                                        |
+| src/api                 | mod.rs                 |     3 | 11795 |   316 |        - |       - | FRB API surface                                    |
 | src/api                 | node.rs                |     2 |  9379 |   273 |        - |       - | Source file                                        |
 | src/api                 | notices.rs             |     2 | 19583 |   588 |        - |       - | Source file                                        |
 | src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
@@ -157,7 +158,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 130 files, 59,648 lines, 2,272,632 characters
+**Total:** 131 files, 59,657 lines, 2,272,965 characters
 
 ## Rust Test Files
 
