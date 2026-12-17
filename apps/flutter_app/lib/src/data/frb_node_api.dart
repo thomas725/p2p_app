@@ -433,6 +433,14 @@ class FrbNodeApi implements NodeApi {
       bridge.directInviteGenerateFailedNotice(error: error);
 
   @override
+  Future<String> directInviteCopiedNotice() async =>
+      'Direct invite copied to clipboard';
+
+  @override
+  Future<String> directInviteNotAcceptedNotice({required String error}) async =>
+      'Invite not accepted: $error';
+
+  @override
   Future<String> locationTrackLoadFailedNotice({
     required String peerId,
     required String error,

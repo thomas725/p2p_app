@@ -1182,6 +1182,26 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Could not generate invite: $error');
   }
 
+  Future<String> Function()? directInviteCopiedNoticeOverride;
+
+  @override
+  Future<String> directInviteCopiedNotice() {
+    _record('directInviteCopiedNotice', null);
+    final override = directInviteCopiedNoticeOverride;
+    if (override != null) return override();
+    return Future.value('Direct invite copied to clipboard');
+  }
+
+  Future<String> Function(String error)? directInviteNotAcceptedNoticeOverride;
+
+  @override
+  Future<String> directInviteNotAcceptedNotice({required String error}) {
+    _record('directInviteNotAcceptedNotice', error);
+    final override = directInviteNotAcceptedNoticeOverride;
+    if (override != null) return override(error);
+    return Future.value('Invite not accepted: $error');
+  }
+
   Future<String> Function({required String peerId, required String error})?
   locationTrackLoadFailedNoticeOverride;
 

@@ -1089,6 +1089,16 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
+  Future<String> directInviteCopiedNotice() async =>
+      await _call('directInviteCopiedNotice') as String;
+
+  @override
+  Future<String> directInviteNotAcceptedNotice({
+    required String error,
+  }) async =>
+      await _call('directInviteNotAcceptedNotice', {'error': error}) as String;
+
+  @override
   Future<String> locationTrackLoadFailedNotice({
     required String peerId,
     required String error,

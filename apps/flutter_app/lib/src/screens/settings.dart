@@ -1667,9 +1667,14 @@ class _SettingsState extends State<Settings> {
         ),
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Direct invite copied to clipboard')),
+      final copiedNotice = await resolveNotice(
+        () => nodeApi.directInviteCopiedNotice(),
+        fallback: 'Direct invite copied to clipboard',
       );
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(copiedNotice)));
     } catch (e) {
       if (!mounted) return;
       final notice = await resolveNotice(
@@ -1720,7 +1725,10 @@ class _SettingsState extends State<Settings> {
       } catch (e) {
         if (!mounted) return;
         prefill = invite;
-        error = 'Invite not accepted: $e';
+        error = await resolveNotice(
+          () => nodeApi.directInviteNotAcceptedNotice(error: e.toString()),
+          fallback: 'Invite not accepted: $e',
+        );
       }
     }
   }
