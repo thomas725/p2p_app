@@ -130,9 +130,7 @@ pub(super) fn handle_accept_direct_invite_submission(state: &mut AppState) {
             state.popup = Some(result.notice);
         }
         Err(err) => {
-            state.popup = Some(p2p_app::fmt::direct_invite_not_accepted_notice(
-                &err.to_string(),
-            ));
+            state.popup = Some(p2p_app::fmt::direct_invite_not_accepted_notice(&err));
         }
     }
 }
