@@ -277,6 +277,16 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({}),
             json!(p2p_app::fmt::share_rename_peer_required_notice()),
         ),
+        (
+            "networkSizeLabel",
+            json!({"peerCount": 5}),
+            json!(p2p_app::api::network_size_label(5)),
+        ),
+        (
+            "validateNickname",
+            json!({"name": "Alice"}),
+            json!(p2p_app::api::validate_nickname("Alice")),
+        ),
     ];
 
     for (method, params, expected) in cases {
