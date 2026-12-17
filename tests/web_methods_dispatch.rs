@@ -346,3 +346,16 @@ fn dispatches_direct_invite_param_validation() {
         assert!(err.contains("invalid params"), "{method}: {err}");
     }
 }
+
+#[test]
+fn dispatches_share_manifest_revision_param_validation() {
+    // Parse happens before DB/action, proving routing reaches the share dispatcher.
+    for method in [
+        "reviseShareManifestForDeletion",
+        "reviseShareManifestForRename",
+    ] {
+        let err =
+            methods::dispatch(method, json!({})).expect_err("missing params should fail parse");
+        assert!(err.contains("invalid params"), "{method}: {err}");
+    }
+}
