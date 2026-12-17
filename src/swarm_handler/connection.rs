@@ -4,10 +4,8 @@
 //! announcements, and per-peer ping quality recording. Swarm dispatch and
 //! relay state stay in the parent module.
 
-use super::{
-    RelayState, handle_incoming_connection_error, handle_outgoing_connection_error,
-    peer_is_blocked, retry_outbox_rows,
-};
+use super::dispatch::{handle_incoming_connection_error, handle_outgoing_connection_error};
+use super::{RelayState, peer_is_blocked, retry_outbox_rows};
 use crate::behavior::AppBehaviour;
 use crate::behavior::AppBehaviourEvent as AppEv;
 #[cfg(feature = "kad")]

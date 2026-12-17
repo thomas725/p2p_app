@@ -5,7 +5,8 @@
 //! announced) stays in [`crate::settings`]/[`crate::net_diag`]; this file
 //! owns only the swarm-side glue.
 
-use super::{dial_peer, lookup_queries};
+use super::dispatch::dial_peer;
+use super::lookup_queries;
 use crate::behavior::AppBehaviour;
 use crate::p2plog_debug;
 use crate::types::SwarmEvent;
