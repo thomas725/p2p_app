@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       142 |
-| Total Rust Lines      |    59,781 |
-| Total Rust Chars      | 2,276,677 |
-| Avg Lines/Rust File   |       420 |
-| Avg Chars/Rust File   |    16,032 |
+| Total Rust Files      |       143 |
+| Total Rust Lines      |    59,791 |
+| Total Rust Chars      | 2,276,930 |
+| Avg Lines/Rust File   |       418 |
+| Avg Chars/Rust File   |    15,922 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,800 |
 | Total Dart Chars      | 1,270,280 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 219 files, 100,647 lines, 3,586,713 characters
+**Grand Total:** 220 files, 100,657 lines, 3,586,966 characters
 
 ## Rust Source Files
 
@@ -165,11 +165,12 @@
 | src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 67806 |  1753 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 44952 |  1207 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
+| src/web                 | notices.rs             |     4 | 23107 |   556 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 142 files, 59,781 lines, 2,276,677 characters
+**Total:** 143 files, 59,791 lines, 2,276,930 characters
 
 ## Rust Test Files
 
