@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       127 |
-| Total Rust Lines      |    59,601 |
-| Total Rust Chars      | 2,270,855 |
-| Avg Lines/Rust File   |       469 |
-| Avg Chars/Rust File   |    17,880 |
+| Total Rust Files      |       128 |
+| Total Rust Lines      |    59,610 |
+| Total Rust Chars      | 2,271,182 |
+| Avg Lines/Rust File   |       465 |
+| Avg Chars/Rust File   |    17,743 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,768 |
 | Total Dart Chars      | 1,269,189 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 204 files, 100,435 lines, 3,579,800 characters
+**Grand Total:** 205 files, 100,444 lines, 3,580,127 characters
 
 ## Rust Source Files
 
@@ -75,8 +75,9 @@
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26675 |   679 |        - |       - | Event & command type defs                          |
 | src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
-| src/api                 | mod.rs                 |     3 | 48732 |  1363 |        - |       - | FRB API surface                                    |
+| src/api                 | mod.rs                 |     3 | 32722 |   915 |        - |       - | FRB API surface                                    |
 | src/api                 | notices.rs             |     2 | 19583 |   588 |        - |       - | Source file                                        |
+| src/api                 | shares.rs              |     3 | 16337 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
@@ -154,7 +155,7 @@
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 
-**Total:** 127 files, 59,601 lines, 2,270,855 characters
+**Total:** 128 files, 59,610 lines, 2,271,182 characters
 
 ## Rust Test Files
 
