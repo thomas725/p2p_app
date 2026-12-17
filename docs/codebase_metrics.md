@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       143 |
-| Total Rust Lines      |    59,791 |
-| Total Rust Chars      | 2,276,930 |
-| Avg Lines/Rust File   |       418 |
-| Avg Chars/Rust File   |    15,922 |
+| Total Rust Files      |       144 |
+| Total Rust Lines      |    59,802 |
+| Total Rust Chars      | 2,277,159 |
+| Avg Lines/Rust File   |       415 |
+| Avg Chars/Rust File   |    15,813 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,800 |
 | Total Dart Chars      | 1,270,280 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 220 files, 100,657 lines, 3,586,966 characters
+**Grand Total:** 221 files, 100,668 lines, 3,587,195 characters
 
 ## Rust Source Files
 
@@ -165,12 +165,13 @@
 | src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
-| src/web                 | methods.rs             |     5 | 44952 |  1207 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 38331 |  1045 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | notices.rs             |     4 | 23107 |   556 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
+| src/web                 | shares.rs              |     4 |  6850 |   173 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 
-**Total:** 143 files, 59,791 lines, 2,276,930 characters
+**Total:** 144 files, 59,802 lines, 2,277,159 characters
 
 ## Rust Test Files
 
