@@ -15,14 +15,13 @@ use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    AcceptDirectInviteParams, CallMediaMuteParams, CallSignalParams, DbEncryptionModeParams,
-    DhtModeParams, DialParams, FilterContactsParams, FormatClipboardMessageParams,
-    FormatLogsForCopyParams, FormatTimeParams, GenerateDirectInviteParams, IdParams,
-    IsAtBottomParams, LanOnlyParams, MessageSenderLabelParams, NameOriginParams, NetworkPeerParams,
-    NotificationSettingsParams, PeerIdParams, PublicDhtAddressesParams, PublicDhtEnabledParams,
-    QuotedHeaderParams, ReplyDraftParams, SendCallMediaParams, SortContactsParams,
-    SortDevicesParams, SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams,
-    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
+    AcceptDirectInviteParams, DbEncryptionModeParams, DhtModeParams, DialParams,
+    FilterContactsParams, FormatClipboardMessageParams, FormatLogsForCopyParams, FormatTimeParams,
+    GenerateDirectInviteParams, IdParams, IsAtBottomParams, LanOnlyParams,
+    MessageSenderLabelParams, NameOriginParams, NetworkPeerParams, NotificationSettingsParams,
+    PeerIdParams, PublicDhtAddressesParams, PublicDhtEnabledParams, QuotedHeaderParams,
+    ReplyDraftParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams, StartNodeParams,
+    ThemeParams, WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -107,13 +106,9 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "sortContacts"
         | "sortPeerIds"
         | "sortDevices"
-        | "filterContacts"
-        | "startCall"
-        | "sendCallSignal"
-        | "startCallMedia"
-        | "stopCallMedia"
-        | "sendCallMedia"
-        | "setCallMediaMute") => contacts_calls(m, params),
+        | "filterContacts") => contacts(m, params),
+        m @ ("startCall" | "sendCallSignal" | "startCallMedia" | "stopCallMedia"
+        | "sendCallMedia" | "setCallMediaMute") => calls(m, params),
         _ => dispatch_routed_tail(method, params),
     }
 }
@@ -350,7 +345,11 @@ mod identity;
 use identity::identity;
 
 /// Contacts roster, contacts sorting, and call signaling.
-fn contacts_calls(method: &str, params: Value) -> Result<Value, String> {
+mod calls;
+use calls::calls;
+
+/// Contacts roster and deterministic contact/device sorting.
+fn contacts(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "getContactsWithStats" => json(api::get_contacts_with_stats()),
         "sortContacts" => {
@@ -373,28 +372,7 @@ fn contacts_calls(method: &str, params: Value) -> Result<Value, String> {
             let p: FilterContactsParams = parse(params)?;
             ok(mobile_api::filter_contacts(p.contacts, p.query))
         }
-        "startCall" => {
-            let p: PeerIdParams = parse(params)?;
-            json(api::start_call(p.peer_id))
-        }
-        "sendCallSignal" => {
-            let p: CallSignalParams = parse(params)?;
-            json(api::send_call_signal(p.peer_id, p.call_id, p.kind))
-        }
-        "startCallMedia" => {
-            let p: StartCallMediaParams = parse(params)?;
-            json(api::start_call_media(p.call_id, p.peer_id))
-        }
-        "stopCallMedia" => json(api::stop_call_media()),
-        "sendCallMedia" => {
-            let p: SendCallMediaParams = parse(params)?;
-            json(api::send_call_media(p.call_id, p.pcm))
-        }
-        "setCallMediaMute" => {
-            let p: CallMediaMuteParams = parse(params)?;
-            json(api::set_call_media_mute(p.muted))
-        }
-        other => Err(format!("method not routed to contacts_calls: {other}")),
+        other => Err(format!("method not routed to contacts: {other}")),
     }
 }
 

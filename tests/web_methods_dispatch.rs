@@ -295,3 +295,12 @@ fn dispatches_recent_placeholder_and_label_methods() {
         assert_eq!(actual, expected, "method: {method}");
     }
 }
+
+#[test]
+fn dispatches_call_method_param_validation() {
+    // Parse happens before any node/db action, so this proves routing reaches
+    // the calls dispatcher without requiring a running node.
+    let err = methods::dispatch("startCall", json!({}))
+        .expect_err("missing peerId should fail param parse");
+    assert!(err.contains("invalid params"), "{err}");
+}
