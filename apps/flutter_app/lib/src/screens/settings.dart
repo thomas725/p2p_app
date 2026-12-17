@@ -1408,6 +1408,12 @@ class _SettingsState extends State<Settings> {
               ];
             }(),
             _statusRow(
+              Icons.settings_ethernet,
+              'UPnP port mapping',
+              net.upnpSummary,
+              key: const Key('network-upnp'),
+            ),
+            _statusRow(
               Icons.hub,
               'DHT',
               net.dhtStatus,

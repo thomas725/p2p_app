@@ -336,31 +336,46 @@ async fn handle_discovery_event_tail(
                 .await;
         }
         #[cfg(feature = "upnp")]
-        Libp2pSwarmEvent::Behaviour(AppEv::Upnp(event)) => match &event {
-            libp2p::upnp::Event::NewExternalAddr {
-                local_addr,
-                external_addr,
-            } => {
-                crate::p2plog_info(format!("UPnP mapped {local_addr} -> {external_addr}"));
-                swarm.add_external_address(external_addr.clone());
-            }
-            libp2p::upnp::Event::ExpiredExternalAddr {
-                local_addr,
-                external_addr,
-            } => {
-                crate::p2plog_info(format!(
-                    "UPnP mapping expired {local_addr} -> {external_addr}"
-                ));
-                swarm.remove_external_address(external_addr);
-            }
-            libp2p::upnp::Event::GatewayNotFound => {
-                crate::p2plog_debug("UPnP gateway not found".to_string());
-            }
-            libp2p::upnp::Event::NonRoutableGateway => {
-                crate::p2plog_debug("UPnP gateway not routable".to_string());
-            }
-        },
+        Libp2pSwarmEvent::Behaviour(AppEv::Upnp(event)) => handle_upnp_event(&event, swarm),
         _ => {}
+    }
+}
+
+#[cfg(feature = "upnp")]
+fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBehaviour>) {
+    match event {
+        libp2p::upnp::Event::NewExternalAddr {
+            local_addr,
+            external_addr,
+        } => {
+            crate::p2plog_info(format!("UPnP mapped {local_addr} -> {external_addr}"));
+            crate::net_diag::record_upnp_mapped(
+                &local_addr.to_string(),
+                &external_addr.to_string(),
+            );
+            swarm.add_external_address(external_addr.clone());
+        }
+        libp2p::upnp::Event::ExpiredExternalAddr {
+            local_addr,
+            external_addr,
+        } => {
+            crate::p2plog_info(format!(
+                "UPnP mapping expired {local_addr} -> {external_addr}"
+            ));
+            crate::net_diag::record_upnp_mapping_expired(
+                &local_addr.to_string(),
+                &external_addr.to_string(),
+            );
+            swarm.remove_external_address(external_addr);
+        }
+        libp2p::upnp::Event::GatewayNotFound => {
+            crate::p2plog_debug("UPnP gateway not found".to_string());
+            crate::net_diag::record_upnp_status("Gateway not found");
+        }
+        libp2p::upnp::Event::NonRoutableGateway => {
+            crate::p2plog_debug("UPnP gateway not routable".to_string());
+            crate::net_diag::record_upnp_status("Gateway not routable");
+        }
     }
 }
 

@@ -15,7 +15,7 @@ import 'shares.dart';
 // These functions are ignored because they have generic arguments: `serialize_offer`, `serialize_offer`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `IncomingMessageData`, `MobileNode`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
-// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `accept_device_binding`, `command_sender`, `dial_peer`, `disconnect_peer`, `get_known_peers`, `get_reactions`, `last_disconnection`, `load_broadcast_messages`, `load_dm_messages`, `lookup_peer`, `poll_event`, `respond_friend_request`, `save_incoming_message`, `save_outgoing_broadcast`, `save_outgoing_dm`, `send_call_media`, `send_call_signal`, `send_device_binding_intro`, `send_friend_request`, `send_typing`, `set_call_media_mute`, `start_call_media`, `start_call`, `start_node_auto`, `start_node`, `stop_call_media`, `stop_node`, `subscribe_events`, `toggle_reaction`
+// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `command_sender`, `dial_peer`, `disconnect_peer`, `get_known_peers`, `last_disconnection`, `load_broadcast_messages`, `load_dm_messages`, `lookup_peer`, `poll_event`, `save_incoming_message`, `save_outgoing_broadcast`, `save_outgoing_dm`, `start_node_auto`, `start_node`, `stop_node`, `subscribe_events`
 
 /// Absolute on-disk path for a received attachment's blob (files lane §12).
 ///

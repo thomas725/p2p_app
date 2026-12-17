@@ -39,6 +39,10 @@ fn message_notice_strings_are_stable() {
         message_delete_summary_notice(1, 2),
         "Deleted 1 sent message on this device; 2 failed"
     );
+}
+
+#[test]
+fn share_delete_create_bind_notice_strings_are_stable() {
     assert_eq!(
         share_delete_failed_notice("db locked"),
         "Could not delete share: db locked"
@@ -85,6 +89,10 @@ fn message_notice_strings_are_stable() {
         share_bind_folder_required_notice(),
         "Bind a local folder before taking a snapshot."
     );
+}
+
+#[test]
+fn share_discovery_publish_notice_strings_are_stable() {
     assert_eq!(no_share_selected_notice(), "No share selected");
     assert_eq!(
         local_user_not_provisioned_notice(),
@@ -146,6 +154,10 @@ fn message_notice_strings_are_stable() {
         share_publish_select_files_hint(),
         "Select files to remove from the owner's manifest:"
     );
+}
+
+#[test]
+fn share_visibility_and_grant_notice_strings_are_stable() {
     assert_eq!(
         share_visibility_notice("public", false),
         "Share is public (public write: no)"
@@ -220,6 +232,10 @@ fn message_notice_strings_are_stable() {
         share_manifest_new_path_required_notice(),
         "Enter the new manifest path"
     );
+}
+
+#[test]
+fn share_manifest_and_upload_notice_strings_are_stable() {
     assert_eq!(
         share_manifest_stale_notice(),
         "Manifest is stale: reload it with r before publishing"

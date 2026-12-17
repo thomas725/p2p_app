@@ -89,6 +89,12 @@ pub struct NetworkDetails {
     pub relay_summary: String,
     /// Canonical DHT announcement summary shown by frontends.
     pub dht_announcement_summary: String,
+    /// Canonical `UPnP` port-mapping summary shown by frontends.
+    pub upnp_summary: String,
+    /// Last `UPnP` status line.
+    pub upnp_status: String,
+    /// Active `UPnP` mappings (`local -> external`).
+    pub upnp_mappings: Vec<String>,
     /// Whether our peer record was published to the DHT.
     pub dht_announced: bool,
     /// Last DHT announcement status line.
@@ -124,6 +130,9 @@ impl Default for NetworkDetails {
             hole_punch_status: String::new(),
             relay_summary: String::new(),
             dht_announcement_summary: String::new(),
+            upnp_summary: String::new(),
+            upnp_status: "No UPnP activity".to_string(),
+            upnp_mappings: Vec::new(),
             dht_announced: false,
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
@@ -198,6 +207,15 @@ impl NetworkDetails {
         }
     }
 
+    /// Canonical `UPnP` status summary shown by both frontends.
+    #[must_use]
+    pub fn upnp_status_summary(&self) -> String {
+        if self.upnp_mappings.is_empty() {
+            return self.upnp_status.clone();
+        }
+        format!("{} ({})", self.upnp_status, self.upnp_mappings.join(", "))
+    }
+
     /// Refresh derived frontend-visible summary strings from raw fields.
     pub fn refresh_summaries(&mut self) {
         self.dht_status = self.dht_status_summary();
@@ -205,6 +223,7 @@ impl NetworkDetails {
         self.hole_punch_status = self.hole_punch_status_summary();
         self.relay_summary = self.relay_status_summary();
         self.dht_announcement_summary = self.dht_announcement_summary_text();
+        self.upnp_summary = self.upnp_status_summary();
     }
 
     /// Addresses a remote peer could use to reach us, best first.
@@ -375,6 +394,9 @@ pub fn snapshot() -> NetworkDetails {
             hole_punch_status: String::new(),
             relay_summary: String::new(),
             dht_announcement_summary: String::new(),
+            upnp_summary: String::new(),
+            upnp_status: live.upnp_status.clone(),
+            upnp_mappings: live.upnp_mappings.clone(),
             dht_announced: live.dht_announced,
             dht_announce_status: live.dht_announce_status.clone(),
             dht_announce_at: live.dht_announce_at,
@@ -424,6 +446,8 @@ struct LiveState {
     dht_announce_status: String,
     dht_announce_at: Option<f64>,
     last_announce_attempt: Option<f64>,
+    upnp_status: String,
+    upnp_mappings: Vec<String>,
     /// Per-peer ping samples, keyed by peer id.
     peer_quality: HashMap<String, PeerQualityEntry>,
 }
@@ -452,6 +476,8 @@ impl Default for LiveState {
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
             last_announce_attempt: None,
+            upnp_status: "No UPnP activity".to_string(),
+            upnp_mappings: Vec::new(),
             peer_quality: HashMap::new(),
         }
     }
@@ -486,6 +512,37 @@ pub fn expire_external_addr(addr: &str) {
     with_live(|live| {
         live.external_addrs.retain(|a| a != addr);
         live.external_candidates.retain(|a| a != addr);
+    });
+}
+
+/// Record a successful `UPnP` port mapping.
+pub fn record_upnp_mapped(local_addr: &str, external_addr: &str) {
+    let mapping = format!("{local_addr} -> {external_addr}");
+    with_live(|live| {
+        push_unique(&mut live.upnp_mappings, &mapping);
+        live.upnp_status = "Mapping active".to_string();
+        push_unique(&mut live.external_addrs, external_addr);
+    });
+}
+
+/// Record an expired `UPnP` port mapping.
+pub fn record_upnp_mapping_expired(local_addr: &str, external_addr: &str) {
+    let mapping = format!("{local_addr} -> {external_addr}");
+    with_live(|live| {
+        live.upnp_mappings.retain(|m| m != &mapping);
+        live.upnp_status = if live.upnp_mappings.is_empty() {
+            "No active mapping".to_string()
+        } else {
+            "Mapping active".to_string()
+        };
+        live.external_addrs.retain(|a| a != external_addr);
+    });
+}
+
+/// Record a `UPnP` gateway/discovery failure.
+pub fn record_upnp_status(status: &str) {
+    with_live(|live| {
+        live.upnp_status = status.to_string();
     });
 }
 

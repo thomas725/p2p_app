@@ -6,14 +6,19 @@
 // Static analysis wrongly picks the IO variant, thus ignore this
 // ignore_for_file: argument_type_not_assignable
 
-import 'api.dart';
+import 'api/identity.dart';
 import 'api/location.dart';
+import 'api/messaging.dart';
+import 'api/node.dart';
+import 'api/notices.dart';
+import 'api/shares.dart';
 import 'connected.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'direct_invite.dart';
 import 'frb_generated.dart';
 import 'location.dart';
+import 'location/track.dart';
 import 'mobile_api.dart';
 import 'mobile_node.dart';
 import 'net_diag.dart';

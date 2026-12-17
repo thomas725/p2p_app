@@ -80,6 +80,15 @@ class NetworkDetails {
   /// Canonical DHT announcement summary shown by frontends.
   final String dhtAnnouncementSummary;
 
+  /// Canonical UPnP port-mapping summary shown by frontends.
+  final String upnpSummary;
+
+  /// Last UPnP status line.
+  final String upnpStatus;
+
+  /// Active UPnP mappings (`local -> external`).
+  final List<String> upnpMappings;
+
   /// Whether our peer record was published to the DHT.
   final bool dhtAnnounced;
 
@@ -114,6 +123,9 @@ class NetworkDetails {
     required this.holePunchStatus,
     required this.relaySummary,
     required this.dhtAnnouncementSummary,
+    required this.upnpSummary,
+    required this.upnpStatus,
+    required this.upnpMappings,
     required this.dhtAnnounced,
     required this.dhtAnnounceStatus,
     this.dhtAnnounceAt,
@@ -145,6 +157,9 @@ class NetworkDetails {
       holePunchStatus.hashCode ^
       relaySummary.hashCode ^
       dhtAnnouncementSummary.hashCode ^
+      upnpSummary.hashCode ^
+      upnpStatus.hashCode ^
+      upnpMappings.hashCode ^
       dhtAnnounced.hashCode ^
       dhtAnnounceStatus.hashCode ^
       dhtAnnounceAt.hashCode;
@@ -178,6 +193,9 @@ class NetworkDetails {
           holePunchStatus == other.holePunchStatus &&
           relaySummary == other.relaySummary &&
           dhtAnnouncementSummary == other.dhtAnnouncementSummary &&
+          upnpSummary == other.upnpSummary &&
+          upnpStatus == other.upnpStatus &&
+          upnpMappings == other.upnpMappings &&
           dhtAnnounced == other.dhtAnnounced &&
           dhtAnnounceStatus == other.dhtAnnounceStatus &&
           dhtAnnounceAt == other.dhtAnnounceAt;

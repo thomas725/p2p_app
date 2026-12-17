@@ -293,6 +293,10 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
             lines.push(SettingsLine::plain(format!("    - {addr}")));
         }
     }
+    lines.push(SettingsLine::plain(format!(
+        "  UPnP port mapping: {}",
+        net.upnp_summary
+    )));
 
     lines.push(SettingsLine::plain(format!("  DHT: {}", net.dht_status)));
     if crate::settings::dht_mode() == crate::settings::DhtMode::Private {
