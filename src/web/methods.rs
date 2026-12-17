@@ -11,7 +11,6 @@
 
 use crate::api;
 use crate::mobile_api;
-use crate::mobile_node;
 use serde::Serialize;
 use serde_json::Value;
 
@@ -19,12 +18,12 @@ use super::params::{
     AcceptDirectInviteParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
     DbEncryptionModeParams, DeviceBindingParams, DhtModeParams, DialParams, FilterContactsParams,
     FormatClipboardMessageParams, FormatLogsForCopyParams, FormatTimeParams,
-    FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams, GroupLimitParams,
-    IdParams, IsAtBottomParams, LanOnlyParams, MessageSenderLabelParams, NameOriginParams,
-    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
-    PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams, QuotedHeaderParams,
-    ReplyDraftParams, SendCallMediaParams, SendGroupParams, SortContactsParams, SortDevicesParams,
-    SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams, UserIdParams,
+    FriendRequestDecisionParams, GenerateDirectInviteParams, IdParams, IsAtBottomParams,
+    LanOnlyParams, MessageSenderLabelParams, NameOriginParams, NameParams, NetworkPeerParams,
+    NotificationSettingsParams, PeerCountParams, PeerIdParams, PeerNickParams,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, QuotedHeaderParams, ReplyDraftParams,
+    SendCallMediaParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
+    StartCallMediaParams, StartNodeParams, ThemeParams, UserIdParams,
     WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
@@ -342,38 +341,8 @@ use shares::shares;
 mod messages;
 use messages::messages;
 
-/// Group lifecycle and group chat.
-fn groups(method: &str, params: Value) -> Result<Value, String> {
-    match method {
-        "createGroup" => {
-            let p: NameParams = parse(params)?;
-            json(api::create_group(&p.name))
-        }
-        "listGroups" => json(api::list_groups()),
-        "loadGroupMessages" => {
-            let p: GroupLimitParams = parse(params)?;
-            json(api::load_group_messages(p.group_id, p.limit))
-        }
-        "saveOutgoingGroup" => {
-            let p: SendGroupParams = parse(params)?;
-            json(mobile_node::save_outgoing_group_attached(
-                p.group_id,
-                p.content,
-                p.attachment,
-                p.reply_to,
-            ))
-        }
-        "acceptGroupInvite" => {
-            let p: GroupIdParams = parse(params)?;
-            json(api::accept_group_invite(p.group_id))
-        }
-        "deleteGroup" => {
-            let p: GroupIdParams = parse(params)?;
-            json(api::delete_group(p.group_id))
-        }
-        other => Err(format!("method not routed to groups: {other}")),
-    }
-}
+mod groups;
+use groups::groups;
 
 /// Shared user-facing notice strings.
 mod notices;
