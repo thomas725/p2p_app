@@ -17,17 +17,14 @@ use serde_json::Value;
 
 use super::params::{
     AcceptDirectInviteParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
-    DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DhtModeParams, DialParams,
-    EditMessageParams, EmojiParams, FilterContactsParams, FormatClipboardMessageParams,
-    FormatLogsForCopyParams, FormatTimeParams, FriendRequestDecisionParams,
-    GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    LanOnlyParams, LimitParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
+    DbEncryptionModeParams, DeviceBindingParams, DhtModeParams, DialParams, FilterContactsParams,
+    FormatClipboardMessageParams, FormatLogsForCopyParams, FormatTimeParams,
+    FriendRequestDecisionParams, GenerateDirectInviteParams, GroupIdParams, GroupLimitParams,
+    IdParams, IsAtBottomParams, LanOnlyParams, MessageSenderLabelParams, NameOriginParams,
     NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
-    PeerLimitParams, PeerNickParams, PreviewLineParams, PublicDhtAddressesParams,
-    PublicDhtEnabledParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
-    SaveIncomingParams, SendCallMediaParams, SendDmParams, SendGroupParams, SendParams,
-    ShortIdTailParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
-    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
+    PeerNickParams, PublicDhtAddressesParams, PublicDhtEnabledParams, QuotedHeaderParams,
+    ReplyDraftParams, SendCallMediaParams, SendGroupParams, SortContactsParams, SortDevicesParams,
+    SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams, UserIdParams,
     WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
@@ -342,82 +339,8 @@ mod shares;
 use shares::shares;
 
 /// Broadcast + DM message history and sends.
-fn messages(method: &str, params: Value) -> Result<Value, String> {
-    match method {
-        "loadBroadcastMessages" => {
-            let p: LimitParams = parse(params)?;
-            json(api::load_broadcast_messages(p.limit))
-        }
-        "previewLine" => {
-            let p: PreviewLineParams = parse(params)?;
-            ok(crate::mobile_api::preview_line(&p.value))
-        }
-        "shortIdTail" => {
-            let p: ShortIdTailParams = parse(params)?;
-            ok(crate::mobile_api::short_id_tail(&p.id, p.max))
-        }
-        "loadDmMessages" => {
-            let p: PeerLimitParams = parse(params)?;
-            json(api::load_dm_messages(p.peer_id, p.limit))
-        }
-        "deleteMessage" => {
-            let p: DeleteMessageParams = parse(params)?;
-            json(api::delete_message(p.message_id, p.is_group))
-        }
-        "editMessage" => {
-            let p: EditMessageParams = parse(params)?;
-            json(api::edit_message(p.message_id, p.is_group, &p.content))
-        }
-        "sendTyping" => {
-            let p: TypingParams = parse(params)?;
-            json(api::send_typing(p.peer_id, p.is_typing))
-        }
-        "toggleReaction" => {
-            let p: ReactionParams = parse(params)?;
-            json(api::toggle_reaction(p.msg_id, p.emoji))
-        }
-        "getReactions" => {
-            let p: MsgIdParams = parse(params)?;
-            ok(api::get_reactions(&p.msg_id))
-        }
-        "validateEmoji" => {
-            let p: EmojiParams = parse(params)?;
-            ok(api::validate_emoji(&p.emoji))
-        }
-        "saveOutgoingBroadcast" => {
-            let p: SendParams = parse(params)?;
-            json(mobile_node::save_outgoing_broadcast_attached(
-                p.content,
-                p.attachment,
-                p.reply_to,
-            ))
-        }
-        "saveOutgoingDm" => {
-            let p: SendDmParams = parse(params)?;
-            json(mobile_node::save_outgoing_dm_attached(
-                p.peer_id,
-                p.content,
-                p.attachment,
-                p.reply_to,
-            ))
-        }
-        "saveIncomingMessage" => {
-            let p: SaveIncomingParams = parse(params)?;
-            json(api::save_incoming_message(api::SaveIncomingMessageParams {
-                content: p.content,
-                peer_id: p.peer_id,
-                is_direct: p.is_direct,
-                nickname: p.nickname,
-                latency: p.latency,
-                msg_id: p.msg_id,
-                reply_to: p.reply_to,
-                attachment: p.attachment,
-                encrypted: p.encrypted,
-            }))
-        }
-        other => Err(format!("method not routed to messages: {other}")),
-    }
-}
+mod messages;
+use messages::messages;
 
 /// Group lifecycle and group chat.
 fn groups(method: &str, params: Value) -> Result<Value, String> {
