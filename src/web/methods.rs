@@ -15,13 +15,12 @@ use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    AcceptDirectInviteParams, DbEncryptionModeParams, DhtModeParams, DialParams,
-    FilterContactsParams, FormatClipboardMessageParams, FormatLogsForCopyParams, FormatTimeParams,
-    GenerateDirectInviteParams, IdParams, IsAtBottomParams, LanOnlyParams,
-    MessageSenderLabelParams, NameOriginParams, NetworkPeerParams, NotificationSettingsParams,
-    PeerIdParams, PublicDhtAddressesParams, PublicDhtEnabledParams, QuotedHeaderParams,
-    ReplyDraftParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams, StartNodeParams,
-    ThemeParams, WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
+    AcceptDirectInviteParams, DialParams, FilterContactsParams, FormatClipboardMessageParams,
+    FormatLogsForCopyParams, FormatTimeParams, GenerateDirectInviteParams, IsAtBottomParams,
+    MessageSenderLabelParams, NameOriginParams, NotificationSettingsParams, PeerIdParams,
+    QuotedHeaderParams, ReplyDraftParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
+    StartNodeParams, ThemeParams, WebRenameShareManifestEntryParams,
+    WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -264,65 +263,10 @@ fn node_state(method: &str, params: Value) -> Result<Value, String> {
     }
 }
 
-/// Persisted network configuration (bootstrap + relay multiaddrs).
-fn network_config(method: &str, params: Value) -> Result<Value, String> {
-    match method {
-        "listNetworkPeers" => json(api::list_network_peers()),
-        "addNetworkPeer" => {
-            let p: NetworkPeerParams = parse(params)?;
-            json(api::add_network_peer(&p.kind, &p.multiaddr))
-        }
-        "removeNetworkPeer" => {
-            let p: IdParams = parse(params)?;
-            json(api::remove_network_peer(p.id))
-        }
-        "setLanOnly" => {
-            let p: LanOnlyParams = parse(params)?;
-            json(api::set_lan_only(p.enabled))
-        }
-        "setDhtMode" => {
-            let p: DhtModeParams = parse(params)?;
-            json(api::set_dht_mode(&p.mode))
-        }
-        "setPublicDhtEnabled" => {
-            let p: PublicDhtEnabledParams = parse(params)?;
-            json(api::set_public_dht_enabled(p.enabled))
-        }
-        "setPublicDhtAddresses" => {
-            let p: PublicDhtAddressesParams = parse(params)?;
-            json(api::set_public_dht_addresses(p.addresses))
-        }
-        "setDbEncryptionMode" => {
-            let p: DbEncryptionModeParams = parse(params)?;
-            json(api::set_db_encryption_mode(
-                &p.mode,
-                p.passphrase.as_deref(),
-            ))
-        }
-        other => Err(format!("method not routed to network_config: {other}")),
-    }
-}
-
-/// Peer blocklist / mute (US-054): the swarm boundary drops blocked peers'
-/// traffic; these methods only read and edit the persisted list.
-fn blocklist(method: &str, params: Value) -> Result<Value, String> {
-    match method {
-        "isPeerBlocked" => {
-            let p: PeerIdParams = parse(params)?;
-            ok(api::is_peer_blocked(&p.peer_id))
-        }
-        "blockPeer" => {
-            let p: PeerIdParams = parse(params)?;
-            json(api::block_peer(&p.peer_id))
-        }
-        "unblockPeer" => {
-            let p: PeerIdParams = parse(params)?;
-            json(api::unblock_peer(&p.peer_id))
-        }
-        "listBlockedPeers" => json(api::list_blocked_peers()),
-        other => Err(format!("method not routed to blocklist: {other}")),
-    }
-}
+mod network_config;
+use network_config::network_config;
+mod blocklist;
+use blocklist::blocklist;
 
 /// Versioned file shares / folder sync. Local folder paths are a native-only
 /// capability: the browser transport can list, grant and negotiate shares but
