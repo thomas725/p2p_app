@@ -16,23 +16,19 @@ use serde::Serialize;
 use serde_json::Value;
 
 use super::params::{
-    AcceptDirectInviteParams, AcceptShareOfferParams, AddFilesToShareParams,
-    AddUploadedFileToShareParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
+    AcceptDirectInviteParams, CallMediaMuteParams, CallSignalParams, ContactNicknameParams,
     DbEncryptionModeParams, DeleteMessageParams, DeviceBindingParams, DhtModeParams, DialParams,
     EditMessageParams, EmojiParams, FilterContactsParams, FormatClipboardMessageParams,
     FormatLogsForCopyParams, FormatTimeParams, FriendRequestDecisionParams,
     GenerateDirectInviteParams, GroupIdParams, GroupLimitParams, IdParams, IsAtBottomParams,
-    LanOnlyParams, LimitParams, MergeDiscoveredShareRowsParams, MessageSenderLabelParams,
-    MsgIdParams, NameOriginParams, NameParams, NetworkPeerParams, NotificationSettingsParams,
-    PeerCountParams, PeerIdParams, PeerLimitParams, PeerNickParams, PreviewLineParams,
-    PublicDhtAddressesParams, PublicDhtEnabledParams, PublishShareSnapshotParams,
-    QuotedHeaderParams, ReactionParams, ReplyDraftParams, RequestShareManifestParams,
-    SaveIncomingParams, SaveShareManifestParams, SendCallMediaParams, SendDmParams,
-    SendGroupParams, SendParams, ShareGrantParams, ShareIdParams, ShareVisibilityParams,
-    ShortIdTailParams, SnapshotShareParams, SortContactsParams, SortDevicesParams,
-    SortPeerIdsParams, StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams,
-    UserIdParams, WebCreateShareParams, WebRenameShareManifestEntryParams,
-    WebReviseShareManifestForDeletionParams, parse,
+    LanOnlyParams, LimitParams, MessageSenderLabelParams, MsgIdParams, NameOriginParams,
+    NameParams, NetworkPeerParams, NotificationSettingsParams, PeerCountParams, PeerIdParams,
+    PeerLimitParams, PeerNickParams, PreviewLineParams, PublicDhtAddressesParams,
+    PublicDhtEnabledParams, QuotedHeaderParams, ReactionParams, ReplyDraftParams,
+    SaveIncomingParams, SendCallMediaParams, SendDmParams, SendGroupParams, SendParams,
+    ShortIdTailParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
+    StartCallMediaParams, StartNodeParams, ThemeParams, TypingParams, UserIdParams,
+    WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams, parse,
 };
 
 mod location;
@@ -342,166 +338,8 @@ fn blocklist(method: &str, params: Value) -> Result<Value, String> {
 /// Versioned file shares / folder sync. Local folder paths are a native-only
 /// capability: the browser transport can list, grant and negotiate shares but
 /// must never let a client pick a directory on the server.
-fn add_uploaded_file_to_share_arm(params: Value) -> Result<Value, String> {
-    let p: AddUploadedFileToShareParams = parse(params)?;
-    json(api::add_uploaded_file_to_share(
-        &p.share_id,
-        &p.file_id,
-        &p.path,
-        p.mime,
-    ))
-}
-
-fn merge_discovered_share_rows(params: Value) -> Result<Value, String> {
-    let p: MergeDiscoveredShareRowsParams = parse(params)?;
-    let rows = p
-        .rows
-        .into_iter()
-        .map(|row| api::MobileDiscoveredShare {
-            peer_id: row.peer_id,
-            offer: crate::shares::ShareOffer::from(row.offer),
-        })
-        .collect();
-    let merged =
-        api::merge_discovered_share_rows(rows, p.peer_id, crate::shares::ShareOffer::from(p.offer));
-    let out: Vec<crate::shares_json::DiscoveredShareJson> = merged
-        .into_iter()
-        .map(|row| {
-            crate::shares_json::DiscoveredShareJson::from(&crate::shares::DiscoveredShare::from(
-                row,
-            ))
-        })
-        .collect();
-    json(Ok(out))
-}
-
-fn shares(method: &str, params: Value) -> Result<Value, String> {
-    match method {
-        "createShare" => {
-            let p: WebCreateShareParams = parse(params)?;
-            reject_web_share_root(p.local_root.as_deref())?;
-            json(api::create_share(api::CreateShareParams {
-                name: p.name,
-                kind: p.kind,
-                public_write: p.public_write,
-                local_root: None,
-            }))
-        }
-        "listShares" => json(api::list_shares()),
-        m @ ("getShare" | "deleteShare" | "listShareGrants" | "loadShareManifest") => {
-            share_id_methods(m, params)
-        }
-        "bindShare" => {
-            // A browser has no server-local folder to bind: a non-null root is
-            // a path escape attempt and a null root is a meaningless no-op that
-            // would silently clear a native binding. Validate the share id
-            // first (so malformed params still report `invalid params:`) then
-            // reject the operation outright.
-            let _: ShareIdParams = parse(params)?;
-            Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
-        }
-        "setShareVisibility" => {
-            let p: ShareVisibilityParams = parse(params)?;
-            json(api::set_share_visibility(
-                &p.share_id,
-                &p.kind,
-                p.public_write,
-            ))
-        }
-        "setShareGrant" => {
-            let p: ShareGrantParams = parse(params)?;
-            let mode = p
-                .mode
-                .ok_or_else(|| "invalid params: missing mode".to_string())?;
-            json(api::set_share_grant(&p.share_id, &p.user_id, &mode))
-        }
-        "removeShareGrant" => {
-            let p: ShareGrantParams = parse(params)?;
-            json(api::remove_share_grant(&p.share_id, &p.user_id))
-        }
-        m @ ("reviseShareManifestForDeletion" | "reviseShareManifestForRename") => {
-            revise_share_manifest(m, params)
-        }
-        "saveShareManifest" => {
-            // The raw store write bypasses ACLs and base_revision checks. Web
-            // clients must use publishShareSnapshot, which goes through the
-            // owner's swarm handler and rejects stale submissions. Parse first
-            // so a malformed payload still reports `invalid params:`.
-            let SaveShareManifestParams { share_id, manifest } = parse(params)?;
-            let _ = (share_id, crate::shares::ShareManifest::from(manifest));
-            Err("direct share manifest writes are not supported over the web transport; use publishShareSnapshot".into())
-        }
-        "acceptShareOffer" => {
-            let p: AcceptShareOfferParams = parse(params)?;
-            json(api::accept_share_offer(crate::shares::ShareOffer::from(
-                p.offer,
-            )))
-        }
-        "mergeDiscoveredShareRows" => merge_discovered_share_rows(params),
-        "snapshotShare" => {
-            let _root = parse::<SnapshotShareParams>(params)?.root;
-            Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
-        }
-        "addFilesToShare" => {
-            let AddFilesToShareParams {
-                share_id,
-                paths,
-                allow_symlinks,
-            } = parse(params)?;
-            let _ = (share_id, paths, allow_symlinks);
-            Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into())
-        }
-        "addUploadedFileToShare" => add_uploaded_file_to_share_arm(params),
-        "requestPeerShares" => {
-            let p: PeerIdParams = parse(params)?;
-            json(api::request_peer_shares(&p.peer_id))
-        }
-        "requestShareManifest" => {
-            let p: RequestShareManifestParams = parse(params)?;
-            json(api::request_share_manifest(&p.peer_id, &p.share_id))
-        }
-        "readvertiseShare" => {
-            let p: RequestShareManifestParams = parse(params)?;
-            json(api::readvertise_share(&p.share_id, &p.peer_id))
-        }
-        "publishShareSnapshot" => {
-            let p: PublishShareSnapshotParams = parse(params)?;
-            json(api::publish_share_snapshot(
-                &p.peer_id,
-                p.base_revision,
-                crate::shares::ShareManifest::from(p.manifest),
-            ))
-        }
-        other => Err(format!("method not routed to shares: {other}")),
-    }
-}
-
-/// Share methods whose only input is a share id.
-fn share_id_methods(method: &str, params: Value) -> Result<Value, String> {
-    let p: ShareIdParams = parse(params)?;
-    match method {
-        "getShare" => json(api::get_share(&p.share_id)),
-        "deleteShare" => json(api::delete_share(&p.share_id)),
-        "listShareGrants" => json(api::list_share_grants(&p.share_id)),
-        "loadShareManifest" => {
-            let manifest = api::load_share_manifest(&p.share_id)?
-                .as_ref()
-                .map(crate::shares_json::ShareManifestJson::from);
-            ok(manifest)
-        }
-        other => Err(format!("method not routed to share-id methods: {other}")),
-    }
-}
-
-const WEB_LOCAL_SHARE_ROOT_UNSUPPORTED: &str =
-    "server-local share roots are not supported over the web transport";
-
-fn reject_web_share_root(root: Option<&str>) -> Result<(), String> {
-    if root.is_some() {
-        return Err(WEB_LOCAL_SHARE_ROOT_UNSUPPORTED.into());
-    }
-    Ok(())
-}
+mod shares;
+use shares::shares;
 
 /// Broadcast + DM message history and sends.
 fn messages(method: &str, params: Value) -> Result<Value, String> {
@@ -811,7 +649,7 @@ pub(super) fn ok<T: Serialize>(value: T) -> Result<Value, String> {
 
 /// Build (but never persist) a revised manifest snapshot. Deletion and rename
 /// share the same JSON response shape; Rust still owns the stored snapshot.
-fn revise_share_manifest(method: &str, params: Value) -> Result<Value, String> {
+pub(super) fn revise_share_manifest(method: &str, params: Value) -> Result<Value, String> {
     let manifest = if method == "reviseShareManifestForDeletion" {
         let p: WebReviseShareManifestForDeletionParams = parse(params)?;
         api::revise_share_manifest_for_deletion(api::ReviseShareManifestForDeletionParams {
