@@ -6347,12 +6347,13 @@ async fn test_direct_invite_accept_reject_keeps_prompt_text() {
         "invalid invite should keep the accept prompt open for correction"
     );
     assert_eq!(s.chat_input.lines().join("\n"), "not-a-valid-invite");
-    assert!(
-        s.popup
-            .as_deref()
-            .unwrap_or("")
-            .contains("Invite not accepted"),
-        "invalid invite should surface rejection"
+    let expected_err = p2p_app::direct_invite::accept("not-a-valid-invite")
+        .expect_err("fixture is invalid")
+        .to_string();
+    assert_eq!(
+        s.popup.as_deref(),
+        Some(p2p_app::fmt::direct_invite_not_accepted_notice(&expected_err).as_str()),
+        "invalid invite should surface the Rust-owned rejection notice"
     );
 }
 
