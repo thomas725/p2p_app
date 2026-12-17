@@ -35,7 +35,7 @@ pub use self::owners::{can_read, is_unknown_owner_id, record_verified_owner, unk
 use self::owners::{
     effective_public_write, permission_for_share, unverified_claim_id, upgrade_verified_owner_conn,
 };
-use crate::generated::models_insertable::{NewShare, NewShareEntry, NewShareGrant};
+use crate::generated::models_insertable::{NewShare, NewShareEntry};
 use crate::generated::models_queryable::{ShareGrantRow, ShareRow};
 use crate::generated::schema::{share_entries, share_grants, shares};
 use color_eyre::eyre::{Context, eyre};
@@ -49,7 +49,7 @@ pub use local_files::{
     validate_share_root,
 };
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 /// Maximum number of files in one share manifest. Bounds the wire payload and
@@ -468,81 +468,8 @@ pub fn set_visibility(
     Ok(share)
 }
 
-/// Set a target user's grant on a private share (upsert).
-///
-/// # Errors
-/// Returns an error if the share is unknown or the DB write fails.
-pub fn set_grant(share_id: &str, user_id: &str, mode: ShareMode) -> color_eyre::Result<()> {
-    if get_share(share_id)?.is_none() {
-        return Err(eyre!("unknown share: {share_id}"));
-    }
-    let grant = NewShareGrant {
-        share_id: share_id.to_string(),
-        user_id: user_id.to_string(),
-        mode: mode.as_i32(),
-    };
-    let conn = &mut crate::sqlite_connect()?;
-    diesel::insert_into(share_grants::table)
-        .values(&grant)
-        .on_conflict((share_grants::share_id, share_grants::user_id))
-        .do_update()
-        .set(share_grants::mode.eq(mode.as_i32()))
-        .execute(conn)
-        .wrap_err("failed to set share grant")?;
-    Ok(())
-}
-
-/// Remove a target user's grant (a no-op when it does not exist).
-///
-/// # Errors
-/// Returns an error if the DB delete fails.
-pub fn remove_grant(share_id: &str, user_id: &str) -> color_eyre::Result<()> {
-    let conn = &mut crate::sqlite_connect()?;
-    diesel::delete(
-        share_grants::table
-            .filter(share_grants::share_id.eq(share_id))
-            .filter(share_grants::user_id.eq(user_id)),
-    )
-    .execute(conn)
-    .wrap_err("failed to remove share grant")?;
-    Ok(())
-}
-
-/// List all grants on a share.
-///
-/// # Errors
-/// Returns an error if the DB query fails.
-pub fn list_grants(share_id: &str) -> color_eyre::Result<Vec<ShareGrant>> {
-    let conn = &mut crate::sqlite_connect()?;
-    let rows = share_grants::table
-        .filter(share_grants::share_id.eq(share_id))
-        .select(ShareGrantRow::as_select())
-        .load::<ShareGrantRow>(conn)
-        .wrap_err("failed to list share grants")?;
-    Ok(rows.into_iter().map(ShareGrant::from).collect())
-}
-
-/// All grants grouped by share id in one query. Read-only frontends render a
-/// grant summary for every share, so this avoids one `list_grants` call per
-/// share (and its per-call connection).
-///
-/// # Errors
-/// Returns an error if the DB query fails.
-pub fn list_all_grants() -> color_eyre::Result<HashMap<String, Vec<ShareGrant>>> {
-    let conn = &mut crate::sqlite_connect()?;
-    let rows = share_grants::table
-        .select(ShareGrantRow::as_select())
-        .load::<ShareGrantRow>(conn)
-        .wrap_err("failed to list share grants")?;
-    let mut by_share: HashMap<String, Vec<ShareGrant>> = HashMap::new();
-    for row in rows {
-        by_share
-            .entry(row.share_id.clone())
-            .or_default()
-            .push(ShareGrant::from(row));
-    }
-    Ok(by_share)
-}
+mod grants;
+pub use grants::{list_all_grants, list_grants, remove_grant, set_grant};
 
 /// Delete a share and its grants/entries.
 ///
