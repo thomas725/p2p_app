@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       146 |
-| Total Rust Lines      |    59,821 |
-| Total Rust Chars      | 2,277,511 |
-| Avg Lines/Rust File   |       409 |
-| Avg Chars/Rust File   |    15,599 |
+| Total Rust Files      |       147 |
+| Total Rust Lines      |    59,831 |
+| Total Rust Chars      | 2,277,661 |
+| Avg Lines/Rust File   |       407 |
+| Avg Chars/Rust File   |    15,494 |
 | Total Dart Files      |        72 |
 | Total Dart Lines      |    39,800 |
 | Total Dart Chars      | 1,270,280 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 223 files, 100,687 lines, 3,587,547 characters
+**Grand Total:** 224 files, 100,697 lines, 3,587,697 characters
 
 ## Rust Source Files
 
@@ -165,15 +165,16 @@
 | src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/web                 | groups.rs              |     4 |  1289 |    39 |        - |       - | Group management & persistence                     |
+| src/web                 | identity.rs            |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs             |     5 | 34262 |   937 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 32210 |   886 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | notices.rs             |     4 | 23107 |   556 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
 | src/web                 | shares.rs              |     4 |  6850 |   173 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 
-**Total:** 146 files, 59,821 lines, 2,277,511 characters
+**Total:** 147 files, 59,831 lines, 2,277,661 characters
 
 ## Rust Test Files
 
@@ -206,7 +207,7 @@
 | tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |   287 |  9683 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |   297 |  9981 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -261,7 +262,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 81 test files, 52,877 lines, 1,813,170 characters
+**Total:** 81 test files, 52,887 lines, 1,813,468 characters
 
 ## Dart Source Files
 
