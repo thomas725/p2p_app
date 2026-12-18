@@ -8,9 +8,16 @@
 use p2p_app::web::methods;
 use serde_json::json;
 
-#[test]
-fn dispatches_recent_placeholder_and_label_methods() {
-    let cases = [
+fn assert_dispatch_cases(cases: &[(&str, serde_json::Value, serde_json::Value)]) {
+    for (method, params, expected) in cases {
+        let actual = methods::dispatch(method, params.clone())
+            .unwrap_or_else(|e| panic!("{method}({params}): {e}"));
+        assert_eq!(&actual, expected, "method: {method}");
+    }
+}
+
+fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
+    vec![
         (
             "offlineLabel",
             json!(null),
@@ -103,6 +110,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"revision": 3, "peerId": "peer-1"}),
             json!(p2p_app::fmt::share_snapshot_submitted_notice(3, "peer-1")),
         ),
+    ]
+}
+
+fn placeholder_and_label_cases_a2() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
+    vec![
         (
             "shareDeletionSubmittedNotice",
             json!({"count": 2, "peerId": "peer-1"}),
@@ -143,6 +155,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"error": "boom"}),
             json!(p2p_app::fmt::share_discovery_request_failed_notice("boom")),
         ),
+    ]
+}
+
+fn placeholder_and_label_cases_b() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
+    vec![
         (
             "shareDiscoveredAddedNotice",
             json!({"name": "Docs", "peerId": "peer-1"}),
@@ -155,6 +172,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"error": "boom"}),
             json!(p2p_app::fmt::share_discovered_add_failed_notice("boom")),
         ),
+    ]
+}
+
+fn share_and_invite_notice_cases() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
+    vec![
         (
             "directInviteGenerateFailedNotice",
             json!({"error": "boom"}),
@@ -237,6 +259,11 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"peerId": "peer-1"}),
             json!(p2p_app::fmt::peer_lookup_started_notice("peer-1")),
         ),
+    ]
+}
+
+fn share_and_invite_notice_cases_b() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
+    vec![
         (
             "peerLookupFailedNotice",
             json!({"error": "boom"}),
@@ -287,13 +314,20 @@ fn dispatches_recent_placeholder_and_label_methods() {
             json!({"name": "Alice"}),
             json!(p2p_app::api::validate_nickname("Alice")),
         ),
-    ];
+    ]
+}
 
-    for (method, params, expected) in cases {
-        let actual = methods::dispatch(method, params.clone())
-            .unwrap_or_else(|e| panic!("{method}({params}): {e}"));
-        assert_eq!(actual, expected, "method: {method}");
-    }
+#[test]
+fn dispatches_placeholder_and_label_methods() {
+    assert_dispatch_cases(&placeholder_and_label_cases());
+    assert_dispatch_cases(&placeholder_and_label_cases_a2());
+    assert_dispatch_cases(&placeholder_and_label_cases_b());
+}
+
+#[test]
+fn dispatches_share_and_direct_invite_notice_methods() {
+    assert_dispatch_cases(&share_and_invite_notice_cases());
+    assert_dispatch_cases(&share_and_invite_notice_cases_b());
 }
 
 #[test]
