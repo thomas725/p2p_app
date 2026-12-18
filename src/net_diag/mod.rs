@@ -424,7 +424,7 @@ pub fn reset() {
 // --- Live state -------------------------------------------------------------
 
 #[derive(Debug)]
-struct LiveState {
+pub(super) struct LiveState {
     listen_addrs: Vec<String>,
     external_addrs: Vec<String>,
     external_candidates: Vec<String>,
@@ -436,16 +436,16 @@ struct LiveState {
     hole_punch_successes: u32,
     relay_reservations: Vec<String>,
     relay_status: String,
-    dht_mode: String,
-    dht_connected: bool,
-    dht_routing_peers: u32,
-    dht_bootstrap_successes: u32,
-    dht_bootstrap_failures: u32,
-    dht_routing_cache_hints: u32,
-    dht_announced: bool,
-    dht_announce_status: String,
-    dht_announce_at: Option<f64>,
-    last_announce_attempt: Option<f64>,
+    pub(super) dht_mode: String,
+    pub(super) dht_connected: bool,
+    pub(super) dht_routing_peers: u32,
+    pub(super) dht_bootstrap_successes: u32,
+    pub(super) dht_bootstrap_failures: u32,
+    pub(super) dht_routing_cache_hints: u32,
+    pub(super) dht_announced: bool,
+    pub(super) dht_announce_status: String,
+    pub(super) dht_announce_at: Option<f64>,
+    pub(super) last_announce_attempt: Option<f64>,
     upnp_status: String,
     upnp_mappings: Vec<String>,
     /// Per-peer ping samples, keyed by peer id.
@@ -483,12 +483,12 @@ impl Default for LiveState {
     }
 }
 
-fn live_state() -> &'static Mutex<LiveState> {
+pub(super) fn live_state() -> &'static Mutex<LiveState> {
     static LIVE: OnceLock<Mutex<LiveState>> = OnceLock::new();
     LIVE.get_or_init(|| Mutex::new(LiveState::default()))
 }
 
-fn with_live(mutate: impl FnOnce(&mut LiveState)) {
+pub(super) fn with_live(mutate: impl FnOnce(&mut LiveState)) {
     mutate(&mut live_state().lock().unwrap_or_else(PoisonError::into_inner));
 }
 
@@ -652,76 +652,12 @@ pub fn record_relay_status(status: &str) {
     with_live(|live| live.relay_status = status.to_string());
 }
 
-/// Record Kademlia's mode and routing-table size.
-pub fn record_dht_mode(mode: &str) {
-    with_live(|live| {
-        live.dht_mode = mode.to_string();
-        live.dht_connected = mode == "Server" || live.dht_routing_peers > 0;
-    });
-}
-
-/// Record the current DHT routing-table size.
-pub fn record_dht_routing_peers(peers: u32) {
-    with_live(|live| {
-        live.dht_routing_peers = peers;
-        live.dht_connected = live.dht_mode == "Server" || peers > 0;
-    });
-}
-
-/// Record the number of cached public-DHT routing hints.
-pub fn record_dht_routing_cache_hints(count: u32) {
-    with_live(|live| live.dht_routing_cache_hints = count);
-}
-
-/// Record one bootstrap query outcome.
-pub fn record_dht_bootstrap(success: bool) {
-    with_live(|live| {
-        if success {
-            live.dht_bootstrap_successes = live.dht_bootstrap_successes.saturating_add(1);
-        } else {
-            live.dht_bootstrap_failures = live.dht_bootstrap_failures.saturating_add(1);
-        }
-    });
-}
-
-/// Whether an announcement should be attempted now (rate-limited).
-#[must_use]
-pub fn announce_due() -> bool {
-    let now = crate::current_timestamp();
-    let live = live_state().lock().unwrap_or_else(PoisonError::into_inner);
-    live.last_announce_attempt
-        .is_none_or(|last| now >= last + ANNOUNCE_INTERVAL_SECS)
-}
-
-/// Mark that an announcement is being attempted.
-pub fn record_dht_announce_attempt() {
-    with_live(|live| {
-        live.last_announce_attempt = Some(crate::current_timestamp());
-        live.dht_announce_status = "Announcing…".to_string();
-    });
-}
-
-/// Record the outcome of the last announcement to the DHT.
-pub fn record_dht_announce_result(ok: bool, message: &str) {
-    with_live(|live| {
-        live.dht_announced = ok;
-        live.dht_announce_status = message.to_string();
-        if ok {
-            live.dht_announce_at = Some(crate::current_timestamp());
-        }
-    });
-}
-
-/// Serialize the DHT announcement payload for our peer record.
-#[must_use]
-pub fn announce_record_json(peer_id: &str, addresses: &[String], public: bool) -> Option<Vec<u8>> {
-    serde_json::to_vec(&serde_json::json!({
-        "peerId": peer_id,
-        "addresses": addresses,
-        "public": public,
-    }))
-    .ok()
-}
+mod dht;
+pub use dht::{
+    announce_due, announce_record_json, record_dht_announce_attempt, record_dht_announce_result,
+    record_dht_bootstrap, record_dht_mode, record_dht_routing_cache_hints,
+    record_dht_routing_peers,
+};
 
 fn push_unique(list: &mut Vec<String>, value: &str) {
     if !list.iter().any(|entry| entry == value) {
@@ -842,5 +778,5 @@ pub fn group_interfaces(list: Vec<NetworkInterface>) -> Vec<NetworkInterfaceInfo
 }
 
 #[cfg(test)]
-#[path = "../tests/unit/unit_net_diag.rs"]
+#[path = "../../tests/unit/unit_net_diag.rs"]
 mod tests;

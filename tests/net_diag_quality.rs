@@ -23,3 +23,28 @@ fn peer_quality_tracks_rtt_and_loss() {
     assert_eq!(cleared.ping_failures, 0);
     reset();
 }
+
+#[test]
+fn dht_recorders_update_snapshot_and_announce_payload() {
+    use p2p_app::net_diag::{
+        announce_record_json, record_dht_bootstrap, record_dht_mode, record_dht_routing_peers,
+        snapshot,
+    };
+    reset();
+    record_dht_mode("Server");
+    record_dht_routing_peers(3);
+    record_dht_bootstrap(true);
+    record_dht_bootstrap(false);
+    let snap = snapshot();
+    assert_eq!(snap.dht_mode, "Server");
+    assert_eq!(snap.dht_routing_peers, 3);
+    assert!(snap.dht_connected);
+    assert_eq!(snap.dht_bootstrap_successes, 1);
+    assert_eq!(snap.dht_bootstrap_failures, 1);
+
+    let json = announce_record_json("peer-1", &["/ip4/1.2.3.4/tcp/4001".to_string()], true)
+        .expect("record json");
+    let text = String::from_utf8(json).expect("utf8");
+    assert!(text.contains("\"peerId\":\"peer-1\""));
+    reset();
+}
