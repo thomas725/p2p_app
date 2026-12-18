@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       176 |
-| Total Rust Lines      |    60,755 |
-| Total Rust Chars      | 2,306,418 |
-| Avg Lines/Rust File   |       345 |
-| Avg Chars/Rust File   |    13,104 |
+| Total Rust Files      |       177 |
+| Total Rust Lines      |    60,766 |
+| Total Rust Chars      | 2,306,738 |
+| Avg Lines/Rust File   |       343 |
+| Avg Chars/Rust File   |    13,032 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,223 |
 | Total Dart Chars      | 1,284,748 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 259 files, 102,044 lines, 3,630,922 characters
+**Grand Total:** 260 files, 102,055 lines, 3,631,242 characters
 
 ## Rust Source Files
 
@@ -62,7 +62,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 16403 |   439 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     6 | 31929 |   865 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     6 | 24219 |   678 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 |  9686 |   243 |        - |       - | Network event translation                          |
@@ -157,6 +157,7 @@
 | src/mobile_node         | peers.rs               |     5 |  2944 |    81 |        - |       - | Peer management & tracking                         |
 | src/net_diag            | dht.rs                 |     3 |  2392 |    75 |        - |       - | Source file                                        |
 | src/net_diag            | mod.rs                 |     4 | 28683 |   782 |        - |       - | Module declarations                                |
+| src/shares              | add_files.rs           |     4 |  8030 |   198 |        - |       - | Source file                                        |
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
 | src/shares              | grants.rs              |     3 |  3019 |    85 |        - |       - | Source file                                        |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
@@ -203,7 +204,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 176 files, 60,755 lines, 2,306,418 characters
+**Total:** 177 files, 60,766 lines, 2,306,738 characters
 
 ## Rust Test Files
 
@@ -249,6 +250,7 @@
 | tests  | reply.rs                           |    15 |   405 |     2 | Test file                             |
 | tests  | settings.rs                        |    14 |   540 |     1 | Test file                             |
 | tests  | shared_api_contracts.rs            |    27 |   869 |     1 | Test file                             |
+| tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
 | tests  | shares_offer.rs                    |    40 |  1524 |     4 | Test file                             |
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
 | tests  | shares_snapshot.rs                 |    30 |  1180 |     4 | Test file                             |
@@ -316,7 +318,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 106 test files, 54,101 lines, 1,853,160 characters
+**Total:** 107 test files, 54,138 lines, 1,854,467 characters
 
 ## Dart Source Files
 
