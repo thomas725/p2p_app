@@ -171,9 +171,7 @@ fn peer_action_notices(method: &str, params: Value) -> Result<Value, String> {
         "enterPeerIdToLookupNotice" => ok(api::enter_peer_id_to_lookup_notice()),
         "friendRequestsSectionLabel" => count_notice(params, api::friend_requests_section_label),
         "friendsSectionLabel" => count_notice(params, api::friends_section_label),
-        "discoveredPeersSectionLabel" => {
-            count_notice(params, api::discovered_peers_section_label)
-        }
+        "discoveredPeersSectionLabel" => count_notice(params, api::discovered_peers_section_label),
         "locationSettingsLoadFailedNotice" => {
             error_notice(params, api::location_settings_load_failed_notice)
         }
@@ -315,10 +313,18 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "dmSendFailedNotice" => error_notice(params, crate::fmt::dm_send_failed_notice),
         "groupSendFailedNotice" => error_notice(params, crate::fmt::group_send_failed_notice),
-        "groupAttachmentSendFailedNotice" => error_notice(params, crate::fmt::group_attachment_send_failed_notice),
-        "dmAttachmentSendFailedNotice" => error_notice(params, crate::fmt::dm_attachment_send_failed_notice),
-        "broadcastSendFailedNotice" => error_notice(params, crate::fmt::broadcast_send_failed_notice),
-        "broadcastAttachmentSendFailedNotice" => error_notice(params, crate::fmt::broadcast_attachment_send_failed_notice),
+        "groupAttachmentSendFailedNotice" => {
+            error_notice(params, crate::fmt::group_attachment_send_failed_notice)
+        }
+        "dmAttachmentSendFailedNotice" => {
+            error_notice(params, crate::fmt::dm_attachment_send_failed_notice)
+        }
+        "broadcastSendFailedNotice" => {
+            error_notice(params, crate::fmt::broadcast_send_failed_notice)
+        }
+        "broadcastAttachmentSendFailedNotice" => {
+            error_notice(params, crate::fmt::broadcast_attachment_send_failed_notice)
+        }
         "callStartFailedNotice" => error_notice(params, crate::fmt::call_start_failed_notice),
         "deviceIntroSendFailedNotice" => {
             error_notice(params, crate::fmt::device_intro_send_failed_notice)
@@ -332,9 +338,7 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
             ok(crate::fmt::device_intro_sent_notice(&p.label))
         }
         "messageEditFailedNotice" => error_notice(params, crate::fmt::message_edit_failed_notice),
-        "messageDeleteFailedNotice" => {
-            error_notice(params, crate::fmt::message_delete_failed_notice)
-        }
+        "messageDeleteFailedNotice" => error_notice(params, crate::fmt::message_delete_failed_notice),
         "messageDeleteSummaryNotice" => {
             #[derive(serde::Deserialize)]
             #[serde(rename_all = "camelCase")]

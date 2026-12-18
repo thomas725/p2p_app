@@ -25,42 +25,6 @@ pub use location::*;
 pub use network::*;
 pub use settings::*;
 
-/// Canonical error text shown when sending a direct message fails.
-#[must_use]
-pub fn dm_send_failed_notice(err: &str) -> String {
-    crate::fmt::dm_send_failed_notice(err)
-}
-
-/// Canonical error text shown when sending a direct-message attachment fails.
-#[must_use]
-pub fn dm_attachment_send_failed_notice(err: &str) -> String {
-    crate::fmt::dm_attachment_send_failed_notice(err)
-}
-
-/// Canonical error text shown when sending a broadcast fails.
-#[must_use]
-pub fn broadcast_send_failed_notice(err: &str) -> String {
-    crate::fmt::broadcast_send_failed_notice(err)
-}
-
-/// Canonical error text shown when sending a broadcast attachment fails.
-#[must_use]
-pub fn broadcast_attachment_send_failed_notice(err: &str) -> String {
-    crate::fmt::broadcast_attachment_send_failed_notice(err)
-}
-
-/// Placeholder shown when the node/service is not running.
-#[must_use]
-pub fn service_not_running_placeholder() -> String {
-    crate::fmt::service_not_running_placeholder().to_owned()
-}
-
-/// Short status label shown when the service is offline.
-#[must_use]
-pub fn offline_label() -> String {
-    crate::fmt::offline_label().to_owned()
-}
-
 /// Placeholder shown when no file shares exist.
 #[must_use]
 pub fn no_shares_yet_placeholder() -> String {

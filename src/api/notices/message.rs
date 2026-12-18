@@ -51,3 +51,27 @@ pub const fn delete_message_confirm_button() -> &'static str {
 pub const fn delete_message_cancel_button() -> &'static str {
     crate::fmt::delete_message_cancel_button()
 }
+
+/// Canonical error text shown when sending a direct message fails.
+#[must_use]
+pub fn dm_send_failed_notice(err: &str) -> String {
+    crate::fmt::dm_send_failed_notice(err)
+}
+
+/// Canonical error text shown when sending a direct-message attachment fails.
+#[must_use]
+pub fn dm_attachment_send_failed_notice(err: &str) -> String {
+    crate::fmt::dm_attachment_send_failed_notice(err)
+}
+
+/// Canonical error text shown when sending a broadcast fails.
+#[must_use]
+pub fn broadcast_send_failed_notice(err: &str) -> String {
+    crate::fmt::broadcast_send_failed_notice(err)
+}
+
+/// Canonical error text shown when sending a broadcast attachment fails.
+#[must_use]
+pub fn broadcast_attachment_send_failed_notice(err: &str) -> String {
+    crate::fmt::broadcast_attachment_send_failed_notice(err)
+}
