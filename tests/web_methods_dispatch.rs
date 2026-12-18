@@ -648,3 +648,13 @@ fn dispatches_sort_contacts_descending() {
         .collect();
     assert_eq!(ids, vec!["b", "a"]);
 }
+
+#[test]
+fn dispatches_name_origin_local_only() {
+    let actual = methods::dispatch(
+        "nameOrigin",
+        json!({"localNickname": "Alice", "receivedNickname": null}),
+    )
+    .expect("nameOrigin");
+    assert_eq!(actual["label"], json!("Local nickname"));
+}
