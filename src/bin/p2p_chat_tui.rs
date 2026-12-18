@@ -81,6 +81,7 @@ mod tui {
     pub mod location_export;
     pub mod main_loop;
     pub mod message_actions;
+    pub mod message_click;
     pub mod message_handlers;
     pub mod message_restore;
     pub mod navigation_actions;
