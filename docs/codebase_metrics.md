@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       201 |
-| Total Rust Lines      |    61,225 |
-| Total Rust Chars      | 2,323,325 |
-| Avg Lines/Rust File   |       304 |
-| Avg Chars/Rust File   |    11,558 |
+| Total Rust Files      |       202 |
+| Total Rust Lines      |    61,227 |
+| Total Rust Chars      | 2,323,340 |
+| Avg Lines/Rust File   |       303 |
+| Avg Chars/Rust File   |    11,501 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,487 |
 | Total Dart Chars      | 1,293,678 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 284 files, 102,778 lines, 3,656,759 characters
+**Grand Total:** 285 files, 102,780 lines, 3,656,774 characters
 
 ## Rust Source Files
 
@@ -89,11 +89,11 @@
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
-| src/bin                 | p2p_chat_tui.rs        |     6 | 14533 |   405 |        - |       - | Main TUI application entry point                   |
+| src/bin                 | p2p_chat_tui.rs        |     6 | 14560 |   406 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs        |     4 |  8227 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click.rs               |     3 |  1877 |    42 |        - |       - | Source file                                        |
-| src/bin/tui             | click_handlers.rs      |     5 | 23104 |   562 |        - |       - | Click handlers & index mapping                     |
+| src/bin/tui             | click_handlers.rs      |     5 | 19037 |   467 |        - |       - | Click handlers & index mapping                     |
 | src/bin/tui             | command_events.rs      |     5 | 21979 |   564 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     7 |  8567 |   230 |        - |       - | Source file                                        |
@@ -114,6 +114,7 @@
 | src/bin/tui             | main_loop.rs           |     6 | 16855 |   433 |        - |       - | Task orchestration & async                         |
 | src/bin/tui             | manifest.rs            |     4 | 10562 |   290 |        - |       - | Source file                                        |
 | src/bin/tui             | message_actions.rs     |     5 | 11514 |   286 |        - |       - | Source file                                        |
+| src/bin/tui             | message_click.rs       |     5 |  4055 |    96 |        - |       - | Source file                                        |
 | src/bin/tui             | message_handlers.rs    |     5 | 21423 |   651 |        - |       - | Message sending logic                              |
 | src/bin/tui             | message_restore.rs     |     2 |  1834 |    50 |        - |       - | Source file                                        |
 | src/bin/tui             | mod.rs                 |     0 |   245 |    14 |        - |       - | Module declarations                                |
@@ -228,7 +229,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 201 files, 61,225 lines, 2,323,325 characters
+**Total:** 202 files, 61,227 lines, 2,323,340 characters
 
 ## Rust Test Files
 
