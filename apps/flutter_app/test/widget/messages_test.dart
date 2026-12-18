@@ -1631,6 +1631,7 @@ void main() {
     await tester.tap(find.byIcon(Icons.delete_outline));
     await tester.pumpAndSettle();
 
+    expect(find.text('Delete message?'), findsOneWidget);
     expect(
       find.textContaining('hides the message only on this device'),
       findsOneWidget,
