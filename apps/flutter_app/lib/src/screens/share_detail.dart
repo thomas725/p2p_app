@@ -1072,6 +1072,36 @@ class _DeleteShareDialog extends StatefulWidget {
 class _DeleteShareDialogState extends State<_DeleteShareDialog> {
   bool _submitting = false;
   String? _error;
+  String? _title;
+  String? _body;
+  String? _cancelLabel;
+  String? _confirmLabel;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadLabels());
+  }
+
+  Future<void> _loadLabels() async {
+    try {
+      final title = await nodeApi.shareDeleteConfirmTitle(
+        name: widget.shareName,
+      );
+      final body = await nodeApi.shareDeleteConfirmBody();
+      final cancel = await nodeApi.deleteMessageCancelButton();
+      final confirm = await nodeApi.deleteMessageConfirmButton();
+      if (!mounted) return;
+      setState(() {
+        _title = title;
+        _body = body;
+        _cancelLabel = cancel;
+        _confirmLabel = confirm;
+      });
+    } catch (_) {
+      // Keep fallbacks.
+    }
+  }
 
   Future<void> _submit() async {
     if (_submitting) return;
@@ -1097,17 +1127,19 @@ class _DeleteShareDialogState extends State<_DeleteShareDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final title = _title ?? 'Delete share "${widget.shareName}"?';
+    final body =
+        _body ??
+        'This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy.';
+    final cancelLabel = _cancelLabel ?? 'Cancel';
+    final confirmLabel = _confirmLabel ?? 'Delete';
     return AlertDialog(
-      title: Text('Delete "${widget.shareName}"?'),
+      title: Text(title),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'This removes the share, its entries and its grants from this '
-            'device. Files in the bound folder and stored blobs are kept, and '
-            'peers that already accepted it keep their copy.',
-          ),
+          Text(body),
           if (_error != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -1125,7 +1157,7 @@ class _DeleteShareDialogState extends State<_DeleteShareDialog> {
           onPressed: _submitting
               ? null
               : () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(cancelLabel),
         ),
         FilledButton(
           key: const Key('share-delete-submit'),
@@ -1136,7 +1168,7 @@ class _DeleteShareDialogState extends State<_DeleteShareDialog> {
                   height: 16,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
-              : const Text('Delete'),
+              : Text(confirmLabel),
         ),
       ],
     );
