@@ -124,3 +124,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - As a developer, usage-simulation tests exercise realistic key/mouse/UI flows.
   (`tui_integration.rs` mixed-tab session simulation, Flutter DM/group/broadcast
   session tests)
+
+## Quality / safety
+- **Idempotent tests:** Automated tests are isolated and repeatable (temp DBs,
+  fixed fixtures, no shared mutable global state across cases).
+- **Graceful failures:** User-facing failures surface clear notices and keep the
+  app usable (no silent drops for send/save/copy/delete flows).
