@@ -1,0 +1,81 @@
+//! Integration coverage for the canonical contact-search match rule.
+
+use p2p_app::contacts::{ContactDevice, ContactRow, contact_matches_fields, sort_canonical_rows};
+
+fn row(contact_id: &str, display_name: &str, peer_id: &str) -> ContactRow {
+    ContactRow {
+        contact_id: contact_id.to_string(),
+        is_user: true,
+        display_name: display_name.to_string(),
+        device_count: 1,
+        device_rows: vec![ContactDevice {
+            peer_id: peer_id.to_string(),
+            display_name: display_name.to_string(),
+            first_seen: "2024-01-01 00:00:00".to_string(),
+            last_seen: "2024-01-01 00:00:00".to_string(),
+            received_nickname: None,
+            local_nickname: None,
+        }],
+        first_seen: "2024-01-01 00:00:00".to_string(),
+        last_seen: "2024-01-01 00:00:00".to_string(),
+        dm_count: 0,
+        broadcast_sent_to_peer: 0,
+    }
+}
+
+#[test]
+fn contact_search_matches_name_id_and_device_fields_case_insensitively() {
+    let r = row("user-a", "Alice", "peer-abc-123");
+    assert!(contact_matches_fields(
+        "ALICE",
+        &r.contact_id,
+        &r.display_name,
+        r.device_rows.iter().map(|d| d.peer_id.as_str()),
+        r.device_rows.iter().map(|d| d.display_name.as_str())
+    ));
+    assert!(contact_matches_fields(
+        "user-a",
+        &r.contact_id,
+        &r.display_name,
+        r.device_rows.iter().map(|d| d.peer_id.as_str()),
+        r.device_rows.iter().map(|d| d.display_name.as_str())
+    ));
+    assert!(contact_matches_fields(
+        "abc-123",
+        &r.contact_id,
+        &r.display_name,
+        r.device_rows.iter().map(|d| d.peer_id.as_str()),
+        r.device_rows.iter().map(|d| d.display_name.as_str())
+    ));
+    assert!(!contact_matches_fields(
+        "zzz",
+        &r.contact_id,
+        &r.display_name,
+        r.device_rows.iter().map(|d| d.peer_id.as_str()),
+        r.device_rows.iter().map(|d| d.display_name.as_str())
+    ));
+    assert!(contact_matches_fields(
+        "   ",
+        &r.contact_id,
+        &r.display_name,
+        r.device_rows.iter().map(|d| d.peer_id.as_str()),
+        r.device_rows.iter().map(|d| d.display_name.as_str())
+    ));
+}
+
+#[test]
+fn contact_search_filter_then_sort_preserves_visible_rows() {
+    let mut rows = vec![row("b", "Bob", "peer-b"), row("a", "Alice", "peer-a")];
+    rows.retain(|r| {
+        contact_matches_fields(
+            "alice",
+            &r.contact_id,
+            &r.display_name,
+            r.device_rows.iter().map(|d| d.peer_id.as_str()),
+            r.device_rows.iter().map(|d| d.display_name.as_str()),
+        )
+    });
+    sort_canonical_rows(&mut rows, 0, true);
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].contact_id, "a");
+}
