@@ -43,7 +43,7 @@ fn render_friend_requests_block(
     };
     let req = Paragraph::new(text).block(
         Block::default()
-            .title(format!("Friend requests ({pending_count})"))
+            .title(crate::fmt::friend_requests_section_label(pending_count))
             .borders(Borders::ALL),
     );
     if let Some(req_area) = chunks.first() {
@@ -172,15 +172,15 @@ fn render_contact_table_rows(
     let mut rows = Vec::new();
     for visual_idx in start..end {
         if visual_idx == 0 {
-            rows.push(contacts_section_header_row(&format!(
-                "Friends ({friend_count})"
-            )));
+            rows.push(contacts_section_header_row(
+                &crate::fmt::friends_section_label(friend_count),
+            ));
             continue;
         }
         if visual_idx == friends_end {
-            rows.push(contacts_section_header_row(&format!(
-                "Discovered peers ({discovered_count})"
-            )));
+            rows.push(contacts_section_header_row(
+                &crate::fmt::discovered_peers_section_label(discovered_count),
+            ));
             continue;
         }
         let Some(plan_idx) = crate::tui_helpers::contacts_visual_to_plan(

@@ -90,3 +90,21 @@ pub fn device_intro_send_failed_notice(err: &str) -> String {
 pub fn device_intro_sent_notice(label: &str) -> String {
     format!("Device intro sent to {label}")
 }
+
+/// Section label for pending friend requests.
+#[must_use]
+pub fn friend_requests_section_label(count: usize) -> String {
+    format!("Friend requests ({count})")
+}
+
+/// Section label for friends/known-user contacts.
+#[must_use]
+pub fn friends_section_label(count: usize) -> String {
+    format!("Friends ({count})")
+}
+
+/// Section label for discovered peers.
+#[must_use]
+pub fn discovered_peers_section_label(count: usize) -> String {
+    format!("Discovered peers ({count})")
+}

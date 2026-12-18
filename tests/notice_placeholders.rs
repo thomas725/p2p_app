@@ -21,3 +21,14 @@ fn empty_state_placeholders_are_stable() {
     assert_eq!(fmt::no_contacts_yet_placeholder(), "No contacts yet.");
     assert_eq!(fmt::no_contacts_match_placeholder(), "No contacts match.");
 }
+
+
+#[test]
+fn contacts_section_labels_are_stable() {
+    assert_eq!(fmt::friend_requests_section_label(2), "Friend requests (2)");
+    assert_eq!(fmt::friends_section_label(3), "Friends (3)");
+    assert_eq!(
+        fmt::discovered_peers_section_label(1),
+        "Discovered peers (1)"
+    );
+}
