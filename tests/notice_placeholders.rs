@@ -22,7 +22,6 @@ fn empty_state_placeholders_are_stable() {
     assert_eq!(fmt::no_contacts_match_placeholder(), "No contacts match.");
 }
 
-
 #[test]
 fn contacts_section_labels_are_stable() {
     assert_eq!(fmt::friend_requests_section_label(2), "Friend requests (2)");
