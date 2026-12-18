@@ -413,3 +413,19 @@ fn dispatches_share_file_add_param_validation() {
         assert!(err.contains("invalid params"), "{method}: {err}");
     }
 }
+
+#[test]
+fn dispatches_name_origin() {
+    let actual = methods::dispatch(
+        "nameOrigin",
+        json!({"localNickname": "Alice", "receivedNickname": "Bob"}),
+    )
+    .expect("nameOrigin");
+    assert_eq!(
+        actual,
+        json!(p2p_app::mobile_api::name_origin(
+            Some("Alice".to_string()),
+            Some("Bob".to_string())
+        ))
+    );
+}
