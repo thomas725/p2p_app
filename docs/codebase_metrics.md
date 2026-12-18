@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       187 |
-| Total Rust Lines      |    60,976 |
-| Total Rust Chars      | 2,314,557 |
-| Avg Lines/Rust File   |       326 |
-| Avg Chars/Rust File   |    12,377 |
+| Total Rust Files      |       189 |
+| Total Rust Lines      |    60,980 |
+| Total Rust Chars      | 2,314,619 |
+| Avg Lines/Rust File   |       322 |
+| Avg Chars/Rust File   |    12,246 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,306 |
 | Total Dart Chars      | 1,287,482 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 270 files, 102,348 lines, 3,641,795 characters
+**Grand Total:** 272 files, 102,352 lines, 3,641,857 characters
 
 ## Rust Source Files
 
@@ -76,8 +76,10 @@
 | src/api                 | messaging.rs           |     2 | 12236 |   344 |        - |       - | Source file                                        |
 | src/api                 | mod.rs                 |     3 |  2565 |    74 |        - |       - | FRB API surface                                    |
 | src/api                 | node.rs                |     2 |  9379 |   273 |        - |       - | Source file                                        |
-| src/api                 | notices.rs             |     2 | 21021 |   637 |        - |       - | Source file                                        |
 | src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/api/notices         | message.rs             |     1 |  2034 |    65 |        - |       - | Source file                                        |
+| src/api/notices         | mod.rs                 |     1 |  9985 |   310 |        - |       - | Module declarations                                |
+| src/api/notices         | share.rs               |     2 |  9064 |   266 |        - |       - | Source file                                        |
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
@@ -214,7 +216,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 187 files, 60,976 lines, 2,314,557 characters
+**Total:** 189 files, 60,980 lines, 2,314,619 characters
 
 ## Rust Test Files
 
@@ -253,6 +255,7 @@
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | nickname_validation.rs             |     9 |   255 |     1 | Test file                             |
 | tests  | notice_fmt.rs                      |   144 |  4699 |     2 | Test file                             |
+| tests  | notice_placeholders.rs             |    17 |   536 |     2 | Test file                             |
 | tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
@@ -329,7 +332,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 108 test files, 54,452 lines, 1,865,327 characters
+**Total:** 109 test files, 54,469 lines, 1,865,863 characters
 
 ## Dart Source Files
 
