@@ -369,3 +369,13 @@ fn dispatches_chat_interaction_param_validation() {
         assert!(err.contains("invalid params"), "{method}: {err}");
     }
 }
+
+#[test]
+fn dispatches_share_file_add_param_validation() {
+    // Parse happens before DB/action, proving routing reaches the share dispatcher.
+    for method in ["addFilesToShare", "addUploadedFileToShare"] {
+        let err =
+            methods::dispatch(method, json!({})).expect_err("missing params should fail parse");
+        assert!(err.contains("invalid params"), "{method}: {err}");
+    }
+}
