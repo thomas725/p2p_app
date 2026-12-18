@@ -48,3 +48,35 @@ fn dht_recorders_update_snapshot_and_announce_payload() {
     assert!(text.contains("\"peerId\":\"peer-1\""));
     reset();
 }
+
+#[test]
+fn reachability_recorders_update_snapshot() {
+    use p2p_app::net_diag::{
+        record_external_addr, record_hole_punch, record_listen_addr, record_nat_probe,
+        record_nat_status, record_upnp_mapped, snapshot,
+    };
+    reset();
+    record_listen_addr("/ip4/127.0.0.1/tcp/4001");
+    record_listen_addr("/ip4/127.0.0.1/tcp/4001");
+    record_external_addr("/ip4/203.0.113.7/tcp/4001");
+    record_nat_status("Public", Some("/ip4/203.0.113.7/tcp/4001"));
+    record_nat_probe(true);
+    record_nat_probe(false);
+    record_hole_punch(true);
+    record_upnp_mapped("/ip4/192.168.1.2:4001", "/ip4/203.0.113.7:4001");
+
+    let snap = snapshot();
+    assert_eq!(snap.listen_addrs.len(), 1, "duplicate listen addr deduped");
+    assert!(
+        snap.external_addrs
+            .contains(&"/ip4/203.0.113.7/tcp/4001".to_string())
+    );
+    assert_eq!(snap.nat_status, "Public");
+    assert_eq!(snap.nat_probe_successes, 1);
+    assert_eq!(snap.nat_probe_failures, 1);
+    assert_eq!(snap.hole_punch_attempts, 1);
+    assert_eq!(snap.hole_punch_successes, 1);
+    assert_eq!(snap.upnp_mappings.len(), 1);
+    assert!(snap.upnp_status.contains("Mapping"));
+    reset();
+}

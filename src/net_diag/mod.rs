@@ -425,15 +425,15 @@ pub fn reset() {
 
 #[derive(Debug)]
 pub(super) struct LiveState {
-    listen_addrs: Vec<String>,
-    external_addrs: Vec<String>,
-    external_candidates: Vec<String>,
-    nat_status: String,
-    nat_public_addr: Option<String>,
-    nat_probe_successes: u32,
-    nat_probe_failures: u32,
-    hole_punch_attempts: u32,
-    hole_punch_successes: u32,
+    pub(super) listen_addrs: Vec<String>,
+    pub(super) external_addrs: Vec<String>,
+    pub(super) external_candidates: Vec<String>,
+    pub(super) nat_status: String,
+    pub(super) nat_public_addr: Option<String>,
+    pub(super) nat_probe_successes: u32,
+    pub(super) nat_probe_failures: u32,
+    pub(super) hole_punch_attempts: u32,
+    pub(super) hole_punch_successes: u32,
     relay_reservations: Vec<String>,
     relay_status: String,
     pub(super) dht_mode: String,
@@ -446,8 +446,8 @@ pub(super) struct LiveState {
     pub(super) dht_announce_status: String,
     pub(super) dht_announce_at: Option<f64>,
     pub(super) last_announce_attempt: Option<f64>,
-    upnp_status: String,
-    upnp_mappings: Vec<String>,
+    pub(super) upnp_status: String,
+    pub(super) upnp_mappings: Vec<String>,
     /// Per-peer ping samples, keyed by peer id.
     peer_quality: HashMap<String, PeerQualityEntry>,
 }
@@ -492,88 +492,12 @@ pub(super) fn with_live(mutate: impl FnOnce(&mut LiveState)) {
     mutate(&mut live_state().lock().unwrap_or_else(PoisonError::into_inner));
 }
 
-/// Record a swarm listen address.
-pub fn record_listen_addr(addr: &str) {
-    with_live(|live| push_unique(&mut live.listen_addrs, addr));
-}
-
-/// Record an externally observed address candidate (unconfirmed).
-pub fn record_external_candidate(addr: &str) {
-    with_live(|live| push_unique(&mut live.external_candidates, addr));
-}
-
-/// Record a confirmed externally reachable address.
-pub fn record_external_addr(addr: &str) {
-    with_live(|live| push_unique(&mut live.external_addrs, addr));
-}
-
-/// Drop an externally reachable address that expired.
-pub fn expire_external_addr(addr: &str) {
-    with_live(|live| {
-        live.external_addrs.retain(|a| a != addr);
-        live.external_candidates.retain(|a| a != addr);
-    });
-}
-
-/// Record a successful `UPnP` port mapping.
-pub fn record_upnp_mapped(local_addr: &str, external_addr: &str) {
-    let mapping = format!("{local_addr} -> {external_addr}");
-    with_live(|live| {
-        push_unique(&mut live.upnp_mappings, &mapping);
-        live.upnp_status = "Mapping active".to_string();
-        push_unique(&mut live.external_addrs, external_addr);
-    });
-}
-
-/// Record an expired `UPnP` port mapping.
-pub fn record_upnp_mapping_expired(local_addr: &str, external_addr: &str) {
-    let mapping = format!("{local_addr} -> {external_addr}");
-    with_live(|live| {
-        live.upnp_mappings.retain(|m| m != &mapping);
-        live.upnp_status = if live.upnp_mappings.is_empty() {
-            "No active mapping".to_string()
-        } else {
-            "Mapping active".to_string()
-        };
-        live.external_addrs.retain(|a| a != external_addr);
-    });
-}
-
-/// Record a `UPnP` gateway/discovery failure.
-pub fn record_upnp_status(status: &str) {
-    with_live(|live| {
-        live.upnp_status = status.to_string();
-    });
-}
-
-/// Record `AutoNAT`'s current verdict.
-pub fn record_nat_status(status: &str, public_addr: Option<&str>) {
-    with_live(|live| {
-        live.nat_status = status.to_string();
-        live.nat_public_addr = public_addr.map(ToString::to_string);
-    });
-}
-
-/// Record the outcome of one `AutoNAT` dial-back probe.
-pub fn record_nat_probe(success: bool) {
-    with_live(|live| {
-        if success {
-            live.nat_probe_successes = live.nat_probe_successes.saturating_add(1);
-        } else {
-            live.nat_probe_failures = live.nat_probe_failures.saturating_add(1);
-        }
-    });
-}
-
-/// Record the outcome of one `DCUtR` hole-punch attempt.
-pub fn record_hole_punch(success: bool) {
-    with_live(|live| {
-        live.hole_punch_attempts = live.hole_punch_attempts.saturating_add(1);
-        if success {
-            live.hole_punch_successes = live.hole_punch_successes.saturating_add(1);
-        }
-    });
-}
+mod reachability;
+pub use reachability::{
+    expire_external_addr, record_external_addr, record_external_candidate, record_hole_punch,
+    record_listen_addr, record_nat_probe, record_nat_status, record_upnp_mapped,
+    record_upnp_mapping_expired, record_upnp_status,
+};
 
 /// Record a successful ping (`rtt_ms` round-trip time in milliseconds).
 pub fn record_ping_rtt(peer_id: &str, rtt_ms: f64) {
@@ -659,7 +583,7 @@ pub use dht::{
     record_dht_routing_peers,
 };
 
-fn push_unique(list: &mut Vec<String>, value: &str) {
+pub(super) fn push_unique(list: &mut Vec<String>, value: &str) {
     if !list.iter().any(|entry| entry == value) {
         list.push(value.to_string());
     }
