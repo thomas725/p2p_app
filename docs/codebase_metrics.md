@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       168 |
-| Total Rust Lines      |    60,668 |
-| Total Rust Chars      | 2,303,078 |
-| Avg Lines/Rust File   |       361 |
-| Avg Chars/Rust File   |    13,708 |
+| Total Rust Files      |       169 |
+| Total Rust Lines      |    60,679 |
+| Total Rust Chars      | 2,303,405 |
+| Avg Lines/Rust File   |       359 |
+| Avg Chars/Rust File   |    13,629 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    41,925 |
 | Total Dart Chars      | 1,349,978 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 251 files, 103,659 lines, 3,692,812 characters
+**Grand Total:** 252 files, 103,670 lines, 3,693,139 characters
 
 ## Rust Source Files
 
@@ -44,7 +44,7 @@
 | src                     | files.rs               |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                 |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs       |     7 | 510445 | 12554 |        - |       - | flutter_rust_bridge codegen                        |
-| src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
+| src                     | friend_request.rs      |     6 | 23104 |   631 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs                 |     1 |  7384 |   202 |        - |       - | Module declarations & re-exports                   |
@@ -134,6 +134,7 @@
 | src/fmt/notices         | peer.rs                |     2 |  2742 |    92 |        - |       - | Source file                                        |
 | src/fmt/notices         | settings.rs            |     1 |  1285 |    41 |        - |       - | Source file                                        |
 | src/fmt/notices         | share.rs               |     2 | 15125 |   483 |        - |       - | Source file                                        |
+| src/friend_request      | queue.rs               |     2 |  2803 |    84 |        - |       - | Source file                                        |
 | src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs                 |     0 |   488 |    11 |        - |       - | Module declarations                                |
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
@@ -195,7 +196,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 168 files, 60,668 lines, 2,303,078 characters
+**Total:** 169 files, 60,679 lines, 2,303,405 characters
 
 ## Rust Test Files
 
@@ -209,6 +210,7 @@
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   447 | 15785 |     5 | Test file                             |
+| tests  | direct_invite.rs                   |     8 |   196 |     1 | Test file                             |
 | tests  | emoji.rs                           |     9 |   250 |     1 | Test file                             |
 | tests  | files_chip.rs                      |    14 |   423 |     2 | Test file                             |
 | tests  | files_helpers.rs                   |    17 |   471 |     1 | Test file                             |
@@ -300,7 +302,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 98 test files, 53,630 lines, 1,837,553 characters
+**Total:** 99 test files, 53,638 lines, 1,837,749 characters
 
 ## Dart Source Files
 
