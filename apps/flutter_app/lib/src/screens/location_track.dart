@@ -10,7 +10,6 @@ import 'dart:async' show unawaited;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
-import 'package:p2p_app_flutter/src/rust/location.dart';
 import 'package:p2p_app_flutter/src/rust/location/track.dart'
     show LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/util/attachments.dart'
