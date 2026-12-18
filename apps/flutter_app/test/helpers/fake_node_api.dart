@@ -1475,6 +1475,10 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No shares yet.');
   }
 
+  @override
+  Future<String> emptyGroupListPlaceholder() =>
+      Future.value('No groups yet. Create or join one!');
+
   Future<String> Function()? noShareManifestPlaceholderOverride;
   @override
   Future<String> noShareManifestPlaceholder() {

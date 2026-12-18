@@ -547,6 +547,10 @@ class FrbNodeApi implements NodeApi {
   Future<String> noSharesYetPlaceholder() => bridge.noSharesYetPlaceholder();
 
   @override
+  Future<String> emptyGroupListPlaceholder() async =>
+      'No groups yet. Create or join one!';
+
+  @override
   Future<String> noShareManifestPlaceholder() =>
       bridge.noShareManifestPlaceholder();
 

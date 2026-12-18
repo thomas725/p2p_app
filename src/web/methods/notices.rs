@@ -262,6 +262,7 @@ fn placeholder_notices(method: &str) -> Result<Value, String> {
         }
         "offlineLabel" => ok(crate::fmt::offline_label().to_owned()),
         "noSharesYetPlaceholder" => ok(crate::fmt::no_shares_yet_placeholder().to_owned()),
+        "emptyGroupListPlaceholder" => ok(crate::fmt::empty_group_list_placeholder().to_owned()),
         "noShareManifestPlaceholder" => ok(crate::fmt::no_share_manifest_placeholder().to_owned()),
         "shareManifestEmptyPlaceholder" => {
             ok(crate::fmt::share_manifest_empty_placeholder().to_owned())

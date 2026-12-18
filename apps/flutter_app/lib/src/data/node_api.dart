@@ -442,6 +442,7 @@ abstract class NodeApi {
   Future<String> serviceNotRunningPlaceholder();
   Future<String> offlineLabel();
   Future<String> noSharesYetPlaceholder();
+  Future<String> emptyGroupListPlaceholder();
   Future<String> noShareManifestPlaceholder();
   Future<String> shareManifestEmptyPlaceholder();
   Future<String> noShareGrantsPlaceholder();

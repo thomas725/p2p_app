@@ -103,3 +103,9 @@ pub const fn delete_message_confirm_body() -> &'static str {
 pub const fn delete_message_confirm_button() -> &'static str {
     "Delete"
 }
+
+/// Placeholder shown when no groups exist.
+#[must_use]
+pub const fn empty_group_list_placeholder() -> &'static str {
+    "No groups yet. Create or join one!"
+}

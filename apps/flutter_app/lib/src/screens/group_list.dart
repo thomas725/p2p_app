@@ -152,9 +152,12 @@ class _GroupListState extends State<GroupList> {
         children: [
           Icon(Icons.groups_outlined, size: 48, color: Colors.grey[400]),
           const SizedBox(height: 8),
-          Text(
-            'No groups yet. Create or join one!',
-            style: TextStyle(color: Colors.grey[500]),
+          FutureBuilder<String>(
+            future: widget.nodeApi.emptyGroupListPlaceholder(),
+            builder: (context, snapshot) => Text(
+              snapshot.data ?? 'No groups yet. Create or join one!',
+              style: TextStyle(color: Colors.grey[500]),
+            ),
           ),
         ],
       ),
