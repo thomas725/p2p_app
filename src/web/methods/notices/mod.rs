@@ -303,14 +303,7 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         return placeholder_notices(method);
     }
     match method {
-        "messagesCopiedNotice" => {
-            #[derive(serde::Deserialize)]
-            struct P {
-                count: u32,
-            }
-            let p: P = parse(params)?;
-            ok(api::messages_copied_notice(p.count))
-        }
+        "messagesCopiedNotice" => count_notice(params, api::messages_copied_notice),
         "dmSendFailedNotice" => error_notice(params, crate::fmt::dm_send_failed_notice),
         "groupSendFailedNotice" => error_notice(params, crate::fmt::group_send_failed_notice),
         "groupAttachmentSendFailedNotice" => {
@@ -338,7 +331,9 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
             ok(crate::fmt::device_intro_sent_notice(&p.label))
         }
         "messageEditFailedNotice" => error_notice(params, crate::fmt::message_edit_failed_notice),
-        "messageDeleteFailedNotice" => error_notice(params, crate::fmt::message_delete_failed_notice),
+        "messageDeleteFailedNotice" => {
+            error_notice(params, crate::fmt::message_delete_failed_notice)
+        }
         "messageDeleteSummaryNotice" => {
             #[derive(serde::Deserialize)]
             #[serde(rename_all = "camelCase")]

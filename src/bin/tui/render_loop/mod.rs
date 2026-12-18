@@ -17,10 +17,6 @@ use tokio::sync::mpsc;
 
 mod popup;
 
-/// The popup to render, highest precedence first: device-binding intro, friend
-/// request, group leave, message deletion, share deletion, share symlink
-/// override, live call overlay, then ad-hoc `state.popup` text.
-
 /// Project the broadcast-chat `DisplayMessage` history into the text + sender
 /// columns the render layer consumes.
 fn message_texts(
