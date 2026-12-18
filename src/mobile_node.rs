@@ -459,13 +459,73 @@ pub struct MobilePeerRecord {
 }
 
 mod peers;
-pub use peers::{dial_peer, disconnect_peer, get_known_peers, lookup_peer};
+
+/// Get all known peers from the database with nickname info.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn get_known_peers() -> Result<Vec<MobilePeerRecord>, String> {
+    peers::get_known_peers()
+}
+
+/// Dial a peer by multiaddr (manual peer address entry, US-053).
+///
+/// # Errors
+/// Returns an error if the address is invalid or the node is not running.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn dial_peer(address: String) -> Result<(), String> {
+    peers::dial_peer(address)
+}
+
+/// Look up a peer through the public DHT by its canonical `PeerId`.
+///
+/// # Errors
+/// Returns an error for an invalid/blocklisted ID or when the node is not
+/// running.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn lookup_peer(peer_id: String) -> Result<(), String> {
+    peers::lookup_peer(&peer_id)
+}
+
+/// Drop the live connection to a peer (blocklist toggle, US-054).
+#[flutter_rust_bridge::frb(ignore)]
+pub fn disconnect_peer(peer_id: &str) {
+    peers::disconnect_peer(peer_id);
+}
 
 mod messages_io;
-pub use messages_io::{
-    load_broadcast_messages, load_dm_messages, save_outgoing_broadcast, save_outgoing_dm,
-};
 pub(crate) use messages_io::{save_outgoing_broadcast_attached, save_outgoing_dm_attached};
+
+/// Load broadcast messages (newest-first from DB, reversed to chronological).
+#[flutter_rust_bridge::frb(ignore)]
+pub fn load_broadcast_messages(limit: i64) -> Result<Vec<ChatMessage>, String> {
+    messages_io::load_broadcast_messages(limit)
+}
+
+/// Load DM history with a specific peer (already oldest-first in DB).
+#[flutter_rust_bridge::frb(ignore)]
+pub fn load_dm_messages(peer_id: String, limit: i64) -> Result<Vec<ChatMessage>, String> {
+    messages_io::load_dm_messages(&peer_id, limit)
+}
+
+/// Save an outgoing broadcast message, persist to DB, and send via swarm.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn save_outgoing_broadcast(
+    content: String,
+    attachment_path: Option<String>,
+    reply_to: Option<crate::ReplyRef>,
+) -> Result<ChatMessage, String> {
+    messages_io::save_outgoing_broadcast(content, attachment_path, reply_to)
+}
+
+/// Save an outgoing DM, persist to DB, and send via swarm.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn save_outgoing_dm(
+    peer_id: String,
+    content: String,
+    attachment_path: Option<String>,
+    reply_to: Option<crate::ReplyRef>,
+) -> Result<ChatMessage, String> {
+    messages_io::save_outgoing_dm(peer_id, content, attachment_path, reply_to)
+}
 
 /// Fields for persisting one incoming broadcast or DM (internal; the FRB
 /// wrapper in [`crate::api`] takes the same values as separate named args so
@@ -493,7 +553,12 @@ pub struct IncomingMessageData {
 }
 
 mod incoming;
-pub use incoming::save_incoming_message;
+
+/// Save an incoming message (broadcast or DM) to the database.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn save_incoming_message(data: IncomingMessageData) -> Result<ChatMessage, String> {
+    incoming::save_incoming_message(data)
+}
 
 #[flutter_rust_bridge::frb(ignore)]
 mod interactions;

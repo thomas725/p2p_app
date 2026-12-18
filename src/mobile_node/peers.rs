@@ -5,8 +5,7 @@ use crate::types::SwarmCommand;
 use chrono::TimeZone as _;
 
 /// Get all known peers from the database with nickname info.
-#[flutter_rust_bridge::frb(ignore)]
-pub fn get_known_peers() -> Result<Vec<MobilePeerRecord>, String> {
+pub(super) fn get_known_peers() -> Result<Vec<MobilePeerRecord>, String> {
     let known = crate::load_peers().map_err(|e| e.to_string())?;
     Ok(known
         .into_iter()
@@ -38,8 +37,7 @@ pub fn get_known_peers() -> Result<Vec<MobilePeerRecord>, String> {
 ///
 /// # Errors
 /// Returns an error if the address is invalid or the node is not running.
-#[flutter_rust_bridge::frb(ignore)]
-pub fn dial_peer(address: String) -> Result<(), String> {
+pub(super) fn dial_peer(address: String) -> Result<(), String> {
     if !blocking_send_cmd(SwarmCommand::Dial { address }) {
         return Err("Failed to queue dial: node not running".into());
     }
@@ -54,8 +52,7 @@ pub fn dial_peer(address: String) -> Result<(), String> {
 /// # Errors
 /// Returns an error for an invalid/blocklisted ID or when the node is not
 /// running.
-#[flutter_rust_bridge::frb(ignore)]
-pub fn lookup_peer(peer_id: String) -> Result<(), String> {
+pub(super) fn lookup_peer(peer_id: &str) -> Result<(), String> {
     let target = peer_id
         .parse::<libp2p::PeerId>()
         .map_err(|e| format!("invalid peer ID: {e}"))?;
@@ -73,8 +70,7 @@ pub fn lookup_peer(peer_id: String) -> Result<(), String> {
 ///
 /// Best-effort: when the node is not running there is nothing to disconnect.
 /// `try_send` keeps this callable from the sync FRB surface.
-#[flutter_rust_bridge::frb(ignore)]
-pub fn disconnect_peer(peer_id: &str) {
+pub(super) fn disconnect_peer(peer_id: &str) {
     if !try_send_cmd(SwarmCommand::DisconnectPeer {
         peer_id: peer_id.to_string(),
     }) {

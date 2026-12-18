@@ -11,8 +11,7 @@ use crate::{
 };
 
 /// Load broadcast messages (newest-first from DB, reversed to chronological).
-#[flutter_rust_bridge::frb(ignore)]
-pub fn load_broadcast_messages(limit: i64) -> Result<Vec<ChatMessage>, String> {
+pub(super) fn load_broadcast_messages(limit: i64) -> Result<Vec<ChatMessage>, String> {
     // `limit` is a message count; clamp a negative/wrapping value to the
     // maximum so the loader simply returns every available row.
     let limit_usize = usize::try_from(limit).unwrap_or(usize::MAX);
@@ -24,12 +23,11 @@ pub fn load_broadcast_messages(limit: i64) -> Result<Vec<ChatMessage>, String> {
 }
 
 /// Load DM history with a specific peer (already oldest-first in DB).
-#[flutter_rust_bridge::frb(ignore)]
-pub fn load_dm_messages(peer_id: String, limit: i64) -> Result<Vec<ChatMessage>, String> {
+pub(super) fn load_dm_messages(peer_id: &str, limit: i64) -> Result<Vec<ChatMessage>, String> {
     // `limit` is a message count; clamp a negative/wrapping value to the
     // maximum so the loader simply returns every available row.
     let limit_usize = usize::try_from(limit).unwrap_or(usize::MAX);
-    let msgs = load_direct_messages(&peer_id, limit_usize).map_err(|e| e.to_string())?;
+    let msgs = load_direct_messages(peer_id, limit_usize).map_err(|e| e.to_string())?;
     let mut out: Vec<ChatMessage> = msgs.into_iter().map(message_to_chat).collect();
     mark_confirmed(&mut out);
     hydrate_reactions(&mut out);
@@ -38,8 +36,7 @@ pub fn load_dm_messages(peer_id: String, limit: i64) -> Result<Vec<ChatMessage>,
 
 /// Save an outgoing broadcast message, persist to DB, and send via swarm.
 /// Returns the saved `ChatMessage`.
-#[flutter_rust_bridge::frb(ignore)]
-pub fn save_outgoing_broadcast(
+pub(super) fn save_outgoing_broadcast(
     content: String,
     attachment_path: Option<String>,
     reply_to: Option<crate::ReplyRef>,
@@ -108,8 +105,7 @@ pub fn save_outgoing_broadcast_attached(
 
 /// Save an outgoing DM, persist to DB, and send via swarm.
 /// Returns the saved `ChatMessage`.
-#[flutter_rust_bridge::frb(ignore)]
-pub fn save_outgoing_dm(
+pub(super) fn save_outgoing_dm(
     peer_id: String,
     content: String,
     attachment_path: Option<String>,

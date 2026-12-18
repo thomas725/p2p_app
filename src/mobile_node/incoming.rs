@@ -11,8 +11,7 @@ use crate::{CHAT_TOPIC, p2plog_debug, save_message_with_meta};
 /// the returned [`ChatMessage`] only (never written to the database), matching
 /// the TUI's in-memory rendering. `encrypted` is the live US-042 flag and *is*
 /// persisted, so a reloaded DM still shows the lock marker.
-#[flutter_rust_bridge::frb(ignore)]
-pub fn save_incoming_message(data: IncomingMessageData) -> Result<ChatMessage, String> {
+pub(super) fn save_incoming_message(data: IncomingMessageData) -> Result<ChatMessage, String> {
     let IncomingMessageData {
         content,
         peer_id,
