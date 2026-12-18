@@ -1,0 +1,32 @@
+/// Map a wheel notch to the arrow key that drives list selection.
+pub(super) fn wheel_selection_key(scroll_dir: &str) -> Option<crossterm::event::KeyCode> {
+    match scroll_dir {
+        "up" => Some(crossterm::event::KeyCode::Up),
+        "down" => Some(crossterm::event::KeyCode::Down),
+        _ => None,
+    }
+}
+
+pub(super) fn compute_new_peer_selection(
+    key_code: crossterm::event::KeyCode,
+    current_selection: usize,
+    peer_count: usize,
+    page_size: usize,
+) -> usize {
+    if peer_count == 0 {
+        return 0;
+    }
+    let last = peer_count.saturating_sub(1);
+    let page_size = page_size.max(1);
+    match key_code {
+        crossterm::event::KeyCode::Up => current_selection.saturating_sub(1),
+        crossterm::event::KeyCode::Down => current_selection.saturating_add(1).min(last),
+        crossterm::event::KeyCode::PageUp => current_selection.saturating_sub(page_size),
+        crossterm::event::KeyCode::PageDown => {
+            current_selection.saturating_add(page_size).min(last)
+        }
+        crossterm::event::KeyCode::Home => 0,
+        crossterm::event::KeyCode::End => last,
+        _ => current_selection,
+    }
+}
