@@ -11522,3 +11522,29 @@ async fn test_enter_on_empty_chat_input_does_not_send() {
         "no message should be sent"
     );
 }
+
+#[tokio::test]
+async fn test_enter_on_chat_input_clears_draft() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, mut swarm_cmd_rx) = mpsc::channel(4);
+    let (render_tx, _) = mpsc::channel(1);
+    for c in "hello".chars() {
+        let _ = process_key_event(
+            KeyEvent::new(KeyCode::Char(c), KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+    }
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Enter, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    let text = state.lock().await.chat_input.lines().join("\n");
+    assert!(text.is_empty(), "draft should clear after send");
+    let _ = swarm_cmd_rx.try_recv();
+}
