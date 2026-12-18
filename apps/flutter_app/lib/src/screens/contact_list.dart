@@ -28,9 +28,6 @@ class PendingFriendRequestView {
   final String notice;
 }
 
-const _kFriendsLabel = 'Friends';
-const _kFriendRequestsLabel = 'Friend requests';
-const _kDiscoveredPeersLabel = 'Discovered peers';
 const _kNoFriendsLabel = 'No friends yet.';
 const _kNoPendingFriendRequestsLabel = 'No pending friend requests.';
 const _kNoDiscoveredPeersLabel = 'No discovered peers.';
@@ -528,15 +525,21 @@ class ContactListState extends State<ContactList> {
               ? _emptyState()
               : ListView(
                   children: [
-                    _sectionHeader(context, _kFriendsLabel, friends.length),
+                    _sectionHeader(
+                      context,
+                      nodeApi.friendsSectionLabel(count: friends.length),
+                      'Friends (${friends.length})',
+                    ),
                     if (friends.isEmpty)
                       _sectionEmpty(_kNoFriendsLabel)
                     else
                       _contactsTable(friends),
                     _sectionHeader(
                       context,
-                      _kFriendRequestsLabel,
-                      widget.pendingFriendRequests.length,
+                      nodeApi.friendRequestsSectionLabel(
+                        count: widget.pendingFriendRequests.length,
+                      ),
+                      'Friend requests (${widget.pendingFriendRequests.length})',
                     ),
                     if (!hasRequests)
                       _sectionEmpty(_kNoPendingFriendRequestsLabel)
@@ -544,8 +547,10 @@ class ContactListState extends State<ContactList> {
                       ...widget.pendingFriendRequests.map(_friendRequestRow),
                     _sectionHeader(
                       context,
-                      _kDiscoveredPeersLabel,
-                      discovered.length,
+                      nodeApi.discoveredPeersSectionLabel(
+                        count: discovered.length,
+                      ),
+                      'Discovered peers (${discovered.length})',
                     ),
                     if (discovered.isEmpty)
                       _sectionEmpty(_kNoDiscoveredPeersLabel)
@@ -558,14 +563,21 @@ class ContactListState extends State<ContactList> {
     );
   }
 
-  Widget _sectionHeader(BuildContext context, String title, int count) {
+  Widget _sectionHeader(
+    BuildContext context,
+    Future<String> future,
+    String fallback,
+  ) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-      child: Text(
-        '$title ($count)',
-        style: Theme.of(
-          context,
-        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+      child: FutureBuilder<String>(
+        future: future,
+        builder: (context, snapshot) => Text(
+          snapshot.data ?? fallback,
+          style: Theme.of(
+            context,
+          ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        ),
       ),
     );
   }
