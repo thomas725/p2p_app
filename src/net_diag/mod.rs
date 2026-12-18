@@ -413,7 +413,6 @@ pub use reachability::{
 
 mod relay;
 use relay::address_has_ip;
-use relay::reachability_label;
 pub use relay::{
     expire_relay_reservation, is_loopback_addr, record_relay_reservation, record_relay_status,
 };
@@ -432,7 +431,6 @@ pub(super) fn push_unique(list: &mut Vec<String>, value: &str) {
 }
 
 mod interfaces;
-use interfaces::cached_interfaces;
 pub use interfaces::{group_interfaces, interfaces};
 
 #[cfg(test)]
