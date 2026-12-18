@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       186 |
-| Total Rust Lines      |    60,969 |
-| Total Rust Chars      | 2,314,367 |
-| Avg Lines/Rust File   |       327 |
-| Avg Chars/Rust File   |    12,442 |
+| Total Rust Files      |       187 |
+| Total Rust Lines      |    60,976 |
+| Total Rust Chars      | 2,314,557 |
+| Avg Lines/Rust File   |       326 |
+| Avg Chars/Rust File   |    12,377 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,306 |
 | Total Dart Chars      | 1,287,482 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 269 files, 102,341 lines, 3,641,605 characters
+**Grand Total:** 270 files, 102,348 lines, 3,641,795 characters
 
 ## Rust Source Files
 
@@ -205,15 +205,16 @@
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
 | src/web                 | methods.rs             |     5 | 21950 |   632 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | mod.rs                 |     4 | 16356 |   382 |        - |       - | Module declarations                                |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | network_config.rs      |     4 |  1660 |    48 |        - |       - | Source file                                        |
 | src/web                 | node_state.rs          |     3 |  2388 |    60 |        - |       - | Source file                                        |
-| src/web                 | notices.rs             |     4 | 23705 |   558 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
+| src/web                 | shares.rs              |     4 |  7539 |   183 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 186 files, 60,969 lines, 2,314,367 characters
+**Total:** 187 files, 60,976 lines, 2,314,557 characters
 
 ## Rust Test Files
 
@@ -467,7 +468,7 @@
 | widget  | location_track_test.dart                |   193 |  6034 |     4 | Dart test file                        |
 | widget  | log_tab_test.dart                       |   201 |  6801 |     4 | Dart test file                        |
 | widget  | message_input_bar_test.dart             |    60 |  1986 |     7 | Dart test file                        |
-| widget  | messages_test.dart                      |  3609 | 110278 |    10 | Chat widget tests                     |
+| widget  | messages_test.dart                      |  3610 | 110336 |    10 | Chat widget tests                     |
 | widget  | peer_info_test.dart                     |   534 | 16075 |     9 | Peer Info widget tests                |
 | widget  | public_dht_test.dart                    |   217 |  6137 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart            |   152 |  4838 |     6 | Dart test file                        |
@@ -482,7 +483,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,260 lines, 729,835 characters
+**Total:** 62 test files, 23,261 lines, 729,893 characters
 
 ## Kotlin Source Files
 
