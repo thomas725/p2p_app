@@ -616,3 +616,13 @@ fn dispatches_name_origin_received_only() {
     .expect("nameOrigin");
     assert_eq!(actual["label"], json!("Received nickname"));
 }
+
+#[test]
+fn dispatches_name_origin_generated() {
+    let actual = methods::dispatch(
+        "nameOrigin",
+        json!({"localNickname": null, "receivedNickname": null}),
+    )
+    .expect("nameOrigin");
+    assert_eq!(actual["label"], json!("Generated petname"));
+}
