@@ -2,6 +2,7 @@
 pub(super) use super::group_message_load::format_group_messages_from_db;
 pub use super::group_message_load::load_group_messages_for;
 use super::share_actions::click::handle_share_row_click;
+use super::settings_actions::handle_settings_row_click;
 use super::state::AppState;
 use super::state::trim_history;
 use p2p_app::p2plog_debug;
@@ -391,11 +392,6 @@ fn handle_message_click(
         _ => false,
     }
 }
-
-/// Open the Peer Info tab for a clickable row on the combined Info tab.
-///
-/// The Info tab wraps its rows in two independently sized panes, so hit-testing
-use super::settings_actions::handle_settings_row_click;
 
 /// Handles left mouse button clicks
 pub fn handle_mouse_left_click(
