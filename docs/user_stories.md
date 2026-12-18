@@ -29,6 +29,11 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   send and receive group messages, keep group history in sync, reply/react,
   edit/delete my own local copies, and see unread state. (`group_chat_session_test.dart`
   incl. select-copy/delete simulations, TUI group + delete-flow usage-simulation tests)
+- **Local-only delete:** As a user, deleting my sent message removes it only on
+  this device after a count-aware confirmation; other peers keep their copies and
+  no retraction is sent. (messages delete-flow integration test, shared delete
+  notice/title web-dispatch cases, Flutter delete-dialog usage-simulation test,
+  TUI delete prompt tests)
 - **Unread banner:** As a user, when new messages arrive while scrolled up, I
   see a clear unread count and can jump to the latest messages. (TUI unread
   banner render/label tests; Flutter `messages_test.dart`,
