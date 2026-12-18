@@ -30,4 +30,13 @@ fn contacts_section_labels_are_stable() {
         fmt::discovered_peers_section_label(1),
         "Discovered peers (1)"
     );
+    assert_eq!(fmt::no_friends_yet_placeholder(), "No friends yet.");
+    assert_eq!(
+        fmt::no_pending_friend_requests_placeholder(),
+        "No pending friend requests."
+    );
+    assert_eq!(
+        fmt::no_discovered_peers_placeholder(),
+        "No discovered peers."
+    );
 }
