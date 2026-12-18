@@ -1,5 +1,6 @@
 //! Share-actions facade (split into submodules).
 
+pub mod click;
 pub mod creation;
 pub mod discovery;
 pub mod grants;
