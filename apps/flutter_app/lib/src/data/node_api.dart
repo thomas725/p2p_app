@@ -448,6 +448,7 @@ abstract class NodeApi {
   Future<String> noFriendsYetPlaceholder();
   Future<String> noPendingFriendRequestsPlaceholder();
   Future<String> noDiscoveredPeersPlaceholder();
+  Future<String> contactsEmptyPlaceholder({required bool searchActive});
   Future<String> noShareManifestPlaceholder();
   Future<String> shareManifestEmptyPlaceholder();
   Future<String> noShareGrantsPlaceholder();

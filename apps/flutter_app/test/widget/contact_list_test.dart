@@ -1079,8 +1079,8 @@ void _muteMarkerTests() {
   testWidgets('shows Rust-provided empty contacts placeholder', (tester) async {
     final previous = nodeApi;
     final fake = FakeNodeApi()
-      ..noContactsYetPlaceholderOverride = () =>
-          Future.value('No people here yet');
+      ..contactsEmptyPlaceholderOverride = ({required bool searchActive}) =>
+          Future.value(searchActive ? 'No match here' : 'No people here yet');
     nodeApi = fake;
     addTearDown(() {
       nodeApi = previous;

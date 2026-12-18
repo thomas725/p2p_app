@@ -1508,6 +1508,19 @@ class FakeNodeApi implements NodeApi {
   Future<String> noDiscoveredPeersPlaceholder() =>
       Future.value('No discovered peers.');
 
+  Future<String> Function({required bool searchActive})?
+  contactsEmptyPlaceholderOverride;
+
+  @override
+  Future<String> contactsEmptyPlaceholder({required bool searchActive}) {
+    _record('contactsEmptyPlaceholder', '$searchActive');
+    final override = contactsEmptyPlaceholderOverride;
+    if (override != null) return override(searchActive: searchActive);
+    return Future.value(
+      searchActive ? 'No contacts match.' : 'No contacts yet.',
+    );
+  }
+
   Future<String> Function()? noShareManifestPlaceholderOverride;
   @override
   Future<String> noShareManifestPlaceholder() {

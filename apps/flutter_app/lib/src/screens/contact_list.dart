@@ -222,8 +222,10 @@ class ContactListState extends State<ContactList> {
 
   Future<void> _loadEmptyLabels() async {
     try {
-      final empty = await nodeApi.noContactsYetPlaceholder();
-      final noMatch = await nodeApi.noContactsMatchPlaceholder();
+      final empty = await nodeApi.contactsEmptyPlaceholder(searchActive: false);
+      final noMatch = await nodeApi.contactsEmptyPlaceholder(
+        searchActive: true,
+      );
       final noFriends = await nodeApi.noFriendsYetPlaceholder();
       final noPending = await nodeApi.noPendingFriendRequestsPlaceholder();
       final noDiscovered = await nodeApi.noDiscoveredPeersPlaceholder();

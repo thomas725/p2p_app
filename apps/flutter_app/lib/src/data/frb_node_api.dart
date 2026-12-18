@@ -567,6 +567,10 @@ class FrbNodeApi implements NodeApi {
   Future<String> noDiscoveredPeersPlaceholder() async => 'No discovered peers.';
 
   @override
+  Future<String> contactsEmptyPlaceholder({required bool searchActive}) async =>
+      searchActive ? 'No contacts match.' : 'No contacts yet.';
+
+  @override
   Future<String> noShareManifestPlaceholder() =>
       bridge.noShareManifestPlaceholder();
 

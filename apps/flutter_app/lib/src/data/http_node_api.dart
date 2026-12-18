@@ -1248,6 +1248,11 @@ class HttpNodeApi implements NodeApi {
       await _call('noDiscoveredPeersPlaceholder') as String;
 
   @override
+  Future<String> contactsEmptyPlaceholder({required bool searchActive}) async =>
+      await _call('contactsEmptyPlaceholder', {'searchActive': searchActive})
+          as String;
+
+  @override
   Future<String> noShareManifestPlaceholder() async =>
       await _call('noShareManifestPlaceholder') as String;
 
