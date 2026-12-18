@@ -455,6 +455,7 @@ fn test_share_delete_prompt_renders_cancel_hint() {
 
     let text = super::popup::render_popup_text(&state).expect("share delete prompt text");
     assert!(text.contains("Delete share \"Docs\"?"));
+    assert!(text.contains("removes the share, its entries and grants from this device"));
     assert!(text.contains("Confirm with y/Enter"));
     assert!(text.contains("n/Esc"));
 }
