@@ -99,6 +99,8 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "deleteMessageCancelButton"
                 | "shareDeleteFailedNotice"
                 | "shareDeletedNotice"
+                | "shareDeleteConfirmTitle"
+                | "shareDeleteConfirmBody"
                 | "shareCreateFailedNotice"
                 | "shareCreatedNotice"
                 | "shareBindFolderFailedNotice"

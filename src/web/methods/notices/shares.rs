@@ -100,6 +100,8 @@ pub(super) fn share_notices(method: &str, params: Value) -> Result<Value, String
         | "shareDiscoveredAddFailedNotice" => share_submission_notices(method, params),
         "shareDeleteFailedNotice" => error_notice(params, api::share_delete_failed_notice),
         "shareDeletedNotice" => name_notice(params, api::share_deleted_notice),
+        "shareDeleteConfirmTitle" => name_notice(params, api::share_delete_confirm_title),
+        "shareDeleteConfirmBody" => ok(api::share_delete_confirm_body().to_owned()),
         "shareCreateFailedNotice" => error_notice(params, api::share_create_failed_notice),
         "shareCreatedNotice" => name_notice(params, api::share_created_notice),
         "shareBindFolderFailedNotice" => error_notice(params, api::share_bind_folder_failed_notice),

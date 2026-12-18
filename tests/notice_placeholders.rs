@@ -41,7 +41,6 @@ fn contacts_section_labels_are_stable() {
     );
 }
 
-
 #[test]
 fn share_delete_confirm_strings_are_stable() {
     assert_eq!(

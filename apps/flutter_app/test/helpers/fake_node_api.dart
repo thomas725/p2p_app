@@ -1824,6 +1824,14 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> shareDeleteConfirmTitle({required String name}) async =>
+      'Delete share "$name"?';
+
+  @override
+  Future<String> shareDeleteConfirmBody() async =>
+      'This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy.';
+
+  @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       'Friend requests ($count)';
 
