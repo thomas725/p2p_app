@@ -5,9 +5,11 @@
 
 mod message;
 mod share;
+mod ui;
 
 pub use message::*;
 pub use share::*;
+pub use ui::*;
 
 /// Canonical error text shown when creating a group fails.
 #[must_use]
