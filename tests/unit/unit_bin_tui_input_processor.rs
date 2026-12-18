@@ -11487,3 +11487,20 @@ async fn test_backspace_deletes_chat_input() {
     let text = state.lock().await.chat_input.lines().join("\n");
     assert_eq!(text, "h");
 }
+
+#[tokio::test]
+async fn test_esc_in_chat_keeps_input() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+    state.lock().await.chat_input.insert_str("hi");
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Esc, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    let text = state.lock().await.chat_input.lines().join("\n");
+    assert_eq!(text, "hi");
+}
