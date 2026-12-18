@@ -188,6 +188,12 @@ fn test_compute_peer_selection_down_on_empty_list() {
 }
 
 #[test]
+fn test_compute_peer_selection_page_size_zero_treated_as_one() {
+    assert_eq!(compute_new_peer_selection(KeyCode::PageDown, 0, 10, 0), 1);
+    assert_eq!(compute_new_peer_selection(KeyCode::PageUp, 2, 10, 0), 1);
+}
+
+#[test]
 fn test_compute_peer_selection_page_down() {
     // Moves by exactly one page, clamped to the last row.
     assert_eq!(compute_new_peer_selection(KeyCode::PageDown, 0, 30, 10), 10);
