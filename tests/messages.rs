@@ -595,3 +595,29 @@ fn test_edit_then_delete_outgoing_message_flow() {
         assert!(!deleted_again);
     });
 }
+
+#[serial]
+#[test]
+fn test_delete_summary_notice_reflects_local_delete_flow() {
+    with_test_db(|| {
+        let meta = MessageMeta {
+            msg_id: Some("m2".into()),
+            ..MessageMeta::default()
+        };
+        let msg = p2p_app::save_message_with_meta("bye", None, "chat", false, None, meta).unwrap();
+        p2p_app::messages::mark_message_sent(msg.id).unwrap();
+
+        let deleted = p2p_app::messages::mark_message_deleted(msg.id).unwrap();
+        assert!(deleted);
+
+        // Frontends show this shared notice after a local-only delete.
+        assert_eq!(
+            p2p_app::fmt::message_delete_summary_notice(1, 0),
+            "Deleted 1 sent message on this device"
+        );
+        assert_eq!(
+            p2p_app::fmt::message_delete_summary_notice(2, 1),
+            "Deleted 2 sent messages on this device; 1 failed"
+        );
+    });
+}
