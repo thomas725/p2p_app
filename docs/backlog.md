@@ -108,13 +108,10 @@ own archive entries.
   isolated fix in build/FRB wiring or test target split (careful: must keep
   Android/Flutter `cdylib` builds working).
 
-- [ ] `apps/flutter_app/lib/src/data/frb_node_api.dart` still carries local
-  fallback strings for `directInviteCopiedNotice` /
-  `directInviteNotAcceptedNotice` because FRB regen produced inconsistent
-  module-qualified bindings for the split `api/` modules. The web/HTTP, TUI and
-  Rust/web-dispatch paths use the shared Rust notices; native FRB should be
-  regenerated/wired to the same `api::notices` functions when a clean regen is
-  possible.
+- [x] `apps/flutter_app/lib/src/data/frb_node_api.dart` wired
+  `directInviteCopiedNotice` / `directInviteNotAcceptedNotice` to the generated
+  `api/notices.dart` FRB bindings (bindings already existed); no local fallback
+  strings remain.
 
 ### DHT peer/bootstrap persistence (startup)
 

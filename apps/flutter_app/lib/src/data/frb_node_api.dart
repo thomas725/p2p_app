@@ -12,6 +12,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/api.dart' as bridge;
+import 'package:p2p_app_flutter/src/rust/api/notices.dart' as notices_api;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
@@ -433,12 +434,11 @@ class FrbNodeApi implements NodeApi {
       bridge.directInviteGenerateFailedNotice(error: error);
 
   @override
-  Future<String> directInviteCopiedNotice() async =>
-      'Direct invite copied to clipboard';
+  Future<String> directInviteCopiedNotice() => notices_api.directInviteCopiedNotice();
 
   @override
-  Future<String> directInviteNotAcceptedNotice({required String error}) async =>
-      'Invite not accepted: $error';
+  Future<String> directInviteNotAcceptedNotice({required String error}) =>
+      notices_api.directInviteNotAcceptedNotice(error: error);
 
   @override
   Future<String> locationTrackLoadFailedNotice({
