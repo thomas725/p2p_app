@@ -439,3 +439,36 @@ fn dispatches_is_at_bottom() {
     .expect("isAtBottom");
     assert_eq!(actual, json!(true));
 }
+
+#[test]
+fn dispatches_format_clipboard_message() {
+    let actual = methods::dispatch(
+        "formatClipboardMessage",
+        json!({
+            "senderNickname": "Alice",
+            "peerId": "peer-1",
+            "isOwn": false,
+            "content": "hello",
+            "edited": true,
+            "timestamp": "2026-01-02 03:04",
+            "reply": null,
+            "attachmentName": null,
+            "attachmentSize": null
+        }),
+    )
+    .expect("formatClipboardMessage");
+    let expected = p2p_app::mobile_api::format_clipboard_message(
+        p2p_app::mobile_api::FormatClipboardMessageParams {
+            sender_nickname: Some("Alice".to_string()),
+            peer_id: Some("peer-1".to_string()),
+            is_own: false,
+            content: "hello".to_string(),
+            edited: true,
+            timestamp: "2026-01-02 03:04".to_string(),
+            reply: None,
+            attachment_name: None,
+            attachment_size: None,
+        },
+    );
+    assert_eq!(actual, json!(expected));
+}
