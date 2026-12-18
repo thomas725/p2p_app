@@ -11427,3 +11427,20 @@ async fn test_tab_cycles_tabs() {
     let after = state.lock().await.active_tab;
     assert_ne!(before, after, "Tab should cycle tabs");
 }
+
+#[tokio::test]
+async fn test_backtab_cycles_tabs() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+    let before = state.lock().await.active_tab;
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::BackTab, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    let after = state.lock().await.active_tab;
+    assert_ne!(before, after, "BackTab should cycle tabs");
+}
