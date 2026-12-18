@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       202 |
+| Total Rust Files      |       201 |
 | Total Rust Lines      |    61,225 |
-| Total Rust Chars      | 2,323,252 |
-| Avg Lines/Rust File   |       303 |
-| Avg Chars/Rust File   |    11,501 |
+| Total Rust Chars      | 2,323,325 |
+| Avg Lines/Rust File   |       304 |
+| Avg Chars/Rust File   |    11,558 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,487 |
 | Total Dart Chars      | 1,293,678 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 285 files, 102,778 lines, 3,656,686 characters
+**Grand Total:** 284 files, 102,778 lines, 3,656,759 characters
 
 ## Rust Source Files
 
@@ -77,12 +77,11 @@
 | src/api                 | mod.rs                 |     3 |  2565 |    74 |        - |       - | FRB API surface                                    |
 | src/api                 | node.rs                |     2 |  9379 |   273 |        - |       - | Source file                                        |
 | src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/api/notices         | call.rs                |     1 |   174 |     5 |        - |       - | Source file                                        |
 | src/api/notices         | friend.rs              |     1 |  3382 |   101 |        - |       - | Source file                                        |
 | src/api/notices         | group.rs               |     1 |  1323 |    41 |        - |       - | Source file                                        |
 | src/api/notices         | location.rs            |     1 |  1073 |    29 |        - |       - | Source file                                        |
 | src/api/notices         | message.rs             |     1 |  2493 |    77 |        - |       - | Source file                                        |
-| src/api/notices         | mod.rs                 |     1 |  2759 |    98 |        - |       - | Module declarations                                |
+| src/api/notices         | mod.rs                 |     1 |  2907 |   102 |        - |       - | Module declarations                                |
 | src/api/notices         | network.rs             |     1 |   945 |    29 |        - |       - | Network size classification                        |
 | src/api/notices         | settings.rs            |     1 |   849 |    23 |        - |       - | Source file                                        |
 | src/api/notices         | share.rs               |     2 |  9419 |   278 |        - |       - | Source file                                        |
@@ -90,7 +89,7 @@
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
-| src/bin                 | p2p_chat_tui.rs        |     6 | 14503 |   404 |        - |       - | Main TUI application entry point                   |
+| src/bin                 | p2p_chat_tui.rs        |     6 | 14533 |   405 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs        |     4 |  8227 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click.rs               |     3 |  1877 |    42 |        - |       - | Source file                                        |
@@ -125,7 +124,8 @@
 | src/bin/tui             | peers.rs               |     6 |  3313 |    96 |        - |       - | Peer management & tracking                         |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7813 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 18713 |   487 |        - |       - | Source file                                        |
-| src/bin/tui             | scroll_handlers.rs     |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
+| src/bin/tui             | scroll_handlers.rs     |     4 | 22119 |   594 |        - |       - | Scroll & hover-aware navigation                    |
+| src/bin/tui             | scroll_selection.rs    |     3 |  1160 |    32 |        - |       - | Source file                                        |
 | src/bin/tui             | settings_actions.rs    |     4 |  8981 |   227 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/bin/tui             | state.rs               |     4 | 31286 |   667 |        - |       - | Shared application state                           |
@@ -139,11 +139,10 @@
 | src/file_transfer       | serve.rs               |     5 |  2431 |    63 |        - |       - | Source file                                        |
 | src/files               | gc.rs                  |     3 |  8029 |   197 |        - |       - | Source file                                        |
 | src/files               | receive.rs             |     6 |  6578 |   176 |        - |       - | Source file                                        |
-| src/fmt/notices         | direct_invite.rs       |     1 |   556 |    17 |        - |       - | Source file                                        |
 | src/fmt/notices         | group.rs               |     1 |  1395 |    47 |        - |       - | Source file                                        |
 | src/fmt/notices         | location.rs            |     1 |  1002 |    29 |        - |       - | Source file                                        |
 | src/fmt/notices         | message.rs             |     2 |  4138 |   143 |        - |       - | Source file                                        |
-| src/fmt/notices         | mod.rs                 |     0 |   286 |    17 |        - |       - | Module declarations                                |
+| src/fmt/notices         | mod.rs                 |     1 |   798 |    33 |        - |       - | Module declarations                                |
 | src/fmt/notices         | peer.rs                |     2 |  3736 |   128 |        - |       - | Source file                                        |
 | src/fmt/notices         | settings.rs            |     1 |  1285 |    41 |        - |       - | Source file                                        |
 | src/fmt/notices         | share.rs               |     2 | 15606 |   495 |        - |       - | Source file                                        |
@@ -229,7 +228,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 202 files, 61,225 lines, 2,323,252 characters
+**Total:** 201 files, 61,225 lines, 2,323,325 characters
 
 ## Rust Test Files
 
