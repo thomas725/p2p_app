@@ -509,3 +509,10 @@ fn dispatches_quoted_header() {
     .expect("quotedHeader");
     assert_eq!(actual, json!("↳ Alice: hello"));
 }
+
+#[test]
+fn dispatches_sort_peer_ids() {
+    let actual =
+        methods::dispatch("sortPeerIds", json!({"peerIds":["b","a"]})).expect("sortPeerIds");
+    assert_eq!(actual, json!(["a", "b"]));
+}
