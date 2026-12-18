@@ -714,3 +714,9 @@ fn dispatches_validate_nickname_rejects_blank() {
         methods::dispatch("validateNickname", json!({"name":"   "})).expect("validateNickname");
     assert_eq!(actual, json!(false));
 }
+
+#[test]
+fn dispatches_validate_emoji_rejects_empty() {
+    let actual = methods::dispatch("validateEmoji", json!({"emoji":""})).expect("validateEmoji");
+    assert_eq!(actual, json!(false));
+}
