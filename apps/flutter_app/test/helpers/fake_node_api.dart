@@ -1803,8 +1803,14 @@ class FakeNodeApi implements NodeApi {
   @override
   Future<String> deleteMessageConfirmButton() => Future.value('Delete');
 
+  Future<String> Function()? deleteMessageCancelButtonOverride;
   @override
-  Future<String> deleteMessageCancelButton() => Future.value('Cancel');
+  Future<String> deleteMessageCancelButton() {
+    _record('deleteMessageCancelButton');
+    final override = deleteMessageCancelButtonOverride;
+    if (override != null) return override();
+    return Future.value('Cancel');
+  }
 
   Future<String> Function(String error)? shareDeleteFailedNoticeOverride;
 

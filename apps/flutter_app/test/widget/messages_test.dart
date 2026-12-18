@@ -1648,6 +1648,9 @@ void main() {
 
   testWidgets('cancelling local delete keeps the message', (tester) async {
     final fake = FakeNodeApi()
+      ..deleteMessageCancelButtonOverride = () {
+        return Future.value('Never mind');
+      }
       ..loadDmMessagesOverride = (_, _) => [
         chatMessage(id: 9, content: 'keep me', msgId: 'dm-9'),
       ];
@@ -1662,7 +1665,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.delete_outline));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Cancel'));
+    expect(find.text('Never mind'), findsOneWidget);
+    await tester.tap(find.text('Never mind'));
     await tester.pumpAndSettle();
 
     expect(fake.calls.where((c) => c.method == 'deleteMessage'), isEmpty);
