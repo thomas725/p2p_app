@@ -1,6 +1,7 @@
 //! Integration coverage for the canonical contact-search match rule.
 
 use p2p_app::contacts::{ContactDevice, ContactRow, contact_matches_fields, sort_canonical_rows};
+use p2p_app::mobile_api::{ContactFilterInput, filter_contacts};
 
 fn row(contact_id: &str, display_name: &str, peer_id: &str) -> ContactRow {
     ContactRow {
@@ -78,4 +79,28 @@ fn contact_search_filter_then_sort_preserves_visible_rows() {
     sort_canonical_rows(&mut rows, 0, true);
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].contact_id, "a");
+}
+
+#[test]
+fn mobile_api_filter_contacts_uses_canonical_rule() {
+    let rows = vec![
+        ContactFilterInput {
+            contact_id: "user-a".to_string(),
+            contact_display_name: "Alice".to_string(),
+            device_peer_ids: vec!["peer-abc-123".to_string()],
+            device_display_names: vec!["Alice Phone".to_string()],
+        },
+        ContactFilterInput {
+            contact_id: "user-b".to_string(),
+            contact_display_name: "Bob".to_string(),
+            device_peer_ids: vec!["peer-xyz-999".to_string()],
+            device_display_names: vec!["Bob Laptop".to_string()],
+        },
+    ];
+    let filtered = filter_contacts(rows.clone(), "abc-123".to_string());
+    assert_eq!(filtered.len(), 1);
+    assert_eq!(filtered[0].contact_id, "user-a");
+
+    let all = filter_contacts(rows, "  ".to_string());
+    assert_eq!(all.len(), 2);
 }
