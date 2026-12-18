@@ -32,14 +32,14 @@ pub use self::apply::ShareApplyResult;
 pub use self::apply::{abandon_pending_from, note_blob_available, queue_apply};
 pub use self::owners::{can_read, is_unknown_owner_id, record_verified_owner, unknown_owner_id};
 #[cfg(test)]
-use self::owners::{permission_for_share, upgrade_verified_owner_conn};
+use self::owners::permission_for_share;
 use crate::generated::models_queryable::{ShareGrantRow, ShareRow};
 use crate::generated::schema::share_entries;
 #[cfg(test)]
 use crate::generated::schema::shares;
 use color_eyre::eyre::Context;
 #[cfg(test)]
-use diesel::{ExpressionMethods, QueryDsl};
+use diesel::ExpressionMethods;
 
 pub use local_files::{
     SYMLINK_REJECTION_MARKER, is_symlink_rejection, manifest_from_json, manifest_to_json,

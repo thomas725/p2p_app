@@ -76,7 +76,7 @@ fn contact_search_filter_then_sort_preserves_visible_rows() {
             r.device_rows.iter().map(|d| d.display_name.as_str()),
         )
     });
-    sort_canonical_rows(&mut rows, 0, true);
+    let _ = sort_canonical_rows(&mut rows, 0, true);
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].contact_id, "a");
 }
