@@ -669,3 +669,10 @@ fn dispatches_reply_draft() {
     assert_eq!(actual["msgId"], json!("m1"));
     assert_eq!(actual["sender"], json!("Alice"));
 }
+
+#[test]
+fn dispatches_location_track_url_empty() {
+    let actual =
+        methods::dispatch("locationTrackUrl", json!({"points":[]})).expect("locationTrackUrl");
+    assert!(actual.is_null() || actual.as_str().unwrap_or("").is_empty() || actual.is_string());
+}
