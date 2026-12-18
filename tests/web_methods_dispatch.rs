@@ -429,3 +429,13 @@ fn dispatches_name_origin() {
         ))
     );
 }
+
+#[test]
+fn dispatches_is_at_bottom() {
+    let actual = methods::dispatch(
+        "isAtBottom",
+        json!({"scrollOffset": 100, "total": 120, "visible": 20}),
+    )
+    .expect("isAtBottom");
+    assert_eq!(actual, json!(true));
+}
