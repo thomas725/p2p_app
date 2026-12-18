@@ -482,3 +482,10 @@ fn dispatches_friend_request_param_validation() {
         assert!(err.contains("invalid params"), "{method}: {err}");
     }
 }
+
+#[test]
+fn dispatches_format_time_hhmm() {
+    let actual = methods::dispatch("formatTimeHhmm", json!({"dt": "2026-01-02 03:04:05"}))
+        .expect("formatTimeHhmm");
+    assert_eq!(actual, json!("03:04"));
+}
