@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       171 |
-| Total Rust Lines      |    60,704 |
-| Total Rust Chars      | 2,304,496 |
-| Avg Lines/Rust File   |       354 |
-| Avg Chars/Rust File   |    13,476 |
+| Total Rust Files      |       172 |
+| Total Rust Lines      |    60,716 |
+| Total Rust Chars      | 2,304,990 |
+| Avg Lines/Rust File   |       353 |
+| Avg Chars/Rust File   |    13,401 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,223 |
 | Total Dart Chars      | 1,284,748 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 254 files, 101,993 lines, 3,629,000 characters
+**Grand Total:** 255 files, 102,005 lines, 3,629,494 characters
 
 ## Rust Source Files
 
@@ -70,7 +70,6 @@
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs         |     5 | 20442 |   628 |        - |       - | TUI helper functions & utilities                   |
-| src                     | tui_render_state.rs    |     4 | 32614 |   836 |        - |       - | TUI render state & tab content                     |
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
 | src                     | types.rs               |     4 | 26675 |   679 |        - |       - | Event & command type defs                          |
 | src/api                 | identity.rs            |     2 |  9553 |   250 |        - |       - | Users, account keys & device bindings              |
@@ -182,6 +181,8 @@
 | src/tui_render          | settings.rs            |     5 | 20530 |   589 |        - |       - | TUI settings renderer                              |
 | src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
+| src/tui_render_state    | helpers.rs             |     4 | 13289 |   391 |        - |       - | Source file                                        |
+| src/tui_render_state    | mod.rs                 |     4 | 19819 |   457 |        - |       - | Module declarations                                |
 | src/web                 | blocklist.rs           |     3 |   807 |    26 |        - |       - | Source file                                        |
 | src/web                 | calls.rs               |     3 |  1242 |    36 |        - |       - | Call session state machine (signaling)             |
 | src/web                 | contacts.rs            |     4 |  1206 |    36 |        - |       - | Canonical contacts-roster model                    |
@@ -198,7 +199,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 171 files, 60,704 lines, 2,304,496 characters
+**Total:** 172 files, 60,716 lines, 2,304,990 characters
 
 ## Rust Test Files
 
@@ -250,7 +251,7 @@
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
 | tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
-| tests  | tui_tabs.rs                        |    15 |   472 |     1 | Test file                             |
+| tests  | tui_tabs.rs                        |    31 |  1097 |     1 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | tests  | web_methods_dispatch.rs            |   722 | 23747 |     4 | Test file                             |
@@ -308,7 +309,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 103 test files, 53,968 lines, 1,847,905 characters
+**Total:** 103 test files, 53,984 lines, 1,848,530 characters
 
 ## Dart Source Files
 
