@@ -130,6 +130,13 @@ class ContactListState extends State<ContactList> {
   String _emptyLabel = _kNoContactsYetLabel;
   String _noMatchLabel = _kNoContactsMatchLabel;
 
+  Future<String>? _friendsLabelFuture;
+  int? _friendsLabelCount;
+  Future<String>? _requestsLabelFuture;
+  int? _requestsLabelCount;
+  Future<String>? _discoveredLabelFuture;
+  int? _discoveredLabelCount;
+
   int _dmCount(MobileContactRow c) => c.dmCount.toInt();
   int _broadcastCount(MobileContactRow c) => c.broadcastSentToPeer.toInt();
 
@@ -222,6 +229,34 @@ class ContactListState extends State<ContactList> {
     } catch (_) {
       // Keep fallback labels.
     }
+  }
+
+  Future<String> _friendsLabel(int count) {
+    if (_friendsLabelCount == count && _friendsLabelFuture != null) {
+      return _friendsLabelFuture!;
+    }
+    _friendsLabelCount = count;
+    return _friendsLabelFuture = nodeApi.friendsSectionLabel(count: count);
+  }
+
+  Future<String> _requestsLabel(int count) {
+    if (_requestsLabelCount == count && _requestsLabelFuture != null) {
+      return _requestsLabelFuture!;
+    }
+    _requestsLabelCount = count;
+    return _requestsLabelFuture = nodeApi.friendRequestsSectionLabel(
+      count: count,
+    );
+  }
+
+  Future<String> _discoveredLabel(int count) {
+    if (_discoveredLabelCount == count && _discoveredLabelFuture != null) {
+      return _discoveredLabelFuture!;
+    }
+    _discoveredLabelCount = count;
+    return _discoveredLabelFuture = nodeApi.discoveredPeersSectionLabel(
+      count: count,
+    );
   }
 
   @override
@@ -527,7 +562,7 @@ class ContactListState extends State<ContactList> {
                   children: [
                     _sectionHeader(
                       context,
-                      nodeApi.friendsSectionLabel(count: friends.length),
+                      _friendsLabel(friends.length),
                       'Friends (${friends.length})',
                     ),
                     if (friends.isEmpty)
@@ -536,9 +571,7 @@ class ContactListState extends State<ContactList> {
                       _contactsTable(friends),
                     _sectionHeader(
                       context,
-                      nodeApi.friendRequestsSectionLabel(
-                        count: widget.pendingFriendRequests.length,
-                      ),
+                      _requestsLabel(widget.pendingFriendRequests.length),
                       'Friend requests (${widget.pendingFriendRequests.length})',
                     ),
                     if (!hasRequests)
@@ -547,9 +580,7 @@ class ContactListState extends State<ContactList> {
                       ...widget.pendingFriendRequests.map(_friendRequestRow),
                     _sectionHeader(
                       context,
-                      nodeApi.discoveredPeersSectionLabel(
-                        count: discovered.length,
-                      ),
+                      _discoveredLabel(discovered.length),
                       'Discovered peers (${discovered.length})',
                     ),
                     if (discovered.isEmpty)
