@@ -109,3 +109,15 @@ pub const fn delete_message_confirm_button() -> &'static str {
 pub const fn empty_group_list_placeholder() -> &'static str {
     "No groups yet. Create or join one!"
 }
+
+/// Placeholder shown when no contacts exist.
+#[must_use]
+pub const fn no_contacts_yet_placeholder() -> &'static str {
+    "No contacts yet."
+}
+
+/// Placeholder shown when a contact search has no matches.
+#[must_use]
+pub const fn no_contacts_match_placeholder() -> &'static str {
+    "No contacts match."
+}

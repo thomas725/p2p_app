@@ -680,9 +680,15 @@ class ContactListState extends State<ContactList> {
 
   Widget _emptyState() {
     return Center(
-      child: Text(
-        _query.isEmpty ? _kNoContactsYetLabel : _kNoContactsMatchLabel,
-        style: TextStyle(color: Colors.grey[500]),
+      child: FutureBuilder<String>(
+        future: _query.isEmpty
+            ? nodeApi.noContactsYetPlaceholder()
+            : nodeApi.noContactsMatchPlaceholder(),
+        builder: (context, snapshot) => Text(
+          snapshot.data ??
+              (_query.isEmpty ? _kNoContactsYetLabel : _kNoContactsMatchLabel),
+          style: TextStyle(color: Colors.grey[500]),
+        ),
       ),
     );
   }

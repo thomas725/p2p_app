@@ -1228,6 +1228,14 @@ class HttpNodeApi implements NodeApi {
       await _call('emptyGroupListPlaceholder') as String;
 
   @override
+  Future<String> noContactsYetPlaceholder() async =>
+      await _call('noContactsYetPlaceholder') as String;
+
+  @override
+  Future<String> noContactsMatchPlaceholder() async =>
+      await _call('noContactsMatchPlaceholder') as String;
+
+  @override
   Future<String> noShareManifestPlaceholder() async =>
       await _call('noShareManifestPlaceholder') as String;
 

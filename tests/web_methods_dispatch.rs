@@ -49,6 +49,36 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::no_shares_yet_placeholder()),
         ),
         (
+            "emptyGroupListPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::empty_group_list_placeholder()),
+        ),
+        (
+            "noContactsYetPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_contacts_yet_placeholder()),
+        ),
+        (
+            "noContactsMatchPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_contacts_match_placeholder()),
+        ),
+        (
+            "deleteMessageConfirmTitle",
+            json!(null),
+            json!(p2p_app::fmt::delete_message_confirm_title()),
+        ),
+        (
+            "deleteMessageConfirmBody",
+            json!(null),
+            json!(p2p_app::fmt::delete_message_confirm_body()),
+        ),
+        (
+            "deleteMessageConfirmButton",
+            json!(null),
+            json!(p2p_app::fmt::delete_message_confirm_button()),
+        ),
+        (
             "noShareManifestPlaceholder",
             json!(null),
             json!(p2p_app::fmt::no_share_manifest_placeholder()),
