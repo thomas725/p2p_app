@@ -11,14 +11,12 @@ pub use message::*;
 pub use share::*;
 pub use ui::*;
 
-mod call;
 mod friend;
 mod group;
 mod location;
 mod network;
 mod settings;
 
-pub use call::*;
 pub use friend::*;
 pub use group::*;
 pub use location::*;
@@ -95,4 +93,10 @@ pub fn logs_clear_failed_notice() -> String {
 #[must_use]
 pub fn messages_copy_failed_notice() -> String {
     crate::fmt::messages_copy_failed_notice().to_owned()
+}
+
+/// Canonical error text shown when starting a call fails.
+#[must_use]
+pub fn call_start_failed_notice(err: &str) -> String {
+    crate::fmt::call_start_failed_notice(err)
 }
