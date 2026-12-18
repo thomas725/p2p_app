@@ -11410,3 +11410,20 @@ async fn test_log_tab_c_clears_logs_and_resets_scroll() {
     assert!(render_rx.try_recv().is_ok());
     p2p_app::logging::clear_tui_logs();
 }
+
+#[tokio::test]
+async fn test_tab_cycles_tabs() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+    let before = state.lock().await.active_tab;
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Tab, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    let after = state.lock().await.active_tab;
+    assert_ne!(before, after, "Tab should cycle tabs");
+}
