@@ -314,9 +314,9 @@ pub fn send_typing(
     });
 }
 
-use super::message_restore::{restore_unsent_broadcast, restore_unsent_dm, restore_unsent_group};
 #[cfg(test)]
 pub(super) use super::message_restore::restore_chat_input;
+use super::message_restore::{restore_unsent_broadcast, restore_unsent_dm, restore_unsent_group};
 
 /// Send a direct message: push to the DM chat state, dispatch over the swarm,
 /// and persist with receipt metadata. The sender nickname is the per-peer
