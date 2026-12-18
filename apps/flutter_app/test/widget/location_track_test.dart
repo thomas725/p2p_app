@@ -64,7 +64,7 @@ void main() {
     api.locationTrackUrlOverride = (_) => 'https://maps.example/route?from=1';
     // Deliberately not what Dart's `toStringAsFixed(5)` would produce: the
     // screen must render the Rust-owned row text verbatim.
-    api.locationTrackPointRowsOverride = (_) => const [
+    api.locationTrackPointRowsOverride = (_) => [
       LocationTrackPointRow(
         coordinate: '48.137000, 11.575000',
         detail: '±15 m · #1',

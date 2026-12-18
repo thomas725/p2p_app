@@ -22,11 +22,9 @@ import 'package:p2p_app_flutter/src/rust/api.dart'
         ReviseShareManifestForDeletionParams;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart';
 import 'package:p2p_app_flutter/src/rust/location.dart'
-    show
-        LocationRecipient,
-        LocationShareInput,
-        LocationTrackPoint,
-        LocationTrackPointRow;
+    show LocationRecipient, LocationShareInput;
+import 'package:p2p_app_flutter/src/rust/location/track.dart'
+    show LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/util/contact_filter.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';

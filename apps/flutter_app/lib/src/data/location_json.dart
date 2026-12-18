@@ -4,8 +4,9 @@
 // conversion here. Field names mirror Rust's `serde(rename_all = "camelCase")`
 // wire shape exactly; numbers cross as JSON numbers on both platforms.
 
-import 'package:p2p_app_flutter/src/rust/location.dart'
-    show LocationRecipient, LocationTrackPoint, LocationTrackPointRow;
+import 'package:p2p_app_flutter/src/rust/location.dart' show LocationRecipient;
+import 'package:p2p_app_flutter/src/rust/location/track.dart'
+    show LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/settings.dart' show LocationDefaults;
 
 LocationDefaults locationDefaultsFromJson(Map<String, dynamic> m) =>
