@@ -658,3 +658,14 @@ fn dispatches_name_origin_local_only() {
     .expect("nameOrigin");
     assert_eq!(actual["label"], json!("Local nickname"));
 }
+
+#[test]
+fn dispatches_reply_draft() {
+    let actual = methods::dispatch(
+        "replyDraft",
+        json!({"msgId":"m1","senderNickname":"Alice","peerId":"peer-1","content":"hello","attachment":null}),
+    )
+    .expect("replyDraft");
+    assert_eq!(actual["msgId"], json!("m1"));
+    assert_eq!(actual["sender"], json!("Alice"));
+}
