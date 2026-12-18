@@ -499,3 +499,13 @@ fn dispatches_message_sender_label() {
     .expect("messageSenderLabel");
     assert_eq!(actual, json!("Alice"));
 }
+
+#[test]
+fn dispatches_quoted_header() {
+    let actual = methods::dispatch(
+        "quotedHeader",
+        json!({"reply":{"msgId":"m1","sender":"Alice","preview":"hello"}}),
+    )
+    .expect("quotedHeader");
+    assert_eq!(actual, json!("↳ Alice: hello"));
+}
