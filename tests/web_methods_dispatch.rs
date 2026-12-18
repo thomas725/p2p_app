@@ -489,3 +489,13 @@ fn dispatches_format_time_hhmm() {
         .expect("formatTimeHhmm");
     assert_eq!(actual, json!("03:04"));
 }
+
+#[test]
+fn dispatches_message_sender_label() {
+    let actual = methods::dispatch(
+        "messageSenderLabel",
+        json!({"senderNickname":"Alice","peerId":"peer-1","isOwn":false}),
+    )
+    .expect("messageSenderLabel");
+    assert_eq!(actual, json!("Alice"));
+}
