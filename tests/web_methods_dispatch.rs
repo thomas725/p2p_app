@@ -522,3 +522,25 @@ fn dispatches_sort_devices() {
     let actual = methods::dispatch("sortDevices", json!({"devices":[]})).expect("sortDevices");
     assert_eq!(actual, json!([]));
 }
+
+#[test]
+fn dispatches_sort_contacts() {
+    let actual = methods::dispatch(
+        "sortContacts",
+        json!({
+            "contacts": [
+                {"contactId":"b","displayName":"Bob","lastSeen":"2026-01-01 00:00:01","firstSeen":"2026-01-01 00:00:00","dmCount":0,"broadcastSentToPeer":0},
+                {"contactId":"a","displayName":"Alice","lastSeen":"2026-01-01 00:00:02","firstSeen":"2026-01-01 00:00:00","dmCount":0,"broadcastSentToPeer":0}
+            ],
+            "sortColumn": 0,
+            "ascending": true
+        }),
+    ).expect("sortContacts");
+    let ids: Vec<String> = actual
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["contactId"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(ids, vec!["a", "b"]);
+}
