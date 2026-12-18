@@ -1075,4 +1075,21 @@ void _muteMarkerTests() {
 
     expect(find.text('No contacts yet.'), findsOneWidget);
   });
+
+  testWidgets('shows Rust-provided empty contacts placeholder', (tester) async {
+    final previous = nodeApi;
+    final fake = FakeNodeApi()
+      ..noContactsYetPlaceholderOverride = () =>
+          Future.value('No people here yet');
+    nodeApi = fake;
+    addTearDown(() {
+      nodeApi = previous;
+    });
+
+    await tester.pumpWidget(_app(rows: const [], sortOverride: _sortLikeRust));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('No people here yet'), findsOneWidget);
+  });
 }
