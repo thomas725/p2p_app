@@ -6,6 +6,11 @@ Every direct dependency, why it is here, and where it is pinned.
 `Cargo.toml` + `Cargo.lock`. `Cargo.lock` is the authority on the *resolved*
 version; `Cargo.toml` is the authority on the *requirement*.
 
+> **Note (2026-12-14):** `cargo outdated --depth 1` currently fails with a
+> `libsqlite3-sys` links conflict in cargo-outdated's temp probe
+> (`diesel 2.4.1` vs `libsqlite3-sys 0.41.0`), so the resolved-version table
+> may lag until that probe works again.
+
 ## Networking and protocol
 
 | Crate | Requirement | Resolved | Why it is here |
