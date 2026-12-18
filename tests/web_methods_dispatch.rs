@@ -578,3 +578,10 @@ fn dispatches_validate_emoji() {
     let ok = methods::dispatch("validateEmoji", json!({"emoji":"👍"})).expect("validateEmoji");
     assert_eq!(ok, json!(true));
 }
+
+#[test]
+fn dispatches_short_id_tail() {
+    let actual = methods::dispatch("shortIdTail", json!({"id":"0123456789abcdef","max":4}))
+        .expect("shortIdTail");
+    assert_eq!(actual, json!("cdef"));
+}
