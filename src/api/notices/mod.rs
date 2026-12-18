@@ -11,184 +11,24 @@ pub use message::*;
 pub use share::*;
 pub use ui::*;
 
-/// Canonical error text shown when creating a group fails.
-#[must_use]
-pub fn group_create_failed_notice(err: &str) -> String {
-    crate::fmt::group_create_failed_notice(err)
-}
+mod call;
+mod friend;
+mod group;
+mod location;
+mod network;
+mod settings;
 
-/// Canonical confirmation text shown after a group invite is accepted.
-#[must_use]
-pub fn group_joined_notice(display_name: &str) -> String {
-    crate::fmt::group_joined_notice(display_name)
-}
-
-/// Canonical error text shown when a group invite cannot be accepted.
-#[must_use]
-pub fn group_invite_failed_notice(err: &str) -> String {
-    crate::fmt::group_invite_failed_notice(err)
-}
-
-/// Canonical error text shown when a direct invite cannot be generated.
-#[must_use]
-pub fn direct_invite_generate_failed_notice(error: &str) -> String {
-    crate::fmt::direct_invite_generate_failed_notice(error)
-}
-
-/// Canonical notice shown after a direct invite is copied.
-#[must_use]
-pub fn direct_invite_copied_notice() -> String {
-    crate::fmt::direct_invite_copied_notice()
-}
-
-/// Canonical error text shown when a pasted direct invite is rejected.
-#[must_use]
-pub fn direct_invite_not_accepted_notice(error: &str) -> String {
-    crate::fmt::direct_invite_not_accepted_notice(error)
-}
-
-/// Canonical error text shown when a location track cannot be loaded.
-#[must_use]
-pub fn location_track_load_failed_notice(peer_id: &str, error: &str) -> String {
-    crate::fmt::location_track_load_failed_notice(peer_id, error)
-}
-
-/// Canonical error text shown when a location track cannot be exported.
-#[must_use]
-pub fn location_track_export_failed_notice(error: &str) -> String {
-    crate::fmt::location_track_export_failed_notice(error)
-}
-
-/// Canonical error text shown when notification settings cannot be saved.
-#[must_use]
-pub fn settings_notification_not_saved_notice(error: &str) -> String {
-    crate::fmt::settings_notification_not_saved_notice(error)
-}
-
-/// Canonical error text shown when the DHT mode cannot be saved.
-#[must_use]
-pub fn settings_dht_mode_not_saved_notice(error: &str) -> String {
-    crate::fmt::settings_dht_mode_not_saved_notice(error)
-}
-
-/// Canonical error text shown when public DHT addresses cannot be saved.
-#[must_use]
-pub fn settings_dht_addresses_not_saved_notice(error: &str) -> String {
-    crate::fmt::settings_dht_addresses_not_saved_notice(error)
-}
-
-/// Canonical error text shown when the theme cannot be saved.
-#[must_use]
-pub fn settings_theme_not_saved_notice(error: &str) -> String {
-    crate::fmt::settings_theme_not_saved_notice(error)
-}
-
-/// Canonical notice shown after a network peer was saved.
-#[must_use]
-pub fn network_peer_saved_notice() -> String {
-    crate::fmt::network_peer_saved_notice().to_owned()
-}
-
-/// Canonical error text shown when a network peer cannot be saved.
-#[must_use]
-pub fn network_peer_not_saved_notice(error: &str) -> String {
-    crate::fmt::network_peer_not_saved_notice(error)
-}
-
-/// Canonical error text shown when a network peer cannot be removed.
-#[must_use]
-pub fn network_peer_not_removed_notice(error: &str) -> String {
-    crate::fmt::network_peer_not_removed_notice(error)
-}
-
-/// Canonical notice shown while a manual dial starts.
-#[must_use]
-pub fn dialing_peer_notice(address: &str) -> String {
-    crate::fmt::dialing_peer_notice(address)
-}
-
-/// Canonical error text shown when a manual dial fails.
-#[must_use]
-pub fn dial_peer_failed_notice(address: &str, error: &str) -> String {
-    crate::fmt::dial_peer_failed_notice(address, error)
-}
-
-/// Canonical error text shown when location settings cannot be loaded.
-#[must_use]
-pub fn location_settings_load_failed_notice(error: &str) -> String {
-    crate::fmt::location_settings_load_failed_notice(error)
-}
-
-/// Canonical error text shown when location sharing cannot be started.
-#[must_use]
-pub fn location_share_failed_notice(error: &str) -> String {
-    crate::fmt::location_share_failed_notice(error)
-}
-
-/// Canonical error text shown when location sharing cannot be stopped.
-#[must_use]
-pub fn location_share_stop_failed_notice(error: &str) -> String {
-    crate::fmt::location_share_stop_failed_notice(error)
-}
-
-/// Canonical notice shown after a friend request was sent.
-#[must_use]
-pub fn friend_request_sent_notice(peer_id: &str) -> String {
-    crate::fmt::friend_request_sent_notice(peer_id)
-}
-
-/// Canonical error text shown when sending a friend request fails.
-#[must_use]
-pub fn friend_request_send_failed_notice(error: &str) -> String {
-    crate::fmt::friend_request_send_failed_notice(error)
-}
-
-/// Canonical notice shown when a peer ID lookup starts.
-#[must_use]
-pub fn peer_lookup_started_notice(peer_id: &str) -> String {
-    crate::fmt::peer_lookup_started_notice(peer_id)
-}
-
-/// Canonical error text shown when a peer ID lookup fails.
-#[must_use]
-pub fn peer_lookup_failed_notice(error: &str) -> String {
-    crate::fmt::peer_lookup_failed_notice(error)
-}
-
-/// Canonical notice shown when a peer lookup has no peer ID.
-#[must_use]
-pub fn enter_peer_id_to_lookup_notice() -> String {
-    crate::fmt::enter_peer_id_to_lookup_notice().to_owned()
-}
-
-/// Canonical confirmation text shown after leaving a group locally.
-#[must_use]
-pub fn group_left_notice(display_name: &str) -> String {
-    crate::fmt::group_left_notice(display_name)
-}
-
-/// Canonical error text shown when leaving a group fails.
-#[must_use]
-pub fn group_leave_failed_notice(err: &str) -> String {
-    crate::fmt::group_leave_failed_notice(err)
-}
+pub use call::*;
+pub use friend::*;
+pub use group::*;
+pub use location::*;
+pub use network::*;
+pub use settings::*;
 
 /// Canonical error text shown when sending a direct message fails.
 #[must_use]
 pub fn dm_send_failed_notice(err: &str) -> String {
     crate::fmt::dm_send_failed_notice(err)
-}
-
-/// Canonical error text shown when sending a group message fails.
-#[must_use]
-pub fn group_send_failed_notice(err: &str) -> String {
-    crate::fmt::group_send_failed_notice(err)
-}
-
-/// Canonical error text shown when sending a group attachment fails.
-#[must_use]
-pub fn group_attachment_send_failed_notice(err: &str) -> String {
-    crate::fmt::group_attachment_send_failed_notice(err)
 }
 
 /// Canonical error text shown when sending a direct-message attachment fails.
@@ -207,24 +47,6 @@ pub fn broadcast_send_failed_notice(err: &str) -> String {
 #[must_use]
 pub fn broadcast_attachment_send_failed_notice(err: &str) -> String {
     crate::fmt::broadcast_attachment_send_failed_notice(err)
-}
-
-/// Canonical error text shown when starting a call fails.
-#[must_use]
-pub fn call_start_failed_notice(err: &str) -> String {
-    crate::fmt::call_start_failed_notice(err)
-}
-
-/// Canonical error text shown when sending a device-binding intro fails.
-#[must_use]
-pub fn device_intro_send_failed_notice(err: &str) -> String {
-    crate::fmt::device_intro_send_failed_notice(err)
-}
-
-/// Canonical notice shown when a device-binding intro was sent.
-#[must_use]
-pub fn device_intro_sent_notice(label: &str) -> String {
-    crate::fmt::device_intro_sent_notice(label)
 }
 
 /// Placeholder shown when the node/service is not running.
