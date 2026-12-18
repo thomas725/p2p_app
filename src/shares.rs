@@ -32,9 +32,7 @@ pub use self::apply::ShareApplyResult;
 pub use self::apply::{abandon_pending_from, note_blob_available, queue_apply};
 use self::local_files::{install_share_file, resolve_explicit_share_source, resolve_share_path};
 pub use self::owners::{can_read, is_unknown_owner_id, record_verified_owner, unknown_owner_id};
-use self::owners::{
-    effective_public_write, permission_for_share, unverified_claim_id, upgrade_verified_owner_conn,
-};
+use self::owners::{effective_public_write, permission_for_share, upgrade_verified_owner_conn};
 use crate::generated::models_insertable::NewShare;
 use crate::generated::models_queryable::{ShareGrantRow, ShareRow};
 use crate::generated::schema::{share_entries, share_grants, shares};
@@ -63,7 +61,7 @@ pub const MAX_SHARE_NAME_LEN: usize = 512;
 pub const MAX_SHARE_PATH_LEN: usize = 4096;
 
 /// Maximum length of an ownership claim copied into a local marker.
-const MAX_OWNER_CLAIM_LEN: usize = 512;
+pub(super) const MAX_OWNER_CLAIM_LEN: usize = 512;
 
 /// Visibility of a share.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -429,7 +427,7 @@ pub fn create_share(
 
 /// Insert a share with an explicit id (used when materialising a remote offer,
 /// whose id is chosen by the owner and must survive verbatim).
-fn create_share_with_id(
+pub(super) fn create_share_with_id(
     share_id: &str,
     name: &str,
     owner_user_id: &str,
@@ -787,86 +785,8 @@ pub fn referenced_file_ids() -> color_eyre::Result<std::collections::HashSet<Str
     Ok(ids.into_iter().collect())
 }
 
-/// Build an offer for a share, or `None` if the share is unknown.
-///
-/// # Errors
-/// Returns an error if the DB query fails.
-pub fn offer_for_share(share_id: &str) -> color_eyre::Result<Option<ShareOffer>> {
-    let Some(share) = get_share(share_id)? else {
-        return Ok(None);
-    };
-    let owner =
-        (!is_unknown_owner_id(&share.owner_user_id)).then_some(share.owner_user_id.as_str());
-    Ok(Some(offer_for(
-        &share,
-        share.kind,
-        share.public_write,
-        owner,
-    )))
-}
-
-/// Materialise a received offer as a local share row.
-///
-/// The row gives a later manifest request somewhere to land. Calls are
-/// idempotent by `share_id`. An offer is untrusted (it came from a peer): for a
-/// share we own, have bound to a folder, or already hold a manifest for, it is
-/// a no-op — it can never rewrite our ACL, root or revision. For a bare remote
-/// stub, only the display name is refreshed, and a legacy raw owner claim is
-/// demoted to the local unverified marker.
-///
-/// # Errors
-/// Returns an error if the offer is invalid or the DB write fails.
-pub fn accept_offer(offer: &ShareOffer, local_root: Option<&str>) -> color_eyre::Result<Share> {
-    let name = validate_share_name(&offer.name).map_err(|error| eyre!("{error}"))?;
-    if offer.share_id.is_empty() {
-        return Err(eyre!("share offer has no id"));
-    }
-    if let Some(existing) = get_share(&offer.share_id)? {
-        let locally_owned = crate::identity::my_user_id()
-            .ok()
-            .flatten()
-            .is_some_and(|id| id == existing.owner_user_id);
-        if existing.local_root.is_some() || existing.manifest.is_some() || locally_owned {
-            return Ok(existing);
-        }
-        // A pure remote stub: refresh only cosmetic fields. Never trust the
-        // offered owner; normalise any legacy raw claim to the local marker.
-        let owner_user_id = if is_unknown_owner_id(&existing.owner_user_id) {
-            existing.owner_user_id.clone()
-        } else {
-            unverified_claim_id(&existing.owner_user_id)
-        };
-        let conn = &mut crate::sqlite_connect()?;
-        diesel::update(shares::table.filter(shares::share_id.eq(&offer.share_id)))
-            .set((
-                shares::name.eq(&name),
-                shares::owner_user_id.eq(&owner_user_id),
-                shares::updated_at.eq(chrono::Utc::now().naive_utc()),
-            ))
-            .execute(conn)
-            .wrap_err("failed to refresh share offer")?;
-        return Ok(Share {
-            owner_user_id,
-            name,
-            ..existing
-        });
-    }
-    let owner_user_id = offer
-        .owner_user_id
-        .as_deref()
-        .filter(|claim| {
-            !claim.is_empty() && claim.len() <= MAX_OWNER_CLAIM_LEN && !is_unknown_owner_id(claim)
-        })
-        .map_or_else(|| unknown_owner_id(&offer.share_id), unverified_claim_id);
-    create_share_with_id(
-        &offer.share_id,
-        &name,
-        &owner_user_id,
-        offer.kind,
-        offer.public_write,
-        local_root,
-    )
-}
+mod offer;
+pub use offer::{accept_offer, offer_for_share};
 
 /// Snapshot a bound folder into the next revision of a share's manifest.
 ///
