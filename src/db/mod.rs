@@ -201,6 +201,7 @@ fn unique_test_db_path() -> String {
 /// - If migrations fail to execute
 pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
     static PANIC_HOOK_SET: OnceLock<()> = OnceLock::new();
+    static MIGRATION_LOCK: OnceLock<std::sync::Mutex<()>> = OnceLock::new();
 
     let db_path = get_database_url();
 
@@ -277,7 +278,14 @@ pub fn sqlite_connect() -> color_eyre::Result<SqliteConnection> {
         .ok();
 
     // Run migrations first to create tables, then ensure columns that may be
-    // missing from older schemas.
+    // missing from older schemas. Serialized process-wide: concurrent first
+    // connects (swarm task + FRB worker, parallel tests sharing one file)
+    // would otherwise race the migration list and fail with duplicate-column
+    // errors when both apply the same ALTER TABLE.
+    let _migration_guard = MIGRATION_LOCK
+        .get_or_init(|| std::sync::Mutex::new(()))
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     conn.run_pending_migrations(MIGRATIONS)
         .map_err(|e| eyre!(format!("Error executing migrations on {db_path}: {e}")))?;
 
