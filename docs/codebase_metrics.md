@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       166 |
-| Total Rust Lines      |    60,578 |
-| Total Rust Chars      | 2,299,903 |
-| Avg Lines/Rust File   |       364 |
-| Avg Chars/Rust File   |    13,854 |
+| Total Rust Lines      |    60,637 |
+| Total Rust Chars      | 2,301,906 |
+| Avg Lines/Rust File   |       365 |
+| Avg Chars/Rust File   |    13,866 |
 | Total Dart Files      |        78 |
-| Total Dart Lines      |    41,926 |
-| Total Dart Chars      | 1,349,676 |
+| Total Dart Lines      |    41,925 |
+| Total Dart Chars      | 1,349,978 |
 | Avg Lines/Dart File   |       537 |
-| Avg Chars/Dart File   |    17,303 |
+| Avg Chars/Dart File   |    17,307 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 249 files, 103,570 lines, 3,689,335 characters
+**Grand Total:** 249 files, 103,628 lines, 3,691,640 characters
 
 ## Rust Source Files
 
@@ -45,14 +45,14 @@
 | src                     | fmt.rs                 |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
 | src                     | frb_generated.rs       |     7 | 510445 | 12554 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs      |     6 | 25580 |   704 |        - |       - | Source file                                        |
-| src                     | groups.rs              |     3 | 19838 |   520 |        - |       - | Group management & persistence                     |
+| src                     | groups.rs              |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
 | src                     | lib.rs                 |     1 |  7384 |   202 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs            |     5 | 20747 |   574 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     4 | 15037 |   378 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs          |     4 | 25039 |   685 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs         |     6 | 25599 |   617 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | mobile_node.rs         |     6 | 29461 |   725 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | net_diag.rs            |     4 | 30554 |   846 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
@@ -64,7 +64,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 16403 |   439 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     6 | 44794 |  1165 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     6 | 47275 |  1243 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 |  9686 |   243 |        - |       - | Network event translation                          |
@@ -139,6 +139,7 @@
 | src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
 | src/generated           | models_queryable.rs    |     1 | 15156 |   413 |        - |       - | Queryable data models                              |
 | src/generated           | schema.rs              |     2 | 10027 |   341 |        - |       - | Database schema (Diesel)                           |
+| src/groups              | members.rs             |     3 |  2449 |    72 |        - |       - | Source file                                        |
 | src/groups              | topic.rs               |     3 |  4823 |   138 |        - |       - | Source file                                        |
 | src/identity            | binding.rs             |     4 | 15377 |   411 |        - |       - | Source file                                        |
 | src/location            | track.rs               |     5 | 10953 |   284 |        - |       - | Source file                                        |
@@ -148,12 +149,11 @@
 | src/mobile_node         | event_json.rs          |     4 | 13239 |   364 |        - |       - | Source file                                        |
 | src/mobile_node         | event_loop.rs          |     5 |  5326 |   121 |        - |       - | Source file                                        |
 | src/mobile_node         | groups.rs              |     4 |  7993 |   203 |        - |       - | Group management & persistence                     |
-| src/mobile_node         | incoming.rs            |     2 |  3341 |    91 |        - |       - | Source file                                        |
+| src/mobile_node         | incoming.rs            |     2 |  2280 |    65 |        - |       - | Source file                                        |
 | src/mobile_node         | interactions.rs        |     3 |  8755 |   223 |        - |       - | Source file                                        |
-| src/mobile_node         | messages_io.rs         |     4 |  5997 |   166 |        - |       - | Source file                                        |
-| src/mobile_node         | peers.rs               |     5 |  3730 |   104 |        - |       - | Peer management & tracking                         |
+| src/mobile_node         | messages_io.rs         |     4 |  5878 |   162 |        - |       - | Source file                                        |
+| src/mobile_node         | peers.rs               |     5 |  2944 |    81 |        - |       - | Peer management & tracking                         |
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
-| src/shares              | discovery.rs           |     2 |  2696 |    86 |        - |       - | Source file                                        |
 | src/shares              | grants.rs              |     3 |  3019 |    85 |        - |       - | Source file                                        |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
 | src/shares              | owners.rs              |     3 |  5677 |   143 |        - |       - | Source file                                        |
@@ -193,7 +193,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 166 files, 60,578 lines, 2,299,903 characters
+**Total:** 166 files, 60,637 lines, 2,301,906 characters
 
 ## Rust Test Files
 
@@ -203,6 +203,7 @@
 | shared | tui_test_state.rs                  |   251 |  7341 |     6 | TUI test state builders               |
 | tests  | additional_coverage.rs             |   149 |  4558 |     2 | Additional coverage tests             |
 | tests  | behavior.rs                        |   286 |  8620 |     5 | behavior module tests                 |
+| tests  | contacts_search.rs                 |   106 |  3683 |     3 | Test file                             |
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   447 | 15785 |     5 | Test file                             |
@@ -226,7 +227,7 @@
 | tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |   371 | 12863 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |   415 | 14278 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -281,7 +282,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 81 test files, 52,964 lines, 1,816,598 characters
+**Total:** 82 test files, 53,114 lines, 1,821,696 characters
 
 ## Dart Source Files
 
@@ -289,10 +290,10 @@
 |:-------------|:---------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
 | lib          | main.dart                        |     5 |  3163 |   108 |        - |       - | Flutter app entry point          |
 | lib          | chat_message_ext.dart            |     3 |  2342 |    60 |        - |       - | Hand-written message helpers     |
-| lib          | frb_node_api.dart                |     5 | 40390 |  1346 |        - |       - | In-process FRB transport         |
-| lib          | http_node_api.dart               |     8 | 74926 |  2352 |        - |       - | WebSocket/HTTP transport         |
-| lib          | location_json.dart               |     5 |  2270 |    59 |        - |       - | Dart source file                 |
-| lib          | node_api.dart                    |     4 | 37582 |   998 |        - |       - | Transport-agnostic node API      |
+| lib          | frb_node_api.dart                |     5 | 40547 |  1348 |        - |       - | In-process FRB transport         |
+| lib          | http_node_api.dart               |     8 | 74965 |  2350 |        - |       - | WebSocket/HTTP transport         |
+| lib          | location_json.dart               |     5 |  2337 |    60 |        - |       - | Dart source file                 |
+| lib          | node_api.dart                    |     4 | 37621 |   996 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart              |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
 | lib          | shares_json.dart                 |     5 |  3822 |   106 |        - |       - | Dart source file                 |
 | lib/src/rust | identity.dart                    |     3 |  9443 |   242 |        - |       - | Dart source file                 |
@@ -366,13 +367,13 @@
 | lib          | ui_utils.dart                    |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 78 files, 41,926 lines, 1,349,676 characters
+**Total:** 78 files, 41,925 lines, 1,349,978 characters
 
 ## Dart Test Files
 
 | Folder  | File                                    | Lines | Chars | Depth | Description                           |
 |:--------|:----------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                      |  2785 | 92362 |     6 | In-memory node fake                   |
+| helpers | fake_node_api.dart                      |  2783 | 92401 |     6 | In-memory node fake                   |
 | unit    | api_test.dart                           |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                   |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                     |    47 |  1429 |     4 | Dart test file                        |
@@ -417,7 +418,7 @@
 | widget  | home_share_delete_test.dart             |   232 |  7816 |     6 | Dart test file                        |
 | widget  | home_share_folder_test.dart             |   228 |  8442 |     9 | Dart test file                        |
 | widget  | location_share_test.dart                |   254 |  8212 |     4 | Dart test file                        |
-| widget  | location_track_test.dart                |   193 |  6034 |     4 | Dart test file                        |
+| widget  | location_track_test.dart                |   193 |  6028 |     4 | Dart test file                        |
 | widget  | log_tab_test.dart                       |   201 |  6801 |     4 | Dart test file                        |
 | widget  | message_input_bar_test.dart             |    60 |  1986 |     7 | Dart test file                        |
 | widget  | messages_test.dart                      |  3609 | 110278 |    10 | Chat widget tests                     |
@@ -426,7 +427,7 @@
 | widget  | settings_dial_peer_test.dart            |   152 |  4838 |     6 | Dart test file                        |
 | widget  | settings_direct_invite_test.dart        |   189 |  6217 |     4 | Dart test file                        |
 | widget  | settings_network_peers_test.dart        |   156 |  4975 |     4 | Dart test file                        |
-| widget  | settings_test.dart                      |   968 | 29639 |     6 | Settings widget tests                 |
+| widget  | settings_test.dart                      |   974 | 29851 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart               |   300 |  9560 |     6 | Dart test file                        |
 | widget  | share_flow_test.dart                    |   165 |  5223 |     9 | Dart test file                        |
 | widget  | share_list_test.dart                    |  1503 | 46390 |     9 | Dart test file                        |
@@ -435,7 +436,7 @@
 | widget  | share_upload_test.dart                  |   243 |  7463 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,163 lines, 726,326 characters
+**Total:** 62 test files, 23,167 lines, 726,571 characters
 
 ## Kotlin Source Files
 
