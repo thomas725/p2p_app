@@ -516,3 +516,9 @@ fn dispatches_sort_peer_ids() {
         methods::dispatch("sortPeerIds", json!({"peerIds":["b","a"]})).expect("sortPeerIds");
     assert_eq!(actual, json!(["a", "b"]));
 }
+
+#[test]
+fn dispatches_sort_devices() {
+    let actual = methods::dispatch("sortDevices", json!({"devices":[]})).expect("sortDevices");
+    assert_eq!(actual, json!([]));
+}
