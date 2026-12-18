@@ -92,3 +92,34 @@ fn interfaces_are_sorted_by_name() {
     assert_eq!(names, sorted);
     reset();
 }
+
+#[test]
+fn relay_recorders_and_loopback_helper() {
+    use p2p_app::net_diag::{
+        expire_relay_reservation, is_loopback_addr, record_relay_reservation, record_relay_status,
+        snapshot,
+    };
+    reset();
+    record_relay_reservation("12D3KooWRelay");
+    record_relay_reservation("12D3KooWRelay");
+    let snap = snapshot();
+    assert_eq!(
+        snap.relay_reservations.len(),
+        1,
+        "duplicate reservation deduped"
+    );
+    assert_eq!(snap.relay_status, "Reserved via 12D3KooWRelay");
+
+    record_relay_status("Renewal failed");
+    assert_eq!(snapshot().relay_status, "Renewal failed");
+
+    expire_relay_reservation("12D3KooWRelay");
+    let snap = snapshot();
+    assert!(snap.relay_reservations.is_empty());
+    assert_eq!(snap.relay_status, "No relay reservation");
+
+    assert!(is_loopback_addr("/ip4/127.0.0.1/tcp/4001"));
+    assert!(is_loopback_addr("/ip6/::1/tcp/4001"));
+    assert!(!is_loopback_addr("/ip4/203.0.113.7/tcp/4001"));
+    reset();
+}
