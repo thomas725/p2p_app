@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       179 |
-| Total Rust Lines      |    60,795 |
-| Total Rust Chars      | 2,308,090 |
-| Avg Lines/Rust File   |       339 |
-| Avg Chars/Rust File   |    12,894 |
+| Total Rust Files      |       180 |
+| Total Rust Lines      |    60,801 |
+| Total Rust Chars      | 2,308,307 |
+| Avg Lines/Rust File   |       337 |
+| Avg Chars/Rust File   |    12,823 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,223 |
 | Total Dart Chars      | 1,284,748 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 262 files, 102,084 lines, 3,632,594 characters
+**Grand Total:** 263 files, 102,090 lines, 3,632,811 characters
 
 ## Rust Source Files
 
@@ -156,7 +156,8 @@
 | src/mobile_node         | messages_io.rs         |     4 |  5892 |   162 |        - |       - | Source file                                        |
 | src/mobile_node         | peers.rs               |     5 |  2944 |    81 |        - |       - | Peer management & tracking                         |
 | src/net_diag            | dht.rs                 |     3 |  2392 |    75 |        - |       - | Source file                                        |
-| src/net_diag            | mod.rs                 |     4 | 23278 |   624 |        - |       - | Module declarations                                |
+| src/net_diag            | interfaces.rs          |     4 |  2649 |    73 |        - |       - | Source file                                        |
+| src/net_diag            | mod.rs                 |     4 | 20846 |   557 |        - |       - | Module declarations                                |
 | src/net_diag            | quality.rs             |     3 |  3419 |    93 |        - |       - | Source file                                        |
 | src/net_diag            | reachability.rs        |     3 |  2844 |    86 |        - |       - | Source file                                        |
 | src/shares              | add_files.rs           |     4 |  8030 |   198 |        - |       - | Source file                                        |
@@ -206,7 +207,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 179 files, 60,795 lines, 2,308,090 characters
+**Total:** 180 files, 60,801 lines, 2,308,307 characters
 
 ## Rust Test Files
 
@@ -239,7 +240,7 @@
 | tests  | messages.rs                        |   597 | 19320 |     5 | messages module tests                 |
 | tests  | mobile_api_sort_contacts.rs        |    53 |  1913 |     2 | Test file                             |
 | tests  | mobile_api_sorting.rs              |    49 |  1385 |     3 | Test file                             |
-| tests  | net_diag_quality.rs                |    82 |  2777 |     3 | Test file                             |
+| tests  | net_diag_quality.rs                |    94 |  3078 |     3 | Test file                             |
 | tests  | network.rs                         |    58 |  1926 |     1 | network module tests                  |
 | tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
@@ -320,7 +321,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 107 test files, 54,170 lines, 1,855,651 characters
+**Total:** 107 test files, 54,182 lines, 1,855,952 characters
 
 ## Dart Source Files
 

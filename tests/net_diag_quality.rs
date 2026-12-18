@@ -80,3 +80,15 @@ fn reachability_recorders_update_snapshot() {
     assert!(snap.upnp_status.contains("Mapping"));
     reset();
 }
+
+#[test]
+fn interfaces_are_sorted_by_name() {
+    use p2p_app::net_diag::interfaces;
+    reset();
+    let ifs = interfaces();
+    let names: Vec<&str> = ifs.iter().map(|i| i.name.as_str()).collect();
+    let mut sorted = names.clone();
+    sorted.sort();
+    assert_eq!(names, sorted);
+    reset();
+}
