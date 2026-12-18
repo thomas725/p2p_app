@@ -676,3 +676,21 @@ fn dispatches_location_track_url_empty() {
         methods::dispatch("locationTrackUrl", json!({"points":[]})).expect("locationTrackUrl");
     assert!(actual.is_null() || actual.as_str().unwrap_or("").is_empty() || actual.is_string());
 }
+
+#[test]
+fn dispatches_sort_devices_tiebreak() {
+    let actual = methods::dispatch("sortDevices", json!({"devices":[
+        {"claimId":"c1","userId":"u","peerId":"a","displayName":"A","devicePubkey":[1],"boundAt":"2026-01-02 00:00:00"},
+        {"claimId":"c2","userId":"u","peerId":"a","displayName":"A","devicePubkey":[2],"boundAt":"2026-01-01 00:00:00"}
+    ]})).expect("sortDevices");
+    let bound_ats: Vec<String> = actual
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["boundAt"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(
+        bound_ats,
+        vec!["2026-01-01 00:00:00", "2026-01-02 00:00:00"]
+    );
+}
