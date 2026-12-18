@@ -93,3 +93,9 @@ pub const fn no_pending_friend_requests_placeholder() -> &'static str {
 pub const fn no_discovered_peers_placeholder() -> &'static str {
     crate::fmt::no_discovered_peers_placeholder()
 }
+
+/// Placeholder for the contacts list: no-match when searching, else no-contacts-yet.
+#[must_use]
+pub fn contacts_empty_placeholder(search_active: bool) -> String {
+    crate::fmt::contacts_empty_placeholder(search_active).to_owned()
+}

@@ -47,6 +47,16 @@ fn count_notice(params: Value, f: fn(u32) -> String) -> Result<Value, String> {
     ok(f(p.count))
 }
 
+fn search_active_notice(params: Value, f: fn(bool) -> String) -> Result<Value, String> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct P {
+        search_active: bool,
+    }
+    let p: P = parse(params)?;
+    ok(f(p.search_active))
+}
+
 pub(super) fn is_notice_method(method: &str) -> bool {
     is_placeholder_notice(method)
         || matches!(
@@ -97,6 +107,7 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "deleteMessageConfirmBody"
                 | "deleteMessageConfirmButton"
                 | "deleteMessageCancelButton"
+                | "contactsEmptyPlaceholder"
                 | "shareDeleteFailedNotice"
                 | "shareDeletedNotice"
                 | "shareDeleteConfirmTitle"
@@ -203,6 +214,7 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         "deleteMessageConfirmBody" => ok(api::delete_message_confirm_body()),
         "deleteMessageConfirmButton" => ok(api::delete_message_confirm_button()),
         "deleteMessageCancelButton" => ok(api::delete_message_cancel_button()),
+        "contactsEmptyPlaceholder" => search_active_notice(params, api::contacts_empty_placeholder),
         "groupCreateFailedNotice" => error_notice(params, crate::fmt::group_create_failed_notice),
         "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
         "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),
