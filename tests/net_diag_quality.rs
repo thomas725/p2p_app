@@ -123,3 +123,19 @@ fn relay_recorders_and_loopback_helper() {
     assert!(!is_loopback_addr("/ip4/203.0.113.7/tcp/4001"));
     reset();
 }
+
+#[test]
+fn snapshot_defaults_after_reset() {
+    use p2p_app::net_diag::{reset, snapshot};
+    reset();
+    let snap = snapshot();
+    assert!(snap.listen_addrs.is_empty());
+    assert!(snap.external_addrs.is_empty());
+    assert_eq!(snap.nat_status, "Unknown");
+    assert_eq!(snap.reachability, "Unknown");
+    assert_eq!(snap.relay_status, "No relay reservation");
+    assert_eq!(snap.dht_mode, "Unknown");
+    assert!(!snap.dht_connected);
+    assert!(!snap.dht_announced);
+    reset();
+}
