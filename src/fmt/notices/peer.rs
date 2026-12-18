@@ -108,3 +108,21 @@ pub fn friends_section_label(count: usize) -> String {
 pub fn discovered_peers_section_label(count: usize) -> String {
     format!("Discovered peers ({count})")
 }
+
+/// Placeholder shown when the friends section is empty.
+#[must_use]
+pub const fn no_friends_yet_placeholder() -> &'static str {
+    "No friends yet."
+}
+
+/// Placeholder shown when there are no pending friend requests.
+#[must_use]
+pub const fn no_pending_friend_requests_placeholder() -> &'static str {
+    "No pending friend requests."
+}
+
+/// Placeholder shown when the discovered-peers section is empty.
+#[must_use]
+pub const fn no_discovered_peers_placeholder() -> &'static str {
+    "No discovered peers."
+}

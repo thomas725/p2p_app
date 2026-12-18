@@ -557,6 +557,16 @@ class FrbNodeApi implements NodeApi {
   Future<String> noContactsMatchPlaceholder() async => 'No contacts match.';
 
   @override
+  Future<String> noFriendsYetPlaceholder() async => 'No friends yet.';
+
+  @override
+  Future<String> noPendingFriendRequestsPlaceholder() async =>
+      'No pending friend requests.';
+
+  @override
+  Future<String> noDiscoveredPeersPlaceholder() async => 'No discovered peers.';
+
+  @override
   Future<String> noShareManifestPlaceholder() =>
       bridge.noShareManifestPlaceholder();
 

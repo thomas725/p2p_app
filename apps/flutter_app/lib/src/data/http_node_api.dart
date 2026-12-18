@@ -1236,6 +1236,18 @@ class HttpNodeApi implements NodeApi {
       await _call('noContactsMatchPlaceholder') as String;
 
   @override
+  Future<String> noFriendsYetPlaceholder() async =>
+      await _call('noFriendsYetPlaceholder') as String;
+
+  @override
+  Future<String> noPendingFriendRequestsPlaceholder() async =>
+      await _call('noPendingFriendRequestsPlaceholder') as String;
+
+  @override
+  Future<String> noDiscoveredPeersPlaceholder() async =>
+      await _call('noDiscoveredPeersPlaceholder') as String;
+
+  @override
   Future<String> noShareManifestPlaceholder() async =>
       await _call('noShareManifestPlaceholder') as String;
 

@@ -445,6 +445,9 @@ abstract class NodeApi {
   Future<String> emptyGroupListPlaceholder();
   Future<String> noContactsYetPlaceholder();
   Future<String> noContactsMatchPlaceholder();
+  Future<String> noFriendsYetPlaceholder();
+  Future<String> noPendingFriendRequestsPlaceholder();
+  Future<String> noDiscoveredPeersPlaceholder();
   Future<String> noShareManifestPlaceholder();
   Future<String> shareManifestEmptyPlaceholder();
   Future<String> noShareGrantsPlaceholder();

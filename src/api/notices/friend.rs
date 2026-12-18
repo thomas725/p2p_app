@@ -75,3 +75,21 @@ pub fn friends_section_label(count: u32) -> String {
 pub fn discovered_peers_section_label(count: u32) -> String {
     crate::fmt::discovered_peers_section_label(usize::try_from(count).unwrap_or(usize::MAX))
 }
+
+/// Placeholder shown when the friends section is empty.
+#[must_use]
+pub const fn no_friends_yet_placeholder() -> &'static str {
+    crate::fmt::no_friends_yet_placeholder()
+}
+
+/// Placeholder shown when there are no pending friend requests.
+#[must_use]
+pub const fn no_pending_friend_requests_placeholder() -> &'static str {
+    crate::fmt::no_pending_friend_requests_placeholder()
+}
+
+/// Placeholder shown when the discovered-peers section is empty.
+#[must_use]
+pub const fn no_discovered_peers_placeholder() -> &'static str {
+    crate::fmt::no_discovered_peers_placeholder()
+}

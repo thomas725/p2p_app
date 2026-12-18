@@ -129,6 +129,9 @@ class ContactListState extends State<ContactList> {
 
   String _emptyLabel = _kNoContactsYetLabel;
   String _noMatchLabel = _kNoContactsMatchLabel;
+  String _noFriendsLabel = _kNoFriendsLabel;
+  String _noPendingRequestsLabel = _kNoPendingFriendRequestsLabel;
+  String _noDiscoveredLabel = _kNoDiscoveredPeersLabel;
 
   Future<String>? _friendsLabelFuture;
   int? _friendsLabelCount;
@@ -221,10 +224,16 @@ class ContactListState extends State<ContactList> {
     try {
       final empty = await nodeApi.noContactsYetPlaceholder();
       final noMatch = await nodeApi.noContactsMatchPlaceholder();
+      final noFriends = await nodeApi.noFriendsYetPlaceholder();
+      final noPending = await nodeApi.noPendingFriendRequestsPlaceholder();
+      final noDiscovered = await nodeApi.noDiscoveredPeersPlaceholder();
       if (!mounted) return;
       setState(() {
         _emptyLabel = empty;
         _noMatchLabel = noMatch;
+        _noFriendsLabel = noFriends;
+        _noPendingRequestsLabel = noPending;
+        _noDiscoveredLabel = noDiscovered;
       });
     } catch (_) {
       // Keep fallback labels.
@@ -566,7 +575,7 @@ class ContactListState extends State<ContactList> {
                       'Friends (${friends.length})',
                     ),
                     if (friends.isEmpty)
-                      _sectionEmpty(_kNoFriendsLabel)
+                      _sectionEmpty(_noFriendsLabel)
                     else
                       _contactsTable(friends),
                     _sectionHeader(
@@ -575,7 +584,7 @@ class ContactListState extends State<ContactList> {
                       'Friend requests (${widget.pendingFriendRequests.length})',
                     ),
                     if (!hasRequests)
-                      _sectionEmpty(_kNoPendingFriendRequestsLabel)
+                      _sectionEmpty(_noPendingRequestsLabel)
                     else
                       ...widget.pendingFriendRequests.map(_friendRequestRow),
                     _sectionHeader(
@@ -584,7 +593,7 @@ class ContactListState extends State<ContactList> {
                       'Discovered peers (${discovered.length})',
                     ),
                     if (discovered.isEmpty)
-                      _sectionEmpty(_kNoDiscoveredPeersLabel)
+                      _sectionEmpty(_noDiscoveredLabel)
                     else
                       _contactsTable(discovered),
                   ],

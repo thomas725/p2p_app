@@ -243,6 +243,9 @@ fn is_placeholder_notice(method: &str) -> bool {
             | "emptyGroupListPlaceholder"
             | "noContactsYetPlaceholder"
             | "noContactsMatchPlaceholder"
+            | "noFriendsYetPlaceholder"
+            | "noPendingFriendRequestsPlaceholder"
+            | "noDiscoveredPeersPlaceholder"
             | "noShareManifestPlaceholder"
             | "shareManifestEmptyPlaceholder"
             | "noShareGrantsPlaceholder"
@@ -272,6 +275,13 @@ fn placeholder_notices(method: &str) -> Result<Value, String> {
         "emptyGroupListPlaceholder" => ok(crate::fmt::empty_group_list_placeholder().to_owned()),
         "noContactsYetPlaceholder" => ok(crate::fmt::no_contacts_yet_placeholder().to_owned()),
         "noContactsMatchPlaceholder" => ok(crate::fmt::no_contacts_match_placeholder().to_owned()),
+        "noFriendsYetPlaceholder" => ok(crate::fmt::no_friends_yet_placeholder().to_owned()),
+        "noPendingFriendRequestsPlaceholder" => {
+            ok(crate::fmt::no_pending_friend_requests_placeholder().to_owned())
+        }
+        "noDiscoveredPeersPlaceholder" => {
+            ok(crate::fmt::no_discovered_peers_placeholder().to_owned())
+        }
         "noShareManifestPlaceholder" => ok(crate::fmt::no_share_manifest_placeholder().to_owned()),
         "shareManifestEmptyPlaceholder" => {
             ok(crate::fmt::share_manifest_empty_placeholder().to_owned())

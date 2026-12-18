@@ -64,6 +64,21 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::no_contacts_match_placeholder()),
         ),
         (
+            "noFriendsYetPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_friends_yet_placeholder()),
+        ),
+        (
+            "noPendingFriendRequestsPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_pending_friend_requests_placeholder()),
+        ),
+        (
+            "noDiscoveredPeersPlaceholder",
+            json!(null),
+            json!(p2p_app::fmt::no_discovered_peers_placeholder()),
+        ),
+        (
             "deleteMessageConfirmTitle",
             json!({"count": 1}),
             json!(p2p_app::fmt::delete_message_confirm_title(1)),

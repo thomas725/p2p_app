@@ -1497,6 +1497,17 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No contacts match.');
   }
 
+  @override
+  Future<String> noFriendsYetPlaceholder() => Future.value('No friends yet.');
+
+  @override
+  Future<String> noPendingFriendRequestsPlaceholder() =>
+      Future.value('No pending friend requests.');
+
+  @override
+  Future<String> noDiscoveredPeersPlaceholder() =>
+      Future.value('No discovered peers.');
+
   Future<String> Function()? noShareManifestPlaceholderOverride;
   @override
   Future<String> noShareManifestPlaceholder() {
