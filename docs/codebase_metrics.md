@@ -4,14 +4,14 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       189 |
-| Total Rust Lines      |    60,980 |
-| Total Rust Chars      | 2,314,619 |
-| Avg Lines/Rust File   |       322 |
-| Avg Chars/Rust File   |    12,246 |
+| Total Rust Files      |       196 |
+| Total Rust Lines      |    60,989 |
+| Total Rust Chars      | 2,314,827 |
+| Avg Lines/Rust File   |       311 |
+| Avg Chars/Rust File   |    11,810 |
 | Total Dart Files      |        78 |
-| Total Dart Lines      |    40,306 |
-| Total Dart Chars      | 1,287,482 |
+| Total Dart Lines      |    40,307 |
+| Total Dart Chars      | 1,287,512 |
 | Avg Lines/Dart File   |       516 |
 | Avg Chars/Dart File   |    16,506 |
 | Total Kotlin Files    |         5 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 272 files, 102,352 lines, 3,641,857 characters
+**Grand Total:** 279 files, 102,362 lines, 3,642,095 characters
 
 ## Rust Source Files
 
@@ -77,9 +77,16 @@
 | src/api                 | mod.rs                 |     3 |  2565 |    74 |        - |       - | FRB API surface                                    |
 | src/api                 | node.rs                |     2 |  9379 |   273 |        - |       - | Source file                                        |
 | src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/api/notices         | message.rs             |     1 |  2034 |    65 |        - |       - | Source file                                        |
-| src/api/notices         | mod.rs                 |     1 |  9985 |   310 |        - |       - | Module declarations                                |
+| src/api/notices         | call.rs                |     1 |   174 |     5 |        - |       - | Source file                                        |
+| src/api/notices         | friend.rs              |     1 |  1935 |    59 |        - |       - | Source file                                        |
+| src/api/notices         | group.rs               |     1 |  1323 |    41 |        - |       - | Source file                                        |
+| src/api/notices         | location.rs            |     1 |  1073 |    29 |        - |       - | Source file                                        |
+| src/api/notices         | message.rs             |     1 |  1512 |    47 |        - |       - | Source file                                        |
+| src/api/notices         | mod.rs                 |     1 |  3895 |   134 |        - |       - | Module declarations                                |
+| src/api/notices         | network.rs             |     1 |   945 |    29 |        - |       - | Network size classification                        |
+| src/api/notices         | settings.rs            |     1 |   849 |    23 |        - |       - | Source file                                        |
 | src/api/notices         | share.rs               |     2 |  9064 |   266 |        - |       - | Source file                                        |
+| src/api/notices         | ui.rs                  |     1 |   521 |    17 |        - |       - | Source file                                        |
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
@@ -216,7 +223,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 189 files, 60,980 lines, 2,314,619 characters
+**Total:** 196 files, 60,989 lines, 2,314,827 characters
 
 ## Rust Test Files
 
@@ -289,7 +296,7 @@
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   690 | 24974 |     4 | Unit tests for TUI render loop        |
-| unit   | unit_bin_tui_scroll_handlers.rs    |   981 | 32111 |     4 | Unit tests for TUI scroll handlers    |
+| unit   | unit_bin_tui_scroll_handlers.rs    |   987 | 32337 |     4 | Unit tests for TUI scroll handlers    |
 | unit   | unit_bin_tui_state.rs              |  2051 | 69461 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8612 |     5 | Unit tests for TUI test helpers       |
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
@@ -332,7 +339,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 109 test files, 54,469 lines, 1,865,863 characters
+**Total:** 109 test files, 54,475 lines, 1,866,089 characters
 
 ## Dart Source Files
 
@@ -383,7 +390,7 @@
 | lib          | messages.dart                    |    13 | 56651 |  1759 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
-| lib          | settings.dart                    |    14 | 70103 |  2155 |        - |       - | Settings screen                  |
+| lib          | settings.dart                    |    14 | 70133 |  2156 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 41703 |  1264 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    11 |  8959 |   274 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    16 | 14186 |   420 |        - |       - | Dart source file                 |
@@ -417,13 +424,13 @@
 | lib          | ui_utils.dart                    |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 78 files, 40,306 lines, 1,287,482 characters
+**Total:** 78 files, 40,307 lines, 1,287,512 characters
 
 ## Dart Test Files
 
 | Folder  | File                                    | Lines | Chars | Depth | Description                           |
 |:--------|:----------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                      |  2806 | 93150 |     6 | In-memory node fake                   |
+| helpers | fake_node_api.dart                      |  2817 | 93586 |     6 | In-memory node fake                   |
 | unit    | api_test.dart                           |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                   |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                     |    47 |  1429 |     4 | Dart test file                        |
@@ -452,7 +459,7 @@
 | widget  | attachment_chip_test.dart               |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | broadcast_chat_test.dart                |   398 | 12858 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                   |   741 | 22445 |    12 | Call screen widget tests              |
-| widget  | contact_list_test.dart                  |  1078 | 35679 |     7 | Contacts roster widget tests          |
+| widget  | contact_list_test.dart                  |  1095 | 36191 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart                |    75 |  2138 |     3 | Device-binding prompt tests           |
 | widget  | dm_chat_session_test.dart               |   983 | 30758 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart                |   289 |  9160 |     6 | Dart test file                        |
@@ -486,7 +493,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,261 lines, 729,893 characters
+**Total:** 62 test files, 23,289 lines, 730,841 characters
 
 ## Kotlin Source Files
 
