@@ -47,3 +47,12 @@ fn test_network_size_copy() {
     let copied = size;
     assert_eq!(size, copied);
 }
+
+#[test]
+fn network_size_label_thresholds() {
+    use p2p_app::network::network_size_label;
+    assert_eq!(network_size_label(0), "Small");
+    assert_eq!(network_size_label(3), "Small");
+    assert_eq!(network_size_label(4), "Medium");
+    assert_eq!(network_size_label(16), "Large");
+}
