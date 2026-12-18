@@ -592,3 +592,10 @@ fn dispatches_format_logs_for_copy() {
         .expect("formatLogsForCopy");
     assert_eq!(actual, json!("a\nb"));
 }
+
+#[test]
+fn dispatches_quick_reactions() {
+    let actual = methods::dispatch("quickReactions", json!({})).expect("quickReactions");
+    let arr = actual.as_array().expect("array");
+    assert!(!arr.is_empty());
+}
