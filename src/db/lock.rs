@@ -1,5 +1,6 @@
 //! Single-instance database lock-file selection (production builds).
 
+#[cfg(not(test))]
 use color_eyre::eyre::Context as _;
 
 /// Checks if a database file is locked by examining its lock file.
