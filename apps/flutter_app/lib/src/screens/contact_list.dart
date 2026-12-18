@@ -130,6 +130,9 @@ class ContactListState extends State<ContactList> {
   /// re-sorts; sorted input only reorders, never drops, contacts).
   final Set<String> _expanded = {};
 
+  String _emptyLabel = _kNoContactsYetLabel;
+  String _noMatchLabel = _kNoContactsMatchLabel;
+
   int _dmCount(MobileContactRow c) => c.dmCount.toInt();
   int _broadcastCount(MobileContactRow c) => c.broadcastSentToPeer.toInt();
 
@@ -207,6 +210,21 @@ class ContactListState extends State<ContactList> {
   void initState() {
     super.initState();
     unawaited(_resort());
+    unawaited(_loadEmptyLabels());
+  }
+
+  Future<void> _loadEmptyLabels() async {
+    try {
+      final empty = await nodeApi.noContactsYetPlaceholder();
+      final noMatch = await nodeApi.noContactsMatchPlaceholder();
+      if (!mounted) return;
+      setState(() {
+        _emptyLabel = empty;
+        _noMatchLabel = noMatch;
+      });
+    } catch (_) {
+      // Keep fallback labels.
+    }
   }
 
   @override
@@ -680,15 +698,9 @@ class ContactListState extends State<ContactList> {
 
   Widget _emptyState() {
     return Center(
-      child: FutureBuilder<String>(
-        future: _query.isEmpty
-            ? nodeApi.noContactsYetPlaceholder()
-            : nodeApi.noContactsMatchPlaceholder(),
-        builder: (context, snapshot) => Text(
-          snapshot.data ??
-              (_query.isEmpty ? _kNoContactsYetLabel : _kNoContactsMatchLabel),
-          style: TextStyle(color: Colors.grey[500]),
-        ),
+      child: Text(
+        _query.isEmpty ? _emptyLabel : _noMatchLabel,
+        style: TextStyle(color: Colors.grey[500]),
       ),
     );
   }
