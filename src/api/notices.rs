@@ -602,8 +602,8 @@ pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
 
 /// Title for the local message-delete confirmation dialog.
 #[must_use]
-pub const fn delete_message_confirm_title() -> &'static str {
-    crate::fmt::delete_message_confirm_title()
+pub fn delete_message_confirm_title(count: u32) -> String {
+    crate::fmt::delete_message_confirm_title(count)
 }
 
 /// Body for the local message-delete confirmation dialog.

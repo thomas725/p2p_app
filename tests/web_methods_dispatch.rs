@@ -65,8 +65,13 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
         ),
         (
             "deleteMessageConfirmTitle",
-            json!(null),
-            json!(p2p_app::fmt::delete_message_confirm_title()),
+            json!({"count": 1}),
+            json!(p2p_app::fmt::delete_message_confirm_title(1)),
+        ),
+        (
+            "deleteMessageConfirmTitle",
+            json!({"count": 3}),
+            json!(p2p_app::fmt::delete_message_confirm_title(3)),
         ),
         (
             "deleteMessageConfirmBody",

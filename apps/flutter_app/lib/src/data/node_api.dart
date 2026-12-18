@@ -508,7 +508,7 @@ abstract class NodeApi {
     required int failed,
   });
 
-  Future<String> deleteMessageConfirmTitle();
+  Future<String> deleteMessageConfirmTitle({required int count});
   Future<String> deleteMessageConfirmBody();
   Future<String> deleteMessageConfirmButton();
 

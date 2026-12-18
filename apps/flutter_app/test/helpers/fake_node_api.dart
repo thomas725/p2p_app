@@ -1781,7 +1781,8 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
-  Future<String> deleteMessageConfirmTitle() => Future.value('Delete message?');
+  Future<String> deleteMessageConfirmTitle({required int count}) =>
+      Future.value(count == 1 ? 'Delete message?' : 'Delete $count messages?');
 
   @override
   Future<String> deleteMessageConfirmBody() => Future.value(

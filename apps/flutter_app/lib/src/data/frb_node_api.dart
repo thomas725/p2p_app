@@ -670,7 +670,8 @@ class FrbNodeApi implements NodeApi {
   }) => bridge.messageDeleteSummaryNotice(deleted: deleted, failed: failed);
 
   @override
-  Future<String> deleteMessageConfirmTitle() async => 'Delete message?';
+  Future<String> deleteMessageConfirmTitle({required int count}) async =>
+      count == 1 ? 'Delete message?' : 'Delete $count messages?';
 
   @override
   Future<String> deleteMessageConfirmBody() async =>

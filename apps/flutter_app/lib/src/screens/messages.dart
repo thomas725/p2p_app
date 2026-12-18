@@ -211,7 +211,7 @@ Future<List<int>> deleteSelectedMessages(
   final count = own.length;
   final colors = Theme.of(context).colorScheme;
   final title = await resolveNotice(
-    nodeApi.deleteMessageConfirmTitle,
+    () => nodeApi.deleteMessageConfirmTitle(count: count),
     fallback: count == 1 ? 'Delete message?' : 'Delete $count messages?',
   );
   final body = await resolveNotice(

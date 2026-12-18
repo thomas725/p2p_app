@@ -60,7 +60,7 @@ fn render_popup_text(state: &AppState) -> Option<String> {
                      \n{}\n\
                      \n{}\n\
                      \n{hint}",
-                    p2p_app::fmt::delete_message_confirm_title(),
+                    p2p_app::fmt::delete_message_confirm_title(1),
                     p.preview,
                     p2p_app::fmt::delete_message_confirm_body(),
                     hint = PROMPT_CONFIRM_HINT,

@@ -88,8 +88,12 @@ pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
 
 /// Title for the local message-delete confirmation dialog.
 #[must_use]
-pub const fn delete_message_confirm_title() -> &'static str {
-    "Delete message?"
+pub fn delete_message_confirm_title(count: u32) -> String {
+    if count == 1 {
+        "Delete message?".to_string()
+    } else {
+        format!("Delete {count} messages?")
+    }
 }
 
 /// Body for the local message-delete confirmation dialog.

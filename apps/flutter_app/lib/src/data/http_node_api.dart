@@ -1370,8 +1370,8 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
-  Future<String> deleteMessageConfirmTitle() async =>
-      await _call('deleteMessageConfirmTitle') as String;
+  Future<String> deleteMessageConfirmTitle({required int count}) async =>
+      await _call('deleteMessageConfirmTitle', {'count': count}) as String;
 
   @override
   Future<String> deleteMessageConfirmBody() async =>
