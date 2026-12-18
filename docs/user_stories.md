@@ -54,7 +54,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   section+search+empty-state tests; `friends_first` contact grouping test)
 - **Friend request / direct invite:** As a user, I can send/accept a signed
   friend request or direct-address invite so a known peer can connect without
-  guessing. (Rust friend_request/direct_invite tests; Flutter/TUI/web dispatch)
+  guessing, and I see the same Rust-owned copied/rejected notices across
+  frontends. (Rust friend_request/direct_invite + fmt notice tests; web dispatch
+  param/notice coverage; TUI/Flutter direct-invite tests)
 - **Blocked peers:** As a user, blocked peers remain visible but marked, and
   blocked traffic is rejected at the swarm boundary. (Rust blocklist
   enforcement; Flutter/TUI markers)
