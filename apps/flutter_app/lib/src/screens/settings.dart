@@ -589,24 +589,26 @@ class _SettingsState extends State<Settings> {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        Text('Settings', style: Theme.of(context).textTheme.headlineMedium),
-        const SizedBox(height: 16),
-        ..._identitySection(context),
-        ..._connectionSection(context),
-        ..._discoverySection(context),
-        ..._appearanceSection(context),
-        ..._networkPeersSection(context),
-        if (nodeApi.isRemoteTransport) ...[
-          const SizedBox(height: 8),
-          _encryptionModeCard(context),
+    return SelectionArea(
+      child: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('Settings', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 16),
+          ..._identitySection(context),
+          ..._connectionSection(context),
+          ..._discoverySection(context),
+          ..._appearanceSection(context),
+          ..._networkPeersSection(context),
+          if (nodeApi.isRemoteTransport) ...[
+            const SizedBox(height: 8),
+            _encryptionModeCard(context),
+          ],
+          ..._serviceSection(context),
+          ..._statusSection(context),
+          ..._footerSection(context),
         ],
-        ..._serviceSection(context),
-        ..._statusSection(context),
-        ..._footerSection(context),
-      ],
+      ),
     );
   }
 
