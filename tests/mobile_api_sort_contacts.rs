@@ -40,3 +40,14 @@ fn sort_contacts_by_last_seen_uses_parsed_timestamp() {
     assert_eq!(asc_ids, vec!["old", "new"]);
     assert_eq!(desc_ids, vec!["new", "old"]);
 }
+
+#[test]
+fn sort_contacts_unknown_column_falls_back_safely() {
+    let rows = vec![
+        row("b", "Bob", "2026-01-01 00:00:01"),
+        row("a", "Alice", "2026-01-01 00:00:02"),
+    ];
+    let sorted = sort_contacts(rows, 99, true);
+    let ids: Vec<_> = sorted.into_iter().map(|r| r.contact_id).collect();
+    assert_eq!(ids, vec!["a", "b"]);
+}
