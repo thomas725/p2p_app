@@ -11,6 +11,7 @@ use super::*;
 use crate::generated::models_insertable::{NewDeviceBinding, NewPeer, NewUser};
 use crate::generated::schema::{device_bindings, peers, share_grants, users};
 use crate::shares::owners::unverified_claim_id;
+use crate::shares::store::get_share_conn;
 use serial_test::serial;
 use std::sync::{Mutex, OnceLock};
 use tempfile::TempDir;

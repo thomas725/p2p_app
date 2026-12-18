@@ -4,7 +4,8 @@
 //! upgrades, and the fail-closed permission checks. Policy stays here (it is
 //! the authority); the store and apply layers call into it.
 
-use super::{Share, ShareKind, ShareMode, get_share_conn};
+use super::store::get_share_conn;
+use super::{Share, ShareKind, ShareMode};
 use crate::generated::schema::{share_grants, shares};
 use color_eyre::eyre::Context;
 use diesel::prelude::*;

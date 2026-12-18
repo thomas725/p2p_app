@@ -1,10 +1,8 @@
 //! Share offer materialisation.
 
 use super::owners::{is_unknown_owner_id, unknown_owner_id, unverified_claim_id};
-use super::{
-    MAX_OWNER_CLAIM_LEN, Share, ShareOffer, create_share_with_id, get_share, offer_for,
-    validate_share_name,
-};
+use super::store::create_share_with_id;
+use super::{MAX_OWNER_CLAIM_LEN, Share, ShareOffer, get_share, offer_for, validate_share_name};
 use crate::generated::schema::shares;
 use color_eyre::eyre::{Context as _, eyre};
 use diesel::{ExpressionMethods as _, QueryDsl as _, RunQueryDsl as _};
