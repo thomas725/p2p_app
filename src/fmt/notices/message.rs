@@ -85,3 +85,21 @@ pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
         format!("{summary}; {failed} failed")
     }
 }
+
+/// Title for the local message-delete confirmation dialog.
+#[must_use]
+pub const fn delete_message_confirm_title() -> &'static str {
+    "Delete message?"
+}
+
+/// Body for the local message-delete confirmation dialog.
+#[must_use]
+pub const fn delete_message_confirm_body() -> &'static str {
+    "This hides the message only on this device. Other people keep their copies; no retraction is sent."
+}
+
+/// Confirm button label for the local message-delete dialog.
+#[must_use]
+pub const fn delete_message_confirm_button() -> &'static str {
+    "Delete"
+}

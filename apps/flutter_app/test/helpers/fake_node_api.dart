@@ -1769,6 +1769,17 @@ class FakeNodeApi implements NodeApi {
     return Future.value('$summary; $failed failed');
   }
 
+  @override
+  Future<String> deleteMessageConfirmTitle() => Future.value('Delete message?');
+
+  @override
+  Future<String> deleteMessageConfirmBody() => Future.value(
+    'This hides the message only on this device. Other people keep their copies; no retraction is sent.',
+  );
+
+  @override
+  Future<String> deleteMessageConfirmButton() => Future.value('Delete');
+
   Future<String> Function(String error)? shareDeleteFailedNoticeOverride;
 
   @override

@@ -16,8 +16,7 @@ import 'package:p2p_app_flutter/src/rust/api/notices.dart' as notices_api;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
-import 'package:p2p_app_flutter/src/rust/location.dart'
-    show LocationRecipient;
+import 'package:p2p_app_flutter/src/rust/location.dart' show LocationRecipient;
 import 'package:p2p_app_flutter/src/rust/location/track.dart'
     show LocationTrackPoint, LocationTrackPointRow;
 import 'package:p2p_app_flutter/src/rust/frb_generated.dart';
@@ -436,7 +435,8 @@ class FrbNodeApi implements NodeApi {
       bridge.directInviteGenerateFailedNotice(error: error);
 
   @override
-  Future<String> directInviteCopiedNotice() => notices_api.directInviteCopiedNotice();
+  Future<String> directInviteCopiedNotice() =>
+      notices_api.directInviteCopiedNotice();
 
   @override
   Future<String> directInviteNotAcceptedNotice({required String error}) =>
@@ -658,6 +658,16 @@ class FrbNodeApi implements NodeApi {
     required int deleted,
     required int failed,
   }) => bridge.messageDeleteSummaryNotice(deleted: deleted, failed: failed);
+
+  @override
+  Future<String> deleteMessageConfirmTitle() async => 'Delete message?';
+
+  @override
+  Future<String> deleteMessageConfirmBody() async =>
+      'This hides the message only on this device. Other people keep their copies; no retraction is sent.';
+
+  @override
+  Future<String> deleteMessageConfirmButton() async => 'Delete';
 
   @override
   Future<String> shareDeleteFailedNotice({required String error}) =>

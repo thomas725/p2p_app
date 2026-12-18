@@ -599,3 +599,21 @@ pub fn messages_copy_failed_notice() -> String {
 pub fn message_delete_summary_notice(deleted: u32, failed: u32) -> String {
     crate::fmt::message_delete_summary_notice(deleted, failed)
 }
+
+/// Title for the local message-delete confirmation dialog.
+#[must_use]
+pub const fn delete_message_confirm_title() -> &'static str {
+    crate::fmt::delete_message_confirm_title()
+}
+
+/// Body for the local message-delete confirmation dialog.
+#[must_use]
+pub const fn delete_message_confirm_body() -> &'static str {
+    crate::fmt::delete_message_confirm_body()
+}
+
+/// Confirm button label for the local message-delete dialog.
+#[must_use]
+pub const fn delete_message_confirm_button() -> &'static str {
+    crate::fmt::delete_message_confirm_button()
+}

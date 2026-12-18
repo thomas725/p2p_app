@@ -209,18 +209,28 @@ Future<List<int>> deleteSelectedMessages(
   // opened synchronously, so no BuildContext crosses an await.
   final messenger = ScaffoldMessenger.of(context);
   final count = own.length;
+  final colors = Theme.of(context).colorScheme;
+  final title = await resolveNotice(
+    nodeApi.deleteMessageConfirmTitle,
+    fallback: count == 1 ? 'Delete message?' : 'Delete $count messages?',
+  );
+  final body = await resolveNotice(
+    nodeApi.deleteMessageConfirmBody,
+    fallback:
+        'This hides the message only on this device. Other people keep '
+        'their copies; no retraction is sent.',
+  );
+  final confirmLabel = await resolveNotice(
+    nodeApi.deleteMessageConfirmButton,
+    fallback: 'Delete',
+  );
+  if (!context.mounted) return const <int>[];
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (dialogContext) {
-      final colors = Theme.of(dialogContext).colorScheme;
       return AlertDialog(
-        title: Text(
-          count == 1 ? 'Delete sent message?' : 'Delete $count sent messages?',
-        ),
-        content: const Text(
-          'This hides the message only on this device. Other people keep '
-          'their copies; no retraction is sent.',
-        ),
+        title: Text(title),
+        content: Text(body),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -229,7 +239,7 @@ Future<List<int>> deleteSelectedMessages(
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: colors.error),
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Delete'),
+            child: Text(confirmLabel),
           ),
         ],
       );
