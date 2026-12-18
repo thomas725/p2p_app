@@ -421,7 +421,25 @@ pub fn disconnect_peer(peer_id: &str) {
 }
 
 mod messages_io;
-pub(crate) use messages_io::{save_outgoing_broadcast_attached, save_outgoing_dm_attached};
+
+/// [`save_outgoing_broadcast`] with a pre-stored attachment (files lane §12).
+pub(crate) fn save_outgoing_broadcast_attached(
+    content: String,
+    attachment: Option<crate::files::MessageAttachment>,
+    reply_to: Option<crate::ReplyRef>,
+) -> Result<ChatMessage, String> {
+    messages_io::save_outgoing_broadcast_attached(content, attachment, reply_to)
+}
+
+/// [`save_outgoing_dm`] with a pre-stored attachment (files lane §12).
+pub(crate) fn save_outgoing_dm_attached(
+    peer_id: String,
+    content: String,
+    attachment: Option<crate::files::MessageAttachment>,
+    reply_to: Option<crate::ReplyRef>,
+) -> Result<ChatMessage, String> {
+    messages_io::save_outgoing_dm_attached(peer_id, content, attachment, reply_to)
+}
 
 /// Load broadcast messages (newest-first from DB, reversed to chronological).
 #[flutter_rust_bridge::frb(ignore)]

@@ -50,7 +50,7 @@ pub(super) fn save_outgoing_broadcast(
 /// The web upload route (`docs/web_frontend.md`) stores the blob from
 /// raw bytes server-side and passes the descriptor straight through, so the
 /// path-based step never happens on that flow.
-pub fn save_outgoing_broadcast_attached(
+pub(super) fn save_outgoing_broadcast_attached(
     content: String,
     attachment: Option<crate::files::MessageAttachment>,
     reply_to: Option<crate::ReplyRef>,
@@ -117,7 +117,7 @@ pub(super) fn save_outgoing_dm(
 
 /// [`save_outgoing_dm`] with a pre-stored attachment (files lane §12); see
 /// [`save_outgoing_broadcast_attached`].
-pub fn save_outgoing_dm_attached(
+pub(super) fn save_outgoing_dm_attached(
     peer_id: String,
     content: String,
     attachment: Option<crate::files::MessageAttachment>,
