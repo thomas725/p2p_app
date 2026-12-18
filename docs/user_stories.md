@@ -52,7 +52,7 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   nicknames. Pending friend requests show the sender and can be accepted/declined.
   (Flutter contact list section/search/empty-state widget tests; TUI render/click
   section+search+empty-state tests; `friends_first` contact grouping test;
-  shared sort/filter parity integration tests)
+  shared sort/filter parity integration tests; web dispatch sort/filter cases)
 - **Friend request / direct invite:** As a user, I can send/accept a signed
   friend request or direct-address invite so a known peer can connect without
   guessing, and I see the same Rust-owned copied/rejected notices across
