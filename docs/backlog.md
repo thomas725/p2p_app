@@ -108,13 +108,13 @@ own archive entries.
   isolated fix in build/FRB wiring or test target split (careful: must keep
   Android/Flutter `cdylib` builds working).
 
-- [ ] FRB codegen (2.13.0) is currently incompatible with split private
-  submodule paths: regen referenced private modules
-  (`crate::shares::discovery`, `crate::mobile_node::{messages_io,peers,incoming}`)
-  and, after a temporary `pub(crate)` visibility tweak, produced Dart that still
-  mismatched the `RustLibApi` surface (missing `crateApi*` methods / moved type
-  locations). Generated files were restored. Needs a controlled FRB-compatible
-  export/path strategy plus hand-written Dart import updates in one regen pass.
+- [ ] FRB codegen (2.13.0) is currently incompatible with this repo layout:
+  regen produces Dart that calls `RustLibApi.crateApi*` methods missing from the
+  regenerated `frb_generated.dart` (internal codegen mismatch). Partial
+  mitigation landed (FRB-visible mobile_node wrappers/types moved to parent
+  module paths), but a full clean regen is still blocked. Needs a deliberate
+  codegen/config/version or FRB-API-shape fix, then hand-written Dart import
+  updates in one controlled pass.
 
 - [x] `apps/flutter_app/lib/src/data/frb_node_api.dart` wired
   `directInviteCopiedNotice` / `directInviteNotAcceptedNotice` to the generated
