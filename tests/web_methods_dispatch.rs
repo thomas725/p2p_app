@@ -707,3 +707,10 @@ fn dispatches_empty_shares_hint_neutral_false() {
         json!(p2p_app::fmt::empty_shares_hint_neutral(false))
     );
 }
+
+#[test]
+fn dispatches_validate_nickname_rejects_blank() {
+    let actual =
+        methods::dispatch("validateNickname", json!({"name":"   "})).expect("validateNickname");
+    assert_eq!(actual, json!(false));
+}
