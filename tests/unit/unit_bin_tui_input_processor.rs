@@ -11444,3 +11444,21 @@ async fn test_backtab_cycles_tabs() {
     let after = state.lock().await.active_tab;
     assert_ne!(before, after, "BackTab should cycle tabs");
 }
+
+#[tokio::test]
+async fn test_typing_updates_chat_input() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+    for c in "hi".chars() {
+        let _ = process_key_event(
+            KeyEvent::new(KeyCode::Char(c), KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+    }
+    let text = state.lock().await.chat_input.lines().join("\n");
+    assert_eq!(text, "hi");
+}
