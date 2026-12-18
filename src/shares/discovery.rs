@@ -1,45 +1,6 @@
-//! Discovery offer types and merge policy.
+//! Discovery offer merge policy.
 
-use super::{Share, ShareKind};
-use serde::{Deserialize, Serialize};
-
-/// Advertisement sent to peers when a share is published or updated.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(default)]
-pub struct ShareOffer {
-    /// Stable share id used for follow-up manifest requests.
-    pub share_id: String,
-    /// Human-readable share name.
-    pub name: String,
-    /// Private (grant-gated) or public.
-    pub kind: ShareKind,
-    /// Current manifest revision.
-    pub revision: u64,
-    /// Whether a public share accepts writes.
-    pub public_write: bool,
-    /// Claimed owner id. The receiver never treats it as verified until Rust
-    /// resolves the peer serving the share to that same user id.
-    pub owner_user_id: Option<String>,
-}
-
-/// One advertised share and the peer that announced it.
-///
-/// Rows stay distinct per peer/share pair. The owner claim is untrusted here.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct DiscoveredShare {
-    /// Peer that answered the discovery request.
-    pub peer_id: String,
-    /// Advertisement as received from that peer.
-    pub offer: ShareOffer,
-}
-
-impl DiscoveredShare {
-    /// Stable identity of a discovery row: one share per announcing peer.
-    #[must_use]
-    pub fn key(&self) -> (String, String) {
-        (self.peer_id.clone(), self.offer.share_id.clone())
-    }
-}
+use super::{DiscoveredShare, Share, ShareKind, ShareOffer};
 
 /// Merge one `share_offered` event into a discovery list.
 ///

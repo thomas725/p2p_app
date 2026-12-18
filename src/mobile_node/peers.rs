@@ -1,27 +1,8 @@
 //! Peer lookup/dial helpers for the mobile node.
 
-use super::{blocking_send_cmd, p2plog_debug, try_send_cmd};
+use super::{MobilePeerRecord, blocking_send_cmd, p2plog_debug, try_send_cmd};
 use crate::types::SwarmCommand;
 use chrono::TimeZone as _;
-use serde::Serialize;
-
-/// A known peer with the nickname fields needed by the mobile Peer Info page.
-#[derive(Debug, Clone, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MobilePeerRecord {
-    /// Stable libp2p peer ID.
-    pub peer_id: String,
-    /// First contact, formatted for display.
-    pub first_seen: String,
-    /// Last activity, formatted for display.
-    pub last_seen: String,
-    /// Nickname received from the peer, if any.
-    pub nickname: Option<String>,
-    /// Nickname assigned locally to this peer, if any.
-    pub local_nickname: Option<String>,
-    /// Resolved display name (local → received → generated petname).
-    pub display_name: String,
-}
 
 /// Get all known peers from the database with nickname info.
 #[flutter_rust_bridge::frb(ignore)]

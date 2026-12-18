@@ -440,8 +440,26 @@ use event_loop::process_event_for_mobile;
 
 // --- Mobile peer record with nicknames ---
 
+/// A known peer with the nickname fields needed by the mobile Peer Info page.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MobilePeerRecord {
+    /// Stable libp2p peer ID.
+    pub peer_id: String,
+    /// First contact, formatted for display.
+    pub first_seen: String,
+    /// Last activity, formatted for display.
+    pub last_seen: String,
+    /// Nickname received from the peer, if any.
+    pub nickname: Option<String>,
+    /// Nickname assigned locally to this peer, if any.
+    pub local_nickname: Option<String>,
+    /// Resolved display name (local → received → generated petname).
+    pub display_name: String,
+}
+
 mod peers;
-pub use peers::{MobilePeerRecord, dial_peer, disconnect_peer, get_known_peers, lookup_peer};
+pub use peers::{dial_peer, disconnect_peer, get_known_peers, lookup_peer};
 
 mod messages_io;
 pub use messages_io::{
@@ -449,8 +467,33 @@ pub use messages_io::{
 };
 pub(crate) use messages_io::{save_outgoing_broadcast_attached, save_outgoing_dm_attached};
 
+/// Fields for persisting one incoming broadcast or DM (internal; the FRB
+/// wrapper in [`crate::api`] takes the same values as separate named args so
+/// Dart keeps its generated signature).
+pub struct IncomingMessageData {
+    /// Message body (may be empty for an attachment-only message).
+    pub content: String,
+    /// Sender peer id.
+    pub peer_id: String,
+    /// `true` for a DM, `false` for a broadcast.
+    pub is_direct: bool,
+    /// Announced sender nickname, if any.
+    pub nickname: Option<String>,
+    /// Live round-trip time decoration (never persisted).
+    pub latency: Option<String>,
+    /// Stable message id (reply/receipt correlation).
+    pub msg_id: Option<String>,
+    /// Immutable reply snapshot (US-006).
+    pub reply_to: Option<crate::ReplyRef>,
+    /// File descriptor from the live event (files lane §12); persisted so a
+    /// reloaded row still renders the chip.
+    pub attachment: Option<crate::files::MessageAttachment>,
+    /// Whether the DM arrived sealed (US-042); persisted.
+    pub encrypted: bool,
+}
+
 mod incoming;
-pub use incoming::{IncomingMessageData, save_incoming_message};
+pub use incoming::save_incoming_message;
 
 #[flutter_rust_bridge::frb(ignore)]
 mod interactions;

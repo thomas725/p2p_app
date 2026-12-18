@@ -1,34 +1,9 @@
 //! Incoming message persistence.
 
-use super::ChatMessage;
 use super::chat::message_to_chat;
+use super::{ChatMessage, IncomingMessageData};
 use crate::messages::MessageMeta;
 use crate::{CHAT_TOPIC, p2plog_debug, save_message_with_meta};
-
-/// Fields for persisting one incoming broadcast or DM (internal; the FRB
-/// wrapper in [`crate::api`] takes the same values as separate named args so
-/// Dart keeps its generated signature).
-pub struct IncomingMessageData {
-    /// Message body (may be empty for an attachment-only message).
-    pub content: String,
-    /// Sender peer id.
-    pub peer_id: String,
-    /// `true` for a DM, `false` for a broadcast.
-    pub is_direct: bool,
-    /// Announced sender nickname, if any.
-    pub nickname: Option<String>,
-    /// Live round-trip time decoration (never persisted).
-    pub latency: Option<String>,
-    /// Stable message id (reply/receipt correlation).
-    pub msg_id: Option<String>,
-    /// Immutable reply snapshot (US-006).
-    pub reply_to: Option<crate::ReplyRef>,
-    /// File descriptor from the live event (files lane §12); persisted so a
-    /// reloaded row still renders the chip.
-    pub attachment: Option<crate::files::MessageAttachment>,
-    /// Whether the DM arrived sealed (US-042); persisted.
-    pub encrypted: bool,
-}
 
 /// Save an incoming message (broadcast or DM) to the database.
 ///
