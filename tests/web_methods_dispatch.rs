@@ -585,3 +585,10 @@ fn dispatches_short_id_tail() {
         .expect("shortIdTail");
     assert_eq!(actual, json!("cdef"));
 }
+
+#[test]
+fn dispatches_format_logs_for_copy() {
+    let actual = methods::dispatch("formatLogsForCopy", json!({"logs":["a","b"]}))
+        .expect("formatLogsForCopy");
+    assert_eq!(actual, json!("a\nb"));
+}
