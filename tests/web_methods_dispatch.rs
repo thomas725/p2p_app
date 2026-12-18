@@ -472,3 +472,13 @@ fn dispatches_format_clipboard_message() {
     );
     assert_eq!(actual, json!(expected));
 }
+
+#[test]
+fn dispatches_friend_request_param_validation() {
+    // Parse happens before DB/action, proving routing reaches the identity dispatcher.
+    for method in ["sendFriendRequest", "respondFriendRequest"] {
+        let err =
+            methods::dispatch(method, json!({})).expect_err("missing params should fail parse");
+        assert!(err.contains("invalid params"), "{method}: {err}");
+    }
+}
