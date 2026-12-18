@@ -1,8 +1,8 @@
 #[cfg(test)]
 pub(super) use super::group_message_load::format_group_messages_from_db;
 pub use super::group_message_load::load_group_messages_for;
-use super::state::AppState;
 use super::share_actions::click::handle_share_row_click;
+use super::state::AppState;
 use super::state::trim_history;
 use p2p_app::p2plog_debug;
 use p2p_app::types::MAX_DM_HISTORY;
@@ -395,23 +395,7 @@ fn handle_message_click(
 /// Open the Peer Info tab for a clickable row on the combined Info tab.
 ///
 /// The Info tab wraps its rows in two independently sized panes, so hit-testing
-/// must use the same split and width as `render_settings_content`.
-fn handle_settings_row_click(state: &mut AppState, mouse_row: u16, mouse_column: u16) -> bool {
-    let render_state = super::render_loop::app_state_to_render_state(state);
-    let Some(peer_id) = p2p_app::tui_render::settings_click_peer_target(
-        &render_state,
-        u16::try_from(state.terminal_width).unwrap_or(u16::MAX),
-        mouse_row,
-        mouse_column,
-    ) else {
-        return false;
-    };
-
-    let idx = state.dynamic_tabs.add_peer_info_tab(peer_id.clone());
-    state.switch_to_tab(idx);
-    p2plog_debug(format!("Opened Peer Info from Info tab: {peer_id}"));
-    true
-}
+use super::settings_actions::handle_settings_row_click;
 
 /// Handles left mouse button clicks
 pub fn handle_mouse_left_click(
@@ -480,11 +464,6 @@ pub fn handle_mouse_left_click(
     }
     false
 }
-
-/// Handles a click on a share row in the read-only Shares tab: the detail pane
-/// follows the highlight, mirroring Flutter's list → detail tap-through without
-/// opening a second tab. Only the left list pane is interactive; clicks in the
-/// read-only detail pane leave the selection alone.
 
 /// Handles a click on the peers-table header, mapping the column under the
 /// cursor to a sort column (mirroring Flutter's `_PeerList` header tap).

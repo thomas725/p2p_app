@@ -2,6 +2,7 @@
 //! toggles, network-peer add/remove flow, public-DHT address list and theme /
 //! notification switches. Persistence still goes through the canonical
 //! `p2p_app` setters; this is a file boundary only.
+use super::state::AppState;
 
 use super::nickname_actions::handle_nickname_key;
 use p2p_app::p2plog_debug;
@@ -202,4 +203,25 @@ pub(super) fn remove_selected_network_peer(s: &mut super::state::AppState) {
             ));
         }
     }
+}
+
+pub(in crate::tui) fn handle_settings_row_click(
+    state: &mut AppState,
+    mouse_row: u16,
+    mouse_column: u16,
+) -> bool {
+    let render_state = super::render_loop::app_state_to_render_state(state);
+    let Some(peer_id) = p2p_app::tui_render::settings_click_peer_target(
+        &render_state,
+        u16::try_from(state.terminal_width).unwrap_or(u16::MAX),
+        mouse_row,
+        mouse_column,
+    ) else {
+        return false;
+    };
+
+    let idx = state.dynamic_tabs.add_peer_info_tab(peer_id.clone());
+    state.switch_to_tab(idx);
+    p2p_app::p2plog_debug(format!("Opened Peer Info from Info tab: {peer_id}"));
+    true
 }

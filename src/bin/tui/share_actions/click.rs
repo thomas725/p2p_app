@@ -1,5 +1,9 @@
 use super::super::state::AppState;
 
+/// Handles a click on a share row in the read-only Shares tab: the detail pane
+/// follows the highlight, mirroring Flutter's list → detail tap-through without
+/// opening a second tab. Only the left list pane is interactive; clicks in the
+/// read-only detail pane leave the selection alone.
 pub(in crate::tui) fn handle_share_row_click(state: &mut AppState, row: u16, column: u16) -> bool {
     // Resolve the list pane's right edge with ratatui's own `Layout` so the
     // clickable region matches `render_shares_content`'s 40/60 split exactly.
