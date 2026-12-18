@@ -229,7 +229,6 @@ pub use reachability::{
 };
 
 mod relay;
-use relay::address_has_ip;
 pub use relay::{
     expire_relay_reservation, is_loopback_addr, record_relay_reservation, record_relay_status,
 };
