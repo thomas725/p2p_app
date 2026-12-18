@@ -1091,5 +1091,11 @@ void _muteMarkerTests() {
     await tester.pump();
 
     expect(find.text('No people here yet'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('contacts-search')), 'zzzz');
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('No match here'), findsOneWidget);
   });
 }
