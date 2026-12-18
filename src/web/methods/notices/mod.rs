@@ -37,6 +37,16 @@ pub(super) fn display_notice(params: Value, f: fn(&str) -> String) -> Result<Val
     ok(f(&p.display_name))
 }
 
+fn count_notice(params: Value, f: fn(u32) -> String) -> Result<Value, String> {
+    #[derive(serde::Deserialize)]
+    #[serde(rename_all = "camelCase")]
+    struct P {
+        count: u32,
+    }
+    let p: P = parse(params)?;
+    ok(f(p.count))
+}
+
 pub(super) fn is_notice_method(method: &str) -> bool {
     is_placeholder_notice(method)
         || matches!(
@@ -61,6 +71,9 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "peerLookupStartedNotice"
                 | "peerLookupFailedNotice"
                 | "enterPeerIdToLookupNotice"
+                | "friendRequestsSectionLabel"
+                | "friendsSectionLabel"
+                | "discoveredPeersSectionLabel"
                 | "locationSettingsLoadFailedNotice"
                 | "locationShareFailedNotice"
                 | "locationShareStopFailedNotice"
@@ -156,6 +169,11 @@ fn peer_action_notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "peerLookupFailedNotice" => error_notice(params, api::peer_lookup_failed_notice),
         "enterPeerIdToLookupNotice" => ok(api::enter_peer_id_to_lookup_notice()),
+        "friendRequestsSectionLabel" => count_notice(params, api::friend_requests_section_label),
+        "friendsSectionLabel" => count_notice(params, api::friends_section_label),
+        "discoveredPeersSectionLabel" => {
+            count_notice(params, api::discovered_peers_section_label)
+        }
         "locationSettingsLoadFailedNotice" => {
             error_notice(params, api::location_settings_load_failed_notice)
         }
@@ -297,18 +315,10 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "dmSendFailedNotice" => error_notice(params, crate::fmt::dm_send_failed_notice),
         "groupSendFailedNotice" => error_notice(params, crate::fmt::group_send_failed_notice),
-        "groupAttachmentSendFailedNotice" => {
-            error_notice(params, crate::fmt::group_attachment_send_failed_notice)
-        }
-        "dmAttachmentSendFailedNotice" => {
-            error_notice(params, crate::fmt::dm_attachment_send_failed_notice)
-        }
-        "broadcastSendFailedNotice" => {
-            error_notice(params, crate::fmt::broadcast_send_failed_notice)
-        }
-        "broadcastAttachmentSendFailedNotice" => {
-            error_notice(params, crate::fmt::broadcast_attachment_send_failed_notice)
-        }
+        "groupAttachmentSendFailedNotice" => error_notice(params, crate::fmt::group_attachment_send_failed_notice),
+        "dmAttachmentSendFailedNotice" => error_notice(params, crate::fmt::dm_attachment_send_failed_notice),
+        "broadcastSendFailedNotice" => error_notice(params, crate::fmt::broadcast_send_failed_notice),
+        "broadcastAttachmentSendFailedNotice" => error_notice(params, crate::fmt::broadcast_attachment_send_failed_notice),
         "callStartFailedNotice" => error_notice(params, crate::fmt::call_start_failed_notice),
         "deviceIntroSendFailedNotice" => {
             error_notice(params, crate::fmt::device_intro_send_failed_notice)
@@ -372,6 +382,9 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         | "peerLookupStartedNotice"
         | "peerLookupFailedNotice"
         | "enterPeerIdToLookupNotice"
+        | "friendRequestsSectionLabel"
+        | "friendsSectionLabel"
+        | "discoveredPeersSectionLabel"
         | "locationSettingsLoadFailedNotice"
         | "locationShareFailedNotice"
         | "locationShareStopFailedNotice"

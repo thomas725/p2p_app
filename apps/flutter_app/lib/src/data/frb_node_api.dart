@@ -684,6 +684,18 @@ class FrbNodeApi implements NodeApi {
   Future<String> deleteMessageCancelButton() async => 'Cancel';
 
   @override
+  Future<String> friendRequestsSectionLabel({required int count}) async =>
+      'Friend requests ($count)';
+
+  @override
+  Future<String> friendsSectionLabel({required int count}) async =>
+      'Friends ($count)';
+
+  @override
+  Future<String> discoveredPeersSectionLabel({required int count}) async =>
+      'Discovered peers ($count)';
+
+  @override
   Future<String> shareDeleteFailedNotice({required String error}) =>
       bridge.shareDeleteFailedNotice(err: error);
 

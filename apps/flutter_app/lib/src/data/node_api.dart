@@ -512,6 +512,9 @@ abstract class NodeApi {
   Future<String> deleteMessageConfirmBody();
   Future<String> deleteMessageConfirmButton();
   Future<String> deleteMessageCancelButton();
+  Future<String> friendRequestsSectionLabel({required int count});
+  Future<String> friendsSectionLabel({required int count});
+  Future<String> discoveredPeersSectionLabel({required int count});
 
   /// Canonical error text shown when deleting a local share fails.
   Future<String> shareDeleteFailedNotice({required String error});

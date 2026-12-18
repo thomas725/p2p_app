@@ -57,3 +57,21 @@ pub fn device_intro_send_failed_notice(err: &str) -> String {
 pub fn device_intro_sent_notice(label: &str) -> String {
     crate::fmt::device_intro_sent_notice(label)
 }
+
+/// Section label for pending friend requests.
+#[must_use]
+pub fn friend_requests_section_label(count: u32) -> String {
+    crate::fmt::friend_requests_section_label(usize::try_from(count).unwrap_or(usize::MAX))
+}
+
+/// Section label for friends/known-user contacts.
+#[must_use]
+pub fn friends_section_label(count: u32) -> String {
+    crate::fmt::friends_section_label(usize::try_from(count).unwrap_or(usize::MAX))
+}
+
+/// Section label for discovered peers.
+#[must_use]
+pub fn discovered_peers_section_label(count: u32) -> String {
+    crate::fmt::discovered_peers_section_label(usize::try_from(count).unwrap_or(usize::MAX))
+}

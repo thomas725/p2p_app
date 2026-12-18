@@ -1812,6 +1812,18 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Cancel');
   }
 
+  @override
+  Future<String> friendRequestsSectionLabel({required int count}) async =>
+      'Friend requests ($count)';
+
+  @override
+  Future<String> friendsSectionLabel({required int count}) async =>
+      'Friends ($count)';
+
+  @override
+  Future<String> discoveredPeersSectionLabel({required int count}) async =>
+      'Discovered peers ($count)';
+
   Future<String> Function(String error)? shareDeleteFailedNoticeOverride;
 
   @override

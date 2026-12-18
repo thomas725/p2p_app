@@ -1386,6 +1386,18 @@ class HttpNodeApi implements NodeApi {
       await _call('deleteMessageCancelButton') as String;
 
   @override
+  Future<String> friendRequestsSectionLabel({required int count}) async =>
+      await _call('friendRequestsSectionLabel', {'count': count}) as String;
+
+  @override
+  Future<String> friendsSectionLabel({required int count}) async =>
+      await _call('friendsSectionLabel', {'count': count}) as String;
+
+  @override
+  Future<String> discoveredPeersSectionLabel({required int count}) async =>
+      await _call('discoveredPeersSectionLabel', {'count': count}) as String;
+
+  @override
   Future<String> shareDeleteFailedNotice({required String error}) async =>
       await _call('shareDeleteFailedNotice', {'error': error}) as String;
 
