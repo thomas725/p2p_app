@@ -1,13 +1,19 @@
 //! Manifest persistence: encode, store, and load share manifests.
 
-use super::{ShareManifest, get_share, manifest_to_json, validate_manifest};
+use super::owners::{permission_for_share, upgrade_verified_owner_conn};
+use super::{
+    ApplyStats, Share, ShareManifest, ShareMode, apply_manifest, get_share, manifest_to_json,
+    validate_manifest,
+};
 use crate::generated::models_insertable::NewShareEntry;
+use crate::generated::models_queryable::ShareRow;
 use crate::generated::schema::{share_entries, shares};
 use color_eyre::eyre::{Context as _, eyre};
 use diesel::{
     Connection as _, ExpressionMethods as _, OptionalExtension as _, QueryDsl as _,
-    RunQueryDsl as _,
+    RunQueryDsl as _, SelectableHelper as _,
 };
+use std::path::Path;
 
 /// Encode a validated manifest into the rows and cached JSON used by both
 /// [`save_manifest`] and [`accept_submitted_manifest`].
@@ -114,4 +120,73 @@ pub fn load_manifest(share_id: &str) -> color_eyre::Result<ShareManifest> {
     share
         .manifest
         .ok_or_else(|| eyre!("share {share_id} has no published manifest"))
+}
+
+/// Accept a submitted snapshot after checking permission and the base revision.
+/// On success the manifest is persisted and applied to the share's bound local
+/// folder (when one is set).
+///
+/// The permission check and the base-revision check plus the write happen in a
+/// single transaction, so a concurrent submit cannot slip between them and two
+/// writers cannot both claim the same base. The folder is applied only after
+/// the DB commit succeeds — never before a potentially failing write.
+///
+/// # Errors
+/// Returns an error when the ACL denies the write, the revision is stale, the
+/// manifest is invalid, or persistence/application fails.
+pub fn accept_submitted_manifest(
+    share_id: &str,
+    peer_id: &str,
+    base_revision: u64,
+    manifest: &ShareManifest,
+) -> color_eyre::Result<ApplyStats> {
+    if manifest.share_id != share_id {
+        return Err(eyre!("manifest id does not match the share"));
+    }
+    let next_revision = base_revision.saturating_add(1);
+    let mut next = manifest.clone();
+    next.revision = next_revision;
+    let (entries, json, revision) = prepare_manifest_rows(share_id, &next)?;
+
+    // Atomic check-and-write: resolve the ACL and verify the base revision on
+    // the same connection that persists the new manifest. A grant revoked
+    // concurrently with this submission is therefore visible before the write.
+    let (previous, local_root) = {
+        let conn = &mut crate::sqlite_connect()?;
+        conn.transaction::<(Option<ShareManifest>, Option<String>), color_eyre::Report, _>(
+            |conn| {
+                // A real owner may be publishing to a mirror that stored their
+                // offer before either side could verify the claim. Resolve the
+                // connection's user first and upgrade that exact claim inside
+                // the same transaction as the ACL and revision checks.
+                let requester = crate::identity::find_user_id_for_peer_conn(conn, peer_id)?;
+                upgrade_verified_owner_conn(conn, share_id, requester.as_deref())?;
+                let share = shares::table
+                    .filter(shares::share_id.eq(share_id))
+                    .select(ShareRow::as_select())
+                    .first::<ShareRow>(conn)
+                    .optional()
+                    .wrap_err("failed to load share")?
+                    .ok_or_else(|| eyre!("unknown share: {share_id}"))?;
+                let share = Share::from(share);
+                if permission_for_share(conn, &share, peer_id) != Some(ShareMode::ReadWrite) {
+                    return Err(eyre!("peer {peer_id} may not write share {share_id}"));
+                }
+                let expected = share.revision;
+                if base_revision != expected {
+                    return Err(eyre!(
+                        "stale share revision {base_revision} (current {expected})"
+                    ));
+                }
+                write_manifest_rows(conn, share_id, &entries, &json, revision)?;
+                Ok((share.manifest, share.local_root))
+            },
+        )?
+    };
+
+    // The manifest is durable now; apply it to the bound folder if there is one.
+    local_root.map_or_else(
+        || Ok(ApplyStats::default()),
+        |root| apply_manifest(share_id, Path::new(&root), previous.as_ref(), &next),
+    )
 }

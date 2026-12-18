@@ -4,11 +4,11 @@ use super::owners::effective_public_write;
 use super::{Share, ShareKind, validate_share_name, validate_share_root};
 use crate::generated::models_insertable::NewShare;
 use crate::generated::models_queryable::ShareRow;
-use crate::generated::schema::shares;
+use crate::generated::schema::{share_entries, share_grants, shares};
 use color_eyre::eyre::{Context as _, eyre};
 use diesel::{
-    ExpressionMethods as _, OptionalExtension as _, QueryDsl as _, RunQueryDsl as _,
-    SelectableHelper as _,
+    Connection as _, ExpressionMethods as _, OptionalExtension as _, QueryDsl as _,
+    RunQueryDsl as _, SelectableHelper as _,
 };
 
 /// Create a new share row and return its domain view.
@@ -149,4 +149,31 @@ pub fn set_visibility(
     share.kind = kind;
     share.public_write = public_write;
     Ok(share)
+}
+
+/// Delete a share and its grants/entries.
+///
+/// The bound local folder and the content-addressed blobs are left untouched:
+/// deleting a share never deletes a user's files. Any in-flight apply for the
+/// share is dropped too, so a late blob cannot materialise files for a share
+/// that no longer exists.
+///
+/// # Errors
+/// Returns an error if the DB delete fails.
+pub fn delete_share(share_id: &str) -> color_eyre::Result<()> {
+    let conn = &mut crate::sqlite_connect()?;
+    conn.transaction::<(), color_eyre::Report, _>(|conn| {
+        diesel::delete(share_entries::table.filter(share_entries::share_id.eq(share_id)))
+            .execute(conn)
+            .wrap_err("failed to delete share entries")?;
+        diesel::delete(share_grants::table.filter(share_grants::share_id.eq(share_id)))
+            .execute(conn)
+            .wrap_err("failed to delete share grants")?;
+        diesel::delete(shares::table.filter(shares::share_id.eq(share_id)))
+            .execute(conn)
+            .wrap_err("failed to delete share")?;
+        Ok(())
+    })?;
+    super::apply::abandon_pending_for_share(share_id);
+    Ok(())
 }

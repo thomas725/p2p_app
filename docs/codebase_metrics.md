@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       182 |
-| Total Rust Lines      |    60,824 |
-| Total Rust Chars      | 2,309,191 |
+| Total Rust Lines      |    60,832 |
+| Total Rust Chars      | 2,309,382 |
 | Avg Lines/Rust File   |       334 |
-| Avg Chars/Rust File   |    12,687 |
+| Avg Chars/Rust File   |    12,688 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,223 |
 | Total Dart Chars      | 1,284,748 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 265 files, 102,113 lines, 3,633,695 characters
+**Grand Total:** 265 files, 102,121 lines, 3,633,886 characters
 
 ## Rust Source Files
 
@@ -62,7 +62,7 @@
 | src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs            |     4 | 16403 |   439 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     6 | 19522 |   540 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs              |     3 | 14969 |   446 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 |  9686 |   243 |        - |       - | Network event translation                          |
@@ -165,12 +165,12 @@
 | src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
 | src/shares              | grants.rs              |     3 |  3019 |    85 |        - |       - | Source file                                        |
 | src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
-| src/shares              | manifest_store.rs      |     4 |  4728 |   117 |        - |       - | Source file                                        |
+| src/shares              | manifest_store.rs      |     6 |  8290 |   192 |        - |       - | Source file                                        |
 | src/shares              | offer.rs               |     4 |  3475 |    89 |        - |       - | Source file                                        |
 | src/shares              | owners.rs              |     3 |  5695 |   144 |        - |       - | Source file                                        |
 | src/shares              | revise.rs              |     3 |  4336 |   105 |        - |       - | Source file                                        |
 | src/shares              | snapshot.rs            |     6 |  4523 |   111 |        - |       - | Source file                                        |
-| src/shares              | store.rs               |     3 |  5234 |   152 |        - |       - | Source file                                        |
+| src/shares              | store.rs               |     3 |  6416 |   179 |        - |       - | Source file                                        |
 | src/swarm_handler       | connection.rs          |     5 |  9243 |   235 |        - |       - | Source file                                        |
 | src/swarm_handler       | discovery.rs           |     4 | 11598 |   327 |        - |       - | Source file                                        |
 | src/swarm_handler       | dispatch.rs            |     5 |  8033 |   223 |        - |       - | Source file                                        |
@@ -209,7 +209,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 182 files, 60,824 lines, 2,309,191 characters
+**Total:** 182 files, 60,832 lines, 2,309,382 characters
 
 ## Rust Test Files
 
