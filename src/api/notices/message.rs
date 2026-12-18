@@ -45,3 +45,9 @@ pub const fn delete_message_confirm_body() -> &'static str {
 pub const fn delete_message_confirm_button() -> &'static str {
     crate::fmt::delete_message_confirm_button()
 }
+
+/// Cancel button label for the local message-delete dialog.
+#[must_use]
+pub const fn delete_message_cancel_button() -> &'static str {
+    crate::fmt::delete_message_cancel_button()
+}

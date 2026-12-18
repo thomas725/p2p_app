@@ -83,6 +83,7 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "deleteMessageConfirmTitle"
                 | "deleteMessageConfirmBody"
                 | "deleteMessageConfirmButton"
+                | "deleteMessageCancelButton"
                 | "shareDeleteFailedNotice"
                 | "shareDeletedNotice"
                 | "shareCreateFailedNotice"
@@ -345,6 +346,7 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         }
         "deleteMessageConfirmBody" => ok(api::delete_message_confirm_body()),
         "deleteMessageConfirmButton" => ok(api::delete_message_confirm_button()),
+        "deleteMessageCancelButton" => ok(api::delete_message_cancel_button()),
         "groupCreateFailedNotice" => error_notice(params, crate::fmt::group_create_failed_notice),
         "groupJoinedNotice" => display_notice(params, crate::fmt::group_joined_notice),
         "groupInviteFailedNotice" => error_notice(params, crate::fmt::group_invite_failed_notice),

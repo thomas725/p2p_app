@@ -108,6 +108,12 @@ pub const fn delete_message_confirm_button() -> &'static str {
     "Delete"
 }
 
+/// Cancel button label for the local message-delete dialog.
+#[must_use]
+pub const fn delete_message_cancel_button() -> &'static str {
+    "Cancel"
+}
+
 /// Placeholder shown when no groups exist.
 #[must_use]
 pub const fn empty_group_list_placeholder() -> &'static str {

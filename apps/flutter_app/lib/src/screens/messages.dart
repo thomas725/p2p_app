@@ -224,6 +224,10 @@ Future<List<int>> deleteSelectedMessages(
     nodeApi.deleteMessageConfirmButton,
     fallback: 'Delete',
   );
+  final cancelLabel = await resolveNotice(
+    nodeApi.deleteMessageCancelButton,
+    fallback: 'Cancel',
+  );
   if (!context.mounted) return const <int>[];
   final confirmed = await showDialog<bool>(
     context: context,
@@ -234,7 +238,7 @@ Future<List<int>> deleteSelectedMessages(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(cancelLabel),
           ),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: colors.error),

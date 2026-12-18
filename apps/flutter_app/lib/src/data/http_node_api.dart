@@ -1382,6 +1382,10 @@ class HttpNodeApi implements NodeApi {
       await _call('deleteMessageConfirmButton') as String;
 
   @override
+  Future<String> deleteMessageCancelButton() async =>
+      await _call('deleteMessageCancelButton') as String;
+
+  @override
   Future<String> shareDeleteFailedNotice({required String error}) async =>
       await _call('shareDeleteFailedNotice', {'error': error}) as String;
 

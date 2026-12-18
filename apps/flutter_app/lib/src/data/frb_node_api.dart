@@ -681,6 +681,9 @@ class FrbNodeApi implements NodeApi {
   Future<String> deleteMessageConfirmButton() async => 'Delete';
 
   @override
+  Future<String> deleteMessageCancelButton() async => 'Cancel';
+
+  @override
   Future<String> shareDeleteFailedNotice({required String error}) =>
       bridge.shareDeleteFailedNotice(err: error);
 

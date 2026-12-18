@@ -84,6 +84,11 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::delete_message_confirm_button()),
         ),
         (
+            "deleteMessageCancelButton",
+            json!(null),
+            json!(p2p_app::fmt::delete_message_cancel_button()),
+        ),
+        (
             "noShareManifestPlaceholder",
             json!(null),
             json!(p2p_app::fmt::no_share_manifest_placeholder()),
