@@ -36,6 +36,10 @@ ShareManifest _manifest() => ShareManifest(
 );
 
 void main() {
+  final previousApi = nodeApi;
+  setUp(() => nodeApi = FakeNodeApi(isRemoteTransport: true));
+  tearDown(() => nodeApi = previousApi);
+
   testWidgets('upload file button calls onUploadFile and reloads manifest', (
     tester,
   ) async {
@@ -238,6 +242,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(published, isFalse);
-    expect(find.textContaining('Rename failed'), findsOneWidget);
+    expect(find.textContaining('Publish failed'), findsOneWidget);
   });
 }

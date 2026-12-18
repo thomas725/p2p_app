@@ -230,7 +230,7 @@ class HttpNodeApi implements NodeApi {
   //    and is passed through to `saveOutgoing*` unchanged) ──────────────────
 
   static List<T> _list<T>(dynamic raw, T Function(dynamic) convert) =>
-      (raw as List<dynamic>).map(convert).toList();
+      (raw as List<dynamic>? ?? const <dynamic>[]).map(convert).toList();
 
   /// Reply snapshots use Rust's `serde(rename_all = "camelCase")` shape on the
   /// wire; a missing `replyTo` means an ordinary (non-reply) message.

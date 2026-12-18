@@ -205,6 +205,9 @@ void main() {
 
   testWidgets('Settings renders live network details', (tester) async {
     _useTallSurface(tester);
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+    nodeApi = FakeNodeApi()..dhtMode = 'private';
     await tester.pumpWidget(
       _app(
         userId: 'user-abc',
@@ -212,7 +215,7 @@ void main() {
         networkDetails: ValueNotifier(_network),
       ),
     );
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(find.text('Network details'), findsOneWidget);
     expect(find.text('Public (directly reachable)'), findsOneWidget);

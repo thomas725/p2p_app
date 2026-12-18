@@ -78,13 +78,7 @@ void main() {
         ['share-a'],
       );
       expect(find.byKey(const Key('share-row-share-a')), findsNothing);
-      expect(
-        find.text(
-          'No shares yet. Create one here, or wait for a peer share to be '
-          'accepted.',
-        ),
-        findsOneWidget,
-      );
+      expect(find.text('No shares yet.'), findsOneWidget);
     },
   );
 
