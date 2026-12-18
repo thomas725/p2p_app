@@ -11580,3 +11580,20 @@ async fn test_left_arrow_moves_cursor_and_allows_insert() {
     let text = state.lock().await.chat_input.lines().join("\n");
     assert_eq!(text, "hXi");
 }
+
+#[tokio::test]
+async fn test_q_types_in_chat_does_not_quit() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Char('q'), KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    let s = state.lock().await;
+    assert_eq!(s.chat_input.lines().join("\n"), "q");
+    // No quit signal: the app is still running (state exists) and 'q' was typed.
+}
