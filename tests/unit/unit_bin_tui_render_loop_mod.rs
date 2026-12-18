@@ -323,14 +323,17 @@ fn test_app_state_to_render_state_log_messages() {
 fn test_device_binding_prompt_renders_and_wins_over_popup() {
     let mut state = app_state();
     state.popup = Some("receipt detail".to_string());
-    assert_eq!(render_popup_text(&state).as_deref(), Some("receipt detail"));
+    assert_eq!(
+        super::popup::render_popup_text(&state).as_deref(),
+        Some("receipt detail")
+    );
 
     // An active device-binding prompt replaces any ad-hoc popup text.
     state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
         peer_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1, 2, 3],
     });
-    let text = render_popup_text(&state).expect("prompt text");
+    let text = super::popup::render_popup_text(&state).expect("prompt text");
     let expected = p2p_app::get_peer_display_name_or_short("12D3Koooprompt-peer");
     assert!(text.contains("Link device to my account?"));
     assert!(text.contains(&format!(
@@ -363,7 +366,7 @@ fn test_device_binding_prompt_shows_resolved_peer_name() {
         peer_id: peer_id.to_string(),
         device_pubkey: vec![1, 2, 3],
     });
-    let text = render_popup_text(&state).expect("prompt text");
+    let text = super::popup::render_popup_text(&state).expect("prompt text");
     assert!(text.contains("Allow Alice ("));
     assert!(!text.contains(peer_id));
 
@@ -392,7 +395,7 @@ fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
     // The signed invite outranks an ad-hoc popup and the group-leave prompt,
     // shows Rust's exact notice (including the unverified account hint and the
     // consent question) and only adds terminal key hints.
-    let text = render_popup_text(&state).expect("friend prompt text");
+    let text = super::popup::render_popup_text(&state).expect("friend prompt text");
     assert!(text.contains(&notice));
     assert!(text.contains("claimed account 12D3KooWaccount (unverified)"));
     assert!(text.contains("Add Alice to your contacts?"));
@@ -407,7 +410,7 @@ fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
         peer_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1],
     });
-    let text = render_popup_text(&state).expect("device prompt wins");
+    let text = super::popup::render_popup_text(&state).expect("device prompt wins");
     assert!(text.contains("Link device to my account?"));
     assert!(text.contains("Accept with 'a'"));
     assert!(!text.contains("Friend request from Alice"));
@@ -423,7 +426,7 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
     });
 
     // The confirmation outranks an ad-hoc popup and spells out the stakes.
-    let text = render_popup_text(&state).expect("leave prompt text");
+    let text = super::popup::render_popup_text(&state).expect("leave prompt text");
     assert!(text.contains("Leave group \"Team Rocket\"?"));
     assert!(text.contains("Confirm with y/Enter"));
     assert!(text.contains("n/Esc"));
@@ -437,7 +440,7 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
         peer_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1],
     });
-    let text = render_popup_text(&state).expect("device prompt wins");
+    let text = super::popup::render_popup_text(&state).expect("device prompt wins");
     assert!(text.contains("Link device to my account?"));
     assert!(!text.contains("Leave group"));
 }
@@ -450,7 +453,7 @@ fn test_share_delete_prompt_renders_cancel_hint() {
         name: "Docs".to_string(),
     });
 
-    let text = render_popup_text(&state).expect("share delete prompt text");
+    let text = super::popup::render_popup_text(&state).expect("share delete prompt text");
     assert!(text.contains("Delete share \"Docs\"?"));
     assert!(text.contains("Confirm with y/Enter"));
     assert!(text.contains("n/Esc"));
@@ -464,7 +467,7 @@ fn test_share_symlink_override_prompt_renders_cancel_hint() {
         source: "/tmp/link.txt".to_string(),
     });
 
-    let text = render_popup_text(&state).expect("symlink prompt text");
+    let text = super::popup::render_popup_text(&state).expect("symlink prompt text");
     assert!(text.contains("Allow symlinks for this file?"));
     assert!(text.contains("/tmp/link.txt"));
     assert!(text.contains("Confirm with y/Enter"));
@@ -484,7 +487,7 @@ fn test_share_delete_prompt_ranks_below_delete_message_prompt() {
     });
 
     // Share delete outranks the symlink override prompt.
-    let text = render_popup_text(&state).expect("share delete prompt text");
+    let text = super::popup::render_popup_text(&state).expect("share delete prompt text");
     assert!(text.contains("Delete share \"Docs\"?"));
     assert!(!text.contains("Allow symlinks for this file?"));
 
@@ -495,8 +498,9 @@ fn test_share_delete_prompt_ranks_below_delete_message_prompt() {
         preview: "delete me".to_string(),
         tab_content: p2p_app::tui_tabs::TabContent::Chat,
     });
-    let text = render_popup_text(&state).expect("delete prompt wins");
-    assert!(text.contains("Delete this sent message from this device?"));
+    let text = super::popup::render_popup_text(&state).expect("delete prompt wins");
+    assert!(text.contains("Delete message?"));
+    assert!(text.contains("delete me"));
     assert!(!text.contains("Delete share \"Docs\"?"));
 }
 
@@ -513,10 +517,10 @@ fn test_delete_prompt_renders_and_ranks_below_group_leave() {
     });
 
     // Local deletion outranks the call overlay and ad-hoc popup.
-    let text = render_popup_text(&state).expect("delete prompt text");
-    assert!(text.contains("Delete this sent message from this device?"));
+    let text = super::popup::render_popup_text(&state).expect("delete prompt text");
+    assert!(text.contains("Delete message?"));
     assert!(text.contains("delete me"));
-    assert!(text.contains("other peers keep their copy"));
+    assert!(text.contains("only on this device"));
     assert!(text.contains("Confirm with y/Enter"));
     assert!(text.contains("n/Esc"));
     assert!(!text.contains("Incoming call from"));
@@ -529,7 +533,7 @@ fn test_delete_prompt_renders_and_ranks_below_group_leave() {
         group_id: "g-1".to_string(),
         display_name: "Team".to_string(),
     });
-    let text = render_popup_text(&state).expect("leave prompt wins");
+    let text = super::popup::render_popup_text(&state).expect("leave prompt wins");
     assert!(text.contains("Leave group \"Team\"?"));
     assert!(!text.contains("Delete this sent message"));
 }
@@ -547,7 +551,7 @@ fn test_call_overlay_renders_each_state() {
             peer_id: "bob-d1".to_string(),
             state,
         });
-        let text = call_overlay_text(&s).expect("overlay text");
+        let text = super::popup::call_overlay_text(&s).expect("overlay text");
         assert!(text.contains(expected), "{text}");
     }
     // A settled session renders no overlay.
@@ -557,7 +561,7 @@ fn test_call_overlay_renders_each_state() {
         peer_id: "bob-d1".to_string(),
         state: p2p_app::CallState::Ended,
     });
-    assert_eq!(call_overlay_text(&s), None);
+    assert_eq!(super::popup::call_overlay_text(&s), None);
 }
 
 #[test]
@@ -565,7 +569,7 @@ fn test_render_popup_text_call_overlay_beats_popup_and_loses_to_device_prompt() 
     let mut state = app_state();
     state.call_session = Some(p2p_app::CallSession::incoming("call-1", "bob-d1"));
     state.popup = Some("ad-hoc".to_string());
-    let text = render_popup_text(&state).expect("overlay wins over popup");
+    let text = super::popup::render_popup_text(&state).expect("overlay wins over popup");
     assert!(text.contains("Incoming call from"));
     assert!(!text.contains("ad-hoc"));
 
@@ -574,8 +578,8 @@ fn test_render_popup_text_call_overlay_beats_popup_and_loses_to_device_prompt() 
         peer_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1],
     });
-    let text = render_popup_text(&state).expect("prompt wins over overlay");
-    assert!(text.contains("Device-binding intro"));
+    let text = super::popup::render_popup_text(&state).expect("prompt wins over overlay");
+    assert!(text.contains("Link device to my account?"));
     assert!(!text.contains("Incoming call from"));
 
     // app_state_to_render_state surfaces the same overlay text.
