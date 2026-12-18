@@ -1414,7 +1414,7 @@ void main() {
 
     await tester.tap(find.byKey(const Key('share-detail-delete')));
     await tester.pumpAndSettle();
-    expect(find.text('Delete "Docs"?'), findsOneWidget);
+    expect(find.text('Delete share "Docs"?'), findsOneWidget);
     expect(find.textContaining('Files in the bound folder'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('share-delete-cancel')));
@@ -1467,7 +1467,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(ids, ['share-a']);
-    expect(find.text('Delete "Docs"?'), findsOneWidget);
+    expect(find.text('Delete share "Docs"?'), findsOneWidget);
     expect(find.byKey(const Key('share-delete-dialog-error')), findsOneWidget);
     expect(
       find.text('Could not delete share: Exception: database locked'),
