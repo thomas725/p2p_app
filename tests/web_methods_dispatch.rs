@@ -599,3 +599,10 @@ fn dispatches_quick_reactions() {
     let arr = actual.as_array().expect("array");
     assert!(!arr.is_empty());
 }
+
+#[test]
+fn dispatches_network_size_label_negative() {
+    let actual =
+        methods::dispatch("networkSizeLabel", json!({"peerCount": -1})).expect("networkSizeLabel");
+    assert_eq!(actual, json!("Large"));
+}
