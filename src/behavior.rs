@@ -315,6 +315,9 @@ pub fn build_behaviour(
     #[cfg(feature = "upnp")]
     let upnp = libp2p::upnp::tokio::Behaviour::default();
 
+    // Per-peer limit must exceed 1: AutoNAT dial-backs and DCUtR hole
+    // punches open a second connection to a peer we are already connected
+    // to, which a limit of 1 would refuse (surfacing as `DialError`).
     let connection_limits = libp2p::connection_limits::Behaviour::new(
         libp2p::connection_limits::ConnectionLimits::default()
             .with_max_established(Some(24))
@@ -322,7 +325,7 @@ pub fn build_behaviour(
             .with_max_established_outgoing(Some(16))
             .with_max_pending_incoming(Some(16))
             .with_max_pending_outgoing(Some(16))
-            .with_max_established_per_peer(Some(1)),
+            .with_max_established_per_peer(Some(4)),
     );
 
     Ok(AppBehaviour {
