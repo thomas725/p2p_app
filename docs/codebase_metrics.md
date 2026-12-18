@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       172 |
-| Total Rust Lines      |    60,716 |
-| Total Rust Chars      | 2,304,990 |
-| Avg Lines/Rust File   |       353 |
-| Avg Chars/Rust File   |    13,401 |
+| Total Rust Files      |       173 |
+| Total Rust Lines      |    60,723 |
+| Total Rust Chars      | 2,305,279 |
+| Avg Lines/Rust File   |       351 |
+| Avg Chars/Rust File   |    13,325 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,223 |
 | Total Dart Chars      | 1,284,748 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 255 files, 102,005 lines, 3,629,494 characters
+**Grand Total:** 256 files, 102,012 lines, 3,629,783 characters
 
 ## Rust Source Files
 
@@ -34,7 +34,6 @@
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
 | src                     | connected.rs           |     3 |  4721 |   137 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 16007 |   448 |        - |       - | Canonical contacts-roster model                    |
-| src                     | db.rs                  |     5 | 29502 |   758 |        - |       - | Database connection & identity mgmt                |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
 | src                     | dht_routing_cache.rs   |     4 |  7458 |   247 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
@@ -121,6 +120,8 @@
 | src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
 | src/bin/tui/render_loop | layout.rs              |     5 |  5150 |   129 |        - |       - | UI layout component rendering                      |
 | src/bin/tui/render_loop | mod.rs                 |     6 | 19128 |   475 |        - |       - | Render loop orchestration (60 FPS)                 |
+| src/db                  | lock.rs                |     5 |  8811 |   245 |        - |       - | Source file                                        |
+| src/db                  | mod.rs                 |     5 | 20980 |   520 |        - |       - | Module declarations                                |
 | src/file_transfer       | serve.rs               |     5 |  2431 |    63 |        - |       - | Source file                                        |
 | src/files               | gc.rs                  |     3 |  8029 |   197 |        - |       - | Source file                                        |
 | src/files               | receive.rs             |     6 |  6578 |   176 |        - |       - | Source file                                        |
@@ -199,7 +200,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 172 files, 60,716 lines, 2,304,990 characters
+**Total:** 173 files, 60,723 lines, 2,305,279 characters
 
 ## Rust Test Files
 
