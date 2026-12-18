@@ -30,7 +30,7 @@ mod owners;
 
 pub use self::apply::ShareApplyResult;
 pub use self::apply::{abandon_pending_from, note_blob_available, queue_apply};
-use self::local_files::{install_share_file, resolve_explicit_share_source, resolve_share_path};
+use self::local_files::resolve_explicit_share_source;
 pub use self::owners::{can_read, is_unknown_owner_id, record_verified_owner, unknown_owner_id};
 use self::owners::{effective_public_write, permission_for_share, upgrade_verified_owner_conn};
 use crate::generated::models_insertable::NewShare;
