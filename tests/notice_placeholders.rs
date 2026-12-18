@@ -4,6 +4,12 @@ use p2p_app::fmt;
 fn delete_confirm_title_is_count_aware() {
     assert_eq!(fmt::delete_message_confirm_title(1), "Delete message?");
     assert_eq!(fmt::delete_message_confirm_title(2), "Delete 2 messages?");
+    assert_eq!(fmt::delete_message_confirm_button(), "Delete");
+    assert_eq!(fmt::delete_message_cancel_button(), "Cancel");
+    assert_eq!(
+        fmt::delete_message_confirm_body(),
+        "This hides the message only on this device. Other people keep their copies; no retraction is sent."
+    );
 }
 
 #[test]
