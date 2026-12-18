@@ -1735,6 +1735,7 @@ class _SettingsState extends State<Settings> {
           () => nodeApi.directInviteNotAcceptedNotice(error: e.toString()),
           fallback: 'Invite not accepted: $e',
         );
+        if (!mounted) return;
       }
     }
   }
