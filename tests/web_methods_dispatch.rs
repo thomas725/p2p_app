@@ -565,3 +565,10 @@ fn dispatches_filter_contacts() {
         .collect();
     assert_eq!(ids, vec!["a"]);
 }
+
+#[test]
+fn dispatches_network_size_label() {
+    let actual =
+        methods::dispatch("networkSizeLabel", json!({"peerCount": 4})).expect("networkSizeLabel");
+    assert_eq!(actual, json!("Medium"));
+}
