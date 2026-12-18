@@ -52,12 +52,11 @@ pub(super) fn render_popup_text(state: &AppState) -> Option<String> {
         .or_else(|| {
             state.share_delete_prompt.as_ref().map(|p| {
                 format!(
-                    "Delete share \"{}\"?\n\
-                     \nThis removes the share, its entries and grants from this device. \
-                     Files in the bound folder and stored blobs are kept; peers that \
-                     already accepted the share keep their copy.\n\
+                    "{}\n\
+                     \n{}\n\
                      \n{hint}",
-                    p.name,
+                    p2p_app::fmt::share_delete_confirm_title(&p.name),
+                    p2p_app::fmt::share_delete_confirm_body(),
                     hint = PROMPT_CONFIRM_HINT,
                 )
             })

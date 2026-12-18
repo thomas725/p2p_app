@@ -10,6 +10,18 @@ pub fn share_deleted_notice(name: &str) -> String {
     format!("Share deleted: {name}")
 }
 
+/// Title for the local share-delete confirmation dialog.
+#[must_use]
+pub fn share_delete_confirm_title(name: &str) -> String {
+    format!("Delete share \"{name}\"?")
+}
+
+/// Body for the local share-delete confirmation dialog.
+#[must_use]
+pub const fn share_delete_confirm_body() -> &'static str {
+    "This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy."
+}
+
 /// Error shown when creating a local share fails.
 #[must_use]
 pub fn share_create_failed_notice(err: &str) -> String {

@@ -10,6 +10,18 @@ pub fn share_deleted_notice(name: &str) -> String {
     crate::fmt::share_deleted_notice(name)
 }
 
+/// Title for the local share-delete confirmation dialog.
+#[must_use]
+pub fn share_delete_confirm_title(name: &str) -> String {
+    crate::fmt::share_delete_confirm_title(name)
+}
+
+/// Body for the local share-delete confirmation dialog.
+#[must_use]
+pub const fn share_delete_confirm_body() -> &'static str {
+    crate::fmt::share_delete_confirm_body()
+}
+
 /// Canonical error text shown when creating a local share fails.
 #[must_use]
 pub fn share_create_failed_notice(err: &str) -> String {

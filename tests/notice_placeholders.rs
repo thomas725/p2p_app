@@ -40,3 +40,16 @@ fn contacts_section_labels_are_stable() {
         "No discovered peers."
     );
 }
+
+
+#[test]
+fn share_delete_confirm_strings_are_stable() {
+    assert_eq!(
+        fmt::share_delete_confirm_title("Docs"),
+        "Delete share \"Docs\"?"
+    );
+    assert_eq!(
+        fmt::share_delete_confirm_body(),
+        "This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy."
+    );
+}
