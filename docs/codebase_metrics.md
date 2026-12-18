@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       201 |
-| Total Rust Lines      |    61,216 |
-| Total Rust Chars      | 2,323,066 |
-| Avg Lines/Rust File   |       304 |
-| Avg Chars/Rust File   |    11,557 |
+| Total Rust Files      |       202 |
+| Total Rust Lines      |    61,220 |
+| Total Rust Chars      | 2,323,193 |
+| Avg Lines/Rust File   |       303 |
+| Avg Chars/Rust File   |    11,500 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,487 |
 | Total Dart Chars      | 1,293,678 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 284 files, 102,769 lines, 3,656,500 characters
+**Grand Total:** 285 files, 102,773 lines, 3,656,627 characters
 
 ## Rust Source Files
 
@@ -93,7 +93,8 @@
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14503 |   404 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs        |     4 |  8227 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
-| src/bin/tui             | click_handlers.rs      |     5 | 25482 |   618 |        - |       - | Click handlers & index mapping                     |
+| src/bin/tui             | click.rs               |     3 |  1583 |    38 |        - |       - | Source file                                        |
+| src/bin/tui             | click_handlers.rs      |     5 | 24011 |   583 |        - |       - | Click handlers & index mapping                     |
 | src/bin/tui             | command_events.rs      |     5 | 21979 |   564 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     7 |  8567 |   230 |        - |       - | Source file                                        |
@@ -116,7 +117,7 @@
 | src/bin/tui             | message_actions.rs     |     5 | 11514 |   286 |        - |       - | Source file                                        |
 | src/bin/tui             | message_handlers.rs    |     5 | 21423 |   651 |        - |       - | Message sending logic                              |
 | src/bin/tui             | message_restore.rs     |     2 |  1834 |    50 |        - |       - | Source file                                        |
-| src/bin/tui             | mod.rs                 |     0 |   230 |    13 |        - |       - | Module declarations                                |
+| src/bin/tui             | mod.rs                 |     0 |   245 |    14 |        - |       - | Module declarations                                |
 | src/bin/tui             | navigation_actions.rs  |     5 | 13071 |   315 |        - |       - | Source file                                        |
 | src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
 | src/bin/tui             | peer_lookup_actions.rs |     3 |  5092 |   136 |        - |       - | Source file                                        |
@@ -228,7 +229,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 201 files, 61,216 lines, 2,323,066 characters
+**Total:** 202 files, 61,220 lines, 2,323,193 characters
 
 ## Rust Test Files
 
@@ -435,7 +436,7 @@
 
 | Folder  | File                                    | Lines | Chars | Depth | Description                           |
 |:--------|:----------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                      |  2870 | 95395 |     6 | In-memory node fake                   |
+| helpers | fake_node_api.dart                      |  2877 | 95549 |     6 | In-memory node fake                   |
 | unit    | api_test.dart                           |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                   |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                     |    47 |  1429 |     4 | Dart test file                        |
@@ -492,13 +493,13 @@
 | widget  | settings_test.dart                      |   977 | 29989 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart               |   300 |  9560 |     6 | Dart test file                        |
 | widget  | share_flow_test.dart                    |   165 |  5223 |     9 | Dart test file                        |
-| widget  | share_list_test.dart                    |  1503 | 46390 |     9 | Dart test file                        |
+| widget  | share_list_test.dart                    |  1508 | 46634 |     9 | Dart test file                        |
 | widget  | share_network_test.dart                 |   305 |  9227 |     7 | Dart test file                        |
 | widget  | share_publish_test.dart                 |   539 | 16414 |     6 | Dart test file                        |
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,352 lines, 733,054 characters
+**Total:** 62 test files, 23,364 lines, 733,452 characters
 
 ## Kotlin Source Files
 
