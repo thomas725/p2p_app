@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       198 |
-| Total Rust Lines      |    61,180 |
-| Total Rust Chars      | 2,321,767 |
-| Avg Lines/Rust File   |       308 |
-| Avg Chars/Rust File   |    11,726 |
+| Total Rust Files      |       200 |
+| Total Rust Lines      |    61,191 |
+| Total Rust Chars      | 2,322,126 |
+| Avg Lines/Rust File   |       305 |
+| Avg Chars/Rust File   |    11,610 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,475 |
 | Total Dart Chars      | 1,293,202 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 281 files, 102,721 lines, 3,654,725 characters
+**Grand Total:** 283 files, 102,732 lines, 3,655,084 characters
 
 ## Rust Source Files
 
@@ -208,6 +208,7 @@
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/tui_render_state    | helpers.rs             |     4 | 13289 |   391 |        - |       - | Source file                                        |
 | src/tui_render_state    | mod.rs                 |     4 | 19819 |   457 |        - |       - | Module declarations                                |
+| src/web                 | actions.rs             |     4 |  4071 |    99 |        - |       - | Source file                                        |
 | src/web                 | blocklist.rs           |     3 |   807 |    26 |        - |       - | Source file                                        |
 | src/web                 | calls.rs               |     3 |  1242 |    36 |        - |       - | Call session state machine (signaling)             |
 | src/web                 | contacts.rs            |     4 |  1206 |    36 |        - |       - | Canonical contacts-roster model                    |
@@ -216,16 +217,17 @@
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
 | src/web                 | methods.rs             |     5 | 21950 |   632 |        - |       - | Web JSON method dispatch                           |
-| src/web                 | mod.rs                 |     4 | 17680 |   408 |        - |       - | Module declarations                                |
+| src/web                 | mod.rs                 |     4 | 10051 |   243 |        - |       - | Module declarations                                |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | network_config.rs      |     4 |  1660 |    48 |        - |       - | Source file                                        |
 | src/web                 | node_state.rs          |     3 |  2388 |    60 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17186 |   660 |        - |       - | Source file                                        |
+| src/web                 | placeholders.rs        |     3 |  3917 |    77 |        - |       - | Source file                                        |
 | src/web                 | shares.rs              |     4 |  7715 |   185 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 198 files, 61,180 lines, 2,321,767 characters
+**Total:** 200 files, 61,191 lines, 2,322,126 characters
 
 ## Rust Test Files
 
