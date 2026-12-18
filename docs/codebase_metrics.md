@@ -218,6 +218,7 @@
 | tests  | fmt.rs                             |   414 | 11443 |     2 | fmt module tests                      |
 | tests  | fmt_hex.rs                         |     8 |   191 |     1 | Test file                             |
 | tests  | fmt_ids.rs                         |    11 |   393 |     1 | Test file                             |
+| tests  | fmt_now.rs                         |     9 |   224 |     1 | Test file                             |
 | tests  | fmt_ping.rs                        |    10 |   306 |     1 | Test file                             |
 | tests  | fmt_time.rs                        |    17 |   497 |     1 | Test file                             |
 | tests  | friend_request_notice.rs           |     9 |   288 |     1 | Test file                             |
@@ -225,7 +226,7 @@
 | tests  | location_integration.rs            |   379 | 13062 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   597 | 19320 |     5 | messages module tests                 |
-| tests  | mobile_api_sort_contacts.rs        |    42 |  1563 |     2 | Test file                             |
+| tests  | mobile_api_sort_contacts.rs        |    53 |  1913 |     2 | Test file                             |
 | tests  | mobile_api_sorting.rs              |    49 |  1385 |     3 | Test file                             |
 | tests  | net_diag_quality.rs                |    25 |   746 |     1 | Test file                             |
 | tests  | network.rs                         |    58 |  1926 |     1 | network module tests                  |
@@ -246,6 +247,7 @@
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
 | tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
+| tests  | tui_tabs.rs                        |    15 |   472 |     1 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | tests  | web_methods_dispatch.rs            |   709 | 23340 |     4 | Test file                             |
@@ -303,7 +305,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 100 test files, 53,753 lines, 1,841,399 characters
+**Total:** 102 test files, 53,788 lines, 1,842,445 characters
 
 ## Dart Source Files
 
