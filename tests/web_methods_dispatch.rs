@@ -694,3 +694,16 @@ fn dispatches_sort_devices_tiebreak() {
         vec!["2026-01-01 00:00:00", "2026-01-02 00:00:00"]
     );
 }
+
+#[test]
+fn dispatches_empty_shares_hint_neutral_false() {
+    let actual = methods::dispatch(
+        "emptySharesHintNeutral",
+        json!({"hasDiscoveredOffers": false}),
+    )
+    .expect("emptySharesHintNeutral");
+    assert_eq!(
+        actual,
+        json!(p2p_app::fmt::empty_shares_hint_neutral(false))
+    );
+}
