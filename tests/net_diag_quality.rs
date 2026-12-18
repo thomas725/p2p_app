@@ -172,3 +172,48 @@ fn snapshot_defaults_after_reset() {
     assert!(!snap.dht_announced);
     reset();
 }
+
+#[test]
+fn network_details_summaries_and_announce_addresses() {
+    use p2p_app::net_diag::NetworkDetails;
+    let mut details = NetworkDetails {
+        dht_connected: true,
+        dht_mode: "Server".to_string(),
+        dht_routing_peers: 7,
+        dht_routing_cache_hints: 3,
+        dht_bootstrap_successes: 2,
+        dht_bootstrap_failures: 1,
+        external_addrs: vec![
+            "/ip4/203.0.113.7/tcp/4001".to_string(),
+            "/ip4/127.0.0.1/tcp/4001".to_string(),
+        ],
+        listen_addrs: vec!["/ip4/192.168.1.2/tcp/4001".to_string()],
+        ..NetworkDetails::default()
+    };
+    assert_eq!(
+        details.dht_status_summary(),
+        "connected (Server, 7 routing peers, 3 cached hints; bootstrap 2 ok / 1 failed)"
+    );
+    details.refresh_summaries();
+    assert_eq!(
+        details.dht_status,
+        "connected (Server, 7 routing peers, 3 cached hints; bootstrap 2 ok / 1 failed)"
+    );
+
+    let reachable = details.reachable_addresses();
+    assert!(
+        !reachable.iter().any(|a| a.contains("127.0.0.1")),
+        "loopback excluded"
+    );
+    assert!(reachable.contains(&"/ip4/203.0.113.7/tcp/4001".to_string()));
+
+    // Behind NAT with a relay reservation, only circuit addresses announce.
+    details.nat_status = "Private".to_string();
+    details.relay_reservations = vec!["relay-1".to_string()];
+    details.external_addrs = vec!["/ip4/198.51.100.9/tcp/4001/p2p/relay-1/p2p-circuit".to_string()];
+    let announced = details.announce_addresses("self-peer");
+    assert_eq!(
+        announced,
+        vec!["/ip4/198.51.100.9/tcp/4001/p2p/relay-1/p2p-circuit/p2p/self-peer".to_string()]
+    );
+}
