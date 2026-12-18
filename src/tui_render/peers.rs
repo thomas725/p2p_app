@@ -258,6 +258,29 @@ pub fn render_peers_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRende
         .direction(Direction::Vertical)
         .constraints([Constraint::Min(1), Constraint::Length(1)])
         .split(contacts_area);
+
+    if state.contacts.is_empty() {
+        let msg = if state.contact_search_total.is_some() {
+            crate::fmt::no_contacts_match_placeholder()
+        } else {
+            crate::fmt::no_contacts_yet_placeholder()
+        };
+        f.render_widget(
+            ratatui::widgets::Paragraph::new(msg)
+                .block(crate::tui_render::bordered_block(title.clone()))
+                .wrap(ratatui::widgets::Wrap { trim: true }),
+            inner[0],
+        );
+        let hint = ratatui::widgets::Paragraph::new(ratatui::text::Line::from(
+            ratatui::text::Span::styled(
+                "Up/Down or wheel move  Enter opens DM  e expands/collapses  a accepts friend request  d rejects friend request  / searches  b blocks selected device  n sorts by name  1 sorts by DMs  2 sorts by broadcasts  3 sorts by last seen  4 sorts by first seen  c opens direct call  i opens Peer Info",
+                ratatui::style::Style::default().fg(ratatui::style::Color::DarkGray),
+            ),
+        ))
+        .wrap(ratatui::widgets::Wrap { trim: true });
+        f.render_widget(hint, inner[1]);
+        return;
+    }
     let table_area = *inner.first().unwrap_or(&contacts_area);
     let hint_area = *inner.get(1).unwrap_or(&contacts_area);
 
