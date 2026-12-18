@@ -26,3 +26,17 @@ fn sort_contacts_reverses_whole_order_for_descending() {
     assert_eq!(asc_ids, vec!["a", "b"]);
     assert_eq!(desc_ids, vec!["b", "a"]);
 }
+
+#[test]
+fn sort_contacts_by_last_seen_uses_parsed_timestamp() {
+    let rows = vec![
+        row("old", "Old", "2026-01-01 00:00:01"),
+        row("new", "New", "2026-01-01 00:00:02"),
+    ];
+    let asc = sort_contacts(rows.clone(), 3, true);
+    let desc = sort_contacts(rows, 3, false);
+    let asc_ids: Vec<_> = asc.into_iter().map(|r| r.contact_id).collect();
+    let desc_ids: Vec<_> = desc.into_iter().map(|r| r.contact_id).collect();
+    assert_eq!(asc_ids, vec!["old", "new"]);
+    assert_eq!(desc_ids, vec!["new", "old"]);
+}
