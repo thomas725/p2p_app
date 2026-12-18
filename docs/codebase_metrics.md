@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       202 |
-| Total Rust Lines      |    61,220 |
-| Total Rust Chars      | 2,323,193 |
+| Total Rust Lines      |    61,225 |
+| Total Rust Chars      | 2,323,252 |
 | Avg Lines/Rust File   |       303 |
-| Avg Chars/Rust File   |    11,500 |
+| Avg Chars/Rust File   |    11,501 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,487 |
 | Total Dart Chars      | 1,293,678 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 285 files, 102,773 lines, 3,656,627 characters
+**Grand Total:** 285 files, 102,778 lines, 3,656,686 characters
 
 ## Rust Source Files
 
@@ -93,8 +93,8 @@
 | src/bin                 | p2p_chat_tui.rs        |     6 | 14503 |   404 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs        |     4 |  8227 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
-| src/bin/tui             | click.rs               |     3 |  1583 |    38 |        - |       - | Source file                                        |
-| src/bin/tui             | click_handlers.rs      |     5 | 24011 |   583 |        - |       - | Click handlers & index mapping                     |
+| src/bin/tui             | click.rs               |     3 |  1877 |    42 |        - |       - | Source file                                        |
+| src/bin/tui             | click_handlers.rs      |     5 | 23104 |   562 |        - |       - | Click handlers & index mapping                     |
 | src/bin/tui             | command_events.rs      |     5 | 21979 |   564 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     7 |  8567 |   230 |        - |       - | Source file                                        |
@@ -126,7 +126,7 @@
 | src/bin/tui             | prompt_actions.rs      |     5 |  7813 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 18713 |   487 |        - |       - | Source file                                        |
 | src/bin/tui             | scroll_handlers.rs     |     4 | 23166 |   625 |        - |       - | Scroll & hover-aware navigation                    |
-| src/bin/tui             | settings_actions.rs    |     4 |  8309 |   205 |        - |       - | Source file                                        |
+| src/bin/tui             | settings_actions.rs    |     4 |  8981 |   227 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/bin/tui             | state.rs               |     4 | 31286 |   667 |        - |       - | Shared application state                           |
 | src/bin/tui             | state_prompts.rs       |     1 |  3864 |   108 |        - |       - | Source file                                        |
@@ -229,7 +229,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 202 files, 61,220 lines, 2,323,193 characters
+**Total:** 202 files, 61,225 lines, 2,323,252 characters
 
 ## Rust Test Files
 
