@@ -39,6 +39,8 @@ fn contacts_section_labels_are_stable() {
         fmt::no_discovered_peers_placeholder(),
         "No discovered peers."
     );
+    assert_eq!(fmt::contacts_empty_placeholder(false), "No contacts yet.");
+    assert_eq!(fmt::contacts_empty_placeholder(true), "No contacts match.");
 }
 
 #[test]

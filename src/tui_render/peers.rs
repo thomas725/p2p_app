@@ -235,11 +235,7 @@ fn render_empty_peers_state(
     title: &str,
     search_active: bool,
 ) {
-    let msg = if search_active {
-        crate::fmt::no_contacts_match_placeholder()
-    } else {
-        crate::fmt::no_contacts_yet_placeholder()
-    };
+    let msg = crate::fmt::contacts_empty_placeholder(search_active);
     let Some(main) = inner.first().copied() else {
         return;
     };

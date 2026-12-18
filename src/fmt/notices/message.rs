@@ -131,3 +131,13 @@ pub const fn no_contacts_yet_placeholder() -> &'static str {
 pub const fn no_contacts_match_placeholder() -> &'static str {
     "No contacts match."
 }
+
+/// Placeholder for the contacts list: no-match when searching, else no-contacts-yet.
+#[must_use]
+pub const fn contacts_empty_placeholder(search_active: bool) -> &'static str {
+    if search_active {
+        no_contacts_match_placeholder()
+    } else {
+        no_contacts_yet_placeholder()
+    }
+}
