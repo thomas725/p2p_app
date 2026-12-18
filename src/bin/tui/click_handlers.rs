@@ -1,3 +1,4 @@
+#[cfg(test)]
 pub(super) use super::group_message_load::format_group_messages_from_db;
 pub use super::group_message_load::load_group_messages_for;
 use super::state::AppState;

@@ -82,6 +82,7 @@ mod tui {
     pub mod main_loop;
     pub mod message_actions;
     pub mod message_handlers;
+    pub mod message_restore;
     pub mod navigation_actions;
     pub mod nickname_actions;
     pub mod peer_lookup_actions;
