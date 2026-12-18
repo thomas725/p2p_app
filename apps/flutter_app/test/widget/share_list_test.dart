@@ -1403,6 +1403,11 @@ void main() {
   testWidgets('cancel keeps the share and never calls the deleter', (
     tester,
   ) async {
+    final fake = nodeApi as FakeNodeApi;
+    fake.shareDeleteConfirmTitleOverride = ({required String name}) =>
+        Future.value('Really delete $name?');
+    fake.shareDeleteConfirmBodyOverride = () =>
+        Future.value('Custom delete body');
     final ids = <String>[];
     await tester.pumpWidget(
       detailApp(
@@ -1414,8 +1419,8 @@ void main() {
 
     await tester.tap(find.byKey(const Key('share-detail-delete')));
     await tester.pumpAndSettle();
-    expect(find.text('Delete share "Docs"?'), findsOneWidget);
-    expect(find.textContaining('Files in the bound folder'), findsOneWidget);
+    expect(find.text('Really delete Docs?'), findsOneWidget);
+    expect(find.text('Custom delete body'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('share-delete-cancel')));
     await tester.pumpAndSettle();

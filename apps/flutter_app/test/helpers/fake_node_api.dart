@@ -1830,13 +1830,26 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Cancel');
   }
 
+  Future<String> Function({required String name})?
+  shareDeleteConfirmTitleOverride;
   @override
-  Future<String> shareDeleteConfirmTitle({required String name}) async =>
-      'Delete share "$name"?';
+  Future<String> shareDeleteConfirmTitle({required String name}) {
+    _record('shareDeleteConfirmTitle', name);
+    final override = shareDeleteConfirmTitleOverride;
+    if (override != null) return override(name: name);
+    return Future.value('Delete share "$name"?');
+  }
 
+  Future<String> Function()? shareDeleteConfirmBodyOverride;
   @override
-  Future<String> shareDeleteConfirmBody() async =>
-      'This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy.';
+  Future<String> shareDeleteConfirmBody() {
+    _record('shareDeleteConfirmBody');
+    final override = shareDeleteConfirmBodyOverride;
+    if (override != null) return override();
+    return Future.value(
+      'This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy.',
+    );
+  }
 
   @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
