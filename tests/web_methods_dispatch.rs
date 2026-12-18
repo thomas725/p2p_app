@@ -606,3 +606,13 @@ fn dispatches_network_size_label_negative() {
         methods::dispatch("networkSizeLabel", json!({"peerCount": -1})).expect("networkSizeLabel");
     assert_eq!(actual, json!("Large"));
 }
+
+#[test]
+fn dispatches_name_origin_received_only() {
+    let actual = methods::dispatch(
+        "nameOrigin",
+        json!({"localNickname": null, "receivedNickname": "Bob"}),
+    )
+    .expect("nameOrigin");
+    assert_eq!(actual["label"], json!("Received nickname"));
+}
