@@ -50,6 +50,39 @@ fn dht_recorders_update_snapshot_and_announce_payload() {
 }
 
 #[test]
+fn upnp_expiry_keeps_shared_external_addr() {
+    use p2p_app::net_diag::{
+        expire_external_addr, record_upnp_mapped, record_upnp_mapping_expired, reset, snapshot,
+    };
+    reset();
+    let external = "/ip4/203.0.113.7/tcp/4001";
+    record_upnp_mapped("/ip4/192.168.1.99/tcp/4001", external);
+    record_upnp_mapped("/ip4/10.201.0.1/tcp/4001", external);
+
+    let still_used = record_upnp_mapping_expired("/ip4/10.201.0.1/tcp/4001", external);
+    assert!(
+        still_used,
+        "real mapping still forwards to the external addr"
+    );
+    let snap = snapshot();
+    assert_eq!(snap.upnp_mappings.len(), 1);
+    assert!(snap.external_addrs.contains(&external.to_string()));
+
+    expire_external_addr(external);
+    assert!(
+        snapshot().external_addrs.contains(&external.to_string()),
+        "generic expiry keeps an addr a live UPnP mapping still uses"
+    );
+
+    let still_used = record_upnp_mapping_expired("/ip4/192.168.1.99/tcp/4001", external);
+    assert!(!still_used);
+    let snap = snapshot();
+    assert!(snap.upnp_mappings.is_empty());
+    assert!(snap.external_addrs.is_empty());
+    reset();
+}
+
+#[test]
 fn reachability_recorders_update_snapshot() {
     use p2p_app::net_diag::{
         record_external_addr, record_hole_punch, record_listen_addr, record_nat_probe,

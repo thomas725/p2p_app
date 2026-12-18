@@ -521,3 +521,39 @@ fn circuit_listen_addrs_filters_only_circuit_addresses() {
         vec!["/ip4/203.0.113.10/tcp/4001/p2p/12D3KooWrelay/p2p-circuit".to_string()]
     );
 }
+
+#[test]
+#[serial(net_diag)]
+fn upnp_expiry_keeps_external_addr_while_another_mapping_uses_it() {
+    reset();
+    let external = "/ip4/203.0.113.7/tcp/4001";
+    record_upnp_mapped("/ip4/192.168.1.99/tcp/4001", external);
+    record_upnp_mapped("/ip4/10.201.0.1/tcp/4001", external);
+
+    // Expiring the stale sandbox mapping must not drop the shared external
+    // address the real mapping still forwards to.
+    let still_used = record_upnp_mapping_expired("/ip4/10.201.0.1/tcp/4001", external);
+    assert!(still_used);
+    let details = snapshot();
+    assert_eq!(details.upnp_mappings.len(), 1);
+    assert!(
+        details.external_addrs.contains(&external.to_string()),
+        "shared external addr survives one mapping expiring"
+    );
+
+    // The generic expiry path is guarded too.
+    expire_external_addr(external);
+    assert!(
+        snapshot().external_addrs.contains(&external.to_string()),
+        "generic expiry keeps an addr a live UPnP mapping still uses"
+    );
+
+    // Expiring the last mapping releases the external address.
+    let still_used = record_upnp_mapping_expired("/ip4/192.168.1.99/tcp/4001", external);
+    assert!(!still_used);
+    let details = snapshot();
+    assert!(details.upnp_mappings.is_empty());
+    assert!(details.external_addrs.is_empty());
+    assert_eq!(details.upnp_status, "No active mapping");
+    reset();
+}

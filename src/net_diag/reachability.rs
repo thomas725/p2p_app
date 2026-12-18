@@ -17,9 +17,24 @@ pub fn record_external_addr(addr: &str) {
     with_live(|live| push_unique(&mut live.external_addrs, addr));
 }
 
-/// Drop an externally reachable address that expired.
+/// Whether any live `UPnP` mapping still forwards to `external_addr`.
+///
+/// Mappings are stored as `local -> external`, so the external address is the
+/// suffix. Two local addresses (e.g. the real LAN address and a stale
+/// sandbox address) can map to the same external address; expiring one must
+/// not drop the external address the other still uses.
+fn mapping_uses_external(mappings: &[String], external_addr: &str) -> bool {
+    let suffix = format!(" -> {external_addr}");
+    mappings.iter().any(|m| m.ends_with(&suffix))
+}
+
+/// Drop an externally reachable address that expired, unless a live `UPnP`
+/// mapping still forwards to it.
 pub fn expire_external_addr(addr: &str) {
     with_live(|live| {
+        if mapping_uses_external(&live.upnp_mappings, addr) {
+            return;
+        }
         live.external_addrs.retain(|a| a != addr);
         live.external_candidates.retain(|a| a != addr);
     });
@@ -36,8 +51,14 @@ pub fn record_upnp_mapped(local_addr: &str, external_addr: &str) {
 }
 
 /// Record an expired `UPnP` port mapping.
-pub fn record_upnp_mapping_expired(local_addr: &str, external_addr: &str) {
+///
+/// Returns `true` when another live mapping still forwards to the same
+/// external address, so the caller must keep advertising it (the swarm's
+/// confirmed external address) instead of removing it.
+#[must_use]
+pub fn record_upnp_mapping_expired(local_addr: &str, external_addr: &str) -> bool {
     let mapping = format!("{local_addr} -> {external_addr}");
+    let mut still_used = false;
     with_live(|live| {
         live.upnp_mappings.retain(|m| m != &mapping);
         live.upnp_status = if live.upnp_mappings.is_empty() {
@@ -45,8 +66,12 @@ pub fn record_upnp_mapping_expired(local_addr: &str, external_addr: &str) {
         } else {
             "Mapping active".to_string()
         };
-        live.external_addrs.retain(|a| a != external_addr);
+        still_used = mapping_uses_external(&live.upnp_mappings, external_addr);
+        if !still_used {
+            live.external_addrs.retain(|a| a != external_addr);
+        }
     });
+    still_used
 }
 
 /// Record a `UPnP` gateway/discovery failure.

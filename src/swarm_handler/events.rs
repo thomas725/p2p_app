@@ -311,13 +311,17 @@ async fn handle_discovery_event_tail(
         Libp2pSwarmEvent::Behaviour(AppEv::Autonat(libp2p::autonat::Event::OutboundProbe(
             event,
         ))) => match event {
-            libp2p::autonat::OutboundProbeEvent::Response { .. } => {
+            libp2p::autonat::OutboundProbeEvent::Response { peer, address, .. } => {
+                crate::p2plog_info(format!("AutoNAT probe succeeded via {peer} at {address}"));
                 crate::net_diag::record_nat_probe(true);
             }
-            libp2p::autonat::OutboundProbeEvent::Error { .. } => {
+            libp2p::autonat::OutboundProbeEvent::Error { peer, error, .. } => {
+                crate::p2plog_debug(format!("AutoNAT probe failed via {peer:?}: {error:?}"));
                 crate::net_diag::record_nat_probe(false);
             }
-            libp2p::autonat::OutboundProbeEvent::Request { .. } => {}
+            libp2p::autonat::OutboundProbeEvent::Request { peer, .. } => {
+                crate::p2plog_debug(format!("AutoNAT probe requested from {peer}"));
+            }
         },
         #[cfg(feature = "nat")]
         Libp2pSwarmEvent::Behaviour(AppEv::Autonat(_)) => {}
@@ -354,6 +358,15 @@ fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBehaviour
                 &external_addr.to_string(),
             );
             swarm.add_external_address(external_addr.clone());
+            // `add_external_address` only confirms the address; AutoNAT
+            // probes only dial `other_candidates` + listen addresses, so the
+            // mapped public address must also be registered as a probe
+            // candidate or it is never tested from the outside.
+            #[cfg(feature = "nat")]
+            swarm
+                .behaviour_mut()
+                .autonat
+                .probe_address(external_addr.clone());
         }
         libp2p::upnp::Event::ExpiredExternalAddr {
             local_addr,
@@ -362,11 +375,13 @@ fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBehaviour
             crate::p2plog_info(format!(
                 "UPnP mapping expired {local_addr} -> {external_addr}"
             ));
-            crate::net_diag::record_upnp_mapping_expired(
+            let still_used = crate::net_diag::record_upnp_mapping_expired(
                 &local_addr.to_string(),
                 &external_addr.to_string(),
             );
-            swarm.remove_external_address(external_addr);
+            if !still_used {
+                swarm.remove_external_address(external_addr);
+            }
         }
         libp2p::upnp::Event::GatewayNotFound => {
             crate::p2plog_debug("UPnP gateway not found".to_string());
