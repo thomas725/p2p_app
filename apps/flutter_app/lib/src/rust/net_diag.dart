@@ -80,13 +80,13 @@ class NetworkDetails {
   /// Canonical DHT announcement summary shown by frontends.
   final String dhtAnnouncementSummary;
 
-  /// Canonical UPnP port-mapping summary shown by frontends.
+  /// Canonical `UPnP` port-mapping summary shown by frontends.
   final String upnpSummary;
 
-  /// Last UPnP status line.
+  /// Last `UPnP` status line.
   final String upnpStatus;
 
-  /// Active UPnP mappings (`local -> external`).
+  /// Active `UPnP` mappings (`local -> external`).
   final List<String> upnpMappings;
 
   /// Whether our peer record was published to the DHT.
