@@ -544,3 +544,24 @@ fn dispatches_sort_contacts() {
         .collect();
     assert_eq!(ids, vec!["a", "b"]);
 }
+
+#[test]
+fn dispatches_filter_contacts() {
+    let actual = methods::dispatch(
+        "filterContacts",
+        json!({
+            "contacts":[
+                {"contactId":"a","contactDisplayName":"Alice","devicePeerIds":["p1"],"deviceDisplayNames":["Alice Phone"]},
+                {"contactId":"b","contactDisplayName":"Bob","devicePeerIds":["p2"],"deviceDisplayNames":["Bob Laptop"]}
+            ],
+            "query":"alice"
+        }),
+    ).expect("filterContacts");
+    let ids: Vec<String> = actual
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["contactId"].as_str().unwrap().to_string())
+        .collect();
+    assert_eq!(ids, vec!["a"]);
+}
