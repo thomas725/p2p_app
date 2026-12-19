@@ -133,14 +133,20 @@ pub fn get_dht_mode() -> String {
 
 /// Persist the DHT/discovery mode (`off`, `public`, or `private`).
 ///
-/// Applies on the **next node start**.
+/// Persists the choice and, when the node is running, applies it to the live
+/// swarm immediately (best-effort). If the node is not running, it takes
+/// effect on the next start.
 ///
 /// # Errors
 /// Returns an error if the mode is invalid or the database write fails.
 pub fn set_dht_mode(mode: &str) -> Result<(), String> {
     let mode =
         crate::settings::DhtMode::parse(mode).ok_or_else(|| format!("invalid DHT mode: {mode}"))?;
-    crate::settings::set_dht_mode(mode)
+    crate::settings::set_dht_mode(mode)?;
+    // Best-effort live apply; if the node is not running, the persisted value
+    // takes effect on next start.
+    let _ = crate::mobile_node::queue_swarm_command(crate::types::SwarmCommand::ApplyDhtMode);
+    Ok(())
 }
 
 /// Public-DHT discovery choice as a stable frontend label.

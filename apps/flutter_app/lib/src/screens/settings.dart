@@ -256,7 +256,7 @@ class _SettingsState extends State<Settings> {
     }
   }
 
-  /// Persist the DHT/discovery mode. Applies on the next node start.
+  /// Persist the DHT/discovery mode and apply it live when the node is running.
   Future<void> _setDhtMode(String mode) async {
     final previous = _dhtMode;
     setState(() => _dhtMode = mode);
@@ -902,12 +902,12 @@ class _SettingsState extends State<Settings> {
   String _dhtModeSubtitle() {
     switch (_dhtMode) {
       case 'off':
-        return 'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies on next node start.';
+        return 'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.';
       case 'private':
-        return 'Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies on next node start.';
+        return 'Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies immediately when the node is running.';
       case 'public':
       default:
-        return 'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies on next node start.';
+        return 'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.';
     }
   }
 

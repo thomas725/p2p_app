@@ -249,10 +249,10 @@ abstract class NodeApi {
   /// Persist the LAN-only toggle (US-051). Applies on next node start.
   Future<void> setLanOnly({required bool enabled});
 
-  /// DHT/discovery mode: `off`, `public`, or `private`. Node-start only.
+  /// DHT/discovery mode: `off`, `public`, or `private`.
   Future<String> getDhtMode();
 
-  /// Persist the DHT/discovery mode. Applies on next node start.
+  /// Persist the DHT/discovery mode and apply it live when the node is running.
   Future<void> setDhtMode({required String mode});
 
   /// Public-DHT choice: `unset`, `enabled`, or `disabled`. Node-start only.

@@ -325,3 +325,46 @@ pub(super) fn parse_bootstrap_addrs(list: &str) -> Vec<libp2p::Multiaddr> {
     }
     addrs
 }
+
+/// Apply the persisted DHT/discovery mode to a running swarm (best-effort).
+#[cfg(feature = "kad")]
+pub(super) fn apply_dht_mode(swarm: &mut Swarm<AppBehaviour>) {
+    match crate::settings::dht_mode() {
+        crate::settings::DhtMode::Off => {
+            crate::net_diag::record_dht_mode("Off");
+            p2plog_debug("DHT mode applied: off (no public bootstrap/announce)".to_string());
+        }
+        crate::settings::DhtMode::Private => {
+            crate::net_diag::record_dht_mode("Client");
+            p2plog_debug(
+                "DHT mode applied: private (reserved; peer routing/announce unchanged)".to_string(),
+            );
+        }
+        crate::settings::DhtMode::Public => {
+            crate::net_diag::record_dht_mode("Client");
+            let addrs = bootstrap_addrs();
+            if addrs.is_empty() {
+                p2plog_debug(
+                    "DHT mode applied: public, but no bootstrap peers configured".to_string(),
+                );
+            } else {
+                p2plog_debug(format!(
+                    "DHT mode applied: public, dialing {} bootstrap peer(s)",
+                    addrs.len()
+                ));
+                for addr in addrs {
+                    if let Err(e) = swarm.dial(addr.clone()) {
+                        p2plog_debug(format!("Failed to dial bootstrap peer {addr}: {e}"));
+                    }
+                }
+            }
+            if public_dht_effectively_enabled() {
+                dial_cached_dht_hints(swarm);
+            }
+        }
+    }
+}
+
+/// Apply the persisted DHT/discovery mode to a running swarm (best-effort).
+#[cfg(not(feature = "kad"))]
+pub(super) fn apply_dht_mode(_swarm: &mut Swarm<AppBehaviour>) {}

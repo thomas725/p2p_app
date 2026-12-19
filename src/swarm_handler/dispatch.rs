@@ -5,7 +5,7 @@
 //! connection-error classification.
 
 use super::build_broadcast_message_with_reply;
-use super::discovery::start_peer_lookup;
+use super::discovery::{apply_dht_mode, start_peer_lookup};
 use super::dm::{retry_outbox_rows, send_dm};
 use super::groups::{publish_group, subscribe_to_group, unsubscribe_from_group};
 use super::shares::handle_share_command;
@@ -110,6 +110,7 @@ pub(super) async fn handle_command(
             start_peer_lookup(&peer_id, event_tx, swarm).await;
         }
         SwarmCommand::DisconnectPeer { peer_id } => disconnect_peer(&peer_id, swarm),
+        SwarmCommand::ApplyDhtMode => apply_dht_mode(swarm),
         cmd @ (SwarmCommand::ListShares { .. }
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }

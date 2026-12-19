@@ -658,13 +658,20 @@ impl SerializeShareOffer for Option<crate::shares::ShareOffer> {
     }
 }
 
+/// Queue a command on the running node. Kept crate-visible: FRB exposes the
+/// typed wrappers in `api`, never this transport detail.
+pub(crate) fn queue_swarm_command(cmd: SwarmCommand) -> Result<(), String> {
+    if !blocking_send_cmd(cmd) {
+        return Err("failed to queue command: node not running".to_string());
+    }
+    Ok(())
+}
+
 /// Queue a share-lane command on the running node. Kept crate-visible: FRB
 /// exposes the typed wrappers in `api`, never this transport detail.
 pub(crate) fn queue_share_command(cmd: SwarmCommand) -> Result<(), String> {
-    if !blocking_send_cmd(cmd) {
-        return Err("failed to queue share command: node not running".to_string());
-    }
-    Ok(())
+    queue_swarm_command(cmd)
+        .map_err(|_| "failed to queue share command: node not running".to_string())
 }
 
 #[cfg(test)]

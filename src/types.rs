@@ -642,6 +642,9 @@ pub enum SwarmCommand {
         /// The peer whose connection should be closed
         peer_id: String,
     },
+    /// Apply the persisted DHT/discovery mode to the running swarm (best-effort).
+    /// Used when the Settings switch changes while the node is already running.
+    ApplyDhtMode,
     /// Ask a peer for every share we are allowed to read (share lane).
     ListShares {
         /// Peer to query
