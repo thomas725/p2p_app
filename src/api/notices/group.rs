@@ -46,6 +46,12 @@ pub const fn group_leave_confirm_button() -> &'static str {
     crate::fmt::group_leave_confirm_button()
 }
 
+/// Menu label for leaving a group.
+#[must_use]
+pub const fn group_leave_menu_label() -> &'static str {
+    crate::fmt::group_leave_menu_label()
+}
+
 /// Canonical error text shown when sending a group message fails.
 #[must_use]
 pub fn group_send_failed_notice(err: &str) -> String {

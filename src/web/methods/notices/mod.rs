@@ -94,6 +94,7 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "groupLeaveConfirmTitle"
                 | "groupLeaveConfirmBody"
                 | "groupLeaveConfirmButton"
+                | "groupLeaveMenuLabel"
                 | "messagesCopiedNotice"
                 | "dmSendFailedNotice"
                 | "groupSendFailedNotice"
@@ -256,6 +257,7 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         "groupLeaveConfirmTitle" => display_notice(params, api::group_leave_confirm_title),
         "groupLeaveConfirmBody" => ok(api::group_leave_confirm_body().to_owned()),
         "groupLeaveConfirmButton" => ok(api::group_leave_confirm_button().to_owned()),
+        "groupLeaveMenuLabel" => ok(api::group_leave_menu_label().to_owned()),
         other => shares::share_notices(other, params),
     }
 }

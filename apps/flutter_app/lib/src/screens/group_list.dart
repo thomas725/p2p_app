@@ -31,6 +31,22 @@ class GroupList extends StatefulWidget {
 }
 
 class _GroupListState extends State<GroupList> {
+  String _leaveMenuLabel = 'Leave group…';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLabels();
+  }
+
+  Future<void> _loadLabels() async {
+    try {
+      final label = await widget.nodeApi.groupLeaveMenuLabel();
+      if (!mounted) return;
+      setState(() => _leaveMenuLabel = label);
+    } catch (_) {}
+  }
+
   Future<void> _openCreateDialog() async {
     final created = await showDialog<String>(
       context: context,
@@ -199,8 +215,8 @@ class _GroupListState extends State<GroupList> {
       onSelected: (value) {
         if (value == 'leave') _confirmLeave(group);
       },
-      itemBuilder: (_) => const [
-        PopupMenuItem(value: 'leave', child: Text('Leave group…')),
+      itemBuilder: (_) => [
+        PopupMenuItem(value: 'leave', child: Text(_leaveMenuLabel)),
       ],
     );
   }

@@ -139,6 +139,11 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::group_leave_confirm_button()),
         ),
         (
+            "groupLeaveMenuLabel",
+            json!(null),
+            json!(p2p_app::fmt::group_leave_menu_label()),
+        ),
+        (
             "groupLeftNotice",
             json!({"displayName": "Team"}),
             json!(p2p_app::fmt::group_left_notice("Team")),

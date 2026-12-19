@@ -711,6 +711,9 @@ class FrbNodeApi implements NodeApi {
   Future<String> groupLeaveConfirmButton() async => 'Leave';
 
   @override
+  Future<String> groupLeaveMenuLabel() async => 'Leave group…';
+
+  @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       'Friend requests ($count)';
 

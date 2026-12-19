@@ -46,6 +46,12 @@ pub const fn group_leave_confirm_button() -> &'static str {
     "Leave"
 }
 
+/// Menu label for leaving a group.
+#[must_use]
+pub const fn group_leave_menu_label() -> &'static str {
+    "Leave group…"
+}
+
 /// Validation notice when a message body is empty.
 #[must_use]
 pub const fn message_body_empty_notice() -> &'static str {

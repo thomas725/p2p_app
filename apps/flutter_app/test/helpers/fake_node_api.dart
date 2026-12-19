@@ -1870,6 +1870,9 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> groupLeaveMenuLabel() async => 'Leave group…';
+
+  @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       'Friend requests ($count)';
 
