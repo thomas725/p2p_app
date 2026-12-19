@@ -176,3 +176,11 @@ fn share_grant_failure_notices_are_stable() {
         "Could not revoke u1: boom"
     );
 }
+
+#[test]
+fn share_revision_submitted_notice_is_stable() {
+    assert_eq!(
+        p2p_app::api::share_revision_submitted_notice(3),
+        "Submitted revision 3; the owner may still reject it."
+    );
+}
