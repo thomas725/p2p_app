@@ -1,13 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart';
 
+import '../helpers/fake_node_api.dart';
+
 void main() {
   group('connectedShareActionPeerIds', () {
     test('dedupes and sorts peer ids', () {
-      expect(
-        connectedShareActionPeerIds(['peer-b', 'peer-a', 'peer-b']),
-        ['peer-a', 'peer-b'],
-      );
+      expect(connectedShareActionPeerIds(['peer-b', 'peer-a', 'peer-b']), [
+        'peer-a',
+        'peer-b',
+      ]);
     });
 
     test('empty input returns empty list', () {
@@ -21,21 +23,26 @@ void main() {
     });
 
     test('keeps preferred peer while connected', () {
-      expect(
-        effectiveSharePeer(['peer-a', 'peer-b'], 'peer-b'),
-        'peer-b',
-      );
+      expect(effectiveSharePeer(['peer-a', 'peer-b'], 'peer-b'), 'peer-b');
     });
 
     test('falls back to first connected peer when preferred is stale', () {
-      expect(
-        effectiveSharePeer(['peer-a', 'peer-b'], 'peer-gone'),
-        'peer-a',
-      );
+      expect(effectiveSharePeer(['peer-a', 'peer-b'], 'peer-gone'), 'peer-a');
     });
 
     test('falls back to first connected peer when no preference', () {
       expect(effectiveSharePeer(['peer-a', 'peer-b'], null), 'peer-a');
+    });
+  });
+
+  group('NodeApi.selectConnectedPeer', () {
+    test('uses fallback selection', () async {
+      final api = FakeNodeApi();
+      final selected = await api.selectConnectedPeer(
+        peerIds: const ['peer-b', 'peer-a'],
+        preferred: 'missing',
+      );
+      expect(selected, 'peer-a');
     });
   });
 }
