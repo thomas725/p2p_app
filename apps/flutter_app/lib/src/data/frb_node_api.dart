@@ -1048,6 +1048,11 @@ class FrbNodeApi implements NodeApi {
   );
 
   @override
+  Future<List<String>> canonicalPeerIds({
+    required List<String> peerIds,
+  }) async => (peerIds.toSet().toList()..sort());
+
+  @override
   Future<String?> selectConnectedPeer({
     required List<String> peerIds,
     String? preferred,

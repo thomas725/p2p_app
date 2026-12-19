@@ -762,6 +762,8 @@ abstract class NodeApi {
     required bool ascending,
   });
 
+  Future<List<String>> canonicalPeerIds({required List<String> peerIds});
+
   Future<String?> selectConnectedPeer({
     required List<String> peerIds,
     String? preferred,

@@ -2606,6 +2606,17 @@ class FakeNodeApi implements NodeApi {
   Future<String?> Function({required List<String> peerIds, String? preferred})?
   selectConnectedPeerOverride;
 
+  Future<List<String>> Function({required List<String> peerIds})?
+  canonicalPeerIdsOverride;
+
+  @override
+  Future<List<String>> canonicalPeerIds({required List<String> peerIds}) async {
+    _record('canonicalPeerIds', {'peerIds': peerIds});
+    final override = canonicalPeerIdsOverride;
+    if (override != null) return override(peerIds: peerIds);
+    return (peerIds.toSet().toList()..sort());
+  }
+
   @override
   Future<String?> selectConnectedPeer({
     required List<String> peerIds,

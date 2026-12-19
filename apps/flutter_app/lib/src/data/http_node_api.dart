@@ -1863,6 +1863,13 @@ class HttpNodeApi implements NodeApi {
   );
 
   @override
+  Future<List<String>> canonicalPeerIds({
+    required List<String> peerIds,
+  }) async => (await _call('canonicalPeerIds', {'peerIds': peerIds}) as List)
+      .map((e) => e as String)
+      .toList();
+
+  @override
   Future<String?> selectConnectedPeer({
     required List<String> peerIds,
     String? preferred,
