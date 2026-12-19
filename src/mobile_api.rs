@@ -416,7 +416,7 @@ pub fn canonical_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn select_connected_peer(peer_ids: Vec<String>, preferred: Option<String>) -> Option<String> {
-    let sorted = crate::sort::sort_peer_ids(peer_ids);
+    let sorted = crate::sort::canonical_peer_ids(peer_ids);
     crate::connected::select_preferred_peer(&sorted, preferred.as_deref()).map(str::to_owned)
 }
 
