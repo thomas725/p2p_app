@@ -273,6 +273,8 @@ async fn handle_discovery_event_tail(
     event_tx: &mpsc::Sender<SwarmEvent>,
     swarm: &mut Swarm<AppBehaviour>,
 ) {
+    #[cfg(not(feature = "kad"))]
+    let _ = &swarm;
     match swarm_event {
         #[cfg(feature = "kad")]
         Libp2pSwarmEvent::Behaviour(AppEv::Kad(libp2p::kad::Event::RoutingUpdated { .. })) => {
