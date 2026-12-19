@@ -11615,3 +11615,28 @@ async fn test_typing_text_updates_chat_input() {
     let s = state.lock().await;
     assert_eq!(s.chat_input.lines().join("\n"), "hi");
 }
+
+#[tokio::test]
+async fn test_type_then_backspace_updates_chat_input() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+    for c in ['h', 'i', '!'] {
+        let _ = process_key_event(
+            KeyEvent::new(KeyCode::Char(c), KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+    }
+    let _ = process_key_event(
+        KeyEvent::new(KeyCode::Backspace, KeyModifiers::empty()),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    let s = state.lock().await;
+    assert_eq!(s.chat_input.lines().join("\n"), "hi");
+}
