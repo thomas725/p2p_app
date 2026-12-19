@@ -116,3 +116,15 @@ fn share_snapshot_notices_are_stable() {
         "Could not snapshot share folder: boom"
     );
 }
+
+#[test]
+fn share_bind_folder_notices_are_stable() {
+    assert_eq!(
+        p2p_app::api::share_bind_folder_failed_notice("boom"),
+        "Could not bind share folder: boom"
+    );
+    assert_eq!(
+        p2p_app::api::share_clear_folder_failed_notice("boom"),
+        "Could not clear share folder: boom"
+    );
+}
