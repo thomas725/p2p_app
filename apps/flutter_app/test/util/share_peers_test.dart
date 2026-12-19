@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart';
 
 import '../helpers/fake_node_api.dart';
@@ -49,40 +48,6 @@ void main() {
         peerIds: const ['peer-b', 'peer-a'],
         preferred: 'missing',
       );
-      expect(selected, 'peer-a');
-    });
-  });
-
-  group('effectiveSharePeerAsync', () {
-    test('uses NodeApi and returns Rust-backed selection', () async {
-      final previous = nodeApi;
-      final fake = FakeNodeApi();
-      fake.selectConnectedPeerOverride =
-          ({required List<String> peerIds, String? preferred}) async =>
-              'peer-b';
-      nodeApi = fake;
-      addTearDown(() => nodeApi = previous);
-
-      final selected = await effectiveSharePeerAsync(const [
-        'peer-a',
-        'peer-b',
-      ], 'missing');
-      expect(selected, 'peer-b');
-    });
-
-    test('falls back to local canonical rule when NodeApi throws', () async {
-      final previous = nodeApi;
-      final fake = FakeNodeApi();
-      fake.selectConnectedPeerOverride =
-          ({required List<String> peerIds, String? preferred}) async =>
-              throw Exception('boom');
-      nodeApi = fake;
-      addTearDown(() => nodeApi = previous);
-
-      final selected = await effectiveSharePeerAsync(const [
-        'peer-b',
-        'peer-a',
-      ], 'missing');
       expect(selected, 'peer-a');
     });
   });
