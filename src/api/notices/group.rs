@@ -40,6 +40,12 @@ pub const fn group_leave_confirm_body() -> &'static str {
     crate::fmt::group_leave_confirm_body()
 }
 
+/// Confirm button label for the local group-leave dialog.
+#[must_use]
+pub const fn group_leave_confirm_button() -> &'static str {
+    crate::fmt::group_leave_confirm_button()
+}
+
 /// Canonical error text shown when sending a group message fails.
 #[must_use]
 pub fn group_send_failed_notice(err: &str) -> String {

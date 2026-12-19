@@ -93,6 +93,7 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "groupLeaveFailedNotice"
                 | "groupLeaveConfirmTitle"
                 | "groupLeaveConfirmBody"
+                | "groupLeaveConfirmButton"
                 | "messagesCopiedNotice"
                 | "dmSendFailedNotice"
                 | "groupSendFailedNotice"
@@ -254,6 +255,7 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         "groupLeaveConfirmTitle" => display_notice(params, api::group_leave_confirm_title),
         "groupLeaveConfirmBody" => ok(api::group_leave_confirm_body().to_owned()),
+        "groupLeaveConfirmButton" => ok(api::group_leave_confirm_button().to_owned()),
         other => shares::share_notices(other, params),
     }
 }

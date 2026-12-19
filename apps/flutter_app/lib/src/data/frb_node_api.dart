@@ -708,6 +708,9 @@ class FrbNodeApi implements NodeApi {
       'This deletes the group and its history from this device. Other members keep their copy.';
 
   @override
+  Future<String> groupLeaveConfirmButton() async => 'Leave';
+
+  @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       'Friend requests ($count)';
 

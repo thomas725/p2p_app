@@ -65,6 +65,10 @@ class _GroupListState extends State<GroupList> {
       widget.nodeApi.deleteMessageCancelButton,
       fallback: 'Cancel',
     );
+    final confirmLabel = await resolveNotice(
+      widget.nodeApi.groupLeaveConfirmButton,
+      fallback: 'Leave',
+    );
     if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
@@ -78,7 +82,7 @@ class _GroupListState extends State<GroupList> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Leave'),
+            child: Text(confirmLabel),
           ),
         ],
       ),

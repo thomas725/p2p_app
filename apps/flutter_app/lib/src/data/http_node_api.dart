@@ -1412,6 +1412,10 @@ class HttpNodeApi implements NodeApi {
       await _call('groupLeaveConfirmBody') as String;
 
   @override
+  Future<String> groupLeaveConfirmButton() async =>
+      await _call('groupLeaveConfirmButton') as String;
+
+  @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       await _call('friendRequestsSectionLabel', {'count': count}) as String;
 
