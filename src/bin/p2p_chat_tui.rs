@@ -87,6 +87,7 @@ mod tui {
     pub mod navigation_actions;
     pub mod nickname_actions;
     pub mod peer_lookup_actions;
+    pub mod peer_row_click;
     pub mod peer_trust_actions;
     pub mod prompt_actions;
     pub mod render_loop;
