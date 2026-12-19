@@ -2,10 +2,10 @@
 CI/CD Pipeline Results
 ============================================================
 
-Timestamp: 2026-12-19 08:56:46 UTC
-Commit: 5fe6e4ed28b4401d3f16d744e6c7828574fe168f
+Timestamp: 2026-12-19 09:02:38 UTC
+Commit: e25d3dcb16a693758a956e7008894f343a671b06
 Branch: refs/heads/main
-Run ID: 50467031773
+Run ID: 50467521235
 
 ============================================================
 SUMMARY
@@ -37,13 +37,13 @@ Exit code: 0
 --- clippy [FAIL (exit 101)] ---
 [1m[92m    Updating[0m crates.io index
 [1m[92m Downloading[0m crates ...
-[1m[92m  Downloaded[0m async-lock v3.5.0
-[1m[92m  Downloaded[0m async-broadcast v0.7.2
 [1m[92m  Downloaded[0m async-signal v0.2.15
-[1m[92m  Downloaded[0m async-executor v1.14.1
 [1m[92m  Downloaded[0m async-process v2.6.0
 [1m[92m  Downloaded[0m async-recursion v1.2.0
 [1m[92m  Downloaded[0m asn1_der v0.7.7
+[1m[92m  Downloaded[0m async-executor v1.14.1
+[1m[92m  Downloaded[0m async-broadcast v0.7.2
+[1m[92m  Downloaded[0m async-lock v3.5.0
 [1m[92m  Downloaded[0m async-task v4.8.0
 [1m[92m  Downloaded[0m aes v0.9.4
 [1m[92m  Downloaded[0m block-padding v0.4.2
@@ -51,9 +51,9 @@ Exit code: 0
 [1m[92m  Downloaded[0m cbc v0.2.1
 [1m[92m  Downloaded[0m cipher v0.5.2
 [1m[92m  Downloaded[0m cpubits v0.1.1
+[1m[92m  Downloaded[0m enumflags2 v0.7.12
 [1m[92m  Downloaded[0m endi v1.1.1
 [1m[92m  Downloaded[0m enumflags2_derive v0.7.12
-[1m[92m  Downloaded[0m enumflags2 v0.7.12
 [1m[92m  Downloaded[0m inout v0.2.6
 [1m[92m  Downloaded[0m keyring-core v1.1.0
 [1m[92m  Downloaded[0m keyring v4.2.0
@@ -61,8 +61,8 @@ Exit code: 0
 [1m[92m  Downloaded[0m memory-stats v1.2.0
 [1m[92m  Downloaded[0m num v0.4.3
 [1m[92m  Downloaded[0m num-complex v0.4.6
-[1m[92m  Downloaded[0m num-rational v0.4.2
 [1m[92m  Downloaded[0m num-iter v0.1.46
+[1m[92m  Downloaded[0m num-rational v0.4.2
 [1m[92m  Downloaded[0m ordered-stream v0.2.0
 [1m[92m  Downloaded[0m pbkdf2 v0.13.0
 [1m[92m  Downloaded[0m piper v0.2.5
@@ -70,14 +70,14 @@ Exit code: 0
 [1m[92m  Downloaded[0m serde_repr v0.1.21
 [1m[92m  Downloaded[0m sysinfo v0.38.4
 [1m[92m  Downloaded[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
-[1m[92m  Downloaded[0m zbus_macros v5.19.0
-[1m[92m  Downloaded[0m zbus-secret-service-keyring-store v1.0.1
 [1m[92m  Downloaded[0m zbus v5.19.0
+[1m[92m  Downloaded[0m zbus_macros v5.19.0
 [1m[92m  Downloaded[0m zcheapstr v1.4.0
 [1m[92m  Downloaded[0m zbus_names v4.3.5
+[1m[92m  Downloaded[0m zbus-secret-service-keyring-store v1.0.1
+[1m[92m  Downloaded[0m zvariant_derive v5.15.1
 [1m[92m  Downloaded[0m zvariant v5.15.1
 [1m[92m  Downloaded[0m zvariant_utils v4.2.0
-[1m[92m  Downloaded[0m zvariant_derive v5.15.1
 [1m[92m   Compiling[0m proc-macro2 v1.0.107
 [1m[92m   Compiling[0m quote v1.0.47
 [1m[92m   Compiling[0m unicode-ident v1.0.26
@@ -88,18 +88,18 @@ Exit code: 0
 [1m[92m   Compiling[0m serde v1.0.229
 [1m[92m    Checking[0m log v0.4.34
 [1m[92m    Checking[0m memchr v2.8.3
-[1m[92m   Compiling[0m syn v3.0.10
-[1m[92m   Compiling[0m syn v2.0.119
 [1m[92m    Checking[0m futures-core v0.3.34
 [1m[92m    Checking[0m typenum v1.20.1
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
 [1m[92m    Checking[0m critical-section v1.2.0
 [1m[92m   Compiling[0m portable-atomic v1.15.0
 [1m[92m    Checking[0m futures-io v0.3.34
 [1m[92m    Checking[0m slab v0.4.12
 [1m[92m   Compiling[0m shlex v2.0.1
 [1m[92m   Compiling[0m find-msvc-tools v0.1.13
-[1m[92m   Compiling[0m jobserver v0.1.35
 [1m[92m    Checking[0m once_cell v1.21.4
+[1m[92m   Compiling[0m jobserver v0.1.35
 [1m[92m    Checking[0m futures-sink v0.3.34
 [1m[92m   Compiling[0m thiserror v2.0.20
 [1m[92m   Compiling[0m cc v1.4.7
@@ -118,59 +118,59 @@ Exit code: 0
 [1m[92m    Checking[0m cpufeatures v0.3.1
 [1m[92m   Compiling[0m getrandom v0.4.3
 [1m[92m    Checking[0m crypto-common v0.2.2
-[1m[92m   Compiling[0m tracing-attributes v0.1.31
 [1m[92m   Compiling[0m autocfg v1.5.1
 [1m[92m    Checking[0m zeroize v1.9.0
 [1m[92m    Checking[0m socket2 v0.6.5
 [1m[92m    Checking[0m foldhash v0.2.0
+[1m[92m    Checking[0m cmov v0.5.4
+[1m[92m    Checking[0m block-buffer v0.12.1
+[1m[92m    Checking[0m ctutils v0.4.7
+[1m[92m    Checking[0m const-oid v0.10.2
 [1m[92m   Compiling[0m serde_derive v1.0.229
 [1m[92m   Compiling[0m thiserror-impl v2.0.20
 [1m[92m   Compiling[0m futures-macro v0.3.34
-[1m[92m    Checking[0m tracing v0.1.44
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
 [1m[92m    Checking[0m futures-util v0.3.34
 [1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m    Checking[0m tracing v0.1.44
 [1m[92m   Compiling[0m zerofrom-derive v0.1.8
 [1m[92m   Compiling[0m yoke-derive v0.8.3
-[1m[92m    Checking[0m zerofrom v0.1.8
 [1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m    Checking[0m zerofrom v0.1.8
 [1m[92m    Checking[0m yoke v0.8.3
 [1m[92m   Compiling[0m tokio-macros v2.7.2
-[1m[92m    Checking[0m cmov v0.5.4
-[1m[92m    Checking[0m bytes v1.12.1
-[1m[92m    Checking[0m zerovec v0.11.8
-[1m[92m    Checking[0m ctutils v0.4.7
-[1m[92m    Checking[0m block-buffer v0.12.1
-[1m[92m    Checking[0m const-oid v0.10.2
-[1m[92m    Checking[0m equivalent v1.0.2
 [1m[92m    Checking[0m litemap v0.8.3
+[1m[92m    Checking[0m equivalent v1.0.2
+[1m[92m    Checking[0m bytes v1.12.1
 [1m[92m    Checking[0m writeable v0.6.4
-[1m[92m    Checking[0m digest v0.11.3
 [1m[92m    Checking[0m zerotrie v0.2.5
-[1m[92m    Checking[0m tokio v1.54.1
-[1m[92m    Checking[0m tinystr v0.8.4
-[1m[92m    Checking[0m potential_utf v0.1.6
-[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
-[1m[92m    Checking[0m icu_locale_core v2.3.0
+[1m[92m    Checking[0m digest v0.11.3
+[1m[92m    Checking[0m zerovec v0.11.8
 [1m[92m    Checking[0m utf8_iter v1.0.4
 [1m[92m    Checking[0m either v1.18.0
 [1m[92m   Compiling[0m icu_properties_data v2.3.0
-[1m[92m    Checking[0m icu_collections v2.3.0
-[1m[92m    Checking[0m percent-encoding v2.3.2
-[1m[92m    Checking[0m static_assertions v1.1.0
+[1m[92m    Checking[0m tokio v1.54.1
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
 [1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m    Checking[0m static_assertions v1.1.0
 [1m[92m   Compiling[0m semver v1.0.28
-[1m[92m    Checking[0m chacha20 v0.10.2
+[1m[92m    Checking[0m percent-encoding v2.3.2
+[1m[92m    Checking[0m tinystr v0.8.4
+[1m[92m    Checking[0m potential_utf v0.1.6
+[1m[92m    Checking[0m icu_collections v2.3.0
+[1m[92m    Checking[0m icu_locale_core v2.3.0
 [1m[92m   Compiling[0m rustc_version v0.4.1
-[1m[92m    Checking[0m icu_provider v2.3.1
-[1m[92m    Checking[0m allocator-api2 v0.2.21
-[1m[92m    Checking[0m untrusted v0.9.0
+[1m[92m    Checking[0m chacha20 v0.10.2
 [1m[92m    Checking[0m scopeguard v1.2.0
 [1m[92m    Checking[0m data-encoding v2.11.1
+[1m[92m    Checking[0m untrusted v0.9.0
+[1m[92m    Checking[0m allocator-api2 v0.2.21
+[1m[92m    Checking[0m icu_provider v2.3.1
 [1m[92m   Compiling[0m anyhow v1.0.104
-[1m[92m    Checking[0m lock_api v0.4.14
 [1m[92m    Checking[0m rand v0.10.3
 [1m[92m    Checking[0m icu_normalizer v2.3.0
 [1m[92m    Checking[0m icu_properties v2.3.0
+[1m[92m    Checking[0m lock_api v0.4.14
 [1m[92m    Checking[0m form_urlencoded v1.2.3
 [1m[92m   Compiling[0m ring v0.17.14
 [1m[92m    Checking[0m bitflags v2.13.2
@@ -191,33 +191,33 @@ Exit code: 0
 [1m[92m    Checking[0m fnv v1.0.7
 [1m[92m    Checking[0m hkdf v0.13.0
 [1m[92m   Compiling[0m itertools v0.14.0
-[1m[92m   Compiling[0m num-traits v0.2.19
 [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m   Compiling[0m num-traits v0.2.19
 [1m[92m    Checking[0m unsigned-varint v0.8.0
 [1m[92m    Checking[0m itoa v1.0.18
 [1m[92m   Compiling[0m pin-project-internal v1.1.13
-[1m[92m    Checking[0m signature v3.0.0
 [1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m    Checking[0m signature v3.0.0
 [1m[92m    Checking[0m ed25519 v3.0.0
 [1m[92m    Checking[0m pin-project v1.1.13
-[1m[92m   Compiling[0m match-lookup v0.1.3
 [1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
-[1m[92m    Checking[0m const-str v0.4.3
+[1m[92m   Compiling[0m match-lookup v0.1.3
 [1m[92m   Compiling[0m pkg-config v0.3.34
 [1m[92m    Checking[0m byteorder v1.5.0
-[1m[92m    Checking[0m base256emoji v1.0.2
+[1m[92m    Checking[0m const-str v0.4.3
 [1m[92m    Checking[0m data-encoding-macro v0.1.21
 [1m[92m    Checking[0m ed25519-dalek v3.0.0
-[1m[92m    Checking[0m prost v0.14.4
 [1m[92m    Checking[0m multihash v0.19.5
-[1m[92m    Checking[0m bs58 v0.5.1
+[1m[92m    Checking[0m base256emoji v1.0.2
+[1m[92m    Checking[0m prost v0.14.4
 [1m[92m    Checking[0m asn1_der v0.7.7
 [1m[92m    Checking[0m base45 v3.2.0
 [1m[92m    Checking[0m base-x v0.2.11
-[1m[92m    Checking[0m futures-timer v3.0.3
+[1m[92m    Checking[0m bs58 v0.5.1
 [1m[92m    Checking[0m arrayref v0.3.9
 [1m[92m    Checking[0m multibase v0.9.3
 [1m[92m    Checking[0m web-time v1.1.0
+[1m[92m    Checking[0m futures-timer v3.0.3
 [1m[92m    Checking[0m rw-stream-sink v0.5.0
 [1m[92m    Checking[0m multistream-select v0.14.0
 [1m[92m   Compiling[0m crossbeam-utils v0.8.23
@@ -227,10 +227,10 @@ Exit code: 0
 [1m[92m    Checking[0m hashlink v0.12.2
 [1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
 [1m[92m   Compiling[0m rustix v1.1.6
-[1m[92m   Compiling[0m time-core v0.1.9
 [1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
-[1m[92m   Compiling[0m cfg_aliases v0.2.2
+[1m[92m   Compiling[0m time-core v0.1.9
 [1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m cfg_aliases v0.2.2
 [1m[92m   Compiling[0m num-conv v0.2.2
 [1m[92m   Compiling[0m time-macros v0.2.32
 [1m[92m    Checking[0m http v1.5.0
@@ -243,10 +243,10 @@ Exit code: 0
 [1m[92m   Compiling[0m dunce v1.0.5
 [1m[92m   Compiling[0m aws-lc-sys v0.45.0
 [1m[92m    Checking[0m time v0.3.55
-[1m[92m    Checking[0m base64 v0.22.1
 [1m[92m   Compiling[0m ident_case v1.0.1
-[1m[92m    Checking[0m atomic-waker v1.1.2
 [1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m    Checking[0m atomic-waker v1.1.2
+[1m[92m    Checking[0m base64 v0.22.1
 [1m[92m   Compiling[0m indexmap v2.14.2
 [1m[92m   Compiling[0m darling_core v0.24.1
 [1m[92m    Checking[0m event-listener v5.4.2
@@ -257,10 +257,10 @@ Exit code: 0
 [1m[92m   Compiling[0m toml_edit v0.25.19+spec-1.1.0
 [1m[92m   Compiling[0m darling_macro v0.24.1
 [1m[92m   Compiling[0m enumflags2_derive v0.7.12
-[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m paste v1.0.15
 [1m[92m   Compiling[0m getrandom v0.3.4
 [1m[92m    Checking[0m cpufeatures v0.2.17
-[1m[92m   Compiling[0m paste v1.0.15
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
 [1m[92m   Compiling[0m darling v0.24.1
 [1m[92m   Compiling[0m proc-macro-crate v3.5.0
 [1m[92m    Checking[0m num-bigint v0.4.8
@@ -277,13 +277,13 @@ Exit code: 0
 [1m[92m    Checking[0m asynchronous-codec v0.7.0
 [1m[92m    Checking[0m rustls-pki-types v1.15.1
 [1m[92m    Checking[0m aho-corasick v1.1.5
-[1m[92m    Checking[0m minimal-lexical v0.2.1
 [1m[92m    Checking[0m ryu v1.0.23
+[1m[92m    Checking[0m minimal-lexical v0.2.1
 [1m[92m    Checking[0m tinyvec v1.13.3
 [1m[92m    Checking[0m regex-syntax v0.8.11
 [1m[92m    Checking[0m nom v7.1.3
-[1m[92m    Checking[0m regex-automata v0.4.18
 [1m[92m    Checking[0m netlink-packet-core v0.8.2
+[1m[92m    Checking[0m regex-automata v0.4.18
 [1m[92m    Checking[0m async-channel v2.5.0
 [1m[92m   Compiling[0m nix v0.30.1
 [1m[92m    Checking[0m tokio-util v0.7.19
@@ -293,37 +293,41 @@ Exit code: 0
 [1m[92m   Compiling[0m synstructure v0.13.2
 [1m[92m   Compiling[0m thiserror v1.0.69
 [1m[92m   Compiling[0m rustls v0.23.46
-[1m[92m    Checking[0m tower-service v0.3.3
 [1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m    Checking[0m tower-service v0.3.3
 [1m[92m   Compiling[0m asn1-rs-derive v0.6.0
 [1m[92m    Checking[0m castaway v0.2.4
 [1m[92m    Checking[0m rusticata-macros v4.1.0
 [1m[92m    Checking[0m prost-codec v0.4.0
+[1m[92m    Checking[0m libp2p-identity v0.3.0
 [1m[92m   Compiling[0m enumflags2 v0.7.12
 [1m[92m    Checking[0m polling v3.11.0
+[1m[92m    Checking[0m multiaddr v0.19.0
 [1m[92m   Compiling[0m zcheapstr v1.4.0
 [1m[92m    Checking[0m futures-bounded v0.3.0
+[1m[92m    Checking[0m libp2p-core v0.44.0
 [1m[92m    Checking[0m netlink-sys v0.8.8
+[1m[92m    Checking[0m libp2p-swarm v0.48.0
 [1m[92m   Compiling[0m strum_macros v0.28.0
 [1m[92m    Checking[0m hashbrown v0.16.1
 [1m[92m   Compiling[0m thiserror-impl v1.0.69
 [1m[92m   Compiling[0m asn1-rs-impl v0.2.0
 [1m[92m    Checking[0m block-padding v0.4.2
-[1m[92m    Checking[0m unicode-width v0.2.3
-[1m[92m    Checking[0m unicode-segmentation v1.13.3
-[1m[92m    Checking[0m httpdate v1.0.3
 [1m[92m    Checking[0m async-task v4.8.0
-[1m[92m   Compiling[0m instability v0.3.13
-[1m[92m   Compiling[0m signal-hook v0.3.18
 [1m[92m   Compiling[0m libm v0.2.16
-[1m[92m    Checking[0m hex v0.4.3
-[1m[92m    Checking[0m try-lock v0.2.5
 [1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m    Checking[0m hex v0.4.3
+[1m[92m    Checking[0m httpdate v1.0.3
+[1m[92m    Checking[0m unicode-width v0.2.3
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m    Checking[0m try-lock v0.2.5
 [1m[92m   Compiling[0m endi v1.1.1
-[1m[92m   Compiling[0m zvariant v5.15.1
-[1m[92m    Checking[0m want v0.3.1
+[1m[92m   Compiling[0m instability v0.3.13
 [1m[92m   Compiling[0m convert_case v0.10.0
 [1m[92m    Checking[0m unicode-truncate v2.0.1
+[1m[92m   Compiling[0m zvariant v5.15.1
+[1m[92m    Checking[0m want v0.3.1
 [1m[92m    Checking[0m inout v0.2.6
 [1m[92m    Checking[0m asn1-rs v0.7.2
 [1m[92m    Checking[0m strum v0.28.0
@@ -331,26 +335,22 @@ Exit code: 0
 [1m[92m    Checking[0m h2 v0.4.19
 [1m[92m    Checking[0m netlink-proto v0.12.2
 [1m[92m    Checking[0m compact_str v0.9.1
-[1m[92m    Checking[0m libp2p-identity v0.3.0
 [1m[92m    Checking[0m netlink-packet-route v0.28.0
-[1m[92m    Checking[0m multiaddr v0.19.0
-[1m[92m    Checking[0m libp2p-core v0.44.0
-[1m[92m    Checking[0m libp2p-swarm v0.48.0
 [1m[92m    Checking[0m http-body-util v0.1.5
 [1m[92m    Checking[0m prefix-trie v0.8.4
 [1m[92m    Checking[0m lru v0.18.4
-[1m[92m   Compiling[0m indoc v2.0.7
-[1m[92m   Compiling[0m vcpkg v0.2.15
-[1m[92m   Compiling[0m oid-registry v0.8.1
-[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
 [1m[92m   Compiling[0m object v0.37.3
-[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m vcpkg v0.2.15
 [1m[92m   Compiling[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[1m[92m   Compiling[0m indoc v2.0.7
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m serde_json v1.0.154
 [1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m    Checking[0m ppv-lite86 v0.2.21
+[1m[92m    Checking[0m ratatui-core v0.1.2
 [1m[92m    Checking[0m rtnetlink v0.20.0
 [1m[92m    Checking[0m hickory-proto v0.26.3
-[1m[92m    Checking[0m ratatui-core v0.1.2
-[1m[92m    Checking[0m ppv-lite86 v0.2.21
 [1m[92m    Checking[0m hyper v1.11.1
 [1m[92m    Checking[0m async-signal v0.2.15
 [1m[92m   Compiling[0m zbus_names v4.3.5
@@ -360,20 +360,20 @@ Exit code: 0
 [1m[92m    Checking[0m async-lock v3.5.0
 [1m[92m    Checking[0m piper v0.2.5
 [1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m   Compiling[0m litrs v1.0.0
 [1m[92m    Checking[0m gimli v0.32.3
+[1m[92m   Compiling[0m crunchy v0.2.4
 [1m[92m    Checking[0m siphasher v1.0.3
 [1m[92m    Checking[0m adler2 v2.0.1
-[1m[92m   Compiling[0m litrs v1.0.0
-[1m[92m   Compiling[0m crunchy v0.2.4
-[1m[92m    Checking[0m fastbloom v0.17.0
 [1m[92m    Checking[0m miniz_oxide v0.8.9
 [1m[92m   Compiling[0m document-features v0.2.12
+[1m[92m    Checking[0m fastbloom v0.17.0
 [1m[92m    Checking[0m async-process v2.6.0
 [1m[92m    Checking[0m blocking v1.7.0
-[1m[92m    Checking[0m rand_chacha v0.9.0
 [1m[92m    Checking[0m derive_more v2.1.1
-[1m[92m    Checking[0m hyper-util v0.1.20
+[1m[92m    Checking[0m rand_chacha v0.9.0
 [1m[92m    Checking[0m signal-hook-mio v0.2.5
+[1m[92m    Checking[0m hyper-util v0.1.20
 [1m[92m   Compiling[0m zbus_macros v5.19.0
 [1m[92m    Checking[0m addr2line v0.25.1
 [1m[92m    Checking[0m if-watch v3.2.2
@@ -384,8 +384,8 @@ Exit code: 0
 [1m[92m    Checking[0m num-rational v0.4.2
 [1m[92m    Checking[0m async-broadcast v0.7.2
 [1m[92m    Checking[0m num-iter v0.1.46
-[1m[92m    Checking[0m yasna v0.5.2
 [1m[92m    Checking[0m pem v3.0.6
+[1m[92m    Checking[0m yasna v0.5.2
 [1m[92m   Compiling[0m quinn v0.11.12
 [1m[92m   Compiling[0m serde_spanned v1.1.3
 [1m[92m    Checking[0m crossbeam-channel v0.5.17
@@ -399,25 +399,25 @@ Exit code: 0
 [1m[92m    Checking[0m tracing-log v0.2.0
 [1m[92m    Checking[0m ordered-stream v0.2.0
 [1m[92m    Checking[0m thread_local v1.1.10
-[1m[92m    Checking[0m rustc-demangle v0.1.28
-[1m[92m    Checking[0m nu-ansi-term v0.50.3
-[1m[92m    Checking[0m rustc-hash v2.1.3
-[1m[92m    Checking[0m xml-rs v0.8.29
-[1m[92m    Checking[0m tower-layer v0.3.3
 [1m[92m    Checking[0m lru-slab v0.1.3
-[1m[92m    Checking[0m tagptr v0.2.0
-[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m    Checking[0m tower-layer v0.3.3
 [1m[92m    Checking[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m    Checking[0m tagptr v0.2.0
 [1m[92m    Checking[0m cpubits v0.1.1
 [1m[92m    Checking[0m mime v0.3.17
+[1m[92m    Checking[0m rustc-hash v2.1.3
 [1m[92m   Compiling[0m diesel_derives v2.4.0
-[1m[92m    Checking[0m aes v0.9.4
-[1m[92m    Checking[0m anstyle-parse v1.0.0
-[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m    Checking[0m xml-rs v0.8.29
+[1m[92m    Checking[0m rustc-demangle v0.1.28
+[1m[92m    Checking[0m nu-ansi-term v0.50.3
 [1m[92m    Checking[0m xmltree v0.10.3
-[1m[92m    Checking[0m moka v0.12.16
-[1m[92m    Checking[0m tracing-subscriber v0.3.23
 [1m[92m    Checking[0m backtrace v0.3.76
+[1m[92m    Checking[0m tracing-subscriber v0.3.23
+[1m[92m    Checking[0m moka v0.12.16
+[1m[92m    Checking[0m aes v0.9.4
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m    Checking[0m anstyle-parse v1.0.0
 [1m[92m    Checking[0m zbus v5.19.0
 [1m[92m    Checking[0m num v0.4.3
 [1m[92m    Checking[0m ratatui-widgets v0.3.2
@@ -426,10 +426,10 @@ Exit code: 0
 [1m[92m    Checking[0m x509-parser v0.18.1
 [1m[92m    Checking[0m crossterm v0.29.0
 [1m[92m    Checking[0m rand v0.9.5
-[1m[92m    Checking[0m cbc v0.2.1
 [1m[92m    Checking[0m hickory-net v0.26.3
-[1m[92m    Checking[0m blake2 v0.10.6
+[1m[92m    Checking[0m cbc v0.2.1
 [1m[92m    Checking[0m sha1 v0.10.7
+[1m[92m    Checking[0m blake2 v0.10.6
 [1m[92m    Checking[0m sha2 v0.10.9
 [1m[92m   Compiling[0m dsl_auto_type v0.3.0
 [1m[92m    Checking[0m attohttpc v0.30.1
@@ -439,26 +439,26 @@ Exit code: 0
 [1m[92m   Compiling[0m dart-sys v4.1.5
 [1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
 [1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m    Checking[0m anstyle-query v1.1.5
+[1m[92m    Checking[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m build-target v0.4.0
+[1m[92m    Checking[0m sync_wrapper v1.0.2
+[1m[92m    Checking[0m resolv-conf v0.7.6
 [1m[92m    Checking[0m nohash-hasher v0.2.0
 [1m[92m    Checking[0m yasna v0.6.0
-[1m[92m   Compiling[0m color-spantrace v0.3.0
 [1m[92m    Checking[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m color-spantrace v0.3.0
 [1m[92m    Checking[0m anstyle v1.0.14
-[1m[92m    Checking[0m sync_wrapper v1.0.2
 [1m[92m    Checking[0m iana-time-zone v0.1.65
-[1m[92m   Compiling[0m build-target v0.4.0
-[1m[92m    Checking[0m anstyle-query v1.1.5
-[1m[92m    Checking[0m resolv-conf v0.7.6
-[1m[92m    Checking[0m colorchoice v1.0.5
-[1m[92m   Compiling[0m md-5 v0.10.6
-[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
-[1m[92m    Checking[0m hickory-resolver v0.26.3
 [1m[92m    Checking[0m anstream v1.0.0
 [1m[92m    Checking[0m chrono v0.4.45
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m    Checking[0m hickory-resolver v0.26.3
 [1m[92m    Checking[0m yamux v0.14.0
+[1m[92m   Compiling[0m md-5 v0.10.6
 [1m[92m    Checking[0m libp2p-request-response v0.30.0
-[1m[92m    Checking[0m igd-next v0.17.1
 [1m[92m    Checking[0m cipher v0.4.4
+[1m[92m    Checking[0m igd-next v0.17.1
 [1m[92m    Checking[0m secret-service v5.2.0
 [1m[92m    Checking[0m tungstenite v0.29.0
 [1m[92m    Checking[0m uint v0.10.1
@@ -473,23 +473,23 @@ Exit code: 0
 [1m[92m    Checking[0m num_cpus v1.17.0
 [1m[92m    Checking[0m sysinfo v0.38.4
 [1m[92m    Checking[0m keyring-core v1.1.0
-[1m[92m    Checking[0m indenter v0.3.4
 [1m[92m    Checking[0m downcast-rs v2.0.2
+[1m[92m    Checking[0m clap_lex v1.1.1
 [1m[92m    Checking[0m hex_fmt v0.3.0
-[1m[92m    Checking[0m opaque-debug v0.3.1
+[1m[92m    Checking[0m sqlstate v0.2.0
 [1m[92m    Checking[0m atomic v0.5.3
 [1m[92m   Compiling[0m cpal v0.18.2
-[1m[92m    Checking[0m clap_lex v1.1.1
 [1m[92m    Checking[0m base64 v0.23.1
-[1m[92m    Checking[0m sqlstate v0.2.0
 [1m[92m    Checking[0m owo-colors v4.4.0
-[1m[92m    Checking[0m libp2p-gossipsub v0.50.1
-[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
-[1m[92m    Checking[0m clap_builder v4.6.10
-[1m[92m    Checking[0m libp2p-memory-connection-limits v0.6.0
-[1m[92m    Checking[0m allo-isolate v0.1.27
-[1m[92m    Checking[0m diesel v2.4.0
+[1m[92m    Checking[0m opaque-debug v0.3.1
+[1m[92m    Checking[0m indenter v0.3.4
 [1m[92m    Checking[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m    Checking[0m libp2p-gossipsub v0.50.1
+[1m[92m    Checking[0m allo-isolate v0.1.27
+[1m[92m    Checking[0m libp2p-memory-connection-limits v0.6.0
+[1m[92m    Checking[0m clap_builder v4.6.10
+[1m[92m    Checking[0m diesel v2.4.0
 [1m[92m    Checking[0m zbus-secret-service-keyring-store v1.0.1
 [1m[92m    Checking[0m threadpool v1.8.1
 [1m[92m    Checking[0m libp2p-noise v0.47.0
@@ -500,19 +500,19 @@ Exit code: 0
 [1m[92m    Checking[0m libp2p-upnp v0.7.0
 [1m[92m    Checking[0m chacha20 v0.9.1
 [1m[92m    Checking[0m libp2p-autonat v0.16.0
-[1m[92m    Checking[0m libp2p-yamux v0.48.0
 [1m[92m    Checking[0m libp2p-dns v0.45.0
+[1m[92m    Checking[0m libp2p-yamux v0.48.0
 [1m[92m    Checking[0m axum-core v0.5.6
 [1m[92m    Checking[0m tower v0.5.3
 [1m[92m    Checking[0m ratatui-macros v0.7.2
-[1m[92m    Checking[0m libp2p-tcp v0.45.0
 [1m[92m    Checking[0m libp2p-mdns v0.49.0
-[1m[92m    Checking[0m libp2p-dcutr v0.15.0
+[1m[92m    Checking[0m libp2p-tcp v0.45.0
 [1m[92m    Checking[0m libp2p-allow-block-list v0.7.0
-[1m[92m    Checking[0m libp2p-connection-limits v0.7.0
 [1m[92m    Checking[0m libp2p-relay v0.22.0
+[1m[92m    Checking[0m libp2p-connection-limits v0.7.0
 [1m[92m    Checking[0m libp2p-identify v0.48.0
 [1m[92m    Checking[0m libp2p-ping v0.48.0
+[1m[92m    Checking[0m libp2p-dcutr v0.15.0
 [1m[92m    Checking[0m serde_urlencoded v0.7.1
 [1m[92m    Checking[0m aead v0.5.2
 [1m[92m    Checking[0m serde_path_to_error v0.1.20
@@ -521,10 +521,10 @@ Exit code: 0
 [1m[92m   Compiling[0m delegate-attr v0.3.1
 [1m[92m    Checking[0m dasp_sample v0.11.0
 [1m[92m    Checking[0m http-range-header v0.4.2
-[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m    Checking[0m matchit v0.8.4
-[1m[92m    Checking[0m axum v0.8.9
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m    Checking[0m clap v4.6.10
+[1m[92m    Checking[0m axum v0.8.9
 [1m[92m    Checking[0m tower-http v0.7.1
 [1m[92m    Checking[0m petname v3.2.0
 [1m[92m    Checking[0m chacha20poly1305 v0.10.1
@@ -538,490 +538,105 @@ Exit code: 0
 [1m[92m    Checking[0m serial_test v4.0.1
 [1m[92m    Checking[0m diesel_migrations v2.4.0
 [1m[92m    Checking[0m rustls-webpki v0.103.16
-[1m[92m    Checking[0m futures-rustls v0.26.0
 [1m[92m    Checking[0m quinn-proto v0.11.19
+[1m[92m    Checking[0m futures-rustls v0.26.0
 [1m[92m    Checking[0m libp2p-tls v0.7.0
 [1m[92m    Checking[0m libp2p-quic v0.14.0
 [1m[92m    Checking[0m libp2p v0.57.1
 [1m[92m    Checking[0m p2p-app-test-support v0.1.0 (/home/runner/work/p2p_app/p2p_app/crates/test-support)
-[1m[91merror[0m[1m: this function has too many lines (209/100)[0m
-  [1m[94m--> [0mtests/web_methods_dispatch.rs:19:1
+[1m[33mwarning[0m[1m: unused imports: `HashMap` and `HashSet`[0m
+  [1m[94m--> [0msrc/bin/tui/click_handlers.rs:12:24
    [1m[94m|[0m
-[1m[94m19[0m [1m[94m|[0m fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
-   [1m[94m|[0m [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m12[0m [1m[94m|[0m use std::collections::{HashMap, HashSet, VecDeque};
+   [1m[94m|[0m                        [1m[33m^^^^^^^[0m  [1m[33m^^^^^^^[0m
    [1m[94m|[0m
-   [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#too_many_lines
-   [1m[94m= [0m[1mnote[0m: `-D clippy::too-many-lines` implied by `-D clippy::pedantic`
-   [1m[94m= [0m[1mhelp[0m: to override `-D clippy::pedantic` add `#[allow(clippy::too_many_lines)]`
+   [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-[1m[91merror[0m[1m: used `assert!` to check that a value is not empty[0m
-   [1m[94m--> [0mtests/web_methods_dispatch.rs:715:5
+[1m[91merror[E0004][0m[1m: non-exhaustive patterns: `p2p_app::SwarmCommand::ApplyDhtMode` not covered[0m
+   [1m[94m--> [0mtests/tui_binary_integration.rs:76:11
     [1m[94m|[0m
-[1m[94m715[0m [1m[94m|[0m     assert!(!arr.is_empty());
-    [1m[94m|[0m     [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m 76[0m [1m[94m|[0m     match cloned {
+    [1m[94m|[0m           [1m[91m^^^^^^[0m [1m[91mpattern `p2p_app::SwarmCommand::ApplyDhtMode` not covered[0m
     [1m[94m|[0m
-    [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#assert_is_empty
-    [1m[94m= [0m[1mnote[0m: `-D clippy::assert-is-empty` implied by `-D clippy::pedantic`
-    [1m[94m= [0m[1mhelp[0m: to override `-D clippy::pedantic` add `#[allow(clippy::assert_is_empty)]`
-[1m[96mhelp[0m: use `assert_ne!` to show the value on failure
+[1m[92mnote[0m: `p2p_app::SwarmCommand` defined here
+   [1m[94m--> [0msrc/types.rs:489:1
     [1m[94m|[0m
-[1m[94m715[0m [91m- [0m    assert!([91m!arr.is_empty()[0m);
-[1m[94m715[0m [92m+ [0m    assert[92m_ne[0m!([92marr.as_slice(), [][0m);
+[1m[94m489[0m [1m[94m|[0m pub enum SwarmCommand {
+    [1m[94m|[0m [1m[92m^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m...[0m
+[1m[94m647[0m [1m[94m|[0m     ApplyDhtMode,
+    [1m[94m|[0m     [1m[94m------------[0m [1m[94mnot covered[0m
+    [1m[94m= [0m[1mnote[0m: the matched value is of type `p2p_app::SwarmCommand`
+[1m[96mhelp[0m: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    [1m[94m|[0m
+[1m[94m101[0m [92m~ [0m        | SwarmCommand::RetryOutbox { .. } => panic!("Expected Publish")[92m,[0m
+[1m[94m102[0m [92m~         p2p_app::SwarmCommand::ApplyDhtMode => todo!()[0m,
     [1m[94m|[0m
 
-[1m[91merror[0m: could not compile `p2p_app` (test "web_methods_dispatch") due to 2 previous errors
+[1mFor more information about this error, try `rustc --explain E0004`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (test "tui_binary_integration") due to 1 previous error
 [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
-Exit code: 101
+[1m[91merror[0m[1m: redundant clone[0m
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_click_handlers.rs:380:39
+    [1m[94m|[0m
+[1m[94m380[0m [1m[94m|[0m         TabContent::Direct(friend_peer.clone())
+    [1m[94m|[0m                                       [1m[91m^^^^^^^^[0m [1m[91mhelp: remove this[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: this value is dropped without further use
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_click_handlers.rs:380:28
+    [1m[94m|[0m
+[1m[94m380[0m [1m[94m|[0m         TabContent::Direct(friend_peer.clone())
+    [1m[94m|[0m                            [1m[92m^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_clone
+    [1m[94m= [0m[1mnote[0m: `-D clippy::redundant-clone` implied by `-D clippy::nursery`
+    [1m[94m= [0m[1mhelp[0m: to override `-D clippy::nursery` add `#[allow(clippy::redundant_clone)]`
 
+[1m[91merror[0m[1m: calling `TextArea::default()` is more clear than this expression[0m
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_command_processor.rs:973:24
+    [1m[94m|[0m
+[1m[94m973[0m [1m[94m|[0m     state.chat_input = Default::default();
+    [1m[94m|[0m                        [1m[91m^^^^^^^^^^^^^^^^^^[0m [1m[91mhelp: try: `TextArea::default()`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#default_trait_access
+    [1m[94m= [0m[1mnote[0m: `-D clippy::default-trait-access` implied by `-D clippy::pedantic`
+    [1m[94m= [0m[1mhelp[0m: to override `-D clippy::pedantic` add `#[allow(clippy::default_trait_access)]`
 
-============================================================
-Phase 2 - Test & Build
-============================================================
+[1m[91merror[0m[1m: redundant clone[0m
+    [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_input_processor.rs:6352:9
+     [1m[94m|[0m
+[1m[94m6352[0m [1m[94m|[0m         .to_string();
+     [1m[94m|[0m         [1m[91m^^^^^^^^^^^^[0m [1m[91mhelp: remove this[0m
+     [1m[94m|[0m
+[1m[92mnote[0m: this value is dropped without further use
+    [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_input_processor.rs:6350:24
+     [1m[94m|[0m
+[1m[94m6350[0m [1m[94m|[0m       let expected_err = p2p_app::direct_invite::accept("not-a-valid-invite")
+     [1m[94m|[0m [1m[92m ________________________^[0m
+[1m[94m6351[0m [1m[94m|[0m [1m[92m|[0m         .expect_err("fixture is invalid")
+[1m[94m6352[0m [1m[94m|[0m [1m[92m|[0m         .to_string();
+     [1m[94m|[0m [1m[92m|________^[0m
+     [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_clone
 
---- test [FAIL (exit 101)] ---
-[1m[92m   Compiling[0m unicode-ident v1.0.26
-[1m[92m   Compiling[0m cfg-if v1.0.5
-[1m[92m   Compiling[0m libc v0.2.189
-[1m[92m   Compiling[0m serde_core v1.0.229
-[1m[92m   Compiling[0m pin-project-lite v0.2.17
-[1m[92m   Compiling[0m proc-macro2 v1.0.107
-[1m[92m   Compiling[0m log v0.4.34
-[1m[92m   Compiling[0m memchr v2.8.3
-[1m[92m   Compiling[0m quote v1.0.47
-[1m[92m   Compiling[0m syn v3.0.10
-[1m[92m   Compiling[0m syn v2.0.119
-[1m[92m   Compiling[0m futures-core v0.3.34
-[1m[92m   Compiling[0m typenum v1.20.1
-[1m[92m   Compiling[0m critical-section v1.2.0
-[1m[92m   Compiling[0m portable-atomic v1.15.0
-[1m[92m   Compiling[0m futures-io v0.3.34
-[1m[92m   Compiling[0m slab v0.4.12
-[1m[92m   Compiling[0m once_cell v1.21.4
-[1m[92m   Compiling[0m futures-sink v0.3.34
-[1m[92m   Compiling[0m futures-channel v0.3.34
-[1m[92m   Compiling[0m errno v0.3.14
-[1m[92m   Compiling[0m smallvec v1.16.1
-[1m[92m   Compiling[0m signal-hook-registry v1.4.8
-[1m[92m   Compiling[0m tracing-core v0.1.36
-[1m[92m   Compiling[0m equivalent v1.0.2
-[1m[92m   Compiling[0m futures-task v0.3.34
-[1m[92m   Compiling[0m either v1.18.0
-[1m[92m   Compiling[0m rand_core v0.10.1
-[1m[92m   Compiling[0m hybrid-array v0.4.15
-[1m[92m   Compiling[0m subtle v2.6.1
-[1m[92m   Compiling[0m mio v1.2.3
-[1m[92m   Compiling[0m cpufeatures v0.3.1
-[1m[92m   Compiling[0m stable_deref_trait v1.2.1
-[1m[92m   Compiling[0m getrandom v0.4.3
-[1m[92m   Compiling[0m crypto-common v0.2.2
-[1m[92m   Compiling[0m zeroize v1.9.0
-[1m[92m   Compiling[0m synstructure v0.14.0
-[1m[92m   Compiling[0m socket2 v0.6.5
-[1m[92m   Compiling[0m foldhash v0.2.0
-[1m[92m   Compiling[0m cmov v0.5.4
-[1m[92m   Compiling[0m block-buffer v0.12.1
-[1m[92m   Compiling[0m litemap v0.8.3
-[1m[92m   Compiling[0m ctutils v0.4.7
-[1m[92m   Compiling[0m const-oid v0.10.2
-[1m[92m   Compiling[0m writeable v0.6.4
-[1m[92m   Compiling[0m tracing-attributes v0.1.31
-[1m[92m   Compiling[0m digest v0.11.3
-[1m[92m   Compiling[0m utf8_iter v1.0.4
-[1m[92m   Compiling[0m serde_derive v1.0.229
-[1m[92m   Compiling[0m thiserror-impl v2.0.20
-[1m[92m   Compiling[0m futures-macro v0.3.34
-[1m[92m   Compiling[0m futures-util v0.3.34
-[1m[92m   Compiling[0m tracing v0.1.44
-[1m[92m   Compiling[0m displaydoc v0.2.7
-[1m[92m   Compiling[0m thiserror v2.0.20
-[1m[92m   Compiling[0m zerofrom-derive v0.1.8
-[1m[92m   Compiling[0m yoke-derive v0.8.3
-[1m[92m   Compiling[0m zerofrom v0.1.8
-[1m[92m   Compiling[0m zerovec-derive v0.11.6
-[1m[92m   Compiling[0m yoke v0.8.3
-[1m[92m   Compiling[0m tokio-macros v2.7.2
-[1m[92m   Compiling[0m serde v1.0.229
-[1m[92m   Compiling[0m zerovec v0.11.8
-[1m[92m   Compiling[0m zerotrie v0.2.5
-[1m[92m   Compiling[0m bytes v1.12.1
-[1m[92m   Compiling[0m static_assertions v1.1.0
-[1m[92m   Compiling[0m percent-encoding v2.3.2
-[1m[92m   Compiling[0m icu_properties_data v2.3.0
-[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
-[1m[92m   Compiling[0m tinystr v0.8.4
-[1m[92m   Compiling[0m potential_utf v0.1.6
-[1m[92m   Compiling[0m chacha20 v0.10.2
-[1m[92m   Compiling[0m icu_collections v2.3.0
-[1m[92m   Compiling[0m icu_locale_core v2.3.0
-[1m[92m   Compiling[0m untrusted v0.9.0
-[1m[92m   Compiling[0m tokio v1.54.1
-[1m[92m   Compiling[0m data-encoding v2.11.1
-[1m[92m   Compiling[0m scopeguard v1.2.0
-[1m[92m   Compiling[0m allocator-api2 v0.2.21
-[1m[92m   Compiling[0m lock_api v0.4.14
-[1m[92m   Compiling[0m icu_provider v2.3.1
-[1m[92m   Compiling[0m rand v0.10.3
-[1m[92m   Compiling[0m form_urlencoded v1.2.3
-[1m[92m   Compiling[0m icu_normalizer v2.3.0
-[1m[92m   Compiling[0m icu_properties v2.3.0
-[1m[92m   Compiling[0m parking_lot_core v0.9.12
-[1m[92m   Compiling[0m bitflags v2.13.2
-[1m[92m   Compiling[0m parking_lot v0.12.5
-[1m[92m   Compiling[0m futures-executor v0.3.34
-[1m[92m   Compiling[0m anyhow v1.0.104
-[1m[92m   Compiling[0m idna_adapter v1.2.2
-[1m[92m   Compiling[0m idna v1.1.0
-[1m[92m   Compiling[0m hashbrown v0.17.1
-[1m[92m   Compiling[0m hmac v0.13.0
-[1m[92m   Compiling[0m getrandom v0.2.17
-[1m[92m   Compiling[0m ring v0.17.14
-[1m[92m   Compiling[0m url v2.5.9
-[1m[92m   Compiling[0m futures v0.3.34
-[1m[92m   Compiling[0m sha2 v0.11.3
-[1m[92m   Compiling[0m fnv v1.0.7
-[1m[92m   Compiling[0m hkdf v0.13.0
-[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
-[1m[92m   Compiling[0m itertools v0.14.0
-[1m[92m   Compiling[0m itoa v1.0.18
-[1m[92m   Compiling[0m unsigned-varint v0.8.0
-[1m[92m   Compiling[0m curve25519-dalek v5.1.0
-[1m[92m   Compiling[0m pin-project-internal v1.1.13
-[1m[92m   Compiling[0m prost-derive v0.14.4
-[1m[92m   Compiling[0m signature v3.0.0
-[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
-[1m[92m   Compiling[0m ed25519 v3.0.0
-[1m[92m   Compiling[0m pin-project v1.1.13
-[1m[92m   Compiling[0m num-traits v0.2.19
-[1m[92m   Compiling[0m match-lookup v0.1.3
-[1m[92m   Compiling[0m byteorder v1.5.0
-[1m[92m   Compiling[0m const-str v0.4.3
-[1m[92m   Compiling[0m prost v0.14.4
-[1m[92m   Compiling[0m data-encoding-macro v0.1.21
-[1m[92m   Compiling[0m ed25519-dalek v3.0.0
-[1m[92m   Compiling[0m base256emoji v1.0.2
-[1m[92m   Compiling[0m multihash v0.19.5
-[1m[92m   Compiling[0m base45 v3.2.0
-[1m[92m   Compiling[0m asn1_der v0.7.7
-[1m[92m   Compiling[0m base-x v0.2.11
-[1m[92m   Compiling[0m bs58 v0.5.1
-[1m[92m   Compiling[0m multibase v0.9.3
-[1m[92m   Compiling[0m libp2p-identity v0.3.0
-[1m[92m   Compiling[0m futures-timer v3.0.3
-[1m[92m   Compiling[0m arrayref v0.3.9
-[1m[92m   Compiling[0m web-time v1.1.0
-[1m[92m   Compiling[0m rw-stream-sink v0.5.0
-[1m[92m   Compiling[0m multistream-select v0.14.0
-[1m[92m   Compiling[0m winnow v1.0.4
-[1m[92m   Compiling[0m multiaddr v0.19.0
-[1m[92m   Compiling[0m generic-array v0.14.7
-[1m[92m   Compiling[0m crossbeam-utils v0.8.23
-[1m[92m   Compiling[0m libp2p-core v0.44.0
-[1m[92m   Compiling[0m parking v2.2.1
-[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
-[1m[92m   Compiling[0m crypto-common v0.1.7
-[1m[92m   Compiling[0m hashlink v0.12.2
-[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
-[1m[92m   Compiling[0m time-core v0.1.9
-[1m[92m   Compiling[0m strsim v0.11.1
-[1m[92m   Compiling[0m num-conv v0.2.2
-[1m[92m   Compiling[0m time-macros v0.2.32
-[1m[92m   Compiling[0m libp2p-swarm v0.48.0
-[1m[92m   Compiling[0m http v1.5.0
-[1m[92m   Compiling[0m num_threads v0.1.7
-[1m[92m   Compiling[0m powerfmt v0.2.0
-[1m[92m   Compiling[0m linux-raw-sys v0.12.1
-[1m[92m   Compiling[0m deranged v0.5.8
-[1m[92m   Compiling[0m base64 v0.22.1
-[1m[92m   Compiling[0m atomic-waker v1.1.2
-[1m[92m   Compiling[0m indexmap v2.14.2
-[1m[92m   Compiling[0m rustix v1.1.6
-[1m[92m   Compiling[0m time v0.3.55
-[1m[92m   Compiling[0m darling_core v0.24.1
-[1m[92m   Compiling[0m event-listener v5.4.2
-[1m[92m   Compiling[0m concurrent-queue v2.5.0
-[1m[92m   Compiling[0m num-integer v0.1.47
-[1m[92m   Compiling[0m fastrand v2.5.0
-[1m[92m   Compiling[0m event-listener-strategy v0.5.4
-[1m[92m   Compiling[0m toml_edit v0.25.19+spec-1.1.0
-[1m[92m   Compiling[0m enumflags2_derive v0.7.12
-[1m[92m   Compiling[0m unicode-segmentation v1.13.3
-[1m[92m   Compiling[0m cpufeatures v0.2.17
-[1m[92m   Compiling[0m proc-macro-crate v3.5.0
-[1m[92m   Compiling[0m num-bigint v0.4.8
-[1m[92m   Compiling[0m zvariant_utils v4.2.0
-[1m[92m   Compiling[0m darling_macro v0.24.1
-[1m[92m   Compiling[0m darling v0.24.1
-[1m[92m   Compiling[0m block-buffer v0.10.4
-[1m[92m   Compiling[0m ipnet v2.12.2
-[1m[92m   Compiling[0m lazy_static v1.5.0
-[1m[92m   Compiling[0m digest v0.10.7
-[1m[92m   Compiling[0m zvariant_derive v5.15.1
-[1m[92m   Compiling[0m getrandom v0.3.4
-[1m[92m   Compiling[0m futures-lite v2.6.1
-[1m[92m   Compiling[0m aws-lc-sys v0.45.0
-[1m[92m   Compiling[0m http-body v1.1.0
-[1m[92m   Compiling[0m asynchronous-codec v0.7.0
-[1m[92m   Compiling[0m rustls-pki-types v1.15.1
-[1m[92m   Compiling[0m aho-corasick v1.1.5
-[1m[92m   Compiling[0m minimal-lexical v0.2.1
-[1m[92m   Compiling[0m endi v1.1.1
-[1m[92m   Compiling[0m tinyvec v1.13.3
-[1m[92m   Compiling[0m ryu v1.0.23
-[1m[92m   Compiling[0m hex v0.4.3
-[1m[92m   Compiling[0m regex-syntax v0.8.11
-[1m[92m   Compiling[0m nom v7.1.3
-[1m[92m   Compiling[0m aws-lc-rs v1.18.1
-[1m[92m   Compiling[0m regex-automata v0.4.18
-[1m[92m   Compiling[0m netlink-packet-core v0.8.2
-[1m[92m   Compiling[0m httparse v1.10.1
-[1m[92m   Compiling[0m async-channel v2.5.0
-[1m[92m   Compiling[0m tokio-util v0.7.19
-[1m[92m   Compiling[0m async-trait v0.1.92
-[1m[92m   Compiling[0m uuid v1.26.1
-[1m[92m   Compiling[0m synstructure v0.13.2
-[1m[92m   Compiling[0m tower-service v0.3.3
-[1m[92m   Compiling[0m castaway v0.2.4
-[1m[92m   Compiling[0m rusticata-macros v4.1.0
-[1m[92m   Compiling[0m rustls-webpki v0.103.16
-[1m[92m   Compiling[0m prost-codec v0.4.0
-[1m[92m   Compiling[0m polling v3.11.0
-[1m[92m   Compiling[0m asn1-rs-derive v0.6.0
-[1m[92m   Compiling[0m enumflags2 v0.7.12
-[1m[92m   Compiling[0m zcheapstr v1.4.0
-[1m[92m   Compiling[0m futures-bounded v0.3.0
-[1m[92m   Compiling[0m netlink-sys v0.8.8
-[1m[92m   Compiling[0m strum_macros v0.28.0
-[1m[92m   Compiling[0m hashbrown v0.16.1
-[1m[92m   Compiling[0m thiserror-impl v1.0.69
-[1m[92m   Compiling[0m asn1-rs-impl v0.2.0
-[1m[92m   Compiling[0m block-padding v0.4.2
-[1m[92m   Compiling[0m try-lock v0.2.5
-[1m[92m   Compiling[0m unicode-width v0.2.3
-[1m[92m   Compiling[0m async-task v4.8.0
-[1m[92m   Compiling[0m httpdate v1.0.3
-[1m[92m   Compiling[0m unicode-truncate v2.0.1
-[1m[92m   Compiling[0m want v0.3.1
-[1m[92m   Compiling[0m strum v0.28.0
-[1m[92m   Compiling[0m thiserror v1.0.69
-[1m[92m   Compiling[0m inout v0.2.6
-[1m[92m   Compiling[0m asn1-rs v0.7.2
-[1m[92m   Compiling[0m kasuari v0.4.12
-[1m[92m   Compiling[0m h2 v0.4.19
-[1m[92m   Compiling[0m netlink-proto v0.12.2
-[1m[92m   Compiling[0m zvariant v5.15.1
-[1m[92m   Compiling[0m rustls v0.23.46
-[1m[92m   Compiling[0m async-io v2.6.0
-[1m[92m   Compiling[0m compact_str v0.9.1
-[1m[92m   Compiling[0m nix v0.30.1
-[1m[92m   Compiling[0m zerocopy v0.8.63
-[1m[92m   Compiling[0m netlink-packet-route v0.28.0
-[1m[92m   Compiling[0m http-body-util v0.1.5
-[1m[92m   Compiling[0m prefix-trie v0.8.4
-[1m[92m   Compiling[0m convert_case v0.10.0
-[1m[92m   Compiling[0m lru v0.18.4
-[1m[92m   Compiling[0m instability v0.3.13
-[1m[92m   Compiling[0m ppv-lite86 v0.2.21
-[1m[92m   Compiling[0m ratatui-core v0.1.2
-[1m[92m   Compiling[0m derive_more-impl v2.1.1
-[1m[92m   Compiling[0m hickory-proto v0.26.3
-[1m[92m   Compiling[0m hyper v1.11.1
-[1m[92m   Compiling[0m rtnetlink v0.20.0
-[1m[92m   Compiling[0m async-signal v0.2.15
-[1m[92m   Compiling[0m zbus_names v4.3.5
-[1m[92m   Compiling[0m cipher v0.5.2
-[1m[92m   Compiling[0m libm v0.2.16
-[1m[92m   Compiling[0m signal-hook v0.3.18
-[1m[92m   Compiling[0m zmij v1.0.23
-[1m[92m   Compiling[0m rand_core v0.9.5
-[1m[92m   Compiling[0m async-lock v3.5.0
-[1m[92m   Compiling[0m piper v0.2.5
-[1m[92m   Compiling[0m gimli v0.32.3
-[1m[92m   Compiling[0m adler2 v2.0.1
-[1m[92m   Compiling[0m siphasher v1.0.3
-[1m[92m   Compiling[0m miniz_oxide v0.8.9
-[1m[92m   Compiling[0m async-process v2.6.0
-[1m[92m   Compiling[0m fastbloom v0.17.0
-[1m[92m   Compiling[0m blocking v1.7.0
-[1m[92m   Compiling[0m rand_chacha v0.9.0
-[1m[92m   Compiling[0m serde_json v1.0.154
-[1m[92m   Compiling[0m signal-hook-mio v0.2.5
-[1m[92m   Compiling[0m zbus_macros v5.19.0
-[1m[92m   Compiling[0m if-watch v3.2.2
-[1m[92m   Compiling[0m hyper-util v0.1.20
-[1m[92m   Compiling[0m addr2line v0.25.1
-[1m[92m   Compiling[0m derive_more v2.1.1
-[1m[92m   Compiling[0m object v0.37.3
-[1m[92m   Compiling[0m oid-registry v0.8.1
-[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
-[1m[92m   Compiling[0m der-parser v10.0.0
-[1m[92m   Compiling[0m async-executor v1.14.1
-[1m[92m   Compiling[0m matchers v0.2.0
-[1m[92m   Compiling[0m sharded-slab v0.1.7
-[1m[92m   Compiling[0m num-rational v0.4.2
-[1m[92m   Compiling[0m yasna v0.5.2
-[1m[92m   Compiling[0m async-broadcast v0.7.2
-[1m[92m   Compiling[0m num-iter v0.1.46
-[1m[92m   Compiling[0m pem v3.0.6
-[1m[92m   Compiling[0m crossbeam-channel v0.5.17
-[1m[92m   Compiling[0m serde_spanned v1.1.3
-[1m[92m   Compiling[0m num-complex v0.4.6
-[1m[92m   Compiling[0m line-clipping v0.3.8
-[1m[92m   Compiling[0m async-recursion v1.2.0
-[1m[92m   Compiling[0m serde_repr v0.1.21
-[1m[92m   Compiling[0m rand_pcg v0.10.2
-[1m[92m   Compiling[0m tracing-log v0.2.0
-[1m[92m   Compiling[0m ordered-stream v0.2.0
-[1m[92m   Compiling[0m thread_local v1.1.10
-[1m[92m   Compiling[0m rustc-demangle v0.1.28
-[1m[92m   Compiling[0m lru-slab v0.1.3
-[1m[92m   Compiling[0m tagptr v0.2.0
-[1m[92m   Compiling[0m nu-ansi-term v0.50.3
-[1m[92m   Compiling[0m mime v0.3.17
-[1m[92m   Compiling[0m cpubits v0.1.1
-[1m[92m   Compiling[0m unicase v2.10.0
-[1m[92m   Compiling[0m tower-layer v0.3.3
-[1m[92m   Compiling[0m rustc-hash v2.1.3
-[1m[92m   Compiling[0m xml-rs v0.8.29
-[1m[92m   Compiling[0m utf8parse v0.2.2
-[1m[92m   Compiling[0m mime_guess v2.0.5
-[1m[92m   Compiling[0m anstyle-parse v1.0.0
-[1m[92m   Compiling[0m quinn-proto v0.11.19
-[1m[92m   Compiling[0m backtrace v0.3.76
-[1m[92m   Compiling[0m aes v0.9.4
-[1m[92m   Compiling[0m xmltree v0.10.3
-[1m[92m   Compiling[0m tracing-subscriber v0.3.23
-[1m[92m   Compiling[0m moka v0.12.16
-[1m[92m   Compiling[0m zbus v5.19.0
-[1m[92m   Compiling[0m num v0.4.3
-[1m[92m   Compiling[0m ratatui-widgets v0.3.2
-[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
-[1m[92m   Compiling[0m rcgen v0.13.2
-[1m[92m   Compiling[0m x509-parser v0.18.1
-[1m[92m   Compiling[0m crossterm v0.29.0
-[1m[92m   Compiling[0m rand v0.9.5
-[1m[92m   Compiling[0m quinn-udp v0.5.16
-[1m[92m   Compiling[0m crunchy v0.2.4
-[1m[92m   Compiling[0m cbc v0.2.1
-[1m[92m   Compiling[0m hickory-net v0.26.3
-[1m[92m   Compiling[0m futures-rustls v0.26.0
-[1m[92m   Compiling[0m sha2 v0.10.9
-[1m[92m   Compiling[0m sha1 v0.10.7
-[1m[92m   Compiling[0m blake2 v0.10.6
-[1m[92m   Compiling[0m dsl_auto_type v0.3.0
-[1m[92m   Compiling[0m attohttpc v0.30.1
-[1m[92m   Compiling[0m inout v0.1.4
-[1m[92m   Compiling[0m cbor4ii v1.2.3
-[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
-[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
-[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
-[1m[92m   Compiling[0m resolv-conf v0.7.6
-[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
-[1m[92m   Compiling[0m anstyle v1.0.14
-[1m[92m   Compiling[0m iana-time-zone v0.1.65
-[1m[92m   Compiling[0m anstyle-query v1.1.5
-[1m[92m   Compiling[0m nohash-hasher v0.2.0
-[1m[92m   Compiling[0m colorchoice v1.0.5
-[1m[92m   Compiling[0m yasna v0.6.0
-[1m[92m   Compiling[0m sync_wrapper v1.0.2
-[1m[92m   Compiling[0m anstream v1.0.0
-[1m[92m   Compiling[0m yamux v0.14.0
-[1m[92m   Compiling[0m chrono v0.4.45
-[1m[92m   Compiling[0m libp2p-tls v0.7.0
-[1m[92m   Compiling[0m diesel_derives v2.4.0
-[1m[92m   Compiling[0m hickory-resolver v0.26.3
-[1m[92m   Compiling[0m libp2p-request-response v0.30.0
-[1m[92m   Compiling[0m secret-service v5.2.0
-[1m[92m   Compiling[0m cipher v0.4.4
-[1m[92m   Compiling[0m igd-next v0.17.1
-[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
-[1m[92m   Compiling[0m tungstenite v0.29.0
-[1m[92m   Compiling[0m uint v0.10.1
-[1m[92m   Compiling[0m quinn v0.11.12
-[1m[92m   Compiling[0m ratatui-crossterm v0.1.2
-[1m[92m   Compiling[0m md-5 v0.10.6
-[1m[92m   Compiling[0m migrations_internals v2.4.0
-[1m[92m   Compiling[0m alsa-sys v0.4.0
-[1m[92m   Compiling[0m tracing-error v0.2.1
-[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
-[1m[92m   Compiling[0m regex v1.13.1
-[1m[92m   Compiling[0m universal-hash v0.5.1
-[1m[92m   Compiling[0m x25519-dalek v3.0.0
-[1m[92m   Compiling[0m sysinfo v0.38.4
-[1m[92m   Compiling[0m num_cpus v1.17.0
-[1m[92m   Compiling[0m memory-stats v1.2.0
-[1m[92m   Compiling[0m keyring-core v1.1.0
-[1m[92m   Compiling[0m downcast-rs v2.0.2
-[1m[92m   Compiling[0m indenter v0.3.4
-[1m[92m   Compiling[0m base64 v0.23.1
-[1m[92m   Compiling[0m sqlstate v0.2.0
-[1m[92m   Compiling[0m opaque-debug v0.3.1
-[1m[92m   Compiling[0m clap_lex v1.1.1
-[1m[92m   Compiling[0m hex_fmt v0.3.0
-[1m[92m   Compiling[0m atomic v0.5.3
-[1m[92m   Compiling[0m owo-colors v4.4.0
-[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
-[1m[92m   Compiling[0m allo-isolate v0.1.27
-[1m[92m   Compiling[0m libp2p-memory-connection-limits v0.6.0
-[1m[92m   Compiling[0m color-spantrace v0.3.0
-[1m[92m   Compiling[0m clap_builder v4.6.10
-[1m[92m   Compiling[0m poly1305 v0.8.0
-[1m[92m   Compiling[0m diesel v2.4.0
-[1m[92m   Compiling[0m zbus-secret-service-keyring-store v1.0.1
-[1m[92m   Compiling[0m eyre v0.6.14
-[1m[92m   Compiling[0m threadpool v1.8.1
-[1m[92m   Compiling[0m libp2p-noise v0.47.0
-[1m[92m   Compiling[0m alsa v0.11.0
-[1m[92m   Compiling[0m libp2p-quic v0.14.0
-[1m[92m   Compiling[0m migrations_macros v2.4.0
-[1m[92m   Compiling[0m tokio-tungstenite v0.29.0
-[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
-[1m[92m   Compiling[0m libp2p-kad v0.49.0
-[1m[92m   Compiling[0m libp2p-upnp v0.7.0
-[1m[92m   Compiling[0m chacha20 v0.9.1
-[1m[92m   Compiling[0m libp2p-autonat v0.16.0
-[1m[92m   Compiling[0m dart-sys v4.1.5
-[1m[92m   Compiling[0m libp2p-dns v0.45.0
-[1m[92m   Compiling[0m libp2p-yamux v0.48.0
-[1m[92m   Compiling[0m axum-core v0.5.6
-[1m[92m   Compiling[0m tower v0.5.3
-[1m[92m   Compiling[0m ratatui-macros v0.7.2
-[1m[92m   Compiling[0m libp2p-tcp v0.45.0
-[1m[92m   Compiling[0m libp2p-mdns v0.49.0
-[1m[92m   Compiling[0m libp2p-relay v0.22.0
-[1m[92m   Compiling[0m libp2p-identify v0.48.0
-[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
-[1m[92m   Compiling[0m serde_urlencoded v0.7.1
-[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
-[1m[92m   Compiling[0m libp2p-ping v0.48.0
-[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
-[1m[92m   Compiling[0m aead v0.5.2
-[1m[92m   Compiling[0m serde_path_to_error v0.1.20
-[1m[92m   Compiling[0m clap_derive v4.6.9
-[1m[92m   Compiling[0m delegate-attr v0.3.1
-[1m[92m   Compiling[0m petname-macros v3.2.0
-[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
-[1m[92m   Compiling[0m http-range-header v0.4.2
-[1m[92m   Compiling[0m dasp_sample v0.11.0
-[1m[92m   Compiling[0m matchit v0.8.4
-[1m[92m   Compiling[0m cpal v0.18.2
-[1m[92m   Compiling[0m axum v0.8.9
-[1m[92m   Compiling[0m clap v4.6.10
-[1m[92m   Compiling[0m tower-http v0.7.1
-[1m[92m   Compiling[0m petname v3.2.0
-[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
-[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
-[1m[92m   Compiling[0m libp2p v0.57.1
-[1m[92m   Compiling[0m ratatui v0.30.2
-[1m[92m   Compiling[0m network-interface v2.0.5
-[1m[92m   Compiling[0m color-eyre v0.6.5
-[1m[92m   Compiling[0m keyring v4.2.0
-[1m[92m   Compiling[0m ratatui-textarea v0.9.5
-[1m[92m   Compiling[0m pbkdf2 v0.13.0
-[1m[92m   Compiling[0m tempfile v3.27.0
-[1m[92m   Compiling[0m serial_test_derive v4.0.1
-[1m[92m   Compiling[0m serial_test v4.0.1
-[1m[92m   Compiling[0m diesel_migrations v2.4.0
-[1m[92m   Compiling[0m p2p-app-test-support v0.1.0 (/home/runner/work/p2p_app/p2p_app/crates/test-support)
+[1m[91merror[0m[1m: implicitly cloning a `String` by calling `to_string` on its dereferenced type[0m
+    [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_input_processor.rs:6350:24
+     [1m[94m|[0m
+[1m[94m6350[0m [1m[94m|[0m       let expected_err = p2p_app::direct_invite::accept("not-a-valid-invite")
+     [1m[94m|[0m [1m[91m ________________________^[0m
+[1m[94m6351[0m [1m[94m|[0m [1m[91m|[0m         .expect_err("fixture is invalid")
+[1m[94m6352[0m [1m[94m|[0m [1m[91m|[0m         .to_string();
+     [1m[94m|[0m [1m[91m|____________________^[0m
+     [1m[94m|[0m
+     [1m[94m= [0m[1mhelp[0m: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#implicit_clone
+     [1m[94m= [0m[1mnote[0m: `-D clippy::implicit-clone` implied by `-D clippy::pedantic`
+     [1m[94m= [0m[1mhelp[0m: to override `-D clippy::pedantic` add `#[allow(clippy::implicit_clone)]`
+[1m[96mhelp[0m: consider using
+     [1m[94m|[0m
+[1m[94m6350[0m [92m~ [0m    let expected_err = [92mp2p_app::direct_invite::accept("not-a-valid-invite")[0m
+[1m[94m6351[0m [92m~         .expect_err("fixture is invalid").clone()[0m;
+     [1m[94m|[0m
+
+[1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" test) generated 1 warning
+[1m[91merror[0m: could not compile `p2p_app` (bin "p2p_chat_tui" test) due to 4 previous errors; 1 warning emitted
 [1m[91merror[E0004][0m[1m: non-exhaustive patterns: `types::SwarmCommand::ApplyDhtMode` not covered[0m
    [1m[94m--> [0msrc/../tests/unit/unit_swarm_handler.rs:408:11
     [1m[94m|[0m
@@ -1127,8 +742,481 @@ Phase 2 - Test & Build
 [1m[94m276[0m [92m~         types::SwarmCommand::ApplyDhtMode => todo!()[0m,
     [1m[94m|[0m
 
-[1mFor more information about this error, try `rustc --explain E0004`.[0m
 [1m[91merror[0m: could not compile `p2p_app` (lib test) due to 5 previous errors
+Exit code: 101
+
+
+============================================================
+Phase 2 - Test & Build
+============================================================
+
+--- test [FAIL (exit 101)] ---
+[1m[92m   Compiling[0m unicode-ident v1.0.26
+[1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m libc v0.2.189
+[1m[92m   Compiling[0m serde_core v1.0.229
+[1m[92m   Compiling[0m pin-project-lite v0.2.17
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m critical-section v1.2.0
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m errno v0.3.14
+[1m[92m   Compiling[0m smallvec v1.16.1
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m signal-hook-registry v1.4.8
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m futures-task v0.3.34
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m rand_core v0.10.1
+[1m[92m   Compiling[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m mio v1.2.3
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m stable_deref_trait v1.2.1
+[1m[92m   Compiling[0m getrandom v0.4.3
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m zeroize v1.9.0
+[1m[92m   Compiling[0m socket2 v0.6.5
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m cmov v0.5.4
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m ctutils v0.4.7
+[1m[92m   Compiling[0m const-oid v0.10.2
+[1m[92m   Compiling[0m writeable v0.6.4
+[1m[92m   Compiling[0m litemap v0.8.3
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m utf8_iter v1.0.4
+[1m[92m   Compiling[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m serde_derive v1.0.229
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m zerovec v0.11.8
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m   Compiling[0m chacha20 v0.10.2
+[1m[92m   Compiling[0m allocator-api2 v0.2.21
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m untrusted v0.9.0
+[1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m data-encoding v2.11.1
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m rand v0.10.3
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m hmac v0.13.0
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m getrandom v0.2.17
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m sha2 v0.11.3
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m hkdf v0.13.0
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m unsigned-varint v0.8.0
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m signature v3.0.0
+[1m[92m   Compiling[0m ed25519 v3.0.0
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m   Compiling[0m const-str v0.4.3
+[1m[92m   Compiling[0m byteorder v1.5.0
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m data-encoding-macro v0.1.21
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
+[1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m bs58 v0.5.1
+[1m[92m   Compiling[0m base45 v3.2.0
+[1m[92m   Compiling[0m asn1_der v0.7.7
+[1m[92m   Compiling[0m base-x v0.2.11
+[1m[92m   Compiling[0m web-time v1.1.0
+[1m[92m   Compiling[0m multibase v0.9.3
+[1m[92m   Compiling[0m futures-timer v3.0.3
+[1m[92m   Compiling[0m arrayref v0.3.9
+[1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m parking v2.2.1
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m http v1.5.0
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m deranged v0.5.8
+[1m[92m   Compiling[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m num_threads v0.1.7
+[1m[92m   Compiling[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m event-listener v5.4.2
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m   Compiling[0m concurrent-queue v2.5.0
+[1m[92m   Compiling[0m num-integer v0.1.47
+[1m[92m   Compiling[0m fastrand v2.5.0
+[1m[92m   Compiling[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m toml_edit v0.25.19+spec-1.1.0
+[1m[92m   Compiling[0m enumflags2_derive v0.7.12
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m   Compiling[0m proc-macro-crate v3.5.0
+[1m[92m   Compiling[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m zvariant_utils v4.2.0
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m lazy_static v1.5.0
+[1m[92m   Compiling[0m zvariant_derive v5.15.1
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m futures-lite v2.6.1
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m http-body v1.1.0
+[1m[92m   Compiling[0m asynchronous-codec v0.7.0
+[1m[92m   Compiling[0m rustls-pki-types v1.15.1
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m minimal-lexical v0.2.1
+[1m[92m   Compiling[0m endi v1.1.1
+[1m[92m   Compiling[0m ryu v1.0.23
+[1m[92m   Compiling[0m tinyvec v1.13.3
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m nom v7.1.3
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m netlink-packet-core v0.8.2
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m async-trait v0.1.92
+[1m[92m   Compiling[0m synstructure v0.13.2
+[1m[92m   Compiling[0m uuid v1.26.1
+[1m[92m   Compiling[0m tower-service v0.3.3
+[1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+[1m[92m   Compiling[0m castaway v0.2.4
+[1m[92m   Compiling[0m rusticata-macros v4.1.0
+[1m[92m   Compiling[0m rustls-webpki v0.103.16
+[1m[92m   Compiling[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m polling v3.11.0
+[1m[92m   Compiling[0m enumflags2 v0.7.12
+[1m[92m   Compiling[0m zcheapstr v1.4.0
+[1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+[1m[92m   Compiling[0m block-padding v0.4.2
+[1m[92m   Compiling[0m unicode-width v0.2.3
+[1m[92m   Compiling[0m async-task v4.8.0
+[1m[92m   Compiling[0m try-lock v0.2.5
+[1m[92m   Compiling[0m httpdate v1.0.3
+[1m[92m   Compiling[0m unicode-truncate v2.0.1
+[1m[92m   Compiling[0m want v0.3.1
+[1m[92m   Compiling[0m strum v0.28.0
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m inout v0.2.6
+[1m[92m   Compiling[0m asn1-rs v0.7.2
+[1m[92m   Compiling[0m kasuari v0.4.12
+[1m[92m   Compiling[0m h2 v0.4.19
+[1m[92m   Compiling[0m netlink-proto v0.12.2
+[1m[92m   Compiling[0m zvariant v5.15.1
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m   Compiling[0m async-io v2.6.0
+[1m[92m   Compiling[0m compact_str v0.9.1
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m   Compiling[0m netlink-packet-route v0.28.0
+[1m[92m   Compiling[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m prefix-trie v0.8.4
+[1m[92m   Compiling[0m convert_case v0.10.0
+[1m[92m   Compiling[0m lru v0.18.4
+[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m ppv-lite86 v0.2.21
+[1m[92m   Compiling[0m ratatui-core v0.1.2
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m   Compiling[0m hickory-proto v0.26.3
+[1m[92m   Compiling[0m rtnetlink v0.20.0
+[1m[92m   Compiling[0m hyper v1.11.1
+[1m[92m   Compiling[0m async-signal v0.2.15
+[1m[92m   Compiling[0m zbus_names v4.3.5
+[1m[92m   Compiling[0m cipher v0.5.2
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m   Compiling[0m rand_core v0.9.5
+[1m[92m   Compiling[0m async-lock v3.5.0
+[1m[92m   Compiling[0m piper v0.2.5
+[1m[92m   Compiling[0m siphasher v1.0.3
+[1m[92m   Compiling[0m gimli v0.32.3
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m fastbloom v0.17.0
+[1m[92m   Compiling[0m async-process v2.6.0
+[1m[92m   Compiling[0m blocking v1.7.0
+[1m[92m   Compiling[0m rand_chacha v0.9.0
+[1m[92m   Compiling[0m serde_json v1.0.154
+[1m[92m   Compiling[0m signal-hook-mio v0.2.5
+[1m[92m   Compiling[0m zbus_macros v5.19.0
+[1m[92m   Compiling[0m if-watch v3.2.2
+[1m[92m   Compiling[0m hyper-util v0.1.20
+[1m[92m   Compiling[0m addr2line v0.25.1
+[1m[92m   Compiling[0m derive_more v2.1.1
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m   Compiling[0m der-parser v10.0.0
+[1m[92m   Compiling[0m async-executor v1.14.1
+[1m[92m   Compiling[0m matchers v0.2.0
+[1m[92m   Compiling[0m sharded-slab v0.1.7
+[1m[92m   Compiling[0m num-rational v0.4.2
+[1m[92m   Compiling[0m yasna v0.5.2
+[1m[92m   Compiling[0m async-broadcast v0.7.2
+[1m[92m   Compiling[0m num-iter v0.1.46
+[1m[92m   Compiling[0m pem v3.0.6
+[1m[92m   Compiling[0m crossbeam-channel v0.5.17
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m num-complex v0.4.6
+[1m[92m   Compiling[0m line-clipping v0.3.8
+[1m[92m   Compiling[0m serde_repr v0.1.21
+[1m[92m   Compiling[0m async-recursion v1.2.0
+[1m[92m   Compiling[0m rand_pcg v0.10.2
+[1m[92m   Compiling[0m tracing-log v0.2.0
+[1m[92m   Compiling[0m ordered-stream v0.2.0
+[1m[92m   Compiling[0m thread_local v1.1.10
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m xml-rs v0.8.29
+[1m[92m   Compiling[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m mime v0.3.17
+[1m[92m   Compiling[0m rustc-demangle v0.1.28
+[1m[92m   Compiling[0m lru-slab v0.1.3
+[1m[92m   Compiling[0m tagptr v0.2.0
+[1m[92m   Compiling[0m nu-ansi-term v0.50.3
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m cpubits v0.1.1
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m   Compiling[0m aes v0.9.4
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m   Compiling[0m backtrace v0.3.76
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m xmltree v0.10.3
+[1m[92m   Compiling[0m moka v0.12.16
+[1m[92m   Compiling[0m quinn-proto v0.11.19
+[1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m zbus v5.19.0
+[1m[92m   Compiling[0m num v0.4.3
+[1m[92m   Compiling[0m ratatui-widgets v0.3.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m   Compiling[0m rcgen v0.13.2
+[1m[92m   Compiling[0m x509-parser v0.18.1
+[1m[92m   Compiling[0m crossterm v0.29.0
+[1m[92m   Compiling[0m rand v0.9.5
+[1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m cbc v0.2.1
+[1m[92m   Compiling[0m hickory-net v0.26.3
+[1m[92m   Compiling[0m futures-rustls v0.26.0
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m sha1 v0.10.7
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m   Compiling[0m attohttpc v0.30.1
+[1m[92m   Compiling[0m inout v0.1.4
+[1m[92m   Compiling[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m anstyle-query v1.1.5
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m nohash-hasher v0.2.0
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m yasna v0.6.0
+[1m[92m   Compiling[0m resolv-conf v0.7.6
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m iana-time-zone v0.1.65
+[1m[92m   Compiling[0m chrono v0.4.45
+[1m[92m   Compiling[0m libp2p-tls v0.7.0
+[1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m hickory-resolver v0.26.3
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m   Compiling[0m yamux v0.14.0
+[1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m cipher v0.4.4
+[1m[92m   Compiling[0m secret-service v5.2.0
+[1m[92m   Compiling[0m igd-next v0.17.1
+[1m[92m   Compiling[0m tungstenite v0.29.0
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m quinn v0.11.12
+[1m[92m   Compiling[0m uint v0.10.1
+[1m[92m   Compiling[0m ratatui-crossterm v0.1.2
+[1m[92m   Compiling[0m md-5 v0.10.6
+[1m[92m   Compiling[0m alsa-sys v0.4.0
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m   Compiling[0m tracing-error v0.2.1
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m universal-hash v0.5.1
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m memory-stats v1.2.0
+[1m[92m   Compiling[0m sysinfo v0.38.4
+[1m[92m   Compiling[0m num_cpus v1.17.0
+[1m[92m   Compiling[0m keyring-core v1.1.0
+[1m[92m   Compiling[0m clap_lex v1.1.1
+[1m[92m   Compiling[0m hex_fmt v0.3.0
+[1m[92m   Compiling[0m atomic v0.5.3
+[1m[92m   Compiling[0m owo-colors v4.4.0
+[1m[92m   Compiling[0m downcast-rs v2.0.2
+[1m[92m   Compiling[0m indenter v0.3.4
+[1m[92m   Compiling[0m base64 v0.23.1
+[1m[92m   Compiling[0m sqlstate v0.2.0
+[1m[92m   Compiling[0m opaque-debug v0.3.1
+[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m   Compiling[0m diesel v2.4.0
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m   Compiling[0m libp2p-memory-connection-limits v0.6.0
+[1m[92m   Compiling[0m allo-isolate v0.1.27
+[1m[92m   Compiling[0m clap_builder v4.6.10
+[1m[92m   Compiling[0m zbus-secret-service-keyring-store v1.0.1
+[1m[92m   Compiling[0m threadpool v1.8.1
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m libp2p-quic v0.14.0
+[1m[92m   Compiling[0m alsa v0.11.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m   Compiling[0m libp2p-kad v0.49.0
+[1m[92m   Compiling[0m tokio-tungstenite v0.29.0
+[1m[92m   Compiling[0m libp2p-upnp v0.7.0
+[1m[92m   Compiling[0m libp2p-autonat v0.16.0
+[1m[92m   Compiling[0m chacha20 v0.9.1
+[1m[92m   Compiling[0m dart-sys v4.1.5
+[1m[92m   Compiling[0m libp2p-yamux v0.48.0
+[1m[92m   Compiling[0m libp2p-dns v0.45.0
+[1m[92m   Compiling[0m axum-core v0.5.6
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m ratatui-macros v0.7.2
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
+[1m[92m   Compiling[0m libp2p-relay v0.22.0
+[1m[92m   Compiling[0m libp2p-identify v0.48.0
+[1m[92m   Compiling[0m serde_urlencoded v0.7.1
+[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
+[1m[92m   Compiling[0m libp2p-ping v0.48.0
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
+[1m[92m   Compiling[0m aead v0.5.2
+[1m[92m   Compiling[0m serde_path_to_error v0.1.20
+[1m[92m   Compiling[0m clap_derive v4.6.9
+[1m[92m   Compiling[0m delegate-attr v0.3.1
+[1m[92m   Compiling[0m petname-macros v3.2.0
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m http-range-header v0.4.2
+[1m[92m   Compiling[0m matchit v0.8.4
+[1m[92m   Compiling[0m dasp_sample v0.11.0
+[1m[92m   Compiling[0m clap v4.6.10
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m   Compiling[0m axum v0.8.9
+[1m[92m   Compiling[0m tower-http v0.7.1
+[1m[92m   Compiling[0m petname v3.2.0
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[92m   Compiling[0m ratatui v0.30.2
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m   Compiling[0m keyring v4.2.0
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m ratatui-textarea v0.9.5
+[1m[92m   Compiling[0m pbkdf2 v0.13.0
+[1m[92m   Compiling[0m tempfile v3.27.0
+[1m[92m   Compiling[0m serial_test_derive v4.0.1
+[1m[92m   Compiling[0m serial_test v4.0.1
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
+[1m[92m   Compiling[0m p2p-app-test-support v0.1.0 (/home/runner/work/p2p_app/p2p_app/crates/test-support)
+[1m[91merror[E0004][0m[1m: non-exhaustive patterns: `SwarmCommand::ApplyDhtMode` not covered[0m
+   [1m[94m--> [0mtests/tui_binary_integration.rs:76:11
+    [1m[94m|[0m
+[1m[94m 76[0m [1m[94m|[0m     match cloned {
+    [1m[94m|[0m           [1m[91m^^^^^^[0m [1m[91mpattern `SwarmCommand::ApplyDhtMode` not covered[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: `SwarmCommand` defined here
+   [1m[94m--> [0msrc/types.rs:489:1
+    [1m[94m|[0m
+[1m[94m489[0m [1m[94m|[0m pub enum SwarmCommand {
+    [1m[94m|[0m [1m[92m^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m...[0m
+[1m[94m647[0m [1m[94m|[0m     ApplyDhtMode,
+    [1m[94m|[0m     [1m[94m------------[0m [1m[94mnot covered[0m
+    [1m[94m= [0m[1mnote[0m: the matched value is of type `SwarmCommand`
+[1m[96mhelp[0m: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    [1m[94m|[0m
+[1m[94m101[0m [92m~ [0m        | SwarmCommand::RetryOutbox { .. } => panic!("Expected Publish")[92m,[0m
+[1m[94m102[0m [92m~         SwarmCommand::ApplyDhtMode => todo!()[0m,
+    [1m[94m|[0m
+
+[1mFor more information about this error, try `rustc --explain E0004`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (test "tui_binary_integration") due to 1 previous error
 [1m[33mwarning[0m: build failed, waiting for other jobs to finish...
 Exit code: 101
 
@@ -1142,16 +1230,16 @@ Exit code: 101
 [1m[92m   Compiling[0m pin-project-lite v0.2.17
 [1m[92m   Compiling[0m serde v1.0.229
 [1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m memchr v2.8.3
 [1m[92m   Compiling[0m syn v3.0.10
 [1m[92m   Compiling[0m syn v2.0.119
-[1m[92m   Compiling[0m memchr v2.8.3
 [1m[92m   Compiling[0m futures-core v0.3.34
 [1m[92m   Compiling[0m typenum v1.20.1
 [1m[92m   Compiling[0m critical-section v1.2.0
 [1m[92m   Compiling[0m portable-atomic v1.15.0
 [1m[92m   Compiling[0m futures-io v0.3.34
-[1m[92m   Compiling[0m slab v0.4.12
 [1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m slab v0.4.12
 [1m[92m   Compiling[0m find-msvc-tools v0.1.13
 [1m[92m   Compiling[0m shlex v2.0.1
 [1m[92m   Compiling[0m once_cell v1.21.4
@@ -1163,58 +1251,58 @@ Exit code: 101
 [1m[92m   Compiling[0m futures-channel v0.3.34
 [1m[92m   Compiling[0m tracing-core v0.1.36
 [1m[92m   Compiling[0m smallvec v1.16.1
-[1m[92m   Compiling[0m tracing-attributes v0.1.31
-[1m[92m   Compiling[0m serde_derive v1.0.229
-[1m[92m   Compiling[0m thiserror-impl v2.0.20
-[1m[92m   Compiling[0m futures-macro v0.3.34
 [1m[92m   Compiling[0m futures-task v0.3.34
-[1m[92m   Compiling[0m futures-util v0.3.34
-[1m[92m   Compiling[0m tracing v0.1.44
 [1m[92m   Compiling[0m synstructure v0.14.0
-[1m[92m   Compiling[0m displaydoc v0.2.7
-[1m[92m   Compiling[0m zerofrom-derive v0.1.8
 [1m[92m   Compiling[0m hybrid-array v0.4.15
 [1m[92m   Compiling[0m rand_core v0.10.1
 [1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m serde_derive v1.0.229
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
 [1m[92m   Compiling[0m yoke-derive v0.8.3
-[1m[92m   Compiling[0m zerofrom v0.1.8
 [1m[92m   Compiling[0m mio v1.2.3
-[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m zerofrom v0.1.8
 [1m[92m   Compiling[0m cpufeatures v0.3.1
 [1m[92m   Compiling[0m stable_deref_trait v1.2.1
-[1m[92m   Compiling[0m getrandom v0.4.3
 [1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m getrandom v0.4.3
 [1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m   Compiling[0m bytes v1.12.1
 [1m[92m   Compiling[0m crypto-common v0.2.2
 [1m[92m   Compiling[0m autocfg v1.5.1
 [1m[92m   Compiling[0m zeroize v1.9.0
+[1m[92m   Compiling[0m zerovec v0.11.8
 [1m[92m   Compiling[0m socket2 v0.6.5
 [1m[92m   Compiling[0m tokio-macros v2.7.2
-[1m[92m   Compiling[0m zerovec v0.11.8
 [1m[92m   Compiling[0m cmov v0.5.4
 [1m[92m   Compiling[0m foldhash v0.2.0
-[1m[92m   Compiling[0m ctutils v0.4.7
-[1m[92m   Compiling[0m tinystr v0.8.4
 [1m[92m   Compiling[0m tokio v1.54.1
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m ctutils v0.4.7
 [1m[92m   Compiling[0m block-buffer v0.12.1
-[1m[92m   Compiling[0m const-oid v0.10.2
 [1m[92m   Compiling[0m writeable v0.6.4
 [1m[92m   Compiling[0m litemap v0.8.3
 [1m[92m   Compiling[0m equivalent v1.0.2
-[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m const-oid v0.10.2
 [1m[92m   Compiling[0m icu_locale_core v2.3.0
 [1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m digest v0.11.3
 [1m[92m   Compiling[0m zerotrie v0.2.5
 [1m[92m   Compiling[0m icu_normalizer_data v2.3.0
 [1m[92m   Compiling[0m utf8_iter v1.0.4
 [1m[92m   Compiling[0m either v1.18.0
 [1m[92m   Compiling[0m icu_properties_data v2.3.0
 [1m[92m   Compiling[0m icu_collections v2.3.0
-[1m[92m   Compiling[0m static_assertions v1.1.0
 [1m[92m   Compiling[0m percent-encoding v2.3.2
 [1m[92m   Compiling[0m semver v1.0.28
 [1m[92m   Compiling[0m icu_provider v2.3.1
 [1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m static_assertions v1.1.0
 [1m[92m   Compiling[0m rustc_version v0.4.1
 [1m[92m   Compiling[0m chacha20 v0.10.2
 [1m[92m   Compiling[0m parking_lot_core v0.9.12
@@ -1232,15 +1320,15 @@ Exit code: 101
 [1m[92m   Compiling[0m bitflags v2.13.2
 [1m[92m   Compiling[0m heck v0.5.0
 [1m[92m   Compiling[0m version_check v0.9.5
-[1m[92m   Compiling[0m idna v1.1.0
-[1m[92m   Compiling[0m generic-array v0.14.7
 [1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m idna v1.1.0
 [1m[92m   Compiling[0m hashbrown v0.17.1
 [1m[92m   Compiling[0m hmac v0.13.0
 [1m[92m   Compiling[0m futures-executor v0.3.34
 [1m[92m   Compiling[0m getrandom v0.2.17
-[1m[92m   Compiling[0m url v2.5.9
 [1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m url v2.5.9
 [1m[92m   Compiling[0m curve25519-dalek v5.1.0
 [1m[92m   Compiling[0m sha2 v0.11.3
 [1m[92m   Compiling[0m fnv v1.0.7
@@ -1248,22 +1336,22 @@ Exit code: 101
 [1m[92m   Compiling[0m itertools v0.14.0
 [1m[92m   Compiling[0m num-traits v0.2.19
 [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
-[1m[92m   Compiling[0m itoa v1.0.18
 [1m[92m   Compiling[0m unsigned-varint v0.8.0
+[1m[92m   Compiling[0m itoa v1.0.18
 [1m[92m   Compiling[0m pin-project-internal v1.1.13
 [1m[92m   Compiling[0m prost-derive v0.14.4
 [1m[92m   Compiling[0m signature v3.0.0
+[1m[92m   Compiling[0m prost v0.14.4
 [1m[92m   Compiling[0m ed25519 v3.0.0
 [1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
 [1m[92m   Compiling[0m pin-project v1.1.13
 [1m[92m   Compiling[0m match-lookup v0.1.3
-[1m[92m   Compiling[0m prost v0.14.4
 [1m[92m   Compiling[0m byteorder v1.5.0
 [1m[92m   Compiling[0m const-str v0.4.3
 [1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m   Compiling[0m base256emoji v1.0.2
 [1m[92m   Compiling[0m data-encoding-macro v0.1.21
 [1m[92m   Compiling[0m ed25519-dalek v3.0.0
-[1m[92m   Compiling[0m base256emoji v1.0.2
 [1m[92m   Compiling[0m multihash v0.19.5
 [1m[92m   Compiling[0m base45 v3.2.0
 [1m[92m   Compiling[0m bs58 v0.5.1
@@ -1273,37 +1361,37 @@ Exit code: 101
 [1m[92m   Compiling[0m web-time v1.1.0
 [1m[92m   Compiling[0m arrayref v0.3.9
 [1m[92m   Compiling[0m futures-timer v3.0.3
-[1m[92m   Compiling[0m rw-stream-sink v0.5.0
 [1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
 [1m[92m   Compiling[0m crossbeam-utils v0.8.23
 [1m[92m   Compiling[0m winnow v1.0.4
 [1m[92m   Compiling[0m parking v2.2.1
 [1m[92m   Compiling[0m crypto-common v0.1.7
 [1m[92m   Compiling[0m hashlink v0.12.2
-[1m[92m   Compiling[0m libp2p-identity v0.3.0
-[1m[92m   Compiling[0m multiaddr v0.19.0
-[1m[92m   Compiling[0m libp2p-core v0.44.0
-[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
-[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
 [1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
 [1m[92m   Compiling[0m time-core v0.1.9
 [1m[92m   Compiling[0m cfg_aliases v0.2.2
+[1m[92m   Compiling[0m libp2p-core v0.44.0
 [1m[92m   Compiling[0m num-conv v0.2.2
-[1m[92m   Compiling[0m http v1.5.0
 [1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m http v1.5.0
 [1m[92m   Compiling[0m libp2p-swarm v0.48.0
 [1m[92m   Compiling[0m cmake v0.1.58
-[1m[92m   Compiling[0m fs_extra v1.3.0
 [1m[92m   Compiling[0m deranged v0.5.8
 [1m[92m   Compiling[0m num_threads v0.1.7
 [1m[92m   Compiling[0m powerfmt v0.2.0
 [1m[92m   Compiling[0m dunce v1.0.5
 [1m[92m   Compiling[0m rustix v1.1.6
-[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m fs_extra v1.3.0
 [1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
 [1m[92m   Compiling[0m strsim v0.11.1
-[1m[92m   Compiling[0m ident_case v1.0.1
 [1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m ident_case v1.0.1
 [1m[92m   Compiling[0m atomic-waker v1.1.2
 [1m[92m   Compiling[0m linux-raw-sys v0.12.1
 [1m[92m   Compiling[0m indexmap v2.14.2
@@ -1314,23 +1402,23 @@ Exit code: 101
 [1m[92m   Compiling[0m event-listener-strategy v0.5.4
 [1m[92m   Compiling[0m toml_edit v0.25.19+spec-1.1.0
 [1m[92m   Compiling[0m enumflags2_derive v0.7.12
-[1m[92m   Compiling[0m darling_macro v0.24.1
-[1m[92m   Compiling[0m getrandom v0.3.4
 [1m[92m   Compiling[0m paste v1.0.15
 [1m[92m   Compiling[0m cpufeatures v0.2.17
 [1m[92m   Compiling[0m fastrand v2.5.0
+[1m[92m   Compiling[0m darling_macro v0.24.1
 [1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m getrandom v0.3.4
 [1m[92m   Compiling[0m darling v0.24.1
 [1m[92m   Compiling[0m proc-macro-crate v3.5.0
 [1m[92m   Compiling[0m num-bigint v0.4.8
 [1m[92m   Compiling[0m zvariant_utils v4.2.0
 [1m[92m   Compiling[0m block-buffer v0.10.4
 [1m[92m   Compiling[0m ipnet v2.12.2
-[1m[92m   Compiling[0m httparse v1.10.1
 [1m[92m   Compiling[0m lazy_static v1.5.0
 [1m[92m   Compiling[0m rustversion v1.0.23
-[1m[92m   Compiling[0m zvariant_derive v5.15.1
+[1m[92m   Compiling[0m httparse v1.10.1
 [1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m zvariant_derive v5.15.1
 [1m[92m   Compiling[0m futures-lite v2.6.1
 [1m[92m   Compiling[0m http-body v1.1.0
 [1m[92m   Compiling[0m rustls-pki-types v1.15.1
@@ -1350,10 +1438,10 @@ Exit code: 101
 [1m[92m   Compiling[0m uuid v1.26.1
 [1m[92m   Compiling[0m async-trait v0.1.92
 [1m[92m   Compiling[0m synstructure v0.13.2
+[1m[92m   Compiling[0m zerocopy v0.8.63
 [1m[92m   Compiling[0m thiserror v1.0.69
 [1m[92m   Compiling[0m rustls v0.23.46
 [1m[92m   Compiling[0m tower-service v0.3.3
-[1m[92m   Compiling[0m zerocopy v0.8.63
 [1m[92m   Compiling[0m asn1-rs-derive v0.6.0
 [1m[92m   Compiling[0m castaway v0.2.4
 [1m[92m   Compiling[0m rusticata-macros v4.1.0
@@ -1365,10 +1453,9 @@ Exit code: 101
 [1m[92m   Compiling[0m netlink-sys v0.8.8
 [1m[92m   Compiling[0m strum_macros v0.28.0
 [1m[92m   Compiling[0m hashbrown v0.16.1
-[1m[92m   Compiling[0m block-padding v0.4.2
 [1m[92m   Compiling[0m thiserror-impl v1.0.69
 [1m[92m   Compiling[0m asn1-rs-impl v0.2.0
-[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m block-padding v0.4.2
 [1m[92m   Compiling[0m endi v1.1.1
 [1m[92m   Compiling[0m libm v0.2.16
 [1m[92m   Compiling[0m try-lock v0.2.5
@@ -1379,12 +1466,13 @@ Exit code: 101
 [1m[92m   Compiling[0m unicode-width v0.2.3
 [1m[92m   Compiling[0m signal-hook v0.3.18
 [1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m instability v0.3.13
 [1m[92m   Compiling[0m unicode-truncate v2.0.1
 [1m[92m   Compiling[0m convert_case v0.10.0
 [1m[92m   Compiling[0m want v0.3.1
 [1m[92m   Compiling[0m zvariant v5.15.1
-[1m[92m   Compiling[0m asn1-rs v0.7.2
 [1m[92m   Compiling[0m inout v0.2.6
+[1m[92m   Compiling[0m asn1-rs v0.7.2
 [1m[92m   Compiling[0m kasuari v0.4.12
 [1m[92m   Compiling[0m strum v0.28.0
 [1m[92m   Compiling[0m netlink-proto v0.12.2
@@ -1394,13 +1482,13 @@ Exit code: 101
 [1m[92m   Compiling[0m http-body-util v0.1.5
 [1m[92m   Compiling[0m prefix-trie v0.8.4
 [1m[92m   Compiling[0m lru v0.18.4
-[1m[92m   Compiling[0m vcpkg v0.2.15
 [1m[92m   Compiling[0m oid-registry v0.8.1
-[1m[92m   Compiling[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
 [1m[92m   Compiling[0m serde_json v1.0.154
 [1m[92m   Compiling[0m object v0.37.3
 [1m[92m   Compiling[0m indoc v2.0.7
+[1m[92m   Compiling[0m vcpkg v0.2.15
 [1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
 [1m[92m   Compiling[0m libsqlite3-sys v0.39.1
 [1m[92m   Compiling[0m rtnetlink v0.20.0
 [1m[92m   Compiling[0m ratatui-core v0.1.2
@@ -1408,18 +1496,18 @@ Exit code: 101
 [1m[92m   Compiling[0m ppv-lite86 v0.2.21
 [1m[92m   Compiling[0m hyper v1.11.1
 [1m[92m   Compiling[0m async-signal v0.2.15
-[1m[92m   Compiling[0m cipher v0.5.2
 [1m[92m   Compiling[0m zbus_names v4.3.5
+[1m[92m   Compiling[0m cipher v0.5.2
 [1m[92m   Compiling[0m derive_more-impl v2.1.1
 [1m[92m   Compiling[0m rand_core v0.9.5
 [1m[92m   Compiling[0m piper v0.2.5
 [1m[92m   Compiling[0m async-lock v3.5.0
 [1m[92m   Compiling[0m quinn-udp v0.5.16
-[1m[92m   Compiling[0m gimli v0.32.3
 [1m[92m   Compiling[0m siphasher v1.0.3
 [1m[92m   Compiling[0m adler2 v2.0.1
 [1m[92m   Compiling[0m litrs v1.0.0
 [1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m gimli v0.32.3
 [1m[92m   Compiling[0m async-process v2.6.0
 [1m[92m   Compiling[0m document-features v0.2.12
 [1m[92m   Compiling[0m miniz_oxide v0.8.9
@@ -1428,8 +1516,8 @@ Exit code: 101
 [1m[92m   Compiling[0m derive_more v2.1.1
 [1m[92m   Compiling[0m rand_chacha v0.9.0
 [1m[92m   Compiling[0m signal-hook-mio v0.2.5
-[1m[92m   Compiling[0m addr2line v0.25.1
 [1m[92m   Compiling[0m hyper-util v0.1.20
+[1m[92m   Compiling[0m addr2line v0.25.1
 [1m[92m   Compiling[0m zbus_macros v5.19.0
 [1m[92m   Compiling[0m if-watch v3.2.2
 [1m[92m   Compiling[0m der-parser v10.0.0
@@ -1449,33 +1537,33 @@ Exit code: 101
 [1m[92m   Compiling[0m line-clipping v0.3.8
 [1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
 [1m[92m   Compiling[0m rand_pcg v0.10.2
-[1m[92m   Compiling[0m serde_repr v0.1.21
 [1m[92m   Compiling[0m async-recursion v1.2.0
+[1m[92m   Compiling[0m serde_repr v0.1.21
 [1m[92m   Compiling[0m tracing-log v0.2.0
 [1m[92m   Compiling[0m ordered-stream v0.2.0
 [1m[92m   Compiling[0m thread_local v1.1.10
-[1m[92m   Compiling[0m mime v0.3.17
-[1m[92m   Compiling[0m rustc-hash v2.1.3
-[1m[92m   Compiling[0m xml-rs v0.8.29
 [1m[92m   Compiling[0m cpubits v0.1.1
 [1m[92m   Compiling[0m lru-slab v0.1.3
 [1m[92m   Compiling[0m unicase v2.10.0
 [1m[92m   Compiling[0m rustc-demangle v0.1.28
 [1m[92m   Compiling[0m diesel_derives v2.4.0
-[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m mime v0.3.17
 [1m[92m   Compiling[0m nu-ansi-term v0.50.3
 [1m[92m   Compiling[0m utf8parse v0.2.2
 [1m[92m   Compiling[0m tagptr v0.2.0
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m xml-rs v0.8.29
 [1m[92m   Compiling[0m moka v0.12.16
+[1m[92m   Compiling[0m xmltree v0.10.3
 [1m[92m   Compiling[0m anstyle-parse v1.0.0
 [1m[92m   Compiling[0m tracing-subscriber v0.3.23
-[1m[92m   Compiling[0m xmltree v0.10.3
 [1m[92m   Compiling[0m backtrace v0.3.76
 [1m[92m   Compiling[0m mime_guess v2.0.5
 [1m[92m   Compiling[0m aes v0.9.4
 [1m[92m   Compiling[0m zbus v5.19.0
-[1m[92m   Compiling[0m num v0.4.3
 [1m[92m   Compiling[0m ratatui-widgets v0.3.2
+[1m[92m   Compiling[0m num v0.4.3
 [1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
 [1m[92m   Compiling[0m rcgen v0.13.2
 [1m[92m   Compiling[0m x509-parser v0.18.1
@@ -1483,34 +1571,34 @@ Exit code: 101
 [1m[92m   Compiling[0m crossterm v0.29.0
 [1m[92m   Compiling[0m cbc v0.2.1
 [1m[92m   Compiling[0m hickory-net v0.26.3
-[1m[92m   Compiling[0m blake2 v0.10.6
 [1m[92m   Compiling[0m sha2 v0.10.9
 [1m[92m   Compiling[0m sha1 v0.10.7
+[1m[92m   Compiling[0m blake2 v0.10.6
 [1m[92m   Compiling[0m dsl_auto_type v0.3.0
 [1m[92m   Compiling[0m attohttpc v0.30.1
 [1m[92m   Compiling[0m inout v0.1.4
 [1m[92m   Compiling[0m eyre v0.6.14
 [1m[92m   Compiling[0m cbor4ii v1.2.3
 [1m[92m   Compiling[0m dart-sys v4.1.5
-[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
 [1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
-[1m[92m   Compiling[0m yasna v0.6.0
-[1m[92m   Compiling[0m resolv-conf v0.7.6
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
 [1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
 [1m[92m   Compiling[0m build-target v0.4.0
 [1m[92m   Compiling[0m anstyle v1.0.14
 [1m[92m   Compiling[0m iana-time-zone v0.1.65
-[1m[92m   Compiling[0m sync_wrapper v1.0.2
 [1m[92m   Compiling[0m anstyle-query v1.1.5
 [1m[92m   Compiling[0m colorchoice v1.0.5
 [1m[92m   Compiling[0m color-spantrace v0.3.0
 [1m[92m   Compiling[0m nohash-hasher v0.2.0
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m yasna v0.6.0
+[1m[92m   Compiling[0m resolv-conf v0.7.6
+[1m[92m   Compiling[0m hickory-resolver v0.26.3
 [1m[92m   Compiling[0m yamux v0.14.0
 [1m[92m   Compiling[0m anstream v1.0.0
 [1m[92m   Compiling[0m md-5 v0.10.6
 [1m[92m   Compiling[0m chrono v0.4.45
 [1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
-[1m[92m   Compiling[0m hickory-resolver v0.26.3
 [1m[92m   Compiling[0m libp2p-request-response v0.30.0
 [1m[92m   Compiling[0m cipher v0.4.4
 [1m[92m   Compiling[0m igd-next v0.17.1
@@ -1528,19 +1616,19 @@ Exit code: 101
 [1m[92m   Compiling[0m num_cpus v1.17.0
 [1m[92m   Compiling[0m memory-stats v1.2.0
 [1m[92m   Compiling[0m keyring-core v1.1.0
-[1m[92m   Compiling[0m cpal v0.18.2
 [1m[92m   Compiling[0m base64 v0.23.1
 [1m[92m   Compiling[0m owo-colors v4.4.0
 [1m[92m   Compiling[0m atomic v0.5.3
 [1m[92m   Compiling[0m opaque-debug v0.3.1
+[1m[92m   Compiling[0m sqlstate v0.2.0
 [1m[92m   Compiling[0m indenter v0.3.4
 [1m[92m   Compiling[0m clap_lex v1.1.1
 [1m[92m   Compiling[0m downcast-rs v2.0.2
 [1m[92m   Compiling[0m hex_fmt v0.3.0
-[1m[92m   Compiling[0m sqlstate v0.2.0
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m   Compiling[0m clap_builder v4.6.10
 [1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
 [1m[92m   Compiling[0m diesel v2.4.0
-[1m[92m   Compiling[0m clap_builder v4.6.10
 [1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
 [1m[92m   Compiling[0m poly1305 v0.8.0
 [1m[92m   Compiling[0m allo-isolate v0.1.27
@@ -1551,25 +1639,25 @@ Exit code: 101
 [1m[92m   Compiling[0m alsa v0.11.0
 [1m[92m   Compiling[0m migrations_macros v2.4.0
 [1m[92m   Compiling[0m libp2p-kad v0.49.0
-[1m[92m   Compiling[0m libp2p-upnp v0.7.0
 [1m[92m   Compiling[0m tokio-tungstenite v0.29.0
+[1m[92m   Compiling[0m libp2p-upnp v0.7.0
+[1m[92m   Compiling[0m rustls-webpki v0.103.16
 [1m[92m   Compiling[0m chacha20 v0.9.1
 [1m[92m   Compiling[0m libp2p-autonat v0.16.0
-[1m[92m   Compiling[0m rustls-webpki v0.103.16
 [1m[92m   Compiling[0m libp2p-dns v0.45.0
 [1m[92m   Compiling[0m libp2p-yamux v0.48.0
-[1m[92m   Compiling[0m axum-core v0.5.6
 [1m[92m   Compiling[0m tower v0.5.3
-[1m[92m   Compiling[0m ratatui-macros v0.7.2
-[1m[92m   Compiling[0m libp2p-tcp v0.45.0
-[1m[92m   Compiling[0m libp2p-mdns v0.49.0
-[1m[92m   Compiling[0m quinn-proto v0.11.19
+[1m[92m   Compiling[0m axum-core v0.5.6
 [1m[92m   Compiling[0m futures-rustls v0.26.0
+[1m[92m   Compiling[0m quinn-proto v0.11.19
 [1m[92m   Compiling[0m libp2p-tls v0.7.0
+[1m[92m   Compiling[0m ratatui-macros v0.7.2
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
 [1m[92m   Compiling[0m libp2p-identify v0.48.0
 [1m[92m   Compiling[0m libp2p-relay v0.22.0
-[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
 [1m[92m   Compiling[0m libp2p-quic v0.14.0
+[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
 [1m[92m   Compiling[0m serde_urlencoded v0.7.1
 [1m[92m   Compiling[0m libp2p-ping v0.48.0
 [1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
@@ -1577,25 +1665,25 @@ Exit code: 101
 [1m[92m   Compiling[0m aead v0.5.2
 [1m[92m   Compiling[0m serde_path_to_error v0.1.20
 [1m[92m   Compiling[0m clap_derive v4.6.9
-[1m[92m   Compiling[0m petname-macros v3.2.0
 [1m[92m   Compiling[0m delegate-attr v0.3.1
+[1m[92m   Compiling[0m petname-macros v3.2.0
 [1m[92m   Compiling[0m http-range-header v0.4.2
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
 [1m[92m   Compiling[0m dasp_sample v0.11.0
 [1m[92m   Compiling[0m matchit v0.8.4
 [1m[92m   Compiling[0m axum v0.8.9
 [1m[92m   Compiling[0m clap v4.6.10
-[1m[92m   Compiling[0m tower-http v0.7.1
 [1m[92m   Compiling[0m petname v3.2.0
+[1m[92m   Compiling[0m tower-http v0.7.1
 [1m[92m   Compiling[0m libp2p v0.57.1
 [1m[92m   Compiling[0m chacha20poly1305 v0.10.1
-[1m[92m   Compiling[0m diesel_migrations v2.4.0
 [1m[92m   Compiling[0m ratatui v0.30.2
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
 [1m[92m   Compiling[0m keyring v4.2.0
 [1m[92m   Compiling[0m color-eyre v0.6.5
 [1m[92m   Compiling[0m ratatui-textarea v0.9.5
 [1m[92m   Compiling[0m pbkdf2 v0.13.0
-[1m[92m    Finished[0m `release` profile [optimized] target(s) in 4m 25s
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 4m 28s
 Exit code: 0
 
 --- minimal [FAIL (exit 101)] ---
@@ -1605,10 +1693,10 @@ Exit code: 0
 [1m[92m   Compiling[0m serde_core v1.0.229
 [1m[92m   Compiling[0m futures-core v0.3.34
 [1m[92m   Compiling[0m portable-atomic v1.15.0
-[1m[92m   Compiling[0m syn v3.0.10
-[1m[92m   Compiling[0m syn v2.0.119
 [1m[92m   Compiling[0m futures-channel v0.3.34
 [1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
 [1m[92m   Compiling[0m futures-io v0.3.34
 [1m[92m   Compiling[0m subtle v2.6.1
 [1m[92m   Compiling[0m once_cell v1.21.4
@@ -1626,21 +1714,22 @@ Exit code: 0
 [1m[92m   Compiling[0m hashbrown v0.17.1
 [1m[92m   Compiling[0m tracing-attributes v0.1.31
 [1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
-[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
 [1m[92m   Compiling[0m zerofrom-derive v0.1.8
 [1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m   Compiling[0m zerofrom v0.1.8
 [1m[92m   Compiling[0m futures-macro v0.3.34
 [1m[92m   Compiling[0m zerovec-derive v0.11.6
-[1m[92m   Compiling[0m futures-util v0.3.34
-[1m[92m   Compiling[0m zerofrom v0.1.8
 [1m[92m   Compiling[0m displaydoc v0.2.7
 [1m[92m   Compiling[0m yoke v0.8.3
 [1m[92m   Compiling[0m serde_derive v1.0.229
 [1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m futures-util v0.3.34
 [1m[92m   Compiling[0m zerovec v0.11.8
 [1m[92m   Compiling[0m tinystr v0.8.4
-[1m[92m   Compiling[0m icu_locale_core v2.3.0
 [1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
 [1m[92m   Compiling[0m potential_utf v0.1.6
 [1m[92m   Compiling[0m zerotrie v0.2.5
 [1m[92m   Compiling[0m icu_collections v2.3.0
@@ -1648,41 +1737,40 @@ Exit code: 0
 [1m[92m   Compiling[0m tracing v0.1.44
 [1m[92m   Compiling[0m icu_normalizer v2.3.0
 [1m[92m   Compiling[0m icu_properties v2.3.0
-[1m[92m   Compiling[0m futures-executor v0.3.34
 [1m[92m   Compiling[0m serde v1.0.229
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
 [1m[92m   Compiling[0m futures v0.3.34
-[1m[92m   Compiling[0m curve25519-dalek v5.1.0
-[1m[92m   Compiling[0m prost-derive v0.14.4
-[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m prost v0.14.4
 [1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
 [1m[92m   Compiling[0m idna_adapter v1.2.2
 [1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m pin-project v1.1.13
 [1m[92m   Compiling[0m match-lookup v0.1.3
-[1m[92m   Compiling[0m prost v0.14.4
-[1m[92m   Compiling[0m base256emoji v1.0.2
-[1m[92m   Compiling[0m url v2.5.9
-[1m[92m   Compiling[0m ed25519-dalek v3.0.0
 [1m[92m   Compiling[0m data-encoding-macro v0.1.21
 [1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
 [1m[92m   Compiling[0m tokio-macros v2.7.2
 [1m[92m   Compiling[0m multibase v0.9.3
 [1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
 [1m[92m   Compiling[0m tokio v1.54.1
 [1m[92m   Compiling[0m libp2p-identity v0.3.0
-[1m[92m   Compiling[0m rw-stream-sink v0.5.0
 [1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
 [1m[92m   Compiling[0m multiaddr v0.19.0
 [1m[92m   Compiling[0m hashlink v0.12.2
 [1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m libp2p-core v0.44.0
 [1m[92m   Compiling[0m darling_core v0.24.1
 [1m[92m   Compiling[0m thiserror-impl v1.0.69
-[1m[92m   Compiling[0m libp2p-core v0.44.0
-[1m[92m   Compiling[0m crossbeam-utils v0.8.23
 [1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
 [1m[92m   Compiling[0m libsqlite3-sys v0.39.1
 [1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
-[1m[92m   Compiling[0m digest v0.10.7
 [1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m digest v0.10.7
 [1m[92m   Compiling[0m nix v0.30.1
 [1m[92m   Compiling[0m netlink-packet-route v0.28.0
 [1m[92m   Compiling[0m darling_macro v0.24.1
@@ -1690,8 +1778,8 @@ Exit code: 0
 [1m[92m   Compiling[0m netlink-sys v0.8.8
 [1m[92m   Compiling[0m netlink-proto v0.12.2
 [1m[92m   Compiling[0m num-traits v0.2.19
-[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
 [1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
 [1m[92m   Compiling[0m ipnet v2.12.2
 [1m[92m   Compiling[0m event-listener v5.4.2
 [1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
@@ -1708,8 +1796,8 @@ Exit code: 0
 [1m[92m   Compiling[0m event-listener-strategy v0.5.4
 [1m[92m   Compiling[0m sha2 v0.10.9
 [1m[92m   Compiling[0m blake2 v0.10.6
-[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
 [1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
 [1m[92m   Compiling[0m chrono v0.4.45
 [1m[92m   Compiling[0m hickory-proto v0.26.3
 [1m[92m   Compiling[0m diesel_derives v2.4.0
@@ -1719,15 +1807,15 @@ Exit code: 0
 [1m[92m   Compiling[0m regex v1.13.1
 [1m[92m   Compiling[0m tracing-error v0.2.1
 [1m[92m   Compiling[0m prost-codec v0.4.0
-[1m[92m   Compiling[0m x25519-dalek v3.0.0
 [1m[92m   Compiling[0m cbor4ii v1.2.3
 [1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
 [1m[92m   Compiling[0m universal-hash v0.5.1
 [1m[92m   Compiling[0m network-interface v2.0.5
-[1m[92m   Compiling[0m color-spantrace v0.3.0
 [1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
-[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m color-spantrace v0.3.0
 [1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m poly1305 v0.8.0
 [1m[92m   Compiling[0m eyre v0.6.14
 [1m[92m   Compiling[0m libp2p-memory-connection-limits v0.6.0
 [1m[92m   Compiling[0m libp2p-noise v0.47.0
@@ -1735,9 +1823,9 @@ Exit code: 0
 [1m[92m   Compiling[0m libp2p-yamux v0.48.0
 [1m[92m   Compiling[0m libp2p-mdns v0.49.0
 [1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
 [1m[92m   Compiling[0m diesel v2.4.0
 [1m[92m   Compiling[0m libp2p-ping v0.48.0
-[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
 [1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
 [1m[92m   Compiling[0m petname-macros v3.2.0
 [1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
@@ -2030,9 +2118,9 @@ Exit code: 0
 [1m[92m    Checking[0m async-signal v0.2.15
 [1m[92m    Checking[0m async-process v2.6.0
 [1m[92m    Checking[0m ratatui-crossterm v0.1.2
+[1m[92m    Checking[0m zbus v5.19.0
 [1m[92m    Checking[0m ratatui v0.30.2
 [1m[92m    Checking[0m ratatui-textarea v0.9.5
-[1m[92m    Checking[0m zbus v5.19.0
 [1m[92m    Checking[0m secret-service v5.2.0
 [1m[92m    Checking[0m zbus-secret-service-keyring-store v1.0.1
 [1m[92m    Checking[0m keyring v4.2.0
@@ -2310,7 +2398,7 @@ Exit code: 0
   [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
 
 [1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" doc) generated 2 warnings
-[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 12.92s
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 13.16s
 [1m[92m   Generated[0m /home/runner/work/p2p_app/p2p_app/target/doc/p2p_app/index.html and 3 other files
 Exit code: 0
 
