@@ -91,9 +91,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Share peer selection:** As a user, share network/publish/discovery actions
   target a connected peer from a canonical Rust-sorted list (preferred peer kept
   when still connected, otherwise first). Flutter async share actions resolve the
-  peer via the shared Rust NodeApi rule with a local canonical fallback. (Rust
-  selectConnectedPeer/sort tests; web dispatch case; Flutter share peer
-  util/widget tests)
+  peer via the shared Rust NodeApi rule with a local canonical fallback; the TUI
+  keeps the preferred peer on connected-set churn. (Rust selectConnectedPeer/sort
+  tests; web dispatch case; Flutter share peer util/widget tests; TUI share-peer
+  clamp logic)
 - **Share empty states:** As a user, share list/detail/discovery views show
   clear empty-state, no-manifest, no-peers, and last-event labels (Rust-owned)
   across frontends. (TUI shares render tests; Flutter share
