@@ -1097,3 +1097,13 @@ fn dispatches_select_connected_peer() {
     .expect("selectConnectedPeer empty");
     assert_eq!(none, json!(null));
 }
+
+#[test]
+fn dispatches_canonical_peer_ids() {
+    let actual = methods::dispatch(
+        "canonicalPeerIds",
+        json!({"peerIds": ["peer-b", "peer-a", "peer-b"]}),
+    )
+    .expect("canonicalPeerIds");
+    assert_eq!(actual, json!(["peer-a", "peer-b"]));
+}

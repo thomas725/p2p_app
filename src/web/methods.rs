@@ -96,6 +96,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         m @ ("getContactsWithStats"
         | "sortContacts"
         | "sortPeerIds"
+        | "canonicalPeerIds"
         | "selectConnectedPeer"
         | "sortDevices"
         | "filterContacts") => contacts(m, params),

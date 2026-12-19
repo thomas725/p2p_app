@@ -76,6 +76,16 @@ pub fn sort_peer_ids(mut peer_ids: Vec<String>) -> Vec<String> {
     peer_ids
 }
 
+/// Dedupe and sort peer IDs in canonical ASCII lexicographic order.
+#[must_use]
+pub fn canonical_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
+    peer_ids
+        .into_iter()
+        .collect::<std::collections::BTreeSet<_>>()
+        .into_iter()
+        .collect()
+}
+
 /// A bound-device row sortable by peer ID then bind timestamp.
 pub trait BoundDeviceRow {
     /// Peer/device ID.

@@ -24,6 +24,10 @@ pub(super) fn contacts(method: &str, params: Value) -> Result<Value, String> {
             let p: SortPeerIdsParams = parse(params)?;
             ok(mobile_api::sort_peer_ids(p.peer_ids))
         }
+        "canonicalPeerIds" => {
+            let p: SortPeerIdsParams = parse(params)?;
+            ok(mobile_api::canonical_peer_ids(p.peer_ids))
+        }
         "selectConnectedPeer" => {
             let p: SelectConnectedPeerParams = parse(params)?;
             ok(mobile_api::select_connected_peer(p.peer_ids, p.preferred))

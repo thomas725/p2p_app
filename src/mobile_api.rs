@@ -404,6 +404,13 @@ pub fn sort_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
     crate::sort::sort_peer_ids(peer_ids)
 }
 
+/// Dedupe and sort peer IDs in canonical ASCII lexicographic order.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn canonical_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
+    crate::sort::canonical_peer_ids(peer_ids)
+}
+
 /// Pick the preferred connected peer when still present, otherwise the first
 /// connected peer in canonical order. Returns `None` when no peers are connected.
 #[must_use]

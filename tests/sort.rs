@@ -84,3 +84,13 @@ fn select_connected_peer_sorts_unsorted_input() {
     );
     assert_eq!(selected.as_deref(), Some("peer-a"));
 }
+
+#[test]
+fn canonical_peer_ids_dedupes_and_sorts() {
+    let ids = p2p_app::mobile_api::canonical_peer_ids(vec![
+        "peer-b".to_string(),
+        "peer-a".to_string(),
+        "peer-b".to_string(),
+    ]);
+    assert_eq!(ids, vec!["peer-a".to_string(), "peer-b".to_string()]);
+}
