@@ -1096,6 +1096,20 @@ fn dispatches_select_connected_peer() {
     )
     .expect("selectConnectedPeer empty");
     assert_eq!(none, json!(null));
+
+    let after_join = methods::dispatch(
+        "selectConnectedPeer",
+        json!({"peerIds": ["peer-c", "peer-a", "peer-b"], "preferred": "peer-b"}),
+    )
+    .expect("selectConnectedPeer keeps preferred after join");
+    assert_eq!(after_join, json!("peer-b"));
+
+    let after_disconnect = methods::dispatch(
+        "selectConnectedPeer",
+        json!({"peerIds": ["peer-c", "peer-a"], "preferred": "peer-b"}),
+    )
+    .expect("selectConnectedPeer falls back after disconnect");
+    assert_eq!(after_disconnect, json!("peer-a"));
 }
 
 #[test]
