@@ -160,45 +160,45 @@ fn test_group_page_size_never_zero() {
     assert_eq!(expected_group_page_size(&state), 1);
 }
 
-// ── compute_new_peer_selection ─────────────────────────────────────────────
+// ── compute_new_list_selection ─────────────────────────────────────────────
 
 #[test]
 fn test_compute_peer_selection_up() {
-    assert_eq!(compute_new_peer_selection(KeyCode::Up, 5, 10, 5), 4);
+    assert_eq!(compute_new_list_selection(KeyCode::Up, 5, 10, 5), 4);
 }
 
 #[test]
 fn test_compute_peer_selection_up_clamps_at_zero() {
-    assert_eq!(compute_new_peer_selection(KeyCode::Up, 0, 10, 5), 0);
+    assert_eq!(compute_new_list_selection(KeyCode::Up, 0, 10, 5), 0);
 }
 
 #[test]
 fn test_compute_peer_selection_down() {
-    assert_eq!(compute_new_peer_selection(KeyCode::Down, 0, 10, 5), 1);
+    assert_eq!(compute_new_list_selection(KeyCode::Down, 0, 10, 5), 1);
 }
 
 #[test]
 fn test_compute_peer_selection_down_clamps_at_max() {
-    assert_eq!(compute_new_peer_selection(KeyCode::Down, 9, 10, 5), 9);
+    assert_eq!(compute_new_list_selection(KeyCode::Down, 9, 10, 5), 9);
 }
 
 #[test]
 fn test_compute_peer_selection_down_on_empty_list() {
-    assert_eq!(compute_new_peer_selection(KeyCode::Down, 0, 0, 5), 0);
+    assert_eq!(compute_new_list_selection(KeyCode::Down, 0, 0, 5), 0);
 }
 
 #[test]
 fn test_compute_peer_selection_page_size_zero_treated_as_one() {
-    assert_eq!(compute_new_peer_selection(KeyCode::PageDown, 0, 10, 0), 1);
-    assert_eq!(compute_new_peer_selection(KeyCode::PageUp, 2, 10, 0), 1);
+    assert_eq!(compute_new_list_selection(KeyCode::PageDown, 0, 10, 0), 1);
+    assert_eq!(compute_new_list_selection(KeyCode::PageUp, 2, 10, 0), 1);
 }
 
 #[test]
 fn test_compute_peer_selection_page_down() {
     // Moves by exactly one page, clamped to the last row.
-    assert_eq!(compute_new_peer_selection(KeyCode::PageDown, 0, 30, 10), 10);
+    assert_eq!(compute_new_list_selection(KeyCode::PageDown, 0, 30, 10), 10);
     assert_eq!(
-        compute_new_peer_selection(KeyCode::PageDown, 25, 30, 10),
+        compute_new_list_selection(KeyCode::PageDown, 25, 30, 10),
         29
     );
 }
@@ -206,19 +206,19 @@ fn test_compute_peer_selection_page_down() {
 #[test]
 fn test_compute_peer_selection_page_up() {
     // Moves back by exactly one page, clamped at zero.
-    assert_eq!(compute_new_peer_selection(KeyCode::PageUp, 25, 30, 10), 15);
-    assert_eq!(compute_new_peer_selection(KeyCode::PageUp, 3, 30, 10), 0);
+    assert_eq!(compute_new_list_selection(KeyCode::PageUp, 25, 30, 10), 15);
+    assert_eq!(compute_new_list_selection(KeyCode::PageUp, 3, 30, 10), 0);
 }
 
 #[test]
 fn test_compute_peer_selection_home_end() {
-    assert_eq!(compute_new_peer_selection(KeyCode::Home, 7, 30, 10), 0);
-    assert_eq!(compute_new_peer_selection(KeyCode::End, 7, 30, 10), 29);
+    assert_eq!(compute_new_list_selection(KeyCode::Home, 7, 30, 10), 0);
+    assert_eq!(compute_new_list_selection(KeyCode::End, 7, 30, 10), 29);
 }
 
 #[test]
 fn test_compute_peer_selection_other_key_noop() {
-    assert_eq!(compute_new_peer_selection(KeyCode::Enter, 3, 10, 5), 3);
+    assert_eq!(compute_new_list_selection(KeyCode::Enter, 3, 10, 5), 3);
 }
 
 // ── scroll_chat_tab ─────────────────────────────────────────────────────

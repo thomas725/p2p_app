@@ -235,13 +235,13 @@ fn scroll_log_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
 /// contacts table lives in the content area `chat_area_height + 1`: minus 1 for the
 /// in-block hint row, 2 for the block borders, and 1 for the header row.
 pub(super) use super::scroll_selection::{
-    clear_unread_on_bottom, compute_new_peer_selection, dm_pane_first_row,
+    clear_unread_on_bottom, compute_new_list_selection, dm_pane_first_row,
     expected_contacts_page_size, expected_group_page_size, wheel_selection_key,
 };
 
 fn scroll_contacts_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
     let page_size = expected_contacts_page_size(state);
-    state.peer_selection = compute_new_peer_selection(
+    state.peer_selection = compute_new_list_selection(
         key_code,
         state.peer_selection,
         p2p_app::tui_helpers::contact_table_plan_len(&state.contacts, &state.expanded_contact_ids),
@@ -253,7 +253,7 @@ fn scroll_contacts_tab(key_code: crossterm::event::KeyCode, state: &mut AppState
 /// as the Contacts table.
 fn scroll_groups_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
     let page_size = expected_group_page_size(state);
-    state.group_selection = compute_new_peer_selection(
+    state.group_selection = compute_new_list_selection(
         key_code,
         state.group_selection,
         state.group_summaries.len(),
@@ -268,7 +268,7 @@ fn scroll_settings_tab(key_code: crossterm::event::KeyCode, state: &mut AppState
 
 /// Move the Shares list selection; its detail pane follows the selected row.
 fn scroll_shares_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
-    let selected = compute_new_peer_selection(
+    let selected = compute_new_list_selection(
         key_code,
         state.share_selection,
         state.shares.len(),

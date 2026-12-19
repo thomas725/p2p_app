@@ -9,7 +9,7 @@ pub(super) fn wheel_selection_key(scroll_dir: &str) -> Option<crossterm::event::
     }
 }
 
-pub(super) fn compute_new_peer_selection(
+pub(super) fn compute_new_list_selection(
     key_code: crossterm::event::KeyCode,
     current_selection: usize,
     peer_count: usize,
