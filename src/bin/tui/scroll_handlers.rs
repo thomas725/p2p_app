@@ -239,7 +239,7 @@ pub(super) use super::scroll_selection::{
     expected_group_page_size, expected_peer_page_size, wheel_selection_key,
 };
 
-fn scroll_peers_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
+fn scroll_contacts_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
     let page_size = expected_peer_page_size(state);
     state.peer_selection = compute_new_peer_selection(
         key_code,
@@ -308,7 +308,7 @@ pub async fn handle_scroll_key(key_code: crossterm::event::KeyCode, state: &mut 
     let tab_content = state.dynamic_tabs.tab_index_to_content(state.active_tab);
     match &tab_content {
         p2p_app::tui_tabs::TabContent::Contacts => {
-            scroll_peers_tab(key_code, state);
+            scroll_contacts_tab(key_code, state);
         }
         p2p_app::tui_tabs::TabContent::Groups => {
             scroll_groups_tab(key_code, state);
@@ -487,7 +487,7 @@ fn mouse_scroll_list_selection(
     match tab_content {
         p2p_app::tui_tabs::TabContent::Contacts => {
             let before = state.peer_selection;
-            scroll_peers_tab(key_code, state);
+            scroll_contacts_tab(key_code, state);
             state.peer_selection != before
         }
         p2p_app::tui_tabs::TabContent::Groups => {

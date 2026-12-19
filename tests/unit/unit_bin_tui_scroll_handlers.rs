@@ -65,12 +65,12 @@ async fn test_nav_other_key_is_noop() {
     assert_eq!(state.active_tab, active_tab_before);
 }
 
-// ── scroll_peers_tab ──────────────────────────────────────────────────────
+// ── scroll_contacts_tab ──────────────────────────────────────────────────────
 
 #[test]
 fn test_scroll_peers_down() {
     let mut state = app_state_with_peers(3);
-    scroll_peers_tab(KeyCode::Down, &mut state);
+    scroll_contacts_tab(KeyCode::Down, &mut state);
     assert_eq!(state.peer_selection, 1);
 }
 
@@ -78,14 +78,14 @@ fn test_scroll_peers_down() {
 fn test_scroll_peers_up() {
     let mut state = app_state_with_peers(3);
     state.peer_selection = 2;
-    scroll_peers_tab(KeyCode::Up, &mut state);
+    scroll_contacts_tab(KeyCode::Up, &mut state);
     assert_eq!(state.peer_selection, 1);
 }
 
 #[test]
 fn test_scroll_peers_no_overflow_below_zero() {
     let mut state = app_state_with_peers(3);
-    scroll_peers_tab(KeyCode::Up, &mut state);
+    scroll_contacts_tab(KeyCode::Up, &mut state);
     assert_eq!(state.peer_selection, 0);
 }
 
@@ -93,7 +93,7 @@ fn test_scroll_peers_no_overflow_below_zero() {
 fn test_scroll_peers_no_overflow_above_max() {
     let mut state = app_state_with_peers(3);
     for _ in 0..5 {
-        scroll_peers_tab(KeyCode::Down, &mut state);
+        scroll_contacts_tab(KeyCode::Down, &mut state);
     }
     assert_eq!(state.peer_selection, 2);
 }
@@ -101,7 +101,7 @@ fn test_scroll_peers_no_overflow_above_max() {
 #[test]
 fn test_scroll_peers_noop_on_other_keys() {
     let mut state = app_state_with_peers(3);
-    scroll_peers_tab(KeyCode::Enter, &mut state);
+    scroll_contacts_tab(KeyCode::Enter, &mut state);
     assert_eq!(state.peer_selection, 0);
 }
 
@@ -109,9 +109,9 @@ fn test_scroll_peers_noop_on_other_keys() {
 fn test_scroll_peers_page_down() {
     let mut state = app_state_with_peers(10);
     state.chat_area_height = 12; // page size = 10 visible data rows
-    scroll_peers_tab(KeyCode::PageDown, &mut state);
+    scroll_contacts_tab(KeyCode::PageDown, &mut state);
     assert_eq!(state.peer_selection, 9);
-    scroll_peers_tab(KeyCode::PageDown, &mut state);
+    scroll_contacts_tab(KeyCode::PageDown, &mut state);
     assert_eq!(state.peer_selection, 9); // clamped at last row
 }
 
@@ -120,7 +120,7 @@ fn test_scroll_peers_page_up() {
     let mut state = app_state_with_peers(10);
     state.chat_area_height = 12;
     state.peer_selection = 9;
-    scroll_peers_tab(KeyCode::PageUp, &mut state);
+    scroll_contacts_tab(KeyCode::PageUp, &mut state);
     assert_eq!(state.peer_selection, 0); // 9 - 10, clamped at 0
 }
 
@@ -128,16 +128,16 @@ fn test_scroll_peers_page_up() {
 fn test_scroll_peers_home_end() {
     let mut state = app_state_with_peers(10);
     state.peer_selection = 5;
-    scroll_peers_tab(KeyCode::End, &mut state);
+    scroll_contacts_tab(KeyCode::End, &mut state);
     assert_eq!(state.peer_selection, 9);
-    scroll_peers_tab(KeyCode::Home, &mut state);
+    scroll_contacts_tab(KeyCode::Home, &mut state);
     assert_eq!(state.peer_selection, 0);
 }
 
 #[test]
 fn test_scroll_peers_empty_list() {
     let mut state = test_app_state();
-    scroll_peers_tab(KeyCode::Down, &mut state);
+    scroll_contacts_tab(KeyCode::Down, &mut state);
     assert_eq!(state.peer_selection, 0);
 }
 
