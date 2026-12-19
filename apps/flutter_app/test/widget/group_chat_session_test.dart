@@ -735,7 +735,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Delete sent messages on this device'));
       await tester.pumpAndSettle();
-      expect(find.text('Delete sent message?'), findsOneWidget);
+      expect(find.text('Delete message?'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
       await tester.pumpAndSettle();
