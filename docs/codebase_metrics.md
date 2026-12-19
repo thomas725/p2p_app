@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       199 |
-| Total Rust Lines      |    61,465 |
-| Total Rust Chars      | 2,331,452 |
+| Total Rust Lines      |    61,480 |
+| Total Rust Chars      | 2,332,129 |
 | Avg Lines/Rust File   |       308 |
-| Avg Chars/Rust File   |    11,715 |
+| Avg Chars/Rust File   |    11,719 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,635 |
 | Total Dart Chars      | 1,297,766 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 282 files, 103,166 lines, 3,668,974 characters
+**Grand Total:** 282 files, 103,181 lines, 3,669,651 characters
 
 ## Rust Source Files
 
@@ -89,7 +89,7 @@
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click.rs               |     3 |  1877 |    42 |        - |       - | Source file                                        |
 | src/bin/tui             | click_handlers.rs      |     4 |  9268 |   228 |        - |       - | Click handlers & index mapping                     |
-| src/bin/tui             | command_events.rs      |     5 | 21979 |   564 |        - |       - | Source file                                        |
+| src/bin/tui             | command_events.rs      |     5 | 22123 |   566 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     7 |  8567 |   230 |        - |       - | Source file                                        |
 | src/bin/tui             | contacts.rs            |     8 | 12530 |   298 |        - |       - | Canonical contacts-roster model                    |
@@ -125,7 +125,7 @@
 | src/bin/tui             | scroll_handlers.rs     |     4 | 20420 |   540 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | scroll_selection.rs    |     3 |  2616 |    84 |        - |       - | Source file                                        |
 | src/bin/tui             | settings_actions.rs    |     4 |  8981 |   227 |        - |       - | Source file                                        |
-| src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/bin/tui             | shares.rs              |     4 | 19976 |   482 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/bin/tui             | state.rs               |     4 | 30690 |   650 |        - |       - | Shared application state                           |
 | src/bin/tui             | state_helpers.rs       |     2 |   729 |    21 |        - |       - | Source file                                        |
 | src/bin/tui             | state_prompts.rs       |     1 |  3864 |   108 |        - |       - | Source file                                        |
@@ -226,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 199 files, 61,465 lines, 2,331,452 characters
+**Total:** 199 files, 61,480 lines, 2,332,129 characters
 
 ## Rust Test Files
 
@@ -440,7 +440,7 @@
 | unit    | fake_node_api_test.dart                 |   615 | 16757 |     5 | Dart test file                        |
 | unit    | http_node_api_contact_filter_test.dart  |    22 |   833 |     3 | Dart test file                        |
 | unit    | http_node_api_network_details_test.dart |   109 |  3765 |     5 | Dart test file                        |
-| unit    | http_node_api_test.dart                 |  1289 | 42440 |    10 | Web transport wire-contract tests     |
+| unit    | http_node_api_test.dart                 |  1293 | 42475 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart              |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart                      |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notice_test.dart                        |    20 |   548 |     3 | Dart test file                        |
@@ -492,7 +492,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,494 lines, 738,075 characters
+**Total:** 62 test files, 23,498 lines, 738,110 characters
 
 ## Kotlin Source Files
 

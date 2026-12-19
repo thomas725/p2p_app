@@ -141,7 +141,7 @@ impl AppState {
             self.share_peer_selection = idx;
             return;
         }
-        self.share_peer_selection = self.share_peer_selection.min(ids.len() - 1);
+        self.share_peer_selection = self.share_peer_selection.min(ids.len().saturating_sub(1));
     }
 
     /// Move the Shares network-peer cursor with Left/Right.
