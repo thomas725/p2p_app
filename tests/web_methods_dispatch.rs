@@ -149,6 +149,11 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::share_bind_folder_failed_notice("boom")),
         ),
         (
+            "shareBindFolderRequiredNotice",
+            json!(null),
+            json!(p2p_app::fmt::share_bind_folder_required_notice()),
+        ),
+        (
             "shareClearFolderFailedNotice",
             json!({"error": "boom"}),
             json!(p2p_app::fmt::share_clear_folder_failed_notice("boom")),
