@@ -93,4 +93,6 @@ fn group_leave_confirm_strings_are_stable() {
         p2p_app::api::group_leave_confirm_body(),
         "This deletes the group and its history from this device. Other members keep their copy."
     );
+    assert_eq!(p2p_app::fmt::group_leave_menu_label(), "Leave group…");
+    assert_eq!(p2p_app::api::group_leave_menu_label(), "Leave group…");
 }
