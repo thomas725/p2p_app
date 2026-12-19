@@ -113,6 +113,29 @@ fn select_preferred_peer_prefers_still_connected_else_first() {
 }
 
 #[test]
+fn select_connected_peer_keeps_preferred_across_changes_then_falls_back() {
+    let first = p2p_app::mobile_api::select_connected_peer(
+        vec!["peer-b".to_string(), "peer-a".to_string()],
+        Some("peer-b".to_string()),
+    );
+    let after_join = p2p_app::mobile_api::select_connected_peer(
+        vec![
+            "peer-c".to_string(),
+            "peer-a".to_string(),
+            "peer-b".to_string(),
+        ],
+        Some("peer-b".to_string()),
+    );
+    let after_disconnect = p2p_app::mobile_api::select_connected_peer(
+        vec!["peer-c".to_string(), "peer-a".to_string()],
+        Some("peer-b".to_string()),
+    );
+    assert_eq!(first.as_deref(), Some("peer-b"));
+    assert_eq!(after_join.as_deref(), Some("peer-b"));
+    assert_eq!(after_disconnect.as_deref(), Some("peer-a"));
+}
+
+#[test]
 fn canonical_peer_ids_dedupes_and_sorts() {
     let ids = p2p_app::mobile_api::canonical_peer_ids(vec![
         "peer-b".to_string(),
