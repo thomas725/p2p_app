@@ -41,6 +41,14 @@ fn contacts_section_labels_are_stable() {
     );
     assert_eq!(fmt::contacts_empty_placeholder(false), "No contacts yet.");
     assert_eq!(fmt::contacts_empty_placeholder(true), "No contacts match.");
+    assert_eq!(
+        p2p_app::api::contacts_empty_placeholder(false),
+        "No contacts yet."
+    );
+    assert_eq!(
+        p2p_app::api::contacts_empty_placeholder(true),
+        "No contacts match."
+    );
 }
 
 #[test]
