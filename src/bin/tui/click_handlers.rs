@@ -7,9 +7,8 @@ pub use super::group_message_load::load_group_messages_for;
 use super::settings_actions::handle_settings_row_click;
 use super::share_actions::click::handle_share_row_click;
 use super::state::AppState;
-use super::state::trim_history;
 use p2p_app::p2plog_debug;
-use p2p_app::types::MAX_DM_HISTORY;
+#[cfg(test)]
 use std::collections::{HashMap, HashSet, VecDeque};
 
 /// Handles tab bar clicks and close button.
