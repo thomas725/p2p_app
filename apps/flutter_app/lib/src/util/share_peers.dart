@@ -24,6 +24,18 @@ List<String> connectedShareActionPeerIds(Iterable<String> connectedPeerIds) {
   }
 }
 
+/// Rust-backed canonical peer IDs (deduped + sorted) for async call sites.
+Future<List<String>> canonicalConnectedPeerIds(
+  Iterable<String> connectedPeerIds,
+) async {
+  final ids = connectedPeerIds.toList();
+  try {
+    return await nodeApi.canonicalPeerIds(peerIds: ids);
+  } catch (_) {
+    return connectedShareActionPeerIds(ids);
+  }
+}
+
 /// The peer an action should use: the user's explicit choice while it is still
 /// connected, otherwise the first peer in canonical Rust order. Mirrors
 /// `mobile_api::select_connected_peer` so callers may pass unsorted input.

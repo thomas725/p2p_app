@@ -56,6 +56,40 @@ void main() {
     });
   });
 
+  group('canonicalConnectedPeerIds', () {
+    test('uses NodeApi and falls back to local canonical rule', () async {
+      final previous = nodeApi;
+      final fake = FakeNodeApi();
+      fake.canonicalPeerIdsOverride = ({required List<String> peerIds}) async =>
+          ['peer-a', 'peer-b'];
+      nodeApi = fake;
+      addTearDown(() => nodeApi = previous);
+
+      final ids = await canonicalConnectedPeerIds([
+        'peer-b',
+        'peer-a',
+        'peer-b',
+      ]);
+      expect(ids, ['peer-a', 'peer-b']);
+    });
+
+    test('falls back locally when NodeApi throws', () async {
+      final previous = nodeApi;
+      final fake = FakeNodeApi();
+      fake.canonicalPeerIdsOverride = ({required List<String> peerIds}) async =>
+          throw Exception('boom');
+      nodeApi = fake;
+      addTearDown(() => nodeApi = previous);
+
+      final ids = await canonicalConnectedPeerIds([
+        'peer-b',
+        'peer-a',
+        'peer-b',
+      ]);
+      expect(ids, ['peer-a', 'peer-b']);
+    });
+  });
+
   group('resolveConnectedPeerId', () {
     test('uses NodeApi when available', () async {
       final previous = nodeApi;
