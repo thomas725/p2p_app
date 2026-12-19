@@ -2049,3 +2049,18 @@ fn peer_lookup_prompt_reopens_with_the_failed_query() {
     assert_eq!(s.chat_input.lines().join("\n"), "12D3KooWpeer");
     assert!(s.pending_peer_lookup.is_none());
 }
+
+#[test]
+fn test_focus_after_close_keeps_earlier_tab() {
+    assert_eq!(super::focus_after_close(1, 3), 1);
+}
+
+#[test]
+fn test_focus_after_close_shifts_later_tab_down() {
+    assert_eq!(super::focus_after_close(3, 1), 2);
+}
+
+#[test]
+fn test_focus_after_close_clamps_first_tab() {
+    assert_eq!(super::focus_after_close(0, 0), 0);
+}
