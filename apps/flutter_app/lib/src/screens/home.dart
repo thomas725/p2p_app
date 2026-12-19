@@ -225,6 +225,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _canonicalizeSharePeerIds(List<String> ids) async {
     final canonical = await canonicalConnectedPeerIds(ids);
     if (!mounted) return;
+    final current = connectedShareActionPeerIds(_connectedPeerIds);
+    final requested = connectedShareActionPeerIds(ids);
+    if (!listEquals(current, requested)) return;
     if (!listEquals(_sharePeerIds.value, canonical)) {
       _sharePeerIds.value = canonical;
     }
