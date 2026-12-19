@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       199 |
-| Total Rust Lines      |    61,413 |
-| Total Rust Chars      | 2,329,652 |
+| Total Rust Lines      |    61,449 |
+| Total Rust Chars      | 2,331,023 |
 | Avg Lines/Rust File   |       308 |
-| Avg Chars/Rust File   |    11,706 |
+| Avg Chars/Rust File   |    11,713 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,582 |
 | Total Dart Chars      | 1,296,447 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 282 files, 103,061 lines, 3,665,855 characters
+**Grand Total:** 282 files, 103,097 lines, 3,667,226 characters
 
 ## Rust Source Files
 
@@ -32,7 +32,7 @@
 | src                     | call_media.rs          |     3 |  8134 |   227 |        - |       - | Source file                                        |
 | src                     | calls.rs               |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
 | src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
-| src                     | connected.rs           |     3 |  4721 |   137 |        - |       - | Connected peers tracking & monitoring              |
+| src                     | connected.rs           |     3 |  5235 |   153 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 16007 |   448 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
 | src                     | dht_routing_cache.rs   |     4 |  7458 |   247 |        - |       - | Source file                                        |
@@ -50,7 +50,7 @@
 | src                     | location.rs            |     5 | 20747 |   574 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     4 | 10591 |   273 |        - |       - | Message persistence & retrieval                    |
-| src                     | mobile_api.rs          |     4 | 25056 |   687 |        - |       - | Mobile FRB API surface                             |
+| src                     | mobile_api.rs          |     4 | 25514 |   696 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs         |     6 | 27660 |   679 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
@@ -210,12 +210,12 @@
 | src/web                 | actions.rs             |     4 |  4071 |    99 |        - |       - | Source file                                        |
 | src/web                 | blocklist.rs           |     3 |   807 |    26 |        - |       - | Source file                                        |
 | src/web                 | calls.rs               |     3 |  1242 |    36 |        - |       - | Call session state machine (signaling)             |
-| src/web                 | contacts.rs            |     4 |  1206 |    36 |        - |       - | Canonical contacts-roster model                    |
+| src/web                 | contacts.rs            |     4 |  1573 |    46 |        - |       - | Canonical contacts-roster model                    |
 | src/web                 | groups.rs              |     4 |  1289 |    39 |        - |       - | Group management & persistence                     |
 | src/web                 | identity.rs            |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs             |     5 | 21950 |   632 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs             |     5 | 21982 |   633 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                 |     4 | 10980 |   263 |        - |       - | Module declarations                                |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | network_config.rs      |     4 |  1660 |    48 |        - |       - | Source file                                        |
@@ -226,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 199 files, 61,413 lines, 2,329,652 characters
+**Total:** 199 files, 61,449 lines, 2,331,023 characters
 
 ## Rust Test Files
 
@@ -260,7 +260,7 @@
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | nickname_validation.rs             |     9 |   255 |     1 | Test file                             |
 | tests  | notice_fmt.rs                      |   144 |  4699 |     2 | Test file                             |
-| tests  | notice_placeholders.rs             |   219 |  6177 |     2 | Test file                             |
+| tests  | notice_placeholders.rs             |   237 |  6690 |     2 | Test file                             |
 | tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
@@ -273,7 +273,7 @@
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
 | tests  | shares_snapshot.rs                 |    30 |  1180 |     4 | Test file                             |
 | tests  | shares_store.rs                    |    52 |  1796 |     4 | Test file                             |
-| tests  | sort.rs                            |    55 |  1294 |     3 | Test file                             |
+| tests  | sort.rs                            |    73 |  1936 |     3 | Test file                             |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
 | tests  | tui_binary_integration.rs          |   313 |  9819 |     3 | TUI binary integration tests          |
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
@@ -283,13 +283,13 @@
 | tests  | tui_tabs.rs                        |    31 |  1097 |     1 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |  1057 | 34730 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |  1074 | 35242 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1183 | 43777 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2998 | 101441 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11725 | 415450 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 11762 | 416472 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
@@ -301,7 +301,7 @@
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
-| unit   | unit_connected.rs                  |   166 |  5463 |     3 | Unit tests for connected module       |
+| unit   | unit_connected.rs                  |   184 |  6013 |     3 | Unit tests for connected module       |
 | unit   | unit_contacts.rs                   |   534 | 17942 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 |  9860 |     3 | Unit tests for database module        |
 | unit   | unit_direct_invite.rs              |   238 |  7917 |     3 | Test file                             |
@@ -338,7 +338,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 105 test files, 55,334 lines, 1,892,228 characters
+**Total:** 105 test files, 55,442 lines, 1,895,467 characters
 
 ## Dart Source Files
 

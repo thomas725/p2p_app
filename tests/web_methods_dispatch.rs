@@ -1055,3 +1055,20 @@ fn dispatches_unread_count_label() {
         methods::dispatch("unreadCountLabel", json!({"count": 0})).expect("unreadCountLabel zero");
     assert_eq!(none, json!(null));
 }
+
+#[test]
+fn dispatches_select_connected_peer() {
+    let actual = methods::dispatch(
+        "selectConnectedPeer",
+        json!({"peerIds": ["peer-b", "peer-a"], "preferred": "peer-b"}),
+    )
+    .expect("selectConnectedPeer");
+    assert_eq!(actual, json!("peer-b"));
+
+    let fallback = methods::dispatch(
+        "selectConnectedPeer",
+        json!({"peerIds": ["peer-b", "peer-a"], "preferred": "missing"}),
+    )
+    .expect("selectConnectedPeer fallback");
+    assert_eq!(fallback, json!("peer-a"));
+}

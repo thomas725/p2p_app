@@ -404,6 +404,15 @@ pub fn sort_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
     crate::sort::sort_peer_ids(peer_ids)
 }
 
+/// Pick the preferred connected peer when still present, otherwise the first
+/// connected peer in canonical order. Returns `None` when no peers are connected.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn select_connected_peer(peer_ids: Vec<String>, preferred: Option<String>) -> Option<String> {
+    let sorted = crate::sort::sort_peer_ids(peer_ids);
+    crate::connected::select_preferred_peer(&sorted, preferred.as_deref()).map(str::to_owned)
+}
+
 #[flutter_rust_bridge::frb(ignore)]
 impl crate::sort::BoundDeviceRow for MobileDeviceInfo {
     fn peer_id(&self) -> &str {

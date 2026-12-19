@@ -23,6 +23,16 @@ pub(super) fn contacts(method: &str, params: Value) -> Result<Value, String> {
             let p: SortPeerIdsParams = parse(params)?;
             ok(mobile_api::sort_peer_ids(p.peer_ids))
         }
+        "selectConnectedPeer" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                peer_ids: Vec<String>,
+                preferred: Option<String>,
+            }
+            let p: P = parse(params)?;
+            ok(mobile_api::select_connected_peer(p.peer_ids, p.preferred))
+        }
         "sortDevices" => {
             let p: SortDevicesParams = parse(params)?;
             ok(mobile_api::sort_devices(p.devices))

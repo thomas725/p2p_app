@@ -76,10 +76,10 @@ pub fn select_preferred_peer<'a>(
     connected: &'a [String],
     preferred: Option<&str>,
 ) -> Option<&'a str> {
-    if let Some(pref) = preferred {
-        if let Some(found) = connected.iter().find(|id| id.as_str() == pref) {
-            return Some(found.as_str());
-        }
+    if let Some(pref) = preferred
+        && let Some(found) = connected.iter().find(|id| id.as_str() == pref)
+    {
+        return Some(found.as_str());
     }
     connected.first().map(String::as_str)
 }

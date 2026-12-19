@@ -53,3 +53,21 @@ fn sort_bound_devices_orders_by_peer_then_bound_at() {
         ]
     );
 }
+
+#[test]
+fn select_connected_peer_prefers_still_connected_else_first_sorted() {
+    let selected = p2p_app::mobile_api::select_connected_peer(
+        vec!["peer-b".to_string(), "peer-a".to_string()],
+        Some("peer-b".to_string()),
+    );
+    assert_eq!(selected.as_deref(), Some("peer-b"));
+
+    let fallback = p2p_app::mobile_api::select_connected_peer(
+        vec!["peer-b".to_string(), "peer-a".to_string()],
+        Some("missing".to_string()),
+    );
+    assert_eq!(fallback.as_deref(), Some("peer-a"));
+
+    let none = p2p_app::mobile_api::select_connected_peer(vec![], Some("peer-a".to_string()));
+    assert_eq!(none, None);
+}
