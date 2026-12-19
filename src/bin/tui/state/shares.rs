@@ -126,9 +126,22 @@ impl AppState {
     }
 
     /// Keep the network-peer cursor inside the current connected-peer list.
-    pub fn clamp_share_peer_selection(&mut self) {
-        let len = self.share_peer_ids().len();
-        self.share_peer_selection = self.share_peer_selection.min(len.saturating_sub(1));
+    ///
+    /// When `preferred` is still connected, keep it selected so connect/disconnect
+    /// churn does not retarget share actions to a different peer.
+    pub fn clamp_share_peer_selection(&mut self, preferred: Option<&str>) {
+        let ids = self.share_peer_ids();
+        if ids.is_empty() {
+            self.share_peer_selection = 0;
+            return;
+        }
+        if let Some(peer) = preferred
+            && let Some(idx) = ids.iter().position(|id| id == peer)
+        {
+            self.share_peer_selection = idx;
+            return;
+        }
+        self.share_peer_selection = self.share_peer_selection.min(ids.len() - 1);
     }
 
     /// Move the Shares network-peer cursor with Left/Right.

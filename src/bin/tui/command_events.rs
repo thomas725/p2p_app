@@ -509,8 +509,9 @@ async fn handle_peer_connected(state: &SharedState, peer_id: String) {
         let mut s = state.lock().await;
         let count = apply_peer_connected_count(&mut s);
         p2plog_debug(format!("Peer connected: {peer_id} (total: {count})"));
+        let preferred = s.selected_share_peer_id();
         s.connected.on_peer_connected(peer_id);
-        s.clamp_share_peer_selection();
+        s.clamp_share_peer_selection(preferred.as_deref());
         drop(s);
         count
     };
@@ -526,9 +527,10 @@ async fn handle_peer_disconnected(state: &SharedState, peer_id: String, at: f64)
     let count = {
         let mut s = state.lock().await;
         let count = apply_peer_disconnected_count(&mut s);
+        let preferred = s.selected_share_peer_id();
         s.connected.on_peer_disconnected(&peer_id, at);
         s.clear_typing(&peer_id);
-        s.clamp_share_peer_selection();
+        s.clamp_share_peer_selection(preferred.as_deref());
         count
     };
     p2plog_debug(format!("Peer disconnected: {peer_id} (total: {count})"));
