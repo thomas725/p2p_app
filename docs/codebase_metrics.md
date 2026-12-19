@@ -251,6 +251,7 @@
 | tests  | location_integration.rs            |   379 | 13062 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   623 | 20198 |     5 | messages module tests                 |
+| tests  | mobile_api_filter_contacts.rs      |    37 |  1374 |     2 | Test file                             |
 | tests  | mobile_api_sort_contacts.rs        |    53 |  1913 |     2 | Test file                             |
 | tests  | mobile_api_sorting.rs              |    49 |  1385 |     3 | Test file                             |
 | tests  | net_diag_quality.rs                |   219 |  7359 |     3 | Test file                             |
@@ -337,7 +338,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 104 test files, 55,271 lines, 1,890,012 characters
+**Total:** 105 test files, 55,308 lines, 1,891,386 characters
 
 ## Dart Source Files
 
@@ -474,7 +475,7 @@
 | widget  | home_share_folder_test.dart             |   228 |  8442 |     9 | Dart test file                        |
 | widget  | location_share_test.dart                |   254 |  8212 |     4 | Dart test file                        |
 | widget  | location_track_test.dart                |   193 |  6034 |     4 | Dart test file                        |
-| widget  | log_tab_test.dart                       |   201 |  6801 |     4 | Dart test file                        |
+| widget  | log_tab_test.dart                       |   224 |  7632 |     5 | Dart test file                        |
 | widget  | message_input_bar_test.dart             |    60 |  1986 |     7 | Dart test file                        |
 | widget  | messages_test.dart                      |  3614 | 110493 |    10 | Chat widget tests                     |
 | widget  | peer_info_test.dart                     |   534 | 16075 |     9 | Peer Info widget tests                |
@@ -491,7 +492,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,403 lines, 734,892 characters
+**Total:** 62 test files, 23,426 lines, 735,723 characters
 
 ## Kotlin Source Files
 
