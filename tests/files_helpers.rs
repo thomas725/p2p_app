@@ -1,6 +1,14 @@
 //! Integration coverage for pure file helper functions.
 
-use p2p_app::files::{format_file_size, total_chunks};
+use p2p_app::files::{format_file_size, hash_bytes, is_valid_file_id, total_chunks};
+
+#[test]
+fn hash_bytes_and_valid_file_id_match() {
+    let id = hash_bytes(b"hello");
+    assert!(is_valid_file_id(&id));
+    assert_eq!(id.len(), 64);
+    assert!(!is_valid_file_id("not-a-hash"));
+}
 
 #[test]
 fn total_chunks_rounds_up() {

@@ -243,8 +243,7 @@
 | tests  | direct_invite.rs                   |     8 |   196 |     1 | Test file                             |
 | tests  | emoji.rs                           |     9 |   250 |     1 | Test file                             |
 | tests  | files_chip.rs                      |    14 |   423 |     2 | Test file                             |
-| tests  | files_helpers.rs                   |    17 |   471 |     1 | Test file                             |
-| tests  | files_id.rs                        |    11 |   315 |     1 | Test file                             |
+| tests  | files_helpers.rs                   |    25 |   701 |     1 | Test file                             |
 | tests  | fmt.rs                             |   414 | 11443 |     2 | fmt module tests                      |
 | tests  | fmt_helpers.rs                     |    53 |  1493 |     1 | Test file                             |
 | tests  | friend_request_notice.rs           |     9 |   288 |     1 | Test file                             |
@@ -338,7 +337,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 105 test files, 55,274 lines, 1,890,097 characters
+**Total:** 104 test files, 55,271 lines, 1,890,012 characters
 
 ## Dart Source Files
 
