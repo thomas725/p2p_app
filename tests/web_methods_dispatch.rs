@@ -253,6 +253,16 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::api::share_grant_revoke_failed_notice("u1", "boom")),
         ),
         (
+            "sharePublishFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::api::share_publish_failed_notice("boom")),
+        ),
+        (
+            "shareVisibilityChangeFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::api::share_visibility_change_failed_notice("boom")),
+        ),
+        (
             "shareCreatedNotice",
             json!({"name": "Docs"}),
             json!(p2p_app::fmt::share_created_notice("Docs")),
