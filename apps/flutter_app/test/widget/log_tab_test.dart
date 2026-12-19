@@ -198,4 +198,27 @@ void main() {
 
     expect(find.text('Log (3)'), findsOneWidget);
   });
+
+  testWidgets(
+    'Log tab shows shared nothing-to-copy notice when copy payload is null',
+    (tester) async {
+      final fake = FakeNodeApi();
+      fake.getLogsOverride = () => const ['2026-01-01 00:00:00 hello'];
+      fake.formatLogsForCopyOverride = ({required List<String> logs}) async =>
+          null;
+      fake.logsNothingToCopyNoticeOverride = () async => 'No logs to copy';
+      nodeApi = fake;
+
+      await tester.pumpWidget(const MaterialApp(home: LogTab()));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+
+      expect(find.byTooltip('Copy All'), findsOneWidget);
+      await tester.tap(find.byTooltip('Copy All'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+
+      expect(find.text('No logs to copy'), findsOneWidget);
+    },
+  );
 }
