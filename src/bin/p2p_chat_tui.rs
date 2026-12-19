@@ -97,6 +97,7 @@ mod tui {
     pub mod settings_actions;
     pub mod share_actions;
     pub mod state;
+    pub mod state_helpers;
     pub mod state_prompts;
     pub mod tab_click;
     #[cfg(test)]
