@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       198 |
-| Total Rust Lines      |    61,359 |
-| Total Rust Chars      | 2,328,105 |
-| Avg Lines/Rust File   |       309 |
-| Avg Chars/Rust File   |    11,758 |
+| Total Rust Files      |       199 |
+| Total Rust Lines      |    61,364 |
+| Total Rust Chars      | 2,328,245 |
+| Avg Lines/Rust File   |       308 |
+| Avg Chars/Rust File   |    11,699 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,538 |
 | Total Dart Chars      | 1,295,251 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 281 files, 102,963 lines, 3,663,112 characters
+**Grand Total:** 282 files, 102,968 lines, 3,663,252 characters
 
 ## Rust Source Files
 
@@ -84,7 +84,7 @@
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
-| src/bin                 | p2p_chat_tui.rs        |     6 | 14640 |   409 |        - |       - | Main TUI application entry point                   |
+| src/bin                 | p2p_chat_tui.rs        |     6 | 14667 |   410 |        - |       - | Main TUI application entry point                   |
 | src/bin/tui             | call_actions.rs        |     4 |  8227 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click.rs               |     3 |  1877 |    42 |        - |       - | Source file                                        |
@@ -122,11 +122,12 @@
 | src/bin/tui             | peers.rs               |     6 |  3313 |    96 |        - |       - | Peer management & tracking                         |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7813 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 18713 |   487 |        - |       - | Source file                                        |
-| src/bin/tui             | scroll_handlers.rs     |     4 | 20942 |   559 |        - |       - | Scroll & hover-aware navigation                    |
-| src/bin/tui             | scroll_selection.rs    |     3 |  2089 |    65 |        - |       - | Source file                                        |
+| src/bin/tui             | scroll_handlers.rs     |     4 | 20399 |   540 |        - |       - | Scroll & hover-aware navigation                    |
+| src/bin/tui             | scroll_selection.rs    |     3 |  2612 |    84 |        - |       - | Source file                                        |
 | src/bin/tui             | settings_actions.rs    |     4 |  8981 |   227 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     4 | 31286 |   667 |        - |       - | Shared application state                           |
+| src/bin/tui             | state.rs               |     4 | 30690 |   650 |        - |       - | Shared application state                           |
+| src/bin/tui             | state_helpers.rs       |     2 |   729 |    21 |        - |       - | Source file                                        |
 | src/bin/tui             | state_prompts.rs       |     1 |  3864 |   108 |        - |       - | Source file                                        |
 | src/bin/tui             | tab_click.rs           |     5 |  1828 |    47 |        - |       - | Source file                                        |
 | src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
@@ -225,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 198 files, 61,359 lines, 2,328,105 characters
+**Total:** 199 files, 61,364 lines, 2,328,245 characters
 
 ## Rust Test Files
 
@@ -264,7 +265,7 @@
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | nickname_validation.rs             |     9 |   255 |     1 | Test file                             |
 | tests  | notice_fmt.rs                      |   144 |  4699 |     2 | Test file                             |
-| tests  | notice_placeholders.rs             |    98 |  3243 |     2 | Test file                             |
+| tests  | notice_placeholders.rs             |   158 |  4659 |     2 | Test file                             |
 | tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
@@ -286,13 +287,13 @@
 | tests  | tui_tabs.rs                        |    31 |  1097 |     1 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |   837 | 27349 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |   969 | 31774 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1183 | 43785 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2998 | 101441 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11599 | 411708 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 11670 | 413785 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
@@ -341,7 +342,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 109 test files, 54,700 lines, 1,873,462 characters
+**Total:** 109 test files, 54,963 lines, 1,881,380 characters
 
 ## Dart Source Files
 
