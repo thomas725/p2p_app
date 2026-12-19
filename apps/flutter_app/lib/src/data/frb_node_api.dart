@@ -618,6 +618,9 @@ class FrbNodeApi implements NodeApi {
   Future<String> logsEmptyNotice() async => 'No logs yet';
 
   @override
+  Future<String> logsNothingToCopyNotice() async => 'No logs to copy';
+
+  @override
   Future<String> logsCopiedNotice() => bridge.logsCopiedNotice();
 
   @override

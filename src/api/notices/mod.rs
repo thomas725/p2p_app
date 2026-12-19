@@ -67,6 +67,12 @@ pub fn logs_empty_notice() -> String {
     crate::fmt::logs_empty_notice().to_owned()
 }
 
+/// Canonical notice shown when there are no logs to copy.
+#[must_use]
+pub fn logs_nothing_to_copy_notice() -> String {
+    crate::fmt::logs_nothing_to_copy_notice().to_owned()
+}
+
 /// Canonical notice shown when logs were copied to the clipboard.
 #[must_use]
 pub fn logs_copied_notice() -> String {

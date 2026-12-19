@@ -1306,6 +1306,10 @@ class HttpNodeApi implements NodeApi {
       await _call('logsEmptyNotice') as String;
 
   @override
+  Future<String> logsNothingToCopyNotice() async =>
+      await _call('logsNothingToCopyNotice') as String;
+
+  @override
   Future<String> logsCopiedNotice() async =>
       await _call('logsCopiedNotice') as String;
 
