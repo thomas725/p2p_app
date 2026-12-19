@@ -14,8 +14,19 @@
 # unblocked by diesel 2.4.0), RUSTSEC-2026-0534 (libp2p-gossipsub 0.50.0 →
 # 0.50.1) and RUSTSEC-2026-0524 (quinn-proto 0.11.18 → 0.11.19).
 #
+# 2026-12-19: fixed serde_json RUSTSEC-2026-0649/0650/0659 by bumping
+# serde_json 1.0.154 -> 1.0.157. RUSTSEC-2026-0502 (sqlcipher-src 419.0.6,
+# needs >=420.0.0) is temporarily ignored: the fix requires libsqlite3-sys
+# 0.41+ / sqlcipher-src 420+, but diesel 2.4.1 still constrains libsqlite3-sys
+# to 0.39.x. Remove this ignore when diesel supports libsqlite3-sys 0.41+.
+#
 # Remaining rows are allowed *warnings* (cargo audit still exits 0): the
 # unmaintained `chrono` 0.4.45 (RUSTSEC-2026-0543, no fixed upgrade), the
 # unmaintained `paste` 1.0.15 (RUSTSEC-2024-0436, a build-time proc-macro from
 # libp2p-mdns → if-watch → netlink-packet-core) and the yanked `yoke-derive`
 # 0.8.3.
+
+[advisories]
+ignore = [
+    "RUSTSEC-2026-0502",
+]

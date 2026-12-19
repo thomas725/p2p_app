@@ -127,7 +127,8 @@ indexes. This file keeps only instruction-type guidance for future tasks.
   benign `Wasm dry run failed` warning sourced from flutter_rust_bridge 2.13.0 itself
   (`--no-wasm-dry-run` silences it) and otherwise compiles to JS. The `web` feature is in
   `default`; the `p2p_chat_server` bin declares `required-features = ["web"]`.
-- **Dependency audit config**: `.cargo/audit.toml` is comment-only — the hickory
+- **Dependency audit config**: `.cargo/audit.toml` tracks advisories; only
+  `RUSTSEC-2026-0502` is temporarily ignored (see file comment). The hickory
   `RUSTSEC-2026-0118`/`0119` ignores were retired on 2026-09-20 (**libp2p 0.57.0**, `fb65264` →
   libp2p-mdns 0.49.0 → hickory-proto 0.26.3, past the 0.26.1 fix line). `cargo audit` is clean
   (exit 0). The rustls `RUSTSEC-2026-0346`/`0347`/`0348`/`0349` rows and the rustls-webpki
@@ -151,7 +152,11 @@ indexes. This file keeps only instruction-type guidance for future tasks.
   `snow 0.10.0` under `vendor/snow-0.10.0` with a `[patch.crates-io]`
   dependency bump to `curve25519-dalek 5.1.0` (snow 0.10.0 was the last
   4.1.3 consumer; remove the patch once upstream releases a fixed snow).
-  The three remaining rows are *allowed warnings*, not
+  2026-12-19 fixed serde_json RUSTSEC-2026-0649/0650/0659 by bumping
+  `serde_json 1.0.154 -> 1.0.157`. RUSTSEC-2026-0502 (`sqlcipher-src` 419.0.6,
+  needs >=420.0.0) is temporarily ignored because diesel 2.4.1 constrains
+  `libsqlite3-sys` to 0.39.x; remove the ignore when diesel supports 0.41+.
+  Remaining rows are *allowed warnings*, not
   failures: the unmaintained `chrono` 0.4.45 (RUSTSEC-2026-0543, no fixed upgrade),
   the unmaintained `paste` 1.0.15 (RUSTSEC-2024-0436, a build-time proc-macro from
   `libp2p-mdns → if-watch → netlink-packet-core` — benign, core libp2p) and the yanked
