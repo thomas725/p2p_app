@@ -8,7 +8,6 @@ use super::dispatch::{handle_incoming_connection_error, handle_outgoing_connecti
 use super::{RelayState, peer_is_blocked, retry_outbox_rows};
 use crate::behavior::AppBehaviour;
 use crate::behavior::AppBehaviourEvent as AppEv;
-#[cfg(feature = "kad")]
 use crate::file_transfer::abandon_transfers_from;
 use crate::p2plog_debug;
 use crate::swarm_handler::discovery::{bootstrap_addrs, maybe_announce, refresh_dht_routing};

@@ -9,7 +9,9 @@ use super::connection::{AnnouncedConnections, handle_connection_event, record_pi
 use super::discovery::{handle_kad_query, maybe_announce, refresh_dht_routing};
 use super::dm::{handle_request_response, retry_outbox_for_peer_backoff};
 use super::groups::{handle_backfill_request, handle_group_message};
-use super::ingress::{handle_broadcast_message, handle_identify_received};
+use super::ingress::handle_broadcast_message;
+#[cfg(feature = "kad")]
+use super::ingress::handle_identify_received;
 use super::relay_state::RelayState;
 #[cfg(feature = "relay")]
 use super::relay_state::handle_relay_client_event;

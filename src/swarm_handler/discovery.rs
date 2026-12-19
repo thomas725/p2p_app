@@ -6,6 +6,7 @@
 //! owns only the swarm-side glue.
 
 use super::dispatch::dial_peer;
+#[cfg(feature = "kad")]
 use super::lookup_queries;
 use crate::behavior::AppBehaviour;
 use crate::p2plog_debug;
@@ -13,6 +14,8 @@ use crate::types::SwarmEvent;
 use libp2p::swarm::Swarm;
 use tokio::sync::mpsc;
 
+#[cfg(not(feature = "kad"))]
+pub(super) fn refresh_dht_routing(_swarm: &mut Swarm<AppBehaviour>) {}
 /// Refresh the cached DHT routing-table size from Kademlia's k-buckets.
 #[cfg(feature = "kad")]
 pub(super) fn refresh_dht_routing(swarm: &mut Swarm<AppBehaviour>) {
@@ -165,7 +168,7 @@ pub(super) async fn start_peer_lookup(
 }
 
 #[cfg(not(feature = "kad"))]
-async fn start_peer_lookup(
+pub(super) async fn start_peer_lookup(
     peer_id: &str,
     event_tx: &mpsc::Sender<SwarmEvent>,
     _swarm: &mut Swarm<AppBehaviour>,
@@ -182,6 +185,9 @@ async fn start_peer_lookup(
 /// Publish our peer record to the DHT (rate-limited), so other nodes can find
 /// and reach us. The record is keyed by our peer ID and carries the addresses
 /// we believe are reachable (confirmed external addresses first).
+#[cfg(not(feature = "kad"))]
+pub(super) fn maybe_announce(_swarm: &mut Swarm<AppBehaviour>) {}
+
 #[cfg(feature = "kad")]
 pub(super) fn maybe_announce(_swarm: &mut Swarm<AppBehaviour>) {
     // LAN-only mode (US-051): never publish our record to the global DHT.
@@ -228,6 +234,11 @@ const PUBLIC_BOOTSTRAP_PEERS: &str = concat!(
 ///    A falsey `P2P_PUBLIC_DHT` overrides the persisted choice; an absent value
 ///    leaves it in control. A default install stays LAN-only (mDNS) and
 ///    generates no global DHT traffic.
+#[cfg(not(feature = "kad"))]
+pub(super) fn bootstrap_addrs() -> Vec<libp2p::Multiaddr> {
+    Vec::new()
+}
+
 #[cfg(feature = "kad")]
 pub(super) fn bootstrap_addrs() -> Vec<libp2p::Multiaddr> {
     // LAN-only mode (US-051): no internet bootstrap, regardless of env or
