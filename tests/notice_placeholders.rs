@@ -96,3 +96,15 @@ fn group_leave_confirm_strings_are_stable() {
     assert_eq!(p2p_app::fmt::group_leave_menu_label(), "Leave group…");
     assert_eq!(p2p_app::api::group_leave_menu_label(), "Leave group…");
 }
+
+#[test]
+fn share_create_notices_are_stable() {
+    assert_eq!(
+        p2p_app::api::share_create_failed_notice("boom"),
+        "Could not create share: boom"
+    );
+    assert_eq!(
+        p2p_app::api::share_created_notice("Docs"),
+        "Share created: Docs"
+    );
+}
