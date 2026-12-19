@@ -251,8 +251,7 @@
 | tests  | location_integration.rs            |   379 | 13062 |     4 | Test file                             |
 | tests  | logging.rs                         |   335 |  9679 |     3 | logging module tests                  |
 | tests  | messages.rs                        |   623 | 20198 |     5 | messages module tests                 |
-| tests  | mobile_api_filter_contacts.rs      |    37 |  1374 |     2 | Test file                             |
-| tests  | mobile_api_sort_contacts.rs        |    53 |  1913 |     2 | Test file                             |
+| tests  | mobile_api_contacts.rs             |    97 |  3382 |     2 | Test file                             |
 | tests  | mobile_api_sorting.rs              |    49 |  1385 |     3 | Test file                             |
 | tests  | net_diag_quality.rs                |   219 |  7438 |     3 | Test file                             |
 | tests  | network.rs                         |    58 |  1926 |     1 | network module tests                  |
@@ -337,7 +336,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 104 test files, 55,541 lines, 1,898,544 characters
+**Total:** 103 test files, 55,548 lines, 1,898,639 characters
 
 ## Dart Source Files
 
