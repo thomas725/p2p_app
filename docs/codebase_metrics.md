@@ -6,7 +6,7 @@
 |:----------------------|:----------|
 | Total Rust Files      |       199 |
 | Total Rust Lines      |    61,413 |
-| Total Rust Chars      | 2,329,672 |
+| Total Rust Chars      | 2,329,652 |
 | Avg Lines/Rust File   |       308 |
 | Avg Chars/Rust File   |    11,706 |
 | Total Dart Files      |        78 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 282 files, 103,061 lines, 3,665,875 characters
+**Grand Total:** 282 files, 103,061 lines, 3,665,855 characters
 
 ## Rust Source Files
 
@@ -88,7 +88,7 @@
 | src/bin/tui             | call_actions.rs        |     4 |  8227 |   233 |        - |       - | Source file                                        |
 | src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
 | src/bin/tui             | click.rs               |     3 |  1877 |    42 |        - |       - | Source file                                        |
-| src/bin/tui             | click_handlers.rs      |     4 |  9288 |   228 |        - |       - | Click handlers & index mapping                     |
+| src/bin/tui             | click_handlers.rs      |     4 |  9268 |   228 |        - |       - | Click handlers & index mapping                     |
 | src/bin/tui             | command_events.rs      |     5 | 21979 |   564 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs     |     7 |  8567 |   230 |        - |       - | Source file                                        |
@@ -226,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 199 files, 61,413 lines, 2,329,672 characters
+**Total:** 199 files, 61,413 lines, 2,329,652 characters
 
 ## Rust Test Files
 
@@ -236,7 +236,7 @@
 | shared | tui_test_state.rs                  |   251 |  7341 |     6 | TUI test state builders               |
 | tests  | additional_coverage.rs             |   149 |  4558 |     2 | Additional coverage tests             |
 | tests  | behavior.rs                        |   286 |  8620 |     5 | behavior module tests                 |
-| tests  | contacts_search.rs                 |   106 |  3691 |     3 | Test file                             |
+| tests  | contacts_search.rs                 |   106 |  3687 |     3 | Test file                             |
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   447 | 15785 |     5 | Test file                             |
@@ -254,7 +254,7 @@
 | tests  | mobile_api_filter_contacts.rs      |    37 |  1374 |     2 | Test file                             |
 | tests  | mobile_api_sort_contacts.rs        |    53 |  1913 |     2 | Test file                             |
 | tests  | mobile_api_sorting.rs              |    49 |  1385 |     3 | Test file                             |
-| tests  | net_diag_quality.rs                |   219 |  7359 |     3 | Test file                             |
+| tests  | net_diag_quality.rs                |   219 |  7438 |     3 | Test file                             |
 | tests  | network.rs                         |    58 |  1926 |     1 | network module tests                  |
 | tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
@@ -279,17 +279,17 @@
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
-| tests  | tui_render_integration.rs          |  3553 | 126405 |     6 | TUI render integration tests          |
+| tests  | tui_render_integration.rs          |  3555 | 126465 |     6 | TUI render integration tests          |
 | tests  | tui_tabs.rs                        |    31 |  1097 |     1 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |  1056 | 34697 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |  1057 | 34730 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
-| unit   | unit_bin_tui_click_handlers.rs     |  1183 | 43785 |     4 | Unit tests for TUI click handlers     |
+| unit   | unit_bin_tui_click_handlers.rs     |  1183 | 43777 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2998 | 101441 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11725 | 415454 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 11725 | 415450 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
@@ -338,7 +338,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 105 test files, 55,331 lines, 1,892,072 characters
+**Total:** 105 test files, 55,334 lines, 1,892,228 characters
 
 ## Dart Source Files
 
