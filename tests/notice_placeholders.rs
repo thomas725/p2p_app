@@ -164,3 +164,15 @@ fn share_bind_folder_required_notice_is_stable() {
         "Bind a local folder before taking a snapshot."
     );
 }
+
+#[test]
+fn share_grant_failure_notices_are_stable() {
+    assert_eq!(
+        p2p_app::api::share_grant_set_failed_notice("boom"),
+        "Could not set grant: boom"
+    );
+    assert_eq!(
+        p2p_app::api::share_grant_revoke_failed_notice("u1", "boom"),
+        "Could not revoke u1: boom"
+    );
+}
