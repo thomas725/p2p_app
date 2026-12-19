@@ -226,6 +226,11 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::api::share_manifest_empty_notice()),
         ),
         (
+            "shareRevisionSubmittedNotice",
+            json!({"revision": 3}),
+            json!(p2p_app::api::share_revision_submitted_notice(3)),
+        ),
+        (
             "shareManifestStaleForPublishNotice",
             json!({"shareId": "share-a"}),
             json!(p2p_app::api::share_manifest_stale_for_publish_notice(
