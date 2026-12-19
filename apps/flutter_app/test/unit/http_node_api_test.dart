@@ -1211,9 +1211,13 @@ void main() {
       final api = HttpNodeApi(connect: () async => fake);
 
       expect(await api.peerDisplayNameOrShort('12D3KooWPeer'), 'Alice (abc)');
-      final request = jsonDecode(fake.sentFrames.single) as Map<String, dynamic>;
+      final request =
+          jsonDecode(fake.sentFrames.single) as Map<String, dynamic>;
       expect(request['method'], 'peerDisplayNameOrShort');
-      expect((request['params'] as Map<String, dynamic>)['peerId'], '12D3KooWPeer');
+      expect(
+        (request['params'] as Map<String, dynamic>)['peerId'],
+        '12D3KooWPeer',
+      );
     });
 
     test('nameOriginSync warms Rust cache on cold miss', () async {
