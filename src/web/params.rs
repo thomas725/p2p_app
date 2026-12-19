@@ -539,6 +539,13 @@ pub struct SortPeerIdsParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct SelectConnectedPeerParams {
+    pub peer_ids: Vec<String>,
+    pub preferred: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SortDevicesParams {
     pub devices: Vec<mobile_api::MobileDeviceInfo>,
 }

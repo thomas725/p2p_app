@@ -5,7 +5,8 @@ use crate::{api, mobile_api};
 use serde_json::Value;
 
 use super::super::params::{
-    FilterContactsParams, SortContactsParams, SortDevicesParams, SortPeerIdsParams,
+    FilterContactsParams, SelectConnectedPeerParams, SortContactsParams, SortDevicesParams,
+    SortPeerIdsParams,
 };
 
 pub(super) fn contacts(method: &str, params: Value) -> Result<Value, String> {
@@ -24,13 +25,7 @@ pub(super) fn contacts(method: &str, params: Value) -> Result<Value, String> {
             ok(mobile_api::sort_peer_ids(p.peer_ids))
         }
         "selectConnectedPeer" => {
-            #[derive(serde::Deserialize)]
-            #[serde(rename_all = "camelCase")]
-            struct P {
-                peer_ids: Vec<String>,
-                preferred: Option<String>,
-            }
-            let p: P = parse(params)?;
+            let p: SelectConnectedPeerParams = parse(params)?;
             ok(mobile_api::select_connected_peer(p.peer_ids, p.preferred))
         }
         "sortDevices" => {
