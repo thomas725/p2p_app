@@ -264,8 +264,7 @@
 | tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
-| tests  | preview_line.rs                    |     8 |   216 |     1 | Test file                             |
-| tests  | reply.rs                           |    15 |   405 |     2 | Test file                             |
+| tests  | reply.rs                           |    21 |   582 |     2 | Test file                             |
 | tests  | settings.rs                        |    14 |   540 |     1 | Test file                             |
 | tests  | shared_api_contracts.rs            |    27 |   869 |     1 | Test file                             |
 | tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
@@ -338,7 +337,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 105 test files, 55,442 lines, 1,895,467 characters
+**Total:** 104 test files, 55,440 lines, 1,895,428 characters
 
 ## Dart Source Files
 
