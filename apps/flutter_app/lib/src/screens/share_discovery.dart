@@ -85,7 +85,10 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
   }
 
   Future<void> _discover() async {
-    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
+    final peerId = await nodeApi.selectConnectedPeer(
+      peerIds: widget.peerIds,
+      preferred: _preferredPeerId,
+    );
     if (peerId == null) return;
     await _perform(
       () => widget.onDiscover(peerId),
