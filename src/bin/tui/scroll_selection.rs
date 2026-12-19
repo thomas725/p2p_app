@@ -52,3 +52,14 @@ pub(super) const fn dm_pane_first_row(state: &AppState) -> usize {
         .saturating_div(2)
         .saturating_add(1)
 }
+
+pub(super) fn clear_unread_on_bottom(
+    unread: &mut std::collections::HashMap<String, usize>,
+    key: &str,
+    was_auto_scroll: bool,
+    auto_scroll: bool,
+) {
+    if auto_scroll && !was_auto_scroll {
+        unread.remove(key);
+    }
+}

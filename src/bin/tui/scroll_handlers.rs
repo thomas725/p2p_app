@@ -31,19 +31,6 @@ pub async fn handle_navigation_key(key_code: crossterm::event::KeyCode, state: &
     p2plog_debug(format!("Switched to tab {}", state.active_tab));
 }
 
-/// Clear a conversation's unread marker once scrolling re-engages auto-scroll
-/// (the user reached the newest message), mirroring the broadcast path.
-fn clear_unread_on_bottom(
-    unread: &mut std::collections::HashMap<String, usize>,
-    key: &str,
-    was_auto_scroll: bool,
-    auto_scroll: bool,
-) {
-    if auto_scroll && !was_auto_scroll {
-        unread.remove(key);
-    }
-}
-
 /// Handle a single scroll key press for broadcast/DM section with mutable state
 fn handle_scroll_key_for_section(
     key_code: crossterm::event::KeyCode,
@@ -267,8 +254,8 @@ fn scroll_log_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
 /// peer table lives in the content area `chat_area_height + 1`: minus 1 for the
 /// in-block hint row, 2 for the block borders, and 1 for the header row.
 pub(super) use super::scroll_selection::{
-    compute_new_peer_selection, dm_pane_first_row, expected_group_page_size,
-    expected_peer_page_size, wheel_selection_key,
+    clear_unread_on_bottom, compute_new_peer_selection, dm_pane_first_row,
+    expected_group_page_size, expected_peer_page_size, wheel_selection_key,
 };
 
 fn scroll_peers_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
