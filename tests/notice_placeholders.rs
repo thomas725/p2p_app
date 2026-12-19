@@ -192,3 +192,15 @@ fn device_intro_notice_is_stable() {
         "Device intro sent to Alice"
     );
 }
+
+#[test]
+fn share_visibility_notice_is_stable() {
+    assert_eq!(
+        p2p_app::api::share_visibility_notice("public", false),
+        "Share is public (public write: no)"
+    );
+    assert_eq!(
+        p2p_app::api::share_visibility_notice("public", true),
+        "Share is public (public write: yes)"
+    );
+}
