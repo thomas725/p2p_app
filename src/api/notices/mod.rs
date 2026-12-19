@@ -15,13 +15,11 @@ mod friend;
 mod group;
 mod location;
 mod network;
-mod settings;
 
 pub use friend::*;
 pub use group::*;
 pub use location::*;
 pub use network::*;
-pub use settings::*;
 
 /// Placeholder shown when no file shares exist.
 #[must_use]
@@ -99,4 +97,28 @@ pub fn messages_copy_failed_notice() -> String {
 #[must_use]
 pub fn call_start_failed_notice(err: &str) -> String {
     crate::fmt::call_start_failed_notice(err)
+}
+
+/// Canonical error text shown when notification settings cannot be saved.
+#[must_use]
+pub fn settings_notification_not_saved_notice(error: &str) -> String {
+    crate::fmt::settings_notification_not_saved_notice(error)
+}
+
+/// Canonical error text shown when the DHT mode cannot be saved.
+#[must_use]
+pub fn settings_dht_mode_not_saved_notice(error: &str) -> String {
+    crate::fmt::settings_dht_mode_not_saved_notice(error)
+}
+
+/// Canonical error text shown when public DHT addresses cannot be saved.
+#[must_use]
+pub fn settings_dht_addresses_not_saved_notice(error: &str) -> String {
+    crate::fmt::settings_dht_addresses_not_saved_notice(error)
+}
+
+/// Canonical error text shown when the theme cannot be saved.
+#[must_use]
+pub fn settings_theme_not_saved_notice(error: &str) -> String {
+    crate::fmt::settings_theme_not_saved_notice(error)
 }
