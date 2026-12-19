@@ -97,18 +97,6 @@ fn broadcast_pane_visible_lines(state: &AppState) -> usize {
     pane_height.saturating_sub(2).max(1)
 }
 
-/// First global row of the DM (bottom) pane, used to route hovered scroll input.
-///
-/// The top pane starts at row 1 and is `ceil((chat_area_height + 2) / 2)` rows
-/// tall, so the bottom pane begins on the following row.
-const fn dm_pane_first_row(state: &AppState) -> usize {
-    state
-        .chat_area_height
-        .saturating_add(3)
-        .saturating_div(2)
-        .saturating_add(1)
-}
-
 /// Bring the explicit message cursor into view after a keyboard move.
 ///
 /// Bare arrows still scroll the hovered section; only `Ctrl+Up`/`Ctrl+Down`
@@ -279,8 +267,8 @@ fn scroll_log_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
 /// peer table lives in the content area `chat_area_height + 1`: minus 1 for the
 /// in-block hint row, 2 for the block borders, and 1 for the header row.
 pub(super) use super::scroll_selection::{
-    compute_new_peer_selection, expected_group_page_size, expected_peer_page_size,
-    wheel_selection_key,
+    compute_new_peer_selection, dm_pane_first_row, expected_group_page_size,
+    expected_peer_page_size, wheel_selection_key,
 };
 
 fn scroll_peers_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {

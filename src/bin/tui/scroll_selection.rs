@@ -40,3 +40,15 @@ pub(super) fn expected_peer_page_size(state: &AppState) -> usize {
 pub(super) fn expected_group_page_size(state: &AppState) -> usize {
     state.chat_area_height.saturating_sub(1).max(1)
 }
+
+/// First global row of the DM (bottom) pane, used to route hovered scroll input.
+///
+/// The top pane starts at row 1 and is `ceil((chat_area_height + 2) / 2)` rows
+/// tall, so the bottom pane begins on the following row.
+pub(super) const fn dm_pane_first_row(state: &AppState) -> usize {
+    state
+        .chat_area_height
+        .saturating_add(3)
+        .saturating_div(2)
+        .saturating_add(1)
+}
