@@ -1,0 +1,55 @@
+use p2p_app::sort::{BoundDeviceRow, sort_bound_devices, sort_peer_ids};
+
+#[derive(Clone)]
+struct DeviceRow {
+    peer_id: &'static str,
+    bound_at: &'static str,
+}
+
+impl BoundDeviceRow for DeviceRow {
+    fn peer_id(&self) -> &str {
+        self.peer_id
+    }
+
+    fn bound_at(&self) -> &str {
+        self.bound_at
+    }
+}
+
+#[test]
+fn sort_peer_ids_is_ascii_lexicographic() {
+    let ids = vec![
+        "peer-b".to_string(),
+        "peer-a".to_string(),
+        "peer-c".to_string(),
+    ];
+    assert_eq!(sort_peer_ids(ids), vec!["peer-a", "peer-b", "peer-c"]);
+}
+
+#[test]
+fn sort_bound_devices_orders_by_peer_then_bound_at() {
+    let rows = vec![
+        DeviceRow {
+            peer_id: "b",
+            bound_at: "2026-01-01 00:00:02",
+        },
+        DeviceRow {
+            peer_id: "a",
+            bound_at: "2026-01-01 00:00:02",
+        },
+        DeviceRow {
+            peer_id: "a",
+            bound_at: "2026-01-01 00:00:01",
+        },
+    ];
+    let sorted = sort_bound_devices(rows);
+    let got: Vec<(&str, &str)> = sorted.iter().map(|r| (r.peer_id(), r.bound_at())).collect();
+    assert_eq!(
+        got,
+        vec![
+            ("a", "2026-01-01 00:00:01"),
+            ("a", "2026-01-01 00:00:02"),
+            ("b", "2026-01-01 00:00:02"),
+        ]
+    );
+}

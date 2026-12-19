@@ -401,9 +401,18 @@ pub fn sort_contacts(
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn sort_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
-    let mut sorted = peer_ids;
-    sorted.sort();
-    sorted
+    crate::sort::sort_peer_ids(peer_ids)
+}
+
+#[flutter_rust_bridge::frb(ignore)]
+impl crate::sort::BoundDeviceRow for MobileDeviceInfo {
+    fn peer_id(&self) -> &str {
+        &self.peer_id
+    }
+
+    fn bound_at(&self) -> &str {
+        &self.bound_at
+    }
 }
 
 /// Sort bound devices the way the TUI does: peer ID first, then `bound_at`
@@ -412,15 +421,8 @@ pub fn sort_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
 /// lexicographic order matches chronological order).
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
-pub fn sort_devices(mut devices: Vec<MobileDeviceInfo>) -> Vec<MobileDeviceInfo> {
-    devices.sort_by(|a, b| {
-        let by_peer = a.peer_id.cmp(&b.peer_id);
-        if by_peer != std::cmp::Ordering::Equal {
-            return by_peer;
-        }
-        a.bound_at.cmp(&b.bound_at)
-    });
-    devices
+pub fn sort_devices(devices: Vec<MobileDeviceInfo>) -> Vec<MobileDeviceInfo> {
+    crate::sort::sort_bound_devices(devices)
 }
 
 /// One contact's searchable identity, as exposed to Flutter for filtering.

@@ -69,6 +69,32 @@ pub fn sort_rows_by_column<T: SortableRow>(
     keyed.into_iter().map(|(row, _)| row).collect()
 }
 
+/// Sort peer IDs in canonical ASCII lexicographic order.
+#[must_use]
+pub fn sort_peer_ids(mut peer_ids: Vec<String>) -> Vec<String> {
+    peer_ids.sort();
+    peer_ids
+}
+
+/// A bound-device row sortable by peer ID then bind timestamp.
+pub trait BoundDeviceRow {
+    /// Peer/device ID.
+    fn peer_id(&self) -> &str;
+    /// Canonical `%Y-%m-%d %H:%M:%S` bind timestamp.
+    fn bound_at(&self) -> &str;
+}
+
+/// Sort bound devices by peer ID, then `bound_at`.
+#[must_use]
+pub fn sort_bound_devices<T: BoundDeviceRow>(mut devices: Vec<T>) -> Vec<T> {
+    devices.sort_by(|a, b| {
+        a.peer_id()
+            .cmp(b.peer_id())
+            .then_with(|| a.bound_at().cmp(b.bound_at()))
+    });
+    devices
+}
+
 #[cfg(test)]
 #[path = "../tests/unit/unit_sort.rs"]
 mod tests;
