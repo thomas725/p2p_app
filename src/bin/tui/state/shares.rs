@@ -135,8 +135,8 @@ impl AppState {
             self.share_peer_selection = 0;
             return;
         }
-        if let Some(peer) = preferred
-            && let Some(idx) = ids.iter().position(|id| id == peer)
+        if let Some(selected) = p2p_app::connected::select_preferred_peer(&ids, preferred)
+            && let Some(idx) = ids.iter().position(|id| id == selected)
         {
             self.share_peer_selection = idx;
             return;
