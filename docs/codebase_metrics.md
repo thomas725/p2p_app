@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       203 |
-| Total Rust Lines      |    61,356 |
-| Total Rust Chars      | 2,328,117 |
-| Avg Lines/Rust File   |       302 |
-| Avg Chars/Rust File   |    11,468 |
+| Total Rust Files      |       199 |
+| Total Rust Lines      |    61,352 |
+| Total Rust Chars      | 2,327,983 |
+| Avg Lines/Rust File   |       308 |
+| Avg Chars/Rust File   |    11,698 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,538 |
 | Total Dart Chars      | 1,295,251 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 286 files, 102,960 lines, 3,663,124 characters
+**Grand Total:** 282 files, 102,956 lines, 3,662,990 characters
 
 ## Rust Source Files
 
@@ -79,10 +79,8 @@
 | src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/api/notices         | friend.rs              |     1 |  3382 |   101 |        - |       - | Source file                                        |
 | src/api/notices         | group.rs               |     1 |  2015 |    65 |        - |       - | Source file                                        |
-| src/api/notices         | location.rs            |     1 |  1073 |    29 |        - |       - | Source file                                        |
 | src/api/notices         | message.rs             |     1 |  2493 |    77 |        - |       - | Source file                                        |
-| src/api/notices         | mod.rs                 |     1 |  3722 |   124 |        - |       - | Module declarations                                |
-| src/api/notices         | network.rs             |     1 |   945 |    29 |        - |       - | Network size classification                        |
+| src/api/notices         | mod.rs                 |     1 |  5674 |   180 |        - |       - | Module declarations                                |
 | src/api/notices         | share.rs               |     2 |  9419 |   278 |        - |       - | Source file                                        |
 | src/api/notices         | ui.rs                  |     1 |   861 |    29 |        - |       - | Source file                                        |
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
@@ -142,11 +140,9 @@
 | src/files               | gc.rs                  |     3 |  8029 |   197 |        - |       - | Source file                                        |
 | src/files               | receive.rs             |     6 |  6578 |   176 |        - |       - | Source file                                        |
 | src/fmt/notices         | group.rs               |     1 |  2074 |    71 |        - |       - | Source file                                        |
-| src/fmt/notices         | location.rs            |     1 |  1002 |    29 |        - |       - | Source file                                        |
 | src/fmt/notices         | message.rs             |     2 |  4138 |   143 |        - |       - | Source file                                        |
-| src/fmt/notices         | mod.rs                 |     1 |   798 |    33 |        - |       - | Module declarations                                |
+| src/fmt/notices         | mod.rs                 |     1 |  3017 |   101 |        - |       - | Module declarations                                |
 | src/fmt/notices         | peer.rs                |     2 |  3736 |   128 |        - |       - | Source file                                        |
-| src/fmt/notices         | settings.rs            |     1 |  1285 |    41 |        - |       - | Source file                                        |
 | src/fmt/notices         | share.rs               |     2 | 15606 |   495 |        - |       - | Source file                                        |
 | src/friend_request      | queue.rs               |     2 |  2803 |    84 |        - |       - | Source file                                        |
 | src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
@@ -230,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 203 files, 61,356 lines, 2,328,117 characters
+**Total:** 199 files, 61,352 lines, 2,327,983 characters
 
 ## Rust Test Files
 
@@ -269,7 +265,7 @@
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | nickname_validation.rs             |     9 |   255 |     1 | Test file                             |
 | tests  | notice_fmt.rs                      |   144 |  4699 |     2 | Test file                             |
-| tests  | notice_placeholders.rs             |    96 |  3099 |     2 | Test file                             |
+| tests  | notice_placeholders.rs             |    98 |  3243 |     2 | Test file                             |
 | tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
@@ -346,7 +342,7 @@
 | unit   | unit_types.rs                      |   520 | 16811 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 109 test files, 54,662 lines, 1,872,230 characters
+**Total:** 109 test files, 54,664 lines, 1,872,374 characters
 
 ## Dart Source Files
 
