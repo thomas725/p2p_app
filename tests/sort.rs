@@ -71,3 +71,16 @@ fn select_connected_peer_prefers_still_connected_else_first_sorted() {
     let none = p2p_app::mobile_api::select_connected_peer(vec![], Some("peer-a".to_string()));
     assert_eq!(none, None);
 }
+
+#[test]
+fn select_connected_peer_sorts_and_dedupes_unsorted_input() {
+    let selected = p2p_app::mobile_api::select_connected_peer(
+        vec![
+            "peer-b".to_string(),
+            "peer-a".to_string(),
+            "peer-b".to_string(),
+        ],
+        Some("missing".to_string()),
+    );
+    assert_eq!(selected.as_deref(), Some("peer-a"));
+}
