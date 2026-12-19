@@ -1,3 +1,5 @@
+use super::state::AppState;
+
 /// Map a wheel notch to the arrow key that drives list selection.
 pub(super) fn wheel_selection_key(scroll_dir: &str) -> Option<crossterm::event::KeyCode> {
     match scroll_dir {
@@ -29,4 +31,12 @@ pub(super) fn compute_new_peer_selection(
         crossterm::event::KeyCode::End => last,
         _ => current_selection,
     }
+}
+
+pub(super) fn expected_peer_page_size(state: &AppState) -> usize {
+    state.chat_area_height.saturating_sub(2).max(1)
+}
+
+pub(super) fn expected_group_page_size(state: &AppState) -> usize {
+    state.chat_area_height.saturating_sub(1).max(1)
 }

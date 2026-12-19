@@ -278,20 +278,10 @@ fn scroll_log_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
 /// `page_size` is the number of data rows that fit the visible viewport. The
 /// peer table lives in the content area `chat_area_height + 1`: minus 1 for the
 /// in-block hint row, 2 for the block borders, and 1 for the header row.
-fn expected_peer_page_size(state: &AppState) -> usize {
-    state.chat_area_height.saturating_sub(2).max(1)
-}
-
-/// Number of data rows that fit the Groups list viewport.
-///
-/// The list needs the content chunk (`chat_area_height + 2`) minus the two
-/// block borders and the hint row, i.e. `chat_area_height - 1`. Using the peer
-/// page size here made `PageDown` step one row short.
-fn expected_group_page_size(state: &AppState) -> usize {
-    state.chat_area_height.saturating_sub(1).max(1)
-}
-
-pub(super) use super::scroll_selection::{compute_new_peer_selection, wheel_selection_key};
+pub(super) use super::scroll_selection::{
+    compute_new_peer_selection, expected_group_page_size, expected_peer_page_size,
+    wheel_selection_key,
+};
 
 fn scroll_peers_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
     let page_size = expected_peer_page_size(state);
