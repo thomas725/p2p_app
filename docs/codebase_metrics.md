@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       204 |
-| Total Rust Lines      |    61,359 |
-| Total Rust Chars      | 2,328,268 |
-| Avg Lines/Rust File   |       300 |
-| Avg Chars/Rust File   |    11,413 |
+| Total Rust Files      |       203 |
+| Total Rust Lines      |    61,356 |
+| Total Rust Chars      | 2,328,117 |
+| Avg Lines/Rust File   |       302 |
+| Avg Chars/Rust File   |    11,468 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,538 |
 | Total Dart Chars      | 1,295,251 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 287 files, 102,963 lines, 3,663,275 characters
+**Grand Total:** 286 files, 102,960 lines, 3,663,124 characters
 
 ## Rust Source Files
 
@@ -81,9 +81,8 @@
 | src/api/notices         | group.rs               |     1 |  2015 |    65 |        - |       - | Source file                                        |
 | src/api/notices         | location.rs            |     1 |  1073 |    29 |        - |       - | Source file                                        |
 | src/api/notices         | message.rs             |     1 |  2493 |    77 |        - |       - | Source file                                        |
-| src/api/notices         | mod.rs                 |     1 |  2907 |   102 |        - |       - | Module declarations                                |
+| src/api/notices         | mod.rs                 |     1 |  3722 |   124 |        - |       - | Module declarations                                |
 | src/api/notices         | network.rs             |     1 |   945 |    29 |        - |       - | Network size classification                        |
-| src/api/notices         | settings.rs            |     1 |   849 |    23 |        - |       - | Source file                                        |
 | src/api/notices         | share.rs               |     2 |  9419 |   278 |        - |       - | Source file                                        |
 | src/api/notices         | ui.rs                  |     1 |   861 |    29 |        - |       - | Source file                                        |
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
@@ -127,8 +126,8 @@
 | src/bin/tui             | peers.rs               |     6 |  3313 |    96 |        - |       - | Peer management & tracking                         |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7813 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 18713 |   487 |        - |       - | Source file                                        |
-| src/bin/tui             | scroll_handlers.rs     |     4 | 21303 |   572 |        - |       - | Scroll & hover-aware navigation                    |
-| src/bin/tui             | scroll_selection.rs    |     3 |  1845 |    54 |        - |       - | Source file                                        |
+| src/bin/tui             | scroll_handlers.rs     |     4 | 20942 |   559 |        - |       - | Scroll & hover-aware navigation                    |
+| src/bin/tui             | scroll_selection.rs    |     3 |  2089 |    65 |        - |       - | Source file                                        |
 | src/bin/tui             | settings_actions.rs    |     4 |  8981 |   227 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/bin/tui             | state.rs               |     4 | 31286 |   667 |        - |       - | Shared application state                           |
@@ -231,7 +230,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 204 files, 61,359 lines, 2,328,268 characters
+**Total:** 203 files, 61,356 lines, 2,328,117 characters
 
 ## Rust Test Files
 
