@@ -2602,6 +2602,28 @@ class FakeNodeApi implements NodeApi {
   )?
   sortContactsOverride;
 
+  Future<String?> Function({required List<String> peerIds, String? preferred})?
+  selectConnectedPeerOverride;
+
+  @override
+  Future<String?> selectConnectedPeer({
+    required List<String> peerIds,
+    String? preferred,
+  }) async {
+    _record('selectConnectedPeer', {
+      'peerIds': peerIds,
+      'preferred': preferred,
+    });
+    final override = selectConnectedPeerOverride;
+    if (override != null) {
+      return override(peerIds: peerIds, preferred: preferred);
+    }
+    final sorted = peerIds.toSet().toList()..sort();
+    if (sorted.isEmpty) return null;
+    if (preferred != null && sorted.contains(preferred)) return preferred;
+    return sorted.first;
+  }
+
   @override
   Future<List<ContactFilterInput>> filterContacts({
     required List<ContactFilterInput> contacts,

@@ -1863,6 +1863,17 @@ class HttpNodeApi implements NodeApi {
   );
 
   @override
+  Future<String?> selectConnectedPeer({
+    required List<String> peerIds,
+    String? preferred,
+  }) async =>
+      await _call('selectConnectedPeer', {
+            'peerIds': peerIds,
+            'preferred': preferred,
+          })
+          as String?;
+
+  @override
   Future<List<ContactFilterInput>> filterContacts({
     required List<ContactFilterInput> contacts,
     required String query,

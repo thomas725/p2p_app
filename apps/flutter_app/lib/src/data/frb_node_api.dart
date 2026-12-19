@@ -1047,6 +1047,17 @@ class FrbNodeApi implements NodeApi {
   );
 
   @override
+  Future<String?> selectConnectedPeer({
+    required List<String> peerIds,
+    String? preferred,
+  }) async {
+    final sorted = peerIds.toSet().toList()..sort();
+    if (sorted.isEmpty) return null;
+    if (preferred != null && sorted.contains(preferred)) return preferred;
+    return sorted.first;
+  }
+
+  @override
   Future<List<ContactFilterInput>> filterContacts({
     required List<ContactFilterInput> contacts,
     required String query,

@@ -762,6 +762,11 @@ abstract class NodeApi {
     required bool ascending,
   });
 
+  Future<String?> selectConnectedPeer({
+    required List<String> peerIds,
+    String? preferred,
+  });
+
   Future<List<ContactFilterInput>> filterContacts({
     required List<ContactFilterInput> contacts,
     required String query,
