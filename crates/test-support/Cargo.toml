@@ -1,9 +1,0 @@
-[package]
-name = "p2p-app-test-support"
-version = "0.1.0"
-edition = "2024"
-publish = false
-
-[dependencies]
-p2p_app = { path = "../..", default-features = false, features = ["basic"] }
-tempfile = "3.26"
