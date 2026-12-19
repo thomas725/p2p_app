@@ -28,6 +28,18 @@ pub fn group_leave_failed_notice(err: &str) -> String {
     format!("Failed to leave group: {err}")
 }
 
+/// Title for the local group-leave confirmation dialog.
+#[must_use]
+pub fn group_leave_confirm_title(display_name: &str) -> String {
+    format!("Leave group \"{display_name}\"?")
+}
+
+/// Body for the local group-leave confirmation dialog.
+#[must_use]
+pub const fn group_leave_confirm_body() -> &'static str {
+    "This deletes the group and its history from this device. Other members keep their copy."
+}
+
 /// Validation notice when a message body is empty.
 #[must_use]
 pub const fn message_body_empty_notice() -> &'static str {

@@ -74,3 +74,15 @@ fn share_delete_notices_are_stable() {
         "Share deleted: Docs"
     );
 }
+
+#[test]
+fn group_leave_confirm_strings_are_stable() {
+    assert_eq!(
+        p2p_app::fmt::group_leave_confirm_title("Team"),
+        "Leave group \"Team\"?"
+    );
+    assert_eq!(
+        p2p_app::fmt::group_leave_confirm_body(),
+        "This deletes the group and its history from this device. Other members keep their copy."
+    );
+}

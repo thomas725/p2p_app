@@ -28,6 +28,18 @@ pub fn group_leave_failed_notice(err: &str) -> String {
     crate::fmt::group_leave_failed_notice(err)
 }
 
+/// Title for the local group-leave confirmation dialog.
+#[must_use]
+pub fn group_leave_confirm_title(display_name: &str) -> String {
+    crate::fmt::group_leave_confirm_title(display_name)
+}
+
+/// Body for the local group-leave confirmation dialog.
+#[must_use]
+pub const fn group_leave_confirm_body() -> &'static str {
+    crate::fmt::group_leave_confirm_body()
+}
+
 /// Canonical error text shown when sending a group message fails.
 #[must_use]
 pub fn group_send_failed_notice(err: &str) -> String {

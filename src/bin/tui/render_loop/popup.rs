@@ -26,11 +26,11 @@ pub(super) fn render_popup_text(state: &AppState) -> Option<String> {
         .or_else(|| {
             state.group_leave_prompt.as_ref().map(|p| {
                 format!(
-                    "Leave group \"{}\"?\n\
-                     \nThis deletes the group and its history from this device. \
-                     Other members keep their copy.\n\
+                    "{}\n\
+                     \n{}\n\
                      \n{hint}",
-                    p.display_name,
+                    p2p_app::fmt::group_leave_confirm_title(&p.display_name),
+                    p2p_app::fmt::group_leave_confirm_body(),
                     hint = PROMPT_CONFIRM_HINT,
                 )
             })
