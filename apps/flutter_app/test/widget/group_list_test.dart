@@ -179,7 +179,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // The confirmation spells out that leaving is local-only.
-    expect(find.text('Leave "Rust Enthusiasts"?'), findsOneWidget);
+    expect(find.text('Leave group "Rust Enthusiasts"?'), findsOneWidget);
     expect(
       find.text(
         'This deletes the group and its history from this device. '

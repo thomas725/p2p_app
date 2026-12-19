@@ -51,18 +51,30 @@ class _GroupListState extends State<GroupList> {
   Future<void> _confirmLeave(MobileGroup group) async {
     final leave = widget.onDeleteGroup;
     if (leave == null) return;
+    final title = await resolveNotice(
+      () =>
+          widget.nodeApi.groupLeaveConfirmTitle(displayName: group.displayName),
+      fallback: 'Leave group "${group.displayName}"?',
+    );
+    final body = await resolveNotice(
+      widget.nodeApi.groupLeaveConfirmBody,
+      fallback:
+          'This deletes the group and its history from this device. Other members keep their copy.',
+    );
+    final cancelLabel = await resolveNotice(
+      widget.nodeApi.deleteMessageCancelButton,
+      fallback: 'Cancel',
+    );
+    if (!mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text('Leave "${group.displayName}"?'),
-        content: const Text(
-          'This deletes the group and its history from this device. '
-          'Other members keep their copy.',
-        ),
+        title: Text(title),
+        content: Text(body),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(cancelLabel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
