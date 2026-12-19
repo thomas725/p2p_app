@@ -1355,6 +1355,40 @@ async fn test_back_tab_out_of_contacts_search_finalizes_the_query() {
 }
 
 #[tokio::test]
+async fn test_esc_clears_contacts_search_and_restores_contacts() {
+    let mut state = app_state_with_peers(3);
+    state.active_tab = 1;
+    state.contacts_all = state.contacts.clone();
+    let mut session = KeySession::new(state);
+
+    assert!(!session.press_char('/').await);
+    assert!(!session.type_text("peer1").await);
+    {
+        let s = session.state.lock().await;
+        assert!(s.is_searching_contacts());
+        assert_eq!(s.contact_search, "peer1");
+        assert_eq!(s.contacts.len(), 1);
+    }
+
+    assert!(!session.press_code(KeyCode::Esc).await);
+    {
+        let s = session.state.lock().await;
+        assert!(!s.is_searching_contacts());
+        assert_eq!(s.contact_search, "");
+        assert_eq!(s.chat_input.lines().join("\n"), "");
+        assert_eq!(
+            s.contacts.len(),
+            3,
+            "Esc should clear the filter and restore contacts"
+        );
+    }
+    assert!(
+        !session.frame_text().await.contains("Search Contacts"),
+        "search box should close after Esc"
+    );
+}
+
+#[tokio::test]
 async fn test_ctrl_w_closes_peer_info_tab() {
     let state = Arc::new(Mutex::new(test_app_state()));
     {
