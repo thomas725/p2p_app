@@ -136,3 +136,11 @@ fn share_upload_no_bytes_notice_is_stable() {
         "No bytes to upload."
     );
 }
+
+#[test]
+fn direct_invite_notices_are_stable() {
+    assert_eq!(
+        p2p_app::api::direct_invite_not_accepted_notice("bad sig"),
+        "Invite not accepted: bad sig"
+    );
+}
