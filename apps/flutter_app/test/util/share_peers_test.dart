@@ -122,5 +122,33 @@ void main() {
       ], 'missing');
       expect(selected, 'peer-a');
     });
+
+    test(
+      'keeps preferred peer across changed peer lists when still connected',
+      () async {
+        final previous = nodeApi;
+        final fake = FakeNodeApi();
+        nodeApi = fake;
+        addTearDown(() => nodeApi = previous);
+
+        final first = await resolveConnectedPeerId(const [
+          'peer-b',
+          'peer-a',
+        ], 'peer-b');
+        final afterJoin = await resolveConnectedPeerId(const [
+          'peer-c',
+          'peer-a',
+          'peer-b',
+        ], 'peer-b');
+        final afterDisconnect = await resolveConnectedPeerId(const [
+          'peer-c',
+          'peer-a',
+        ], 'peer-b');
+
+        expect(first, 'peer-b');
+        expect(afterJoin, 'peer-b');
+        expect(afterDisconnect, 'peer-a');
+      },
+    );
   });
 }
