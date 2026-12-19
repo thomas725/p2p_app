@@ -62,3 +62,15 @@ fn share_delete_confirm_strings_are_stable() {
         "This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy."
     );
 }
+
+#[test]
+fn share_delete_notices_are_stable() {
+    assert_eq!(
+        p2p_app::api::share_delete_failed_notice("boom"),
+        "Could not delete share: boom"
+    );
+    assert_eq!(
+        p2p_app::api::share_deleted_notice("Docs"),
+        "Share deleted: Docs"
+    );
+}
