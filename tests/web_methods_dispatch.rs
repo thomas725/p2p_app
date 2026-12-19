@@ -16,8 +16,13 @@ fn assert_dispatch_cases(cases: &[(&str, serde_json::Value, serde_json::Value)])
     }
 }
 
-#[allow(clippy::too_many_lines)]
 fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
+    let mut cases = placeholder_and_label_cases_a();
+    cases.extend(placeholder_and_label_cases_a_tail());
+    cases
+}
+
+fn placeholder_and_label_cases_a() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
     vec![
         (
             "offlineLabel",
@@ -241,6 +246,12 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!({"revision": 3}),
             json!(p2p_app::api::share_revision_submitted_notice(3)),
         ),
+    ]
+}
+
+fn placeholder_and_label_cases_a_tail() -> Vec<(&'static str, serde_json::Value, serde_json::Value)>
+{
+    vec![
         (
             "shareManifestStaleForPublishNotice",
             json!({"shareId": "share-a"}),
