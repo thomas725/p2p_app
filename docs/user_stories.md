@@ -80,6 +80,11 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Share discovery:** As a user, I can discover shares offered by a connected
   peer and explicitly add one. (Flutter share discovery; TUI Shares
   `f`/`j`/`k`/Enter; `share_discovery_test.dart`, shares tests)
+
+- **Share peer selection:** As a user, share network/publish/discovery actions
+  target a connected peer from a canonical Rust-sorted list (preferred peer kept
+  when still connected, otherwise first). (Rust selectConnectedPeer/sort tests;
+  web dispatch case; Flutter share peer util/widget tests)
 - **Share empty states:** As a user, share list/detail/discovery views show
   clear empty-state, no-manifest, no-peers, and last-event labels (Rust-owned)
   across frontends. (TUI shares render tests; Flutter share
