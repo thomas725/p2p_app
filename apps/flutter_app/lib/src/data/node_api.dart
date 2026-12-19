@@ -516,6 +516,8 @@ abstract class NodeApi {
   Future<String> deleteMessageCancelButton();
   Future<String> shareDeleteConfirmTitle({required String name});
   Future<String> shareDeleteConfirmBody();
+  Future<String> groupLeaveConfirmTitle({required String displayName});
+  Future<String> groupLeaveConfirmBody();
   Future<String> friendRequestsSectionLabel({required int count});
   Future<String> friendsSectionLabel({required int count});
   Future<String> discoveredPeersSectionLabel({required int count});

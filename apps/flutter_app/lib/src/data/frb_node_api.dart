@@ -700,6 +700,14 @@ class FrbNodeApi implements NodeApi {
       'This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy.';
 
   @override
+  Future<String> groupLeaveConfirmTitle({required String displayName}) async =>
+      'Leave group "$displayName"?';
+
+  @override
+  Future<String> groupLeaveConfirmBody() async =>
+      'This deletes the group and its history from this device. Other members keep their copy.';
+
+  @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       'Friend requests ($count)';
 

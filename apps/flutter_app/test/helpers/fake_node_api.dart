@@ -1840,6 +1840,14 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> groupLeaveConfirmTitle({required String displayName}) async =>
+      'Leave group "$displayName"?';
+
+  @override
+  Future<String> groupLeaveConfirmBody() async =>
+      'This deletes the group and its history from this device. Other members keep their copy.';
+
+  @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       'Friend requests ($count)';
 

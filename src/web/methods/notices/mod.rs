@@ -91,6 +91,8 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "friendRequestSendFailedNotice"
                 | "groupLeftNotice"
                 | "groupLeaveFailedNotice"
+                | "groupLeaveConfirmTitle"
+                | "groupLeaveConfirmBody"
                 | "messagesCopiedNotice"
                 | "dmSendFailedNotice"
                 | "groupSendFailedNotice"
@@ -250,6 +252,16 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         | "friendRequestSendFailedNotice" => peer_action_notices(method, params),
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
+        "groupLeaveConfirmTitle" => {
+            #[derive(serde::Deserialize)]
+            #[serde(rename_all = "camelCase")]
+            struct P {
+                display_name: String,
+            }
+            let p: P = parse(params)?;
+            ok(api::group_leave_confirm_title(&p.display_name))
+        }
+        "groupLeaveConfirmBody" => ok(api::group_leave_confirm_body().to_owned()),
         other => shares::share_notices(other, params),
     }
 }
