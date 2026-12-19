@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       199 |
-| Total Rust Lines      |    61,364 |
-| Total Rust Chars      | 2,328,245 |
+| Total Rust Lines      |    61,393 |
+| Total Rust Chars      | 2,329,070 |
 | Avg Lines/Rust File   |       308 |
-| Avg Chars/Rust File   |    11,699 |
+| Avg Chars/Rust File   |    11,703 |
 | Total Dart Files      |        78 |
 | Total Dart Lines      |    40,538 |
 | Total Dart Chars      | 1,295,251 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 282 files, 102,968 lines, 3,663,252 characters
+**Grand Total:** 282 files, 102,997 lines, 3,664,077 characters
 
 ## Rust Source Files
 
@@ -36,7 +36,7 @@
 | src                     | contacts.rs            |     4 | 16007 |   448 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
 | src                     | dht_routing_cache.rs   |     4 |  7458 |   247 |        - |       - | Source file                                        |
-| src                     | direct_invite.rs       |     4 | 15732 |   419 |        - |       - | Source file                                        |
+| src                     | direct_invite.rs       |     4 | 15752 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
 | src                     | file_transfer.rs       |     5 | 17881 |   451 |        - |       - | Source file                                        |
@@ -50,7 +50,7 @@
 | src                     | location.rs            |     5 | 20747 |   574 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     4 | 10591 |   273 |        - |       - | Message persistence & retrieval                    |
-| src                     | mobile_api.rs          |     4 | 25039 |   685 |        - |       - | Mobile FRB API surface                             |
+| src                     | mobile_api.rs          |     4 | 25056 |   687 |        - |       - | Mobile FRB API surface                             |
 | src                     | mobile_node.rs         |     6 | 27660 |   679 |        - |       - | Mobile node lifecycle & swarm                      |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
@@ -64,7 +64,7 @@
 | src                     | settings.rs            |     4 | 16403 |   439 |        - |       - | Source file                                        |
 | src                     | shares.rs              |     3 | 14926 |   446 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
-| src                     | sort.rs                |     3 |  2787 |    74 |        - |       - | Source file                                        |
+| src                     | sort.rs                |     3 |  3496 |   100 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs       |     6 |  9686 |   243 |        - |       - | Network event translation                          |
 | src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
@@ -103,7 +103,7 @@
 | src/bin/tui             | group_actions.rs       |     5 |  3206 |    78 |        - |       - | Source file                                        |
 | src/bin/tui             | group_message_load.rs  |     3 |  3695 |    94 |        - |       - | Source file                                        |
 | src/bin/tui             | init.rs                |     4 |  4274 |   124 |        - |       - | Source file                                        |
-| src/bin/tui             | input_processor.rs     |     7 | 20689 |   519 |        - |       - | Input event routing & processing                   |
+| src/bin/tui             | input_processor.rs     |     7 | 20759 |   520 |        - |       - | Input event routing & processing                   |
 | src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
 | src/bin/tui             | keys.rs                |     3 |  3734 |   108 |        - |       - | Source file                                        |
 | src/bin/tui             | location_export.rs     |     5 | 20927 |   557 |        - |       - | Source file                                        |
@@ -122,7 +122,7 @@
 | src/bin/tui             | peers.rs               |     6 |  3313 |    96 |        - |       - | Peer management & tracking                         |
 | src/bin/tui             | prompt_actions.rs      |     5 |  7813 |   220 |        - |       - | Source file                                        |
 | src/bin/tui             | prompts.rs             |     4 | 18713 |   487 |        - |       - | Source file                                        |
-| src/bin/tui             | scroll_handlers.rs     |     4 | 20399 |   540 |        - |       - | Scroll & hover-aware navigation                    |
+| src/bin/tui             | scroll_handlers.rs     |     4 | 20408 |   540 |        - |       - | Scroll & hover-aware navigation                    |
 | src/bin/tui             | scroll_selection.rs    |     3 |  2612 |    84 |        - |       - | Source file                                        |
 | src/bin/tui             | settings_actions.rs    |     4 |  8981 |   227 |        - |       - | Source file                                        |
 | src/bin/tui             | shares.rs              |     4 | 19443 |   469 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
@@ -226,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 199 files, 61,364 lines, 2,328,245 characters
+**Total:** 199 files, 61,393 lines, 2,329,070 characters
 
 ## Rust Test Files
 
@@ -245,7 +245,7 @@
 | tests  | files_chip.rs                      |    14 |   423 |     2 | Test file                             |
 | tests  | files_helpers.rs                   |    17 |   471 |     1 | Test file                             |
 | tests  | files_id.rs                        |    11 |   315 |     1 | Test file                             |
-| tests  | fmt.rs                             |   414 | 11443 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   421 | 11696 |     2 | fmt module tests                      |
 | tests  | fmt_hex.rs                         |     8 |   191 |     1 | Test file                             |
 | tests  | fmt_ids.rs                         |    11 |   393 |     1 | Test file                             |
 | tests  | fmt_now.rs                         |     9 |   224 |     1 | Test file                             |
@@ -278,6 +278,7 @@
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
 | tests  | shares_snapshot.rs                 |    30 |  1180 |     4 | Test file                             |
 | tests  | shares_store.rs                    |    52 |  1796 |     4 | Test file                             |
+| tests  | sort.rs                            |    55 |  1294 |     3 | Test file                             |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
 | tests  | tui_binary_integration.rs          |   313 |  9819 |     3 | TUI binary integration tests          |
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
@@ -292,23 +293,23 @@
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1183 | 43785 |     4 | Unit tests for TUI click handlers     |
-| unit   | unit_bin_tui_command_processor.rs  |  2998 | 101441 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11670 | 413785 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_command_processor.rs  |  3033 | 102664 |     5 | Unit tests for TUI command processor  |
+| unit   | unit_bin_tui_input_processor.rs    | 11720 | 415339 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
 | unit   | unit_bin_tui_render_loop_layout.rs |   179 |  6343 |     2 | Test file                             |
 | unit   | unit_bin_tui_render_loop_mod.rs    |   692 | 25146 |     4 | Unit tests for TUI render loop        |
-| unit   | unit_bin_tui_scroll_handlers.rs    |  1008 | 33092 |     4 | Unit tests for TUI scroll handlers    |
-| unit   | unit_bin_tui_state.rs              |  2073 | 70012 |     3 | Unit tests for TUI state              |
+| unit   | unit_bin_tui_scroll_handlers.rs    |  1008 | 33128 |     4 | Unit tests for TUI scroll handlers    |
+| unit   | unit_bin_tui_state.rs              |  2136 | 72240 |     3 | Unit tests for TUI state              |
 | unit   | unit_bin_tui_test_helpers.rs       |   240 |  8612 |     5 | Unit tests for TUI test helpers       |
 | unit   | unit_blocklist.rs                  |   112 |  3932 |     3 | Test file                             |
 | unit   | unit_call_media.rs                 |   147 |  4701 |     3 | Test file                             |
 | unit   | unit_calls.rs                      |    90 |  2955 |     1 | calls module tests                    |
 | unit   | unit_connected.rs                  |   166 |  5463 |     3 | Unit tests for connected module       |
-| unit   | unit_contacts.rs                   |   534 | 17942 |     4 | contacts module tests                 |
+| unit   | unit_contacts.rs                   |   580 | 19035 |     4 | contacts module tests                 |
 | unit   | unit_db.rs                         |   312 |  9860 |     3 | Unit tests for database module        |
-| unit   | unit_direct_invite.rs              |   222 |  7365 |     3 | Test file                             |
+| unit   | unit_direct_invite.rs              |   238 |  7917 |     3 | Test file                             |
 | unit   | unit_dm_outbox.rs                  |   171 |  5813 |     4 | Test file                             |
 | unit   | unit_e2e.rs                        |   353 | 13250 |     3 | Test file                             |
 | unit   | unit_file_transfer.rs              |   276 |  9628 |     4 | Test file                             |
@@ -320,7 +321,7 @@
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
-| unit   | unit_mobile_api.rs                 |   700 | 22319 |     3 | Test file                             |
+| unit   | unit_mobile_api.rs                 |   726 | 23026 |     3 | Test file                             |
 | unit   | unit_mobile_node.rs                |  1293 | 41541 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   559 | 18550 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
@@ -332,7 +333,7 @@
 | unit   | unit_reply.rs                      |   230 |  8222 |     3 | Test file                             |
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
 | unit   | unit_shares.rs                     |  2148 | 78064 |     6 | shares module tests                   |
-| unit   | unit_sort.rs                       |   123 |  2770 |     3 | Test file                             |
+| unit   | unit_sort.rs                       |   177 |  4031 |     3 | Test file                             |
 | unit   | unit_swarm_handler.rs              |   584 | 19512 |     4 | Unit tests for swarm_handler module   |
 | unit   | unit_transcript.rs                 |   120 |  3371 |     3 | Test file                             |
 | unit   | unit_tui_helpers.rs                |   531 | 17558 |     5 | Unit tests for TUI helpers            |
@@ -342,7 +343,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2496 | 84727 |     9 | Test file                             |
 
-**Total:** 109 test files, 55,091 lines, 1,885,295 characters
+**Total:** 110 test files, 55,443 lines, 1,895,496 characters
 
 ## Dart Source Files
 
@@ -460,7 +461,7 @@
 | util    | reply_test.dart                         |   339 |  8978 |     7 | Dart test file                        |
 | util    | share_peers_test.dart                   |    41 |  1144 |     4 | Dart test file                        |
 | widget  | attachment_chip_test.dart               |    91 |  2630 |     7 | Attachment chip widget tests          |
-| widget  | broadcast_chat_test.dart                |   398 | 12858 |    12 | Dart test file                        |
+| widget  | broadcast_chat_test.dart                |   467 | 15186 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                   |   741 | 22445 |    12 | Call screen widget tests              |
 | widget  | contact_list_test.dart                  |  1101 | 36438 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart                |    75 |  2138 |     3 | Device-binding prompt tests           |
@@ -496,7 +497,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,385 lines, 734,314 characters
+**Total:** 62 test files, 23,454 lines, 736,642 characters
 
 ## Kotlin Source Files
 
