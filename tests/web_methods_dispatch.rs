@@ -134,6 +134,16 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::group_invite_failed_notice("boom")),
         ),
         (
+            "groupCreateFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::group_create_failed_notice("boom")),
+        ),
+        (
+            "groupJoinedNotice",
+            json!({"displayName": "Team"}),
+            json!(p2p_app::fmt::group_joined_notice("Team")),
+        ),
+        (
             "messageEditFailedNotice",
             json!({"error": "boom"}),
             json!(p2p_app::fmt::message_edit_failed_notice("boom")),
