@@ -134,6 +134,11 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::group_invite_failed_notice("boom")),
         ),
         (
+            "groupLeaveFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::group_leave_failed_notice("boom")),
+        ),
+        (
             "groupCreateFailedNotice",
             json!({"error": "boom"}),
             json!(p2p_app::fmt::group_create_failed_notice("boom")),
@@ -152,6 +157,16 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             "messageDeleteFailedNotice",
             json!({"error": "boom"}),
             json!(p2p_app::fmt::message_delete_failed_notice("boom")),
+        ),
+        (
+            "messageDeleteSummaryNotice",
+            json!({"deleted": 1, "failed": 2}),
+            json!(p2p_app::api::message_delete_summary_notice(1, 2)),
+        ),
+        (
+            "messagesCopiedNotice",
+            json!({"count": 2}),
+            json!(p2p_app::api::messages_copied_notice(2)),
         ),
         (
             "deviceIntroSendFailedNotice",
