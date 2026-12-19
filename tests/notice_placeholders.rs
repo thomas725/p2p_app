@@ -108,3 +108,11 @@ fn share_create_notices_are_stable() {
         "Share created: Docs"
     );
 }
+
+#[test]
+fn share_snapshot_notices_are_stable() {
+    assert_eq!(
+        p2p_app::api::share_snapshot_failed_notice("boom"),
+        "Could not snapshot share folder: boom"
+    );
+}
