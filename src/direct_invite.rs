@@ -407,7 +407,7 @@ pub fn generate_default() -> color_eyre::Result<DirectInviteSummary> {
 #[must_use]
 pub fn generated_notice(summary: &DirectInviteSummary) -> String {
     format!(
-        "Direct invite (valid until {} unix seconds, {} address(es)):\n{}",
+        "Direct invite copied to clipboard (valid until {} unix seconds, {} address(es)):\n{}",
         summary.expires_at,
         summary.addresses.len(),
         summary.invite

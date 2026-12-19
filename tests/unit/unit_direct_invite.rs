@@ -220,3 +220,19 @@ fn canonicalize_address_rejects_other_peer() {
         assert!(err.contains("different peer"), "{err}");
     });
 }
+
+#[test]
+fn generated_notice_mentions_copy_and_invite() {
+    let summary = DirectInviteSummary {
+        invite: "SIGNED-INVITE".to_string(),
+        peer_id: "12D3KooW".to_string(),
+        addresses: vec!["/ip4/1.2.3.4/tcp/1".to_string()],
+        issued_at: 10,
+        expires_at: 20,
+    };
+    let notice = generated_notice(&summary);
+    assert!(notice.contains("copied to clipboard"));
+    assert!(notice.contains("valid until 20 unix seconds"));
+    assert!(notice.contains("1 address(es)"));
+    assert!(notice.contains("SIGNED-INVITE"));
+}
