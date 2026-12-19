@@ -19,7 +19,7 @@ import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show PickDirectoryOverride, PickFilesOverride;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show connectedPeerDropdown, effectiveSharePeer;
+    show connectedPeerDropdown;
 
 class ShareDetailScreen extends StatefulWidget {
   const ShareDetailScreen({
@@ -586,7 +586,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     if (confirmed != true || newPath.isEmpty || newPath == entry.path) {
       return;
     }
-    final peer = effectiveSharePeer(widget.peerIds, preferredPeer);
+    final peer = await nodeApi.selectConnectedPeer(
+      peerIds: widget.peerIds,
+      preferred: preferredPeer,
+    );
     if (peer == null) {
       final notice = await resolveNotice(
         nodeApi.shareRenamePeerRequiredNotice,
