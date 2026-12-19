@@ -11,6 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show PlatformInt64;
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
+import 'package:p2p_app_flutter/src/util/share_peers.dart';
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/api.dart'
     show
@@ -2618,10 +2619,7 @@ class FakeNodeApi implements NodeApi {
     if (override != null) {
       return override(peerIds: peerIds, preferred: preferred);
     }
-    final sorted = peerIds.toSet().toList()..sort();
-    if (sorted.isEmpty) return null;
-    if (preferred != null && sorted.contains(preferred)) return preferred;
-    return sorted.first;
+    return effectiveSharePeer(connectedShareActionPeerIds(peerIds), preferred);
   }
 
   @override
