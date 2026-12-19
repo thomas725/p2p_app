@@ -47,7 +47,7 @@ import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/share_folders.dart'
     show pickDirectoryOverride, pickFilesOverride;
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show connectedShareActionPeerIds;
+    show connectedShareActionPeerIds, canonicalConnectedPeerIds;
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -218,6 +218,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final sharePeerIds = connectedShareActionPeerIds(_connectedPeerIds);
     if (!listEquals(_sharePeerIds.value, sharePeerIds)) {
       _sharePeerIds.value = sharePeerIds;
+    }
+    _canonicalizeSharePeerIds(List<String>.from(_connectedPeerIds));
+  }
+
+  Future<void> _canonicalizeSharePeerIds(List<String> ids) async {
+    final canonical = await canonicalConnectedPeerIds(ids);
+    if (!mounted) return;
+    if (!listEquals(_sharePeerIds.value, canonical)) {
+      _sharePeerIds.value = canonical;
     }
   }
 
