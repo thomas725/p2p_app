@@ -67,6 +67,13 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   across frontends. (Rust friend_request/direct_invite + fmt notice tests; web
   dispatch notice coverage; TUI Ctrl+G/Ctrl+V usage-simulation tests; Flutter
   direct-invite tests)
+- **Friend request / direct invite:** As a user, I can send/accept a signed
+  friend request or direct-address invite so a known peer can connect without
+  guessing. Generating an invite copies it to the clipboard and shows a
+  Rust-owned copied notice; rejected invites show the same Rust-owned error
+  across frontends. (Rust friend_request/direct_invite + fmt notice tests; web
+  dispatch notice coverage; TUI Ctrl+G/Ctrl+V usage-simulation tests; Flutter
+  direct-invite flow)
 - **Blocked peers:** As a user, blocked peers remain visible but marked, and
   blocked traffic is rejected at the swarm boundary. (Rust blocklist
   enforcement; Flutter/TUI markers)
