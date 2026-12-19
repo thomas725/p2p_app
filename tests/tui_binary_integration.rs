@@ -98,7 +98,8 @@ fn test_swarm_command_variants() {
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }
         | SwarmCommand::PublishShareSnapshot { .. }
-        | SwarmCommand::RetryOutbox { .. } => panic!("Expected Publish"),
+        | SwarmCommand::RetryOutbox { .. }
+        | SwarmCommand::ApplyDhtMode => panic!("Expected Publish"),
     }
 
     // Test SendDm

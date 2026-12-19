@@ -430,7 +430,8 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }
         | SwarmCommand::PublishShareSnapshot { .. }
-        | SwarmCommand::RetryOutbox { .. } => panic!("expected Publish"),
+        | SwarmCommand::RetryOutbox { .. }
+        | SwarmCommand::ApplyDhtMode => panic!("expected Publish"),
     }
 
     let send_dm = SwarmCommand::SendDm {
@@ -482,7 +483,8 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::RequestShareManifest { .. }
         | SwarmCommand::SendShareOffer { .. }
         | SwarmCommand::PublishShareSnapshot { .. }
-        | SwarmCommand::RetryOutbox { .. } => panic!("expected SendDm"),
+        | SwarmCommand::RetryOutbox { .. }
+        | SwarmCommand::ApplyDhtMode => panic!("expected SendDm"),
     }
 }
 
