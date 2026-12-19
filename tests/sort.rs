@@ -92,6 +92,27 @@ fn select_connected_peer_sorts_and_dedupes_unsorted_input() {
 }
 
 #[test]
+fn select_preferred_peer_prefers_still_connected_else_first() {
+    let connected = vec!["peer-a".to_string(), "peer-b".to_string()];
+    assert_eq!(
+        p2p_app::connected::select_preferred_peer(&connected, Some("peer-b")),
+        Some("peer-b")
+    );
+    assert_eq!(
+        p2p_app::connected::select_preferred_peer(&connected, Some("peer-missing")),
+        Some("peer-a")
+    );
+    assert_eq!(
+        p2p_app::connected::select_preferred_peer(&connected, None),
+        Some("peer-a")
+    );
+    assert_eq!(
+        p2p_app::connected::select_preferred_peer(&[], Some("peer-a")),
+        None
+    );
+}
+
+#[test]
 fn canonical_peer_ids_dedupes_and_sorts() {
     let ids = p2p_app::mobile_api::canonical_peer_ids(vec![
         "peer-b".to_string(),
