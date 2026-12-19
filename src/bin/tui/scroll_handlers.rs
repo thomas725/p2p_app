@@ -232,15 +232,15 @@ fn scroll_log_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
 /// Handle scroll key for the Contacts tab
 ///
 /// `page_size` is the number of data rows that fit the visible viewport. The
-/// peer table lives in the content area `chat_area_height + 1`: minus 1 for the
+/// contacts table lives in the content area `chat_area_height + 1`: minus 1 for the
 /// in-block hint row, 2 for the block borders, and 1 for the header row.
 pub(super) use super::scroll_selection::{
     clear_unread_on_bottom, compute_new_peer_selection, dm_pane_first_row,
-    expected_group_page_size, expected_peer_page_size, wheel_selection_key,
+    expected_contacts_page_size, expected_group_page_size, wheel_selection_key,
 };
 
 fn scroll_contacts_tab(key_code: crossterm::event::KeyCode, state: &mut AppState) {
-    let page_size = expected_peer_page_size(state);
+    let page_size = expected_contacts_page_size(state);
     state.peer_selection = compute_new_peer_selection(
         key_code,
         state.peer_selection,

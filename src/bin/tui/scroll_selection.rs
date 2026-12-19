@@ -33,7 +33,7 @@ pub(super) fn compute_new_peer_selection(
     }
 }
 
-pub(super) fn expected_peer_page_size(state: &AppState) -> usize {
+pub(super) fn expected_contacts_page_size(state: &AppState) -> usize {
     state.chat_area_height.saturating_sub(2).max(1)
 }
 
