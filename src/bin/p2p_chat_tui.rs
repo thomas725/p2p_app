@@ -98,6 +98,7 @@ mod tui {
     pub mod share_actions;
     pub mod state;
     pub mod state_prompts;
+    pub mod tab_click;
     #[cfg(test)]
     #[path = "../../../tests/unit/unit_bin_tui_test_helpers.rs"]
     pub mod test_helpers;
