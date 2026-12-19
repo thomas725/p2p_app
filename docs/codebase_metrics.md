@@ -273,7 +273,7 @@
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
 | tests  | shares_snapshot.rs                 |    30 |  1180 |     4 | Test file                             |
 | tests  | shares_store.rs                    |    52 |  1796 |     4 | Test file                             |
-| tests  | sort.rs                            |    86 |  2296 |     3 | Test file                             |
+| tests  | sort.rs                            |    86 |  2284 |     3 | Test file                             |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
 | tests  | tui_binary_integration.rs          |   313 |  9819 |     3 | TUI binary integration tests          |
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
@@ -338,7 +338,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 105 test files, 55,512 lines, 1,897,749 characters
+**Total:** 105 test files, 55,512 lines, 1,897,737 characters
 
 ## Dart Source Files
 
@@ -454,7 +454,7 @@
 | util    | notifications_delivery_linux_test.dart  |   135 |  4481 |     6 | Dart test file                        |
 | util    | notifications_platform_linux_test.dart  |   122 |  3820 |     5 | Dart test file                        |
 | util    | reply_test.dart                         |   339 |  8978 |     7 | Dart test file                        |
-| util    | share_peers_test.dart                   |    89 |  2868 |     7 | Dart test file                        |
+| util    | share_peers_test.dart                   |    92 |  3003 |     7 | Dart test file                        |
 | widget  | attachment_chip_test.dart               |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | broadcast_chat_test.dart                |   398 | 12858 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                   |   741 | 22445 |    12 | Call screen widget tests              |
@@ -492,7 +492,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,498 lines, 738,110 characters
+**Total:** 62 test files, 23,501 lines, 738,245 characters
 
 ## Kotlin Source Files
 
