@@ -995,3 +995,14 @@ fn test_dm_pane_first_row_scales_with_chat_height() {
     state.chat_area_height = 0;
     assert_eq!(dm_pane_first_row(&state), 2);
 }
+
+#[test]
+fn test_clear_unread_on_bottom_only_when_reengaging() {
+    let mut unread = std::collections::HashMap::from([("peer-a".to_string(), 3usize)]);
+    clear_unread_on_bottom(&mut unread, "peer-a", false, true);
+    assert!(!unread.contains_key("peer-a"));
+
+    let mut unread2 = std::collections::HashMap::from([("peer-a".to_string(), 2usize)]);
+    clear_unread_on_bottom(&mut unread2, "peer-a", true, true);
+    assert_eq!(unread2.get("peer-a"), Some(&2));
+}
