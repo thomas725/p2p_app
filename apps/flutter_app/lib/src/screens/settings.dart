@@ -865,9 +865,24 @@ class _SettingsState extends State<Settings> {
               SegmentedButton<String>(
                 key: const Key('dht-mode-selector'),
                 segments: const [
-                  ButtonSegment(value: 'off', label: Text('Off')),
-                  ButtonSegment(value: 'public', label: Text('Public')),
-                  ButtonSegment(value: 'private', label: Text('Private')),
+                  ButtonSegment(
+                    value: 'off',
+                    label: Text('Off'),
+                    tooltip:
+                        'LAN/manual only. No public DHT/bootstrap traffic. Use when you only connect on local networks or by direct address.',
+                  ),
+                  ButtonSegment(
+                    value: 'public',
+                    label: Text('Public'),
+                    tooltip:
+                        'Join the public IPFS DHT for peer-ID lookup over the internet (and AutoNAT probe servers). Uses more connections/bandwidth.',
+                  ),
+                  ButtonSegment(
+                    value: 'private',
+                    label: Text('Private'),
+                    tooltip:
+                        'Reserved for a private DHT swarm. Currently behaves like limited discovery; public IPFS bootstrap is not used.',
+                  ),
                 ],
                 selected: {_dhtMode},
                 onSelectionChanged: (selection) => _setDhtMode(selection.first),
