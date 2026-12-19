@@ -8,13 +8,19 @@
 // consistent.
 
 import 'package:flutter/material.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 
 /// The connected peers offered by share network/publish/discovery pickers,
 /// deduplicated and sorted by peer ID (mirrors the TUI's
 /// `connected::sorted_connected_peer_ids`).
 List<String> connectedShareActionPeerIds(Iterable<String> connectedPeerIds) {
-  final ids = connectedPeerIds.toSet().toList()..sort();
-  return ids;
+  final ids = connectedPeerIds.toSet().toList();
+  try {
+    return sortPeerIds(peerIds: ids);
+  } catch (_) {
+    ids.sort();
+    return ids;
+  }
 }
 
 /// The peer an action should use: the user's explicit choice while it is still
