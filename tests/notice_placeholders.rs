@@ -217,3 +217,21 @@ fn unread_count_label_is_stable() {
         Some("2 new messages".to_string())
     );
 }
+
+#[test]
+fn copy_notice_wrappers_are_stable() {
+    assert_eq!(p2p_app::api::messages_copied_notice(1), "1 message copied");
+    assert_eq!(p2p_app::api::messages_copied_notice(2), "2 messages copied");
+    assert_eq!(
+        p2p_app::api::logs_copied_notice(),
+        "Logs copied to clipboard"
+    );
+    assert_eq!(
+        p2p_app::api::logs_copy_failed_notice(),
+        "Failed to copy logs"
+    );
+    assert_eq!(
+        p2p_app::api::logs_clear_failed_notice(),
+        "Failed to clear logs"
+    );
+}
