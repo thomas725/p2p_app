@@ -985,3 +985,13 @@ fn test_handle_mouse_scroll_group_bottom_clears_unread() {
     );
     assert_eq!(state.group_unread_count.get("g-mouse").copied(), None);
 }
+
+#[test]
+fn test_dm_pane_first_row_scales_with_chat_height() {
+    let mut state = test_app_state();
+    state.chat_area_height = 10;
+    // (10 + 3) / 2 + 1 = 7
+    assert_eq!(dm_pane_first_row(&state), 7);
+    state.chat_area_height = 0;
+    assert_eq!(dm_pane_first_row(&state), 2);
+}
