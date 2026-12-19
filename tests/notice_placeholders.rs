@@ -144,3 +144,15 @@ fn direct_invite_notices_are_stable() {
         "Invite not accepted: bad sig"
     );
 }
+
+#[test]
+fn share_picker_notices_are_stable() {
+    assert_eq!(
+        p2p_app::api::share_pick_folder_failed_notice("boom"),
+        "Failed to pick folder: boom"
+    );
+    assert_eq!(
+        p2p_app::api::share_pick_files_failed_notice("boom"),
+        "Failed to pick files: boom"
+    );
+}
