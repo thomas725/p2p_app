@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       308 |
 | Avg Chars/Rust File   |    11,713 |
 | Total Dart Files      |        78 |
-| Total Dart Lines      |    40,609 |
-| Total Dart Chars      | 1,297,141 |
+| Total Dart Lines      |    40,606 |
+| Total Dart Chars      | 1,297,083 |
 | Avg Lines/Dart File   |       520 |
-| Avg Chars/Dart File   |    16,630 |
+| Avg Chars/Dart File   |    16,629 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 282 files, 103,124 lines, 3,667,920 characters
+**Grand Total:** 282 files, 103,121 lines, 3,667,862 characters
 
 ## Rust Source Files
 
@@ -236,6 +236,7 @@
 | shared | tui_test_state.rs                  |   251 |  7341 |     6 | TUI test state builders               |
 | tests  | additional_coverage.rs             |   149 |  4558 |     2 | Additional coverage tests             |
 | tests  | behavior.rs                        |   286 |  8620 |     5 | behavior module tests                 |
+| tests  | connected.rs                       |    18 |   618 |     2 | Test file                             |
 | tests  | contacts_search.rs                 |   106 |  3687 |     3 | Test file                             |
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
@@ -337,7 +338,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 104 test files, 55,474 lines, 1,896,523 characters
+**Total:** 105 test files, 55,492 lines, 1,897,141 characters
 
 ## Dart Source Files
 
@@ -345,7 +346,7 @@
 |:-------------|:---------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
 | lib          | main.dart                        |     5 |  3163 |   108 |        - |       - | Flutter app entry point          |
 | lib          | chat_message_ext.dart            |     3 |  2342 |    60 |        - |       - | Hand-written message helpers     |
-| lib          | frb_node_api.dart                |     5 | 43223 |  1431 |        - |       - | In-process FRB transport         |
+| lib          | frb_node_api.dart                |     5 | 43165 |  1428 |        - |       - | In-process FRB transport         |
 | lib          | http_node_api.dart               |     8 | 78035 |  2443 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart               |     5 |  2337 |    60 |        - |       - | Dart source file                 |
 | lib          | node_api.dart                    |     4 | 38778 |  1022 |        - |       - | Transport-agnostic node API      |
@@ -422,13 +423,13 @@
 | lib          | ui_utils.dart                    |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 78 files, 40,609 lines, 1,297,141 characters
+**Total:** 78 files, 40,606 lines, 1,297,083 characters
 
 ## Dart Test Files
 
 | Folder  | File                                    | Lines | Chars | Depth | Description                           |
 |:--------|:----------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                      |  2938 | 97671 |     6 | In-memory node fake                   |
+| helpers | fake_node_api.dart                      |  2936 | 97621 |     6 | In-memory node fake                   |
 | unit    | api_test.dart                           |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                   |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                     |    47 |  1429 |     4 | Dart test file                        |
@@ -491,7 +492,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,455 lines, 736,703 characters
+**Total:** 62 test files, 23,453 lines, 736,653 characters
 
 ## Kotlin Source Files
 
