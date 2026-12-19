@@ -40,6 +40,9 @@ void main() {
       expect(effectiveSharePeer(['peer-b', 'peer-a'], 'missing'), 'peer-a');
       expect(effectiveSharePeer(['peer-b', 'peer-a'], 'peer-b'), 'peer-b');
     });
+    test('empty preferred is treated as a value (no fallback)', () {
+      expect(effectiveSharePeer(['', 'peer-a'], ''), '');
+    });
   });
 
   group('NodeApi.selectConnectedPeer', () {
