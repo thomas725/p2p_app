@@ -156,3 +156,11 @@ fn share_picker_notices_are_stable() {
         "Failed to pick files: boom"
     );
 }
+
+#[test]
+fn share_bind_folder_required_notice_is_stable() {
+    assert_eq!(
+        p2p_app::api::share_bind_folder_required_notice(),
+        "Bind a local folder before taking a snapshot."
+    );
+}
