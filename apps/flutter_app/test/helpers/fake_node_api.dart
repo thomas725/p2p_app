@@ -1839,16 +1839,35 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  Future<String> Function({required String displayName})?
+  groupLeaveConfirmTitleOverride;
   @override
-  Future<String> groupLeaveConfirmTitle({required String displayName}) async =>
-      'Leave group "$displayName"?';
+  Future<String> groupLeaveConfirmTitle({required String displayName}) {
+    _record('groupLeaveConfirmTitle', displayName);
+    final override = groupLeaveConfirmTitleOverride;
+    if (override != null) return override(displayName: displayName);
+    return Future.value('Leave group "$displayName"?');
+  }
 
+  Future<String> Function()? groupLeaveConfirmBodyOverride;
   @override
-  Future<String> groupLeaveConfirmBody() async =>
-      'This deletes the group and its history from this device. Other members keep their copy.';
+  Future<String> groupLeaveConfirmBody() {
+    _record('groupLeaveConfirmBody');
+    final override = groupLeaveConfirmBodyOverride;
+    if (override != null) return override();
+    return Future.value(
+      'This deletes the group and its history from this device. Other members keep their copy.',
+    );
+  }
 
+  Future<String> Function()? groupLeaveConfirmButtonOverride;
   @override
-  Future<String> groupLeaveConfirmButton() async => 'Leave';
+  Future<String> groupLeaveConfirmButton() {
+    _record('groupLeaveConfirmButton');
+    final override = groupLeaveConfirmButtonOverride;
+    if (override != null) return override();
+    return Future.value('Leave');
+  }
 
   @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
