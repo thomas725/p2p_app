@@ -1,7 +1,8 @@
 use p2p_app::fmt::{
     broadcast_attachment_send_failed_notice, broadcast_send_failed_notice,
     call_start_failed_notice, device_binding_received_notice, device_intro_send_failed_notice,
-    device_intro_sent_notice, dm_attachment_send_failed_notice, dm_send_failed_notice,
+    device_intro_sent_notice, direct_invite_copied_notice, direct_invite_generate_failed_notice,
+    direct_invite_not_accepted_notice, dm_attachment_send_failed_notice, dm_send_failed_notice,
     group_attachment_send_failed_notice, group_create_failed_notice, group_send_failed_notice,
     logs_clear_failed_notice, logs_copied_notice, logs_copy_failed_notice,
     message_body_empty_notice, message_delete_summary_notice, message_edit_failed_notice,
@@ -141,4 +142,20 @@ fn log_and_copy_action_notices_are_canonical() {
     assert_eq!(logs_copy_failed_notice(), "Failed to copy logs");
     assert_eq!(logs_clear_failed_notice(), "Failed to clear logs");
     assert_eq!(messages_copy_failed_notice(), "Failed to copy messages");
+}
+
+#[test]
+fn direct_invite_notices_are_stable() {
+    assert_eq!(
+        direct_invite_copied_notice(),
+        "Direct invite copied to clipboard"
+    );
+    assert_eq!(
+        direct_invite_generate_failed_notice("boom"),
+        "Could not generate invite: boom"
+    );
+    assert_eq!(
+        direct_invite_not_accepted_notice("bad"),
+        "Invite not accepted: bad"
+    );
 }
