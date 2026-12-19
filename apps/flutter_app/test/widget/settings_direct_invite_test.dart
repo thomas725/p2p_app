@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/screens/settings.dart';
+import 'package:qr_flutter/qr_flutter.dart' show QrPainter;
 
 import '../helpers/fake_node_api.dart';
 
@@ -112,6 +113,17 @@ void main() {
     expect(copied, ['{"invite":"test"}']);
     expect(find.byKey(const Key('direct-invite-text')), findsOneWidget);
     expect(find.text('{"invite":"test"}'), findsOneWidget);
+    // The generated invite is also rendered as a scannable QR code.
+    final qrFinder = find.byKey(const Key('direct-invite-qr'));
+    expect(qrFinder, findsOneWidget);
+    expect(
+      find.descendant(of: qrFinder, matching: find.byType(CustomPaint)),
+      findsOneWidget,
+    );
+    final paint = tester.widget<CustomPaint>(
+      find.descendant(of: qrFinder, matching: find.byType(CustomPaint)),
+    );
+    expect(paint.painter, isA<QrPainter>());
   });
 
   testWidgets('accepts a pasted invite and shows the Rust notice', (

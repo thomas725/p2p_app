@@ -18,6 +18,7 @@ import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart'
     show resolveNotice, shortIdTail;
 import 'package:p2p_app_flutter/src/util/theme.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 /// Immutable snapshot of the live connection state shown on the Settings page.
 ///
@@ -1660,6 +1661,29 @@ class _SettingsState extends State<Settings> {
     }
   }
 
+  /// Scannable QR for [invite], or a text fallback when the payload exceeds
+  /// QR capacity. Painted directly (no LayoutBuilder) so it lays out inside
+  /// the AlertDialog's intrinsic-width measurement.
+  Widget _directInviteQr(String invite) {
+    try {
+      final qr = QrCode.fromData(
+        data: invite,
+        errorCorrectLevel: QrErrorCorrectLevel.M,
+      );
+      return SizedBox(
+        key: const Key('direct-invite-qr'),
+        width: 220,
+        height: 220,
+        child: CustomPaint(painter: QrPainter.withQr(qr: qr)),
+      );
+    } catch (_) {
+      return const Text(
+        'Invite is too long for a QR code; copy the text below.',
+        key: Key('direct-invite-qr-error'),
+      );
+    }
+  }
+
   Future<void> _generateDirectInvite() async {
     try {
       final candidates = await nodeApi.directInviteCandidates();
@@ -1677,9 +1701,19 @@ class _SettingsState extends State<Settings> {
         context: context,
         builder: (ctx) => AlertDialog(
           title: const Text('Direct invite'),
-          content: SelectableText(
-            summary.invite,
-            key: const Key('direct-invite-text'),
+          // Invite is already copied above; the QR lets a second device scan
+          // it directly, with the selectable text as the paste fallback.
+          // Oversized payloads fall back to text via errorStateBuilder.
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _directInviteQr(summary.invite),
+              const SizedBox(height: 12),
+              SelectableText(
+                summary.invite,
+                key: const Key('direct-invite-text'),
+              ),
+            ],
           ),
           actions: [
             TextButton(
