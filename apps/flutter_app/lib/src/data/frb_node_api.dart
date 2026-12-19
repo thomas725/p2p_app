@@ -551,12 +551,6 @@ class FrbNodeApi implements NodeApi {
       'No groups yet. Create or join one!';
 
   @override
-  Future<String> noContactsYetPlaceholder() async => 'No contacts yet.';
-
-  @override
-  Future<String> noContactsMatchPlaceholder() async => 'No contacts match.';
-
-  @override
   Future<String> noFriendsYetPlaceholder() async => 'No friends yet.';
 
   @override

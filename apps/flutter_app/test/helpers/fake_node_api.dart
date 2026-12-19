@@ -1480,18 +1480,6 @@ class FakeNodeApi implements NodeApi {
       Future.value('No groups yet. Create or join one!');
 
   @override
-  Future<String> noContactsYetPlaceholder() {
-    _record('noContactsYetPlaceholder');
-    return Future.value('No contacts yet.');
-  }
-
-  @override
-  Future<String> noContactsMatchPlaceholder() {
-    _record('noContactsMatchPlaceholder');
-    return Future.value('No contacts match.');
-  }
-
-  @override
   Future<String> noFriendsYetPlaceholder() => Future.value('No friends yet.');
 
   @override
