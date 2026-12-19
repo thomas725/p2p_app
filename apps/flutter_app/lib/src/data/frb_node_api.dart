@@ -615,6 +615,9 @@ class FrbNodeApi implements NodeApi {
       bridge.messagesCopiedNotice(count: count);
 
   @override
+  Future<String> logsEmptyNotice() async => 'No logs yet';
+
+  @override
   Future<String> logsCopiedNotice() => bridge.logsCopiedNotice();
 
   @override

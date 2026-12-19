@@ -9,7 +9,7 @@ use ratatui::{
 /// Render log content.
 pub fn render_log_content(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
     let log_list = if state.log_messages.is_empty() {
-        List::new(vec![ListItem::new("No logs yet")])
+        List::new(vec![ListItem::new(crate::fmt::logs_empty_notice())])
     } else {
         let usable_height = usize::from(area.height.saturating_sub(2));
         let (visible, effective_offset) = calc_visible_list_items(

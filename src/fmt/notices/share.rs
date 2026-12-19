@@ -464,6 +464,12 @@ pub const fn no_dm_broadcast_messages_placeholder() -> &'static str {
     "No broadcast messages"
 }
 
+/// Placeholder shown when no logs exist.
+#[must_use]
+pub const fn logs_empty_notice() -> &'static str {
+    "No logs yet"
+}
+
 /// Notice shown when logs were copied to the clipboard.
 #[must_use]
 pub const fn logs_copied_notice() -> &'static str {

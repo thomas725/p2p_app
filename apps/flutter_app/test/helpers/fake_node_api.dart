@@ -1635,6 +1635,15 @@ class FakeNodeApi implements NodeApi {
     return Future.value(label);
   }
 
+  Future<String> Function()? logsEmptyNoticeOverride;
+  @override
+  Future<String> logsEmptyNotice() {
+    _record('logsEmptyNotice');
+    final override = logsEmptyNoticeOverride;
+    if (override != null) return override();
+    return Future.value('No logs yet');
+  }
+
   Future<String> Function()? logsCopiedNoticeOverride;
   @override
   Future<String> logsCopiedNotice() {

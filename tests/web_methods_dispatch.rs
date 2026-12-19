@@ -39,6 +39,11 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::no_dm_messages_placeholder()),
         ),
         (
+            "logsEmptyNotice",
+            json!(null),
+            json!(p2p_app::fmt::logs_empty_notice()),
+        ),
+        (
             "noGroupMessagesPlaceholder",
             json!(null),
             json!(p2p_app::fmt::no_group_messages_placeholder()),

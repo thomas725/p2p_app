@@ -24,11 +24,13 @@ class _LogTabState extends State<LogTab> {
   // Only follow the tail while the user is already at the bottom, so scrolling
   // back through older lines isn't yanked away on the next poll.
   bool _atBottom = true;
+  String _emptyNotice = 'No logs yet';
 
   @override
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    unawaited(_loadEmptyNotice());
     // Poll for logs every second
     _pollTimer = Timer.periodic(const Duration(seconds: 1), (_) async {
       try {
@@ -41,6 +43,15 @@ class _LogTabState extends State<LogTab> {
         debugPrint('Failed to get logs: $e');
       }
     });
+  }
+
+  Future<void> _loadEmptyNotice() async {
+    final notice = await resolveNotice(
+      nodeApi.logsEmptyNotice,
+      fallback: 'No logs yet',
+    );
+    if (!mounted) return;
+    setState(() => _emptyNotice = notice);
   }
 
   @override
@@ -107,7 +118,7 @@ class _LogTabState extends State<LogTab> {
         ],
       ),
       body: _logs.isEmpty
-          ? const Center(child: Text('No logs yet'))
+          ? Center(child: Text(_emptyNotice))
           : SelectionArea(
               child: SingleChildScrollView(
                 controller: _scrollController,

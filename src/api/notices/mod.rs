@@ -61,6 +61,12 @@ pub fn messages_copied_notice(count: u32) -> String {
     crate::fmt::messages_copied_notice(usize::try_from(count).unwrap_or(usize::MAX))
 }
 
+/// Canonical placeholder shown when no logs exist.
+#[must_use]
+pub fn logs_empty_notice() -> String {
+    crate::fmt::logs_empty_notice().to_owned()
+}
+
 /// Canonical notice shown when logs were copied to the clipboard.
 #[must_use]
 pub fn logs_copied_notice() -> String {

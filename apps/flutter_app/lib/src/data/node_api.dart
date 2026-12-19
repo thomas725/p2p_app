@@ -460,6 +460,7 @@ abstract class NodeApi {
   Future<String> noGroupMessagesPlaceholder();
   Future<String?> unreadCountLabel({required int count});
   Future<String> messagesCopiedNotice({required int count});
+  Future<String> logsEmptyNotice();
   Future<String> logsCopiedNotice();
 
   /// Canonical error shown when copying logs fails.

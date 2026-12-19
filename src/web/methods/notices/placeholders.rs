@@ -23,6 +23,7 @@ pub(super) fn is_placeholder_notice(method: &str) -> bool {
             | "shareLocalRootNotBound"
             | "noDmMessagesPlaceholder"
             | "noGroupMessagesPlaceholder"
+            | "logsEmptyNotice"
             | "logsCopiedNotice"
             | "logsNothingToCopyNotice"
             | "logsCopyFailedNotice"
@@ -67,6 +68,7 @@ pub(super) fn placeholder_notices(method: &str) -> Result<Value, String> {
         "shareLocalRootNotBound" => ok(crate::fmt::share_local_root_not_bound().to_owned()),
         "noDmMessagesPlaceholder" => ok(crate::fmt::no_dm_messages_placeholder().to_owned()),
         "noGroupMessagesPlaceholder" => ok(crate::fmt::no_group_messages_placeholder().to_owned()),
+        "logsEmptyNotice" => ok(crate::fmt::logs_empty_notice().to_owned()),
         "logsCopiedNotice" => ok(crate::fmt::logs_copied_notice().to_owned()),
         "logsNothingToCopyNotice" => ok(crate::fmt::logs_nothing_to_copy_notice().to_owned()),
         "logsCopyFailedNotice" => ok(crate::fmt::logs_copy_failed_notice().to_owned()),
