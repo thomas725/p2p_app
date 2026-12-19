@@ -144,6 +144,28 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::device_intro_send_failed_notice("boom")),
         ),
         (
+            "callStartFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::call_start_failed_notice("boom")),
+        ),
+        (
+            "dmAttachmentSendFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::dm_attachment_send_failed_notice("boom")),
+        ),
+        (
+            "broadcastAttachmentSendFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::broadcast_attachment_send_failed_notice(
+                "boom"
+            )),
+        ),
+        (
+            "groupAttachmentSendFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::group_attachment_send_failed_notice("boom")),
+        ),
+        (
             "shareDeleteConfirmTitle",
             json!({"name": "Docs"}),
             json!(p2p_app::fmt::share_delete_confirm_title("Docs")),
