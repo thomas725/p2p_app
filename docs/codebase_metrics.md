@@ -260,7 +260,7 @@
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | nickname_validation.rs             |     9 |   255 |     1 | Test file                             |
 | tests  | notice_fmt.rs                      |   144 |  4699 |     2 | Test file                             |
-| tests  | notice_placeholders.rs             |   206 |  5850 |     2 | Test file                             |
+| tests  | notice_placeholders.rs             |   219 |  6177 |     2 | Test file                             |
 | tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
@@ -283,7 +283,7 @@
 | tests  | tui_tabs.rs                        |    31 |  1097 |     1 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |  1046 | 34338 |     4 | Test file                             |
+| tests  | web_methods_dispatch.rs            |  1056 | 34697 |     4 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -338,7 +338,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 105 test files, 55,308 lines, 1,891,386 characters
+**Total:** 105 test files, 55,331 lines, 1,892,072 characters
 
 ## Dart Source Files
 

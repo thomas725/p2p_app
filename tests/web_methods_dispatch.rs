@@ -1044,3 +1044,13 @@ fn dispatches_validate_emoji_rejects_empty() {
     let actual = methods::dispatch("validateEmoji", json!({"emoji":""})).expect("validateEmoji");
     assert_eq!(actual, json!(false));
 }
+
+#[test]
+fn dispatches_unread_count_label() {
+    let actual =
+        methods::dispatch("unreadCountLabel", json!({"count": 2})).expect("unreadCountLabel");
+    assert_eq!(actual, json!("2 new messages"));
+    let none =
+        methods::dispatch("unreadCountLabel", json!({"count": 0})).expect("unreadCountLabel zero");
+    assert_eq!(none, json!(null));
+}
