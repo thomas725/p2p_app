@@ -1830,13 +1830,18 @@ fn share_peer_selection_uses_canonical_order_and_clamps() {
     assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
 
     s.share_peer_selection = usize::MAX;
-    s.clamp_share_peer_selection();
+    s.clamp_share_peer_selection(None);
     assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-c"));
+
+    // preferred peer is kept when still connected (matches TUI call sites)
+    s.share_peer_selection = 0;
+    s.clamp_share_peer_selection(Some("peer-b"));
+    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-b"));
 
     for peer in ["peer-a", "peer-b", "peer-c"] {
         s.connected.on_peer_disconnected(peer, 1.0);
     }
-    s.clamp_share_peer_selection();
+    s.clamp_share_peer_selection(None);
     assert_eq!(s.share_peer_selection, 0);
     assert!(s.selected_share_peer_id().is_none());
 }
