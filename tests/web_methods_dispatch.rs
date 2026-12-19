@@ -1083,6 +1083,13 @@ fn dispatches_select_connected_peer() {
     .expect("selectConnectedPeer fallback");
     assert_eq!(fallback, json!("peer-a"));
 
+    let no_preference = methods::dispatch(
+        "selectConnectedPeer",
+        json!({"peerIds": ["peer-b", "peer-a"], "preferred": null}),
+    )
+    .expect("selectConnectedPeer no preference");
+    assert_eq!(no_preference, json!("peer-a"));
+
     let none = methods::dispatch(
         "selectConnectedPeer",
         json!({"peerIds": [], "preferred": "peer-a"}),
