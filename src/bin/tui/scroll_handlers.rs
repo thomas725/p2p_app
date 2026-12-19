@@ -1,7 +1,6 @@
 use super::state::AppState;
 use p2p_app::{
-    DisplayMessage, WHEEL_SCROLL_LINES, get_tui_logs, p2plog_debug,
-    tui_helpers::key_code_to_scroll_action, tui_tabs::TabContent,
+    DisplayMessage, WHEEL_SCROLL_LINES, get_tui_logs, p2plog_debug, tui_tabs::TabContent,
 };
 
 /// Handles tab navigation (Tab and `BackTab` keys)
@@ -31,25 +30,7 @@ pub async fn handle_navigation_key(key_code: crossterm::event::KeyCode, state: &
     p2plog_debug(format!("Switched to tab {}", state.active_tab));
 }
 
-/// Handle a single scroll key press for broadcast/DM section with mutable state
-fn handle_scroll_key_for_section(
-    key_code: crossterm::event::KeyCode,
-    scroll_offset: &mut usize,
-    auto_scroll: &mut bool,
-    max_offset: usize,
-) {
-    let Some(action) = key_code_to_scroll_action(key_code) else {
-        return;
-    };
-    let (new_offset, new_auto) = p2p_app::tui_helpers::handle_scroll_key_for_section(
-        action,
-        *scroll_offset,
-        *auto_scroll,
-        max_offset,
-    );
-    *scroll_offset = new_offset;
-    *auto_scroll = new_auto;
-}
+pub(super) use super::scroll_selection::handle_scroll_key_for_section;
 
 /// Line counts per rendered `List` item for string messages.
 fn string_line_counts<'a>(messages: impl Iterator<Item = &'a String>) -> Vec<usize> {

@@ -63,3 +63,22 @@ pub(super) fn clear_unread_on_bottom(
         unread.remove(key);
     }
 }
+
+pub(super) fn handle_scroll_key_for_section(
+    key_code: crossterm::event::KeyCode,
+    scroll_offset: &mut usize,
+    auto_scroll: &mut bool,
+    max_offset: usize,
+) {
+    let Some(action) = p2p_app::tui_helpers::key_code_to_scroll_action(key_code) else {
+        return;
+    };
+    let (new_offset, new_auto) = p2p_app::tui_helpers::handle_scroll_key_for_section(
+        action,
+        *scroll_offset,
+        *auto_scroll,
+        max_offset,
+    );
+    *scroll_offset = new_offset;
+    *auto_scroll = new_auto;
+}
