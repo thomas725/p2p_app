@@ -129,6 +129,11 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
             json!(p2p_app::fmt::share_deleted_notice("Docs")),
         ),
         (
+            "shareDeleteFailedNotice",
+            json!({"error": "boom"}),
+            json!(p2p_app::fmt::share_delete_failed_notice("boom")),
+        ),
+        (
             "shareCreatedNotice",
             json!({"name": "Docs"}),
             json!(p2p_app::fmt::share_created_notice("Docs")),
