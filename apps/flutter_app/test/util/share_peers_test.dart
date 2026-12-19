@@ -88,6 +88,15 @@ void main() {
       ]);
       expect(ids, ['peer-a', 'peer-b']);
     });
+
+    test('returns empty list for empty input', () async {
+      final previous = nodeApi;
+      final fake = FakeNodeApi();
+      nodeApi = fake;
+      addTearDown(() => nodeApi = previous);
+
+      expect(await canonicalConnectedPeerIds(const []), isEmpty);
+    });
   });
 
   group('resolveConnectedPeerId', () {
