@@ -11597,3 +11597,21 @@ async fn test_q_types_in_chat_does_not_quit() {
     assert_eq!(s.chat_input.lines().join("\n"), "q");
     // No quit signal: the app is still running (state exists) and 'q' was typed.
 }
+
+#[tokio::test]
+async fn test_typing_text_updates_chat_input() {
+    let state = Arc::new(Mutex::new(app_state_with_peers(2)));
+    let (swarm_cmd_tx, _) = mpsc::channel(1);
+    let (render_tx, _) = mpsc::channel(1);
+    for c in ['h', 'i'] {
+        let _ = process_key_event(
+            KeyEvent::new(KeyCode::Char(c), KeyModifiers::empty()),
+            &state,
+            &swarm_cmd_tx,
+            &render_tx,
+        )
+        .await;
+    }
+    let s = state.lock().await;
+    assert_eq!(s.chat_input.lines().join("\n"), "hi");
+}
