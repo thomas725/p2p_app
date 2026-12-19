@@ -73,7 +73,7 @@ fn select_connected_peer_prefers_still_connected_else_first_sorted() {
 }
 
 #[test]
-fn select_connected_peer_sorts_and_dedupes_unsorted_input() {
+fn select_connected_peer_sorts_unsorted_input() {
     let selected = p2p_app::mobile_api::select_connected_peer(
         vec![
             "peer-b".to_string(),
