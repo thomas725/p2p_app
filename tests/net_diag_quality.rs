@@ -77,8 +77,8 @@ fn upnp_expiry_keeps_shared_external_addr() {
     let still_used = record_upnp_mapping_expired("/ip4/192.168.1.99/tcp/4001", external);
     assert!(!still_used);
     let snap = snapshot();
-    assert!(snap.upnp_mappings.is_empty());
-    assert!(snap.external_addrs.is_empty());
+    assert_eq!(snap.upnp_mappings, Vec::<String>::new());
+    assert_eq!(snap.external_addrs, Vec::<String>::new());
     reset();
 }
 
@@ -121,7 +121,7 @@ fn interfaces_are_sorted_by_name() {
     let ifs = interfaces();
     let names: Vec<&str> = ifs.iter().map(|i| i.name.as_str()).collect();
     let mut sorted = names.clone();
-    sorted.sort();
+    sorted.sort_unstable();
     assert_eq!(names, sorted);
     reset();
 }
@@ -148,7 +148,7 @@ fn relay_recorders_and_loopback_helper() {
 
     expire_relay_reservation("12D3KooWRelay");
     let snap = snapshot();
-    assert!(snap.relay_reservations.is_empty());
+    assert_eq!(snap.relay_reservations, Vec::<String>::new());
     assert_eq!(snap.relay_status, "No relay reservation");
 
     assert!(is_loopback_addr("/ip4/127.0.0.1/tcp/4001"));
@@ -162,8 +162,8 @@ fn snapshot_defaults_after_reset() {
     use p2p_app::net_diag::{reset, snapshot};
     reset();
     let snap = snapshot();
-    assert!(snap.listen_addrs.is_empty());
-    assert!(snap.external_addrs.is_empty());
+    assert_eq!(snap.listen_addrs, Vec::<String>::new());
+    assert_eq!(snap.external_addrs, Vec::<String>::new());
     assert_eq!(snap.nat_status, "Unknown");
     assert_eq!(snap.reachability, "Unknown");
     assert_eq!(snap.relay_status, "No relay reservation");

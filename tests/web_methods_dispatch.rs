@@ -16,6 +16,7 @@ fn assert_dispatch_cases(cases: &[(&str, serde_json::Value, serde_json::Value)])
     }
 }
 
+#[allow(clippy::too_many_lines)]
 fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
     vec![
         (

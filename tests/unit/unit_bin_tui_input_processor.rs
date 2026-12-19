@@ -6399,7 +6399,7 @@ async fn test_direct_invite_accept_reject_keeps_prompt_text() {
     assert_eq!(s.chat_input.lines().join("\n"), "not-a-valid-invite");
     let expected_err = p2p_app::direct_invite::accept("not-a-valid-invite")
         .expect_err("fixture is invalid")
-        .to_string();
+        .clone();
     assert_eq!(
         s.popup.as_deref(),
         Some(p2p_app::fmt::direct_invite_not_accepted_notice(&expected_err).as_str()),

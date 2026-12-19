@@ -9,7 +9,7 @@ use super::share_actions::click::handle_share_row_click;
 use super::state::AppState;
 use p2p_app::p2plog_debug;
 #[cfg(test)]
-use std::collections::{HashMap, HashSet, VecDeque};
+use std::collections::VecDeque;
 
 pub(in crate::tui) use super::tab_click::handle_tab_click;
 

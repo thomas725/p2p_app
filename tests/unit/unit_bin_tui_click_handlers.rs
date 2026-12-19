@@ -377,7 +377,7 @@ fn test_peer_row_click_opens_discovered_peer_after_friend_section() {
     assert!(state.dm_messages.contains_key(&friend_peer));
     assert_eq!(
         state.dynamic_tabs.tab_index_to_content(state.active_tab),
-        TabContent::Direct(friend_peer.clone())
+        TabContent::Direct(friend_peer)
     );
 
     assert!(handle_peer_row_click(&mut state, 6, 0));
