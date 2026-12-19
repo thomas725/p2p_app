@@ -6,7 +6,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' show resolveNotice;
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show connectedPeerDropdown, effectiveSharePeer;
+    show connectedPeerDropdown, effectiveSharePeer, resolveConnectedPeerId;
 
 /// One advertised share together with the connection peer that sent it. Peer
 /// identity matters: the same share id from two peers is two separate offers,
@@ -85,9 +85,9 @@ class _ShareDiscoverySectionState extends State<ShareDiscoverySection> {
   }
 
   Future<void> _discover() async {
-    final peerId = await nodeApi.selectConnectedPeer(
-      peerIds: widget.peerIds,
-      preferred: _preferredPeerId,
+    final peerId = await resolveConnectedPeerId(
+      widget.peerIds,
+      _preferredPeerId,
     );
     if (peerId == null) return;
     await _perform(

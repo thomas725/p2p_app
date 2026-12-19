@@ -6,7 +6,7 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show connectedPeerDropdown, effectiveSharePeer;
+    show connectedPeerDropdown, effectiveSharePeer, resolveConnectedPeerId;
 
 /// Publish a revision back to the peer that owns a share.
 ///
@@ -215,9 +215,9 @@ class _SharePublishSectionState extends State<SharePublishSection> {
 
   Future<void> _publish() async {
     final base = widget.manifest;
-    final peerId = await nodeApi.selectConnectedPeer(
-      peerIds: widget.peerIds,
-      preferred: _preferredPeerId,
+    final peerId = await resolveConnectedPeerId(
+      widget.peerIds,
+      _preferredPeerId,
     );
     if (base == null || peerId == null || _busy || !_matchesShare(base)) {
       return;
@@ -246,9 +246,9 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   /// base from Rust's stored manifest and never builds one itself.
   Future<void> _publishSnapshot() async {
     final base = widget.manifest;
-    final peerId = await nodeApi.selectConnectedPeer(
-      peerIds: widget.peerIds,
-      preferred: _preferredPeerId,
+    final peerId = await resolveConnectedPeerId(
+      widget.peerIds,
+      _preferredPeerId,
     );
     if (base == null || peerId == null || _busy || !_matchesShare(base)) {
       return;

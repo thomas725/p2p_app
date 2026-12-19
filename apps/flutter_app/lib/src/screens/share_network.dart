@@ -4,7 +4,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
-    show connectedPeerDropdown, effectiveSharePeer;
+    show connectedPeerDropdown, effectiveSharePeer, resolveConnectedPeerId;
 
 /// Network actions for one share: ask a connected peer for the latest manifest
 /// and re-advertise our copy of the offer to that peer.
@@ -51,9 +51,9 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
     required String fallbackSuccess,
     required String fallbackFailurePrefix,
   }) async {
-    final peerId = await nodeApi.selectConnectedPeer(
-      peerIds: widget.peerIds,
-      preferred: _preferredPeerId,
+    final peerId = await resolveConnectedPeerId(
+      widget.peerIds,
+      _preferredPeerId,
     );
     if (peerId == null || _busy) return;
     setState(() {

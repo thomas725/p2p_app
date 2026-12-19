@@ -8,6 +8,7 @@
 // consistent.
 
 import 'package:flutter/material.dart';
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 
 /// The connected peers offered by share network/publish/discovery pickers,
@@ -50,4 +51,20 @@ Widget connectedPeerDropdown({
     ],
     onChanged: onChanged,
   );
+}
+
+/// Resolve the effective connected peer via the shared Rust NodeApi rule,
+/// falling back to local canonical selection when the API call fails.
+Future<String?> resolveConnectedPeerId(
+  List<String> peerIds,
+  String? preferred,
+) async {
+  try {
+    return await nodeApi.selectConnectedPeer(
+      peerIds: peerIds,
+      preferred: preferred,
+    );
+  } catch (_) {
+    return effectiveSharePeer(peerIds, preferred);
+  }
 }
