@@ -51,7 +51,10 @@ class _ShareNetworkSectionState extends State<ShareNetworkSection> {
     required String fallbackSuccess,
     required String fallbackFailurePrefix,
   }) async {
-    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
+    final peerId = await nodeApi.selectConnectedPeer(
+      peerIds: widget.peerIds,
+      preferred: _preferredPeerId,
+    );
     if (peerId == null || _busy) return;
     setState(() {
       _busy = true;

@@ -215,7 +215,10 @@ class _SharePublishSectionState extends State<SharePublishSection> {
 
   Future<void> _publish() async {
     final base = widget.manifest;
-    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
+    final peerId = await nodeApi.selectConnectedPeer(
+      peerIds: widget.peerIds,
+      preferred: _preferredPeerId,
+    );
     if (base == null || peerId == null || _busy || !_matchesShare(base)) {
       return;
     }
@@ -243,7 +246,10 @@ class _SharePublishSectionState extends State<SharePublishSection> {
   /// base from Rust's stored manifest and never builds one itself.
   Future<void> _publishSnapshot() async {
     final base = widget.manifest;
-    final peerId = effectiveSharePeer(widget.peerIds, _preferredPeerId);
+    final peerId = await nodeApi.selectConnectedPeer(
+      peerIds: widget.peerIds,
+      preferred: _preferredPeerId,
+    );
     if (base == null || peerId == null || _busy || !_matchesShare(base)) {
       return;
     }
