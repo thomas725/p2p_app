@@ -77,5 +77,29 @@ void main() {
         isFalse,
       );
     });
+
+    test(
+      'mirrors Rust filter_contacts cases (id/name/device case-insensitive)',
+      () {
+        bool matches(
+          String query,
+          String id,
+          String name,
+          String peer,
+          String dev,
+        ) => contactFilterMatches(
+          query: query,
+          contactId: id,
+          contactDisplayName: name,
+          devicePeerIds: [peer],
+          deviceDisplayNames: [dev],
+        );
+
+        expect(matches('ali', 'alice-id', 'Alice', 'peer-1', 'Laptop'), isTrue);
+        expect(matches('PEER-2', 'bob-id', 'Bob', 'peer-2', 'Desk'), isTrue);
+        expect(matches('desk', 'bob-id', 'Bob', 'peer-2', 'Desk'), isTrue);
+        expect(matches('ali', 'bob-id', 'Bob', 'peer-2', 'Desk'), isFalse);
+      },
+    );
   });
 }
