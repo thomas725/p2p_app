@@ -7196,10 +7196,15 @@ async fn test_ctrl_c_on_empty_log_tab_does_not_queue_clipboard() {
     .await;
 
     assert!(!exited);
-    let pending = state.lock().await.pending_clipboard.clone();
+    let st = state.lock().await;
     assert!(
-        pending.is_empty(),
-        "no logs means nothing to copy: {pending:?}"
+        st.pending_clipboard.is_empty(),
+        "no logs means nothing to copy: {:?}",
+        st.pending_clipboard
+    );
+    assert_eq!(
+        st.popup.as_deref(),
+        Some(p2p_app::fmt::logs_nothing_to_copy_notice())
     );
 }
 
