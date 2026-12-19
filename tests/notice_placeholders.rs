@@ -128,3 +128,11 @@ fn share_bind_folder_notices_are_stable() {
         "Could not clear share folder: boom"
     );
 }
+
+#[test]
+fn share_upload_no_bytes_notice_is_stable() {
+    assert_eq!(
+        p2p_app::api::share_upload_no_bytes_notice(),
+        "No bytes to upload."
+    );
+}
