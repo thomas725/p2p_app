@@ -2064,3 +2064,10 @@ fn test_focus_after_close_shifts_later_tab_down() {
 fn test_focus_after_close_clamps_first_tab() {
     assert_eq!(super::focus_after_close(0, 0), 0);
 }
+
+#[test]
+fn test_trim_history_keeps_newest_items() {
+    let mut q = std::collections::VecDeque::from([1, 2, 3, 4]);
+    super::trim_history(&mut q, 2);
+    assert_eq!(q.into_iter().collect::<Vec<_>>(), vec![3, 4]);
+}
