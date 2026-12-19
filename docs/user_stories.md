@@ -114,10 +114,11 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 
 ## Diagnostics & logs
 - **Logs:** As a user, I can inspect recent logs, see the current log count,
-  and copy/clear logs from both frontends; an empty log view shows a clear
-  placeholder. (TUI Log tab `Log (N)` title, `Ctrl+C` copy-all / `c` clear,
-  with copy confirmation/empty notice; Flutter Log tab `Log (N)` title and
-  copy/clear; covered by TUI render tests and Flutter widget tests)
+  and copy/clear logs from both frontends. An empty log view shows a clear
+  Rust-owned placeholder; copy-all shows the same Rust-owned copied or
+  nothing-to-copy notice in TUI and Flutter. (TUI Log tab, `Ctrl+C` copy-all /
+  `c` clear usage-simulation tests; Flutter Log tab widget tests for
+  copy/clear/empty/nothing-to-copy)
 
 ## Quality expectations
 - TUI and Flutter expose the same core behavior where platform-appropriate; Rust
