@@ -123,7 +123,7 @@ own archive entries.
 
 ### DHT peer/bootstrap persistence (startup)
 
-- [ ] **Persist and reload DHT routing/bootstrap peers across restarts**: on the laptop the network view shows many connected DHT routing peers / bootstrap nodes, but they appear not to survive restart (repro/expectation to confirm). Audit whether discovered Kademlia peers/bootstrap contacts are persisted to the DB and reloaded on node start (and whether the "bootstrap nodes" count reflects persisted vs live state); if missing, store them and seed Kademlia/bootstrap from DB on startup so DHT reconnects without a long cold-start.
+- [x] **Persist and reload DHT routing/bootstrap peers across restarts**: audited — `dht_routing_cache` already persists lookup results and reloads via `dial_cached_dht_hints` at startup, and live "routing peers" is a k-bucket count. But connected k-bucket entries were never persisted, so they did not survive restart. `refresh_dht_routing` now batch-persists Connected k-bucket entries (gated on public-DHT + blocklist, one prune per batch) via `dht_routing_cache::upsert_peers`; reload path unchanged.
 
 ### NAT traversal / reachability (AutoNAT + relay + DCUtR)
 

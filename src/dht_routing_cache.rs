@@ -77,6 +77,38 @@ pub fn upsert_peer(
     source: &str,
     dial_succeeded: bool,
 ) -> color_eyre::Result<()> {
+    upsert_one(conn, peer_id, addresses, source, dial_succeeded)?;
+    prune(conn, DEFAULT_MAX_ROWS, DEFAULT_MAX_AGE_DAYS)?;
+    refresh_net_diag_count(conn);
+    Ok(())
+}
+
+/// Batch-insert routing hints (e.g. every live Kademlia k-bucket entry on a
+/// routing update), pruning + refreshing diagnostics only once.
+///
+/// # Errors
+///
+/// Returns an error if a database write fails.
+pub fn upsert_peers(
+    conn: &mut SqliteConnection,
+    entries: &[(PeerId, Vec<Multiaddr>)],
+    source: &str,
+) -> color_eyre::Result<()> {
+    for (peer_id, addresses) in entries {
+        upsert_one(conn, peer_id, addresses, source, false)?;
+    }
+    prune(conn, DEFAULT_MAX_ROWS, DEFAULT_MAX_AGE_DAYS)?;
+    refresh_net_diag_count(conn);
+    Ok(())
+}
+
+fn upsert_one(
+    conn: &mut SqliteConnection,
+    peer_id: &PeerId,
+    addresses: &[Multiaddr],
+    source: &str,
+    dial_succeeded: bool,
+) -> color_eyre::Result<()> {
     let addrs: Vec<Multiaddr> = addresses.to_vec();
     if addrs.is_empty() {
         return Ok(());
@@ -120,8 +152,6 @@ pub fn upsert_peer(
             .execute(conn)?;
     }
 
-    prune(conn, DEFAULT_MAX_ROWS, DEFAULT_MAX_AGE_DAYS)?;
-    refresh_net_diag_count(conn);
     Ok(())
 }
 

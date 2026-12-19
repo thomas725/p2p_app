@@ -2,7 +2,7 @@ use diesel::prelude::*;
 use diesel_migrations::MigrationHarness;
 use libp2p::{Multiaddr, PeerId};
 use p2p_app::dht_routing_cache::{
-    DEFAULT_MAX_AGE_DAYS, clear, load_startup_hints, mark_success, prune, upsert_peer,
+    DEFAULT_MAX_AGE_DAYS, clear, load_startup_hints, mark_success, prune, upsert_peer, upsert_peers,
 };
 
 fn test_conn() -> diesel::SqliteConnection {
@@ -444,4 +444,32 @@ fn network_details_autonat_hole_punch_and_relay_summaries() {
     details.dht_announced = false;
     details.dht_announce_status = "Not announced yet".to_string();
     assert_eq!(details.dht_announcement_summary_text(), "Not announced yet");
+}
+
+#[test]
+fn upsert_peers_batches_routing_entries_and_skips_empty() {
+    let mut conn = test_conn();
+    let peer_a = PeerId::random();
+    let peer_b = PeerId::random();
+    let addr_a: Multiaddr = "/ip4/127.0.0.1/tcp/4001".parse().unwrap();
+    let addr_b: Multiaddr = "/ip4/127.0.0.2/tcp/4001".parse().unwrap();
+
+    upsert_peers(
+        &mut conn,
+        &[
+            (peer_a, vec![addr_a]),
+            (peer_b, vec![addr_b]),
+            (PeerId::random(), Vec::new()),
+        ],
+        "public_dht",
+    )
+    .unwrap();
+
+    let hints = load_startup_hints(&mut conn, 10).unwrap();
+    assert_eq!(hints.len(), 2);
+    let ids: Vec<&str> = hints.iter().map(|h| h.peer_id.as_str()).collect();
+    assert!(ids.contains(&peer_a.to_string().as_str()));
+    assert!(ids.contains(&peer_b.to_string().as_str()));
+    // Batch sightings are rediscoveries, not successful dials.
+    assert!(hints.iter().all(|h| h.last_success.is_none()));
 }

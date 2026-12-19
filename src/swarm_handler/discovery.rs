@@ -16,16 +16,27 @@ use tokio::sync::mpsc;
 
 #[cfg(not(feature = "kad"))]
 pub(super) fn refresh_dht_routing(_swarm: &mut Swarm<AppBehaviour>) {}
-/// Refresh the cached DHT routing-table size from Kademlia's k-buckets.
+/// Refresh the cached DHT routing-table size from Kademlia's k-buckets and
+/// persist the currently connected entries as startup routing hints, so the
+/// routing peers shown in Network details survive a restart (the startup
+/// dial path already reloads `dht_routing_cache` via `dial_cached_dht_hints`).
 #[cfg(feature = "kad")]
 pub(super) fn refresh_dht_routing(swarm: &mut Swarm<AppBehaviour>) {
-    let peers: usize = swarm
-        .behaviour_mut()
-        .kad
-        .kbuckets()
-        .map(|bucket| libp2p::kad::KBucketRef::num_entries(&bucket))
-        .sum();
+    let mut peers = 0_usize;
+    let mut entries: Vec<(libp2p::PeerId, Vec<libp2p::Multiaddr>)> = Vec::new();
+    for bucket in swarm.behaviour_mut().kad.kbuckets() {
+        peers = peers.saturating_add(bucket.num_entries());
+        for entry in bucket.iter() {
+            if entry.status == libp2p::kad::NodeStatus::Connected {
+                entries.push((
+                    *entry.node.key.preimage(),
+                    entry.node.value.iter().cloned().collect(),
+                ));
+            }
+        }
+    }
     crate::net_diag::record_dht_routing_peers(u32::try_from(peers).unwrap_or(u32::MAX));
+    cache_dht_peer_hints(&entries);
 }
 
 /// Translate a Kademlia query result into the diagnostics snapshot and, for a
@@ -69,20 +80,21 @@ fn cache_dht_peer_hints(entries: &[(libp2p::PeerId, Vec<libp2p::Multiaddr>)]) {
     if !public_dht_effectively_enabled() {
         return;
     }
+    let entries: Vec<(libp2p::PeerId, Vec<libp2p::Multiaddr>)> = entries
+        .iter()
+        .filter(|(peer_id, addrs)| {
+            !addrs.is_empty() && !crate::blocklist::is_blocked(&peer_id.to_string())
+        })
+        .cloned()
+        .collect();
+    if entries.is_empty() {
+        return;
+    }
     let Ok(mut conn) = crate::db::sqlite_connect() else {
         return;
     };
-    for (peer_id, addrs) in entries {
-        if addrs.is_empty() || crate::blocklist::is_blocked(&peer_id.to_string()) {
-            continue;
-        }
-        if let Err(e) =
-            crate::dht_routing_cache::upsert_peer(&mut conn, peer_id, addrs, "public_dht", false)
-        {
-            p2plog_debug(format!(
-                "Failed to cache DHT routing hint for {peer_id}: {e}"
-            ));
-        }
+    if let Err(e) = crate::dht_routing_cache::upsert_peers(&mut conn, &entries, "public_dht") {
+        p2plog_debug(format!("Failed to cache DHT routing hints: {e}"));
     }
 }
 

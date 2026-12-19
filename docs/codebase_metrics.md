@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       199 |
-| Total Rust Lines      |    61,502 |
-| Total Rust Chars      | 2,332,825 |
+| Total Rust Lines      |    61,544 |
+| Total Rust Chars      | 2,334,336 |
 | Avg Lines/Rust File   |       309 |
-| Avg Chars/Rust File   |    11,722 |
+| Avg Chars/Rust File   |    11,730 |
 | Total Dart Files      |        78 |
-| Total Dart Lines      |    40,668 |
-| Total Dart Chars      | 1,299,018 |
+| Total Dart Lines      |    40,683 |
+| Total Dart Chars      | 1,299,720 |
 | Avg Lines/Dart File   |       521 |
-| Avg Chars/Dart File   |    16,654 |
+| Avg Chars/Dart File   |    16,663 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 282 files, 103,236 lines, 3,671,599 characters
+**Grand Total:** 282 files, 103,293 lines, 3,673,812 characters
 
 ## Rust Source Files
 
@@ -35,7 +35,7 @@
 | src                     | connected.rs           |     3 |  5235 |   153 |        - |       - | Connected peers tracking & monitoring              |
 | src                     | contacts.rs            |     4 | 16007 |   448 |        - |       - | Canonical contacts-roster model                    |
 | src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
-| src                     | dht_routing_cache.rs   |     4 |  7458 |   247 |        - |       - | Source file                                        |
+| src                     | dht_routing_cache.rs   |     4 |  8283 |   277 |        - |       - | Source file                                        |
 | src                     | direct_invite.rs       |     4 | 15752 |   419 |        - |       - | Source file                                        |
 | src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
 | src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
@@ -185,7 +185,7 @@
 | src/shares              | snapshot.rs            |     6 |  4523 |   111 |        - |       - | Source file                                        |
 | src/shares              | store.rs               |     3 |  6416 |   179 |        - |       - | Source file                                        |
 | src/swarm_handler       | connection.rs          |     5 |  9219 |   234 |        - |       - | Source file                                        |
-| src/swarm_handler       | discovery.rs           |     6 | 13655 |   381 |        - |       - | Source file                                        |
+| src/swarm_handler       | discovery.rs           |     6 | 14341 |   393 |        - |       - | Source file                                        |
 | src/swarm_handler       | dispatch.rs            |     5 |  8112 |   224 |        - |       - | Source file                                        |
 | src/swarm_handler       | dm.rs                  |     5 | 17429 |   418 |        - |       - | Source file                                        |
 | src/swarm_handler       | events.rs              |     5 | 18062 |   461 |        - |       - | Source file                                        |
@@ -226,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 199 files, 61,502 lines, 2,332,825 characters
+**Total:** 199 files, 61,544 lines, 2,334,336 characters
 
 ## Rust Test Files
 
@@ -239,7 +239,7 @@
 | tests  | contacts_search.rs                 |   106 |  3687 |     3 | Test file                             |
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
-| tests  | dht_routing_cache.rs               |   447 | 15785 |     5 | Test file                             |
+| tests  | dht_routing_cache.rs               |   475 | 16744 |     5 | Test file                             |
 | tests  | direct_invite.rs                   |    24 |   778 |     2 | Test file                             |
 | tests  | files_chip.rs                      |    14 |   423 |     2 | Test file                             |
 | tests  | files_helpers.rs                   |    25 |   701 |     1 | Test file                             |
@@ -284,7 +284,7 @@
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
 | unit   | unit_bin_tui_click_handlers.rs     |  1183 | 43777 |     4 | Unit tests for TUI click handlers     |
 | unit   | unit_bin_tui_command_processor.rs  |  2998 | 101441 |     5 | Unit tests for TUI command processor  |
-| unit   | unit_bin_tui_input_processor.rs    | 11762 | 416472 |     6 | Unit tests for TUI input processor    |
+| unit   | unit_bin_tui_input_processor.rs    | 11762 | 416480 |     6 | Unit tests for TUI input processor    |
 | unit   | unit_bin_tui_key_probe.rs          |   138 |  4886 |     3 | Test file                             |
 | unit   | unit_bin_tui_main_loop.rs          |   276 |  8401 |     3 | Unit tests for TUI main loop          |
 | unit   | unit_bin_tui_message_handlers.rs   |   908 | 30030 |     5 | Unit tests for TUI message handlers   |
@@ -333,7 +333,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 100 test files, 55,611 lines, 1,900,921 characters
+**Total:** 100 test files, 55,639 lines, 1,901,888 characters
 
 ## Dart Source Files
 
@@ -384,7 +384,7 @@
 | lib          | messages.dart                    |    13 | 56759 |  1763 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
-| lib          | settings.dart                    |    14 | 70269 |  2158 |        - |       - | Settings screen                  |
+| lib          | settings.dart                    |    14 | 70971 |  2173 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 42574 |  1296 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    11 |  9012 |   277 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    16 | 14186 |   420 |        - |       - | Dart source file                 |
@@ -418,7 +418,7 @@
 | lib          | ui_utils.dart                    |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 78 files, 40,668 lines, 1,299,018 characters
+**Total:** 78 files, 40,683 lines, 1,299,720 characters
 
 ## Dart Test Files
 
