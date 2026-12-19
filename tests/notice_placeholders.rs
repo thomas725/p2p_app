@@ -184,3 +184,11 @@ fn share_revision_submitted_notice_is_stable() {
         "Submitted revision 3; the owner may still reject it."
     );
 }
+
+#[test]
+fn device_intro_notice_is_stable() {
+    assert_eq!(
+        p2p_app::api::device_intro_sent_notice("Alice"),
+        "Device intro sent to Alice"
+    );
+}
