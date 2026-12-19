@@ -204,3 +204,16 @@ fn share_visibility_notice_is_stable() {
         "Share is public (public write: yes)"
     );
 }
+
+#[test]
+fn unread_count_label_is_stable() {
+    assert_eq!(p2p_app::api::unread_count_label(0), None);
+    assert_eq!(
+        p2p_app::api::unread_count_label(1),
+        Some("1 new message".to_string())
+    );
+    assert_eq!(
+        p2p_app::api::unread_count_label(2),
+        Some("2 new messages".to_string())
+    );
+}
