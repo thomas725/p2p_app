@@ -6341,6 +6341,22 @@ async fn test_ctrl_g_on_settings_generates_direct_invite_notice() {
         popup.contains("invite") || popup.contains("Could not generate invite"),
         "Ctrl+G should report invite generation result, got: {popup:?}"
     );
+    if popup.contains("Direct invite") {
+        assert_eq!(
+            s.pending_clipboard.len(),
+            1,
+            "successful invite generation should copy the invite to the clipboard"
+        );
+        assert!(
+            !s.pending_clipboard[0].is_empty(),
+            "clipboard should contain the invite payload"
+        );
+    } else {
+        assert!(
+            s.pending_clipboard.is_empty(),
+            "failed invite generation should not copy anything"
+        );
+    }
 }
 
 #[tokio::test]

@@ -222,6 +222,7 @@ async fn handle_info_tab_control_chord(
         crossterm::event::KeyCode::Char('g' | 'G') => {
             match p2p_app::direct_invite::generate_default() {
                 Ok(summary) => {
+                    s.pending_clipboard.push(summary.invite.clone());
                     s.popup = Some(p2p_app::direct_invite::generated_notice(&summary));
                     p2plog_debug("Generated direct-address invite".to_string());
                 }
