@@ -72,6 +72,7 @@ mod tui {
     mod command_events;
     mod command_processor;
     pub mod contact_actions;
+    pub mod dm_message_load;
     pub mod early_out;
     pub mod event_appliers;
     pub mod group_actions;
