@@ -241,7 +241,6 @@
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   447 | 15785 |     5 | Test file                             |
 | tests  | direct_invite.rs                   |    24 |   778 |     2 | Test file                             |
-| tests  | emoji.rs                           |     9 |   250 |     1 | Test file                             |
 | tests  | files_chip.rs                      |    14 |   423 |     2 | Test file                             |
 | tests  | files_helpers.rs                   |    25 |   701 |     1 | Test file                             |
 | tests  | fmt.rs                             |   414 | 11443 |     2 | fmt module tests                      |
@@ -258,14 +257,14 @@
 | tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | nickname_validation.rs             |     9 |   255 |     1 | Test file                             |
-| tests  | notice_fmt.rs                      |   144 |  4699 |     2 | Test file                             |
+| tests  | notice_fmt.rs                      |   161 |  5189 |     2 | Test file                             |
 | tests  | notice_placeholders.rs             |   237 |  6690 |     2 | Test file                             |
 | tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | reply.rs                           |    21 |   582 |     2 | Test file                             |
 | tests  | settings.rs                        |    14 |   540 |     1 | Test file                             |
-| tests  | shared_api_contracts.rs            |    27 |   869 |     1 | Test file                             |
+| tests  | shared_api_contracts.rs            |    33 |  1051 |     1 | Test file                             |
 | tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
 | tests  | shares_offer.rs                    |    40 |  1524 |     4 | Test file                             |
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
@@ -336,7 +335,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 103 test files, 55,548 lines, 1,898,639 characters
+**Total:** 102 test files, 55,562 lines, 1,899,061 characters
 
 ## Dart Source Files
 

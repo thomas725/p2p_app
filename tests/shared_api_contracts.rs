@@ -25,3 +25,9 @@ fn name_origin_prefers_local_then_received_then_generated() {
     assert_eq!(generated.kind, NameOriginKind::GeneratedPetname);
     assert_eq!(generated.label, "Generated petname");
 }
+
+#[test]
+fn reaction_emoji_validation_rejects_empty() {
+    assert!(p2p_app::reactions::validate_emoji("👍").is_ok());
+    assert!(p2p_app::reactions::validate_emoji("").is_err());
+}
