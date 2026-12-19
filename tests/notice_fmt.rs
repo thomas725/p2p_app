@@ -159,3 +159,9 @@ fn direct_invite_notices_are_stable() {
         "Invite not accepted: bad"
     );
 }
+
+#[test]
+fn friend_request_result_notice_reflects_acceptance() {
+    assert!(p2p_app::friend_request::result_notice("peer-1", true).contains("accepted"));
+    assert!(p2p_app::friend_request::result_notice("peer-1", false).contains("declined"));
+}

@@ -10427,7 +10427,7 @@ fn test_share_bind_snapshot_and_publish_through_real_keys() {
             .to_string_lossy()
             .into_owned();
         state.connected.on_peer_connected("peer-a".to_string());
-        state.clamp_share_peer_selection();
+        state.clamp_share_peer_selection(None);
         let mut session = KeySession::new(state);
 
         let frame = session.frame_text().await;
@@ -11001,7 +11001,7 @@ fn test_share_bind_snapshot_and_publish_keys_are_inert_while_a_prompt_is_open() 
         let (_db_dir, mut state, share_id) =
             share_db_state("owner", p2p_app::shares::ShareKind::Public, false, &[]);
         state.connected.on_peer_connected("peer-a".to_string());
-        state.clamp_share_peer_selection();
+        state.clamp_share_peer_selection(None);
         let mut session = KeySession::new(state);
 
         assert!(!session.press_char('b').await);
