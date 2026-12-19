@@ -11640,3 +11640,31 @@ async fn test_type_then_backspace_updates_chat_input() {
     let s = state.lock().await;
     assert_eq!(s.chat_input.lines().join("\n"), "hi");
 }
+
+#[tokio::test]
+async fn test_enter_with_text_clears_input_and_renders() {
+    let mut s = test_app_state();
+    s.input_mode = p2p_app::InputMode::Chat;
+    let state = Arc::new(Mutex::new(s));
+    let (swarm_cmd_tx, _swarm_cmd_rx) = mpsc::channel(8);
+    let (render_tx, mut render_rx) = mpsc::channel(8);
+
+    let _ = process_input_event(
+        InputEvent::Key(KeyEvent::new(KeyCode::Char('h'), KeyModifiers::NONE)),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    let _ = process_input_event(
+        InputEvent::Key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE)),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+
+    let s = state.lock().await;
+    assert_eq!(s.chat_input.lines().join(""), "");
+    assert!(render_rx.try_recv().is_ok());
+}
