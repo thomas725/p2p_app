@@ -68,6 +68,22 @@ pub fn sorted_connected_peer_ids<S: BuildHasher>(connected: &HashSet<String, S>)
     ids
 }
 
+/// Pick the preferred peer when it is still connected, otherwise the first
+/// connected peer (callers should pass canonical order). Returns `None` when
+/// no peers are connected.
+#[must_use]
+pub fn select_preferred_peer<'a>(
+    connected: &'a [String],
+    preferred: Option<&str>,
+) -> Option<&'a str> {
+    if let Some(pref) = preferred {
+        if let Some(found) = connected.iter().find(|id| id.as_str() == pref) {
+            return Some(found.as_str());
+        }
+    }
+    connected.first().map(String::as_str)
+}
+
 /// Tracks which peers are currently connected and, on disconnect, remembers the
 /// most recent disconnection so frontends can show `last connected to <peer>`.
 ///

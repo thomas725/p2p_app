@@ -164,3 +164,21 @@ fn connected_tracker_disconnect_unknown_peer_still_records() {
     assert_eq!(t.last_disconnection(), Some(("ghost", 5.0)));
     assert!(t.is_empty());
 }
+
+#[test]
+fn select_preferred_peer_prefers_still_connected_else_first() {
+    let connected = vec!["peer-a".to_string(), "peer-b".to_string()];
+    assert_eq!(
+        super::select_preferred_peer(&connected, Some("peer-b")),
+        Some("peer-b")
+    );
+    assert_eq!(
+        super::select_preferred_peer(&connected, Some("peer-missing")),
+        Some("peer-a")
+    );
+    assert_eq!(
+        super::select_preferred_peer(&connected, None),
+        Some("peer-a")
+    );
+    assert_eq!(super::select_preferred_peer(&[], Some("peer-a")), None);
+}
