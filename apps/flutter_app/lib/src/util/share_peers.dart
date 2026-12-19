@@ -24,13 +24,13 @@ List<String> connectedShareActionPeerIds(Iterable<String> connectedPeerIds) {
 }
 
 /// The peer an action should use: the user's explicit choice while it is still
-/// connected, otherwise the first connected peer. Derived on every build so a
-/// disconnection/reorder can never leave a stale id; callers keep only the
-/// preference, never an already-resolved target.
+/// connected, otherwise the first peer in canonical Rust order. Mirrors
+/// `mobile_api::select_connected_peer` so callers may pass unsorted input.
 String? effectiveSharePeer(List<String> peerIds, String? preferred) {
-  if (peerIds.isEmpty) return null;
-  if (preferred != null && peerIds.contains(preferred)) return preferred;
-  return peerIds.first;
+  final sorted = connectedShareActionPeerIds(peerIds);
+  if (sorted.isEmpty) return null;
+  if (preferred != null && sorted.contains(preferred)) return preferred;
+  return sorted.first;
 }
 
 /// Shared connected-peer dropdown used by share network/publish/discovery.

@@ -33,6 +33,12 @@ void main() {
     test('falls back to first connected peer when no preference', () {
       expect(effectiveSharePeer(['peer-a', 'peer-b'], null), 'peer-a');
     });
+
+    test('sorts unsorted input before selecting first peer (Rust parity)', () {
+      expect(effectiveSharePeer(['peer-b', 'peer-a'], null), 'peer-a');
+      expect(effectiveSharePeer(['peer-b', 'peer-a'], 'missing'), 'peer-a');
+      expect(effectiveSharePeer(['peer-b', 'peer-a'], 'peer-b'), 'peer-b');
+    });
   });
 
   group('NodeApi.selectConnectedPeer', () {
