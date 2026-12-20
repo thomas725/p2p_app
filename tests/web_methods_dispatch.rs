@@ -708,6 +708,53 @@ fn dispatches_contacts_param_validation() {
 }
 
 #[test]
+fn dispatches_filter_contacts_behavior() {
+    let actual = methods::dispatch(
+        "filterContacts",
+        json!({
+            "contacts": [
+                {
+                    "contactId": "alice-id",
+                    "contactDisplayName": "Alice",
+                    "devicePeerIds": ["peer-1"],
+                    "deviceDisplayNames": ["Laptop"]
+                },
+                {
+                    "contactId": "bob-id",
+                    "contactDisplayName": "Bob",
+                    "devicePeerIds": ["peer-2"],
+                    "deviceDisplayNames": ["Desk"]
+                }
+            ],
+            "query": "PEER-2"
+        }),
+    )
+    .expect("filterContacts");
+    let rows = actual.as_array().expect("array");
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0]["contactId"], json!("bob-id"));
+}
+
+#[test]
+fn dispatches_sort_contacts_behavior() {
+    let actual = methods::dispatch(
+        "sortContacts",
+        json!({
+            "contacts": [
+                {"contactId":"b","displayName":"Bob","lastSeen":"2026-01-01 00:00:01","firstSeen":"2026-01-01 00:00:00","dmCount":0,"broadcastSentToPeer":0},
+                {"contactId":"a","displayName":"Alice","lastSeen":"2026-01-01 00:00:02","firstSeen":"2026-01-01 00:00:00","dmCount":0,"broadcastSentToPeer":0}
+            ],
+            "sortColumn": 0,
+            "ascending": true
+        }),
+    )
+    .expect("sortContacts");
+    let rows = actual.as_array().expect("array");
+    assert_eq!(rows[0]["contactId"], json!("a"));
+    assert_eq!(rows[1]["contactId"], json!("b"));
+}
+
+#[test]
 fn dispatches_direct_invite_param_validation() {
     // Parse happens before DB/action, proving routing reaches the split node_state dispatcher.
     for method in ["generateDirectInvite", "acceptDirectInvite"] {
