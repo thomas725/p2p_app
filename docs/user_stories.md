@@ -40,6 +40,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   banner render/label tests; Flutter `messages_test.dart`,
   `dm_chat_session_test.dart`, `group_chat_session_test.dart`; unread count
   label sourced from Rust API)
+- **Reactions:** As a user, I can react to messages with quick/custom emoji and
+  see reaction counts update in chat views. (Rust reaction validation/tests;
+  Flutter/TUI reaction UI)
 - **Empty chat states:** As a user, an empty broadcast/DM/group chat shows a
   clear placeholder. (TUI render tests; Flutter chat screens use Rust-owned
   placeholder strings)
