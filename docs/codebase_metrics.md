@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       311 |
 | Avg Chars/Rust File   |    11,821 |
 | Total Dart Files      |        91 |
-| Total Dart Lines      |    41,942 |
-| Total Dart Chars      | 1,338,082 |
+| Total Dart Lines      |    41,950 |
+| Total Dart Chars      | 1,338,331 |
 | Avg Lines/Dart File   |       460 |
-| Avg Chars/Dart File   |    14,704 |
+| Avg Chars/Dart File   |    14,706 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 298 files, 105,932 lines, 3,765,821 characters
+**Grand Total:** 298 files, 105,940 lines, 3,766,070 characters
 
 ## Rust Source Files
 
@@ -262,9 +262,7 @@
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | port_mapping_fallback.rs           |   140 |  4867 |     2 | Test file                             |
 | tests  | shared_api_contracts.rs            |   109 |  3602 |     2 | Test file                             |
-| tests  | shares_ops.rs                      |    97 |  3645 |     4 | Test file                             |
-| tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
-| tests  | shares_store.rs                    |    52 |  1796 |     4 | Test file                             |
+| tests  | shares_ops.rs                      |   184 |  6959 |     4 | Test file                             |
 | tests  | sort.rs                            |   159 |  4647 |     3 | Test file                             |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
 | tests  | tui_binary_integration.rs          |   313 |  9819 |     3 | TUI binary integration tests          |
@@ -330,7 +328,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 94 test files, 56,054 lines, 1,916,271 characters
+**Total:** 92 test files, 56,043 lines, 1,915,911 characters
 
 ## Dart Source Files
 
@@ -425,10 +423,10 @@
 | lib          | share_peers.dart                  |     3 |  2803 |    77 |        - |       - | Dart source file                 |
 | lib          | text_prompt_dialog.dart           |     7 |  3365 |   120 |        - |       - | Dart source file                 |
 | lib          | theme.dart                        |     2 |  1833 |    54 |        - |       - | Dart source file                 |
-| lib          | ui_utils.dart                     |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
+| lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 91 files, 41,942 lines, 1,338,082 characters
+**Total:** 91 files, 41,950 lines, 1,338,331 characters
 
 ## Dart Test Files
 
