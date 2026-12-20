@@ -1145,6 +1145,13 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_preview_line_behavior() {
+    let actual =
+        methods::dispatch("previewLine", json!({"value":"hello\n  world"})).expect("previewLine");
+    assert_eq!(actual, json!("hello world"));
+}
+
+#[test]
 fn dispatches_short_id_tail_behavior() {
     let actual = methods::dispatch("shortIdTail", json!({"id":"0123456789abcdef","max":8}))
         .expect("shortIdTail");
