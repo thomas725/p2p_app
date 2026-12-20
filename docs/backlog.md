@@ -90,7 +90,7 @@ own archive entries.
 ### Direct-invite QR code (Flutter)
 
 - [x] **Generate direct invite should render a QR code**: done — the generated-invite dialog in `apps/flutter_app/lib/src/screens/settings.dart` renders the invite via `qr_flutter` (`QrCode.fromData` + `QrPainter`, `direct-invite-qr`) above the selectable copied text, with a text fallback for oversized payloads.
-- [ ] **Accept direct invite should scan a QR code from camera**: add camera-based QR scanning (any connected/available camera) as an input path alongside pasting invite text, so a scanned invite feeds the existing accept/validation flow.
+- [x] **Accept direct invite should scan a QR code from camera**: done — Settings gained a "Scan direct invite QR" tile (`direct-invite-scan`) backed by `mobile_scanner` behind the `scanInviteQrOverride` seam (`lib/src/util/invite_qr_scanner.dart`); scanned codes feed the same Rust accept flow as pasted text, and a rejected scan reopens the paste editor prefilled for correction. Android declares the CAMERA permission (camera feature not required).
 
 ### Contacts tab parity (TUI)
 

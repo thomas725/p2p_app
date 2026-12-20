@@ -21,6 +21,11 @@
     <!-- Call media (US-044): microphone capture during an active call. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
+    <!-- Direct-invite QR scanning (Settings): camera only while the scanner
+         dialog is open; not required on devices without a camera. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
     <!-- Location sharing: a raw GPS/network fix is attached only to messages the
          user sends while a sharing session is active. No background tracking:
          the location channel asks for runtime permission before sampling, and

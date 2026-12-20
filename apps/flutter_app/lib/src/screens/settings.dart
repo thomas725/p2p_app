@@ -14,6 +14,7 @@ import 'package:p2p_app_flutter/src/rust/notifications.dart';
 import 'package:p2p_app_flutter/src/rust/theme.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show requestNotificationPermission, sendTestNotification;
+import 'package:p2p_app_flutter/src/util/invite_qr_scanner.dart';
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart'
     show resolveNotice, shortIdTail;
@@ -781,6 +782,16 @@ class _SettingsState extends State<Settings> {
               'Verify and dial a pasted invite. Send a friend request after connecting.',
             ),
             onTap: _acceptDirectInvite,
+          ),
+          const Divider(height: 1),
+          ListTile(
+            key: const Key('direct-invite-scan'),
+            leading: const Icon(Icons.camera_alt),
+            title: const Text('Scan direct invite QR'),
+            subtitle: const Text(
+              'Scan a QR invite with the camera, then verify and dial it.',
+            ),
+            onTap: _scanDirectInvite,
           ),
         ],
       ),
@@ -1751,12 +1762,43 @@ class _SettingsState extends State<Settings> {
         builder: (_) => _DirectInviteCandidatesDialog(candidates: candidates),
       );
 
-  Future<void> _acceptDirectInvite() async {
+  /// Submit one invite (pasted or scanned) to Rust. Returns null on success
+  /// (success notice already shown), or the Rust-owned rejection notice.
+  Future<String?> _tryAcceptInvite(String invite) async {
+    try {
+      final result = await nodeApi.acceptDirectInvite(invite: invite);
+      if (!mounted) return null;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(result.notice)));
+      return null;
+    } catch (e) {
+      return resolveNotice(
+        () => nodeApi.directInviteNotAcceptedNotice(error: e.toString()),
+        fallback: 'Invite not accepted: $e',
+      );
+    }
+  }
+
+  Future<void> _scanDirectInvite() async {
+    final scanned = await scanInviteQr(context);
+    if (!mounted || scanned == null || scanned.isEmpty) return;
+    final error = await _tryAcceptInvite(scanned);
+    if (!mounted || error == null) return;
+    // Rejected scan: reopen the paste editor prefilled for correction,
+    // mirroring the paste-retry flow.
+    await _acceptDirectInvite(initialText: scanned, initialError: error);
+  }
+
+  Future<void> _acceptDirectInvite({
+    String initialText = '',
+    String? initialError,
+  }) async {
     // Rust verifies before dialing, so a rejected invite has no side effects.
     // Keep the text on screen and retry from the same editor (the TUI prompt
     // does the same), instead of closing the dialog and dropping the paste.
-    var prefill = '';
-    String? error;
+    var prefill = initialText;
+    var error = initialError;
     while (true) {
       final invite = await showDialog<String>(
         context: context,
@@ -1772,22 +1814,10 @@ class _SettingsState extends State<Settings> {
         ),
       );
       if (!mounted || invite == null || invite.isEmpty) return;
-      try {
-        final result = await nodeApi.acceptDirectInvite(invite: invite);
-        if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(result.notice)));
-        return;
-      } catch (e) {
-        if (!mounted) return;
-        prefill = invite;
-        error = await resolveNotice(
-          () => nodeApi.directInviteNotAcceptedNotice(error: e.toString()),
-          fallback: 'Invite not accepted: $e',
-        );
-        if (!mounted) return;
-      }
+      final rejection = await _tryAcceptInvite(invite);
+      if (!mounted || rejection == null) return;
+      prefill = invite;
+      error = rejection;
     }
   }
 

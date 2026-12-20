@@ -9,18 +9,18 @@
 | Total Rust Chars      | 2,334,336 |
 | Avg Lines/Rust File   |       309 |
 | Avg Chars/Rust File   |    11,730 |
-| Total Dart Files      |        78 |
-| Total Dart Lines      |    40,717 |
-| Total Dart Chars      | 1,300,936 |
-| Avg Lines/Dart File   |       522 |
-| Avg Chars/Dart File   |    16,678 |
+| Total Dart Files      |        79 |
+| Total Dart Lines      |    40,817 |
+| Total Dart Chars      | 1,304,375 |
+| Avg Lines/Dart File   |       516 |
+| Avg Chars/Dart File   |    16,511 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 282 files, 103,327 lines, 3,675,028 characters
+**Grand Total:** 283 files, 103,427 lines, 3,678,467 characters
 
 ## Rust Source Files
 
@@ -382,7 +382,7 @@
 | lib          | messages.dart                    |    13 | 56759 |  1763 |        - |       - | Shared chat widgets              |
 | lib          | nav_bar.dart                     |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                   |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
-| lib          | settings.dart                    |    14 | 72187 |  2207 |        - |       - | Settings screen                  |
+| lib          | settings.dart                    |    14 | 73421 |  2237 |        - |       - | Settings screen                  |
 | lib          | share_detail.dart                |    10 | 42574 |  1296 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart             |    11 |  9012 |   277 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                  |    16 | 14186 |   420 |        - |       - | Dart source file                 |
@@ -399,6 +399,7 @@
 | lib          | chat_placeholders.dart           |     5 |  1154 |    40 |        - |       - | Rust-owned chat placeholders     |
 | lib          | contact_filter.dart              |     3 |   769 |    20 |        - |       - | Dart source file                 |
 | lib          | event_bus.dart                   |     1 |  2058 |    51 |        - |       - | Node event fan-out               |
+| lib          | invite_qr_scanner.dart           |     6 |  2205 |    70 |        - |       - | Dart source file                 |
 | lib          | location.dart                    |     3 |  4274 |   117 |        - |       - | Dart source file                 |
 | lib          | location_device.dart             |     2 |   795 |    17 |        - |       - | Dart source file                 |
 | lib          | location_device_io.dart          |     5 |  4064 |   119 |        - |       - | Dart source file                 |
@@ -416,7 +417,7 @@
 | lib          | ui_utils.dart                    |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                   |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 78 files, 40,717 lines, 1,300,936 characters
+**Total:** 79 files, 40,817 lines, 1,304,375 characters
 
 ## Dart Test Files
 
@@ -474,7 +475,7 @@
 | widget  | peer_info_test.dart                     |   534 | 16075 |     9 | Peer Info widget tests                |
 | widget  | public_dht_test.dart                    |   217 |  6137 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart            |   152 |  4838 |     6 | Dart test file                        |
-| widget  | settings_direct_invite_test.dart        |   201 |  6733 |     4 | Dart test file                        |
+| widget  | settings_direct_invite_test.dart        |   240 |  8262 |     4 | Dart test file                        |
 | widget  | settings_network_peers_test.dart        |   156 |  4975 |     4 | Dart test file                        |
 | widget  | settings_test.dart                      |   977 | 29989 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart               |   300 |  9560 |     6 | Dart test file                        |
@@ -485,7 +486,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,621 lines, 742,068 characters
+**Total:** 62 test files, 23,660 lines, 743,597 characters
 
 ## Kotlin Source Files
 

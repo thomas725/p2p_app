@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/screens/settings.dart';
+import 'package:p2p_app_flutter/src/util/invite_qr_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart' show QrPainter;
 
 import '../helpers/fake_node_api.dart';
@@ -176,6 +177,44 @@ void main() {
       find.byKey(const Key('direct-invite-input')),
     );
     expect(field.controller?.text, '{"signed":"expired"}');
+  });
+
+  testWidgets('accepts a scanned invite via the camera seam', (tester) async {
+    _useTallSurface(tester);
+    final previousScanner = scanInviteQrOverride;
+    scanInviteQrOverride = (_) async => '{"scanned":"invite"}';
+    addTearDown(() => scanInviteQrOverride = previousScanner);
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('direct-invite-scan')));
+    await tester.pumpAndSettle();
+
+    expect(
+      fake.calls.where((call) => call.method == 'acceptDirectInvite'),
+      hasLength(1),
+    );
+    expect(fake.calls.last.argument, '{"scanned":"invite"}');
+    expect(find.text('Verified invite'), findsOneWidget);
+  });
+
+  testWidgets('rejected scan reopens the editor prefilled', (tester) async {
+    _useTallSurface(tester);
+    final previousScanner = scanInviteQrOverride;
+    scanInviteQrOverride = (_) async => '{"scanned":"bad"}';
+    addTearDown(() => scanInviteQrOverride = previousScanner);
+    fake.acceptDirectInviteOverride = (_) => throw StateError('expired');
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('direct-invite-scan')));
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<TextField>(
+      find.byKey(const Key('direct-invite-input')),
+    );
+    expect(field.controller?.text, '{"scanned":"bad"}');
+    expect(find.textContaining('Invite not accepted'), findsOneWidget);
   });
 
   testWidgets('generate failure shows the Rust-owned notice', (tester) async {
