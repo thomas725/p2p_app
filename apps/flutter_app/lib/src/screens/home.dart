@@ -446,7 +446,10 @@ class _HomeScreenState extends State<HomeScreen> {
     final result = await showDialog<_FirstRunSetupResult>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => _FirstRunSetupDialog(showKeychain: showKeychain),
+      builder: (context) => _FirstRunSetupDialog(
+        showKeychain: showKeychain,
+        showEncryption: nodeApi.isRemoteTransport,
+      ),
     );
     if (result == null || !mounted) {
       return;
@@ -460,7 +463,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ).showSnackBar(SnackBar(content: Text('DHT mode not saved: $e')));
       }
     }
-    if (result.encryptionMode != null) {
+    // Encryption mode is only meaningful for the remote/web-server transport.
+    if (nodeApi.isRemoteTransport && result.encryptionMode != null) {
       try {
         await nodeApi.setDbEncryptionMode(
           mode: result.encryptionMode!,
@@ -1519,8 +1523,12 @@ class _FirstRunSetupResult {
 }
 
 class _FirstRunSetupDialog extends StatefulWidget {
-  const _FirstRunSetupDialog({required this.showKeychain});
+  const _FirstRunSetupDialog({
+    required this.showKeychain,
+    required this.showEncryption,
+  });
   final bool showKeychain;
+  final bool showEncryption;
 
   @override
   State<_FirstRunSetupDialog> createState() => _FirstRunSetupDialogState();
