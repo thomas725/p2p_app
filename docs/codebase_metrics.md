@@ -9,18 +9,18 @@
 | Total Rust Chars      | 2,335,014 |
 | Avg Lines/Rust File   |       309 |
 | Avg Chars/Rust File   |    11,733 |
-| Total Dart Files      |        82 |
-| Total Dart Lines      |    40,826 |
-| Total Dart Chars      | 1,304,570 |
-| Avg Lines/Dart File   |       497 |
-| Avg Chars/Dart File   |    15,909 |
+| Total Dart Files      |        83 |
+| Total Dart Lines      |    40,829 |
+| Total Dart Chars      | 1,304,637 |
+| Avg Lines/Dart File   |       491 |
+| Avg Chars/Dart File   |    15,718 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 286 files, 103,450 lines, 3,679,340 characters
+**Grand Total:** 287 files, 103,453 lines, 3,679,407 characters
 
 ## Rust Source Files
 
@@ -368,7 +368,8 @@
 | lib/src/rust | shares.dart                       |     5 |  4405 |   159 |        - |       - | Dart source file                 |
 | lib/src/rust | theme.dart                        |     5 |  1851 |    68 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                  |     9 | 16054 |   499 |        - |       - | Call overlay screen              |
-| lib          | contact_list.dart                 |    13 | 30532 |   919 |        - |       - | Contacts roster screen           |
+| lib          | contact_list.dart                 |    13 | 27112 |   807 |        - |       - | Contacts roster screen           |
+| lib          | contact_nickname_dialog.dart      |     9 |  3487 |   115 |        - |       - | Dart source file                 |
 | lib          | dm_chat.dart                      |     8 | 30841 |   867 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                   |     8 | 16102 |   464 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                   |     9 |  9373 |   310 |        - |       - | Group list screen                |
@@ -418,7 +419,7 @@
 | lib          | ui_utils.dart                     |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 82 files, 40,826 lines, 1,304,570 characters
+**Total:** 83 files, 40,829 lines, 1,304,637 characters
 
 ## Dart Test Files
 
