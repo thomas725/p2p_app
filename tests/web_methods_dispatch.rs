@@ -733,6 +733,29 @@ fn dispatches_filter_contacts_behavior() {
     let rows = actual.as_array().expect("array");
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0]["contactId"], json!("bob-id"));
+
+    let all = methods::dispatch(
+        "filterContacts",
+        json!({
+            "contacts": [
+                {
+                    "contactId": "alice-id",
+                    "contactDisplayName": "Alice",
+                    "devicePeerIds": ["peer-1"],
+                    "deviceDisplayNames": ["Laptop"]
+                },
+                {
+                    "contactId": "bob-id",
+                    "contactDisplayName": "Bob",
+                    "devicePeerIds": ["peer-2"],
+                    "deviceDisplayNames": ["Desk"]
+                }
+            ],
+            "query": "   "
+        }),
+    )
+    .expect("filterContacts empty");
+    assert_eq!(all.as_array().expect("array").len(), 2);
 }
 
 #[test]
