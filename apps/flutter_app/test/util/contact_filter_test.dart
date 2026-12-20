@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/util/contact_filter.dart';
+
+import '../helpers/fake_node_api.dart';
 
 void main() {
   group('contactFilterMatches', () {
@@ -99,6 +102,46 @@ void main() {
         expect(matches('PEER-2', 'bob-id', 'Bob', 'peer-2', 'Desk'), isTrue);
         expect(matches('desk', 'bob-id', 'Bob', 'peer-2', 'Desk'), isTrue);
         expect(matches('ali', 'bob-id', 'Bob', 'peer-2', 'Desk'), isFalse);
+      },
+    );
+
+    test(
+      'FakeNodeApi.filterContacts mirrors Rust cases (async NodeApi path)',
+      () async {
+        final api = FakeNodeApi();
+        ContactFilterInput row(
+          String id,
+          String name,
+          String peer,
+          String dev,
+        ) => ContactFilterInput(
+          contactId: id,
+          contactDisplayName: name,
+          devicePeerIds: [peer],
+          deviceDisplayNames: [dev],
+        );
+        final rows = [
+          row('alice-id', 'Alice', 'peer-1', 'Laptop'),
+          row('bob-id', 'Bob', 'peer-2', 'Desk'),
+        ];
+
+        final byName = await api.filterContacts(contacts: rows, query: 'ali');
+        expect(byName.single.contactId, 'alice-id');
+
+        final byPeer = await api.filterContacts(
+          contacts: rows,
+          query: 'PEER-2',
+        );
+        expect(byPeer.single.contactId, 'bob-id');
+
+        final byDevice = await api.filterContacts(
+          contacts: rows,
+          query: 'desk',
+        );
+        expect(byDevice.single.contactId, 'bob-id');
+
+        final empty = await api.filterContacts(contacts: rows, query: '   ');
+        expect(empty.length, rows.length);
       },
     );
   });
