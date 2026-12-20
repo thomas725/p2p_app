@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       311 |
 | Avg Chars/Rust File   |    11,821 |
 | Total Dart Files      |        91 |
-| Total Dart Lines      |    41,930 |
-| Total Dart Chars      | 1,337,760 |
+| Total Dart Lines      |    41,942 |
+| Total Dart Chars      | 1,338,082 |
 | Avg Lines/Dart File   |       460 |
-| Avg Chars/Dart File   |    14,700 |
+| Avg Chars/Dart File   |    14,704 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 298 files, 105,920 lines, 3,765,499 characters
+**Grand Total:** 298 files, 105,932 lines, 3,765,821 characters
 
 ## Rust Source Files
 
@@ -275,7 +275,7 @@
 | tests  | tui_tabs.rs                        |    54 |  1888 |     2 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |  1199 | 39537 |     5 | Test file                             |
+| tests  | web_methods_dispatch.rs            |  1250 | 40973 |     5 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -330,7 +330,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 94 test files, 55,951 lines, 1,912,889 characters
+**Total:** 94 test files, 56,002 lines, 1,914,325 characters
 
 ## Dart Source Files
 
@@ -420,7 +420,7 @@
 | lib          | notifications.dart                |     3 |  7063 |   203 |        - |       - | Dart source file                 |
 | lib          | notifications_platform.dart       |     3 |  3158 |   103 |        - |       - | Dart source file                 |
 | lib          | notifications_platform_web.dart   |     3 |  2742 |    65 |        - |       - | Dart source file                 |
-| lib          | reply.dart                        |     4 |  2991 |    80 |        - |       - | Dart source file                 |
+| lib          | reply.dart                        |     4 |  3313 |    92 |        - |       - | Dart source file                 |
 | lib          | share_folders.dart                |     1 |  1171 |    29 |        - |       - | Dart source file                 |
 | lib          | share_peers.dart                  |     3 |  2803 |    77 |        - |       - | Dart source file                 |
 | lib          | text_prompt_dialog.dart           |     7 |  3365 |   120 |        - |       - | Dart source file                 |
@@ -428,7 +428,7 @@
 | lib          | ui_utils.dart                     |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 91 files, 41,930 lines, 1,337,760 characters
+**Total:** 91 files, 41,942 lines, 1,338,082 characters
 
 ## Dart Test Files
 
