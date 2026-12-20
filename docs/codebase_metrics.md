@@ -9,18 +9,18 @@
 | Total Rust Chars      | 2,335,014 |
 | Avg Lines/Rust File   |       309 |
 | Avg Chars/Rust File   |    11,733 |
-| Total Dart Files      |        80 |
-| Total Dart Lines      |    40,820 |
-| Total Dart Chars      | 1,304,443 |
-| Avg Lines/Dart File   |       510 |
-| Avg Chars/Dart File   |    16,305 |
+| Total Dart Files      |        81 |
+| Total Dart Lines      |    40,823 |
+| Total Dart Chars      | 1,304,506 |
+| Avg Lines/Dart File   |       503 |
+| Avg Chars/Dart File   |    16,105 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 284 files, 103,444 lines, 3,679,213 characters
+**Grand Total:** 285 files, 103,447 lines, 3,679,276 characters
 
 ## Rust Source Files
 
@@ -377,7 +377,8 @@
 | lib          | location_share.dart               |    10 | 14445 |   446 |        - |       - | Dart source file                 |
 | lib          | location_track.dart               |    13 |  8109 |   262 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                      |    10 |  5119 |   175 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                     |    13 | 56759 |  1763 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                     |    13 | 49443 |  1508 |        - |       - | Shared chat widgets              |
+| lib          | messages_bubble_widgets.dart      |    11 |  7379 |   258 |        - |       - | Dart source file                 |
 | lib          | nav_bar.dart                      |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                    |     9 | 20648 |   616 |        - |       - | Peer Info screen                 |
 | lib          | settings.dart                     |    14 | 69391 |  2092 |        - |       - | Settings screen                  |
@@ -416,7 +417,7 @@
 | lib          | ui_utils.dart                     |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 80 files, 40,820 lines, 1,304,443 characters
+**Total:** 81 files, 40,823 lines, 1,304,506 characters
 
 ## Dart Test Files
 
