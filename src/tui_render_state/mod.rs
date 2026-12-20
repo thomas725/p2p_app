@@ -411,6 +411,7 @@ impl TuiRenderState {
         };
         state.contacts = contacts_for_peers(&state.peers);
         state.contacts_all = state.contacts.clone();
+        state.connected_peer_ids = state.peers.iter().map(|p| p.peer_id.clone()).collect();
         state
     }
 

@@ -98,15 +98,15 @@ own archive entries.
 
 ### FRB lib-test link conflict (test coverage blocker)
 
-- [ ] `cargo test -p p2p_app --lib ...` (e.g. `--features web --lib web::methods`)
-  fails to link with duplicate FRB dispatcher symbols
-  (`frb_pde_ffi_dispatcher_primary` / `frb_pde_ffi_dispatcher_sync`) in the
-  `cdylib+rlib` test link (reproduced 2026-12-14 on a clean worktree). This
-  blocks in-process `--lib` test execution/coverage. Workarounds that still
-  work: `cargo check -p p2p_app --features web --lib --tests` compiles, and
-  integration-test binaries (`cargo test --test ...`) link/run. Needs an
-  isolated fix in build/FRB wiring or test target split (careful: must keep
-  Android/Flutter `cdylib` builds working).
+- [x] `cargo test -p p2p_app --lib ...` link conflict — **fixed**: `mod frb_generated`
+  is now `#[cfg(all(feature = "mobile", not(test)))]`, so the test harness no
+  longer links a second copy of the `#[no_mangle]` FRB dispatchers (the
+  cdylib copy still exports them; verified with `nm` on the built `.so`).
+  The full `--lib` suite (823 tests) now runs green; exposing it also
+  surfaced and fixed two real web-routing gaps (`chatTopic` /
+  `peerDisplayNameOrShort` missing from the `node_state` route list,
+  `deviceIntroSentNotice`/`sharePublishSelectFilesHint` notice arms
+  unreachable) plus several stale tests.
 
 - [ ] FRB codegen (2.13.0) is currently incompatible with this repo layout:
   regen produces Dart that calls `RustLibApi.crateApi*` methods missing from the

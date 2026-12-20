@@ -104,6 +104,7 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "broadcastAttachmentSendFailedNotice"
                 | "callStartFailedNotice"
                 | "deviceIntroSendFailedNotice"
+                | "deviceIntroSentNotice"
                 | "messageEditFailedNotice"
                 | "messageDeleteFailedNotice"
                 | "messageDeleteSummaryNotice"

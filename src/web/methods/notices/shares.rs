@@ -111,6 +111,7 @@ pub(super) fn share_notices(method: &str, params: Value) -> Result<Value, String
         "shareSnapshotFailedNotice" => error_notice(params, api::share_snapshot_failed_notice),
         "shareAddFilesFailedNotice" => error_notice(params, api::share_add_files_failed_notice),
         "shareBindFolderRequiredNotice" => ok(api::share_bind_folder_required_notice()),
+        "sharePublishSelectFilesHint" => ok(api::share_publish_select_files_hint()),
         "shareUploadNoBytesNotice" => ok(api::share_upload_no_bytes_notice()),
         "sharePickFolderFailedNotice" => error_notice(params, api::share_pick_folder_failed_notice),
         "sharePickFilesFailedNotice" => error_notice(params, api::share_pick_files_failed_notice),

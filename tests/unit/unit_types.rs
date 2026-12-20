@@ -1,4 +1,5 @@
 use super::*;
+use libp2p::Multiaddr;
 
 #[test]
 fn test_swarm_event_broadcast_message() {

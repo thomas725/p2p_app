@@ -58,6 +58,8 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "getKnownPeers"
         | "getPeersWithStats"
         | "getNetworkDetails"
+        | "chatTopic"
+        | "peerDisplayNameOrShort"
         | "getDhtRoutingCacheCount"
         | "getPeerQuality"
         | "getLastConnection"

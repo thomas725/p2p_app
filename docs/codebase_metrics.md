@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       201 |
-| Total Rust Lines      |    61,569 |
-| Total Rust Chars      | 2,335,308 |
+| Total Rust Lines      |    61,578 |
+| Total Rust Chars      | 2,335,879 |
 | Avg Lines/Rust File   |       306 |
-| Avg Chars/Rust File   |    11,618 |
+| Avg Chars/Rust File   |    11,621 |
 | Total Dart Files      |        84 |
 | Total Dart Lines      |    40,832 |
 | Total Dart Chars      | 1,304,698 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 290 files, 103,467 lines, 3,679,762 characters
+**Grand Total:** 290 files, 103,476 lines, 3,680,333 characters
 
 ## Rust Source Files
 
@@ -46,7 +46,7 @@
 | src                     | friend_request.rs      |     6 | 23104 |   631 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
-| src                     | lib.rs                 |     1 |  7384 |   202 |        - |       - | Module declarations & re-exports                   |
+| src                     | lib.rs                 |     1 |  7679 |   206 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs            |     5 | 20747 |   574 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     4 | 10591 |   273 |        - |       - | Message persistence & retrieval                    |
@@ -205,7 +205,7 @@
 | src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/tui_render_state    | helpers.rs             |     4 | 13289 |   391 |        - |       - | Source file                                        |
-| src/tui_render_state    | mod.rs                 |     4 | 19819 |   457 |        - |       - | Module declarations                                |
+| src/tui_render_state    | mod.rs                 |     4 | 19911 |   458 |        - |       - | Module declarations                                |
 | src/types               | mod.rs                 |     4 | 10147 |   262 |        - |       - | Module declarations                                |
 | src/types               | swarm_command.rs       |     2 |  7932 |   195 |        - |       - | Source file                                        |
 | src/types               | swarm_event.rs         |     3 |  9072 |   236 |        - |       - | Source file                                        |
@@ -217,18 +217,18 @@
 | src/web                 | identity.rs            |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
 | src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs             |     5 | 22011 |   634 |        - |       - | Web JSON method dispatch                           |
-| src/web                 | mod.rs                 |     4 | 10980 |   263 |        - |       - | Module declarations                                |
+| src/web                 | methods.rs             |     5 | 22068 |   636 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | mod.rs                 |     4 | 11022 |   264 |        - |       - | Module declarations                                |
 | src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | network_config.rs      |     4 |  1660 |    48 |        - |       - | Source file                                        |
 | src/web                 | node_state.rs          |     3 |  2388 |    60 |        - |       - | Source file                                        |
 | src/web                 | params.rs              |     3 | 17359 |   667 |        - |       - | Source file                                        |
 | src/web                 | placeholders.rs        |     3 |  4026 |    79 |        - |       - | Source file                                        |
-| src/web                 | shares.rs              |     4 |  7715 |   185 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | shares.rs              |     4 |  7800 |   186 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 201 files, 61,569 lines, 2,335,308 characters
+**Total:** 201 files, 61,578 lines, 2,335,879 characters
 
 ## Rust Test Files
 
@@ -305,16 +305,16 @@
 | unit   | unit_friend_request.rs             |   571 | 20477 |     4 | Test file                             |
 | unit   | unit_groups.rs                     |   649 | 23459 |     5 | Unit tests for groups module          |
 | unit   | unit_identity.rs                   |   747 | 29217 |     4 | identity module tests                 |
-| unit   | unit_lib.rs                        |   298 |  8790 |     3 | Unit tests for library re-exports/api |
+| unit   | unit_lib.rs                        |   296 |  8643 |     3 | Unit tests for library re-exports/api |
 | unit   | unit_location.rs                   |   487 | 16923 |     3 | Test file                             |
 | unit   | unit_logging.rs                    |   224 |  5685 |     4 | Unit tests for logging module         |
 | unit   | unit_messages.rs                   |   685 | 25897 |     4 | Unit tests for messages module        |
 | unit   | unit_mobile_api.rs                 |   700 | 22319 |     3 | Test file                             |
-| unit   | unit_mobile_node.rs                |  1293 | 41541 |     4 | Test file                             |
+| unit   | unit_mobile_node.rs                |  1296 | 41767 |     4 | Test file                             |
 | unit   | unit_net_diag.rs                   |   559 | 18550 |     3 | Test file                             |
 | unit   | unit_network.rs                    |    71 |  2411 |     2 | Unit tests for network module         |
 | unit   | unit_network_config.rs             |   167 |  5564 |     4 | Test file                             |
-| unit   | unit_nickname.rs                   |   297 | 10762 |     4 | Unit tests for nickname module        |
+| unit   | unit_nickname.rs                   |   293 | 10647 |     4 | Unit tests for nickname module        |
 | unit   | unit_peer_lookup.rs                |    85 |  2710 |     5 | Test file                             |
 | unit   | unit_peers.rs                      |   113 |  3428 |     3 | Unit tests for peers module           |
 | unit   | unit_relay.rs                      |    51 |  1450 |     2 | Test file                             |
@@ -328,10 +328,10 @@
 | unit   | unit_tui_render_state.rs           |   416 | 13173 |     2 | Unit tests for TUI render state       |
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3111 |     2 | Unit tests for TUI test state         |
-| unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
+| unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
+| unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 96 test files, 55,671 lines, 1,903,235 characters
+**Total:** 96 test files, 55,684 lines, 1,903,703 characters
 
 ## Dart Source Files
 

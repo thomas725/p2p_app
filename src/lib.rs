@@ -113,7 +113,11 @@ pub mod web;
 /// flutter_rust_bridge:ignore
 pub mod generated;
 
-#[cfg(feature = "mobile")]
+// Excluded under `cfg(test)`: `cargo test --lib` links both the cdylib and
+// rlib copies of this crate, and the boilerplate's #[no_mangle] dispatchers
+// duplicate across the two. Test binaries never call the Dart FFI entry
+// points, so dropping the module there is lossless.
+#[cfg(all(feature = "mobile", not(test)))]
 mod frb_generated;
 #[cfg(feature = "tui")]
 pub mod tui_helpers;

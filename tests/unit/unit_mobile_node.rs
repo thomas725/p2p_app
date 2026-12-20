@@ -825,11 +825,13 @@ fn test_process_event_logs_peer_expired() {
 
 #[test]
 fn test_process_event_peer_connected_returns_greeting() {
+    // Raw connects are neither saved nor greeted (public-DHT noise); the
+    // swarm identify handler greets confirmed p2p_app peers instead.
     let cmd = process_event_for_mobile(&SwarmEvent::PeerConnected("p1".into()));
-    match cmd {
-        Some(SwarmCommand::SendDm { peer_id, .. }) => assert_eq!(peer_id, "p1"),
-        other => panic!("PeerConnected must return a nickname greeting, got {other:?}"),
-    }
+    assert!(
+        cmd.is_none(),
+        "raw PeerConnected must not greet, got a command"
+    );
 }
 
 #[test]
@@ -877,6 +879,9 @@ async fn test_forward_swarm_events_sends_greeting_without_blocking() {
     // implementation called `blocking_send` for the nickname greeting,
     // which panics ("Cannot block the current thread from within a
     // runtime") and killed the whole event pipeline on first connect.
+    // Raw connects no longer greet here (identify handler owns greetings),
+    // but the forwarder must still fan the event out without blocking;
+    // the empty command channel closing cleanly proves it.
     let guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -902,12 +907,10 @@ async fn test_forward_swarm_events_sends_greeting_without_blocking() {
         .expect("feed event");
     drop(event_tx);
 
-    // The greeting must arrive on the async command channel.
-    let cmd = cmd_rx.recv().await.expect("greeting delivered");
-    match cmd {
-        SwarmCommand::SendDm { peer_id, .. } => assert_eq!(peer_id, "forwarder-peer"),
-        other => panic!("expected nickname greeting, got {other:?}"),
-    }
+    // Raw PeerConnected produces no greeting command (identify handler owns
+    // greetings for confirmed peers); the command channel stays empty and
+    // closes when the forwarder task ends.
+    assert!(cmd_rx.recv().await.is_none(), "raw connect must not greet");
     // The same event is fanned out to broadcast consumers.
     let forwarded = broadcast_rx.recv().await.expect("event broadcast");
     assert!(matches!(forwarded, SwarmEvent::PeerConnected(id) if id == "forwarder-peer"));

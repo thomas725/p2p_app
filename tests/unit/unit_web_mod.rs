@@ -254,7 +254,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1152, "method": "sharePickFolderFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -270,7 +270,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1154, "method": "sharePickFilesFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -286,7 +286,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1156, "method": "shareUploadFileFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -302,7 +302,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1158, "method": "sharePublishFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -375,7 +375,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         frame(r#"{"id": 1163, "method": "shareManifestStaleForPublishNotice", "params": null}"#)
             .await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -400,7 +400,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1166, "method": "shareRevisionSubmittedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -423,7 +423,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         frame(r#"{"id": 1169, "method": "shareVisibilityChangeFailedNotice", "params": null}"#)
             .await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -439,7 +439,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1171, "method": "shareGrantSetFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -455,7 +455,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1173, "method": "shareGrantRevokeFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -470,7 +470,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     );
     let response = frame(r#"{"id": 1158, "method": "dmSendFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -485,7 +485,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1156, "method": "groupSendFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -500,7 +500,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1154, "method": "groupAttachmentSendFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -516,7 +516,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1152, "method": "dmAttachmentSendFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -532,7 +532,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1150, "method": "broadcastSendFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -549,7 +549,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
         frame(r#"{"id": 1148, "method": "broadcastAttachmentSendFailedNotice", "params": null}"#)
             .await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -565,7 +565,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1146, "method": "callStartFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -580,7 +580,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1144, "method": "deviceIntroSendFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -603,7 +603,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 116, "method": "messageEditFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -619,7 +619,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 118, "method": "messageDeleteFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -635,7 +635,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 120, "method": "messageDeleteSummaryNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -659,7 +659,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 123, "method": "shareDeleteFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -674,7 +674,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     );
     let response = frame(r#"{"id": 125, "method": "shareDeletedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -685,7 +685,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 127, "method": "shareCreateFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -700,7 +700,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     );
     let response = frame(r#"{"id": 129, "method": "shareCreatedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -711,7 +711,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 131, "method": "shareBindFolderFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -727,7 +727,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 1321, "method": "shareClearFolderFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -743,7 +743,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 133, "method": "shareSnapshotFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -758,7 +758,7 @@ async fn pure_helpers_answer_over_the_frame_protocol() {
     let response =
         frame(r#"{"id": 135, "method": "shareAddFilesFailedNotice", "params": null}"#).await;
     assert!(
-        response["error"]
+        response["err"]
             .as_str()
             .unwrap()
             .starts_with("invalid params:")
@@ -1633,15 +1633,33 @@ fn generated_frb_source() -> String {
 
 /// Read just the dispatch portion of `methods.rs`, without its test module.
 fn production_methods_source() -> String {
-    let source = std::fs::read_to_string(
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/web/methods.rs"),
-    )
-    .expect("methods.rs is readable");
-    source
-        .split("#[cfg(test)]")
-        .next()
-        .unwrap_or(source.as_str())
-        .to_owned()
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/web");
+    let mut out = String::new();
+    let mut stack = vec![root.join("methods.rs")];
+    let mut dir_stack = vec![root.join("methods")];
+    while let Some(dir) = dir_stack.pop() {
+        if let Ok(entries) = std::fs::read_dir(&dir) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    dir_stack.push(path);
+                } else if path.extension().is_some_and(|e| e == "rs") {
+                    stack.push(path);
+                }
+            }
+        }
+    }
+    for path in stack {
+        let source = std::fs::read_to_string(&path).expect("methods source is readable");
+        out.push_str(
+            source
+                .split("#[cfg(test)]")
+                .next()
+                .unwrap_or(source.as_str()),
+        );
+        out.push('\n');
+    }
+    out
 }
 
 #[test]
@@ -1690,10 +1708,7 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
     // EXECUTE them (reading the DB, starting a node for `startNodeAuto`,
     // stopping the shared node for `stopNode`) — a drift guard on the
     // source instead.
-    let source = std::fs::read_to_string(
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/web/methods.rs"),
-    )
-    .expect("methods.rs is readable");
+    let source = production_methods_source();
     for method in [
         "getMobilePeerStatus",
         "startNodeAuto",
