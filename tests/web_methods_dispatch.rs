@@ -1145,6 +1145,16 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_is_at_bottom_behavior() {
+    let actual = methods::dispatch(
+        "isAtBottom",
+        json!({"scrollOffset": 9, "total": 10, "visible": 1}),
+    )
+    .expect("isAtBottom");
+    assert_eq!(actual, json!(true));
+}
+
+#[test]
 fn dispatches_preview_line_behavior() {
     let actual =
         methods::dispatch("previewLine", json!({"value":"hello\n  world"})).expect("previewLine");
