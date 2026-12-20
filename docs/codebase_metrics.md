@@ -261,8 +261,7 @@
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | port_mapping_fallback.rs           |   114 |  3922 |     2 | Test file                             |
-| tests  | reply.rs                           |    21 |   582 |     2 | Test file                             |
-| tests  | shared_api_contracts.rs            |    80 |  2814 |     2 | Test file                             |
+| tests  | shared_api_contracts.rs            |   100 |  3304 |     2 | Test file                             |
 | tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
 | tests  | shares_offer.rs                    |    40 |  1524 |     4 | Test file                             |
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
@@ -333,7 +332,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 97 test files, 55,798 lines, 1,907,625 characters
+**Total:** 96 test files, 55,797 lines, 1,907,533 characters
 
 ## Dart Source Files
 
@@ -489,7 +488,7 @@
 | widget  | peer_info_test.dart                     |   535 | 16104 |     9 | Peer Info widget tests                |
 | widget  | public_dht_test.dart                    |   217 |  6137 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart            |   152 |  4838 |     6 | Dart test file                        |
-| widget  | settings_direct_invite_test.dart        |   240 |  8262 |     4 | Dart test file                        |
+| widget  | settings_direct_invite_test.dart        |   290 | 10004 |     4 | Dart test file                        |
 | widget  | settings_network_peers_test.dart        |   156 |  4975 |     4 | Dart test file                        |
 | widget  | settings_test.dart                      |   977 | 29989 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart               |   300 |  9560 |     6 | Dart test file                        |
@@ -500,7 +499,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,664 lines, 743,741 characters
+**Total:** 62 test files, 23,714 lines, 745,483 characters
 
 ## Kotlin Source Files
 

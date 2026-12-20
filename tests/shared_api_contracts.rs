@@ -78,3 +78,23 @@ fn direct_invite_generated_notice_mentions_copy_and_invite() {
     assert!(notice.contains("1 address(es)"));
     assert!(notice.contains("SIGNED-INVITE"));
 }
+
+#[test]
+fn reply_ref_canonicalized_collapses_preview_to_one_line() {
+    let r = p2p_app::reply::ReplyRef {
+        msg_id: "m1".to_string(),
+        sender: "Alice".to_string(),
+        preview: "hello\nworld".to_string(),
+    }
+    .canonicalized();
+    assert_eq!(r.preview, "hello world");
+    assert_eq!(r.sender, "Alice");
+}
+
+#[test]
+fn preview_line_collapses_whitespace() {
+    assert_eq!(
+        p2p_app::mobile_api::preview_line("hello\n  world"),
+        "hello world"
+    );
+}
