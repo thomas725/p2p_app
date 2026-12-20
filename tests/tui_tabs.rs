@@ -1,4 +1,4 @@
-//! Integration coverage for TUI tab helpers.
+//! Integration coverage for TUI tab helpers and tab-derived focus keys.
 
 use p2p_app::tui_tabs::TabContent;
 
@@ -28,4 +28,27 @@ fn render_helpers_count_and_map_rows() {
     assert_eq!(row_to_visible_index(&[2, 1], 1, 3), Some(1));
     assert_eq!(row_to_visible_index(&[2, 1], 1, 0), None);
     assert_eq!(row_to_visible_index(&[2, 1], 1, 9), None);
+}
+
+#[test]
+fn conversation_key_for_tab_matches_message_focus_rules() {
+    use p2p_app::notifications::conversation_key_for_tab;
+    assert_eq!(
+        conversation_key_for_tab(&TabContent::Chat),
+        Some("broadcast".to_string())
+    );
+    assert_eq!(
+        conversation_key_for_tab(&TabContent::Direct("peer-1".to_string())),
+        Some("dm:peer-1".to_string())
+    );
+    assert_eq!(
+        conversation_key_for_tab(&TabContent::GroupChat("g1".to_string())),
+        Some("group:g1".to_string())
+    );
+    assert_eq!(
+        conversation_key_for_tab(&TabContent::PeerInfo("p".to_string())),
+        None
+    );
+    assert_eq!(conversation_key_for_tab(&TabContent::Log), None);
+    assert_eq!(conversation_key_for_tab(&TabContent::Settings), None);
 }

@@ -240,7 +240,6 @@
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   475 | 16744 |     5 | Test file                             |
-| tests  | direct_invite.rs                   |    24 |   778 |     2 | Test file                             |
 | tests  | files_helpers.rs                   |    38 |  1044 |     2 | Test file                             |
 | tests  | fmt.rs                             |   414 | 11443 |     2 | fmt module tests                      |
 | tests  | fmt_helpers.rs                     |    53 |  1493 |     1 | Test file                             |
@@ -256,11 +255,10 @@
 | tests  | nickname_display_fallback.rs       |   162 |  6918 |     4 | Test file                             |
 | tests  | notice_fmt.rs                      |   167 |  5437 |     2 | Test file                             |
 | tests  | notice_placeholders.rs             |   237 |  6690 |     2 | Test file                             |
-| tests  | notifications.rs                   |    26 |   855 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | reply.rs                           |    21 |   582 |     2 | Test file                             |
-| tests  | shared_api_contracts.rs            |    59 |  2062 |     1 | Test file                             |
+| tests  | shared_api_contracts.rs            |    80 |  2814 |     2 | Test file                             |
 | tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
 | tests  | shares_offer.rs                    |    40 |  1524 |     4 | Test file                             |
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
@@ -273,7 +271,7 @@
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
 | tests  | tui_render_integration.rs          |  3555 | 126465 |     6 | TUI render integration tests          |
-| tests  | tui_tabs.rs                        |    31 |  1097 |     1 | Test file                             |
+| tests  | tui_tabs.rs                        |    54 |  1888 |     2 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
 | tests  | web_methods_dispatch.rs            |  1123 | 36808 |     4 | Test file                             |
@@ -331,7 +329,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 98 test files, 55,677 lines, 1,903,325 characters
+**Total:** 96 test files, 55,671 lines, 1,903,235 characters
 
 ## Dart Source Files
 
