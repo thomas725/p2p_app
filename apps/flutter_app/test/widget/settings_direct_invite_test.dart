@@ -217,6 +217,23 @@ void main() {
     expect(find.textContaining('Invite not accepted'), findsOneWidget);
   });
 
+  testWidgets('scan cancel does not call accept', (tester) async {
+    _useTallSurface(tester);
+    final previousScanner = scanInviteQrOverride;
+    scanInviteQrOverride = (_) async => null;
+    addTearDown(() => scanInviteQrOverride = previousScanner);
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('direct-invite-scan')));
+    await tester.pumpAndSettle();
+
+    expect(
+      fake.calls.where((call) => call.method == 'acceptDirectInvite'),
+      isEmpty,
+    );
+  });
+
   testWidgets('generate then scan flow accepts the same invite', (
     tester,
   ) async {
