@@ -133,6 +133,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Notifications:** As a user, I get desktop/mobile/browser notifications for
   relevant activity with focus-suppression and configurable settings.
   (notifications tests; platform adapters)
+- **Appearance:** As a user, I can choose a theme/accent and see the same
+  Rust-owned options across frontends. (theme settings tests; Flutter Settings;
+  TUI Settings)
 
 ## Diagnostics & logs
 - **Logs:** As a user, I can inspect recent logs, see the current log count,
