@@ -37,3 +37,15 @@ fn validate_nickname_rejects_blank_and_accepts_normal_name() {
     assert!(!validate_nickname("   "));
     assert!(validate_nickname("Alice"));
 }
+
+#[test]
+fn dht_mode_parse_and_label_round_trip() {
+    use p2p_app::settings::DhtMode;
+    assert_eq!(DhtMode::parse("off"), Some(DhtMode::Off));
+    assert_eq!(DhtMode::parse(" public "), Some(DhtMode::Public));
+    assert_eq!(DhtMode::parse("PRIVATE"), Some(DhtMode::Private));
+    assert_eq!(DhtMode::parse("unknown"), None);
+    assert_eq!(DhtMode::Off.as_str(), "off");
+    assert_eq!(DhtMode::Public.as_str(), "public");
+    assert_eq!(DhtMode::Private.as_str(), "private");
+}
