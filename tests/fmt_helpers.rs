@@ -56,6 +56,14 @@ fn format_time_hhmm_formats_and_falls_back() {
 }
 
 #[test]
+fn first_run_setup_notice_mentions_settings_and_modes() {
+    let msg = p2p_app::fmt::first_run_setup_notice();
+    assert!(msg.contains("Settings"));
+    assert!(msg.contains("Off/Public/Private"));
+    assert!(msg.contains("encryption mode"));
+}
+
+#[test]
 fn hash_bytes_and_valid_file_id_match() {
     let id = hash_bytes(b"hello");
     assert!(is_valid_file_id(&id));
