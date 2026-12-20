@@ -108,13 +108,15 @@ own archive entries.
   `deviceIntroSentNotice`/`sharePublishSelectFilesHint` notice arms
   unreachable) plus several stale tests.
 
-- [ ] FRB codegen (2.13.0) is currently incompatible with this repo layout:
-  regen produces Dart that calls `RustLibApi.crateApi*` methods missing from the
-  regenerated `frb_generated.dart` (internal codegen mismatch). Partial
-  mitigation landed (FRB-visible mobile_node wrappers/types moved to parent
-  module paths), but a full clean regen is still blocked. Needs a deliberate
-  codegen/config/version or FRB-API-shape fix, then hand-written Dart import
-  updates in one controlled pass.
+- [x] FRB codegen (2.13.0) incompatibility — **fixed by full regen**: the
+  earlier `RustLibApi.crateApi*` mismatch no longer occurs (parent-module
+  wrappers landed previously). A clean regen now succeeds and is stable
+  (identical output on re-run, modulo the clippy allowlist re-append). Two
+  API-shape fixes were needed for the regenerated Rust to compile:
+  `api::notices::{friend,message,share}` and `net_diag::quality` became
+  `pub(crate)` so generated code can name them. Hand-written Dart imports
+  updated in the same pass (notices submodules, `net_diag/quality.dart`);
+  `flutter analyze` clean and the full 665-test Flutter suite passes.
 
 - [x] `apps/flutter_app/lib/src/data/frb_node_api.dart` wired
   `directInviteCopiedNotice` / `directInviteNotAcceptedNotice` to the generated

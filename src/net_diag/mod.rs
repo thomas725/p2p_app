@@ -215,7 +215,7 @@ pub(super) fn with_live(mutate: impl FnOnce(&mut LiveState)) {
     mutate(&mut live_state().lock().unwrap_or_else(PoisonError::into_inner));
 }
 
-mod quality;
+pub(crate) mod quality;
 use quality::PeerQualityEntry;
 pub use quality::{
     PeerQuality, clear_peer_quality, peer_quality, record_ping_failure, record_ping_rtt,

@@ -12,7 +12,12 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/connected.dart' show LastConnection;
 import 'package:p2p_app_flutter/src/rust/api.dart' as bridge;
-import 'package:p2p_app_flutter/src/rust/api/notices.dart' as notices_api;
+import 'package:p2p_app_flutter/src/rust/api/notices/friend.dart'
+    as notices_friend;
+import 'package:p2p_app_flutter/src/rust/api/notices/message.dart'
+    as notices_message;
+import 'package:p2p_app_flutter/src/rust/api/notices/share.dart'
+    as notices_share;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
@@ -27,6 +32,8 @@ import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' as node;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/net_diag.dart';
+import 'package:p2p_app_flutter/src/rust/net_diag/quality.dart'
+    show PeerQuality;
 import 'package:p2p_app_flutter/src/rust/notifications.dart';
 import 'package:p2p_app_flutter/src/rust/reactions.dart';
 import 'package:p2p_app_flutter/src/rust/network_config.dart';
@@ -433,15 +440,15 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> directInviteGenerateFailedNotice({required String error}) =>
-      bridge.directInviteGenerateFailedNotice(error: error);
+      notices_friend.directInviteGenerateFailedNotice(error: error);
 
   @override
   Future<String> directInviteCopiedNotice() =>
-      notices_api.directInviteCopiedNotice();
+      notices_friend.directInviteCopiedNotice();
 
   @override
   Future<String> directInviteNotAcceptedNotice({required String error}) =>
-      notices_api.directInviteNotAcceptedNotice(error: error);
+      notices_friend.directInviteNotAcceptedNotice(error: error);
 
   @override
   Future<String> locationTrackLoadFailedNotice({
@@ -492,15 +499,15 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> peerLookupStartedNotice({required String peerId}) =>
-      bridge.peerLookupStartedNotice(peerId: peerId);
+      notices_friend.peerLookupStartedNotice(peerId: peerId);
 
   @override
   Future<String> peerLookupFailedNotice({required String error}) =>
-      bridge.peerLookupFailedNotice(error: error);
+      notices_friend.peerLookupFailedNotice(error: error);
 
   @override
   Future<String> enterPeerIdToLookupNotice() =>
-      bridge.enterPeerIdToLookupNotice();
+      notices_friend.enterPeerIdToLookupNotice();
 
   @override
   Future<String> locationSettingsLoadFailedNotice({required String error}) =>
@@ -516,11 +523,11 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> friendRequestSentNotice({required String peerId}) =>
-      bridge.friendRequestSentNotice(peerId: peerId);
+      notices_friend.friendRequestSentNotice(peerId: peerId);
 
   @override
   Future<String> friendRequestSendFailedNotice({required String error}) =>
-      bridge.friendRequestSendFailedNotice(error: error);
+      notices_friend.friendRequestSendFailedNotice(error: error);
 
   @override
   Future<String> groupLeftNotice({required String displayName}) =>
@@ -531,11 +538,12 @@ class FrbNodeApi implements NodeApi {
       bridge.groupLeaveFailedNotice(err: error);
 
   @override
-  Future<String> messageBodyEmptyNotice() => bridge.messageBodyEmptyNotice();
+  Future<String> messageBodyEmptyNotice() =>
+      notices_message.messageBodyEmptyNotice();
 
   @override
   Future<String> noMessagesYetPlaceholder() =>
-      bridge.noMessagesYetPlaceholder();
+      notices_message.noMessagesYetPlaceholder();
 
   @override
   Future<String> serviceNotRunningPlaceholder() =>
@@ -571,7 +579,7 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> shareManifestEmptyPlaceholder() =>
-      bridge.shareManifestEmptyPlaceholder();
+      notices_share.shareManifestEmptyPlaceholder();
 
   @override
   Future<String> noShareGrantsPlaceholder() =>
@@ -579,18 +587,19 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> shareNetworkNoPeersPlaceholder() =>
-      bridge.shareNetworkNoPeersPlaceholder();
+      notices_share.shareNetworkNoPeersPlaceholder();
 
   @override
   Future<String> shareDiscoveryNoPeersPlaceholder() =>
-      bridge.shareDiscoveryNoPeersPlaceholder();
+      notices_share.shareDiscoveryNoPeersPlaceholder();
 
   @override
   Future<String> shareDiscoveryNoOffersPlaceholder() =>
-      bridge.shareDiscoveryNoOffersPlaceholder();
+      notices_share.shareDiscoveryNoOffersPlaceholder();
 
   @override
-  Future<String> shareLocalRootNotBound() => bridge.shareLocalRootNotBound();
+  Future<String> shareLocalRootNotBound() =>
+      notices_share.shareLocalRootNotBound();
 
   @override
   Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
@@ -598,7 +607,7 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> shareLastEventLabel({required String notice}) =>
-      bridge.shareLastEventLabel(notice: notice);
+      notices_share.shareLastEventLabel(notice: notice);
 
   @override
   Future<String> noDmMessagesPlaceholder() => bridge.noDmMessagesPlaceholder();
@@ -636,7 +645,7 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> dmSendFailedNotice({required String error}) =>
-      bridge.dmSendFailedNotice(err: error);
+      notices_message.dmSendFailedNotice(err: error);
 
   @override
   Future<String> groupSendFailedNotice({required String error}) =>
@@ -648,15 +657,15 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> dmAttachmentSendFailedNotice({required String error}) =>
-      bridge.dmAttachmentSendFailedNotice(err: error);
+      notices_message.dmAttachmentSendFailedNotice(err: error);
 
   @override
   Future<String> broadcastSendFailedNotice({required String error}) =>
-      bridge.broadcastSendFailedNotice(err: error);
+      notices_message.broadcastSendFailedNotice(err: error);
 
   @override
   Future<String> broadcastAttachmentSendFailedNotice({required String error}) =>
-      bridge.broadcastAttachmentSendFailedNotice(err: error);
+      notices_message.broadcastAttachmentSendFailedNotice(err: error);
 
   @override
   Future<String> callStartFailedNotice({required String error}) =>
@@ -664,25 +673,28 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> deviceIntroSendFailedNotice({required String error}) =>
-      bridge.deviceIntroSendFailedNotice(err: error);
+      notices_friend.deviceIntroSendFailedNotice(err: error);
 
   @override
   Future<String> deviceIntroSentNotice({required String label}) =>
-      bridge.deviceIntroSentNotice(label: label);
+      notices_friend.deviceIntroSentNotice(label: label);
 
   @override
   Future<String> messageEditFailedNotice({required String error}) =>
-      bridge.messageEditFailedNotice(err: error);
+      notices_message.messageEditFailedNotice(err: error);
 
   @override
   Future<String> messageDeleteFailedNotice({required String error}) =>
-      bridge.messageDeleteFailedNotice(err: error);
+      notices_message.messageDeleteFailedNotice(err: error);
 
   @override
   Future<String> messageDeleteSummaryNotice({
     required int deleted,
     required int failed,
-  }) => bridge.messageDeleteSummaryNotice(deleted: deleted, failed: failed);
+  }) => notices_message.messageDeleteSummaryNotice(
+    deleted: deleted,
+    failed: failed,
+  );
 
   @override
   Future<String> deleteMessageConfirmTitle({required int count}) async =>
@@ -734,105 +746,108 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> shareDeleteFailedNotice({required String error}) =>
-      bridge.shareDeleteFailedNotice(err: error);
+      notices_share.shareDeleteFailedNotice(err: error);
 
   @override
   Future<String> shareDeletedNotice({required String name}) =>
-      bridge.shareDeletedNotice(name: name);
+      notices_share.shareDeletedNotice(name: name);
 
   @override
   Future<String> shareCreateFailedNotice({required String error}) =>
-      bridge.shareCreateFailedNotice(err: error);
+      notices_share.shareCreateFailedNotice(err: error);
 
   @override
   Future<String> shareCreatedNotice({required String name}) =>
-      bridge.shareCreatedNotice(name: name);
+      notices_share.shareCreatedNotice(name: name);
 
   @override
   Future<String> shareBindFolderFailedNotice({required String error}) =>
-      bridge.shareBindFolderFailedNotice(err: error);
+      notices_share.shareBindFolderFailedNotice(err: error);
 
   @override
   Future<String> shareClearFolderFailedNotice({required String error}) =>
-      bridge.shareClearFolderFailedNotice(err: error);
+      notices_share.shareClearFolderFailedNotice(err: error);
 
   @override
   Future<String> shareSnapshotFailedNotice({required String error}) =>
-      bridge.shareSnapshotFailedNotice(err: error);
+      notices_share.shareSnapshotFailedNotice(err: error);
 
   @override
   Future<String> shareAddFilesFailedNotice({required String error}) =>
-      bridge.shareAddFilesFailedNotice(err: error);
+      notices_share.shareAddFilesFailedNotice(err: error);
 
   @override
   Future<String> shareBindFolderRequiredNotice() =>
-      bridge.shareBindFolderRequiredNotice();
+      notices_share.shareBindFolderRequiredNotice();
 
   @override
   Future<String> shareUploadNoBytesNotice() =>
-      bridge.shareUploadNoBytesNotice();
+      notices_share.shareUploadNoBytesNotice();
 
   @override
   Future<String> sharePickFolderFailedNotice({required String error}) =>
-      bridge.sharePickFolderFailedNotice(err: error);
+      notices_share.sharePickFolderFailedNotice(err: error);
 
   @override
   Future<String> sharePickFilesFailedNotice({required String error}) =>
-      bridge.sharePickFilesFailedNotice(err: error);
+      notices_share.sharePickFilesFailedNotice(err: error);
 
   @override
   Future<String> shareUploadFileFailedNotice({required String error}) =>
-      bridge.shareUploadFileFailedNotice(err: error);
+      notices_share.shareUploadFileFailedNotice(err: error);
 
   @override
   Future<String> sharePublishFailedNotice({required String error}) =>
-      bridge.sharePublishFailedNotice(err: error);
+      notices_share.sharePublishFailedNotice(err: error);
 
   @override
   Future<String> shareInitialRevisionNoPreviousNotice() =>
-      bridge.shareInitialRevisionNoPreviousNotice();
+      notices_share.shareInitialRevisionNoPreviousNotice();
 
   @override
   Future<String> shareManifestRefreshRequiredNotice() =>
-      bridge.shareManifestRefreshRequiredNotice();
+      notices_share.shareManifestRefreshRequiredNotice();
 
   @override
   Future<String> sharePublishPeerRequiredNotice() =>
-      bridge.sharePublishPeerRequiredNotice();
+      notices_share.sharePublishPeerRequiredNotice();
 
   @override
   Future<String> shareRenamePeerRequiredNotice() =>
-      bridge.shareRenamePeerRequiredNotice();
+      notices_share.shareRenamePeerRequiredNotice();
 
   @override
   Future<String> shareManifestStaleForPublishNotice({
     required String shareId,
-  }) => bridge.shareManifestStaleForPublishNotice(shareId: shareId);
+  }) => notices_share.shareManifestStaleForPublishNotice(shareId: shareId);
 
   @override
   Future<String> shareManifestEmptyNotice() =>
-      bridge.shareManifestEmptyNotice();
+      notices_share.shareManifestEmptyNotice();
 
   @override
   Future<String> shareRevisionSubmittedNotice({required int revision}) =>
-      bridge.shareRevisionSubmittedNotice(revision: BigInt.from(revision));
+      notices_share.shareRevisionSubmittedNotice(
+        revision: BigInt.from(revision),
+      );
 
   @override
   Future<String> sharePublishSelectFilesHint() =>
-      bridge.sharePublishSelectFilesHint();
+      notices_share.sharePublishSelectFilesHint();
 
   @override
   Future<String> shareVisibilityNotice({
     required String kind,
     required bool publicWrite,
-  }) => bridge.shareVisibilityNotice(kind: kind, publicWrite: publicWrite);
+  }) =>
+      notices_share.shareVisibilityNotice(kind: kind, publicWrite: publicWrite);
 
   @override
   Future<String> shareRenameSubmittedNotice({
     required String oldPath,
     required String newPath,
     required String peerId,
-  }) => bridge.shareRenameSubmittedNotice(
+  }) => notices_share.shareRenameSubmittedNotice(
     oldPath: oldPath,
     newPath: newPath,
     peerId: peerId,
@@ -842,7 +857,7 @@ class FrbNodeApi implements NodeApi {
   Future<String> shareSnapshotSubmittedNotice({
     required int revision,
     required String peerId,
-  }) => bridge.shareSnapshotSubmittedNotice(
+  }) => notices_share.shareSnapshotSubmittedNotice(
     revision: BigInt.from(revision),
     peerId: peerId,
   );
@@ -851,62 +866,63 @@ class FrbNodeApi implements NodeApi {
   Future<String> shareDeletionSubmittedNotice({
     required int count,
     required String peerId,
-  }) => bridge.shareDeletionSubmittedNotice(
+  }) => notices_share.shareDeletionSubmittedNotice(
     count: BigInt.from(count),
     peerId: peerId,
   );
 
   @override
   Future<String> shareManifestRequestedNotice({required String peerId}) =>
-      bridge.shareManifestRequestedNotice(peerId: peerId);
+      notices_share.shareManifestRequestedNotice(peerId: peerId);
 
   @override
   Future<String> shareManifestRequestFailedNotice({required String error}) =>
-      bridge.shareManifestRequestFailedNotice(error: error);
+      notices_share.shareManifestRequestFailedNotice(error: error);
 
   @override
   Future<String> shareReadvertisedNotice({required String peerId}) =>
-      bridge.shareReadvertisedNotice(peerId: peerId);
+      notices_share.shareReadvertisedNotice(peerId: peerId);
 
   @override
   Future<String> shareReadvertiseFailedNotice({required String error}) =>
-      bridge.shareReadvertiseFailedNotice(error: error);
+      notices_share.shareReadvertiseFailedNotice(error: error);
 
   @override
   Future<String> shareOfferBuildFailedNotice({required String error}) =>
-      bridge.shareOfferBuildFailedNotice(error: error);
+      notices_share.shareOfferBuildFailedNotice(error: error);
 
   @override
   Future<String> shareDiscoveryRequestedNotice({required String peerId}) =>
-      bridge.shareDiscoveryRequestedNotice(peerId: peerId);
+      notices_share.shareDiscoveryRequestedNotice(peerId: peerId);
 
   @override
   Future<String> shareDiscoveryRequestFailedNotice({required String error}) =>
-      bridge.shareDiscoveryRequestFailedNotice(error: error);
+      notices_share.shareDiscoveryRequestFailedNotice(error: error);
 
   @override
   Future<String> shareDiscoveredAddedNotice({
     required String name,
     required String peerId,
-  }) => bridge.shareDiscoveredAddedNotice(name: name, peerId: peerId);
+  }) => notices_share.shareDiscoveredAddedNotice(name: name, peerId: peerId);
 
   @override
   Future<String> shareDiscoveredAddFailedNotice({required String error}) =>
-      bridge.shareDiscoveredAddFailedNotice(error: error);
+      notices_share.shareDiscoveredAddFailedNotice(error: error);
 
   @override
   Future<String> shareVisibilityChangeFailedNotice({required String error}) =>
-      bridge.shareVisibilityChangeFailedNotice(error: error);
+      notices_share.shareVisibilityChangeFailedNotice(error: error);
 
   @override
   Future<String> shareGrantSetFailedNotice({required String error}) =>
-      bridge.shareGrantSetFailedNotice(error: error);
+      notices_share.shareGrantSetFailedNotice(error: error);
 
   @override
   Future<String> shareGrantRevokeFailedNotice({
     required String userId,
     required String error,
-  }) => bridge.shareGrantRevokeFailedNotice(userId: userId, error: error);
+  }) =>
+      notices_share.shareGrantRevokeFailedNotice(userId: userId, error: error);
 
   @override
   Future<String> buildLocationMessage({

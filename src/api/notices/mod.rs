@@ -3,13 +3,13 @@
 //! Split out of [`super`]. Every function delegates to [`crate::fmt`] and is
 //! re-exported through `crate::api` so FRB paths are unchanged.
 
-mod message;
-mod share;
+pub(crate) mod message;
+pub(crate) mod share;
 
 pub use message::*;
 pub use share::*;
 
-mod friend;
+pub(crate) mod friend;
 
 pub use friend::*;
 

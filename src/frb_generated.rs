@@ -43,7 +43,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1591971810;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1682690119;
 
 // Section: executor
 
@@ -400,7 +400,7 @@ fn wire__crate__api__messaging__block_peer_impl(
         },
     )
 }
-fn wire__crate__api__notices__broadcast_attachment_send_failed_notice_impl(
+fn wire__crate__api__notices__message__broadcast_attachment_send_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -427,7 +427,9 @@ fn wire__crate__api__notices__broadcast_attachment_send_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::broadcast_attachment_send_failed_notice(&api_err),
+                        crate::api::notices::message::broadcast_attachment_send_failed_notice(
+                            &api_err,
+                        ),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -435,7 +437,7 @@ fn wire__crate__api__notices__broadcast_attachment_send_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__broadcast_send_failed_notice_impl(
+fn wire__crate__api__notices__message__broadcast_send_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -461,8 +463,9 @@ fn wire__crate__api__notices__broadcast_send_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::broadcast_send_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::message::broadcast_send_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -533,6 +536,36 @@ fn wire__crate__api__notices__call_start_failed_notice_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__mobile_api__canonical_peer_ids_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "canonical_peer_ids",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_peer_ids = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::mobile_api::canonical_peer_ids(api_peer_ids))?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -625,6 +658,41 @@ fn wire__crate__api__node__clear_logs_impl(
                     let output_ok = Ok::<_, ()>({
                         crate::api::node::clear_logs();
                     })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__friend__contacts_empty_placeholder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "contacts_empty_placeholder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_search_active = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::contacts_empty_placeholder(api_search_active),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -765,6 +833,143 @@ fn wire__crate__api__messaging__delete_message_impl(
         },
     )
 }
+fn wire__crate__api__notices__message__delete_message_cancel_button_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_message_cancel_button",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::message::delete_message_cancel_button();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__message__delete_message_confirm_body_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_message_confirm_body",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::message::delete_message_confirm_body();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__message__delete_message_confirm_button_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_message_confirm_button",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::message::delete_message_confirm_button();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__message__delete_message_confirm_title_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "delete_message_confirm_title",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_count = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::message::delete_message_confirm_title(api_count),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__shares__delete_share_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -798,7 +1003,7 @@ fn wire__crate__api__shares__delete_share_impl(
         },
     )
 }
-fn wire__crate__api__notices__device_intro_send_failed_notice_impl(
+fn wire__crate__api__notices__friend__device_intro_send_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -825,7 +1030,7 @@ fn wire__crate__api__notices__device_intro_send_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::device_intro_send_failed_notice(&api_err),
+                        crate::api::notices::friend::device_intro_send_failed_notice(&api_err),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -833,7 +1038,7 @@ fn wire__crate__api__notices__device_intro_send_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__device_intro_sent_notice_impl(
+fn wire__crate__api__notices__friend__device_intro_sent_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -859,8 +1064,9 @@ fn wire__crate__api__notices__device_intro_sent_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::device_intro_sent_notice(&api_label))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::device_intro_sent_notice(&api_label),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1003,7 +1209,7 @@ fn wire__crate__api__messaging__direct_invite_candidates_impl(
         },
     )
 }
-fn wire__crate__api__notices__direct_invite_copied_notice_impl(
+fn wire__crate__api__notices__friend__direct_invite_copied_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1029,14 +1235,14 @@ fn wire__crate__api__notices__direct_invite_copied_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::direct_invite_copied_notice())?;
+                        Ok::<_, ()>(crate::api::notices::friend::direct_invite_copied_notice())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__direct_invite_generate_failed_notice_impl(
+fn wire__crate__api__notices__friend__direct_invite_generate_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1063,7 +1269,9 @@ fn wire__crate__api__notices__direct_invite_generate_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::direct_invite_generate_failed_notice(&api_error),
+                        crate::api::notices::friend::direct_invite_generate_failed_notice(
+                            &api_error,
+                        ),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1071,7 +1279,7 @@ fn wire__crate__api__notices__direct_invite_generate_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__direct_invite_not_accepted_notice_impl(
+fn wire__crate__api__notices__friend__direct_invite_not_accepted_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1098,7 +1306,7 @@ fn wire__crate__api__notices__direct_invite_not_accepted_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::direct_invite_not_accepted_notice(&api_error),
+                        crate::api::notices::friend::direct_invite_not_accepted_notice(&api_error),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1106,7 +1314,42 @@ fn wire__crate__api__notices__direct_invite_not_accepted_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__dm_attachment_send_failed_notice_impl(
+fn wire__crate__api__notices__friend__discovered_peers_section_label_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "discovered_peers_section_label",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_count = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::discovered_peers_section_label(api_count),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__message__dm_attachment_send_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1133,7 +1376,7 @@ fn wire__crate__api__notices__dm_attachment_send_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::dm_attachment_send_failed_notice(&api_err),
+                        crate::api::notices::message::dm_attachment_send_failed_notice(&api_err),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1141,7 +1384,7 @@ fn wire__crate__api__notices__dm_attachment_send_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__dm_send_failed_notice_impl(
+fn wire__crate__api__notices__message__dm_send_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1167,8 +1410,9 @@ fn wire__crate__api__notices__dm_send_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::dm_send_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::message::dm_send_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1243,6 +1487,40 @@ fn wire__crate__mobile_api__edited_marker_impl(
         },
     )
 }
+fn wire__crate__api__notices__empty_group_list_placeholder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "empty_group_list_placeholder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::empty_group_list_placeholder();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__notices__empty_shares_hint_neutral_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1278,7 +1556,7 @@ fn wire__crate__api__notices__empty_shares_hint_neutral_impl(
         },
     )
 }
-fn wire__crate__api__notices__enter_peer_id_to_lookup_notice_impl(
+fn wire__crate__api__notices__friend__enter_peer_id_to_lookup_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1304,7 +1582,7 @@ fn wire__crate__api__notices__enter_peer_id_to_lookup_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::enter_peer_id_to_lookup_notice())?;
+                        Ok::<_, ()>(crate::api::notices::friend::enter_peer_id_to_lookup_notice())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1469,7 +1747,7 @@ fn wire__crate__mobile_api__format_time_hhmm_impl(
         },
     )
 }
-fn wire__crate__api__notices__friend_request_send_failed_notice_impl(
+fn wire__crate__api__notices__friend__friend_request_send_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1496,7 +1774,7 @@ fn wire__crate__api__notices__friend_request_send_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::friend_request_send_failed_notice(&api_error),
+                        crate::api::notices::friend::friend_request_send_failed_notice(&api_error),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1504,7 +1782,7 @@ fn wire__crate__api__notices__friend_request_send_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__friend_request_sent_notice_impl(
+fn wire__crate__api__notices__friend__friend_request_sent_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -1530,9 +1808,79 @@ fn wire__crate__api__notices__friend_request_sent_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::notices::friend_request_sent_notice(
-                        &api_peer_id,
-                    ))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::friend_request_sent_notice(&api_peer_id),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__friend__friend_requests_section_label_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "friend_requests_section_label",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_count = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::friend_requests_section_label(api_count),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__friend__friends_section_label_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "friends_section_label",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_count = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::friends_section_label(api_count),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2419,6 +2767,109 @@ fn wire__crate__api__notices__group_joined_notice_impl(
         },
     )
 }
+fn wire__crate__api__notices__group_leave_confirm_body_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "group_leave_confirm_body",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::group_leave_confirm_body();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__group_leave_confirm_button_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "group_leave_confirm_button",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::group_leave_confirm_button();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__group_leave_confirm_title_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "group_leave_confirm_title",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_display_name = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::api::notices::group_leave_confirm_title(
+                        &api_display_name,
+                    ))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__notices__group_leave_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2447,6 +2898,40 @@ fn wire__crate__api__notices__group_leave_failed_notice_impl(
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
                         Ok::<_, ()>(crate::api::notices::group_leave_failed_notice(&api_err))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__group_leave_menu_label_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "group_leave_menu_label",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::group_leave_menu_label();
+                    })?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -3527,6 +4012,71 @@ fn wire__crate__api__notices__logs_copy_failed_notice_impl(
         },
     )
 }
+fn wire__crate__api__notices__logs_empty_notice_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "logs_empty_notice",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(crate::api::notices::logs_empty_notice())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__logs_nothing_to_copy_notice_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "logs_nothing_to_copy_notice",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::notices::logs_nothing_to_copy_notice())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__messaging__lookup_peer_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -3632,7 +4182,7 @@ fn wire__crate__api__shares__merge_discovered_share_rows_impl(
         },
     )
 }
-fn wire__crate__api__notices__message_body_empty_notice_impl(
+fn wire__crate__api__notices__message__message_body_empty_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3657,14 +4207,15 @@ fn wire__crate__api__notices__message_body_empty_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::notices::message_body_empty_notice())?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::notices::message::message_body_empty_notice())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__message_delete_failed_notice_impl(
+fn wire__crate__api__notices__message__message_delete_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3690,15 +4241,16 @@ fn wire__crate__api__notices__message_delete_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::message_delete_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::message::message_delete_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__message_delete_summary_notice_impl(
+fn wire__crate__api__notices__message__message_delete_summary_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3725,16 +4277,18 @@ fn wire__crate__api__notices__message_delete_summary_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::notices::message_delete_summary_notice(api_deleted, api_failed),
-                    )?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::notices::message::message_delete_summary_notice(
+                            api_deleted,
+                            api_failed,
+                        ))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__message_edit_failed_notice_impl(
+fn wire__crate__api__notices__message__message_edit_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -3760,8 +4314,9 @@ fn wire__crate__api__notices__message_edit_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::message_edit_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::message::message_edit_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -4041,6 +4596,108 @@ fn wire__crate__api__identity__network_size_label_impl(
         },
     )
 }
+fn wire__crate__api__notices__no_contacts_match_placeholder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "no_contacts_match_placeholder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::no_contacts_match_placeholder();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__no_contacts_yet_placeholder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "no_contacts_yet_placeholder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::no_contacts_yet_placeholder();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__friend__no_discovered_peers_placeholder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "no_discovered_peers_placeholder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::friend::no_discovered_peers_placeholder();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__notices__no_dm_messages_placeholder_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -4067,6 +4724,40 @@ fn wire__crate__api__notices__no_dm_messages_placeholder_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(crate::api::notices::no_dm_messages_placeholder())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__friend__no_friends_yet_placeholder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "no_friends_yet_placeholder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::friend::no_friends_yet_placeholder();
+                    })?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -4106,7 +4797,7 @@ fn wire__crate__api__notices__no_group_messages_placeholder_impl(
         },
     )
 }
-fn wire__crate__api__notices__no_messages_yet_placeholder_impl(
+fn wire__crate__api__notices__message__no_messages_yet_placeholder_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -4132,7 +4823,41 @@ fn wire__crate__api__notices__no_messages_yet_placeholder_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::no_messages_yet_placeholder())?;
+                        Ok::<_, ()>(crate::api::notices::message::no_messages_yet_placeholder())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__friend__no_pending_friend_requests_placeholder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "no_pending_friend_requests_placeholder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::friend::no_pending_friend_requests_placeholder();
+                    })?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -4333,7 +5058,7 @@ fn wire__crate__api__node__peer_display_name_or_short_impl(
         },
     )
 }
-fn wire__crate__api__notices__peer_lookup_failed_notice_impl(
+fn wire__crate__api__notices__friend__peer_lookup_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -4359,15 +5084,16 @@ fn wire__crate__api__notices__peer_lookup_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::peer_lookup_failed_notice(&api_error))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::peer_lookup_failed_notice(&api_error),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__peer_lookup_started_notice_impl(
+fn wire__crate__api__notices__friend__peer_lookup_started_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -4393,9 +5119,9 @@ fn wire__crate__api__notices__peer_lookup_started_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::notices::peer_lookup_started_notice(
-                        &api_peer_id,
-                    ))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::friend::peer_lookup_started_notice(&api_peer_id),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -5074,6 +5800,40 @@ fn wire__crate__api__shares__save_share_manifest_impl(
                     std::result::Result::Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__mobile_api__select_connected_peer_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "select_connected_peer",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_peer_ids = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_preferred = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::mobile_api::select_connected_peer(
+                    api_peer_ids,
+                    api_preferred,
+                ))?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -5909,7 +6669,7 @@ fn wire__crate__api__notices__settings_theme_not_saved_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_add_files_failed_notice_impl(
+fn wire__crate__api__notices__share__share_add_files_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -5935,15 +6695,16 @@ fn wire__crate__api__notices__share_add_files_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_add_files_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_add_files_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_bind_folder_failed_notice_impl(
+fn wire__crate__api__notices__share__share_bind_folder_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -5970,7 +6731,7 @@ fn wire__crate__api__notices__share_bind_folder_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_bind_folder_failed_notice(&api_err),
+                        crate::api::notices::share::share_bind_folder_failed_notice(&api_err),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -5978,7 +6739,7 @@ fn wire__crate__api__notices__share_bind_folder_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_bind_folder_required_notice_impl(
+fn wire__crate__api__notices__share__share_bind_folder_required_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6003,15 +6764,16 @@ fn wire__crate__api__notices__share_bind_folder_required_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_bind_folder_required_notice())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_bind_folder_required_notice(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_clear_folder_failed_notice_impl(
+fn wire__crate__api__notices__share__share_clear_folder_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6038,7 +6800,7 @@ fn wire__crate__api__notices__share_clear_folder_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_clear_folder_failed_notice(&api_err),
+                        crate::api::notices::share::share_clear_folder_failed_notice(&api_err),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6046,7 +6808,7 @@ fn wire__crate__api__notices__share_clear_folder_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_create_failed_notice_impl(
+fn wire__crate__api__notices__share__share_create_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6072,15 +6834,16 @@ fn wire__crate__api__notices__share_create_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_create_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_create_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_created_notice_impl(
+fn wire__crate__api__notices__share__share_created_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6107,14 +6870,83 @@ fn wire__crate__api__notices__share_created_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_created_notice(&api_name))?;
+                        Ok::<_, ()>(crate::api::notices::share::share_created_notice(&api_name))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_delete_failed_notice_impl(
+fn wire__crate__api__notices__share__share_delete_confirm_body_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "share_delete_confirm_body",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::notices::share::share_delete_confirm_body();
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__share__share_delete_confirm_title_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "share_delete_confirm_title",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_name = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_delete_confirm_title(&api_name),
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__notices__share__share_delete_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6140,15 +6972,16 @@ fn wire__crate__api__notices__share_delete_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_delete_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_delete_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_deleted_notice_impl(
+fn wire__crate__api__notices__share__share_deleted_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6175,14 +7008,14 @@ fn wire__crate__api__notices__share_deleted_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_deleted_notice(&api_name))?;
+                        Ok::<_, ()>(crate::api::notices::share::share_deleted_notice(&api_name))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_deletion_submitted_notice_impl(
+fn wire__crate__api__notices__share__share_deletion_submitted_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6210,7 +7043,7 @@ fn wire__crate__api__notices__share_deletion_submitted_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_deletion_submitted_notice(
+                        Ok::<_, ()>(crate::api::notices::share::share_deletion_submitted_notice(
                             api_count,
                             &api_peer_id,
                         ))?;
@@ -6220,7 +7053,7 @@ fn wire__crate__api__notices__share_deletion_submitted_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_discovered_add_failed_notice_impl(
+fn wire__crate__api__notices__share__share_discovered_add_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6247,7 +7080,7 @@ fn wire__crate__api__notices__share_discovered_add_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_discovered_add_failed_notice(&api_error),
+                        crate::api::notices::share::share_discovered_add_failed_notice(&api_error),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6255,7 +7088,7 @@ fn wire__crate__api__notices__share_discovered_add_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_discovered_added_notice_impl(
+fn wire__crate__api__notices__share__share_discovered_added_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6282,16 +7115,18 @@ fn wire__crate__api__notices__share_discovered_added_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_discovered_added_notice(&api_name, &api_peer_id),
-                    )?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::notices::share::share_discovered_added_notice(
+                            &api_name,
+                            &api_peer_id,
+                        ))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_discovery_no_offers_placeholder_impl(
+fn wire__crate__api__notices__share__share_discovery_no_offers_placeholder_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6316,15 +7151,16 @@ fn wire__crate__api__notices__share_discovery_no_offers_placeholder_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_discovery_no_offers_placeholder())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_discovery_no_offers_placeholder(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_discovery_no_peers_placeholder_impl(
+fn wire__crate__api__notices__share__share_discovery_no_peers_placeholder_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6349,15 +7185,16 @@ fn wire__crate__api__notices__share_discovery_no_peers_placeholder_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_discovery_no_peers_placeholder())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_discovery_no_peers_placeholder(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_discovery_request_failed_notice_impl(
+fn wire__crate__api__notices__share__share_discovery_request_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6384,7 +7221,9 @@ fn wire__crate__api__notices__share_discovery_request_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_discovery_request_failed_notice(&api_error),
+                        crate::api::notices::share::share_discovery_request_failed_notice(
+                            &api_error,
+                        ),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6392,7 +7231,7 @@ fn wire__crate__api__notices__share_discovery_request_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_discovery_requested_notice_impl(
+fn wire__crate__api__notices__share__share_discovery_requested_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6419,7 +7258,7 @@ fn wire__crate__api__notices__share_discovery_requested_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_discovery_requested_notice(&api_peer_id),
+                        crate::api::notices::share::share_discovery_requested_notice(&api_peer_id),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6427,7 +7266,7 @@ fn wire__crate__api__notices__share_discovery_requested_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_grant_revoke_failed_notice_impl(
+fn wire__crate__api__notices__share__share_grant_revoke_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6454,18 +7293,19 @@ fn wire__crate__api__notices__share_grant_revoke_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_grant_revoke_failed_notice(
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_grant_revoke_failed_notice(
                             &api_user_id,
                             &api_error,
-                        ))?;
+                        ),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_grant_set_failed_notice_impl(
+fn wire__crate__api__notices__share__share_grant_set_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6492,7 +7332,7 @@ fn wire__crate__api__notices__share_grant_set_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_grant_set_failed_notice(&api_error),
+                        crate::api::notices::share::share_grant_set_failed_notice(&api_error),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6500,7 +7340,7 @@ fn wire__crate__api__notices__share_grant_set_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_initial_revision_no_previous_notice_impl(
+fn wire__crate__api__notices__share__share_initial_revision_no_previous_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6526,7 +7366,7 @@ fn wire__crate__api__notices__share_initial_revision_no_previous_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_initial_revision_no_previous_notice(),
+                        crate::api::notices::share::share_initial_revision_no_previous_notice(),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6534,7 +7374,7 @@ fn wire__crate__api__notices__share_initial_revision_no_previous_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_last_event_label_impl(
+fn wire__crate__api__notices__share__share_last_event_label_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6560,15 +7400,16 @@ fn wire__crate__api__notices__share_last_event_label_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_last_event_label(&api_notice))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_last_event_label(&api_notice),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_local_root_not_bound_impl(
+fn wire__crate__api__notices__share__share_local_root_not_bound_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6593,14 +7434,15 @@ fn wire__crate__api__notices__share_local_root_not_bound_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::notices::share_local_root_not_bound())?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::notices::share::share_local_root_not_bound())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_manifest_empty_notice_impl(
+fn wire__crate__api__notices__share__share_manifest_empty_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6626,14 +7468,14 @@ fn wire__crate__api__notices__share_manifest_empty_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_manifest_empty_notice())?;
+                        Ok::<_, ()>(crate::api::notices::share::share_manifest_empty_notice())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_manifest_empty_placeholder_impl(
+fn wire__crate__api__notices__share__share_manifest_empty_placeholder_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6658,15 +7500,16 @@ fn wire__crate__api__notices__share_manifest_empty_placeholder_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_manifest_empty_placeholder())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_manifest_empty_placeholder(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_manifest_refresh_required_notice_impl(
+fn wire__crate__api__notices__share__share_manifest_refresh_required_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6691,15 +7534,16 @@ fn wire__crate__api__notices__share_manifest_refresh_required_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_manifest_refresh_required_notice())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_manifest_refresh_required_notice(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_manifest_request_failed_notice_impl(
+fn wire__crate__api__notices__share__share_manifest_request_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6726,7 +7570,9 @@ fn wire__crate__api__notices__share_manifest_request_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_manifest_request_failed_notice(&api_error),
+                        crate::api::notices::share::share_manifest_request_failed_notice(
+                            &api_error,
+                        ),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6734,7 +7580,7 @@ fn wire__crate__api__notices__share_manifest_request_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_manifest_requested_notice_impl(
+fn wire__crate__api__notices__share__share_manifest_requested_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6761,7 +7607,7 @@ fn wire__crate__api__notices__share_manifest_requested_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_manifest_requested_notice(&api_peer_id),
+                        crate::api::notices::share::share_manifest_requested_notice(&api_peer_id),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6769,7 +7615,7 @@ fn wire__crate__api__notices__share_manifest_requested_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_manifest_stale_for_publish_notice_impl(
+fn wire__crate__api__notices__share__share_manifest_stale_for_publish_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6796,7 +7642,9 @@ fn wire__crate__api__notices__share_manifest_stale_for_publish_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_manifest_stale_for_publish_notice(&api_share_id),
+                        crate::api::notices::share::share_manifest_stale_for_publish_notice(
+                            &api_share_id,
+                        ),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6804,7 +7652,7 @@ fn wire__crate__api__notices__share_manifest_stale_for_publish_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_network_no_peers_placeholder_impl(
+fn wire__crate__api__notices__share__share_network_no_peers_placeholder_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6829,15 +7677,16 @@ fn wire__crate__api__notices__share_network_no_peers_placeholder_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_network_no_peers_placeholder())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_network_no_peers_placeholder(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_offer_build_failed_notice_impl(
+fn wire__crate__api__notices__share__share_offer_build_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6864,7 +7713,7 @@ fn wire__crate__api__notices__share_offer_build_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_offer_build_failed_notice(&api_error),
+                        crate::api::notices::share::share_offer_build_failed_notice(&api_error),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6872,7 +7721,7 @@ fn wire__crate__api__notices__share_offer_build_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_pick_files_failed_notice_impl(
+fn wire__crate__api__notices__share__share_pick_files_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6899,7 +7748,7 @@ fn wire__crate__api__notices__share_pick_files_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_pick_files_failed_notice(&api_err),
+                        crate::api::notices::share::share_pick_files_failed_notice(&api_err),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6907,7 +7756,7 @@ fn wire__crate__api__notices__share_pick_files_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_pick_folder_failed_notice_impl(
+fn wire__crate__api__notices__share__share_pick_folder_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6934,7 +7783,7 @@ fn wire__crate__api__notices__share_pick_folder_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_pick_folder_failed_notice(&api_err),
+                        crate::api::notices::share::share_pick_folder_failed_notice(&api_err),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -6942,7 +7791,7 @@ fn wire__crate__api__notices__share_pick_folder_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_publish_failed_notice_impl(
+fn wire__crate__api__notices__share__share_publish_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6968,15 +7817,16 @@ fn wire__crate__api__notices__share_publish_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_publish_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_publish_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_publish_peer_required_notice_impl(
+fn wire__crate__api__notices__share__share_publish_peer_required_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7001,15 +7851,16 @@ fn wire__crate__api__notices__share_publish_peer_required_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_publish_peer_required_notice())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_publish_peer_required_notice(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_publish_select_files_hint_impl(
+fn wire__crate__api__notices__share__share_publish_select_files_hint_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7035,14 +7886,14 @@ fn wire__crate__api__notices__share_publish_select_files_hint_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_publish_select_files_hint())?;
+                        Ok::<_, ()>(crate::api::notices::share::share_publish_select_files_hint())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_readvertise_failed_notice_impl(
+fn wire__crate__api__notices__share__share_readvertise_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7069,7 +7920,7 @@ fn wire__crate__api__notices__share_readvertise_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_readvertise_failed_notice(&api_error),
+                        crate::api::notices::share::share_readvertise_failed_notice(&api_error),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -7077,7 +7928,7 @@ fn wire__crate__api__notices__share_readvertise_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_readvertised_notice_impl(
+fn wire__crate__api__notices__share__share_readvertised_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7103,15 +7954,16 @@ fn wire__crate__api__notices__share_readvertised_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_readvertised_notice(&api_peer_id))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_readvertised_notice(&api_peer_id),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_rename_peer_required_notice_impl(
+fn wire__crate__api__notices__share__share_rename_peer_required_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7136,15 +7988,16 @@ fn wire__crate__api__notices__share_rename_peer_required_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_rename_peer_required_notice())?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_rename_peer_required_notice(),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_rename_submitted_notice_impl(
+fn wire__crate__api__notices__share__share_rename_submitted_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7173,7 +8026,7 @@ fn wire__crate__api__notices__share_rename_submitted_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_rename_submitted_notice(
+                        Ok::<_, ()>(crate::api::notices::share::share_rename_submitted_notice(
                             &api_old_path,
                             &api_new_path,
                             &api_peer_id,
@@ -7184,7 +8037,7 @@ fn wire__crate__api__notices__share_rename_submitted_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_revision_submitted_notice_impl(
+fn wire__crate__api__notices__share__share_revision_submitted_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7211,7 +8064,7 @@ fn wire__crate__api__notices__share_revision_submitted_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_revision_submitted_notice(api_revision),
+                        crate::api::notices::share::share_revision_submitted_notice(api_revision),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -7219,7 +8072,7 @@ fn wire__crate__api__notices__share_revision_submitted_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_snapshot_failed_notice_impl(
+fn wire__crate__api__notices__share__share_snapshot_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7245,15 +8098,16 @@ fn wire__crate__api__notices__share_snapshot_failed_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_snapshot_failed_notice(&api_err))?;
+                    let output_ok = Ok::<_, ()>(
+                        crate::api::notices::share::share_snapshot_failed_notice(&api_err),
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_snapshot_submitted_notice_impl(
+fn wire__crate__api__notices__share__share_snapshot_submitted_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7281,7 +8135,7 @@ fn wire__crate__api__notices__share_snapshot_submitted_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_snapshot_submitted_notice(
+                        Ok::<_, ()>(crate::api::notices::share::share_snapshot_submitted_notice(
                             api_revision,
                             &api_peer_id,
                         ))?;
@@ -7291,7 +8145,7 @@ fn wire__crate__api__notices__share_snapshot_submitted_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_upload_file_failed_notice_impl(
+fn wire__crate__api__notices__share__share_upload_file_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7318,7 +8172,7 @@ fn wire__crate__api__notices__share_upload_file_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_upload_file_failed_notice(&api_err),
+                        crate::api::notices::share::share_upload_file_failed_notice(&api_err),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -7326,7 +8180,7 @@ fn wire__crate__api__notices__share_upload_file_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_upload_no_bytes_notice_impl(
+fn wire__crate__api__notices__share__share_upload_no_bytes_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7352,14 +8206,14 @@ fn wire__crate__api__notices__share_upload_no_bytes_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok =
-                        Ok::<_, ()>(crate::api::notices::share_upload_no_bytes_notice())?;
+                        Ok::<_, ()>(crate::api::notices::share::share_upload_no_bytes_notice())?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
         },
     )
 }
-fn wire__crate__api__notices__share_visibility_change_failed_notice_impl(
+fn wire__crate__api__notices__share__share_visibility_change_failed_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7386,7 +8240,9 @@ fn wire__crate__api__notices__share_visibility_change_failed_notice_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(
-                        crate::api::notices::share_visibility_change_failed_notice(&api_error),
+                        crate::api::notices::share::share_visibility_change_failed_notice(
+                            &api_error,
+                        ),
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -7394,7 +8250,7 @@ fn wire__crate__api__notices__share_visibility_change_failed_notice_impl(
         },
     )
 }
-fn wire__crate__api__notices__share_visibility_notice_impl(
+fn wire__crate__api__notices__share__share_visibility_notice_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -7421,10 +8277,11 @@ fn wire__crate__api__notices__share_visibility_notice_impl(
             deserializer.end();
             move |context| {
                 transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::notices::share_visibility_notice(
-                        &api_kind,
-                        api_public_write,
-                    ))?;
+                    let output_ok =
+                        Ok::<_, ()>(crate::api::notices::share::share_visibility_notice(
+                            &api_kind,
+                            api_public_write,
+                        ))?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -9167,7 +10024,7 @@ impl SseDecode for Option<Vec<u8>> {
     }
 }
 
-impl SseDecode for crate::net_diag::PeerQuality {
+impl SseDecode for crate::net_diag::quality::PeerQuality {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_peerId = <String>::sse_decode(deserializer);
@@ -9177,7 +10034,7 @@ impl SseDecode for crate::net_diag::PeerQuality {
         let mut var_pingLoss = <f64>::sse_decode(deserializer);
         let mut var_rttLabel = <String>::sse_decode(deserializer);
         let mut var_lossLabel = <String>::sse_decode(deserializer);
-        return crate::net_diag::PeerQuality {
+        return crate::net_diag::quality::PeerQuality {
             peer_id: var_peerId,
             rtt_ms: var_rttMs,
             ping_successes: var_pingSuccesses,
@@ -9478,13 +10335,13 @@ fn pde_ffi_dispatcher_primary_impl(
         8 => wire__crate__mobile_node__attachment_file_path_impl(port, ptr, rust_vec_len, data_len),
         9 => wire__crate__api__shares__bind_share_impl(port, ptr, rust_vec_len, data_len),
         10 => wire__crate__api__messaging__block_peer_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__notices__broadcast_attachment_send_failed_notice_impl(
+        11 => wire__crate__api__notices__message__broadcast_attachment_send_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        12 => wire__crate__api__notices__broadcast_send_failed_notice_impl(
+        12 => wire__crate__api__notices__message__broadcast_send_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
@@ -9502,824 +10359,964 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        15 => wire__crate__api__node__chat_topic_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__node__clear_logs_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__messaging__create_group_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__shares__create_share_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__crate__api__messaging__delete_group_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__messaging__delete_message_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__shares__delete_share_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__notices__device_intro_send_failed_notice_impl(
+        16 => wire__crate__api__node__chat_topic_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__node__clear_logs_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__notices__friend__contacts_empty_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        24 => wire__crate__api__notices__device_intro_sent_notice_impl(
+        20 => wire__crate__api__messaging__create_group_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__shares__create_share_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__messaging__delete_group_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__crate__api__messaging__delete_message_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__crate__api__notices__message__delete_message_cancel_button_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        25 => wire__crate__api__messaging__dial_peer_impl(port, ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__notices__dial_peer_failed_notice_impl(
+        25 => wire__crate__api__notices__message__delete_message_confirm_body_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        27 => {
-            wire__crate__api__notices__dialing_peer_notice_impl(port, ptr, rust_vec_len, data_len)
-        }
-        28 => wire__crate__api__messaging__direct_invite_candidates_impl(
+        26 => wire__crate__api__notices__message__delete_message_confirm_button_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        29 => wire__crate__api__notices__direct_invite_copied_notice_impl(
+        27 => wire__crate__api__notices__message__delete_message_confirm_title_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        30 => wire__crate__api__notices__direct_invite_generate_failed_notice_impl(
+        28 => wire__crate__api__shares__delete_share_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__notices__friend__device_intro_send_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        31 => wire__crate__api__notices__direct_invite_not_accepted_notice_impl(
+        30 => wire__crate__api__notices__friend__device_intro_sent_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        32 => wire__crate__api__notices__dm_attachment_send_failed_notice_impl(
+        31 => wire__crate__api__messaging__dial_peer_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__notices__dial_peer_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
         33 => {
-            wire__crate__api__notices__dm_send_failed_notice_impl(port, ptr, rust_vec_len, data_len)
+            wire__crate__api__notices__dialing_peer_notice_impl(port, ptr, rust_vec_len, data_len)
         }
-        34 => wire__crate__api__messaging__edit_message_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__notices__empty_shares_hint_neutral_impl(
+        34 => wire__crate__api__messaging__direct_invite_candidates_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        37 => wire__crate__api__notices__enter_peer_id_to_lookup_notice_impl(
+        35 => wire__crate__api__notices__friend__direct_invite_copied_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        40 => wire__crate__mobile_api__format_clipboard_message_params_default_impl(
+        36 => wire__crate__api__notices__friend__direct_invite_generate_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        43 => wire__crate__api__notices__friend_request_send_failed_notice_impl(
+        37 => wire__crate__api__notices__friend__direct_invite_not_accepted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        44 => wire__crate__api__notices__friend_request_sent_notice_impl(
+        38 => wire__crate__api__notices__friend__discovered_peers_section_label_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        45 => wire__crate__api__messaging__generate_direct_invite_impl(
+        39 => wire__crate__api__notices__message__dm_attachment_send_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        46 => wire__crate__api__messaging__get_broadcast_unread_count_impl(
+        40 => wire__crate__api__notices__message__dm_send_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        47 => wire__crate__api__identity__get_contacts_with_stats_impl(
+        41 => wire__crate__api__messaging__edit_message_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__notices__empty_group_list_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        48 => wire__crate__api__node__get_dht_mode_impl(port, ptr, rust_vec_len, data_len),
-        49 => wire__crate__api__node__get_dht_routing_cache_count_impl(
+        44 => wire__crate__api__notices__empty_shares_hint_neutral_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        51 => wire__crate__api__node__get_known_peers_impl(port, ptr, rust_vec_len, data_len),
-        52 => wire__crate__api__node__get_lan_only_impl(port, ptr, rust_vec_len, data_len),
-        53 => wire__crate__api__node__get_last_connection_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__crate__api__location__get_location_defaults_impl(
+        45 => wire__crate__api__notices__friend__enter_peer_id_to_lookup_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        55 => wire__crate__api__node__get_logs_impl(port, ptr, rust_vec_len, data_len),
-        56 => {
+        48 => wire__crate__mobile_api__format_clipboard_message_params_default_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        51 => wire__crate__api__notices__friend__friend_request_send_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        52 => wire__crate__api__notices__friend__friend_request_sent_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        53 => wire__crate__api__notices__friend__friend_requests_section_label_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        54 => wire__crate__api__notices__friend__friends_section_label_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        55 => wire__crate__api__messaging__generate_direct_invite_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        56 => wire__crate__api__messaging__get_broadcast_unread_count_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        57 => wire__crate__api__identity__get_contacts_with_stats_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        58 => wire__crate__api__node__get_dht_mode_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__node__get_dht_routing_cache_count_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        61 => wire__crate__api__node__get_known_peers_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__node__get_lan_only_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__node__get_last_connection_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__location__get_location_defaults_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        65 => wire__crate__api__node__get_logs_impl(port, ptr, rust_vec_len, data_len),
+        66 => {
             wire__crate__api__node__get_mobile_peer_status_impl(port, ptr, rust_vec_len, data_len)
         }
-        57 => wire__crate__api__identity__get_my_user_id_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__node__get_network_details_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__crate__api__node__get_notification_settings_impl(
+        67 => wire__crate__api__identity__get_my_user_id_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__crate__api__node__get_network_details_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__crate__api__node__get_notification_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        60 => wire__crate__api__node__get_peer_quality_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__crate__mobile_api__get_peers_with_stats_impl(port, ptr, rust_vec_len, data_len),
-        62 => {
+        70 => wire__crate__api__node__get_peer_quality_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__crate__mobile_api__get_peers_with_stats_impl(port, ptr, rust_vec_len, data_len),
+        72 => {
             wire__crate__api__node__get_public_dht_addresses_impl(port, ptr, rust_vec_len, data_len)
         }
-        63 => wire__crate__api__node__get_public_dht_choice_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__crate__api__identity__get_reactions_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__crate__api__shares__get_share_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__crate__api__node__get_theme_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__crate__api__identity__get_user_devices_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__crate__api__notices__group_attachment_send_failed_notice_impl(
+        73 => wire__crate__api__node__get_public_dht_choice_impl(port, ptr, rust_vec_len, data_len),
+        74 => wire__crate__api__identity__get_reactions_impl(port, ptr, rust_vec_len, data_len),
+        75 => wire__crate__api__shares__get_share_impl(port, ptr, rust_vec_len, data_len),
+        76 => wire__crate__api__node__get_theme_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__crate__api__identity__get_user_devices_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__crate__api__notices__group_attachment_send_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        69 => wire__crate__api__notices__group_create_failed_notice_impl(
+        79 => wire__crate__api__notices__group_create_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        70 => wire__crate__api__notices__group_invite_failed_notice_impl(
+        80 => wire__crate__api__notices__group_invite_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        71 => {
+        81 => {
             wire__crate__api__notices__group_joined_notice_impl(port, ptr, rust_vec_len, data_len)
         }
-        72 => wire__crate__api__notices__group_leave_failed_notice_impl(
+        82 => wire__crate__api__notices__group_leave_confirm_body_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        73 => wire__crate__api__notices__group_left_notice_impl(port, ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__notices__group_send_failed_notice_impl(
+        83 => wire__crate__api__notices__group_leave_confirm_button_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        75 => wire__crate__api__node__init_mobile_database_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__messaging__is_peer_blocked_impl(port, ptr, rust_vec_len, data_len),
-        78 => {
+        84 => wire__crate__api__notices__group_leave_confirm_title_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        85 => wire__crate__api__notices__group_leave_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        86 => wire__crate__api__notices__group_leave_menu_label_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        87 => wire__crate__api__notices__group_left_notice_impl(port, ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__notices__group_send_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        89 => wire__crate__api__node__init_mobile_database_impl(port, ptr, rust_vec_len, data_len),
+        91 => wire__crate__api__messaging__is_peer_blocked_impl(port, ptr, rust_vec_len, data_len),
+        92 => {
             wire__crate__api__messaging__list_blocked_peers_impl(port, ptr, rust_vec_len, data_len)
         }
-        79 => wire__crate__api__messaging__list_groups_impl(port, ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__location__list_location_recipients_impl(
+        93 => wire__crate__api__messaging__list_groups_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__location__list_location_recipients_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        81 => wire__crate__api__node__list_network_peers_impl(port, ptr, rust_vec_len, data_len),
-        82 => wire__crate__api__shares__list_share_grants_impl(port, ptr, rust_vec_len, data_len),
-        83 => wire__crate__api__shares__list_shares_impl(port, ptr, rust_vec_len, data_len),
-        84 => wire__crate__api__messaging__load_broadcast_messages_impl(
+        95 => wire__crate__api__node__list_network_peers_impl(port, ptr, rust_vec_len, data_len),
+        96 => wire__crate__api__shares__list_share_grants_impl(port, ptr, rust_vec_len, data_len),
+        97 => wire__crate__api__shares__list_shares_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__messaging__load_broadcast_messages_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        85 => wire__crate__api__messaging__load_dm_messages_impl(port, ptr, rust_vec_len, data_len),
-        86 => {
+        99 => wire__crate__api__messaging__load_dm_messages_impl(port, ptr, rust_vec_len, data_len),
+        100 => {
             wire__crate__api__messaging__load_group_messages_impl(port, ptr, rust_vec_len, data_len)
         }
-        87 => {
+        101 => {
             wire__crate__api__location__load_location_track_impl(port, ptr, rust_vec_len, data_len)
         }
-        88 => wire__crate__api__shares__load_share_manifest_impl(port, ptr, rust_vec_len, data_len),
-        89 => wire__crate__api__location__location_gpx_impl(port, ptr, rust_vec_len, data_len),
-        90 => {
+        102 => {
+            wire__crate__api__shares__load_share_manifest_impl(port, ptr, rust_vec_len, data_len)
+        }
+        103 => wire__crate__api__location__location_gpx_impl(port, ptr, rust_vec_len, data_len),
+        104 => {
             wire__crate__api__location__location_message_url_impl(port, ptr, rust_vec_len, data_len)
         }
-        91 => {
+        105 => {
             wire__crate__api__location__location_query_due_impl(port, ptr, rust_vec_len, data_len)
         }
-        92 => wire__crate__api__location__location_send_due_impl(port, ptr, rust_vec_len, data_len),
-        93 => wire__crate__api__location__location_session_active_impl(
+        106 => {
+            wire__crate__api__location__location_send_due_impl(port, ptr, rust_vec_len, data_len)
+        }
+        107 => wire__crate__api__location__location_session_active_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        94 => wire__crate__api__notices__location_settings_load_failed_notice_impl(
+        108 => wire__crate__api__notices__location_settings_load_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        95 => wire__crate__api__notices__location_share_failed_notice_impl(
+        109 => wire__crate__api__notices__location_share_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        96 => wire__crate__api__notices__location_share_stop_failed_notice_impl(
+        110 => wire__crate__api__notices__location_share_stop_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        97 => wire__crate__api__notices__location_track_export_failed_notice_impl(
+        111 => wire__crate__api__notices__location_track_export_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        98 => wire__crate__api__notices__location_track_load_failed_notice_impl(
+        112 => wire__crate__api__notices__location_track_load_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        99 => wire__crate__api__location__location_track_point_rows_impl(
+        113 => wire__crate__api__location__location_track_point_rows_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        100 => {
+        114 => {
             wire__crate__api__location__location_track_url_impl(port, ptr, rust_vec_len, data_len)
         }
-        101 => wire__crate__api__notices__logs_clear_failed_notice_impl(
+        115 => wire__crate__api__notices__logs_clear_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        102 => {
+        116 => {
             wire__crate__api__notices__logs_copied_notice_impl(port, ptr, rust_vec_len, data_len)
         }
-        103 => wire__crate__api__notices__logs_copy_failed_notice_impl(
+        117 => wire__crate__api__notices__logs_copy_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        104 => wire__crate__api__messaging__lookup_peer_impl(port, ptr, rust_vec_len, data_len),
-        105 => wire__crate__api__messaging__mark_broadcast_viewed_impl(
+        118 => wire__crate__api__notices__logs_empty_notice_impl(port, ptr, rust_vec_len, data_len),
+        119 => wire__crate__api__notices__logs_nothing_to_copy_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        106 => wire__crate__api__shares__merge_discovered_share_rows_impl(
+        120 => wire__crate__api__messaging__lookup_peer_impl(port, ptr, rust_vec_len, data_len),
+        121 => wire__crate__api__messaging__mark_broadcast_viewed_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        107 => wire__crate__api__notices__message_body_empty_notice_impl(
+        122 => wire__crate__api__shares__merge_discovered_share_rows_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        108 => wire__crate__api__notices__message_delete_failed_notice_impl(
+        123 => wire__crate__api__notices__message__message_body_empty_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        109 => wire__crate__api__notices__message_delete_summary_notice_impl(
+        124 => wire__crate__api__notices__message__message_delete_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        110 => wire__crate__api__notices__message_edit_failed_notice_impl(
+        125 => wire__crate__api__notices__message__message_delete_summary_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        112 => wire__crate__api__notices__messages_copied_notice_impl(
+        126 => wire__crate__api__notices__message__message_edit_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        113 => wire__crate__api__notices__messages_copy_failed_notice_impl(
+        128 => wire__crate__api__notices__messages_copied_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        115 => wire__crate__api__notices__network_peer_not_removed_notice_impl(
+        129 => wire__crate__api__notices__messages_copy_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        116 => wire__crate__api__notices__network_peer_not_saved_notice_impl(
+        131 => wire__crate__api__notices__network_peer_not_removed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        117 => wire__crate__api__notices__network_peer_saved_notice_impl(
+        132 => wire__crate__api__notices__network_peer_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        118 => {
+        133 => wire__crate__api__notices__network_peer_saved_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        134 => {
             wire__crate__api__identity__network_size_label_impl(port, ptr, rust_vec_len, data_len)
         }
-        119 => wire__crate__api__notices__no_dm_messages_placeholder_impl(
+        135 => wire__crate__api__notices__no_contacts_match_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        120 => wire__crate__api__notices__no_group_messages_placeholder_impl(
+        136 => wire__crate__api__notices__no_contacts_yet_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        121 => wire__crate__api__notices__no_messages_yet_placeholder_impl(
+        137 => wire__crate__api__notices__friend__no_discovered_peers_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        122 => wire__crate__api__notices__no_share_grants_placeholder_impl(
+        138 => wire__crate__api__notices__no_dm_messages_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        123 => wire__crate__api__notices__no_share_manifest_placeholder_impl(
+        139 => wire__crate__api__notices__friend__no_friends_yet_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        124 => wire__crate__api__notices__no_shares_yet_placeholder_impl(
+        140 => wire__crate__api__notices__no_group_messages_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        125 => wire__crate__api__notices__offline_label_impl(port, ptr, rust_vec_len, data_len),
-        127 => wire__crate__api__node__peer_display_name_or_short_impl(
+        141 => wire__crate__api__notices__message__no_messages_yet_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        128 => wire__crate__api__notices__peer_lookup_failed_notice_impl(
+        142 => wire__crate__api__notices__friend__no_pending_friend_requests_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        129 => wire__crate__api__notices__peer_lookup_started_notice_impl(
+        143 => wire__crate__api__notices__no_share_grants_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        130 => wire__crate__api__node__poll_event_impl(port, ptr, rust_vec_len, data_len),
-        132 => {
+        144 => wire__crate__api__notices__no_share_manifest_placeholder_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        145 => wire__crate__api__notices__no_shares_yet_placeholder_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        146 => wire__crate__api__notices__offline_label_impl(port, ptr, rust_vec_len, data_len),
+        148 => wire__crate__api__node__peer_display_name_or_short_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        149 => wire__crate__api__notices__friend__peer_lookup_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        150 => wire__crate__api__notices__friend__peer_lookup_started_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        151 => wire__crate__api__node__poll_event_impl(port, ptr, rust_vec_len, data_len),
+        153 => {
             wire__crate__api__shares__publish_share_snapshot_impl(port, ptr, rust_vec_len, data_len)
         }
-        133 => wire__crate__api__identity__quick_reactions_impl(port, ptr, rust_vec_len, data_len),
-        135 => wire__crate__api__shares__readvertise_share_impl(port, ptr, rust_vec_len, data_len),
-        136 => wire__crate__api__node__remove_network_peer_impl(port, ptr, rust_vec_len, data_len),
-        137 => wire__crate__api__shares__remove_share_grant_impl(port, ptr, rust_vec_len, data_len),
-        139 => {
+        154 => wire__crate__api__identity__quick_reactions_impl(port, ptr, rust_vec_len, data_len),
+        156 => wire__crate__api__shares__readvertise_share_impl(port, ptr, rust_vec_len, data_len),
+        157 => wire__crate__api__node__remove_network_peer_impl(port, ptr, rust_vec_len, data_len),
+        158 => wire__crate__api__shares__remove_share_grant_impl(port, ptr, rust_vec_len, data_len),
+        160 => {
             wire__crate__api__shares__request_peer_shares_impl(port, ptr, rust_vec_len, data_len)
         }
-        140 => {
+        161 => {
             wire__crate__api__shares__request_share_manifest_impl(port, ptr, rust_vec_len, data_len)
         }
-        141 => wire__crate__api__identity__respond_friend_request_impl(
+        162 => wire__crate__api__identity__respond_friend_request_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        142 => wire__crate__api__shares__revise_share_manifest_for_deletion_impl(
+        163 => wire__crate__api__shares__revise_share_manifest_for_deletion_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        143 => wire__crate__api__shares__revise_share_manifest_for_rename_impl(
+        164 => wire__crate__api__shares__revise_share_manifest_for_rename_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        144 => wire__crate__api__messaging__save_incoming_message_impl(
+        165 => wire__crate__api__messaging__save_incoming_message_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        145 => wire__crate__api__messaging__save_outgoing_broadcast_impl(
+        166 => wire__crate__api__messaging__save_outgoing_broadcast_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        146 => {
+        167 => {
             wire__crate__api__messaging__save_outgoing_dm_impl(port, ptr, rust_vec_len, data_len)
         }
-        147 => {
+        168 => {
             wire__crate__api__messaging__save_outgoing_group_impl(port, ptr, rust_vec_len, data_len)
         }
-        148 => {
+        169 => {
             wire__crate__api__shares__save_share_manifest_impl(port, ptr, rust_vec_len, data_len)
         }
-        149 => wire__crate__api__identity__send_call_media_impl(port, ptr, rust_vec_len, data_len),
-        150 => wire__crate__api__identity__send_call_signal_impl(port, ptr, rust_vec_len, data_len),
-        151 => wire__crate__api__identity__send_device_binding_intro_impl(
+        171 => wire__crate__api__identity__send_call_media_impl(port, ptr, rust_vec_len, data_len),
+        172 => wire__crate__api__identity__send_call_signal_impl(port, ptr, rust_vec_len, data_len),
+        173 => wire__crate__api__identity__send_device_binding_intro_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        152 => {
+        174 => {
             wire__crate__api__identity__send_friend_request_impl(port, ptr, rust_vec_len, data_len)
         }
-        153 => wire__crate__api__location__send_location_to_devices_impl(
+        175 => wire__crate__api__location__send_location_to_devices_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        154 => wire__crate__api__identity__send_typing_impl(port, ptr, rust_vec_len, data_len),
-        155 => wire__crate__api__notices__service_not_running_placeholder_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        156 => {
-            wire__crate__api__identity__set_call_media_mute_impl(port, ptr, rust_vec_len, data_len)
-        }
-        157 => {
-            wire__crate__api__identity__set_contact_nickname_impl(port, ptr, rust_vec_len, data_len)
-        }
-        158 => wire__crate__api__node__set_dht_mode_impl(port, ptr, rust_vec_len, data_len),
-        159 => wire__crate__api__node__set_lan_only_impl(port, ptr, rust_vec_len, data_len),
-        160 => wire__crate__api__location__set_location_defaults_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        161 => wire__crate__api__node__set_notification_settings_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        162 => wire__crate__api__identity__set_peer_local_nickname_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        163 => {
-            wire__crate__api__node__set_public_dht_addresses_impl(port, ptr, rust_vec_len, data_len)
-        }
-        164 => {
-            wire__crate__api__node__set_public_dht_enabled_impl(port, ptr, rust_vec_len, data_len)
-        }
-        165 => {
-            wire__crate__api__identity__set_self_nickname_impl(port, ptr, rust_vec_len, data_len)
-        }
-        166 => wire__crate__api__shares__set_share_grant_impl(port, ptr, rust_vec_len, data_len),
-        167 => {
-            wire__crate__api__shares__set_share_visibility_impl(port, ptr, rust_vec_len, data_len)
-        }
-        168 => wire__crate__api__node__set_theme_impl(port, ptr, rust_vec_len, data_len),
-        169 => wire__crate__api__notices__settings_dht_addresses_not_saved_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        170 => wire__crate__api__notices__settings_dht_mode_not_saved_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        171 => wire__crate__api__notices__settings_notification_not_saved_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        172 => wire__crate__api__notices__settings_theme_not_saved_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        173 => wire__crate__api__notices__share_add_files_failed_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        174 => wire__crate__api__notices__share_bind_folder_failed_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        175 => wire__crate__api__notices__share_bind_folder_required_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        176 => wire__crate__api__notices__share_clear_folder_failed_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        177 => wire__crate__api__notices__share_create_failed_notice_impl(
+        176 => wire__crate__api__identity__send_typing_impl(port, ptr, rust_vec_len, data_len),
+        177 => wire__crate__api__notices__service_not_running_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
         178 => {
-            wire__crate__api__notices__share_created_notice_impl(port, ptr, rust_vec_len, data_len)
+            wire__crate__api__identity__set_call_media_mute_impl(port, ptr, rust_vec_len, data_len)
         }
-        179 => wire__crate__api__notices__share_delete_failed_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        180 => {
-            wire__crate__api__notices__share_deleted_notice_impl(port, ptr, rust_vec_len, data_len)
+        179 => {
+            wire__crate__api__identity__set_contact_nickname_impl(port, ptr, rust_vec_len, data_len)
         }
-        181 => wire__crate__api__notices__share_deletion_submitted_notice_impl(
+        180 => wire__crate__api__node__set_dht_mode_impl(port, ptr, rust_vec_len, data_len),
+        181 => wire__crate__api__node__set_lan_only_impl(port, ptr, rust_vec_len, data_len),
+        182 => wire__crate__api__location__set_location_defaults_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        182 => wire__crate__api__notices__share_discovered_add_failed_notice_impl(
+        183 => wire__crate__api__node__set_notification_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        183 => wire__crate__api__notices__share_discovered_added_notice_impl(
+        184 => wire__crate__api__identity__set_peer_local_nickname_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        184 => wire__crate__api__notices__share_discovery_no_offers_placeholder_impl(
+        185 => {
+            wire__crate__api__node__set_public_dht_addresses_impl(port, ptr, rust_vec_len, data_len)
+        }
+        186 => {
+            wire__crate__api__node__set_public_dht_enabled_impl(port, ptr, rust_vec_len, data_len)
+        }
+        187 => {
+            wire__crate__api__identity__set_self_nickname_impl(port, ptr, rust_vec_len, data_len)
+        }
+        188 => wire__crate__api__shares__set_share_grant_impl(port, ptr, rust_vec_len, data_len),
+        189 => {
+            wire__crate__api__shares__set_share_visibility_impl(port, ptr, rust_vec_len, data_len)
+        }
+        190 => wire__crate__api__node__set_theme_impl(port, ptr, rust_vec_len, data_len),
+        191 => wire__crate__api__notices__settings_dht_addresses_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        185 => wire__crate__api__notices__share_discovery_no_peers_placeholder_impl(
+        192 => wire__crate__api__notices__settings_dht_mode_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        186 => wire__crate__api__notices__share_discovery_request_failed_notice_impl(
+        193 => wire__crate__api__notices__settings_notification_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        187 => wire__crate__api__notices__share_discovery_requested_notice_impl(
+        194 => wire__crate__api__notices__settings_theme_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        188 => wire__crate__api__notices__share_grant_revoke_failed_notice_impl(
+        195 => wire__crate__api__notices__share__share_add_files_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        189 => wire__crate__api__notices__share_grant_set_failed_notice_impl(
+        196 => wire__crate__api__notices__share__share_bind_folder_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        190 => wire__crate__api__notices__share_initial_revision_no_previous_notice_impl(
+        197 => wire__crate__api__notices__share__share_bind_folder_required_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        191 => wire__crate__api__notices__share_last_event_label_impl(
+        198 => wire__crate__api__notices__share__share_clear_folder_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        192 => wire__crate__api__notices__share_local_root_not_bound_impl(
+        199 => wire__crate__api__notices__share__share_create_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        193 => wire__crate__api__notices__share_manifest_empty_notice_impl(
+        200 => wire__crate__api__notices__share__share_created_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        194 => wire__crate__api__notices__share_manifest_empty_placeholder_impl(
+        201 => wire__crate__api__notices__share__share_delete_confirm_body_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        195 => wire__crate__api__notices__share_manifest_refresh_required_notice_impl(
+        202 => wire__crate__api__notices__share__share_delete_confirm_title_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        196 => wire__crate__api__notices__share_manifest_request_failed_notice_impl(
+        203 => wire__crate__api__notices__share__share_delete_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        197 => wire__crate__api__notices__share_manifest_requested_notice_impl(
+        204 => wire__crate__api__notices__share__share_deleted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        198 => wire__crate__api__notices__share_manifest_stale_for_publish_notice_impl(
+        205 => wire__crate__api__notices__share__share_deletion_submitted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        199 => wire__crate__api__notices__share_network_no_peers_placeholder_impl(
+        206 => wire__crate__api__notices__share__share_discovered_add_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        200 => wire__crate__api__notices__share_offer_build_failed_notice_impl(
+        207 => wire__crate__api__notices__share__share_discovered_added_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        201 => wire__crate__api__notices__share_pick_files_failed_notice_impl(
+        208 => wire__crate__api__notices__share__share_discovery_no_offers_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        202 => wire__crate__api__notices__share_pick_folder_failed_notice_impl(
+        209 => wire__crate__api__notices__share__share_discovery_no_peers_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        203 => wire__crate__api__notices__share_publish_failed_notice_impl(
+        210 => wire__crate__api__notices__share__share_discovery_request_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        204 => wire__crate__api__notices__share_publish_peer_required_notice_impl(
+        211 => wire__crate__api__notices__share__share_discovery_requested_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        205 => wire__crate__api__notices__share_publish_select_files_hint_impl(
+        212 => wire__crate__api__notices__share__share_grant_revoke_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        206 => wire__crate__api__notices__share_readvertise_failed_notice_impl(
+        213 => wire__crate__api__notices__share__share_grant_set_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        207 => wire__crate__api__notices__share_readvertised_notice_impl(
+        214 => wire__crate__api__notices__share__share_initial_revision_no_previous_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        208 => wire__crate__api__notices__share_rename_peer_required_notice_impl(
+        215 => wire__crate__api__notices__share__share_last_event_label_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        209 => wire__crate__api__notices__share_rename_submitted_notice_impl(
+        216 => wire__crate__api__notices__share__share_local_root_not_bound_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        210 => wire__crate__api__notices__share_revision_submitted_notice_impl(
+        217 => wire__crate__api__notices__share__share_manifest_empty_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        211 => wire__crate__api__notices__share_snapshot_failed_notice_impl(
+        218 => wire__crate__api__notices__share__share_manifest_empty_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        212 => wire__crate__api__notices__share_snapshot_submitted_notice_impl(
+        219 => wire__crate__api__notices__share__share_manifest_refresh_required_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        213 => wire__crate__api__notices__share_upload_file_failed_notice_impl(
+        220 => wire__crate__api__notices__share__share_manifest_request_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        214 => wire__crate__api__notices__share_upload_no_bytes_notice_impl(
+        221 => wire__crate__api__notices__share__share_manifest_requested_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        215 => wire__crate__api__notices__share_visibility_change_failed_notice_impl(
+        222 => wire__crate__api__notices__share__share_manifest_stale_for_publish_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        216 => wire__crate__api__notices__share_visibility_notice_impl(
+        223 => wire__crate__api__notices__share__share_network_no_peers_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        218 => wire__crate__api__shares__snapshot_share_impl(port, ptr, rust_vec_len, data_len),
-        222 => wire__crate__api__identity__start_call_impl(port, ptr, rust_vec_len, data_len),
-        223 => wire__crate__api__identity__start_call_media_impl(port, ptr, rust_vec_len, data_len),
-        224 => wire__crate__api__node__start_node_impl(port, ptr, rust_vec_len, data_len),
-        225 => wire__crate__api__node__start_node_auto_impl(port, ptr, rust_vec_len, data_len),
-        226 => wire__crate__api__identity__stop_call_media_impl(port, ptr, rust_vec_len, data_len),
-        227 => wire__crate__api__node__stop_node_impl(port, ptr, rust_vec_len, data_len),
-        228 => wire__crate__api__identity__toggle_reaction_impl(port, ptr, rust_vec_len, data_len),
-        229 => wire__crate__api__messaging__unblock_peer_impl(port, ptr, rust_vec_len, data_len),
-        230 => {
+        224 => wire__crate__api__notices__share__share_offer_build_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        225 => wire__crate__api__notices__share__share_pick_files_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        226 => wire__crate__api__notices__share__share_pick_folder_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        227 => wire__crate__api__notices__share__share_publish_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        228 => wire__crate__api__notices__share__share_publish_peer_required_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        229 => wire__crate__api__notices__share__share_publish_select_files_hint_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        230 => wire__crate__api__notices__share__share_readvertise_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        231 => wire__crate__api__notices__share__share_readvertised_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        232 => wire__crate__api__notices__share__share_rename_peer_required_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        233 => wire__crate__api__notices__share__share_rename_submitted_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        234 => wire__crate__api__notices__share__share_revision_submitted_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        235 => wire__crate__api__notices__share__share_snapshot_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        236 => wire__crate__api__notices__share__share_snapshot_submitted_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        237 => wire__crate__api__notices__share__share_upload_file_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        238 => wire__crate__api__notices__share__share_upload_no_bytes_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        239 => wire__crate__api__notices__share__share_visibility_change_failed_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        240 => wire__crate__api__notices__share__share_visibility_notice_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        242 => wire__crate__api__shares__snapshot_share_impl(port, ptr, rust_vec_len, data_len),
+        246 => wire__crate__api__identity__start_call_impl(port, ptr, rust_vec_len, data_len),
+        247 => wire__crate__api__identity__start_call_media_impl(port, ptr, rust_vec_len, data_len),
+        248 => wire__crate__api__node__start_node_impl(port, ptr, rust_vec_len, data_len),
+        249 => wire__crate__api__node__start_node_auto_impl(port, ptr, rust_vec_len, data_len),
+        250 => wire__crate__api__identity__stop_call_media_impl(port, ptr, rust_vec_len, data_len),
+        251 => wire__crate__api__node__stop_node_impl(port, ptr, rust_vec_len, data_len),
+        252 => wire__crate__api__identity__toggle_reaction_impl(port, ptr, rust_vec_len, data_len),
+        253 => wire__crate__api__messaging__unblock_peer_impl(port, ptr, rust_vec_len, data_len),
+        254 => {
             wire__crate__api__notices__unread_count_label_impl(port, ptr, rust_vec_len, data_len)
         }
-        231 => wire__crate__api__identity__validate_emoji_impl(port, ptr, rust_vec_len, data_len),
-        232 => {
+        255 => wire__crate__api__identity__validate_emoji_impl(port, ptr, rust_vec_len, data_len),
+        256 => {
             wire__crate__api__identity__validate_nickname_impl(port, ptr, rust_vec_len, data_len)
         }
         _ => unreachable!(),
@@ -10334,26 +11331,28 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        16 => wire__crate__mobile_api__chat_topic_impl(ptr, rust_vec_len, data_len),
-        35 => wire__crate__mobile_api__edited_marker_impl(ptr, rust_vec_len, data_len),
-        38 => wire__crate__mobile_api__filter_contacts_impl(ptr, rust_vec_len, data_len),
-        39 => wire__crate__mobile_api__format_clipboard_message_impl(ptr, rust_vec_len, data_len),
-        41 => wire__crate__mobile_api__format_logs_for_copy_impl(ptr, rust_vec_len, data_len),
-        42 => wire__crate__mobile_api__format_time_hhmm_impl(ptr, rust_vec_len, data_len),
-        50 => {
+        15 => wire__crate__mobile_api__canonical_peer_ids_impl(ptr, rust_vec_len, data_len),
+        17 => wire__crate__mobile_api__chat_topic_impl(ptr, rust_vec_len, data_len),
+        42 => wire__crate__mobile_api__edited_marker_impl(ptr, rust_vec_len, data_len),
+        46 => wire__crate__mobile_api__filter_contacts_impl(ptr, rust_vec_len, data_len),
+        47 => wire__crate__mobile_api__format_clipboard_message_impl(ptr, rust_vec_len, data_len),
+        49 => wire__crate__mobile_api__format_logs_for_copy_impl(ptr, rust_vec_len, data_len),
+        50 => wire__crate__mobile_api__format_time_hhmm_impl(ptr, rust_vec_len, data_len),
+        60 => {
             wire__crate__mobile_api__get_dht_routing_cache_count_impl(ptr, rust_vec_len, data_len)
         }
-        76 => wire__crate__mobile_api__is_at_bottom_impl(ptr, rust_vec_len, data_len),
-        111 => wire__crate__mobile_api__message_sender_label_impl(ptr, rust_vec_len, data_len),
-        114 => wire__crate__mobile_api__name_origin_impl(ptr, rust_vec_len, data_len),
-        126 => wire__crate__mobile_api__parse_location_interval_impl(ptr, rust_vec_len, data_len),
-        131 => wire__crate__mobile_api__preview_line_impl(ptr, rust_vec_len, data_len),
-        134 => wire__crate__mobile_api__quoted_header_impl(ptr, rust_vec_len, data_len),
-        138 => wire__crate__mobile_api__reply_draft_impl(ptr, rust_vec_len, data_len),
-        217 => wire__crate__mobile_api__short_id_tail_impl(ptr, rust_vec_len, data_len),
-        219 => wire__crate__mobile_api__sort_contacts_impl(ptr, rust_vec_len, data_len),
-        220 => wire__crate__mobile_api__sort_devices_impl(ptr, rust_vec_len, data_len),
-        221 => wire__crate__mobile_api__sort_peer_ids_impl(ptr, rust_vec_len, data_len),
+        90 => wire__crate__mobile_api__is_at_bottom_impl(ptr, rust_vec_len, data_len),
+        127 => wire__crate__mobile_api__message_sender_label_impl(ptr, rust_vec_len, data_len),
+        130 => wire__crate__mobile_api__name_origin_impl(ptr, rust_vec_len, data_len),
+        147 => wire__crate__mobile_api__parse_location_interval_impl(ptr, rust_vec_len, data_len),
+        152 => wire__crate__mobile_api__preview_line_impl(ptr, rust_vec_len, data_len),
+        155 => wire__crate__mobile_api__quoted_header_impl(ptr, rust_vec_len, data_len),
+        159 => wire__crate__mobile_api__reply_draft_impl(ptr, rust_vec_len, data_len),
+        170 => wire__crate__mobile_api__select_connected_peer_impl(ptr, rust_vec_len, data_len),
+        241 => wire__crate__mobile_api__short_id_tail_impl(ptr, rust_vec_len, data_len),
+        243 => wire__crate__mobile_api__sort_contacts_impl(ptr, rust_vec_len, data_len),
+        244 => wire__crate__mobile_api__sort_devices_impl(ptr, rust_vec_len, data_len),
+        245 => wire__crate__mobile_api__sort_peer_ids_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -11216,7 +12215,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::notifications::NotificationSetting
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::net_diag::PeerQuality {
+impl flutter_rust_bridge::IntoDart for crate::net_diag::quality::PeerQuality {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.peer_id.into_into_dart().into_dart(),
@@ -11230,11 +12229,14 @@ impl flutter_rust_bridge::IntoDart for crate::net_diag::PeerQuality {
         .into_dart()
     }
 }
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::net_diag::PeerQuality {}
-impl flutter_rust_bridge::IntoIntoDart<crate::net_diag::PeerQuality>
-    for crate::net_diag::PeerQuality
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::net_diag::quality::PeerQuality
 {
-    fn into_into_dart(self) -> crate::net_diag::PeerQuality {
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::net_diag::quality::PeerQuality>
+    for crate::net_diag::quality::PeerQuality
+{
+    fn into_into_dart(self) -> crate::net_diag::quality::PeerQuality {
         self
     }
 }
@@ -12321,7 +13323,7 @@ impl SseEncode for Option<Vec<u8>> {
     }
 }
 
-impl SseEncode for crate::net_diag::PeerQuality {
+impl SseEncode for crate::net_diag::quality::PeerQuality {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.peer_id, serializer);

@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       201 |
-| Total Rust Lines      |    61,578 |
-| Total Rust Chars      | 2,335,879 |
-| Avg Lines/Rust File   |       306 |
-| Avg Chars/Rust File   |    11,621 |
-| Total Dart Files      |        84 |
-| Total Dart Lines      |    40,832 |
-| Total Dart Chars      | 1,304,698 |
-| Avg Lines/Dart File   |       486 |
-| Avg Chars/Dart File   |    15,532 |
+| Total Rust Lines      |    62,580 |
+| Total Rust Chars      | 2,375,345 |
+| Avg Lines/Rust File   |       311 |
+| Avg Chars/Rust File   |    11,817 |
+| Total Dart Files      |        88 |
+| Total Dart Lines      |    41,907 |
+| Total Dart Chars      | 1,336,826 |
+| Avg Lines/Dart File   |       476 |
+| Avg Chars/Dart File   |    15,191 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 290 files, 103,476 lines, 3,680,333 characters
+**Grand Total:** 294 files, 105,553 lines, 3,751,927 characters
 
 ## Rust Source Files
 
@@ -42,7 +42,7 @@
 | src                     | file_transfer.rs       |     5 | 17881 |   451 |        - |       - | Source file                                        |
 | src                     | files.rs               |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                 |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
-| src                     | frb_generated.rs       |     7 | 510445 | 12554 |        - |       - | flutter_rust_bridge codegen                        |
+| src                     | frb_generated.rs       |     7 | 549867 | 13556 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs      |     6 | 23104 |   631 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
@@ -78,7 +78,7 @@
 | src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/api/notices         | friend.rs              |     1 |  3382 |   101 |        - |       - | Source file                                        |
 | src/api/notices         | message.rs             |     1 |  2493 |    77 |        - |       - | Source file                                        |
-| src/api/notices         | mod.rs                 |     1 |  8833 |   284 |        - |       - | Module declarations                                |
+| src/api/notices         | mod.rs                 |     1 |  8866 |   284 |        - |       - | Module declarations                                |
 | src/api/notices         | share.rs               |     2 |  9419 |   278 |        - |       - | Source file                                        |
 | src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
@@ -168,7 +168,7 @@
 | src/net_diag            | details.rs             |     4 |  6703 |   190 |        - |       - | Source file                                        |
 | src/net_diag            | dht.rs                 |     3 |  2392 |    75 |        - |       - | Source file                                        |
 | src/net_diag            | interfaces.rs          |     4 |  2649 |    73 |        - |       - | Source file                                        |
-| src/net_diag            | mod.rs                 |     3 |  9577 |   254 |        - |       - | Module declarations                                |
+| src/net_diag            | mod.rs                 |     3 |  9588 |   254 |        - |       - | Module declarations                                |
 | src/net_diag            | quality.rs             |     3 |  3419 |    93 |        - |       - | Source file                                        |
 | src/net_diag            | reachability.rs        |     3 |  3920 |   111 |        - |       - | Source file                                        |
 | src/net_diag            | relay.rs               |     3 |  2254 |    68 |        - |       - | Source file                                        |
@@ -228,7 +228,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 201 files, 61,578 lines, 2,335,879 characters
+**Total:** 201 files, 62,580 lines, 2,375,345 characters
 
 ## Rust Test Files
 
@@ -339,29 +339,33 @@
 |:-------------|:----------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
 | lib          | main.dart                         |     5 |  3163 |   108 |        - |       - | Flutter app entry point          |
 | lib          | chat_message_ext.dart             |     3 |  2342 |    60 |        - |       - | Hand-written message helpers     |
-| lib          | frb_node_api.dart                 |     5 | 43305 |  1433 |        - |       - | In-process FRB transport         |
-| lib          | http_node_api.dart                |     8 | 78251 |  2450 |        - |       - | WebSocket/HTTP transport         |
+| lib          | frb_node_api.dart                 |     5 | 44096 |  1449 |        - |       - | In-process FRB transport         |
+| lib          | http_node_api.dart                |     8 | 78337 |  2452 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart                |     5 |  2337 |    60 |        - |       - | Dart source file                 |
-| lib          | node_api.dart                     |     4 | 38853 |  1024 |        - |       - | Transport-agnostic node API      |
+| lib          | node_api.dart                     |     4 | 38939 |  1026 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart               |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
 | lib          | shares_json.dart                  |     5 |  3822 |   106 |        - |       - | Dart source file                 |
 | lib/src/rust | identity.dart                     |     3 |  9443 |   242 |        - |       - | Dart source file                 |
 | lib/src/rust | location.dart                     |     2 |  5640 |   151 |        - |       - | Dart source file                 |
 | lib/src/rust | messaging.dart                    |     5 | 12442 |   347 |        - |       - | Dart source file                 |
-| lib/src/rust | node.dart                         |     3 |  9368 |   241 |        - |       - | Dart source file                 |
-| lib/src/rust | notices.dart                      |     3 | 21781 |   502 |        - |       - | Dart source file                 |
+| lib/src/rust | node.dart                         |     3 |  9545 |   244 |        - |       - | Dart source file                 |
+| lib/src/rust | friend.dart                       |     3 |  4022 |    97 |        - |       - | Dart source file                 |
+| lib/src/rust | message.dart                      |     4 |  3112 |    75 |        - |       - | Dart source file                 |
+| lib/src/rust | share.dart                        |     3 | 10902 |   265 |        - |       - | Dart source file                 |
+| lib/src/rust | notices.dart                      |     3 |  9367 |   223 |        - |       - | Dart source file                 |
 | lib/src/rust | shares.dart                       |     5 | 15837 |   488 |        - |       - | Dart source file                 |
 | lib/src/rust | api.dart                          |     0 |   209 |     7 |        - |       - | FRB API bindings (generated)     |
 | lib/src/rust | connected.dart                    |     5 |  1601 |    49 |        - |       - | Dart source file                 |
 | lib/src/rust | direct_invite.dart                |     5 |  2420 |    83 |        - |       - | Dart source file                 |
-| lib/src/rust | frb_generated.dart                |     6 | 374601 | 12279 |        - |       - | flutter_rust_bridge codegen      |
-| lib/src/rust | frb_generated.io.dart             |     3 | 35937 |  1493 |        - |       - | FRB IO bindings (generated)      |
-| lib/src/rust | frb_generated.web.dart            |     2 | 35857 |  1493 |        - |       - | FRB web bindings (generated)     |
+| lib/src/rust | frb_generated.dart                |     6 | 398746 | 13143 |        - |       - | flutter_rust_bridge codegen      |
+| lib/src/rust | frb_generated.io.dart             |     3 | 36071 |  1497 |        - |       - | FRB IO bindings (generated)      |
+| lib/src/rust | frb_generated.web.dart            |     2 | 35991 |  1497 |        - |       - | FRB web bindings (generated)     |
 | lib/src/rust | track.dart                        |     5 |  2792 |    88 |        - |       - | Dart source file                 |
 | lib/src/rust | location.dart                     |     5 |  3736 |   117 |        - |       - | Dart source file                 |
-| lib/src/rust | mobile_api.dart                   |     5 | 22047 |   649 |        - |       - | Mobile API bindings (generated)  |
-| lib/src/rust | mobile_node.dart                  |     5 | 16744 |   538 |        - |       - | Mobile node bindings (generated) |
-| lib/src/rust | net_diag.dart                     |     5 |  9827 |   310 |        - |       - | Dart source file                 |
+| lib/src/rust | mobile_api.dart                   |     5 | 22636 |   663 |        - |       - | Mobile API bindings (generated)  |
+| lib/src/rust | mobile_node.dart                  |     5 | 16767 |   538 |        - |       - | Mobile node bindings (generated) |
+| lib/src/rust | quality.dart                      |     5 |  2255 |    70 |        - |       - | Dart source file                 |
+| lib/src/rust | net_diag.dart                     |     5 |  7884 |   247 |        - |       - | Dart source file                 |
 | lib/src/rust | network_config.dart               |     5 |  1182 |    43 |        - |       - | Dart source file                 |
 | lib/src/rust | notifications.dart                |     5 |  2232 |    76 |        - |       - | Dart source file                 |
 | lib/src/rust | reactions.dart                    |     5 |  1113 |    37 |        - |       - | Dart source file                 |
@@ -383,7 +387,7 @@
 | lib          | messages.dart                     |    13 | 49443 |  1508 |        - |       - | Shared chat widgets              |
 | lib          | messages_bubble_widgets.dart      |    11 |  7379 |   258 |        - |       - | Dart source file                 |
 | lib          | nav_bar.dart                      |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
-| lib          | peer_info.dart                    |     9 | 18068 |   528 |        - |       - | Peer Info screen                 |
+| lib          | peer_info.dart                    |     9 | 18097 |   529 |        - |       - | Peer Info screen                 |
 | lib          | peer_nickname_dialog.dart         |     9 |  2641 |    91 |        - |       - | Dart source file                 |
 | lib          | settings.dart                     |    14 | 69391 |  2092 |        - |       - | Settings screen                  |
 | lib          | settings_network_peer_dialog.dart |    10 |  4098 |   148 |        - |       - | Dart source file                 |
@@ -422,13 +426,13 @@
 | lib          | ui_utils.dart                     |     3 |  3449 |   101 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 84 files, 40,832 lines, 1,304,698 characters
+**Total:** 88 files, 41,907 lines, 1,336,826 characters
 
 ## Dart Test Files
 
 | Folder  | File                                    | Lines | Chars | Depth | Description                           |
 |:--------|:----------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                      |  2947 | 98024 |     6 | In-memory node fake                   |
+| helpers | fake_node_api.dart                      |  2949 | 98110 |     6 | In-memory node fake                   |
 | unit    | api_test.dart                           |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                   |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                     |    47 |  1429 |     4 | Dart test file                        |
@@ -476,8 +480,8 @@
 | widget  | location_track_test.dart                |   193 |  6034 |     4 | Dart test file                        |
 | widget  | log_tab_test.dart                       |   226 |  7717 |     5 | Dart test file                        |
 | widget  | message_input_bar_test.dart             |    60 |  1986 |     7 | Dart test file                        |
-| widget  | messages_test.dart                      |  3614 | 110493 |    10 | Chat widget tests                     |
-| widget  | peer_info_test.dart                     |   534 | 16075 |     9 | Peer Info widget tests                |
+| widget  | messages_test.dart                      |  3615 | 110522 |    10 | Chat widget tests                     |
+| widget  | peer_info_test.dart                     |   535 | 16104 |     9 | Peer Info widget tests                |
 | widget  | public_dht_test.dart                    |   217 |  6137 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart            |   152 |  4838 |     6 | Dart test file                        |
 | widget  | settings_direct_invite_test.dart        |   240 |  8262 |     4 | Dart test file                        |
@@ -491,7 +495,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,660 lines, 743,597 characters
+**Total:** 62 test files, 23,664 lines, 743,741 characters
 
 ## Kotlin Source Files
 

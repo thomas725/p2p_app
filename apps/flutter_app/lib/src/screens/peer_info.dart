@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' hide nameOrigin;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
-import 'package:p2p_app_flutter/src/rust/net_diag.dart';
+import 'package:p2p_app_flutter/src/rust/net_diag/quality.dart'
+    show PeerQuality;
 import 'package:p2p_app_flutter/src/screens/dm_chat.dart';
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart'

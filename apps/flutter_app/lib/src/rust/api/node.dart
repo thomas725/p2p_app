@@ -8,6 +8,7 @@ import '../frb_generated.dart';
 import '../mobile_api.dart';
 import '../mobile_node.dart';
 import '../net_diag.dart';
+import '../net_diag/quality.dart';
 import '../network_config.dart';
 import '../notifications.dart';
 import '../reply.dart';
@@ -118,7 +119,9 @@ Future<String> getDhtMode() => RustLib.instance.api.crateApiNodeGetDhtMode();
 
 /// Persist the DHT/discovery mode (`off`, `public`, or `private`).
 ///
-/// Applies on the **next node start**.
+/// Persists the choice and, when the node is running, applies it to the live
+/// swarm immediately (best-effort). If the node is not running, it takes
+/// effect on the next start.
 ///
 /// # Errors
 /// Returns an error if the mode is invalid or the database write fails.
