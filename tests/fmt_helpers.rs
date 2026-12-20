@@ -64,6 +64,13 @@ fn first_run_setup_notice_mentions_settings_and_modes() {
 }
 
 #[test]
+fn dht_mode_subtitle_covers_modes() {
+    assert!(p2p_app::fmt::dht_mode_subtitle("off").contains("disable DHT"));
+    assert!(p2p_app::fmt::dht_mode_subtitle("private").contains("Private"));
+    assert!(p2p_app::fmt::dht_mode_subtitle("public").contains("public IPFS DHT"));
+}
+
+#[test]
 fn hash_bytes_and_valid_file_id_match() {
     let id = hash_bytes(b"hello");
     assert!(is_valid_file_id(&id));
