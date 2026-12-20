@@ -83,6 +83,8 @@ pub mod messages;
 pub mod mobile_api;
 #[cfg(feature = "mobile")]
 pub mod mobile_node;
+#[cfg(feature = "upnp")]
+pub mod natpmp_fallback;
 pub mod net_diag;
 pub mod network;
 pub mod network_config;

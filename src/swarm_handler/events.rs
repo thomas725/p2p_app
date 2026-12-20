@@ -344,13 +344,15 @@ async fn handle_discovery_event_tail(
                 .await;
         }
         #[cfg(feature = "upnp")]
-        Libp2pSwarmEvent::Behaviour(AppEv::Upnp(event)) => handle_upnp_event(&event, swarm),
+        Libp2pSwarmEvent::Behaviour(AppEv::Upnp(event)) => {
+            handle_upnp_event(&event, swarm).await;
+        }
         _ => {}
     }
 }
 
 #[cfg(feature = "upnp")]
-fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBehaviour>) {
+async fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBehaviour>) {
     match event {
         libp2p::upnp::Event::NewExternalAddr {
             local_addr,
@@ -388,8 +390,23 @@ fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBehaviour
             }
         }
         libp2p::upnp::Event::GatewayNotFound => {
-            crate::p2plog_debug("UPnP gateway not found".to_string());
+            crate::p2plog_debug("UPnP gateway not found; trying NAT-PMP fallback".to_string());
             crate::net_diag::record_upnp_status("Gateway not found");
+            // NAT-PMP fallback (RFC 6886): map the actual listen ports on
+            // IGD-less routers, then advertise/probe them like IGD mappings
+            // and keep them renewed in the background.
+            let addrs: Vec<libp2p::Multiaddr> = swarm.listeners().cloned().collect();
+            let (mapped, _) = crate::natpmp_fallback::attempt(&addrs).await;
+            for (_, external) in &mapped {
+                if let Ok(addr) = external.parse::<libp2p::Multiaddr>() {
+                    swarm.add_external_address(addr.clone());
+                    #[cfg(feature = "nat")]
+                    swarm.behaviour_mut().autonat.probe_address(addr);
+                }
+            }
+            if !mapped.is_empty() {
+                crate::natpmp_fallback::spawn_renewal(addrs);
+            }
         }
         libp2p::upnp::Event::NonRoutableGateway => {
             crate::p2plog_debug("UPnP gateway not routable".to_string());

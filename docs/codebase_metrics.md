@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       201 |
-| Total Rust Lines      |    62,580 |
-| Total Rust Chars      | 2,375,345 |
-| Avg Lines/Rust File   |       311 |
-| Avg Chars/Rust File   |    11,817 |
+| Total Rust Files      |       202 |
+| Total Rust Lines      |    62,751 |
+| Total Rust Chars      | 2,382,149 |
+| Avg Lines/Rust File   |       310 |
+| Avg Chars/Rust File   |    11,792 |
 | Total Dart Files      |        91 |
 | Total Dart Lines      |    41,930 |
 | Total Dart Chars      | 1,337,760 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 297 files, 105,576 lines, 3,752,861 characters
+**Grand Total:** 298 files, 105,747 lines, 3,759,665 characters
 
 ## Rust Source Files
 
@@ -46,12 +46,13 @@
 | src                     | friend_request.rs      |     6 | 23104 |   631 |        - |       - | Source file                                        |
 | src                     | groups.rs              |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs            |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
-| src                     | lib.rs                 |     1 |  7679 |   206 |        - |       - | Module declarations & re-exports                   |
+| src                     | lib.rs                 |     1 |  7729 |   208 |        - |       - | Module declarations & re-exports                   |
 | src                     | location.rs            |     5 | 20747 |   574 |        - |       - | Source file                                        |
 | src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
 | src                     | messages.rs            |     4 | 10591 |   273 |        - |       - | Message persistence & retrieval                    |
 | src                     | mobile_api.rs          |     4 | 25749 |   703 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs         |     6 | 27660 |   679 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | mobile_node.rs         |     6 | 27725 |   681 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | natpmp_fallback.rs     |     4 |  5819 |   150 |        - |       - | Source file                                        |
 | src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
 | src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
 | src                     | nickname.rs            |     5 | 15835 |   422 |        - |       - | Nickname management                                |
@@ -187,7 +188,7 @@
 | src/swarm_handler       | discovery.rs           |     6 | 14341 |   393 |        - |       - | Source file                                        |
 | src/swarm_handler       | dispatch.rs            |     5 |  8112 |   224 |        - |       - | Source file                                        |
 | src/swarm_handler       | dm.rs                  |     5 | 17429 |   418 |        - |       - | Source file                                        |
-| src/swarm_handler       | events.rs              |     5 | 18062 |   461 |        - |       - | Source file                                        |
+| src/swarm_handler       | events.rs              |     5 | 18932 |   478 |        - |       - | Source file                                        |
 | src/swarm_handler       | groups.rs              |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
 | src/swarm_handler       | ingress.rs             |     4 |  5798 |   167 |        - |       - | Source file                                        |
 | src/swarm_handler       | relay_state.rs         |     5 |  4640 |   128 |        - |       - | Source file                                        |
@@ -228,7 +229,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 201 files, 62,580 lines, 2,375,345 characters
+**Total:** 202 files, 62,751 lines, 2,382,149 characters
 
 ## Rust Test Files
 
@@ -251,6 +252,7 @@
 | tests  | messages.rs                        |   623 | 20198 |     5 | messages module tests                 |
 | tests  | mobile_api_contacts.rs             |    97 |  3382 |     2 | Test file                             |
 | tests  | mobile_api_sorting.rs              |    49 |  1385 |     3 | Test file                             |
+| tests  | natpmp_fallback.rs                 |    45 |  1486 |     2 | Test file                             |
 | tests  | net_diag_quality.rs                |   219 |  7438 |     3 | Test file                             |
 | tests  | network.rs                         |    58 |  1926 |     1 | network module tests                  |
 | tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
@@ -331,7 +333,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 96 test files, 55,684 lines, 1,903,703 characters
+**Total:** 97 test files, 55,729 lines, 1,905,189 characters
 
 ## Dart Source Files
 

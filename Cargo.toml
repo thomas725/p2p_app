@@ -58,7 +58,7 @@ mdns = [ "dep:libp2p", "libp2p/mdns" ]
 kad = [ "dep:libp2p", "libp2p/kad", "libp2p/identify" ]
 relay = [ "dep:libp2p", "libp2p/relay" ]
 nat = [ "dep:libp2p", "libp2p/autonat", "libp2p/dcutr" ]
-upnp = [ "dep:libp2p", "libp2p/upnp" ]
+upnp = [ "dep:libp2p", "libp2p/upnp", "dep:natpmp" ]
 sqlite_bundled = [ "dep:libp2p", "dep:libsqlite3-sys" ]
 db-encryption = [ "sqlite_bundled", "libsqlite3-sys/bundled-sqlcipher", "dep:keyring" ]
 quic = [ "dep:libp2p", "libp2p/quic" ]
@@ -117,6 +117,8 @@ diesel_migrations = { version = "^2.3" }
 # without `as` casts. It also arrives via chrono/x509-parser, but code calls it
 # directly, so keep it a direct dependency.
 num-traits = "0.2"
+# NAT-PMP (RFC 6886) fallback when UPnP IGD is unavailable (see src/natpmp_fallback.rs).
+natpmp = { version = "0.5", default-features = false, features = ["tokio"], optional = true }
 clap = { version = "4", features = ["derive", "env"], optional = true }
 
 # feature set copied from chat example

@@ -329,9 +329,9 @@ always an explicit, operator-chosen endpoint. To run your own relay node:
    DCUtR can then upgrade relayed connections to direct hole-punched ones;
    without a reservation there is no relayed connection to upgrade.
 
-Port mapping is UPnP IGD only (libp2p-upnp, disabled in LAN-only mode);
-NAT-PMP/PCP is a recorded deferral in [`backlog.md`](backlog.md) — no
-third mapping stack ships until an IGD-less router shows up in practice.
+Port mapping is UPnP IGD (libp2p-upnp, disabled in LAN-only mode) with a
+NAT-PMP fallback (`src/natpmp_fallback.rs`, `natpmp` crate) when no IGD
+gateway is found; PCP remains future work in [`backlog.md`](backlog.md).
 
 Both lists are read **only at node start** — the Settings surface (and every
 saved-add toast) says "applies on next node start", and there is no live
