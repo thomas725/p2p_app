@@ -5,8 +5,8 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       204 |
-| Total Rust Lines      |    62,980 |
-| Total Rust Chars      | 2,390,087 |
+| Total Rust Lines      |    62,986 |
+| Total Rust Chars      | 2,390,266 |
 | Avg Lines/Rust File   |       308 |
 | Avg Chars/Rust File   |    11,716 |
 | Total Dart Files      |        91 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 300 files, 106,104 lines, 3,771,925 characters
+**Grand Total:** 300 files, 106,110 lines, 3,772,104 characters
 
 ## Rust Source Files
 
@@ -62,7 +62,7 @@
 | src                     | reactions.rs             |     5 | 17802 |   474 |        - |       - | Source file                                        |
 | src                     | relay.rs                 |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs                 |     4 |  7747 |   206 |        - |       - | Source file                                        |
-| src                     | settings.rs              |     4 | 16403 |   439 |        - |       - | Source file                                        |
+| src                     | settings.rs              |     4 | 16582 |   445 |        - |       - | Source file                                        |
 | src                     | shares.rs                |     3 | 14926 |   446 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs           |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                  |     3 |  3772 |   110 |        - |       - | Source file                                        |
@@ -231,7 +231,7 @@
 | src/web                 | shares.rs                |     1 |  2626 |   109 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 204 files, 62,980 lines, 2,390,087 characters
+**Total:** 204 files, 62,986 lines, 2,390,266 characters
 
 ## Rust Test Files
 
@@ -263,6 +263,7 @@
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | port_mapping_fallback.rs           |   140 |  4867 |     2 | Test file                             |
+| tests  | settings_first_run.rs              |    21 |   666 |     2 | Test file                             |
 | tests  | shared_api_contracts.rs            |   109 |  3602 |     2 | Test file                             |
 | tests  | shares_ops.rs                      |   184 |  6959 |     4 | Test file                             |
 | tests  | sort.rs                            |   159 |  4647 |     3 | Test file                             |
@@ -330,7 +331,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 92 test files, 56,110 lines, 1,918,216 characters
+**Total:** 93 test files, 56,131 lines, 1,918,882 characters
 
 ## Dart Source Files
 
