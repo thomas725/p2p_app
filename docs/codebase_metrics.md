@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       202 |
-| Total Rust Lines      |    62,931 |
-| Total Rust Chars      | 2,388,151 |
+| Total Rust Lines      |    62,924 |
+| Total Rust Chars      | 2,387,983 |
 | Avg Lines/Rust File   |       311 |
-| Avg Chars/Rust File   |    11,822 |
+| Avg Chars/Rust File   |    11,821 |
 | Total Dart Files      |        91 |
 | Total Dart Lines      |    41,930 |
 | Total Dart Chars      | 1,337,760 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 298 files, 105,927 lines, 3,765,667 characters
+**Grand Total:** 298 files, 105,920 lines, 3,765,499 characters
 
 ## Rust Source Files
 
@@ -135,7 +135,7 @@
 | src/bin/tui/render_loop | mod.rs                   |     6 | 14440 |   352 |        - |       - | Render loop orchestration (60 FPS)                 |
 | src/bin/tui/render_loop | popup.rs                 |     6 |  4185 |   120 |        - |       - | Source file                                        |
 | src/db                  | lock.rs                  |     5 |  8829 |   246 |        - |       - | Source file                                        |
-| src/db                  | mod.rs                   |     5 | 21474 |   528 |        - |       - | Module declarations                                |
+| src/db                  | mod.rs                   |     5 | 21306 |   521 |        - |       - | Module declarations                                |
 | src/file_transfer       | serve.rs                 |     5 |  2431 |    63 |        - |       - | Source file                                        |
 | src/files               | gc.rs                    |     3 |  8029 |   197 |        - |       - | Source file                                        |
 | src/files               | receive.rs               |     6 |  6578 |   176 |        - |       - | Source file                                        |
@@ -229,7 +229,7 @@
 | src/web                 | shares.rs                |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 202 files, 62,931 lines, 2,388,151 characters
+**Total:** 202 files, 62,924 lines, 2,387,983 characters
 
 ## Rust Test Files
 

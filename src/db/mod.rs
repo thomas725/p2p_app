@@ -516,13 +516,6 @@ pub fn get_db_passphrase() -> Option<String> {
     db_passphrase_slot().lock().ok().and_then(|g| g.clone())
 }
 
-/// Clear the stored passphrase (test helper / logout).
-pub fn reset_db_passphrase() {
-    if let Ok(mut g) = db_passphrase_slot().lock() {
-        *g = None;
-    }
-}
-
 #[cfg(test)]
 #[path = "../../tests/unit/unit_db.rs"]
 mod tests;
