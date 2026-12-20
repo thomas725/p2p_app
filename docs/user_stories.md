@@ -121,9 +121,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   is Rust-owned and platform adapters provide mic/speaker where available.
   (call session/media tests; Flutter call screen; TUI call overlay)
 - **Network control:** As a user, I can see network details/peer quality
-  (including AutoNAT/relay/DCUtR status and relay circuit listen addresses when
-  present), configure LAN-only/public-DHT/bootstrap/relay peers, and dial/lookup
-  by address or peer id. (network config/net_diag tests; Settings/Info UI)
+  (including AutoNAT/relay/DCUtR status, relay circuit listen addresses, and
+  UPnP/NAT-PMP/PCP port-mapping status when present), configure
+  LAN-only/public-DHT/bootstrap/relay peers, and dial/lookup by address or peer
+  id. (network config/net_diag/port-mapping fallback tests; Settings/Info UI)
 - **Notifications:** As a user, I get desktop/mobile/browser notifications for
   relevant activity with focus-suppression and configurable settings.
   (notifications tests; platform adapters)
