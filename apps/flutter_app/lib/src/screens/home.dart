@@ -49,6 +49,7 @@ import 'package:p2p_app_flutter/src/util/share_folders.dart'
 import 'package:p2p_app_flutter/src/util/share_peers.dart'
     show connectedShareActionPeerIds, canonicalConnectedPeerIds;
 
+part 'home_incoming.dart';
 part 'home_navigation.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -1108,6 +1109,13 @@ class _HomeScreenState extends State<HomeScreen> {
   /// cannot call the protected `setState` itself).
   void _clearActiveCall() => setState(() => _activeCallId = null);
 
+  /// Append an incoming broadcast and bump unread when scrolled up (used by
+  /// the incoming-messages extension, which cannot call `setState` itself).
+  void _appendBroadcastMessage(ChatMessage msg) => setState(() {
+    _messages.add(msg);
+    if (!_atBottom) _unreadCount++;
+  });
+
   Future<void> _handleCallInvite(String peerId, String callId) async {
     if (_activeCallId != null) {
       // We're already in a session; decline the new ring so its caller stops
@@ -1141,77 +1149,6 @@ class _HomeScreenState extends State<HomeScreen> {
     // Back from the call; drop the live-session guard (the CallScreen has
     // already restored the event sink on dispose).
     if (mounted) setState(() => _activeCallId = null);
-  }
-
-  /// Append an incoming broadcast to the chat. `latency` is the live
-  /// round-trip time the event carried (the TUI renders it inline; it is
-  /// decoration only and never persisted).
-  Future<void> _saveIncomingBroadcast(
-    String content,
-    String peerId,
-    String? nickname,
-    String? latency, {
-    String? msgId,
-    ReplyRef? replyTo,
-    required bool encrypted,
-    MobileAttachment? attachment,
-  }) async {
-    try {
-      final msg = await nodeApi.saveIncomingMessage(
-        content: content,
-        peerId: peerId,
-        isDirect: false,
-        nickname: nickname,
-        latency: latency,
-        msgId: msgId,
-        replyTo: replyTo,
-        attachment: attachment,
-        encrypted: encrypted,
-      );
-      if (mounted) {
-        setState(() {
-          _messages.add(msg);
-          if (!_atBottom) _unreadCount++;
-        });
-        _scrollToBottom();
-        // Every message changes the sender's last-seen and the contact's
-        // counts. Refresh after the write so Contacts matches the TUI even
-        // when the envelope carries no nickname (common after first contact).
-        await _refreshRoster();
-      }
-    } catch (e) {
-      debugPrint('Failed to save incoming: $e');
-    }
-  }
-
-  /// Persist an incoming DM without displaying it in the broadcast chat.
-  Future<void> _persistIncomingDm(
-    String content,
-    String peerId,
-    String? nickname,
-    String? latency, {
-    String? msgId,
-    ReplyRef? replyTo,
-    required bool encrypted,
-    MobileAttachment? attachment,
-  }) async {
-    try {
-      await nodeApi.saveIncomingMessage(
-        content: content,
-        peerId: peerId,
-        isDirect: true,
-        nickname: nickname,
-        latency: latency,
-        msgId: msgId,
-        replyTo: replyTo,
-        attachment: attachment,
-        encrypted: encrypted,
-      );
-      // DMs update the contact's aggregate count even without a nickname.
-      if (mounted) await _refreshRoster();
-    } catch (e) {
-      debugPrint('Failed to save incoming DM: $e');
-    }
   }
 
   final _scrollController = ScrollController();
