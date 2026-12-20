@@ -1142,6 +1142,17 @@ fn dispatches_name_origin_behavior() {
         actual["detail"],
         json!("You set this nickname for the peer.")
     );
+
+    let received = methods::dispatch(
+        "nameOrigin",
+        json!({"localNickname":null,"receivedNickname":"Bob"}),
+    )
+    .expect("nameOrigin received");
+    assert_eq!(received["label"], json!("Received nickname"));
+    assert_eq!(
+        received["detail"],
+        json!("Announced by the peer. (Receipt time is not tracked.)")
+    );
 }
 
 #[test]
