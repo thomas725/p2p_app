@@ -6,10 +6,11 @@ Every direct dependency, why it is here, and where it is pinned.
 `Cargo.toml` + `Cargo.lock`. `Cargo.lock` is the authority on the *resolved*
 version; `Cargo.toml` is the authority on the *requirement*.
 
-> **Note (2026-12-14):** `cargo outdated --depth 1` currently fails with a
-> `libsqlite3-sys` links conflict in cargo-outdated's temp probe
-> (`diesel 2.4.1` vs `libsqlite3-sys 0.41.0`), so the resolved-version table
-> may lag until that probe works again.
+> **Note (2026-12-20):** plain `cargo outdated --depth 1` fails in
+> cargo-outdated's temp probe (it rewrites direct deps to latest, resolving
+> `libsqlite3-sys` 0.41.0 against diesel 2.4.1's `<0.41` cap — a links
+> conflict). Workaround: `cargo outdated --depth 1 --exclude libsqlite3-sys`
+> runs clean; diesel's cap is the real blocker for 0.41+.
 
 ## Networking and protocol
 
@@ -130,7 +131,7 @@ Everything else has been fixed upstream and pulled in. Recent rounds:
   **rustls-webpki 0.103.15 → 0.103.16**, clearing five advisories
   (RUSTSEC-2026-0346/0347/0348/0349 and RUSTSEC-2026-0382).
 
-### `cargo outdated` — informational (probe currently errors)
+### `cargo outdated` — informational (use `--exclude libsqlite3-sys`)
 
 The 2026-10-29 → 11-01 dependency round cleared every lockfile-only row
 (`diesel 2.3.14`, `ratatui-textarea 0.9.3`, `serde_json 1.0.154`,
@@ -153,10 +154,31 @@ unifies across semver-incompatible majors. Downgrading our own requirement to
 stack — so the repo stays on the newer line and the lock collapses to a single
 `sha2` on the next `cargo update` after a `snow` release moves to 0.11.
 
-As observed 2026-12-14, `cargo outdated --depth 1` currently errors with a
+As observed 2026-12-14, `cargo outdated --depth 1` errors with a
 `libsqlite3-sys` links conflict in cargo-outdated's temp probe (`diesel 2.4.1`
-vs `libsqlite3-sys 0.41.0`), so the row count could not be refreshed. The
-previously reported direct rows (2026-12-03, none a security advisory) were:
+vs `libsqlite3-sys 0.41.0`): the probe rewrites direct dependencies to their
+latest versions in a temp copy, so it resolves 0.41.0 for our direct dep
+against diesel's `<0.41` cap and gives up. The workaround
+`cargo outdated --depth 1 --exclude libsqlite3-sys` (verified 2026-12-20)
+skips that resolution and reports the rest. Fresh direct rows from that run
+(2026-12-20, none a security advisory; ★ = semver-compatible lockfile bump
+available):
+
+| Crate | Locked | Compat | Latest | Status |
+|---|---|---|---|---|
+| `base64` | 0.22.1 | — | 0.23.1 | Held: 0.22 matches libp2p's line. |
+| `chacha20poly1305` | 0.10.1 | — | 0.11.0 | DM envelope dep; incompatible major. |
+| `chrono` | 0.4.45 | ★ 0.4.46 | 0.4.46 | Lockfile-only bump available. |
+| `getrandom` | 0.4.3 | ★ 0.4.4 | 0.4.4 | Lockfile-only bump available. |
+| `hickory-resolver` | 0.26.3 | — | 0.26.4 | Held on libp2p 0.57.1's line. |
+| `libp2p-identity` | 0.3.0 | — | 0.3.1 | Exact pin on libp2p's identity line. |
+| `serde` | 1.0.229 | ★ 1.0.230 | 1.0.230 | Lockfile-only bump available. |
+| `tokio` | 1.54.1 | ★ 1.54.2 | 1.54.2 | Lockfile-only bump available. |
+| `tokio-tungstenite` | 0.29.0 | — | 0.30.0 | Dev-only, held for axum `ws` lockstep. |
+| `tracing` | 0.1.44 | ★ 0.1.45 | 0.1.45 | Lockfile-only bump available. |
+| `tracing-subscriber` | 0.3.23 | ★ 0.3.24 | 0.3.24 | Lockfile-only bump available. |
+
+The previously reported direct rows (2026-12-03, none a security advisory) were:
 
 | Crate | Locked | Newer | Status |
 |---|---|---|---|

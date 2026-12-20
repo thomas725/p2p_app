@@ -82,15 +82,15 @@ indexes. This file keeps only instruction-type guidance for future tasks.
 ## Next Steps
 - Tracked in **`docs/backlog.md`** (live, open work only — completed items live in
   `docs/archive/`). None urgent.
-- `cargo outdated --depth 1` currently errors with a `libsqlite3-sys` links
-  conflict in cargo-outdated's temp probe (observed 2026-12-14: `diesel 2.4.1`
-  vs `libsqlite3-sys 0.41.0`), so the row count could not be refreshed.
-  Previously reported direct rows (2026-12-03) were two deliberate pins
-  (`libp2p-identity` =0.3.0 on libp2p 0.57.1's identity line; dev-only
-  `tokio-tungstenite` 0.29 in lockstep with axum's `ws` feature), `base64` held
-  on libp2p's line, and two semver-incompatible majors (`chacha20poly1305`,
-  `libsqlite3-sys`). **No known urgent rows**; re-run when the probe works;
-  details in `docs/dependencies.md`.
+- `cargo outdated --depth 1` errors in the temp probe because it rewrites
+  direct deps to latest (`libsqlite3-sys` 0.41.0) against diesel 2.4.1's
+  `<0.41` cap (links conflict). Workaround:
+  `cargo outdated --depth 1 --exclude libsqlite3-sys` (verified 2026-12-20).
+  Six semver-compatible lockfile bumps (chrono/getrandom/serde/tokio/tracing/
+  tracing-subscriber) were applied; remaining rows are deliberate pins or
+  semver-incompatible majors (`base64`, `chacha20poly1305`, `hickory-resolver`,
+  `libp2p-identity`, dev-only `tokio-tungstenite`). No urgent rows; details in
+  `docs/dependencies.md`.
 - Frontend parity is **complete** as of 2026-10-21 (per-message latency, Peer
   Info stats rows, and the Contacts search affordance all in both frontends —
   see `docs/archive/2026-10-20_message_latency_parity.md`,
