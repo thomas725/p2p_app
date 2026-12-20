@@ -271,6 +271,17 @@ mod tests {
     use super::*;
 
     #[test]
+    fn pragma_key_hex_encodes_bytes() {
+        let key = [0x00u8, 0x0f, 0xa0, 0xff];
+        let mut full = [0u8; DB_KEY_LEN];
+        full[..4].copy_from_slice(&key);
+        assert_eq!(
+            pragma_key_hex(&full),
+            format!("x'000fa0ff{}'", "00".repeat(DB_KEY_LEN - 4))
+        );
+    }
+
+    #[test]
     fn identity_derived_is_deterministic() {
         let secret = b"account-secret-seed-bytes";
         let a = derive_identity_key(secret);
