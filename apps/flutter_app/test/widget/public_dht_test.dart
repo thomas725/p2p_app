@@ -208,4 +208,35 @@ void main() {
     final methods = fake.calls.map((c) => c.method).toList();
     expect(methods, contains('setDhtMode'));
   });
+
+  testWidgets('first-run prompt can enable public DHT mode', (tester) async {
+    final previous = nodeApi;
+    addTearDown(() => nodeApi = previous);
+    final fake = FakeNodeApi()
+      ..publicDhtChoice = 'unset'
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      )
+      ..networkSizeLabelOverride = (_) async => 'Small';
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byKey(const Key('public-dht-consent-dialog')), findsOneWidget);
+    await tester.tap(find.text('Public'));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('first-run-continue')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(
+      fake.calls.any(
+        (call) => call.method == 'setDhtMode' && call.argument == 'public',
+      ),
+      isTrue,
+    );
+  });
 }
