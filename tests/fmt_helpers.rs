@@ -1,5 +1,8 @@
-//! Integration coverage for small fmt/mobile formatting helpers.
+//! Integration coverage for small formatting/helper functions.
 
+use p2p_app::files::{
+    MessageAttachment, file_chip, format_file_size, hash_bytes, is_valid_file_id, total_chunks,
+};
 use p2p_app::fmt::{
     format_ping_loss, format_rtt, now_timestamp, parse_last_seen_ms, peer_id_suffix, short_id_tail,
     short_peer_id, to_lower_hex,
@@ -50,4 +53,37 @@ fn parse_last_seen_ms_returns_zero_on_invalid_input() {
 fn format_time_hhmm_formats_and_falls_back() {
     assert_eq!(format_time_hhmm("2026-01-02 03:04:05"), "03:04");
     let _ = format_time_hhmm("bad");
+}
+
+#[test]
+fn hash_bytes_and_valid_file_id_match() {
+    let id = hash_bytes(b"hello");
+    assert!(is_valid_file_id(&id));
+    assert_eq!(id.len(), 64);
+    assert!(!is_valid_file_id("not-a-hash"));
+}
+
+#[test]
+fn total_chunks_rounds_up() {
+    assert_eq!(total_chunks(0), 0);
+    assert_eq!(total_chunks(1), 1);
+    assert_eq!(total_chunks(1024 * 1024), 1);
+    assert_eq!(total_chunks(1024 * 1024 + 1), 2);
+}
+
+#[test]
+fn format_file_size_uses_binary_units() {
+    assert_eq!(format_file_size(512), "512 B");
+    assert_eq!(format_file_size(1024), "1 KiB");
+}
+
+#[test]
+fn file_chip_matches_shared_format() {
+    let attachment = MessageAttachment {
+        file_id: "abc".to_string(),
+        name: "photo.png".to_string(),
+        size: 2048,
+        mime: Some("image/png".to_string()),
+    };
+    assert_eq!(file_chip(&attachment), "[file] photo.png (2 KiB)");
 }
