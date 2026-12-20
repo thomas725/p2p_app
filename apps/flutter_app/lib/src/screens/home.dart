@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, listEquals;
 import 'package:flutter/material.dart';
 
 import 'package:p2p_app_flutter/src/data/chat_message_ext.dart';
@@ -422,9 +423,8 @@ class _HomeScreenState extends State<HomeScreen> {
       ..showSnackBar(SnackBar(content: Text(e.toString())));
   }
 
-  /// Ask once, before the node is built, whether public discovery may be used.
-  /// The copy is shared with the TUI's first-run prompt in
-  /// `docs/peer_discovery_by_id.md`.
+  /// First-run setup: choose DHT/discovery mode and DB encryption mode.
+  /// Shown once (when public-DHT choice is unset) before the node is built.
   Future<void> _ensurePublicDhtConsent() async {
     String choice;
     try {
@@ -436,42 +436,42 @@ class _HomeScreenState extends State<HomeScreen> {
     if (choice != 'unset' || !mounted) {
       return;
     }
-    final enable = await showDialog<bool>(
+    final showKeychain =
+        !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.linux ||
+            defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.macOS ||
+            defaultTargetPlatform == TargetPlatform.windows);
+    final result = await showDialog<_FirstRunSetupResult>(
       context: context,
       barrierDismissible: false,
-      builder: (context) => AlertDialog(
-        key: const Key('public-dht-consent-dialog'),
-        title: const Text('Public peer discovery?'),
-        content: const Text(
-          'Public peer discovery lets friends find you by Peer ID through '
-          'public IPFS bootstrap nodes. It connects to those nodes and shares '
-          'your reachable addresses. You can keep the app local to your LAN '
-          'instead.',
-        ),
-        actions: [
-          TextButton(
-            key: const Key('public-dht-consent-local'),
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Keep local only'),
-          ),
-          FilledButton(
-            key: const Key('public-dht-consent-enable'),
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Enable public discovery'),
-          ),
-        ],
-      ),
+      builder: (context) => _FirstRunSetupDialog(showKeychain: showKeychain),
     );
-    if (enable == null) {
+    if (result == null || !mounted) {
       return;
     }
     try {
-      await nodeApi.setPublicDhtEnabled(enabled: enable);
+      await nodeApi.setDhtMode(mode: result.dhtMode);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Public discovery choice not saved: $e')),
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('DHT mode not saved: $e')));
+      }
+    }
+    if (result.encryptionMode != null) {
+      try {
+        await nodeApi.setDbEncryptionMode(
+          mode: result.encryptionMode!,
+          passphrase: null,
         );
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Encryption mode not saved: $e')),
+          );
+        }
       }
     }
   }
@@ -1508,6 +1508,106 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         destinations: kMainTabDestinations,
       ),
+    );
+  }
+}
+
+class _FirstRunSetupResult {
+  const _FirstRunSetupResult({required this.dhtMode, this.encryptionMode});
+  final String dhtMode;
+  final String? encryptionMode;
+}
+
+class _FirstRunSetupDialog extends StatefulWidget {
+  const _FirstRunSetupDialog({required this.showKeychain});
+  final bool showKeychain;
+
+  @override
+  State<_FirstRunSetupDialog> createState() => _FirstRunSetupDialogState();
+}
+
+class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
+  String _dhtMode = 'off';
+  String _encryptionMode = 'identityDerived';
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      key: const Key('public-dht-consent-dialog'),
+      title: const Text('First-run setup'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Discovery mode',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 8),
+            SegmentedButton<String>(
+              key: const Key('first-run-dht-mode'),
+              segments: const [
+                ButtonSegment(value: 'off', label: Text('Off')),
+                ButtonSegment(value: 'public', label: Text('Public')),
+                ButtonSegment(value: 'private', label: Text('Private')),
+              ],
+              selected: {_dhtMode},
+              onSelectionChanged: (s) => setState(() => _dhtMode = s.first),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              _dhtMode == 'public'
+                  ? 'Public: join the public IPFS DHT so peers can find you by ID. Connects to public bootstrap nodes and shares reachable addresses.'
+                  : _dhtMode == 'private'
+                  ? 'Private: reserved for a private DHT swarm. Public IPFS bootstrap is not used.'
+                  : 'Off: local/manual only. No public DHT/bootstrap traffic.',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Database encryption',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<String>(
+              key: const Key('first-run-encryption-mode'),
+              initialValue: _encryptionMode,
+              decoration: const InputDecoration(labelText: 'Mode'),
+              items: [
+                const DropdownMenuItem(
+                  value: 'identityDerived',
+                  child: Text('Identity-derived (device independent)'),
+                ),
+                if (widget.showKeychain)
+                  const DropdownMenuItem(
+                    value: 'osKeychain',
+                    child: Text('OS keychain'),
+                  ),
+                const DropdownMenuItem(
+                  value: 'plainText',
+                  child: Text('Plain text (unencrypted)'),
+                ),
+              ],
+              onChanged: (v) {
+                if (v != null) setState(() => _encryptionMode = v);
+              },
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        FilledButton(
+          key: const Key('first-run-continue'),
+          onPressed: () => Navigator.of(context).pop(
+            _FirstRunSetupResult(
+              dhtMode: _dhtMode,
+              encryptionMode: _encryptionMode,
+            ),
+          ),
+          child: const Text('Continue'),
+        ),
+      ],
     );
   }
 }

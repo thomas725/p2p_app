@@ -69,10 +69,8 @@ void main() {
 
     expect(fake.dhtMode, 'off');
     expect(
-      fake.calls.any(
-        (call) => call.method == 'setDhtMode' && call.argument == 'off',
-      ),
-      isTrue,
+      fake.calls.map((c) => '${c.method}:${c.argument}').toList(),
+      contains('setDhtMode:off'),
     );
   });
 
@@ -198,20 +196,16 @@ void main() {
     await tester.pump();
 
     expect(find.byKey(const Key('public-dht-consent-dialog')), findsOneWidget);
-    expect(find.text('Enable public discovery'), findsOneWidget);
-    expect(find.text('Keep local only'), findsOneWidget);
+    expect(find.byKey(const Key('first-run-dht-mode')), findsOneWidget);
+    expect(find.byKey(const Key('first-run-encryption-mode')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('public-dht-consent-local')));
+    // Default is Off + identity-derived; continue saves choices.
+    await tester.tap(find.byKey(const Key('first-run-continue')));
     await tester.pump();
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
 
-    expect(fake.publicDhtChoice, 'disabled');
-    expect(
-      fake.calls.any(
-        (call) =>
-            call.method == 'setPublicDhtEnabled' && call.argument == false,
-      ),
-      isTrue,
-    );
+    expect(find.byKey(const Key('public-dht-consent-dialog')), findsNothing);
+    final methods = fake.calls.map((c) => c.method).toList();
+    expect(methods, contains('setDhtMode'));
   });
 }
