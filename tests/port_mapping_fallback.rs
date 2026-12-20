@@ -125,4 +125,16 @@ fn parse_pcp_map_response_validates_and_extracts() {
         parse_pcp_map_response(&bad_ip, &nonce, Protocol::TCP, 4001),
         None
     );
+    let mut bad_proto = resp;
+    bad_proto[36] = 17; // UDP, but we asked for TCP
+    assert_eq!(
+        parse_pcp_map_response(&bad_proto, &nonce, Protocol::TCP, 4001),
+        None
+    );
+    let mut bad_port = resp;
+    bad_port[40..42].copy_from_slice(&9999_u16.to_be_bytes());
+    assert_eq!(
+        parse_pcp_map_response(&bad_port, &nonce, Protocol::TCP, 4001),
+        None
+    );
 }
