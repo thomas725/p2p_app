@@ -217,6 +217,39 @@ void main() {
     expect(find.textContaining('Invite not accepted'), findsOneWidget);
   });
 
+  testWidgets('generate then scan flow accepts the same invite', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    final copied = _mockClipboard(tester);
+    fake.directInviteCandidatesValue = const ['/ip4/203.0.113.9/tcp/4001'];
+    final previousScanner = scanInviteQrOverride;
+    addTearDown(() => scanInviteQrOverride = previousScanner);
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('direct-invite-generate')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('direct-invite-generate-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('direct-invite-qr')), findsOneWidget);
+    expect(copied, hasLength(1));
+
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+
+    scanInviteQrOverride = (_) async => copied.single;
+    await tester.tap(find.byKey(const Key('direct-invite-scan')));
+    await tester.pumpAndSettle();
+
+    final acceptCalls = fake.calls
+        .where((call) => call.method == 'acceptDirectInvite')
+        .toList();
+    expect(acceptCalls, hasLength(1));
+    expect(acceptCalls.single.argument, copied.single);
+  });
+
   testWidgets('generate failure shows the Rust-owned notice', (tester) async {
     _useTallSurface(tester);
     fake.directInviteCandidatesValue = const ['/ip4/203.0.113.9/tcp/4001'];
