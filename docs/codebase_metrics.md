@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       199 |
-| Total Rust Lines      |    61,558 |
-| Total Rust Chars      | 2,335,014 |
-| Avg Lines/Rust File   |       309 |
-| Avg Chars/Rust File   |    11,733 |
+| Total Rust Files      |       201 |
+| Total Rust Lines      |    61,569 |
+| Total Rust Chars      | 2,335,308 |
+| Avg Lines/Rust File   |       306 |
+| Avg Chars/Rust File   |    11,618 |
 | Total Dart Files      |        84 |
 | Total Dart Lines      |    40,832 |
 | Total Dart Chars      | 1,304,698 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 288 files, 103,456 lines, 3,679,468 characters
+**Grand Total:** 290 files, 103,467 lines, 3,679,762 characters
 
 ## Rust Source Files
 
@@ -70,7 +70,6 @@
 | src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
 | src                     | tui_helpers.rs         |     4 |  5198 |   175 |        - |       - | TUI helper functions & utilities                   |
 | src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
-| src                     | types.rs               |     4 | 26857 |   682 |        - |       - | Event & command type defs                          |
 | src/api                 | identity.rs            |     2 |  9553 |   250 |        - |       - | Users, account keys & device bindings              |
 | src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
 | src/api                 | messaging.rs           |     2 | 12236 |   344 |        - |       - | Source file                                        |
@@ -207,6 +206,9 @@
 | src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/tui_render_state    | helpers.rs             |     4 | 13289 |   391 |        - |       - | Source file                                        |
 | src/tui_render_state    | mod.rs                 |     4 | 19819 |   457 |        - |       - | Module declarations                                |
+| src/types               | mod.rs                 |     4 | 10147 |   262 |        - |       - | Module declarations                                |
+| src/types               | swarm_command.rs       |     2 |  7932 |   195 |        - |       - | Source file                                        |
+| src/types               | swarm_event.rs         |     3 |  9072 |   236 |        - |       - | Source file                                        |
 | src/web                 | actions.rs             |     4 |  4071 |    99 |        - |       - | Source file                                        |
 | src/web                 | blocklist.rs           |     3 |   807 |    26 |        - |       - | Source file                                        |
 | src/web                 | calls.rs               |     3 |  1242 |    36 |        - |       - | Call session state machine (signaling)             |
@@ -226,7 +228,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 199 files, 61,558 lines, 2,335,014 characters
+**Total:** 201 files, 61,569 lines, 2,335,308 characters
 
 ## Rust Test Files
 
