@@ -263,10 +263,8 @@
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | port_mapping_fallback.rs           |   114 |  3922 |     2 | Test file                             |
 | tests  | shared_api_contracts.rs            |   100 |  3304 |     2 | Test file                             |
-| tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
-| tests  | shares_offer.rs                    |    40 |  1524 |     4 | Test file                             |
+| tests  | shares_ops.rs                      |    97 |  3645 |     4 | Test file                             |
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
-| tests  | shares_snapshot.rs                 |    30 |  1180 |     4 | Test file                             |
 | tests  | shares_store.rs                    |    52 |  1796 |     4 | Test file                             |
 | tests  | sort.rs                            |   159 |  4647 |     3 | Test file                             |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
@@ -333,7 +331,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 97 test files, 55,852 lines, 1,909,343 characters
+**Total:** 95 test files, 55,842 lines, 1,908,977 characters
 
 ## Dart Source Files
 
