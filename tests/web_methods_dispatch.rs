@@ -752,6 +752,22 @@ fn dispatches_sort_contacts_behavior() {
     let rows = actual.as_array().expect("array");
     assert_eq!(rows[0]["contactId"], json!("a"));
     assert_eq!(rows[1]["contactId"], json!("b"));
+
+    let desc = methods::dispatch(
+        "sortContacts",
+        json!({
+            "contacts": [
+                {"contactId":"b","displayName":"Bob","lastSeen":"2026-01-01 00:00:01","firstSeen":"2026-01-01 00:00:00","dmCount":0,"broadcastSentToPeer":0},
+                {"contactId":"a","displayName":"Alice","lastSeen":"2026-01-01 00:00:02","firstSeen":"2026-01-01 00:00:00","dmCount":0,"broadcastSentToPeer":0}
+            ],
+            "sortColumn": 0,
+            "ascending": false
+        }),
+    )
+    .expect("sortContacts desc");
+    let desc_rows = desc.as_array().expect("array");
+    assert_eq!(desc_rows[0]["contactId"], json!("b"));
+    assert_eq!(desc_rows[1]["contactId"], json!("a"));
 }
 
 #[test]
