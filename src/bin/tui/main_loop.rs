@@ -274,6 +274,16 @@ fn initialize_state(
             groups: initial_groups.clone(),
         },
     );
+    // First-run setup prompt: DHT choice unset means the user hasn't picked a
+    // discovery/encryption posture yet. Point them to Settings (mirrors Flutter).
+    if matches!(
+        p2p_app::settings::public_dht_choice(),
+        p2p_app::settings::PublicDhtChoice::Unset
+    ) {
+        state.popup = Some(
+            "First-run setup: open Settings and choose DHT mode (Off/Public/Private) and encryption mode. Defaults remain local/off until chosen.".to_string(),
+        );
+    }
     // Hydrate stored reaction chips once for the loaded broadcast history
     // (US-008); live events and other chats extend the same map.
     p2p_app::reactions::hydrate_into(&mut state.reactions, state.message_ids.iter().cloned());
