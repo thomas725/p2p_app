@@ -353,7 +353,7 @@ pub fn stop_node() -> Result<(), String> {
         p2plog_debug("Mobile node stopped".to_string());
     }
     #[cfg(feature = "upnp")]
-    crate::natpmp_fallback::stop();
+    crate::port_mapping_fallback::stop();
     crate::net_diag::reset();
     // Release DB lock so subsequent starts can acquire the same database
     crate::logging::p2plog_debug("[stop_node] releasing database lock".to_string());

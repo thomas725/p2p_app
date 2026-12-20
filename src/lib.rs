@@ -83,8 +83,6 @@ pub mod messages;
 pub mod mobile_api;
 #[cfg(feature = "mobile")]
 pub mod mobile_node;
-#[cfg(feature = "upnp")]
-pub mod natpmp_fallback;
 pub mod net_diag;
 pub mod network;
 pub mod network_config;
@@ -92,6 +90,8 @@ pub mod nickname;
 pub mod notifications;
 pub mod peer_lookup;
 pub mod peers;
+#[cfg(feature = "upnp")]
+pub mod port_mapping_fallback;
 pub mod reactions;
 #[cfg(feature = "relay")]
 pub mod relay;

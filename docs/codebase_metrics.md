@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       202 |
-| Total Rust Lines      |    62,751 |
-| Total Rust Chars      | 2,382,149 |
-| Avg Lines/Rust File   |       310 |
-| Avg Chars/Rust File   |    11,792 |
+| Total Rust Lines      |    62,931 |
+| Total Rust Chars      | 2,388,151 |
+| Avg Lines/Rust File   |       311 |
+| Avg Chars/Rust File   |    11,822 |
 | Total Dart Files      |        91 |
 | Total Dart Lines      |    41,930 |
 | Total Dart Chars      | 1,337,760 |
@@ -20,216 +20,216 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 298 files, 105,747 lines, 3,759,665 characters
+**Grand Total:** 298 files, 105,927 lines, 3,765,667 characters
 
 ## Rust Source Files
 
-| Folder                  | File                   | Depth | Chars | Lines | Testable | Covered | Purpose                                            |
-|:------------------------|:-----------------------|------:|------:|------:|---------:|--------:|---------------------------------------------------:|
-| /                       | build.rs               |     5 |  4068 |   117 |        - |       - | Build script                                       |
-| src                     | behavior.rs            |     6 | 18756 |   455 |        - |       - | Network behavior definitions                       |
-| src                     | blocklist.rs           |     2 |  4185 |   110 |        - |       - | Source file                                        |
-| src                     | call_media.rs          |     3 |  8134 |   227 |        - |       - | Source file                                        |
-| src                     | calls.rs               |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
-| src                     | clipboard.rs           |     3 |  3617 |    98 |        - |       - | Source file                                        |
-| src                     | connected.rs           |     3 |  5235 |   153 |        - |       - | Connected peers tracking & monitoring              |
-| src                     | contacts.rs            |     4 | 16007 |   448 |        - |       - | Canonical contacts-roster model                    |
-| src                     | db_encryption.rs       |     4 | 22684 |   668 |        - |       - | Source file                                        |
-| src                     | dht_routing_cache.rs   |     4 |  8283 |   277 |        - |       - | Source file                                        |
-| src                     | direct_invite.rs       |     4 | 15752 |   419 |        - |       - | Source file                                        |
-| src                     | dm_outbox.rs           |     3 |  5265 |   142 |        - |       - | Source file                                        |
-| src                     | e2e.rs                 |     4 | 16740 |   410 |        - |       - | Source file                                        |
-| src                     | file_transfer.rs       |     5 | 17881 |   451 |        - |       - | Source file                                        |
-| src                     | files.rs               |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
-| src                     | fmt.rs                 |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
-| src                     | frb_generated.rs       |     7 | 549867 | 13556 |        - |       - | flutter_rust_bridge codegen                        |
-| src                     | friend_request.rs      |     6 | 23104 |   631 |        - |       - | Source file                                        |
-| src                     | groups.rs              |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
-| src                     | identity.rs            |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
-| src                     | lib.rs                 |     1 |  7729 |   208 |        - |       - | Module declarations & re-exports                   |
-| src                     | location.rs            |     5 | 20747 |   574 |        - |       - | Source file                                        |
-| src                     | logging.rs             |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
-| src                     | messages.rs            |     4 | 10591 |   273 |        - |       - | Message persistence & retrieval                    |
-| src                     | mobile_api.rs          |     4 | 25749 |   703 |        - |       - | Mobile FRB API surface                             |
-| src                     | mobile_node.rs         |     6 | 27725 |   681 |        - |       - | Mobile node lifecycle & swarm                      |
-| src                     | natpmp_fallback.rs     |     4 |  5819 |   150 |        - |       - | Source file                                        |
-| src                     | network.rs             |     3 |  2655 |    84 |        - |       - | Network size classification                        |
-| src                     | network_config.rs      |     3 |  7751 |   216 |        - |       - | Source file                                        |
-| src                     | nickname.rs            |     5 | 15835 |   422 |        - |       - | Nickname management                                |
-| src                     | notifications.rs       |     3 | 10739 |   300 |        - |       - | Source file                                        |
-| src                     | peer_lookup.rs         |     5 |  3246 |    88 |        - |       - | Source file                                        |
-| src                     | peers.rs               |     4 | 11161 |   313 |        - |       - | Peer management & tracking                         |
-| src                     | reactions.rs           |     5 | 17802 |   474 |        - |       - | Source file                                        |
-| src                     | relay.rs               |     5 |  3764 |    95 |        - |       - | Source file                                        |
-| src                     | reply.rs               |     4 |  7747 |   206 |        - |       - | Source file                                        |
-| src                     | settings.rs            |     4 | 16403 |   439 |        - |       - | Source file                                        |
-| src                     | shares.rs              |     3 | 14926 |   446 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src                     | shares_json.rs         |     4 |  8316 |   248 |        - |       - | Source file                                        |
-| src                     | sort.rs                |     3 |  3772 |   110 |        - |       - | Source file                                        |
-| src                     | swarm_handler.rs       |     6 |  9686 |   243 |        - |       - | Network event translation                          |
-| src                     | theme.rs               |     4 |  7021 |   231 |        - |       - | Source file                                        |
-| src                     | transcript.rs          |     3 |  2589 |    71 |        - |       - | Source file                                        |
-| src                     | tui_helpers.rs         |     4 |  5198 |   175 |        - |       - | TUI helper functions & utilities                   |
-| src                     | tui_tabs.rs            |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
-| src/api                 | identity.rs            |     2 |  9553 |   250 |        - |       - | Users, account keys & device bindings              |
-| src/api                 | location.rs            |     2 |  5408 |   145 |        - |       - | Source file                                        |
-| src/api                 | messaging.rs           |     2 | 12236 |   344 |        - |       - | Source file                                        |
-| src/api                 | mod.rs                 |     3 |  2565 |    74 |        - |       - | FRB API surface                                    |
-| src/api                 | node.rs                |     2 |  9743 |   279 |        - |       - | Source file                                        |
-| src/api                 | shares.rs              |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/api/notices         | friend.rs              |     1 |  3382 |   101 |        - |       - | Source file                                        |
-| src/api/notices         | message.rs             |     1 |  2493 |    77 |        - |       - | Source file                                        |
-| src/api/notices         | mod.rs                 |     1 |  8866 |   284 |        - |       - | Module declarations                                |
-| src/api/notices         | share.rs               |     2 |  9419 |   278 |        - |       - | Source file                                        |
-| src/behavior            | wire.rs                |     3 | 20391 |   507 |        - |       - | Source file                                        |
-| src/bin                 | p2p_chat.rs            |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
-| src/bin                 | p2p_chat_server.rs     |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
-| src/bin                 | p2p_chat_tui.rs        |     6 | 14667 |   410 |        - |       - | Main TUI application entry point                   |
-| src/bin/tui             | call_actions.rs        |     4 |  8227 |   233 |        - |       - | Source file                                        |
-| src/bin/tui             | call_audio.rs          |     6 | 19279 |   540 |        - |       - | Source file                                        |
-| src/bin/tui             | click.rs               |     3 |  1877 |    42 |        - |       - | Source file                                        |
-| src/bin/tui             | click_handlers.rs      |     4 |  9268 |   228 |        - |       - | Click handlers & index mapping                     |
-| src/bin/tui             | command_events.rs      |     5 | 22123 |   566 |        - |       - | Source file                                        |
-| src/bin/tui             | command_processor.rs   |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
-| src/bin/tui             | contact_actions.rs     |     7 |  8567 |   230 |        - |       - | Source file                                        |
-| src/bin/tui             | contacts.rs            |     8 | 12530 |   298 |        - |       - | Canonical contacts-roster model                    |
-| src/bin/tui             | creation.rs            |     4 |  8297 |   213 |        - |       - | Source file                                        |
-| src/bin/tui             | discovery.rs           |     4 |  3980 |   112 |        - |       - | Source file                                        |
-| src/bin/tui             | dm_message_load.rs     |     4 |  6366 |   159 |        - |       - | Source file                                        |
-| src/bin/tui             | early_out.rs           |     3 |  6331 |   157 |        - |       - | Source file                                        |
-| src/bin/tui             | editing.rs             |     6 |  6325 |   149 |        - |       - | Source file                                        |
-| src/bin/tui             | event_appliers.rs      |     4 | 14704 |   430 |        - |       - | Source file                                        |
-| src/bin/tui             | grants.rs              |     4 |  7357 |   200 |        - |       - | Source file                                        |
-| src/bin/tui             | group_actions.rs       |     5 |  3206 |    78 |        - |       - | Source file                                        |
-| src/bin/tui             | group_message_load.rs  |     3 |  3695 |    94 |        - |       - | Source file                                        |
-| src/bin/tui             | init.rs                |     4 |  4274 |   124 |        - |       - | Source file                                        |
-| src/bin/tui             | input_processor.rs     |     7 | 20759 |   520 |        - |       - | Input event routing & processing                   |
-| src/bin/tui             | key_probe.rs           |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
-| src/bin/tui             | keys.rs                |     3 |  3734 |   108 |        - |       - | Source file                                        |
-| src/bin/tui             | location_export.rs     |     5 | 20927 |   557 |        - |       - | Source file                                        |
-| src/bin/tui             | main_loop.rs           |     6 | 16855 |   433 |        - |       - | Task orchestration & async                         |
-| src/bin/tui             | manifest.rs            |     4 | 10562 |   290 |        - |       - | Source file                                        |
-| src/bin/tui             | message_actions.rs     |     5 | 11514 |   286 |        - |       - | Source file                                        |
-| src/bin/tui             | message_click.rs       |     5 |  4055 |    96 |        - |       - | Source file                                        |
-| src/bin/tui             | message_handlers.rs    |     5 | 21423 |   651 |        - |       - | Message sending logic                              |
-| src/bin/tui             | message_restore.rs     |     2 |  1834 |    50 |        - |       - | Source file                                        |
-| src/bin/tui             | mod.rs                 |     0 |   245 |    14 |        - |       - | Module declarations                                |
-| src/bin/tui             | navigation_actions.rs  |     5 | 13071 |   315 |        - |       - | Source file                                        |
-| src/bin/tui             | nickname_actions.rs    |     5 |  9210 |   240 |        - |       - | Source file                                        |
-| src/bin/tui             | peer_lookup_actions.rs |     3 |  5092 |   136 |        - |       - | Source file                                        |
-| src/bin/tui             | peer_row_click.rs      |     2 |  2180 |    55 |        - |       - | Source file                                        |
-| src/bin/tui             | peer_trust_actions.rs  |     5 |  6806 |   173 |        - |       - | Source file                                        |
-| src/bin/tui             | peers.rs               |     6 |  3313 |    96 |        - |       - | Peer management & tracking                         |
-| src/bin/tui             | prompt_actions.rs      |     5 |  7813 |   220 |        - |       - | Source file                                        |
-| src/bin/tui             | prompts.rs             |     4 | 18713 |   487 |        - |       - | Source file                                        |
-| src/bin/tui             | scroll_handlers.rs     |     4 | 20420 |   540 |        - |       - | Scroll & hover-aware navigation                    |
-| src/bin/tui             | scroll_selection.rs    |     3 |  2616 |    84 |        - |       - | Source file                                        |
-| src/bin/tui             | settings_actions.rs    |     4 |  8981 |   227 |        - |       - | Source file                                        |
-| src/bin/tui             | shares.rs              |     4 | 19976 |   482 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/bin/tui             | state.rs               |     4 | 30690 |   650 |        - |       - | Shared application state                           |
-| src/bin/tui             | state_helpers.rs       |     2 |   729 |    21 |        - |       - | Source file                                        |
-| src/bin/tui             | state_prompts.rs       |     1 |  3864 |   108 |        - |       - | Source file                                        |
-| src/bin/tui             | tab_click.rs           |     5 |  1828 |    47 |        - |       - | Source file                                        |
-| src/bin/tui             | transcript.rs          |     7 | 23076 |   574 |        - |       - | Source file                                        |
-| src/bin/tui/render_loop | layout.rs              |     5 |  5150 |   129 |        - |       - | UI layout component rendering                      |
-| src/bin/tui/render_loop | mod.rs                 |     6 | 14440 |   352 |        - |       - | Render loop orchestration (60 FPS)                 |
-| src/bin/tui/render_loop | popup.rs               |     6 |  4185 |   120 |        - |       - | Source file                                        |
-| src/db                  | lock.rs                |     5 |  8829 |   246 |        - |       - | Source file                                        |
-| src/db                  | mod.rs                 |     5 | 21474 |   528 |        - |       - | Module declarations                                |
-| src/file_transfer       | serve.rs               |     5 |  2431 |    63 |        - |       - | Source file                                        |
-| src/files               | gc.rs                  |     3 |  8029 |   197 |        - |       - | Source file                                        |
-| src/files               | receive.rs             |     6 |  6578 |   176 |        - |       - | Source file                                        |
-| src/fmt/notices         | group.rs               |     1 |  2074 |    71 |        - |       - | Source file                                        |
-| src/fmt/notices         | message.rs             |     2 |  4138 |   143 |        - |       - | Source file                                        |
-| src/fmt/notices         | mod.rs                 |     1 |  3017 |   101 |        - |       - | Module declarations                                |
-| src/fmt/notices         | peer.rs                |     2 |  3736 |   128 |        - |       - | Source file                                        |
-| src/fmt/notices         | share.rs               |     2 | 15732 |   501 |        - |       - | Source file                                        |
-| src/friend_request      | queue.rs               |     2 |  2803 |    84 |        - |       - | Source file                                        |
-| src/generated           | columns.rs             |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
-| src/generated           | mod.rs                 |     0 |   488 |    11 |        - |       - | Module declarations                                |
-| src/generated           | models_insertable.rs   |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
-| src/generated           | models_queryable.rs    |     1 | 15156 |   413 |        - |       - | Queryable data models                              |
-| src/generated           | schema.rs              |     2 | 10027 |   341 |        - |       - | Database schema (Diesel)                           |
-| src/groups              | members.rs             |     3 |  2449 |    72 |        - |       - | Source file                                        |
-| src/groups              | topic.rs               |     3 |  4823 |   138 |        - |       - | Source file                                        |
-| src/identity            | binding.rs             |     4 | 15377 |   411 |        - |       - | Source file                                        |
-| src/location            | track.rs               |     5 | 10953 |   284 |        - |       - | Source file                                        |
-| src/messages            | edit.rs                |     3 |  4660 |   109 |        - |       - | Source file                                        |
-| src/messages            | receipts.rs            |     5 |  4350 |   122 |        - |       - | Source file                                        |
-| src/messages            | stats.rs               |     4 |  4262 |   114 |        - |       - | Source file                                        |
-| src/mobile_node         | chat.rs                |     5 |  5363 |   160 |        - |       - | Source file                                        |
-| src/mobile_node         | control.rs             |     4 |  3067 |    80 |        - |       - | Source file                                        |
-| src/mobile_node         | event_json.rs          |     4 | 13239 |   364 |        - |       - | Source file                                        |
-| src/mobile_node         | event_loop.rs          |     5 |  5326 |   121 |        - |       - | Source file                                        |
-| src/mobile_node         | groups.rs              |     4 |  7993 |   203 |        - |       - | Group management & persistence                     |
-| src/mobile_node         | incoming.rs            |     2 |  2280 |    65 |        - |       - | Source file                                        |
-| src/mobile_node         | interactions.rs        |     3 |  8755 |   223 |        - |       - | Source file                                        |
-| src/mobile_node         | messages_io.rs         |     4 |  5892 |   162 |        - |       - | Source file                                        |
-| src/mobile_node         | peers.rs               |     5 |  2944 |    81 |        - |       - | Peer management & tracking                         |
-| src/net_diag            | details.rs             |     4 |  6703 |   190 |        - |       - | Source file                                        |
-| src/net_diag            | dht.rs                 |     3 |  2392 |    75 |        - |       - | Source file                                        |
-| src/net_diag            | interfaces.rs          |     4 |  2649 |    73 |        - |       - | Source file                                        |
-| src/net_diag            | mod.rs                 |     3 |  9588 |   254 |        - |       - | Module declarations                                |
-| src/net_diag            | quality.rs             |     3 |  3419 |    93 |        - |       - | Source file                                        |
-| src/net_diag            | reachability.rs        |     3 |  3920 |   111 |        - |       - | Source file                                        |
-| src/net_diag            | relay.rs               |     3 |  2254 |    68 |        - |       - | Source file                                        |
-| src/net_diag            | snapshot.rs            |     3 |  2992 |    68 |        - |       - | Source file                                        |
-| src/shares              | add_files.rs           |     4 |  8030 |   198 |        - |       - | Source file                                        |
-| src/shares              | apply.rs               |     4 |  7183 |   201 |        - |       - | Source file                                        |
-| src/shares              | grants.rs              |     3 |  3019 |    85 |        - |       - | Source file                                        |
-| src/shares              | local_files.rs         |     7 | 15743 |   376 |        - |       - | Source file                                        |
-| src/shares              | manifest_store.rs      |     6 |  8290 |   192 |        - |       - | Source file                                        |
-| src/shares              | offer.rs               |     4 |  3475 |    89 |        - |       - | Source file                                        |
-| src/shares              | owners.rs              |     3 |  5695 |   144 |        - |       - | Source file                                        |
-| src/shares              | revise.rs              |     3 |  4336 |   105 |        - |       - | Source file                                        |
-| src/shares              | snapshot.rs            |     6 |  4523 |   111 |        - |       - | Source file                                        |
-| src/shares              | store.rs               |     3 |  6416 |   179 |        - |       - | Source file                                        |
-| src/swarm_handler       | connection.rs          |     5 |  9219 |   234 |        - |       - | Source file                                        |
-| src/swarm_handler       | discovery.rs           |     6 | 14341 |   393 |        - |       - | Source file                                        |
-| src/swarm_handler       | dispatch.rs            |     5 |  8112 |   224 |        - |       - | Source file                                        |
-| src/swarm_handler       | dm.rs                  |     5 | 17429 |   418 |        - |       - | Source file                                        |
-| src/swarm_handler       | events.rs              |     5 | 18932 |   478 |        - |       - | Source file                                        |
-| src/swarm_handler       | groups.rs              |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
-| src/swarm_handler       | ingress.rs             |     4 |  5798 |   167 |        - |       - | Source file                                        |
-| src/swarm_handler       | relay_state.rs         |     5 |  4640 |   128 |        - |       - | Source file                                        |
-| src/swarm_handler       | shares.rs              |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/swarm_handler       | signaling.rs           |     6 | 13421 |   354 |        - |       - | Source file                                        |
-| src/swarm_handler       | trust.rs               |     5 | 11316 |   315 |        - |       - | Source file                                        |
-| src/tui_helpers         | contacts_table.rs      |     5 | 15293 |   457 |        - |       - | Source file                                        |
-| src/tui_render          | chat.rs                |     4 |  7860 |   217 |        - |       - | TUI chat & DM pane renderer                        |
-| src/tui_render          | groups.rs              |     5 |  5502 |   147 |        - |       - | TUI groups renderer                                |
-| src/tui_render          | log.rs                 |     3 |  1171 |    36 |        - |       - | TUI log renderer                                   |
-| src/tui_render          | mod.rs                 |     4 | 10042 |   275 |        - |       - | TUI render chrome & dispatch                       |
-| src/tui_render          | peer_info.rs           |     3 |  2792 |    76 |        - |       - | TUI peer-info renderer                             |
-| src/tui_render          | peers.rs               |     5 | 14125 |   384 |        - |       - | TUI peers-table renderer                           |
-| src/tui_render          | settings.rs            |     5 | 20530 |   589 |        - |       - | TUI settings renderer                              |
-| src/tui_render          | shares.rs              |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
-| src/tui_render          | shortcuts.rs           |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
-| src/tui_render_state    | helpers.rs             |     4 | 13289 |   391 |        - |       - | Source file                                        |
-| src/tui_render_state    | mod.rs                 |     4 | 19911 |   458 |        - |       - | Module declarations                                |
-| src/types               | mod.rs                 |     4 | 10147 |   262 |        - |       - | Module declarations                                |
-| src/types               | swarm_command.rs       |     2 |  7932 |   195 |        - |       - | Source file                                        |
-| src/types               | swarm_event.rs         |     3 |  9072 |   236 |        - |       - | Source file                                        |
-| src/web                 | actions.rs             |     4 |  4071 |    99 |        - |       - | Source file                                        |
-| src/web                 | blocklist.rs           |     3 |   807 |    26 |        - |       - | Source file                                        |
-| src/web                 | calls.rs               |     3 |  1242 |    36 |        - |       - | Call session state machine (signaling)             |
-| src/web                 | contacts.rs            |     4 |  1576 |    45 |        - |       - | Canonical contacts-roster model                    |
-| src/web                 | groups.rs              |     4 |  1289 |    39 |        - |       - | Group management & persistence                     |
-| src/web                 | identity.rs            |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
-| src/web                 | location.rs            |     4 |  3350 |    90 |        - |       - | Source file                                        |
-| src/web                 | messages.rs            |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs             |     5 | 22068 |   636 |        - |       - | Web JSON method dispatch                           |
-| src/web                 | mod.rs                 |     4 | 11022 |   264 |        - |       - | Module declarations                                |
-| src/web                 | mod.rs                 |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
-| src/web                 | network_config.rs      |     4 |  1660 |    48 |        - |       - | Source file                                        |
-| src/web                 | node_state.rs          |     3 |  2388 |    60 |        - |       - | Source file                                        |
-| src/web                 | params.rs              |     3 | 17359 |   667 |        - |       - | Source file                                        |
-| src/web                 | placeholders.rs        |     3 |  4026 |    79 |        - |       - | Source file                                        |
-| src/web                 | shares.rs              |     4 |  7800 |   186 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
+| Folder                  | File                     | Depth | Chars | Lines | Testable | Covered | Purpose                                            |
+|:------------------------|:-------------------------|------:|------:|------:|---------:|--------:|---------------------------------------------------:|
+| /                       | build.rs                 |     5 |  4068 |   117 |        - |       - | Build script                                       |
+| src                     | behavior.rs              |     6 | 18756 |   455 |        - |       - | Network behavior definitions                       |
+| src                     | blocklist.rs             |     2 |  4185 |   110 |        - |       - | Source file                                        |
+| src                     | call_media.rs            |     3 |  8134 |   227 |        - |       - | Source file                                        |
+| src                     | calls.rs                 |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
+| src                     | clipboard.rs             |     3 |  3617 |    98 |        - |       - | Source file                                        |
+| src                     | connected.rs             |     3 |  5235 |   153 |        - |       - | Connected peers tracking & monitoring              |
+| src                     | contacts.rs              |     4 | 16007 |   448 |        - |       - | Canonical contacts-roster model                    |
+| src                     | db_encryption.rs         |     4 | 22684 |   668 |        - |       - | Source file                                        |
+| src                     | dht_routing_cache.rs     |     4 |  8283 |   277 |        - |       - | Source file                                        |
+| src                     | direct_invite.rs         |     4 | 15752 |   419 |        - |       - | Source file                                        |
+| src                     | dm_outbox.rs             |     3 |  5265 |   142 |        - |       - | Source file                                        |
+| src                     | e2e.rs                   |     4 | 16740 |   410 |        - |       - | Source file                                        |
+| src                     | file_transfer.rs         |     5 | 17881 |   451 |        - |       - | Source file                                        |
+| src                     | files.rs                 |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
+| src                     | fmt.rs                   |     4 |  8476 |   259 |        - |       - | Formatting & display utilities                     |
+| src                     | frb_generated.rs         |     7 | 549867 | 13556 |        - |       - | flutter_rust_bridge codegen                        |
+| src                     | friend_request.rs        |     6 | 23104 |   631 |        - |       - | Source file                                        |
+| src                     | groups.rs                |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
+| src                     | identity.rs              |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
+| src                     | lib.rs                   |     1 |  7735 |   208 |        - |       - | Module declarations & re-exports                   |
+| src                     | location.rs              |     5 | 20747 |   574 |        - |       - | Source file                                        |
+| src                     | logging.rs               |     5 | 15098 |   450 |        - |       - | Logging utilities & setup                          |
+| src                     | messages.rs              |     4 | 10591 |   273 |        - |       - | Message persistence & retrieval                    |
+| src                     | mobile_api.rs            |     4 | 25749 |   703 |        - |       - | Mobile FRB API surface                             |
+| src                     | mobile_node.rs           |     6 | 27731 |   681 |        - |       - | Mobile node lifecycle & swarm                      |
+| src                     | network.rs               |     3 |  2655 |    84 |        - |       - | Network size classification                        |
+| src                     | network_config.rs        |     3 |  7751 |   216 |        - |       - | Source file                                        |
+| src                     | nickname.rs              |     5 | 15835 |   422 |        - |       - | Nickname management                                |
+| src                     | notifications.rs         |     3 | 10739 |   300 |        - |       - | Source file                                        |
+| src                     | peer_lookup.rs           |     5 |  3246 |    88 |        - |       - | Source file                                        |
+| src                     | peers.rs                 |     4 | 11161 |   313 |        - |       - | Peer management & tracking                         |
+| src                     | port_mapping_fallback.rs |     5 | 11793 |   330 |        - |       - | Source file                                        |
+| src                     | reactions.rs             |     5 | 17802 |   474 |        - |       - | Source file                                        |
+| src                     | relay.rs                 |     5 |  3764 |    95 |        - |       - | Source file                                        |
+| src                     | reply.rs                 |     4 |  7747 |   206 |        - |       - | Source file                                        |
+| src                     | settings.rs              |     4 | 16403 |   439 |        - |       - | Source file                                        |
+| src                     | shares.rs                |     3 | 14926 |   446 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares_json.rs           |     4 |  8316 |   248 |        - |       - | Source file                                        |
+| src                     | sort.rs                  |     3 |  3772 |   110 |        - |       - | Source file                                        |
+| src                     | swarm_handler.rs         |     6 |  9686 |   243 |        - |       - | Network event translation                          |
+| src                     | theme.rs                 |     4 |  7021 |   231 |        - |       - | Source file                                        |
+| src                     | transcript.rs            |     3 |  2589 |    71 |        - |       - | Source file                                        |
+| src                     | tui_helpers.rs           |     4 |  5198 |   175 |        - |       - | TUI helper functions & utilities                   |
+| src                     | tui_tabs.rs              |     6 | 12036 |   346 |        - |       - | Tab management & navigation                        |
+| src/api                 | identity.rs              |     2 |  9553 |   250 |        - |       - | Users, account keys & device bindings              |
+| src/api                 | location.rs              |     2 |  5408 |   145 |        - |       - | Source file                                        |
+| src/api                 | messaging.rs             |     2 | 12236 |   344 |        - |       - | Source file                                        |
+| src/api                 | mod.rs                   |     3 |  2565 |    74 |        - |       - | FRB API surface                                    |
+| src/api                 | node.rs                  |     2 |  9743 |   279 |        - |       - | Source file                                        |
+| src/api                 | shares.rs                |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/api/notices         | friend.rs                |     1 |  3382 |   101 |        - |       - | Source file                                        |
+| src/api/notices         | message.rs               |     1 |  2493 |    77 |        - |       - | Source file                                        |
+| src/api/notices         | mod.rs                   |     1 |  8866 |   284 |        - |       - | Module declarations                                |
+| src/api/notices         | share.rs                 |     2 |  9419 |   278 |        - |       - | Source file                                        |
+| src/behavior            | wire.rs                  |     3 | 20391 |   507 |        - |       - | Source file                                        |
+| src/bin                 | p2p_chat.rs              |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
+| src/bin                 | p2p_chat_server.rs       |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
+| src/bin                 | p2p_chat_tui.rs          |     6 | 14667 |   410 |        - |       - | Main TUI application entry point                   |
+| src/bin/tui             | call_actions.rs          |     4 |  8227 |   233 |        - |       - | Source file                                        |
+| src/bin/tui             | call_audio.rs            |     6 | 19279 |   540 |        - |       - | Source file                                        |
+| src/bin/tui             | click.rs                 |     3 |  1877 |    42 |        - |       - | Source file                                        |
+| src/bin/tui             | click_handlers.rs        |     4 |  9268 |   228 |        - |       - | Click handlers & index mapping                     |
+| src/bin/tui             | command_events.rs        |     5 | 22123 |   566 |        - |       - | Source file                                        |
+| src/bin/tui             | command_processor.rs     |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
+| src/bin/tui             | contact_actions.rs       |     7 |  8567 |   230 |        - |       - | Source file                                        |
+| src/bin/tui             | contacts.rs              |     8 | 12530 |   298 |        - |       - | Canonical contacts-roster model                    |
+| src/bin/tui             | creation.rs              |     4 |  8297 |   213 |        - |       - | Source file                                        |
+| src/bin/tui             | discovery.rs             |     4 |  3980 |   112 |        - |       - | Source file                                        |
+| src/bin/tui             | dm_message_load.rs       |     4 |  6366 |   159 |        - |       - | Source file                                        |
+| src/bin/tui             | early_out.rs             |     3 |  6331 |   157 |        - |       - | Source file                                        |
+| src/bin/tui             | editing.rs               |     6 |  6325 |   149 |        - |       - | Source file                                        |
+| src/bin/tui             | event_appliers.rs        |     4 | 14704 |   430 |        - |       - | Source file                                        |
+| src/bin/tui             | grants.rs                |     4 |  7357 |   200 |        - |       - | Source file                                        |
+| src/bin/tui             | group_actions.rs         |     5 |  3206 |    78 |        - |       - | Source file                                        |
+| src/bin/tui             | group_message_load.rs    |     3 |  3695 |    94 |        - |       - | Source file                                        |
+| src/bin/tui             | init.rs                  |     4 |  4274 |   124 |        - |       - | Source file                                        |
+| src/bin/tui             | input_processor.rs       |     7 | 20759 |   520 |        - |       - | Input event routing & processing                   |
+| src/bin/tui             | key_probe.rs             |     5 |  6907 |   197 |        - |       - | Keyboard enhancement probe                         |
+| src/bin/tui             | keys.rs                  |     3 |  3734 |   108 |        - |       - | Source file                                        |
+| src/bin/tui             | location_export.rs       |     5 | 20927 |   557 |        - |       - | Source file                                        |
+| src/bin/tui             | main_loop.rs             |     6 | 16855 |   433 |        - |       - | Task orchestration & async                         |
+| src/bin/tui             | manifest.rs              |     4 | 10562 |   290 |        - |       - | Source file                                        |
+| src/bin/tui             | message_actions.rs       |     5 | 11514 |   286 |        - |       - | Source file                                        |
+| src/bin/tui             | message_click.rs         |     5 |  4055 |    96 |        - |       - | Source file                                        |
+| src/bin/tui             | message_handlers.rs      |     5 | 21423 |   651 |        - |       - | Message sending logic                              |
+| src/bin/tui             | message_restore.rs       |     2 |  1834 |    50 |        - |       - | Source file                                        |
+| src/bin/tui             | mod.rs                   |     0 |   245 |    14 |        - |       - | Module declarations                                |
+| src/bin/tui             | navigation_actions.rs    |     5 | 13071 |   315 |        - |       - | Source file                                        |
+| src/bin/tui             | nickname_actions.rs      |     5 |  9210 |   240 |        - |       - | Source file                                        |
+| src/bin/tui             | peer_lookup_actions.rs   |     3 |  5092 |   136 |        - |       - | Source file                                        |
+| src/bin/tui             | peer_row_click.rs        |     2 |  2180 |    55 |        - |       - | Source file                                        |
+| src/bin/tui             | peer_trust_actions.rs    |     5 |  6806 |   173 |        - |       - | Source file                                        |
+| src/bin/tui             | peers.rs                 |     6 |  3313 |    96 |        - |       - | Peer management & tracking                         |
+| src/bin/tui             | prompt_actions.rs        |     5 |  7813 |   220 |        - |       - | Source file                                        |
+| src/bin/tui             | prompts.rs               |     4 | 18713 |   487 |        - |       - | Source file                                        |
+| src/bin/tui             | scroll_handlers.rs       |     4 | 20420 |   540 |        - |       - | Scroll & hover-aware navigation                    |
+| src/bin/tui             | scroll_selection.rs      |     3 |  2616 |    84 |        - |       - | Source file                                        |
+| src/bin/tui             | settings_actions.rs      |     4 |  8981 |   227 |        - |       - | Source file                                        |
+| src/bin/tui             | shares.rs                |     4 | 19976 |   482 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/bin/tui             | state.rs                 |     4 | 30690 |   650 |        - |       - | Shared application state                           |
+| src/bin/tui             | state_helpers.rs         |     2 |   729 |    21 |        - |       - | Source file                                        |
+| src/bin/tui             | state_prompts.rs         |     1 |  3864 |   108 |        - |       - | Source file                                        |
+| src/bin/tui             | tab_click.rs             |     5 |  1828 |    47 |        - |       - | Source file                                        |
+| src/bin/tui             | transcript.rs            |     7 | 23076 |   574 |        - |       - | Source file                                        |
+| src/bin/tui/render_loop | layout.rs                |     5 |  5150 |   129 |        - |       - | UI layout component rendering                      |
+| src/bin/tui/render_loop | mod.rs                   |     6 | 14440 |   352 |        - |       - | Render loop orchestration (60 FPS)                 |
+| src/bin/tui/render_loop | popup.rs                 |     6 |  4185 |   120 |        - |       - | Source file                                        |
+| src/db                  | lock.rs                  |     5 |  8829 |   246 |        - |       - | Source file                                        |
+| src/db                  | mod.rs                   |     5 | 21474 |   528 |        - |       - | Module declarations                                |
+| src/file_transfer       | serve.rs                 |     5 |  2431 |    63 |        - |       - | Source file                                        |
+| src/files               | gc.rs                    |     3 |  8029 |   197 |        - |       - | Source file                                        |
+| src/files               | receive.rs               |     6 |  6578 |   176 |        - |       - | Source file                                        |
+| src/fmt/notices         | group.rs                 |     1 |  2074 |    71 |        - |       - | Source file                                        |
+| src/fmt/notices         | message.rs               |     2 |  4138 |   143 |        - |       - | Source file                                        |
+| src/fmt/notices         | mod.rs                   |     1 |  3017 |   101 |        - |       - | Module declarations                                |
+| src/fmt/notices         | peer.rs                  |     2 |  3736 |   128 |        - |       - | Source file                                        |
+| src/fmt/notices         | share.rs                 |     2 | 15732 |   501 |        - |       - | Source file                                        |
+| src/friend_request      | queue.rs                 |     2 |  2803 |    84 |        - |       - | Source file                                        |
+| src/generated           | columns.rs               |     1 |  4561 |   108 |        - |       - | Auto-generated column definitions                  |
+| src/generated           | mod.rs                   |     0 |   488 |    11 |        - |       - | Module declarations                                |
+| src/generated           | models_insertable.rs     |     1 | 11579 |   329 |        - |       - | Insertable data models                             |
+| src/generated           | models_queryable.rs      |     1 | 15156 |   413 |        - |       - | Queryable data models                              |
+| src/generated           | schema.rs                |     2 | 10027 |   341 |        - |       - | Database schema (Diesel)                           |
+| src/groups              | members.rs               |     3 |  2449 |    72 |        - |       - | Source file                                        |
+| src/groups              | topic.rs                 |     3 |  4823 |   138 |        - |       - | Source file                                        |
+| src/identity            | binding.rs               |     4 | 15377 |   411 |        - |       - | Source file                                        |
+| src/location            | track.rs                 |     5 | 10953 |   284 |        - |       - | Source file                                        |
+| src/messages            | edit.rs                  |     3 |  4660 |   109 |        - |       - | Source file                                        |
+| src/messages            | receipts.rs              |     5 |  4350 |   122 |        - |       - | Source file                                        |
+| src/messages            | stats.rs                 |     4 |  4262 |   114 |        - |       - | Source file                                        |
+| src/mobile_node         | chat.rs                  |     5 |  5363 |   160 |        - |       - | Source file                                        |
+| src/mobile_node         | control.rs               |     4 |  3067 |    80 |        - |       - | Source file                                        |
+| src/mobile_node         | event_json.rs            |     4 | 13239 |   364 |        - |       - | Source file                                        |
+| src/mobile_node         | event_loop.rs            |     5 |  5326 |   121 |        - |       - | Source file                                        |
+| src/mobile_node         | groups.rs                |     4 |  7993 |   203 |        - |       - | Group management & persistence                     |
+| src/mobile_node         | incoming.rs              |     2 |  2280 |    65 |        - |       - | Source file                                        |
+| src/mobile_node         | interactions.rs          |     3 |  8755 |   223 |        - |       - | Source file                                        |
+| src/mobile_node         | messages_io.rs           |     4 |  5892 |   162 |        - |       - | Source file                                        |
+| src/mobile_node         | peers.rs                 |     5 |  2944 |    81 |        - |       - | Peer management & tracking                         |
+| src/net_diag            | details.rs               |     4 |  6703 |   190 |        - |       - | Source file                                        |
+| src/net_diag            | dht.rs                   |     3 |  2392 |    75 |        - |       - | Source file                                        |
+| src/net_diag            | interfaces.rs            |     4 |  2649 |    73 |        - |       - | Source file                                        |
+| src/net_diag            | mod.rs                   |     3 |  9588 |   254 |        - |       - | Module declarations                                |
+| src/net_diag            | quality.rs               |     3 |  3419 |    93 |        - |       - | Source file                                        |
+| src/net_diag            | reachability.rs          |     3 |  3920 |   111 |        - |       - | Source file                                        |
+| src/net_diag            | relay.rs                 |     3 |  2254 |    68 |        - |       - | Source file                                        |
+| src/net_diag            | snapshot.rs              |     3 |  2992 |    68 |        - |       - | Source file                                        |
+| src/shares              | add_files.rs             |     4 |  8030 |   198 |        - |       - | Source file                                        |
+| src/shares              | apply.rs                 |     4 |  7183 |   201 |        - |       - | Source file                                        |
+| src/shares              | grants.rs                |     3 |  3019 |    85 |        - |       - | Source file                                        |
+| src/shares              | local_files.rs           |     7 | 15743 |   376 |        - |       - | Source file                                        |
+| src/shares              | manifest_store.rs        |     6 |  8290 |   192 |        - |       - | Source file                                        |
+| src/shares              | offer.rs                 |     4 |  3475 |    89 |        - |       - | Source file                                        |
+| src/shares              | owners.rs                |     3 |  5695 |   144 |        - |       - | Source file                                        |
+| src/shares              | revise.rs                |     3 |  4336 |   105 |        - |       - | Source file                                        |
+| src/shares              | snapshot.rs              |     6 |  4523 |   111 |        - |       - | Source file                                        |
+| src/shares              | store.rs                 |     3 |  6416 |   179 |        - |       - | Source file                                        |
+| src/swarm_handler       | connection.rs            |     5 |  9219 |   234 |        - |       - | Source file                                        |
+| src/swarm_handler       | discovery.rs             |     6 | 14341 |   393 |        - |       - | Source file                                        |
+| src/swarm_handler       | dispatch.rs              |     5 |  8112 |   224 |        - |       - | Source file                                        |
+| src/swarm_handler       | dm.rs                    |     5 | 17429 |   418 |        - |       - | Source file                                        |
+| src/swarm_handler       | events.rs                |     5 | 18948 |   478 |        - |       - | Source file                                        |
+| src/swarm_handler       | groups.rs                |     6 | 15297 |   367 |        - |       - | Group management & persistence                     |
+| src/swarm_handler       | ingress.rs               |     4 |  5798 |   167 |        - |       - | Source file                                        |
+| src/swarm_handler       | relay_state.rs           |     5 |  4640 |   128 |        - |       - | Source file                                        |
+| src/swarm_handler       | shares.rs                |     7 | 13241 |   371 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/swarm_handler       | signaling.rs             |     6 | 13421 |   354 |        - |       - | Source file                                        |
+| src/swarm_handler       | trust.rs                 |     5 | 11316 |   315 |        - |       - | Source file                                        |
+| src/tui_helpers         | contacts_table.rs        |     5 | 15293 |   457 |        - |       - | Source file                                        |
+| src/tui_render          | chat.rs                  |     4 |  7860 |   217 |        - |       - | TUI chat & DM pane renderer                        |
+| src/tui_render          | groups.rs                |     5 |  5502 |   147 |        - |       - | TUI groups renderer                                |
+| src/tui_render          | log.rs                   |     3 |  1171 |    36 |        - |       - | TUI log renderer                                   |
+| src/tui_render          | mod.rs                   |     4 | 10042 |   275 |        - |       - | TUI render chrome & dispatch                       |
+| src/tui_render          | peer_info.rs             |     3 |  2792 |    76 |        - |       - | TUI peer-info renderer                             |
+| src/tui_render          | peers.rs                 |     5 | 14125 |   384 |        - |       - | TUI peers-table renderer                           |
+| src/tui_render          | settings.rs              |     5 | 20530 |   589 |        - |       - | TUI settings renderer                              |
+| src/tui_render          | shares.rs                |     4 |  9120 |   243 |        - |       - | TUI shares renderer                                |
+| src/tui_render          | shortcuts.rs             |     3 |  6887 |   105 |        - |       - | TUI shortcuts/help renderer                        |
+| src/tui_render_state    | helpers.rs               |     4 | 13289 |   391 |        - |       - | Source file                                        |
+| src/tui_render_state    | mod.rs                   |     4 | 19911 |   458 |        - |       - | Module declarations                                |
+| src/types               | mod.rs                   |     4 | 10147 |   262 |        - |       - | Module declarations                                |
+| src/types               | swarm_command.rs         |     2 |  7932 |   195 |        - |       - | Source file                                        |
+| src/types               | swarm_event.rs           |     3 |  9072 |   236 |        - |       - | Source file                                        |
+| src/web                 | actions.rs               |     4 |  4071 |    99 |        - |       - | Source file                                        |
+| src/web                 | blocklist.rs             |     3 |   807 |    26 |        - |       - | Source file                                        |
+| src/web                 | calls.rs                 |     3 |  1242 |    36 |        - |       - | Call session state machine (signaling)             |
+| src/web                 | contacts.rs              |     4 |  1576 |    45 |        - |       - | Canonical contacts-roster model                    |
+| src/web                 | groups.rs                |     4 |  1289 |    39 |        - |       - | Group management & persistence                     |
+| src/web                 | identity.rs              |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
+| src/web                 | location.rs              |     4 |  3350 |    90 |        - |       - | Source file                                        |
+| src/web                 | messages.rs              |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
+| src/web                 | methods.rs               |     5 | 22068 |   636 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | mod.rs                   |     4 | 11022 |   264 |        - |       - | Module declarations                                |
+| src/web                 | mod.rs                   |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
+| src/web                 | network_config.rs        |     4 |  1660 |    48 |        - |       - | Source file                                        |
+| src/web                 | node_state.rs            |     3 |  2388 |    60 |        - |       - | Source file                                        |
+| src/web                 | params.rs                |     3 | 17359 |   667 |        - |       - | Source file                                        |
+| src/web                 | placeholders.rs          |     3 |  4026 |    79 |        - |       - | Source file                                        |
+| src/web                 | shares.rs                |     4 |  7800 |   186 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | shares.rs                |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 202 files, 62,751 lines, 2,382,149 characters
+**Total:** 202 files, 62,931 lines, 2,388,151 characters
 
 ## Rust Test Files
 
@@ -252,7 +252,6 @@
 | tests  | messages.rs                        |   623 | 20198 |     5 | messages module tests                 |
 | tests  | mobile_api_contacts.rs             |    97 |  3382 |     2 | Test file                             |
 | tests  | mobile_api_sorting.rs              |    49 |  1385 |     3 | Test file                             |
-| tests  | natpmp_fallback.rs                 |    45 |  1486 |     2 | Test file                             |
 | tests  | net_diag_quality.rs                |   219 |  7438 |     3 | Test file                             |
 | tests  | network.rs                         |    58 |  1926 |     1 | network module tests                  |
 | tests  | nickname.rs                        |   448 | 14681 |     5 | nickname module tests                 |
@@ -261,6 +260,7 @@
 | tests  | notice_placeholders.rs             |   237 |  6690 |     2 | Test file                             |
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
+| tests  | port_mapping_fallback.rs           |   114 |  3922 |     2 | Test file                             |
 | tests  | reply.rs                           |    21 |   582 |     2 | Test file                             |
 | tests  | shared_api_contracts.rs            |    80 |  2814 |     2 | Test file                             |
 | tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
@@ -333,7 +333,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 97 test files, 55,729 lines, 1,905,189 characters
+**Total:** 97 test files, 55,798 lines, 1,907,625 characters
 
 ## Dart Source Files
 

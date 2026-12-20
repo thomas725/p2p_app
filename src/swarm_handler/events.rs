@@ -396,7 +396,7 @@ async fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBeh
             // IGD-less routers, then advertise/probe them like IGD mappings
             // and keep them renewed in the background.
             let addrs: Vec<libp2p::Multiaddr> = swarm.listeners().cloned().collect();
-            let (mapped, _) = crate::natpmp_fallback::attempt(&addrs).await;
+            let (mapped, _) = crate::port_mapping_fallback::attempt_any(&addrs).await;
             for (_, external) in &mapped {
                 if let Ok(addr) = external.parse::<libp2p::Multiaddr>() {
                     swarm.add_external_address(addr.clone());
@@ -405,7 +405,7 @@ async fn handle_upnp_event(event: &libp2p::upnp::Event, swarm: &mut Swarm<AppBeh
                 }
             }
             if !mapped.is_empty() {
-                crate::natpmp_fallback::spawn_renewal(addrs);
+                crate::port_mapping_fallback::spawn_renewal(addrs);
             }
         }
         libp2p::upnp::Event::NonRoutableGateway => {
