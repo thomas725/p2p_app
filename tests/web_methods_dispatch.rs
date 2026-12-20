@@ -1145,6 +1145,14 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_validate_emoji_behavior() {
+    let ok = methods::dispatch("validateEmoji", json!({"emoji":"👍"})).expect("validateEmoji ok");
+    assert_eq!(ok, json!(true));
+    let bad = methods::dispatch("validateEmoji", json!({"emoji":""})).expect("validateEmoji empty");
+    assert_eq!(bad, json!(false));
+}
+
+#[test]
 fn dispatches_format_logs_for_copy_behavior() {
     let actual = methods::dispatch("formatLogsForCopy", json!({"logs":["a","b"]}))
         .expect("formatLogsForCopy");
