@@ -1208,6 +1208,10 @@ fn dispatches_format_time_hhmm_behavior() {
     let actual = methods::dispatch("formatTimeHhmm", json!({"dt":"2026-01-02 03:04:05"}))
         .expect("formatTimeHhmm");
     assert_eq!(actual, json!("03:04"));
+    let fallback =
+        methods::dispatch("formatTimeHhmm", json!({"dt":"bad"})).expect("formatTimeHhmm bad");
+    assert!(fallback.is_string());
+    assert!(!fallback.as_str().unwrap_or_default().is_empty());
 }
 
 #[test]
