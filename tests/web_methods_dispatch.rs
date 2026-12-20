@@ -1131,6 +1131,20 @@ fn dispatches_unread_count_label() {
 }
 
 #[test]
+fn dispatches_name_origin_behavior() {
+    let actual = methods::dispatch(
+        "nameOrigin",
+        json!({"localNickname":"Alice","receivedNickname":"Bob"}),
+    )
+    .expect("nameOrigin");
+    assert_eq!(actual["label"], json!("Local nickname"));
+    assert_eq!(
+        actual["detail"],
+        json!("You set this nickname for the peer.")
+    );
+}
+
+#[test]
 fn dispatches_chat_topic() {
     let actual = methods::dispatch("chatTopic", json!(null)).expect("chatTopic");
     assert_eq!(actual, json!(p2p_app::CHAT_TOPIC));
