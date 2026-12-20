@@ -1145,6 +1145,13 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_format_time_hhmm_behavior() {
+    let actual = methods::dispatch("formatTimeHhmm", json!({"dt":"2026-01-02 03:04:05"}))
+        .expect("formatTimeHhmm");
+    assert_eq!(actual, json!("03:04"));
+}
+
+#[test]
 fn dispatches_edited_marker() {
     let actual = methods::dispatch("editedMarker", json!(null)).expect("editedMarker");
     assert_eq!(actual, json!("(edited)"));
