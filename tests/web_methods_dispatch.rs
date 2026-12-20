@@ -1145,6 +1145,23 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_message_sender_label_behavior() {
+    let actual = methods::dispatch(
+        "messageSenderLabel",
+        json!({"senderNickname":"Alice","peerId":"peer-1","isOwn":false}),
+    )
+    .expect("messageSenderLabel");
+    assert_eq!(actual, json!("Alice"));
+
+    let own = methods::dispatch(
+        "messageSenderLabel",
+        json!({"senderNickname":null,"peerId":"peer-1","isOwn":true}),
+    )
+    .expect("messageSenderLabel own");
+    assert_eq!(own, json!("Me"));
+}
+
+#[test]
 fn dispatches_validate_emoji_behavior() {
     let ok = methods::dispatch("validateEmoji", json!({"emoji":"👍"})).expect("validateEmoji ok");
     assert_eq!(ok, json!(true));
