@@ -243,6 +243,7 @@
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   475 | 16744 |     5 | Test file                             |
+| tests  | direct_invite_roundtrip.rs         |    55 |  1810 |     4 | Test file                             |
 | tests  | files_helpers.rs                   |    38 |  1044 |     2 | Test file                             |
 | tests  | fmt.rs                             |   414 | 11443 |     2 | fmt module tests                      |
 | tests  | fmt_helpers.rs                     |    53 |  1493 |     1 | Test file                             |
@@ -332,7 +333,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 96 test files, 55,797 lines, 1,907,533 characters
+**Total:** 97 test files, 55,852 lines, 1,909,343 characters
 
 ## Dart Source Files
 
