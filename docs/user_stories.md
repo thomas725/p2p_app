@@ -133,6 +133,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   UPnP/NAT-PMP/PCP port-mapping status when present), configure
   LAN-only/public-DHT/bootstrap/relay peers, and dial/lookup by address or peer
   id. (network config/net_diag/port-mapping fallback tests; Settings/Info UI)
+- **First-run setup:** As a user, on first run I can choose a DHT/discovery mode
+  and (on remote-transport hosts) a database encryption mode before startup.
+  (Flutter first-run setup dialog tests)
 - **Notifications:** As a user, I get desktop/mobile/browser notifications for
   relevant activity with focus-suppression and configurable settings.
   (notifications tests; platform adapters)
