@@ -1145,6 +1145,13 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_format_logs_for_copy_behavior() {
+    let actual = methods::dispatch("formatLogsForCopy", json!({"logs":["a","b"]}))
+        .expect("formatLogsForCopy");
+    assert_eq!(actual, json!("a\nb"));
+}
+
+#[test]
 fn dispatches_format_time_hhmm_behavior() {
     let actual = methods::dispatch("formatTimeHhmm", json!({"dt":"2026-01-02 03:04:05"}))
         .expect("formatTimeHhmm");
