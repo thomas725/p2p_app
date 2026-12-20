@@ -49,3 +49,11 @@ fn dht_mode_parse_and_label_round_trip() {
     assert_eq!(DhtMode::Public.as_str(), "public");
     assert_eq!(DhtMode::Private.as_str(), "private");
 }
+
+#[test]
+fn parse_relay_addrs_blank_input_has_no_default_relay() {
+    // Decision (2026-12-20): no default third-party relay ships; an unset or
+    // blank relay config must yield no relays, never a built-in endpoint.
+    assert!(p2p_app::relay::parse_relay_addrs("").is_empty());
+    assert!(p2p_app::relay::parse_relay_addrs(" ,  ,").is_empty());
+}

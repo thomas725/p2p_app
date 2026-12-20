@@ -260,7 +260,7 @@
 | tests  | p2p_integration.rs                 |  1102 | 39748 |    10 | P2P integration tests                 |
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | reply.rs                           |    21 |   582 |     2 | Test file                             |
-| tests  | shared_api_contracts.rs            |    51 |  1709 |     1 | Test file                             |
+| tests  | shared_api_contracts.rs            |    59 |  2062 |     1 | Test file                             |
 | tests  | shares_add_files.rs                |    37 |  1307 |     4 | Test file                             |
 | tests  | shares_offer.rs                    |    40 |  1524 |     4 | Test file                             |
 | tests  | shares_revise.rs                   |    46 |  1878 |     4 | Test file                             |
@@ -317,7 +317,7 @@
 | unit   | unit_nickname.rs                   |   297 | 10762 |     4 | Unit tests for nickname module        |
 | unit   | unit_peer_lookup.rs                |    85 |  2710 |     5 | Test file                             |
 | unit   | unit_peers.rs                      |   113 |  3428 |     3 | Unit tests for peers module           |
-| unit   | unit_relay.rs                      |    51 |  1450 |     2 | Test file                             |
+| unit   | unit_relay.rs                      |    52 |  1451 |     2 | Test file                             |
 | unit   | unit_reply.rs                      |   230 |  8222 |     3 | Test file                             |
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
 | unit   | unit_shares.rs                     |  2148 | 78064 |     6 | shares module tests                   |
@@ -331,7 +331,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 98 test files, 55,636 lines, 1,901,752 characters
+**Total:** 98 test files, 55,645 lines, 1,902,106 characters
 
 ## Dart Source Files
 

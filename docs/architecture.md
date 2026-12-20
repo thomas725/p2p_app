@@ -308,6 +308,27 @@ Resolution precedence is deliberate and asymmetric:
   opt-in, so adding one in Settings must not silently drop an operator's
   env-configured one.
 
+**No default relay ships** (decision 2026-12-20): a circuit-relay reservation
+routes a node's reachability through the relay peer, so defaulting to an
+unknown third-party relay would silently send that traffic/metadata to a
+stranger — and an open relay is an abuse magnet, which is why this app's own
+nodes refuse reservations unless opted in (below). Relaying is therefore
+always an explicit, operator-chosen endpoint. To run your own relay node:
+
+1. Start any frontend node (TUI or `p2p_chat_server`) with `P2P_RELAY_SERVER=1`
+   in the environment and LAN-only mode **off** (LAN-only always disables the
+   relay server, whatever the env). Reservations are then accepted within the
+   libp2p defaults; unset it to refuse all reservations again.
+2. Note that node's reachable listen multiaddr with its `/p2p/<peer-id>`
+   suffix (see its Network details / log output).
+3. On the client node, configure that multiaddr as a relay — `P2P_RELAY=…`
+   or a persisted `relay` network peer in Settings — and restart the client
+   (the list is read at node start only).
+4. Verify in the client's Network details: a relay reservation status and a
+   `/p2p-circuit/p2p/<self>` listen address mean the reservation is held.
+   DCUtR can then upgrade relayed connections to direct hole-punched ones;
+   without a reservation there is no relayed connection to upgrade.
+
 Both lists are read **only at node start** — the Settings surface (and every
 saved-add toast) says "applies on next node start", and there is no live
 reload. The TUI edits the list in the Settings pane of the Info tab (`b` add bootstrap, `r` add
