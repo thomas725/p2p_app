@@ -1,3 +1,4 @@
+import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' as mobile;
 import 'dart:io' show Platform;
 
@@ -45,6 +46,13 @@ class NameOrigin {
 /// Prefers the Rust-owned rule (same as TUI/web); falls back to the local
 /// mirror when RustLib is unavailable (e.g. widget tests).
 NameOrigin nameOrigin({String? localNickname, String? receivedNickname}) {
+  try {
+    final origin = nodeApi.nameOriginSync(
+      localNickname: localNickname,
+      receivedNickname: receivedNickname,
+    );
+    if (origin != null) return origin;
+  } catch (_) {}
   try {
     final origin = mobile.nameOrigin(
       localNickname: localNickname,
