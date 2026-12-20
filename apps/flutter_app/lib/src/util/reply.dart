@@ -23,6 +23,14 @@ String messageSenderLabelFromParts({
   required bool isOwn,
 }) {
   try {
+    final label = nodeApi.messageSenderLabelSync(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+    );
+    if (label != null) return label;
+  } catch (_) {}
+  try {
     return mobile.messageSenderLabel(
       senderNickname: senderNickname,
       peerId: peerId,
@@ -60,6 +68,10 @@ String _previewLine(String value) {
 /// Prefers the Rust-owned rule; falls back to the local mirror when RustLib is
 /// unavailable (e.g. widget tests).
 String quotedHeader(ReplyRef reply) {
+  try {
+    final header = nodeApi.quotedHeaderSync(reply: reply);
+    if (header != null) return header;
+  } catch (_) {}
   try {
     return mobile.quotedHeader(reply: reply);
   } catch (_) {
