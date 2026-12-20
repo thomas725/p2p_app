@@ -1145,6 +1145,12 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_edited_marker() {
+    let actual = methods::dispatch("editedMarker", json!(null)).expect("editedMarker");
+    assert_eq!(actual, json!("(edited)"));
+}
+
+#[test]
 fn dispatches_is_at_bottom_behavior() {
     let actual = methods::dispatch(
         "isAtBottom",
