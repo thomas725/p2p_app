@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       199 |
-| Total Rust Lines      |    61,544 |
-| Total Rust Chars      | 2,334,336 |
+| Total Rust Lines      |    61,558 |
+| Total Rust Chars      | 2,335,014 |
 | Avg Lines/Rust File   |       309 |
-| Avg Chars/Rust File   |    11,730 |
+| Avg Chars/Rust File   |    11,733 |
 | Total Dart Files      |        79 |
 | Total Dart Lines      |    40,817 |
 | Total Dart Chars      | 1,304,375 |
@@ -20,14 +20,14 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 283 files, 103,427 lines, 3,678,467 characters
+**Grand Total:** 283 files, 103,441 lines, 3,679,145 characters
 
 ## Rust Source Files
 
 | Folder                  | File                   | Depth | Chars | Lines | Testable | Covered | Purpose                                            |
 |:------------------------|:-----------------------|------:|------:|------:|---------:|--------:|---------------------------------------------------:|
 | /                       | build.rs               |     5 |  4068 |   117 |        - |       - | Build script                                       |
-| src                     | behavior.rs            |     6 | 18078 |   441 |        - |       - | Network behavior definitions                       |
+| src                     | behavior.rs            |     6 | 18756 |   455 |        - |       - | Network behavior definitions                       |
 | src                     | blocklist.rs           |     2 |  4185 |   110 |        - |       - | Source file                                        |
 | src                     | call_media.rs          |     3 |  8134 |   227 |        - |       - | Source file                                        |
 | src                     | calls.rs               |     3 |  3262 |    90 |        - |       - | Call session state machine (signaling)             |
@@ -226,7 +226,7 @@
 | src/web                 | shares.rs              |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs          |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 199 files, 61,544 lines, 2,334,336 characters
+**Total:** 199 files, 61,558 lines, 2,335,014 characters
 
 ## Rust Test Files
 
@@ -235,7 +235,7 @@
 | shared | logging_test_utils.rs              |    18 |   877 |     2 | Logging test helpers                  |
 | shared | tui_test_state.rs                  |   251 |  7341 |     6 | TUI test state builders               |
 | tests  | additional_coverage.rs             |   149 |  4558 |     2 | Additional coverage tests             |
-| tests  | behavior.rs                        |   286 |  8620 |     5 | behavior module tests                 |
+| tests  | behavior.rs                        |   319 |  9840 |     5 | behavior module tests                 |
 | tests  | contacts_search.rs                 |   106 |  3687 |     3 | Test file                             |
 | tests  | db.rs                              |   245 |  7356 |     3 | database module tests                 |
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
@@ -317,7 +317,7 @@
 | unit   | unit_nickname.rs                   |   297 | 10762 |     4 | Unit tests for nickname module        |
 | unit   | unit_peer_lookup.rs                |    85 |  2710 |     5 | Test file                             |
 | unit   | unit_peers.rs                      |   113 |  3428 |     3 | Unit tests for peers module           |
-| unit   | unit_relay.rs                      |    52 |  1451 |     2 | Test file                             |
+| unit   | unit_relay.rs                      |    51 |  1450 |     2 | Test file                             |
 | unit   | unit_reply.rs                      |   230 |  8222 |     3 | Test file                             |
 | unit   | unit_settings.rs                   |   279 |  8759 |     4 | Test file                             |
 | unit   | unit_shares.rs                     |  2148 | 78064 |     6 | shares module tests                   |
@@ -331,7 +331,7 @@
 | unit   | unit_types.rs                      |   523 | 16922 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2497 | 84754 |     9 | Test file                             |
 
-**Total:** 98 test files, 55,645 lines, 1,902,106 characters
+**Total:** 98 test files, 55,677 lines, 1,903,325 characters
 
 ## Dart Source Files
 

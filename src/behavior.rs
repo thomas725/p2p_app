@@ -133,9 +133,11 @@ pub struct AppBehaviour {
     #[cfg(feature = "nat")]
     pub dcutr: libp2p::dcutr::Behaviour,
     /// `UPnP` port mapping (when upnp feature is enabled): requests router port
-    /// mappings for listen addresses.
+    /// mappings for listen addresses. Disabled (`Toggle` off) in LAN-only
+    /// mode (US-051): like bootstrap/relays, LAN-only nodes must not reach
+    /// for the router WAN side.
     #[cfg(feature = "upnp")]
-    pub upnp: libp2p::upnp::tokio::Behaviour,
+    pub upnp: libp2p::swarm::behaviour::toggle::Toggle<libp2p::upnp::tokio::Behaviour>,
     /// Ping protocol for connection liveness: detects dead peers (e.g. a node
     /// that was killed without closing the connection) and closes the
     /// connection so `ConnectionClosed` fires and the peer is marked offline.
@@ -313,7 +315,7 @@ pub fn build_behaviour(
     let dcutr = libp2p::dcutr::Behaviour::new(key.public().to_peer_id());
 
     #[cfg(feature = "upnp")]
-    let upnp = libp2p::upnp::tokio::Behaviour::default();
+    let upnp = build_upnp();
 
     // Per-peer limit must exceed 1: AutoNAT dial-backs and DCUtR hole
     // punches open a second connection to a peer we are already connected
@@ -357,6 +359,18 @@ pub fn build_behaviour(
         upnp,
         ping,
         connection_limits,
+    })
+}
+
+/// `UPnP` port-mapping behaviour, toggled off in LAN-only mode (US-051) —
+/// like bootstrap/relays, LAN-only nodes must not reach for the router WAN.
+#[cfg(feature = "upnp")]
+fn build_upnp() -> libp2p::swarm::behaviour::toggle::Toggle<libp2p::upnp::tokio::Behaviour> {
+    libp2p::swarm::behaviour::toggle::Toggle::from(if crate::settings::lan_only() {
+        crate::net_diag::record_upnp_status("Disabled (LAN-only mode)");
+        None
+    } else {
+        Some(libp2p::upnp::tokio::Behaviour::default())
     })
 }
 

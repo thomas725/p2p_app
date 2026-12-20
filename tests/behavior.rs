@@ -284,3 +284,36 @@ fn test_direct_message_serialization_roundtrip() {
     assert_eq!(parsed.nickname.as_deref(), Some("Bob"));
     assert_eq!(parsed.ack_for.as_deref(), Some("orig-7"));
 }
+
+#[cfg(feature = "upnp")]
+#[serial]
+#[test]
+fn upnp_behaviour_is_off_in_lan_only_mode_and_on_otherwise() {
+    with_test_db(|| {
+        tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap()
+            .block_on(async {
+                let keypair = p2p_app::get_libp2p_identity().unwrap();
+
+                p2p_app::settings::set_lan_only(true).unwrap();
+                let lan_only = p2p_app::build_behaviour(
+                    &keypair,
+                    p2p_app::network::NetworkSize::Small,
+                    libp2p::relay::client::new(keypair.public().to_peer_id()).1,
+                )
+                .unwrap();
+                assert!(!lan_only.upnp.is_enabled(), "LAN-only must not map ports");
+
+                p2p_app::settings::set_lan_only(false).unwrap();
+                let normal = p2p_app::build_behaviour(
+                    &keypair,
+                    p2p_app::network::NetworkSize::Small,
+                    libp2p::relay::client::new(keypair.public().to_peer_id()).1,
+                )
+                .unwrap();
+                assert!(normal.upnp.is_enabled(), "UPnP stays on outside LAN-only");
+            });
+    });
+}
