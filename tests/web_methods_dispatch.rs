@@ -1068,6 +1068,19 @@ fn dispatches_unread_count_label() {
 }
 
 #[test]
+fn dispatches_chat_topic() {
+    let actual = methods::dispatch("chatTopic", json!(null)).expect("chatTopic");
+    assert_eq!(actual, json!(p2p_app::CHAT_TOPIC));
+}
+
+#[test]
+fn dispatches_peer_display_name_or_short_param_validation() {
+    let err = methods::dispatch("peerDisplayNameOrShort", json!({}))
+        .expect_err("missing params should fail parse");
+    assert!(err.contains("invalid params:"), "{err}");
+}
+
+#[test]
 fn dispatches_select_connected_peer() {
     let actual = methods::dispatch(
         "selectConnectedPeer",
