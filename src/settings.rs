@@ -171,6 +171,12 @@ pub fn public_dht_enabled() -> bool {
     public_dht_choice().is_enabled()
 }
 
+/// Whether the first-run DHT/encryption setup still needs to be shown.
+#[must_use]
+pub fn first_run_setup_needed() -> bool {
+    public_dht_choice() == PublicDhtChoice::Unset
+}
+
 /// Current DHT/discovery mode, with legacy-key migration.
 #[must_use]
 pub fn dht_mode() -> DhtMode {
