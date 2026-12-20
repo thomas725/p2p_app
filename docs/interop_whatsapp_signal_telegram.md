@@ -1,0 +1,195 @@
+# WhatsApp / Signal / Telegram interoperability (research)
+
+Status: **research / proposal** (not implemented). This document maps what is
+technically and legally possible, and how it could fit p2p_app's architecture.
+
+## Goal
+
+Let a p2p_app user exchange messages with contacts who use WhatsApp, Signal, or
+Telegram, without forcing those contacts to install p2p_app.
+
+This is desirable but **not the same problem for each network**:
+
+| Network | Official third-party interop | Unofficial bridge/client | Practical difficulty |
+|---|---|---|---|
+| WhatsApp | Yes, but EU-only, DMA-gated, Meta-approved partners, E2EE required | Possible (WhatsApp Web / Multi-Device libs), but ToS/risk/maintenance heavy | High |
+| Signal | No public interop program | Possible only as a linked/secondary device bridge; Signal has actively resisted interop | Very high |
+| Telegram | No DMA-style interop; Bot API is official for bots, not for impersonating a user account | MTProto user-client libs exist, but risky for normal user accounts | Medium for bots, high for user-account parity |
+
+## Constraints from this project's architecture
+
+p2p_app is not a centralized messenger. Relevant existing properties:
+
+- **Identity is local/libp2p** (`identity.rs`, `e2e_encryption.md`): peers are
+  libp2p peer IDs / account devices, not phone numbers.
+- **DMs are sealed libp2p payloads**; groups/broadcasts are plaintext by design.
+- **Store-and-forward is an outbox of sealed bytes** (`dm_outbox.rs`), not a
+  server inbox.
+- **Frontends are display/control surfaces** (TUI/Flutter/Web); protocol logic
+  belongs in Rust.
+- **Web frontend is a display client** (`web_frontend.md`), never a node.
+
+Implication: interoperability should be implemented as a Rust **bridge adapter
+layer** that maps external identities/messages to p2p_app conversations, not as
+frontend-specific hacks.
+
+## Option A — Official WhatsApp interoperability (EU DMA)
+
+WhatsApp has rolled out DMA third-party chats in Europe (one-to-one, then group
+chats with approved partners). This is the only official WhatsApp path.
+
+What it means:
+
+- Available to WhatsApp users in the European Region who opt in.
+- Third-party apps must be approved/onboarded by Meta and meet technical and
+  security requirements.
+- Meta requires the same level of end-to-end encryption as WhatsApp for
+  interoperable chats.
+- Current public evidence shows approved partners (BirdyChat/Haiket/Balsio era),
+  not arbitrary open-source self-hosted bridges.
+- Scope is still limited to supported chat features and rollout constraints.
+
+Fit for p2p_app:
+
+- **Only viable for an EU product effort with a legal/compliance track.**
+- p2p_app would need a WhatsApp interop adapter that speaks Meta's interop
+  interface, not WhatsApp Web scraping.
+- Good long-term direction for WhatsApp, but not something a small self-hosted
+  node can "just enable".
+
+Decision needed: do we want to pursue DMA partner onboarding for WhatsApp in EU,
+or only unofficial bridges?
+
+## Option B — Matrix/mautrix-style bridges (practical self-hosted path)
+
+The mature ecosystem for Signal/WhatsApp/Telegram bridging is Matrix bridges
+(notably mautrix). They work by running a bridge service that logs in to the
+external network and mirrors chats into another system.
+
+### WhatsApp (unofficial)
+
+- Typical mechanism: WhatsApp Multi-Device/Web protocol library.
+- mautrix-whatsapp is active (bridgev2).
+- Risk: unofficial; account/session restrictions and protocol churn.
+
+### Signal (unofficial)
+
+- Typical mechanism: link as a secondary Signal device (or use signal-cli/libsignal-backed tooling).
+- mautrix-signal is active (bridgev2).
+- Hard limits: bridge operator/homeserver can see decrypted bridged content;
+  Signal E2EE ends at the bridge device. Registration as a new primary account is
+  not supported by the bridge; linking is the normal path.
+- Signal has publicly opposed DMA-style interop weakening its model.
+
+### Telegram (unofficial/user-client or bot)
+
+- Bot API is official for bots; it cannot impersonate a normal user and only sees
+  bot-eligible messages.
+- MTProto user-client bridges can mirror normal chats but carry account-risk and
+  API/ToS complexity.
+- mautrix-telegram exists (Go rewrite/bridgev2 line per Matrix docs).
+
+### Architectural fit
+
+A Matrix bridge stack would solve protocol churn faster, but it introduces a
+Matrix homeserver/bridge operational dependency. That conflicts with p2p_app's
+small, self-hosted, no-central-server direction unless made optional.
+
+Possible shapes:
+
+1. **Embed/sidecar bridge process** (not recommended first): heavy ops, separate DB/runtime.
+2. **Bridge gateway service** (recommended for experiments): optional Rust service
+   that talks to mautrix/signal-cli/whatsapp libs and exposes a narrow local API
+   to p2p_app.
+3. **Native Rust adapters** (long-term): implement per-network adapters in Rust;
+   highest maintenance cost.
+
+## Recommended direction
+
+### Phase 0 — Document and scope (now)
+
+- Treat interoperability as **optional adapters**, off by default.
+- Keep p2p_app identity/protocol unchanged.
+- Define a common Rust `InteropAdapter` boundary.
+
+### Phase 1 — Telegram bot adapter (lowest risk)
+
+- Add a Telegram Bot API adapter for bot conversations/channels where appropriate.
+- Map Telegram chat/user IDs to p2p_app contact records with an explicit
+  `transport=telegram` namespace.
+- Do not claim user-account parity.
+
+### Phase 2 — Experimental Signal/WhatsApp linked-device bridge
+
+- Run as an explicit opt-in sidecar/gateway with clear warnings:
+  - external-network ToS/account risk;
+  - bridge sees decrypted content for bridged chats;
+  - not E2EE-equivalent to native p2p_app DMs.
+- Store mapping/state in a separate SQLite namespace/table set.
+- Surface bridge status in TUI/Flutter settings.
+
+### Phase 3 — WhatsApp DMA interop track (only if EU/compliance goal)
+
+- Legal/compliance/product decision first.
+- Implement Meta reference-offer client only for approved scope.
+
+## Proposed Rust design
+
+Add a transport abstraction (names illustrative):
+
+```rust
+pub enum ExternalTransport { TelegramBot, SignalBridge, WhatsAppBridge }
+
+pub struct ExternalIdentity {
+    pub transport: ExternalTransport,
+    pub external_id: String,   // phone/chat id, namespaced
+    pub display: String,
+}
+
+pub trait InteropAdapter {
+    fn send(&self, to: &ExternalIdentity, msg: Outbound) -> Result<()>;
+    fn poll_events(&self) -> Result<Vec<Inbound>>;
+}
+```
+
+Rules:
+
+- Never mix external IDs with libp2p peer IDs.
+- Persist mapping as `external_contacts` / `external_messages` tables, not by
+  overloading `peers.peer_id`.
+- Preserve provenance (`transport`, external id, bridge account) in UI.
+- Apply existing blocklist/notification policy after mapping.
+- Make all secrets/config opt-in and local-only; never upload.
+
+## Security / privacy / UX warnings (must be explicit)
+
+- Bridged chats are **not** the same as p2p_app native E2EE DMs.
+- A Signal/WhatsApp bridge that links a device can read bridged messages.
+- Phone-number networks leak metadata different from libp2p peer IDs.
+- Unofficial clients may violate ToS or break without notice.
+- EU DMA interop is region/partner/feature constrained.
+
+## Suggested backlog items
+
+- [ ] Design `external_contacts` schema and transport namespace.
+- [ ] Telegram Bot adapter (send/receive text/media subset).
+- [ ] Bridge gateway protocol (local JSON-RPC/HTTP) for Signal/WhatsApp sidecars.
+- [ ] Settings UI: enable adapter, show account/link status, show warnings.
+- [ ] Message provenance labels in TUI/Flutter/Web.
+- [ ] Threat-model doc update for bridged transports.
+
+## Sources
+
+- WhatsApp DMA third-party chats (EU), Nov 14, 2025: https://about.fb.com/news/2025/11/messaging-interoperability-whatsapp-enables-third-party-chats-for-users-in-europe/
+- WhatsApp third-party group chats (EU), Dec 4, 2026: https://about.fb.com/news/2026/12/messaging-interoperability-whatsapp-brings-group-messaging-to-third-party-chats-in-europe/
+- European Commission DMA messaging interoperability: https://digital-markets-act.ec.europa.eu/developer-portal/messaging-interoperability_en
+- Commission DMA review (Apr 28, 2026): https://digital-strategy.ec.europa.eu/en/news/review-highlights-digital-markets-act-remains-fit-purpose-and-has-positive-impact
+- BEREC opinion on Meta reference offers (Mar 2025): https://www.berec.europa.eu/system/files/2025-03/BoR%20%2825%29%2021%20BEREC%20Opinion%20on%20Meta%27s%20reference%20offers.pdf
+- Matrix bridge overview (mautrix status/risks): https://matrixdocs.github.io/docs/bridges/overview
+- mautrix-signal docs (linked device, bridge sees plaintext): https://matrixdocs.github.io/docs/bridges/signal
+- mautrix backfill behavior: https://docs.mau.fi/bridges/general/backfill.html
+- Meta DMA compliance report (interoperability work): https://transparency.meta.com/sr/meta-compliance-report-2025
+
+*Notes:* The WhatsApp DMA rollout is real but constrained (EU, opt-in, approved
+partners, E2EE requirement). Signal/Telegram do not offer equivalent open
+user-to-user interop; practical non-DMA paths are bridges with explicit risks.
