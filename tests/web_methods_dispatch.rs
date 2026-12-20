@@ -1145,6 +1145,13 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_short_id_tail_behavior() {
+    let actual = methods::dispatch("shortIdTail", json!({"id":"0123456789abcdef","max":8}))
+        .expect("shortIdTail");
+    assert_eq!(actual, json!("89abcdef"));
+}
+
+#[test]
 fn dispatches_chat_topic() {
     let actual = methods::dispatch("chatTopic", json!(null)).expect("chatTopic");
     assert_eq!(actual, json!(p2p_app::CHAT_TOPIC));
