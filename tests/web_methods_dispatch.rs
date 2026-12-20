@@ -1145,6 +1145,26 @@ fn dispatches_name_origin_behavior() {
 }
 
 #[test]
+fn dispatches_delete_message_confirm_strings() {
+    let title = methods::dispatch("deleteMessageConfirmTitle", json!({"count": 1})).expect("title");
+    assert_eq!(title, json!("Delete message?"));
+    let title_many =
+        methods::dispatch("deleteMessageConfirmTitle", json!({"count": 2})).expect("title many");
+    assert_eq!(title_many, json!("Delete 2 messages?"));
+    let body = methods::dispatch("deleteMessageConfirmBody", json!({})).expect("body");
+    assert_eq!(
+        body,
+        json!(
+            "This hides the message only on this device. Other people keep their copies; no retraction is sent."
+        )
+    );
+    let del = methods::dispatch("deleteMessageConfirmButton", json!({})).expect("delete");
+    assert_eq!(del, json!("Delete"));
+    let cancel = methods::dispatch("deleteMessageCancelButton", json!({})).expect("cancel");
+    assert_eq!(cancel, json!("Cancel"));
+}
+
+#[test]
 fn dispatches_message_sender_label_behavior() {
     let actual = methods::dispatch(
         "messageSenderLabel",
