@@ -234,6 +234,34 @@ void main() {
     );
   });
 
+  testWidgets('cancelled scan can be followed by paste accept', (tester) async {
+    _useTallSurface(tester);
+    final previousScanner = scanInviteQrOverride;
+    scanInviteQrOverride = (_) async => null;
+    addTearDown(() => scanInviteQrOverride = previousScanner);
+
+    await tester.pumpWidget(_app());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('direct-invite-scan')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('direct-invite-accept')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const Key('direct-invite-input')),
+      '{"signed":"pasted-after-cancel"}',
+    );
+    await tester.tap(find.byKey(const Key('direct-invite-accept-confirm')));
+    await tester.pumpAndSettle();
+
+    final acceptCalls = fake.calls
+        .where((call) => call.method == 'acceptDirectInvite')
+        .toList();
+    expect(acceptCalls, hasLength(1));
+    expect(acceptCalls.single.argument, '{"signed":"pasted-after-cancel"}');
+  });
+
   testWidgets('generate then scan flow accepts the same invite', (
     tester,
   ) async {
