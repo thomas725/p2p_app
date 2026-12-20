@@ -275,7 +275,7 @@
 | tests  | tui_tabs.rs                        |    54 |  1888 |     2 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |  1250 | 40973 |     5 | Test file                             |
+| tests  | web_methods_dispatch.rs            |  1302 | 42919 |     5 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -330,7 +330,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 94 test files, 56,002 lines, 1,914,325 characters
+**Total:** 94 test files, 56,054 lines, 1,916,271 characters
 
 ## Dart Source Files
 
@@ -486,7 +486,7 @@
 | widget  | peer_info_test.dart                     |   535 | 16104 |     9 | Peer Info widget tests                |
 | widget  | public_dht_test.dart                    |   217 |  6137 |     9 | Dart test file                        |
 | widget  | settings_dial_peer_test.dart            |   152 |  4838 |     6 | Dart test file                        |
-| widget  | settings_direct_invite_test.dart        |   290 | 10004 |     4 | Dart test file                        |
+| widget  | settings_direct_invite_test.dart        |   318 | 11031 |     4 | Dart test file                        |
 | widget  | settings_network_peers_test.dart        |   156 |  4975 |     4 | Dart test file                        |
 | widget  | settings_test.dart                      |   977 | 29989 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart               |   300 |  9560 |     6 | Dart test file                        |
@@ -497,7 +497,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 62 test files, 23,621 lines, 742,109 characters
+**Total:** 62 test files, 23,649 lines, 743,136 characters
 
 ## Kotlin Source Files
 
