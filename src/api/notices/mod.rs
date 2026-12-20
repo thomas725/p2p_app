@@ -163,6 +163,12 @@ pub fn network_peer_saved_notice() -> String {
     crate::fmt::network_peer_saved_notice().to_owned()
 }
 
+/// First-run prompt shown when DHT choice is unset.
+#[must_use]
+pub fn first_run_setup_notice() -> String {
+    crate::fmt::first_run_setup_notice().to_owned()
+}
+
 /// Canonical error text shown when a network peer cannot be saved.
 #[must_use]
 pub fn network_peer_not_saved_notice(error: &str) -> String {

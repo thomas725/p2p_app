@@ -63,6 +63,7 @@ pub(super) fn peer_action_notices(method: &str, params: Value) -> Result<Value, 
 pub(super) fn settings_notices(method: &str, params: Value) -> Result<Value, String> {
     match method {
         "networkPeerSavedNotice" => ok(api::network_peer_saved_notice()),
+        "firstRunSetupNotice" => ok(api::first_run_setup_notice()),
         "settingsNotificationNotSavedNotice" => {
             error_notice(params, api::settings_notification_not_saved_notice)
         }

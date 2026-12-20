@@ -1279,6 +1279,12 @@ fn dispatches_short_id_tail_behavior() {
 }
 
 #[test]
+fn dispatches_first_run_setup_notice() {
+    let actual = methods::dispatch("firstRunSetupNotice", json!(null)).expect("firstRunSetupNotice");
+    assert_eq!(actual, json!(p2p_app::fmt::first_run_setup_notice()));
+}
+
+#[test]
 fn dispatches_chat_topic() {
     let actual = methods::dispatch("chatTopic", json!(null)).expect("chatTopic");
     assert_eq!(actual, json!(p2p_app::CHAT_TOPIC));

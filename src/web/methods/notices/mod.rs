@@ -74,6 +74,7 @@ pub(super) fn is_notice_method(method: &str) -> bool {
                 | "settingsDhtAddressesNotSavedNotice"
                 | "settingsThemeNotSavedNotice"
                 | "networkPeerSavedNotice"
+                | "firstRunSetupNotice"
                 | "networkPeerNotSavedNotice"
                 | "networkPeerNotRemovedNotice"
                 | "dialingPeerNotice"
@@ -239,7 +240,8 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         | "settingsThemeNotSavedNotice"
         | "networkPeerNotSavedNotice"
         | "networkPeerNotRemovedNotice"
-        | "networkPeerSavedNotice" => settings_notices(method, params),
+        | "networkPeerSavedNotice"
+        | "firstRunSetupNotice" => settings_notices(method, params),
         "dialingPeerNotice"
         | "dialPeerFailedNotice"
         | "peerLookupStartedNotice"
