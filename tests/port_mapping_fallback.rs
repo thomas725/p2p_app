@@ -47,6 +47,20 @@ fn external_multiaddr_formats_per_protocol() {
 }
 
 #[test]
+fn pcp_map_request_tcp_layout_matches_rfc6887() {
+    use p2p_app::port_mapping_fallback::pcp_map_request;
+    let client: Ipv4Addr = "10.0.0.5".parse().unwrap();
+    let nonce = [1_u8; 12];
+    let req = pcp_map_request(1200, client, Protocol::TCP, 8080, nonce);
+    assert_eq!(req[1], 1); // MAP
+    assert_eq!(&req[4..8], &1200_u32.to_be_bytes());
+    assert_eq!(&req[20..24], &[10, 0, 0, 5]);
+    assert_eq!(req[36], 6); // TCP
+    assert_eq!(&req[40..42], &8080_u16.to_be_bytes());
+    assert_eq!(&req[42..44], &8080_u16.to_be_bytes());
+}
+
+#[test]
 fn pcp_map_request_layout_matches_rfc6887() {
     use p2p_app::port_mapping_fallback::pcp_map_request;
     let client: Ipv4Addr = "192.168.1.99".parse().unwrap();
