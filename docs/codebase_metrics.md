@@ -4,11 +4,11 @@
 
 | Metric                |     Value |
 |:----------------------|:----------|
-| Total Rust Files      |       203 |
-| Total Rust Lines      |    62,977 |
-| Total Rust Chars      | 2,390,029 |
-| Avg Lines/Rust File   |       310 |
-| Avg Chars/Rust File   |    11,773 |
+| Total Rust Files      |       204 |
+| Total Rust Lines      |    62,980 |
+| Total Rust Chars      | 2,390,087 |
+| Avg Lines/Rust File   |       308 |
+| Avg Chars/Rust File   |    11,716 |
 | Total Dart Files      |        91 |
 | Total Dart Lines      |    42,058 |
 | Total Dart Chars      | 1,342,082 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 299 files, 106,101 lines, 3,771,867 characters
+**Grand Total:** 300 files, 106,104 lines, 3,771,925 characters
 
 ## Rust Source Files
 
@@ -217,11 +217,12 @@
 | src/web                 | groups.rs                |     4 |  1289 |    39 |        - |       - | Group management & persistence                     |
 | src/web                 | identity.rs              |     4 |  2202 |    61 |        - |       - | Users, account keys & device bindings              |
 | src/web                 | location.rs              |     4 |  3350 |    90 |        - |       - | Source file                                        |
+| src/web                 | location.rs              |     3 |  6933 |   262 |        - |       - | Source file                                        |
 | src/web                 | messages.rs              |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
 | src/web                 | methods.rs               |     5 | 22068 |   636 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                   |     4 | 11094 |   266 |        - |       - | Module declarations                                |
 | src/web                 | mod.rs                   |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
-| src/web                 | mod.rs                   |     3 | 14747 |   561 |        - |       - | Module declarations                                |
+| src/web                 | mod.rs                   |     1 |  7872 |   302 |        - |       - | Module declarations                                |
 | src/web                 | network_config.rs        |     4 |  1660 |    48 |        - |       - | Source file                                        |
 | src/web                 | node_state.rs            |     3 |  2388 |    60 |        - |       - | Source file                                        |
 | src/web                 | placeholders.rs          |     3 |  4026 |    79 |        - |       - | Source file                                        |
@@ -230,7 +231,7 @@
 | src/web                 | shares.rs                |     1 |  2626 |   109 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 203 files, 62,977 lines, 2,390,029 characters
+**Total:** 204 files, 62,980 lines, 2,390,087 characters
 
 ## Rust Test Files
 
