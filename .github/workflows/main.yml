@@ -81,6 +81,24 @@ jobs:
           exit $CLIPPY_EXIT
         continue-on-error: true
       
+      - name: Check FRB generated bindings are up to date
+        run: |
+          set +e
+          (
+            set -e
+            cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
+            flutter_rust_bridge_codegen generate
+            python3 scripts/normalize_frb_generated.py
+            cargo fmt --all
+            rm -f src/frb_generated.h
+            git diff --exit-code -- src/frb_generated.rs apps/flutter_app/lib/src/rust
+          ) 2>&1 | tee .github/ci-logs/frb-codegen.log
+          FRB_EXIT=${PIPESTATUS[0]}
+          set -e
+          echo "Exit code: $FRB_EXIT" >> .github/ci-logs/frb-codegen.log
+          exit $FRB_EXIT
+        continue-on-error: true
+      
       # ============================================================
       # PHASE 2: Test + Build (once)
       # ============================================================
@@ -171,7 +189,7 @@ jobs:
           # Every check above appends its own `Exit code: N` to its log. Collect
           # those here so the report leads with a verdict instead of making the
           # reader grep ~2k lines of output for the outcome.
-          CHECKS=(fmt clippy test build minimal audit doclinks docs)
+          CHECKS=(fmt clippy frb-codegen test build minimal audit doclinks docs)
           declare -A EXIT_CODES STATUS
           FAILED=0
           for name in "${CHECKS[@]}"; do
@@ -249,6 +267,7 @@ jobs:
           phase_header "Phase 1 - Code Quality"
           append_log fmt
           append_log clippy
+          append_log frb-codegen
 
           phase_header "Phase 2 - Test & Build"
           append_log test
