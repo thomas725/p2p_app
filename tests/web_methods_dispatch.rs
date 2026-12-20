@@ -1179,6 +1179,13 @@ fn dispatches_message_sender_label_behavior() {
     )
     .expect("messageSenderLabel own");
     assert_eq!(own, json!("Me"));
+
+    let unknown = methods::dispatch(
+        "messageSenderLabel",
+        json!({"senderNickname":null,"peerId":"0123456789abcdef","isOwn":false}),
+    )
+    .expect("messageSenderLabel fallback");
+    assert_eq!(unknown, json!("89abcdef"));
 }
 
 #[test]
