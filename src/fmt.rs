@@ -257,3 +257,8 @@ pub fn to_lower_hex(bytes: &[u8]) -> String {
     }
     out
 }
+
+/// First-run prompt shown when DHT choice is unset.
+pub fn first_run_setup_notice() -> &'static str {
+    "First-run setup: open Settings and choose DHT mode (Off/Public/Private) and encryption mode. Defaults remain local/off until chosen."
+}
