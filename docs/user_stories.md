@@ -136,6 +136,9 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Appearance:** As a user, I can choose a theme/accent and see the same
   Rust-owned options across frontends. (theme settings tests; Flutter Settings;
   TUI Settings)
+- **Database encryption mode:** As a user, I can see and change the local
+  database encryption mode (when supported by the build) from supported
+  frontends. (DB encryption tests; Settings UI)
 
 ## Diagnostics & logs
 - **Logs:** As a user, I can inspect recent logs, see the current log count,
