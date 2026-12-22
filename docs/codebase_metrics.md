@@ -9,18 +9,18 @@
 | Total Rust Chars      | 2,390,266 |
 | Avg Lines/Rust File   |       308 |
 | Avg Chars/Rust File   |    11,716 |
-| Total Dart Files      |        93 |
-| Total Dart Lines      |    42,071 |
-| Total Dart Chars      | 1,342,516 |
-| Avg Lines/Dart File   |       452 |
-| Avg Chars/Dart File   |    14,435 |
+| Total Dart Files      |        94 |
+| Total Dart Lines      |    42,074 |
+| Total Dart Chars      | 1,342,570 |
+| Avg Lines/Dart File   |       447 |
+| Avg Chars/Dart File   |    14,282 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 302 files, 106,123 lines, 3,772,538 characters
+**Grand Total:** 303 files, 106,126 lines, 3,772,592 characters
 
 ## Rust Source Files
 
@@ -373,6 +373,7 @@
 | lib/src/rust | settings.dart                     |     5 |  1838 |    56 |        - |       - | Settings screen                  |
 | lib/src/rust | shares.dart                       |     5 |  4405 |   159 |        - |       - | Dart source file                 |
 | lib/src/rust | theme.dart                        |     5 |  1851 |    68 |        - |       - | Dart source file                 |
+| lib          | broadcast_chat.dart               |    12 |  5829 |   171 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                  |     9 | 16054 |   499 |        - |       - | Call overlay screen              |
 | lib          | contact_list.dart                 |    13 | 27112 |   807 |        - |       - | Contacts roster screen           |
 | lib          | contact_nickname_dialog.dart      |     9 |  3487 |   115 |        - |       - | Dart source file                 |
@@ -387,7 +388,7 @@
 | lib          | location_share.dart               |    10 | 14445 |   446 |        - |       - | Dart source file                 |
 | lib          | location_track.dart               |    13 |  8109 |   262 |        - |       - | Dart source file                 |
 | lib          | log_tab.dart                      |    10 |  5119 |   175 |        - |       - | Log tab screen                   |
-| lib          | messages.dart                     |    13 | 49443 |  1508 |        - |       - | Shared chat widgets              |
+| lib          | messages.dart                     |    13 | 43668 |  1340 |        - |       - | Shared chat widgets              |
 | lib          | messages_bubble_widgets.dart      |    11 |  7379 |   258 |        - |       - | Dart source file                 |
 | lib          | nav_bar.dart                      |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                    |     9 | 18097 |   529 |        - |       - | Peer Info screen                 |
@@ -431,7 +432,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 93 files, 42,071 lines, 1,342,516 characters
+**Total:** 94 files, 42,074 lines, 1,342,570 characters
 
 ## Dart Test Files
 
