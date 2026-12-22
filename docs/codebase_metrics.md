@@ -9,18 +9,18 @@
 | Total Rust Chars      | 2,390,266 |
 | Avg Lines/Rust File   |       308 |
 | Avg Chars/Rust File   |    11,716 |
-| Total Dart Files      |        97 |
-| Total Dart Lines      |    42,083 |
-| Total Dart Chars      | 1,342,738 |
-| Avg Lines/Dart File   |       433 |
-| Avg Chars/Dart File   |    13,842 |
+| Total Dart Files      |        98 |
+| Total Dart Lines      |    42,091 |
+| Total Dart Chars      | 1,342,955 |
+| Avg Lines/Dart File   |       429 |
+| Avg Chars/Dart File   |    13,703 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 306 files, 106,135 lines, 3,772,760 characters
+**Grand Total:** 307 files, 106,143 lines, 3,772,977 characters
 
 ## Rust Source Files
 
@@ -377,7 +377,8 @@
 | lib          | call_screen.dart                  |     9 | 16054 |   499 |        - |       - | Call overlay screen              |
 | lib          | contact_list.dart                 |    13 | 27112 |   807 |        - |       - | Contacts roster screen           |
 | lib          | contact_nickname_dialog.dart      |     9 |  3487 |   115 |        - |       - | Dart source file                 |
-| lib          | dm_chat.dart                      |     8 | 30841 |   867 |        - |       - | Direct-message chat screen       |
+| lib          | dm_chat.dart                      |     8 | 27876 |   779 |        - |       - | Direct-message chat screen       |
+| lib          | dm_chat_location.dart             |     6 |  3182 |    96 |        - |       - | Dart source file                 |
 | lib          | group_chat.dart                   |     8 | 16102 |   464 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                   |     9 |  9373 |   310 |        - |       - | Group list screen                |
 | lib          | home.dart                         |    10 | 49755 |  1397 |        - |       - | App shell & broadcast chat       |
@@ -435,7 +436,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 97 files, 42,083 lines, 1,342,738 characters
+**Total:** 98 files, 42,091 lines, 1,342,955 characters
 
 ## Dart Test Files
 
