@@ -27,6 +27,8 @@ import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
+part 'dm_chat_location.dart';
+
 /// How long an incoming "is typing" indicator stays visible without a refresh.
 const _typingTtl = Duration(seconds: 3);
 
@@ -121,6 +123,8 @@ class _DmChatScreenState extends State<DmChatScreen>
   LocationAdapter? _sessionAdapter;
   int _locationSequence = 0;
   String? _locationError;
+
+  void _mutate(VoidCallback fn) => setState(fn);
 
   void _onReply(int index) async {
     if (index < 0 || index >= _messages.length) return;
@@ -546,98 +550,6 @@ class _DmChatScreenState extends State<DmChatScreen>
       ..showSnackBar(
         SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
       );
-  }
-
-  void _onLocationLinkError(String message) => _showSnack(message);
-
-  void _reportLocationError(String message) {
-    if (mounted) setState(() => _locationError = message);
-    _showSnack(message);
-  }
-
-  /// Open the share dialog. Rust supplies defaults and recipients; the dialog
-  /// returns only the user's choices, and the controller created here owns the
-  /// live session for as long as this DM screen is open.
-  Future<void> _openLocationShare() async {
-    final adapter = (widget.locationAdapterFactory ?? createLocationAdapter)();
-    final active = _locationSession;
-    await showDialog<LocationShareConfig>(
-      context: context,
-      builder: (_) => LocationShareDialog(
-        adapter: adapter,
-        loadDefaults: nodeApi.getLocationDefaults,
-        saveDefaults: (input) => nodeApi.setLocationDefaults(input: input),
-        loadRecipients: nodeApi.listLocationRecipients,
-        onOnce: (config) => _startLocation(config, adapter, once: true),
-        onStart: (config) => _startLocation(config, adapter, once: false),
-        onStop: _stopLocation,
-        active: active?.active ?? false,
-        activeLabel: active == null
-            ? null
-            : 'Sharing location · sample ${active.sequence}',
-      ),
-    );
-    // A dialog cancelled without adopting the adapter must release it.
-    if (!identical(_sessionAdapter, adapter)) unawaited(adapter.close());
-  }
-
-  Future<void> _startLocation(
-    LocationShareConfig config,
-    LocationAdapter adapter, {
-    required bool once,
-  }) async {
-    late final LocationSessionController session;
-    session = LocationSessionController(
-      api: nodeApi,
-      adapter: adapter,
-      config: config,
-      onError: _reportLocationError,
-      onSent: (_) {
-        if (!identical(_locationSession, session) || !mounted) return;
-        setState(() => _locationSequence = session.sequence);
-      },
-      onFinished: () {
-        if (!identical(_locationSession, session) || !mounted) return;
-        setState(() {
-          _locationSession = null;
-          _sessionAdapter = null;
-        });
-      },
-    );
-    setState(() {
-      _locationSession?.dispose();
-      _locationSession = session;
-      _sessionAdapter = adapter;
-      _locationSequence = 0;
-      _locationError = null;
-    });
-    if (once) {
-      await session.startOnce();
-    } else {
-      await session.startContinued();
-    }
-    if (mounted) setState(() => _locationSequence = session.sequence);
-  }
-
-  Future<void> _stopLocation() async {
-    final session = _locationSession;
-    if (session == null) return;
-    await session.stop();
-    if (mounted) setState(() {});
-  }
-
-  /// Open this sender's device-scoped track. The DM partner is never resolved
-  /// through a user/contact: the stable peer id is the only key Rust needs.
-  void _openLocationTrack() {
-    Navigator.push(
-      context,
-      MaterialPageRoute<void>(
-        builder: (_) => LocationTrackScreen(
-          peerId: _peerId,
-          deviceLabel: _peer.displayName,
-        ),
-      ),
-    );
   }
 
   /// Open the tapped message sender's Peer Info. The host (HomeScreen) usually
