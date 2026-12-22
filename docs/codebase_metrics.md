@@ -9,18 +9,18 @@
 | Total Rust Chars      | 2,390,266 |
 | Avg Lines/Rust File   |       308 |
 | Avg Chars/Rust File   |    11,716 |
-| Total Dart Files      |        92 |
-| Total Dart Lines      |    42,063 |
-| Total Dart Chars      | 1,342,243 |
-| Avg Lines/Dart File   |       457 |
-| Avg Chars/Dart File   |    14,589 |
+| Total Dart Files      |        93 |
+| Total Dart Lines      |    42,071 |
+| Total Dart Chars      | 1,342,516 |
+| Avg Lines/Dart File   |       452 |
+| Avg Chars/Dart File   |    14,435 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 301 files, 106,115 lines, 3,772,265 characters
+**Grand Total:** 302 files, 106,123 lines, 3,772,538 characters
 
 ## Rust Source Files
 
@@ -379,9 +379,10 @@
 | lib          | dm_chat.dart                      |     8 | 30841 |   867 |        - |       - | Direct-message chat screen       |
 | lib          | group_chat.dart                   |     8 | 16102 |   464 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                   |     9 |  9373 |   310 |        - |       - | Group list screen                |
-| lib          | home.dart                         |    11 | 58375 |  1621 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                         |    10 | 49755 |  1397 |        - |       - | App shell & broadcast chat       |
 | lib          | home_incoming.dart                |     4 |  2191 |    73 |        - |       - | Dart source file                 |
 | lib          | home_navigation.dart              |    10 | 14841 |   397 |        - |       - | Dart source file                 |
+| lib          | home_swarm_events.dart            |    11 |  8893 |   232 |        - |       - | Dart source file                 |
 | lib          | identity_prompts.dart             |     6 |  3087 |    96 |        - |       - | Dart source file                 |
 | lib          | location_share.dart               |    10 | 14445 |   446 |        - |       - | Dart source file                 |
 | lib          | location_track.dart               |    13 |  8109 |   262 |        - |       - | Dart source file                 |
@@ -430,7 +431,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 92 files, 42,063 lines, 1,342,243 characters
+**Total:** 93 files, 42,071 lines, 1,342,516 characters
 
 ## Dart Test Files
 
