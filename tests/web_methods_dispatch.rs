@@ -1199,6 +1199,16 @@ fn dispatches_delete_message_confirm_strings() {
 }
 
 #[test]
+fn dispatches_quoted_header_behavior() {
+    let actual = methods::dispatch(
+        "quotedHeader",
+        json!({"reply":{"msgId":"m1","sender":"Alice","preview":"hello"}}),
+    )
+    .expect("quotedHeader");
+    assert_eq!(actual, json!("↳ Alice: hello"));
+}
+
+#[test]
 fn dispatches_message_sender_label_behavior() {
     let actual = methods::dispatch(
         "messageSenderLabel",
