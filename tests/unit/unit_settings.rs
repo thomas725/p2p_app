@@ -289,3 +289,14 @@ fn dht_mode_next_cycles_and_parse_roundtrips() {
     assert_eq!(DhtMode::parse("  PUBLIC "), Some(DhtMode::Public));
     assert_eq!(DhtMode::parse("unknown"), None);
 }
+
+#[test]
+#[serial]
+fn api_set_dht_mode_persists_valid_mode() {
+    with_test_db(|| {
+        crate::api::set_dht_mode("off").expect("set off");
+        assert_eq!(dht_mode(), DhtMode::Off);
+        crate::api::set_dht_mode("private").expect("set private");
+        assert_eq!(dht_mode(), DhtMode::Private);
+    });
+}
