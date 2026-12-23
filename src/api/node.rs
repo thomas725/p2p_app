@@ -131,6 +131,13 @@ pub fn get_dht_mode() -> String {
     crate::settings::dht_mode().as_str().to_string()
 }
 
+/// Human-readable label for a DHT/discovery mode.
+#[must_use]
+#[flutter_rust_bridge::frb(ignore)]
+pub fn dht_mode_label(mode: &str) -> String {
+    crate::fmt::dht_mode_label(mode).to_owned()
+}
+
 /// Human-readable subtitle for a DHT/discovery mode.
 #[must_use]
 pub fn dht_mode_subtitle(mode: &str) -> String {

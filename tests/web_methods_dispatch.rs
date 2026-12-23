@@ -1262,6 +1262,15 @@ fn dispatches_dht_mode_subtitle_behavior() {
 }
 
 #[test]
+fn dispatches_dht_mode_label_behavior() {
+    let actual = methods::dispatch("dhtModeLabel", json!({"mode":"off"})).expect("dhtModeLabel");
+    assert_eq!(actual, json!("Off"));
+    let mixed =
+        methods::dispatch("dhtModeLabel", json!({"mode":" private "})).expect("dhtModeLabel mixed");
+    assert_eq!(mixed, json!("Private"));
+}
+
+#[test]
 fn dispatches_format_logs_for_copy_behavior() {
     let actual = methods::dispatch("formatLogsForCopy", json!({"logs":["a","b"]}))
         .expect("formatLogsForCopy");

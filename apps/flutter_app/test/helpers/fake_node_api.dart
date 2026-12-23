@@ -849,6 +849,10 @@ class FakeNodeApi implements NodeApi {
   String dhtMode = 'public';
 
   @override
+  Future<String> dhtModeLabel({required String mode}) async =>
+      dhtModeLabelFallback(mode);
+
+  @override
   Future<String> dhtModeSubtitle({required String mode}) async =>
       dhtModeSubtitleFallback(mode);
 

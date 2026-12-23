@@ -254,6 +254,9 @@ abstract class NodeApi {
   /// DHT/discovery mode: `off`, `public`, or `private`.
   Future<String> getDhtMode();
 
+  /// Human-readable label for a DHT/discovery mode.
+  Future<String> dhtModeLabel({required String mode});
+
   /// Human-readable subtitle for a DHT/discovery mode.
   Future<String> dhtModeSubtitle({required String mode});
 
@@ -1038,5 +1041,18 @@ String dhtModeSubtitleFallback(String mode) {
     case 'public':
     default:
       return 'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.';
+  }
+}
+
+/// Fallback mirror of `src/fmt.rs::dht_mode_label` for FRB-less/test use.
+String dhtModeLabelFallback(String mode) {
+  switch (mode.trim().toLowerCase()) {
+    case 'off':
+      return 'Off';
+    case 'private':
+      return 'Private';
+    case 'public':
+    default:
+      return 'Public';
   }
 }

@@ -264,6 +264,12 @@ pub const fn first_run_setup_notice() -> &'static str {
     "First-run setup: open Settings and choose DHT mode (Off/Public/Private) and encryption mode. Defaults remain local/off until chosen."
 }
 
+/// Human-readable label for a DHT/discovery mode.
+#[must_use]
+pub fn dht_mode_label(mode: &str) -> &'static str {
+    crate::settings::DhtMode::parse(mode).map_or("Public", crate::settings::DhtMode::label)
+}
+
 /// Human-readable subtitle for a DHT/discovery mode.
 #[must_use]
 pub fn dht_mode_subtitle(mode: &str) -> &'static str {

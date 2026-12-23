@@ -1,7 +1,7 @@
 //! Integration coverage for small formatting/helper functions.
 
 use p2p_app::files::{
-    MessageAttachment, file_chip, format_file_size, hash_bytes, is_valid_file_id, total_chunks,
+    file_chip, format_file_size, hash_bytes, is_valid_file_id, total_chunks, MessageAttachment,
 };
 use p2p_app::fmt::{
     format_ping_loss, format_rtt, now_timestamp, parse_last_seen_ms, peer_id_suffix, short_id_tail,
@@ -71,6 +71,14 @@ fn dht_mode_subtitle_covers_modes() {
     // Case-insensitive, like DhtMode::parse.
     assert!(p2p_app::fmt::dht_mode_subtitle(" OFF ").contains("disable DHT"));
     assert!(p2p_app::fmt::dht_mode_subtitle("Private").contains("Private"));
+}
+
+#[test]
+fn dht_mode_label_covers_modes() {
+    assert_eq!(p2p_app::fmt::dht_mode_label("off"), "Off");
+    assert_eq!(p2p_app::fmt::dht_mode_label("private"), "Private");
+    assert_eq!(p2p_app::fmt::dht_mode_label("public"), "Public");
+    assert_eq!(p2p_app::fmt::dht_mode_label(" OFF "), "Off");
 }
 
 #[test]

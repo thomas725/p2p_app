@@ -24,6 +24,10 @@ pub(super) fn network_config(method: &str, params: Value) -> Result<Value, Strin
             let p: LanOnlyParams = parse(params)?;
             json(api::set_lan_only(p.enabled))
         }
+        "dhtModeLabel" => {
+            let p: DhtModeParams = parse(params)?;
+            ok(api::dht_mode_label(&p.mode))
+        }
         "dhtModeSubtitle" => {
             let p: DhtModeParams = parse(params)?;
             ok(api::dht_mode_subtitle(&p.mode))

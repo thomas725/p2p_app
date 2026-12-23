@@ -916,6 +916,10 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<String> dhtModeLabel({required String mode}) async =>
+      await _call('dhtModeLabel', {'mode': mode}) as String;
+
+  @override
   Future<String> dhtModeSubtitle({required String mode}) async =>
       await _call('dhtModeSubtitle', {'mode': mode}) as String;
 
