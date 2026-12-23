@@ -288,6 +288,9 @@ fn dht_mode_next_cycles_and_parse_roundtrips() {
     }
     assert_eq!(DhtMode::parse("  PUBLIC "), Some(DhtMode::Public));
     assert_eq!(DhtMode::parse("unknown"), None);
+    assert_eq!(DhtMode::Off.label(), "Off");
+    assert_eq!(DhtMode::Public.label(), "Public");
+    assert_eq!(DhtMode::Private.label(), "Private");
 }
 
 #[test]

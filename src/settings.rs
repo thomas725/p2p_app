@@ -139,6 +139,16 @@ impl DhtMode {
         }
     }
 
+    /// Human-readable display label.
+    #[must_use]
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Off => "Off",
+            Self::Public => "Public",
+            Self::Private => "Private",
+        }
+    }
+
     /// Parse a stored/frontend label.
     #[must_use]
     pub fn parse(value: &str) -> Option<Self> {
