@@ -134,6 +134,11 @@ What this means compared to WhatsApp/Signal/Telegram:
   c-toxcore compatibility covers baseline Tox chats/files/calls; full "works
   like Trifa" interop would also need to decide which of these fork extensions to
   support (and accept fork divergence / maintenance).
+- **Decision (2026-12-23):** target the **Zoxcore c-toxcore fork** (not plain
+  TokTok c-toxcore) because Trifa compatibility is the main concern, including
+  future A/V interop. Integrate in-process behind a `feature = "tox"` (off by
+  default) to avoid build bloat and avoid an IPC hop for media frames; accept
+  rebuild-per-target.
 
 Possible shapes:
 
