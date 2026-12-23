@@ -80,7 +80,7 @@ pub(super) fn handle_add_network_peer_submission(s: &mut super::state::AppState)
     }
 }
 
-/// Cycle DHT/discovery mode (`off` -> `public` -> `private`) for next start.
+/// Cycle DHT/discovery mode (`off` -> `public` -> `private`) and apply it live.
 fn cycle_dht_mode(s: &mut super::state::AppState) {
     let next = p2p_app::settings::dht_mode().next();
     match p2p_app::api::set_dht_mode(next.as_str()) {
