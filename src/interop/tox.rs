@@ -10,7 +10,7 @@ use std::fmt::Write as _;
 use std::sync::{Mutex, PoisonError};
 
 #[path = "tox_sys.rs"]
-mod tox_sys;
+pub mod tox_sys;
 
 /// Tox message type for Zoxcore high-level ACK.
 pub const TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK: i32 = tox_sys::TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK;
@@ -438,8 +438,23 @@ impl ToxNode {
     /// Run one tox iterate tick and deliver callbacks.
     pub fn iterate(&mut self) {
         let inbox_ptr = (&raw const *self.inbox).cast_mut().cast::<c_void>();
-        // SAFETY: ptr is valid; inbox_ptr points to an inbox owned by this node.
-        unsafe { tox_sys::tox_iterate(self.ptr, inbox_ptr) };
+        // SAFETY: inbox_ptr points to the inbox owned by this node.
+        unsafe { self.iterate_with(inbox_ptr) };
+    }
+
+    /// Run one tox iterate tick with explicit callback user data.
+    ///
+    /// # Safety
+    /// `user_data` must be valid for any callbacks invoked during this iteration.
+    pub unsafe fn iterate_with(&mut self, user_data: *mut core::ffi::c_void) {
+        // SAFETY: ptr is valid; caller controls user_data lifetime.
+        unsafe { tox_sys::tox_iterate(self.ptr, user_data) };
+    }
+
+    /// Raw tox pointer for low-level integration/tests.
+    #[must_use]
+    pub const fn as_raw(&self) -> *mut tox_sys::Tox {
+        self.ptr
     }
 
     /// Drain received messages captured since the last drain.

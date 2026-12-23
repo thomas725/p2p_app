@@ -1,4 +1,17 @@
 #![cfg(feature = "tox")]
+#![allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_ptr_alignment,
+    clippy::ptr_as_ptr,
+    clippy::ref_as_ptr,
+    clippy::borrow_as_ptr,
+    clippy::as_underscore,
+    clippy::multiple_unsafe_ops_per_block,
+    clippy::undocumented_unsafe_blocks
+)]
 
 use p2p_app::interop::ExternalTransport;
 use p2p_app::interop::tox::{self, TOX_HASH_LENGTH, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK, ToxNode};
@@ -244,4 +257,172 @@ fn zoxcore_msgv3_tracked_message_gets_high_level_ack() {
     assert!(ack_sent, "receiver did not parse/send ack");
     assert!(acked, "sender did not observe high-level ack");
     assert_eq!(tracker.pending_count(), 0);
+}
+
+#[test]
+fn zoxcore_tox_file_transfer_round_trip() {
+    use core::ffi::c_void;
+    use p2p_app::interop::tox::tox_sys;
+    use std::sync::{Mutex, OnceLock};
+
+    struct FtState {
+        incoming: Vec<u8>,
+        outgoing: Vec<u8>,
+        incoming_done: bool,
+    }
+    static A: OnceLock<Mutex<FtState>> = OnceLock::new();
+    static B: OnceLock<Mutex<FtState>> = OnceLock::new();
+    fn st(s: &'static OnceLock<Mutex<FtState>>, outgoing: Vec<u8>) -> &'static Mutex<FtState> {
+        s.get_or_init(|| {
+            Mutex::new(FtState {
+                incoming: Vec::new(),
+                outgoing,
+                incoming_done: false,
+            })
+        })
+    }
+
+    unsafe extern "C" fn recv_cb(
+        tox: *mut tox_sys::Tox,
+        friend_number: u32,
+        file_number: u32,
+        _kind: u32,
+        _file_size: u64,
+        _filename: *const u8,
+        _filename_length: usize,
+        user_data: *mut c_void,
+    ) {
+        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let _ = s;
+        let mut err = 0;
+        unsafe {
+            tox_sys::tox_file_control(
+                tox,
+                friend_number,
+                file_number,
+                tox_sys::TOX_FILE_CONTROL_RESUME,
+                &mut err,
+            );
+        }
+    }
+    unsafe extern "C" fn recv_chunk_cb(
+        _tox: *mut tox_sys::Tox,
+        _friend_number: u32,
+        _file_number: u32,
+        _position: u64,
+        data: *const u8,
+        length: usize,
+        user_data: *mut c_void,
+    ) {
+        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let mut g = s.lock().unwrap();
+        if length == 0 {
+            g.incoming_done = true;
+            return;
+        }
+        let bytes = unsafe { std::slice::from_raw_parts(data, length) };
+        g.incoming.extend_from_slice(bytes);
+    }
+    unsafe extern "C" fn chunk_req_cb(
+        tox: *mut tox_sys::Tox,
+        friend_number: u32,
+        file_number: u32,
+        position: u64,
+        length: usize,
+        user_data: *mut c_void,
+    ) {
+        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let g = s.lock().unwrap();
+        let pos = position as usize;
+        let end = (pos + length).min(g.outgoing.len());
+        let data = if pos < end {
+            g.outgoing[pos..end].as_ptr()
+        } else {
+            std::ptr::null()
+        };
+        let len = if pos < end { end - pos } else { 0 };
+        let mut err = 0;
+        unsafe {
+            tox_sys::tox_file_send_chunk(
+                tox,
+                friend_number,
+                file_number,
+                position,
+                data,
+                len,
+                &mut err,
+            );
+        }
+    }
+
+    let mut a = ToxNode::new().expect("a");
+    let mut b = ToxNode::new().expect("b");
+    let a_pk = a.public_key();
+    let b_pk = b.public_key();
+    a.bootstrap("127.0.0.1", b.udp_port().expect("bp"), &b_pk)
+        .expect("ab");
+    b.bootstrap("127.0.0.1", a.udp_port().expect("ap"), &a_pk)
+        .expect("ba");
+    a.add_friend_norequest(&b_pk).expect("add b");
+    b.add_friend_norequest(&a_pk).expect("add a");
+
+    let payload = b"hello file transfer from tox".to_vec();
+    let sa = st(&A, payload.clone());
+    let sb = st(&B, Vec::new());
+    unsafe {
+        tox_sys::tox_callback_file_chunk_request(a.as_raw(), chunk_req_cb);
+        tox_sys::tox_callback_file_recv(b.as_raw(), recv_cb);
+        tox_sys::tox_callback_file_recv_chunk(b.as_raw(), recv_chunk_cb);
+    }
+
+    // wait connected
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while Instant::now() < deadline {
+        unsafe {
+            a.iterate_with(sa as *const _ as *mut c_void);
+        }
+        unsafe {
+            b.iterate_with(sb as *const _ as *mut c_void);
+        }
+        if a.friend_connection_status(0).unwrap_or(0) != 0 {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+
+    let name = b"hello.txt";
+    let mut err = 0;
+    let file_num = unsafe {
+        tox_sys::tox_file_send(
+            a.as_raw(),
+            0,
+            tox_sys::TOX_FILE_KIND_DATA,
+            payload.len() as u64,
+            std::ptr::null(),
+            name.as_ptr(),
+            name.len(),
+            &mut err,
+        )
+    };
+    assert_eq!(err, 0);
+
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while Instant::now() < deadline {
+        unsafe {
+            a.iterate_with(sa as *const _ as *mut c_void);
+        }
+        unsafe {
+            b.iterate_with(sb as *const _ as *mut c_void);
+        }
+        if sb.lock().unwrap().incoming_done {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let got = sb.lock().unwrap();
+    assert!(
+        got.incoming_done,
+        "file transfer not done (file_num={file_num})"
+    );
+    assert_eq!(got.incoming, payload);
 }
