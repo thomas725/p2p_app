@@ -1932,6 +1932,34 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_settings_content_shows_dht_mode_subtitle() {
+        let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
+        let state = TuiRenderState::new();
+        terminal
+            .draw(|f| render_settings_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(
+            text.contains("DHT mode:"),
+            "settings should show DHT mode: {text:?}"
+        );
+        assert!(
+            text.contains("(m to cycle off/public/private)"),
+            "settings should show DHT mode key hint: {text:?}"
+        );
+        assert!(
+            text.contains("join the public IPFS DHT for peer routing"),
+            "settings should show Rust-sourced DHT subtitle: {text:?}"
+        );
+    }
+
+    #[test]
     #[cfg(test)]
     fn test_settings_visual_lines_orders_peer_rows_by_peer_id() {
         with_settings_db(|| {
