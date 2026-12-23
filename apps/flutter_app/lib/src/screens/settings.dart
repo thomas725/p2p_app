@@ -208,7 +208,7 @@ class _SettingsState extends State<Settings> {
     themeNotifier.addListener(_onTheme);
     _refreshNetworkSize();
     _refreshNetworkPeers();
-    _refreshLanOnly();
+    _refreshDhtMode();
     _refreshPublicDht();
     _refreshEncryptionMode();
     _refreshNotifications();
@@ -254,7 +254,7 @@ class _SettingsState extends State<Settings> {
   }
 
   /// Load the persisted DHT/discovery mode. Best-effort.
-  Future<void> _refreshLanOnly() async {
+  Future<void> _refreshDhtMode() async {
     try {
       final mode = await nodeApi.getDhtMode();
       final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
