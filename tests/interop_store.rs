@@ -96,6 +96,44 @@ fn message_direction_round_trips() {
 }
 
 #[test]
+fn multiple_transports_are_isolated() {
+    with_test_db(|| {
+        let tox = p2p_app::interop::InboundMessage {
+            from: p2p_app::interop::ExternalIdentity {
+                transport: p2p_app::interop::ExternalTransport::Tox,
+                external_id: "same-id".to_owned(),
+                display: "tox".to_owned(),
+            },
+            body: "hello tox".to_owned(),
+        };
+        let tg = p2p_app::interop::InboundMessage {
+            from: p2p_app::interop::ExternalIdentity {
+                transport: p2p_app::interop::ExternalTransport::TelegramBot,
+                external_id: "same-id".to_owned(),
+                display: "tg".to_owned(),
+            },
+            body: "hello tg".to_owned(),
+        };
+        p2p_app::interop::store::record_inbound_external_message(&tox).expect("tox");
+        p2p_app::interop::store::record_inbound_external_message(&tg).expect("tg");
+        let tox_rows = p2p_app::interop::store::list_external_messages(
+            p2p_app::interop::ExternalTransport::Tox,
+            "same-id",
+        )
+        .expect("list tox");
+        let tg_rows = p2p_app::interop::store::list_external_messages(
+            p2p_app::interop::ExternalTransport::TelegramBot,
+            "same-id",
+        )
+        .expect("list tg");
+        assert_eq!(tox_rows.len(), 1);
+        assert_eq!(tg_rows.len(), 1);
+        assert_eq!(tox_rows[0].body, "hello tox");
+        assert_eq!(tg_rows[0].body, "hello tg");
+    });
+}
+
+#[test]
 fn outbound_external_message_round_trips() {
     with_test_db(|| {
         let id = p2p_app::interop::ExternalIdentity {
