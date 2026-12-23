@@ -73,6 +73,20 @@ fn dht_mode_subtitle_api_matches_fmt_for_all_modes() {
 }
 
 #[test]
+fn dht_mode_subtitle_is_distinct_for_each_mode() {
+    use p2p_app::settings::DhtMode;
+    let off = p2p_app::fmt::dht_mode_subtitle(DhtMode::Off.as_str());
+    let public = p2p_app::fmt::dht_mode_subtitle(DhtMode::Public.as_str());
+    let private = p2p_app::fmt::dht_mode_subtitle(DhtMode::Private.as_str());
+    assert_ne!(off, public);
+    assert_ne!(off, private);
+    assert_ne!(public, private);
+    assert!(off.starts_with("Off:"));
+    assert!(public.starts_with("Public:"));
+    assert!(private.starts_with("Private:"));
+}
+
+#[test]
 fn dht_mode_api_rejects_invalid_mode_before_db_write() {
     let err = p2p_app::api::set_dht_mode("not-a-mode").unwrap_err();
     assert!(err.contains("invalid DHT mode"));
