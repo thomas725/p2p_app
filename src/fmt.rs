@@ -267,15 +267,12 @@ pub const fn first_run_setup_notice() -> &'static str {
 /// Human-readable subtitle for a DHT/discovery mode.
 #[must_use]
 pub fn dht_mode_subtitle(mode: &str) -> &'static str {
-    match mode {
-        "off" => {
-            "Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running."
-        }
-        "private" => {
-            "Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies immediately when the node is running."
-        }
-        _ => {
-            "Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running."
-        }
+    let mode = mode.trim();
+    if mode.eq_ignore_ascii_case("off") {
+        "Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running."
+    } else if mode.eq_ignore_ascii_case("private") {
+        "Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies immediately when the node is running."
+    } else {
+        "Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running."
     }
 }

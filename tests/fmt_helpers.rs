@@ -68,6 +68,9 @@ fn dht_mode_subtitle_covers_modes() {
     assert!(p2p_app::fmt::dht_mode_subtitle("off").contains("disable DHT"));
     assert!(p2p_app::fmt::dht_mode_subtitle("private").contains("Private"));
     assert!(p2p_app::fmt::dht_mode_subtitle("public").contains("public IPFS DHT"));
+    // Case-insensitive, like DhtMode::parse.
+    assert!(p2p_app::fmt::dht_mode_subtitle(" OFF ").contains("disable DHT"));
+    assert!(p2p_app::fmt::dht_mode_subtitle("Private").contains("Private"));
 }
 
 #[test]
