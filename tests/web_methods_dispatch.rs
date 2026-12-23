@@ -1246,6 +1246,10 @@ fn dispatches_dht_mode_subtitle_behavior() {
         methods::dispatch("dhtModeSubtitle", json!({"mode":"off"})).expect("dhtModeSubtitle");
     assert!(actual.as_str().unwrap_or_default().contains("disable DHT"));
 
+    let mixed = methods::dispatch("dhtModeSubtitle", json!({"mode":" OFF "}))
+        .expect("dhtModeSubtitle mixed case");
+    assert!(mixed.as_str().unwrap_or_default().contains("disable DHT"));
+
     let unknown = methods::dispatch("dhtModeSubtitle", json!({"mode":"unexpected"}))
         .expect("dhtModeSubtitle unknown");
     assert_eq!(
