@@ -1319,11 +1319,31 @@ class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
   String _dhtMode = 'off';
   String _encryptionMode = 'identityDerived';
   String _dhtSubtitle = '';
+  String _dhtModeLabelOff = 'Off';
+  String _dhtModeLabelPublic = 'Public';
+  String _dhtModeLabelPrivate = 'Private';
 
   @override
   void initState() {
     super.initState();
     _loadDhtSubtitle();
+    _loadDhtLabels();
+  }
+
+  Future<void> _loadDhtLabels() async {
+    try {
+      final off = await nodeApi.dhtModeLabel(mode: 'off');
+      final public = await nodeApi.dhtModeLabel(mode: 'public');
+      final private = await nodeApi.dhtModeLabel(mode: 'private');
+      if (!mounted) return;
+      setState(() {
+        _dhtModeLabelOff = off;
+        _dhtModeLabelPublic = public;
+        _dhtModeLabelPrivate = private;
+      });
+    } catch (_) {
+      // Keep fallback labels when the transport is unavailable.
+    }
   }
 
   Future<void> _loadDhtSubtitle([String? mode]) async {
@@ -1354,10 +1374,16 @@ class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
             const SizedBox(height: 8),
             SegmentedButton<String>(
               key: const Key('first-run-dht-mode'),
-              segments: const [
-                ButtonSegment(value: 'off', label: Text('Off')),
-                ButtonSegment(value: 'public', label: Text('Public')),
-                ButtonSegment(value: 'private', label: Text('Private')),
+              segments: [
+                ButtonSegment(value: 'off', label: Text(_dhtModeLabelOff)),
+                ButtonSegment(
+                  value: 'public',
+                  label: Text(_dhtModeLabelPublic),
+                ),
+                ButtonSegment(
+                  value: 'private',
+                  label: Text(_dhtModeLabelPrivate),
+                ),
               ],
               selected: {_dhtMode},
               onSelectionChanged: (s) {

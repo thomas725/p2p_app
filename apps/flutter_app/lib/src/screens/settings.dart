@@ -181,6 +181,9 @@ class _SettingsState extends State<Settings> {
   String? _networkPeersError;
   String _dhtMode = 'public';
   String _dhtModeSubtitleText = '';
+  String _dhtModeLabelOff = 'Off';
+  String _dhtModeLabelPublic = 'Public';
+  String _dhtModeLabelPrivate = 'Private';
   bool _publicDhtAnyAddress = true;
   List<String> _publicDhtAddresses = const [];
   String _encryptionMode = 'identityDerived';
@@ -258,10 +261,16 @@ class _SettingsState extends State<Settings> {
     try {
       final mode = await nodeApi.getDhtMode();
       final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
+      final off = await nodeApi.dhtModeLabel(mode: 'off');
+      final public = await nodeApi.dhtModeLabel(mode: 'public');
+      final private = await nodeApi.dhtModeLabel(mode: 'private');
       if (mounted) {
         setState(() {
           _dhtMode = mode;
           _dhtModeSubtitleText = subtitle;
+          _dhtModeLabelOff = off;
+          _dhtModeLabelPublic = public;
+          _dhtModeLabelPrivate = private;
         });
       }
     } catch (e) {
@@ -345,6 +354,9 @@ class _SettingsState extends State<Settings> {
     try {
       final mode = await nodeApi.getDhtMode();
       final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
+      final off = await nodeApi.dhtModeLabel(mode: 'off');
+      final public = await nodeApi.dhtModeLabel(mode: 'public');
+      final private = await nodeApi.dhtModeLabel(mode: 'private');
       final addresses = await nodeApi.getPublicDhtAddresses();
       if (!mounted) {
         return;
@@ -352,6 +364,9 @@ class _SettingsState extends State<Settings> {
       setState(() {
         _dhtMode = mode;
         _dhtModeSubtitleText = subtitle;
+        _dhtModeLabelOff = off;
+        _dhtModeLabelPublic = public;
+        _dhtModeLabelPrivate = private;
         _publicDhtAddresses = List<String>.unmodifiable(addresses);
         _publicDhtAnyAddress = addresses.isEmpty;
         _publicDhtAddressController.text = addresses.join(', ');

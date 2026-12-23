@@ -18,22 +18,22 @@ extension _SettingsSections on _SettingsState {
               const SizedBox(height: 8),
               SegmentedButton<String>(
                 key: const Key('dht-mode-selector'),
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: 'off',
-                    label: Text('Off'),
+                    label: Text(_dhtModeLabelOff),
                     tooltip:
                         'LAN/manual only. No public DHT/bootstrap traffic. Use when you only connect on local networks or by direct address.',
                   ),
                   ButtonSegment(
                     value: 'public',
-                    label: Text('Public'),
+                    label: Text(_dhtModeLabelPublic),
                     tooltip:
                         'Join the public IPFS DHT for peer-ID lookup over the internet (and AutoNAT probe servers). Uses more connections/bandwidth.',
                   ),
                   ButtonSegment(
                     value: 'private',
-                    label: Text('Private'),
+                    label: Text(_dhtModeLabelPrivate),
                     tooltip:
                         'Reserved for a private DHT swarm. Currently behaves like limited discovery; public IPFS bootstrap is not used.',
                   ),
