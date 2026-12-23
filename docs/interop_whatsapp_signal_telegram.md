@@ -126,6 +126,14 @@ What this means compared to WhatsApp/Signal/Telegram:
   `toxcore-go`, Rust bindings/crates in varying maturity). Existing bridges
   include `mx-puppet-tox` (Matrix puppet bridge), showing the bridge pattern is
   workable.
+- **Trifa/Zoxcore extensions (important).** TRIfA (Android) and TRIfA Material
+  (desktop) are Tox clients, but they use Zoxcore's c-toxcore fork which adds
+  non-standard extensions: Message V2/V3 with high-level ACK/resend, Filetransfer
+  V2/V2a, push-message support via companion apps (Tox Push Msgs / ToxProxy
+  offline relay), NGC groups (history sync, files, A/V), H265, etc. Plain
+  c-toxcore compatibility covers baseline Tox chats/files/calls; full "works
+  like Trifa" interop would also need to decide which of these fork extensions to
+  support (and accept fork divergence / maintenance).
 
 Possible shapes:
 
