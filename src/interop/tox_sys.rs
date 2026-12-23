@@ -69,6 +69,7 @@ unsafe extern "C" {
     pub fn tox_self_get_address(tox: *const Tox, address: *mut u8);
     pub fn tox_self_get_public_key(tox: *const Tox, public_key: *mut u8);
     pub fn tox_self_get_udp_port(tox: *const Tox, error: *mut Tox_Err_Get_Port) -> u16;
+    pub fn tox_self_get_connection_status(tox: *const Tox) -> Tox_Connection;
     pub fn tox_bootstrap(
         tox: *mut Tox,
         host: *const core::ffi::c_char,

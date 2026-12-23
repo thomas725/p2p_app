@@ -44,6 +44,6 @@ fn tox_service_receives_and_persists_mapped_message() {
         let msgs = store::list_external_messages(ExternalTransport::Tox, &peer_pk_hex)
             .expect("list after stop");
         assert_eq!(msgs[0].external_id, peer_pk_hex);
-        assert!(msgs[0].direction == "in");
+        assert_eq!(msgs[0].direction, "in");
     });
 }

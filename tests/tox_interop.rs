@@ -94,3 +94,26 @@ fn zoxcore_tox_nodes_exchange_friend_message_locally_and_map_to_interop() {
     assert!(mapped.from.display.starts_with("tox:"));
     assert_eq!(mapped.body, "hello from trifa interop");
 }
+
+#[test]
+#[ignore = "requires public internet/Tox DHT"]
+fn tox_public_dht_bootstrap_connects() {
+    let mut node = ToxNode::new().expect("tox_new");
+    let count = node.bootstrap_public();
+    eprintln!("bootstrap requests accepted: {count}");
+    let deadline = Instant::now() + Duration::from_secs(30);
+    let mut status = 0;
+    while Instant::now() < deadline {
+        node.iterate();
+        status = node.self_connection_status();
+        if status != 0 {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(u64::from(
+            node.iteration_interval_ms().max(50),
+        )));
+    }
+    eprintln!("self_connection_status={status}");
+    assert!(count > 0, "no bootstrap nodes accepted");
+    assert!(status != 0, "did not connect to public Tox DHT");
+}

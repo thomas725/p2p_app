@@ -190,6 +190,13 @@ impl ToxNode {
         hex_encode(&self.public_key())
     }
 
+    /// Own DHT connection status (`TOX_CONNECTION_NONE` means not connected).
+    #[must_use]
+    pub fn self_connection_status(&self) -> i32 {
+        // SAFETY: ptr is valid.
+        unsafe { tox_sys::tox_self_get_connection_status(self.ptr) }
+    }
+
     /// UDP port this instance is bound to.
     ///
     /// # Errors
