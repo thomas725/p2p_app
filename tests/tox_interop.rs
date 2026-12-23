@@ -176,3 +176,72 @@ fn zoxcore_tox_messagev3_id_and_high_level_ack_round_trip() {
     assert_eq!(received.message_type, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK);
     assert_eq!(received.body, msg_id);
 }
+
+#[test]
+fn zoxcore_msgv3_tracked_message_gets_high_level_ack() {
+    use p2p_app::interop::tox::MsgV3AckTracker;
+
+    let mut a = ToxNode::new().expect("tox A");
+    let mut b = ToxNode::new().expect("tox B");
+    let a_pk = a.public_key();
+    let b_pk = b.public_key();
+    a.bootstrap("127.0.0.1", b.udp_port().expect("b port"), &b_pk)
+        .expect("a bootstrap b");
+    b.bootstrap("127.0.0.1", a.udp_port().expect("a port"), &a_pk)
+        .expect("b bootstrap a");
+    let a_friend_b = a.add_friend_norequest(&b_pk).expect("a add b");
+    let b_friend_a = b.add_friend_norequest(&a_pk).expect("b add a");
+
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while Instant::now() < deadline {
+        a.iterate();
+        b.iterate();
+        if a.friend_connection_status(a_friend_b).unwrap_or(0) != 0
+            && b.friend_connection_status(b_friend_a).unwrap_or(0) != 0
+        {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+
+    let mut tracker = MsgV3AckTracker::new();
+    let msg_id = a
+        .send_msgv3_tracked(a_friend_b, "hello trifa", &mut tracker)
+        .expect("send tracked");
+    assert_eq!(tracker.pending_count(), 1);
+    assert!(!tracker.is_acked(&msg_id));
+
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let mut ack_sent = false;
+    let mut acked = false;
+    while Instant::now() < deadline {
+        a.iterate();
+        b.iterate();
+
+        for m in b.drain_messages() {
+            let text = String::from_utf8_lossy(&m.body).into_owned();
+            if let Some((id, body)) = ToxNode::parse_msgv3_payload(&text) {
+                assert_eq!(body, "hello trifa");
+                b.send_high_level_ack(b_friend_a, &id).expect("send ack");
+                ack_sent = true;
+            }
+        }
+        for m in a.drain_messages() {
+            if m.message_type == TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK && m.body.len() == TOX_HASH_LENGTH
+            {
+                let mut id = [0_u8; TOX_HASH_LENGTH];
+                id.copy_from_slice(&m.body);
+                tracker.mark_acked(&id);
+            }
+        }
+        if ack_sent && tracker.is_acked(&msg_id) {
+            acked = true;
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+
+    assert!(ack_sent, "receiver did not parse/send ack");
+    assert!(acked, "sender did not observe high-level ack");
+    assert_eq!(tracker.pending_count(), 0);
+}

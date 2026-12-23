@@ -334,6 +334,49 @@ impl ToxNode {
         Ok(out)
     }
 
+    /// Send a tracked msg v3 text message (`MSGV3:<id-hex>:<body>`).
+    ///
+    /// # Errors
+    /// Returns an error when id generation or send fails.
+    pub fn send_msgv3_tracked(
+        &mut self,
+        friend_number: u32,
+        body: &str,
+        tracker: &mut MsgV3AckTracker,
+    ) -> Result<[u8; TOX_HASH_LENGTH], String> {
+        let msg_id = Self::messagev3_new_id()?;
+        let payload = format!("MSGV3:{}:{body}", hex_encode(&msg_id));
+        self.send_message(friend_number, &payload)?;
+        tracker.record_sent(friend_number, body.to_owned(), msg_id);
+        Ok(msg_id)
+    }
+
+    /// Send a high-level ACK carrying a msg v3 id.
+    ///
+    /// # Errors
+    /// Returns an error when send fails.
+    pub fn send_high_level_ack(
+        &mut self,
+        friend_number: u32,
+        msg_id: &[u8; TOX_HASH_LENGTH],
+    ) -> Result<u32, String> {
+        self.send_typed_message(
+            friend_number,
+            tox_sys::TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK,
+            msg_id,
+        )
+    }
+
+    /// Parse a tracked msg v3 payload (`MSGV3:<id-hex>:<body>`).
+    #[must_use]
+    pub fn parse_msgv3_payload(payload: &str) -> Option<([u8; TOX_HASH_LENGTH], String)> {
+        let rest = payload.strip_prefix("MSGV3:")?;
+        let (id_hex, body) = rest.split_once(':')?;
+        let bytes = hex_decode(id_hex).ok()?;
+        let id: [u8; TOX_HASH_LENGTH] = bytes.try_into().ok()?;
+        Some((id, body.to_owned()))
+    }
+
     /// Query friend connection status (`TOX_CONNECTION_NONE` means offline).
     ///
     /// # Errors
@@ -509,5 +552,66 @@ impl InteropAdapter for ToxAdapter {
             return Err("tox adapter requires a tox external identity".to_owned());
         }
         Err("tox adapter not wired yet".to_owned())
+    }
+}
+
+/// Minimal msg v3 ACK tracking state.
+#[derive(Debug, Default)]
+pub struct MsgV3AckTracker {
+    pending: std::collections::HashMap<String, PendingMsgV3>,
+    acked: std::collections::HashSet<String>,
+}
+
+/// A sent msg v3 message awaiting high-level ACK.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PendingMsgV3 {
+    /// Friend number.
+    pub friend_number: u32,
+    /// Message body.
+    pub body: String,
+    /// Hex msg v3 id.
+    pub msg_id_hex: String,
+}
+
+impl MsgV3AckTracker {
+    /// Create an empty tracker.
+    #[must_use]
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    /// Record a pending sent message.
+    pub fn record_sent(&mut self, friend_number: u32, body: String, msg_id: [u8; TOX_HASH_LENGTH]) {
+        let msg_id_hex = hex_encode(&msg_id);
+        self.pending.insert(
+            msg_id_hex.clone(),
+            PendingMsgV3 {
+                friend_number,
+                body,
+                msg_id_hex,
+            },
+        );
+    }
+
+    /// Mark a msg v3 id as acked. Returns true if it was pending.
+    pub fn mark_acked(&mut self, msg_id: &[u8]) -> bool {
+        let msg_id_hex = hex_encode(msg_id);
+        let was_pending = self.pending.remove(&msg_id_hex).is_some();
+        if was_pending || !msg_id_hex.is_empty() {
+            self.acked.insert(msg_id_hex);
+        }
+        was_pending
+    }
+
+    /// Whether a msg v3 id is acked.
+    #[must_use]
+    pub fn is_acked(&self, msg_id: &[u8]) -> bool {
+        self.acked.contains(&hex_encode(msg_id))
+    }
+
+    /// Pending message count.
+    #[must_use]
+    pub fn pending_count(&self) -> usize {
+        self.pending.len()
     }
 }
