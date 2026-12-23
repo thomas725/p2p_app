@@ -1030,7 +1030,7 @@ abstract class NodeApi {
 
 /// Fallback mirror of `src/fmt.rs::dht_mode_subtitle` for FRB-less/test use.
 String dhtModeSubtitleFallback(String mode) {
-  switch (mode) {
+  switch (mode.trim().toLowerCase()) {
     case 'off':
       return 'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.';
     case 'private':
