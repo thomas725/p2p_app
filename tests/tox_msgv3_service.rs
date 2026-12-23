@@ -130,8 +130,10 @@ fn tox_service_resends_pending_msgv3() {
             .expect("peer bootstrap service");
         api::interop::tox_service_bootstrap("127.0.0.1", peer_port, &peer_pk_hex)
             .expect("service bootstrap peer");
-        let friend_num = api::interop::tox_service_add_friend(&peer_pk_hex).expect("service add peer");
-        peer.add_friend_norequest(&service_pk_arr).expect("peer add service");
+        let friend_num =
+            api::interop::tox_service_add_friend(&peer_pk_hex).expect("service add peer");
+        peer.add_friend_norequest(&service_pk_arr)
+            .expect("peer add service");
 
         let deadline = Instant::now() + Duration::from_secs(10);
         while Instant::now() < deadline {
@@ -143,7 +145,8 @@ fn tox_service_resends_pending_msgv3() {
         }
 
         // Insert pending before any send; service resend loop should deliver it.
-        store::upsert_tox_pending_msgv3(&msg_id_hex, friend_num, "resent by service").expect("upsert pending");
+        store::upsert_tox_pending_msgv3(&msg_id_hex, friend_num, "resent by service")
+            .expect("upsert pending");
 
         let deadline = Instant::now() + Duration::from_secs(12);
         let mut received = false;
