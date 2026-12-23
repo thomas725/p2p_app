@@ -995,4 +995,31 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('changing DHT mode updates subtitle via NodeApi', (tester) async {
+    _useTallSurface(tester);
+    final previous = nodeApi;
+    addTearDown(() => nodeApi = previous);
+    final fake = FakeNodeApi()..dhtMode = 'off';
+    nodeApi = fake;
+
+    await tester.pumpWidget(_app(userId: 'user-abc', devices: const []));
+    await tester.pump();
+    await tester.pump();
+
+    await tester.tap(find.text('Public'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      fake.calls.any((c) => c.method == 'setDhtMode' && c.argument == 'public'),
+      isTrue,
+    );
+    expect(
+      find.text(
+        'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.',
+      ),
+      findsOneWidget,
+    );
+  });
 }
