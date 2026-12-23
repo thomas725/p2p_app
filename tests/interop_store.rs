@@ -51,3 +51,31 @@ fn inbound_external_message_round_trips() {
         assert_eq!(rows[0].transport, "tox");
     });
 }
+
+#[test]
+fn upsert_external_contact_updates_display() {
+    with_test_db(|| {
+        let id = p2p_app::interop::ExternalIdentity {
+            transport: p2p_app::interop::ExternalTransport::Tox,
+            external_id: "PK123".to_owned(),
+            display: "old".to_owned(),
+        };
+        p2p_app::interop::store::upsert_external_contact(&id).expect("insert");
+        let mut updated = id.clone();
+        updated.display = "new".to_owned();
+        p2p_app::interop::store::upsert_external_contact(&updated).expect("update");
+
+        let msg = p2p_app::interop::InboundMessage {
+            from: updated,
+            body: "hi".to_owned(),
+        };
+        p2p_app::interop::store::record_inbound_external_message(&msg).expect("record");
+        let rows = p2p_app::interop::store::list_external_messages(
+            p2p_app::interop::ExternalTransport::Tox,
+            "PK123",
+        )
+        .expect("list");
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].body, "hi");
+    });
+}
