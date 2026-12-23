@@ -13,6 +13,7 @@ pub const TOX_ADDRESS_SIZE: usize = TOX_PUBLIC_KEY_SIZE + TOX_NOSPAM_SIZE + 2;
 
 pub const TOX_MESSAGE_TYPE_NORMAL: i32 = 0;
 pub const TOX_CONNECTION_NONE: i32 = 0;
+pub const TOX_SAVEDATA_TYPE_TOX_SAVE: i32 = 1;
 
 #[repr(C)]
 pub struct Tox {
@@ -30,6 +31,8 @@ pub type Tox_Err_Friend_Send_Message = i32;
 pub type Tox_Err_Friend_Query = i32;
 pub type Tox_Err_Bootstrap = i32;
 pub type Tox_Err_Get_Port = i32;
+pub type Tox_Err_Options_New = i32;
+pub type Tox_Savedata_Type = i32;
 pub type Tox_Connection = i32;
 pub type Tox_Message_Type = i32;
 
@@ -50,6 +53,14 @@ pub type tox_friend_message_cb = unsafe extern "C" fn(
 );
 
 unsafe extern "C" {
+    pub fn tox_options_new(error: *mut Tox_Err_Options_New) -> *mut Tox_Options;
+    pub fn tox_options_free(options: *mut Tox_Options);
+    pub fn tox_options_default(options: *mut Tox_Options);
+    pub fn tox_options_set_savedata_type(options: *mut Tox_Options, type_: Tox_Savedata_Type);
+    pub fn tox_options_set_savedata_data(options: *mut Tox_Options, data: *const u8, length: usize);
+    pub fn tox_get_savedata_size(tox: *const Tox) -> usize;
+    pub fn tox_get_savedata(tox: *const Tox, savedata: *mut u8);
+
     pub fn tox_new(options: *const Tox_Options, error: *mut Tox_Err_New) -> *mut Tox;
     pub fn tox_kill(tox: *mut Tox);
     pub fn tox_iteration_interval(tox: *const Tox) -> u32;

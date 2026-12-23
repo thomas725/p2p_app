@@ -1,10 +1,10 @@
 //! Tox adapter (Zoxcore c-toxcore fork) — feature-gated.
 //!
 //! This hosts the in-process Tox integration targeting Trifa
-//! compatibility. Current slice: link to toxcore, create a local
-//! identity/address, add friends, and exchange 1:1 messages.
+//! compatibility. Current slice: link to toxcore, create/load a local
+//! identity, bootstrap, add friends, and exchange 1:1 messages.
 
-use super::{ExternalIdentity, ExternalTransport, InteropAdapter, OutboundMessage};
+use super::{ExternalIdentity, ExternalTransport, InboundMessage, InteropAdapter, OutboundMessage};
 use core::ffi::c_void;
 use std::fmt::Write as _;
 use std::sync::{Mutex, PoisonError};
@@ -86,38 +86,93 @@ impl Drop for ToxNode {
     }
 }
 
+/// Public DHT bootstrap node.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BootstrapNode {
+    /// Hostname or IP address.
+    pub host: String,
+    /// UDP port.
+    pub port: u16,
+    /// Node public key (32 bytes).
+    pub public_key: [u8; 32],
+}
+
 impl ToxNode {
     /// Create a new local toxcore instance with default options.
     ///
     /// # Errors
     /// Returns an error when toxcore rejects creation.
     pub fn new() -> Result<Self, String> {
+        Self::from_savedata_opt(None)
+    }
+
+    /// Load a toxcore instance from savedata bytes.
+    ///
+    /// # Errors
+    /// Returns an error when toxcore rejects the savedata.
+    pub fn from_savedata(savedata: &[u8]) -> Result<Self, String> {
+        Self::from_savedata_opt(Some(savedata))
+    }
+
+    fn from_savedata_opt(savedata: Option<&[u8]>) -> Result<Self, String> {
         let mut err: tox_sys::Tox_Err_New = 0;
-        // SAFETY: options may be null for defaults; err is a valid out pointer.
-        let ptr = unsafe { tox_sys::tox_new(std::ptr::null(), &raw mut err) };
+        let ptr = if let Some(bytes) = savedata {
+            let mut opt_err: tox_sys::Tox_Err_Options_New = 0;
+            // SAFETY: opt_err is a valid out pointer.
+            let opts = unsafe { tox_sys::tox_options_new(&raw mut opt_err) };
+            if opts.is_null() || opt_err != 0 {
+                return Err(format!("tox_options_new failed (err={opt_err})"));
+            }
+            // SAFETY: opts is valid.
+            unsafe {
+                tox_sys::tox_options_default(opts);
+                tox_sys::tox_options_set_savedata_type(opts, tox_sys::TOX_SAVEDATA_TYPE_TOX_SAVE);
+                tox_sys::tox_options_set_savedata_data(opts, bytes.as_ptr(), bytes.len());
+            }
+            // SAFETY: opts is valid for tox_new.
+            let ptr = unsafe { tox_sys::tox_new(opts, &raw mut err) };
+            // SAFETY: opts was allocated by tox_options_new.
+            unsafe { tox_sys::tox_options_free(opts) };
+            ptr
+        } else {
+            // SAFETY: options may be null for defaults; err is a valid out pointer.
+            unsafe { tox_sys::tox_new(std::ptr::null(), &raw mut err) }
+        };
         if ptr.is_null() {
             return Err(format!("tox_new failed (err={err})"));
         }
         let inbox = Box::new(Inbox::new());
-        let inbox_ptr = (&raw const *inbox).cast_mut().cast::<c_void>();
-        // SAFETY: ptr is valid; callback and user_data live as long as the node.
+        // SAFETY: ptr is valid; callback lives as long as the node.
         unsafe {
             tox_sys::tox_callback_friend_message(ptr, on_friend_message);
         }
-        let node = Self { ptr, inbox };
-        // Store inbox pointer in a side channel by passing it to iterate calls;
-        // toxcore callbacks receive the user_data passed to tox_iterate.
-        let _ = inbox_ptr;
-        Ok(node)
+        Ok(Self { ptr, inbox })
+    }
+
+    /// Serialize current toxcore state for persistence.
+    #[must_use]
+    pub fn savedata(&self) -> Vec<u8> {
+        // SAFETY: ptr is valid.
+        let size = unsafe { tox_sys::tox_get_savedata_size(self.ptr) };
+        let mut out = vec![0_u8; size];
+        // SAFETY: out has `size` bytes.
+        unsafe { tox_sys::tox_get_savedata(self.ptr, out.as_mut_ptr()) };
+        out
+    }
+
+    /// Local Tox address as raw bytes.
+    #[must_use]
+    pub fn address(&self) -> [u8; tox_sys::TOX_ADDRESS_SIZE] {
+        let mut buf = [0_u8; tox_sys::TOX_ADDRESS_SIZE];
+        // SAFETY: ptr is valid and buf is TOX_ADDRESS_SIZE bytes.
+        unsafe { tox_sys::tox_self_get_address(self.ptr, buf.as_mut_ptr()) };
+        buf
     }
 
     /// Local Tox address as lowercase hex.
     #[must_use]
     pub fn address_hex(&self) -> String {
-        let mut buf = [0_u8; tox_sys::TOX_ADDRESS_SIZE];
-        // SAFETY: ptr is valid and buf is TOX_ADDRESS_SIZE bytes.
-        unsafe { tox_sys::tox_self_get_address(self.ptr, buf.as_mut_ptr()) };
-        hex_encode(&buf)
+        hex_encode(&self.address())
     }
 
     /// Local Tox public key as raw bytes.
@@ -176,6 +231,23 @@ impl ToxNode {
             return Err(format!("tox_bootstrap failed (ok={ok}, err={err})"));
         }
         Ok(())
+    }
+
+    /// Bootstrap against the built-in public Tox DHT nodes.
+    ///
+    /// Returns the number of nodes that accepted the bootstrap request.
+    pub fn bootstrap_public(&mut self) -> usize {
+        let nodes = default_bootstrap_nodes();
+        let mut ok_count = 0_usize;
+        for node in nodes {
+            if self
+                .bootstrap(&node.host, node.port, &node.public_key)
+                .is_ok()
+            {
+                ok_count = ok_count.saturating_add(1);
+            }
+        }
+        ok_count
     }
 
     /// Add a friend by public key without a friend request.
@@ -288,6 +360,61 @@ fn hex_value(b: u8) -> Result<u8, String> {
         b'a'..=b'f' => Ok(b.saturating_sub(b'a').saturating_add(10)),
         b'A'..=b'F' => Ok(b.saturating_sub(b'A').saturating_add(10)),
         _ => Err(format!("invalid hex byte: {b}")),
+    }
+}
+
+/// Default public Tox DHT bootstrap nodes (small built-in subset).
+#[must_use]
+pub fn default_bootstrap_nodes() -> Vec<BootstrapNode> {
+    [
+        (
+            "tox1.mf-net.eu",
+            33445_u16,
+            "B3E5FA80DC8EBD1149AD2AB35ED8B85BD546DEDE261CA593234C619249419506",
+        ),
+        (
+            "tox2.mf-net.eu",
+            33445_u16,
+            "70EA214FDE161E7432530605213F18F7427DC773E276B3E317A07531F548545F",
+        ),
+        (
+            "tox3.mf-net.eu",
+            33445_u16,
+            "F4FC9398B7167668ED2BCF85634E04D4CDCDD2F95DA5F305BD234888B6E6A771",
+        ),
+        (
+            "tox.initramfs.io",
+            33445_u16,
+            "3F0A45A268367C1BEA652F258C85F4A66DA76BCAA667A49E770BCC4917AB6A25",
+        ),
+    ]
+    .into_iter()
+    .filter_map(|(host, port, key_hex)| {
+        let bytes = hex_decode(key_hex).ok()?;
+        let key: [u8; 32] = bytes.try_into().ok()?;
+        Some(BootstrapNode {
+            host: host.to_owned(),
+            port,
+            public_key: key,
+        })
+    })
+    .collect()
+}
+
+/// Map a tox friend public key + received message into `p2p_app` interop records.
+#[must_use]
+pub fn map_incoming_friend_message(friend_public_key_hex: &str, body: &str) -> InboundMessage {
+    let short = friend_public_key_hex
+        .get(..12)
+        .unwrap_or(friend_public_key_hex);
+    let from = ExternalIdentity {
+        transport: ExternalTransport::Tox,
+        external_id: friend_public_key_hex.to_owned(),
+        display: format!("tox:{short}"),
+    };
+    InboundMessage {
+        from,
+        body: body.to_owned(),
     }
 }
 

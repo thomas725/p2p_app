@@ -1,6 +1,7 @@
 #![cfg(feature = "tox")]
 
-use p2p_app::interop::tox::ToxNode;
+use p2p_app::interop::ExternalTransport;
+use p2p_app::interop::tox::{self, ToxNode};
 use std::time::{Duration, Instant};
 
 #[test]
@@ -12,7 +13,26 @@ fn zoxcore_tox_instance_reports_local_address() {
 }
 
 #[test]
-fn zoxcore_tox_nodes_exchange_friend_message_locally() {
+fn tox_identity_savedata_round_trips_and_public_bootstrap_nodes_load() {
+    let node = ToxNode::new().expect("tox_new");
+    let pk_before = node.public_key_hex();
+    let addr_before = node.address_hex();
+    let saved = node.savedata();
+    assert!(!saved.is_empty());
+
+    let restored = ToxNode::from_savedata(&saved).expect("restore");
+    assert_eq!(restored.public_key_hex(), pk_before);
+    assert_eq!(restored.address_hex(), addr_before);
+
+    let nodes = tox::default_bootstrap_nodes();
+    assert!(!nodes.is_empty());
+    // Exercises public-bootstrap code path (network may be unavailable).
+    let mut boot = ToxNode::new().expect("boot node");
+    let _count = boot.bootstrap_public();
+}
+
+#[test]
+fn zoxcore_tox_nodes_exchange_friend_message_locally_and_map_to_interop() {
     let mut a = ToxNode::new().expect("tox A");
     let mut b = ToxNode::new().expect("tox B");
 
@@ -66,4 +86,11 @@ fn zoxcore_tox_nodes_exchange_friend_message_locally() {
         got.iter().any(|m| m == "hello from trifa interop"),
         "B did not receive message, got: {got:?}"
     );
+
+    // Map received tox message into p2p_app interop record.
+    let mapped = tox::map_incoming_friend_message(&a.public_key_hex(), "hello from trifa interop");
+    assert_eq!(mapped.from.transport, ExternalTransport::Tox);
+    assert_eq!(mapped.from.external_id, a.public_key_hex());
+    assert!(mapped.from.display.starts_with("tox:"));
+    assert_eq!(mapped.body, "hello from trifa interop");
 }
