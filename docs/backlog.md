@@ -141,15 +141,20 @@ Plan (in order):
 
 Record: [`archive/2026-12-14_dht_mode_ui_cleanup.md`](archive/2026-12-14_dht_mode_ui_cleanup.md).
 
-### External messenger interoperability (WhatsApp/Signal/Telegram/Tox) — **research only**
+### External messenger interoperability (WhatsApp/Signal/Telegram/Tox) — **research + Tox spike**
 
 Research doc: [`interop_whatsapp_signal_telegram.md`](interop_whatsapp_signal_telegram.md).
-No implementation. WhatsApp official interop is EU DMA partner-gated; Signal has no
-open interop path (bridge-only, with E2EE/ToS caveats); Telegram Bot API is the
-lowest-risk first adapter. Tox/Trifa is an open P2P protocol (no ToS gate) but a
-separate stack (own DHT/IDs/crypto) — needs a feasibility spike (c-toxcore vs
-Rust/Go impl, mobile build, license) before code work. Blocked on product/legal
-decision (DMA partner track vs opt-in bridge/adapter) before implementation.
+WhatsApp official interop is EU DMA partner-gated; Signal has no open interop path
+(bridge-only, with E2EE/ToS caveats); Telegram Bot API is lowest-risk first adapter.
+
+Tox/Trifa spike (2026-12-23, feature `tox`, off by default): Zoxcore c-toxcore fork
+pinned (`vendor/c-toxcore`, build `scripts/build-toxcore.sh`), interop boundary/store/API,
+savedata, public DHT bootstrap (proven), 1:1 text + tracked msgv3 ACK/resend + DATA/FTV2-framed
+round trips (tests), background service + node lifecycle hook, `tox_trifa_smoke` bin.
+Two independent smoke processes exchanged tracked msgv3+ACK over public DHT. **Not proven:**
+exchange with an actual Trifa/Trifa Material client (manual, needs Trifa peer), A/V, NGC,
+Android/UI packaging, full Trifa wire compat. Next: run smoke against real Trifa peer;
+then A/V or NGC slice.
 
 ### Dependency bumps — nothing urgent right now
 

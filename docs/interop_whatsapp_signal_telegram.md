@@ -240,6 +240,27 @@ Rules:
 - [ ] Message provenance labels in TUI/Flutter/Web.
 - [ ] Threat-model doc update for bridged transports.
 
+## Current implementation status (2026-12-23, this machine)
+
+Implemented (feature-gated `tox`, Zoxcore `c-toxcore` submodule at `vendor/c-toxcore`, build via `scripts/build-toxcore.sh`):
+- `src/interop/` boundary (`ExternalTransport::Tox`, namespaced identity, inbound mapping) + `interop/store.rs` + `api/interop.rs`.
+- DB migration `2026-12-23-000000_external_interop` (`external_contacts`, `external_messages`, `tox_savedata`) and `2026-12-23-000001_tox_msgv3_pending`.
+- `ToxNode` FFI/wrapper: savedata load/save, public bootstrap, friend add, 1:1 text, typed msg (HIGH_LEVEL_ACK), msgv3 id, tracked msgv3 payload parse/send, file transfer FFI (`as_raw`/`iterate_with`), auto-accept friend requests.
+- Background `interop::service` (started/stopped by mobile node lifecycle when `tox` enabled): persists savedata, bootstraps public DHT, stores inbound messages by friend public key, auto-ACKs tracked msgv3, resends pending msgv3.
+- `tox_trifa_smoke` bin (`--features tox`): prints Tox ID, bootstraps public DHT, listens/sends tracked msgv3 to `--peer`.
+
+Verified evidence (local):
+- Public DHT bootstrap: `bootstrap_accepted=4 self_connection_status=2` (ignored test `tox_public_dht_bootstrap_connects`).
+- 1:1 text round trip, msgv3 id + high-level ACK round trip, msgv3 tracked+ACK resend/auto-ack service tests, DATA file transfer round trip, FTV2-kind round trip (`zoxcore_tox_ftv2_file_transfer_round_trip`).
+- Two independent smoke processes over public DHT exchanged tracked msgv3 + ACK both ways (IDs/logs captured in session; both `dht_connection_status=2`).
+
+Not proven / still missing:
+- **No exchange with an actual Trifa/Trifa Material client** (no Trifa peer on this machine). Manual step: run `tox_trifa_smoke --save tox.bin` (note Tox ID), add ID in Trifa, rerun with `--peer <trifa_tox_id> --message ...`; confirm Trifa receives and reply is logged.
+- A/V, NGC, full Trifa wire semantics beyond minimal tracked/ACK+FT framing, Android/UI packaging.
+- `tox_trifa_smoke` compiles but is not clippy-clean under `--all-targets` (pre-existing strict-lint constraint); lib tox code is clippy-clean.
+
+Build/run note: `scripts/build-toxcore.sh` builds vendored Zoxcore to `target/toxcore/prefix` (applies `scripts/patches/c-toxcore-zoxcore-stdio.patch`). Use `TOXCORE_LIB_DIR=target/toxcore/prefix/lib64 LD_LIBRARY_PATH=target/toxcore/prefix/lib64:/nix/store/...libsodium.../lib`.
+
 ## Feasibility overview (what's possible)
 
 | Network | Best realistic path | What it would give | Main blockers / caveats | Implementation status |
