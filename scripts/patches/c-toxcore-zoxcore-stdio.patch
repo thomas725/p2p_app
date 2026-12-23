@@ -1,0 +1,12 @@
+diff --git a/toxcore/group_chats.c b/toxcore/group_chats.c
+index 0b7ecfd3..4b3c9a45 100644
+--- a/toxcore/group_chats.c
++++ b/toxcore/group_chats.c
+@@ -15,6 +15,7 @@
+ #include <sodium.h>
+ #endif
+ 
++#include <stdio.h>
+ #include <string.h>
+ 
+ #include "DHT.h"

@@ -13,6 +13,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         return Err(e);
     }
 
+    configure_tox_feature()?;
+
     Ok(())
 }
 
@@ -114,4 +116,39 @@ fn map_sql_type(diesel_type: &str) -> &'static str {
         "Double" => "DOUBLE",
         _ => "TEXT",
     }
+}
+
+fn configure_tox_feature() -> Result<(), Box<dyn std::error::Error>> {
+    if std::env::var_os("CARGO_FEATURE_TOX").is_none() {
+        return Ok(());
+    }
+    println!("cargo:rerun-if-env-changed=TOXCORE_LIB_DIR");
+    println!("cargo:rerun-if-env-changed=TOXCORE_INCLUDE_DIR");
+    println!("cargo:rerun-if-env-changed=PKG_CONFIG_PATH");
+
+    if let Some(lib_dir) = std::env::var_os("TOXCORE_LIB_DIR") {
+        println!("cargo:rustc-link-search=native={}", lib_dir.to_string_lossy());
+        println!("cargo:rustc-link-lib=toxcore");
+        return Ok(());
+    }
+
+    let output = std::process::Command::new("pkg-config")
+        .args(["--libs", "--cflags", "toxcore"])
+        .output()?;
+    if !output.status.success() {
+        return Err(format!(
+            "pkg-config toxcore failed (needed for feature=tox): {}",
+            String::from_utf8_lossy(&output.stderr).trim()
+        )
+        .into());
+    }
+    let stdout = String::from_utf8(output.stdout)?;
+    for token in stdout.split_whitespace() {
+        if let Some(path) = token.strip_prefix("-L") {
+            println!("cargo:rustc-link-search=native={path}");
+        } else if let Some(lib) = token.strip_prefix("-l") {
+            println!("cargo:rustc-link-lib={lib}");
+        }
+    }
+    Ok(())
 }

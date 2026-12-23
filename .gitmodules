@@ -1,0 +1,4 @@
+[submodule "vendor/c-toxcore"]
+	path = vendor/c-toxcore
+	url = https://github.com/zoff99/c-toxcore
+	branch = zoff99/zoxcore_local_fork
