@@ -7,7 +7,6 @@ mod render_tests {
     use p2p_app::tui_render::settings_visual_lines;
     use p2p_app::tui_render_state::get_tab_content;
     use p2p_app::{
-        TuiRenderState,
         tui_render::{
             render_chat_content, render_dm_content, render_frame, render_group_chat_content,
             render_input_section, render_log_content, render_peer_info_content,
@@ -16,9 +15,10 @@ mod render_tests {
             settings_pane_rects, shortcuts_help_text, shortcuts_text,
         },
         tui_tabs::TabContent,
+        TuiRenderState,
     };
     use ratatui::layout::Rect;
-    use ratatui::{Terminal, backend::TestBackend};
+    use ratatui::{backend::TestBackend, Terminal};
     #[cfg(test)]
     use std::collections::HashSet;
     #[cfg(test)]
@@ -1786,7 +1786,7 @@ mod render_tests {
         assert!(text.contains("DHT: connected"), "got: {text:?}");
         assert!(text.contains("AutoNAT: Public"), "got: {text:?}");
         assert!(
-            text.contains("Hole punching: 1/3 succeeded"),
+            text.contains("Hole punching (DCUtR): 1/3 succeeded"),
             "got: {text:?}"
         );
         assert!(
@@ -1922,7 +1922,7 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("Hole punching: 1/3 succeeded"),
+            text.contains("Hole punching (DCUtR): 1/3 succeeded"),
             "got: {text:?}"
         );
         assert!(
@@ -2384,7 +2384,7 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("Hole punching: 1/3 succeeded"),
+            text.contains("Hole punching (DCUtR): 1/3 succeeded"),
             "got: {text:?}"
         );
         assert!(
@@ -2848,7 +2848,7 @@ mod render_tests {
 fn test_render_shares_empty_manifest_shows_placeholder() {
     use p2p_app::tui_render::render_shares_content;
     use p2p_app::tui_render_state::TuiRenderState;
-    use ratatui::{Terminal, backend::TestBackend};
+    use ratatui::{backend::TestBackend, Terminal};
 
     let mut terminal = Terminal::new(TestBackend::new(120, 24)).expect("terminal");
     let mut state = TuiRenderState::with_sample_data();
@@ -2891,7 +2891,7 @@ fn test_render_shares_empty_manifest_shows_placeholder() {
 fn test_render_shares_no_local_root_shows_rust_placeholder() {
     use p2p_app::tui_render::render_shares_content;
     use p2p_app::tui_render_state::TuiRenderState;
-    use ratatui::{Terminal, backend::TestBackend};
+    use ratatui::{backend::TestBackend, Terminal};
 
     let mut terminal = Terminal::new(TestBackend::new(120, 24)).expect("terminal");
     let mut state = TuiRenderState::with_sample_data();
@@ -2930,7 +2930,7 @@ fn test_render_shares_no_local_root_shows_rust_placeholder() {
 fn test_render_shares_no_connected_peers_shows_rust_placeholder() {
     use p2p_app::tui_render::render_shares_content;
     use p2p_app::tui_render_state::TuiRenderState;
-    use ratatui::{Terminal, backend::TestBackend};
+    use ratatui::{backend::TestBackend, Terminal};
 
     let mut terminal = Terminal::new(TestBackend::new(120, 24)).expect("terminal");
     let mut state = TuiRenderState::with_sample_data();
@@ -2999,7 +2999,7 @@ fn test_add_dm_message() {
 
 #[test]
 fn test_get_tab_content_chat() {
-    use p2p_app::tui_render_state::{TuiRenderState, get_tab_content};
+    use p2p_app::tui_render_state::{get_tab_content, TuiRenderState};
     use p2p_app::tui_tabs::TabContent;
     let mut state = TuiRenderState::new();
     state.active_tab = 0; // "Chat"
@@ -3008,7 +3008,7 @@ fn test_get_tab_content_chat() {
 
 #[test]
 fn test_get_tab_content_peers() {
-    use p2p_app::tui_render_state::{TuiRenderState, get_tab_content};
+    use p2p_app::tui_render_state::{get_tab_content, TuiRenderState};
     use p2p_app::tui_tabs::TabContent;
     let mut state = TuiRenderState::new();
     state.active_tab = 1; // "Contacts"
@@ -3017,7 +3017,7 @@ fn test_get_tab_content_peers() {
 
 #[test]
 fn test_get_tab_content_log() {
-    use p2p_app::tui_render_state::{TuiRenderState, get_tab_content};
+    use p2p_app::tui_render_state::{get_tab_content, TuiRenderState};
     use p2p_app::tui_tabs::TabContent;
     let mut state = TuiRenderState::new();
     state.active_tab = 2; // "Groups"
@@ -3028,7 +3028,7 @@ fn test_get_tab_content_log() {
 
 #[test]
 fn test_get_tab_content_dm() {
-    use p2p_app::tui_render_state::{TuiRenderState, get_tab_content};
+    use p2p_app::tui_render_state::{get_tab_content, TuiRenderState};
     use p2p_app::tui_tabs::TabContent;
     let mut state = TuiRenderState::new();
     state.tab_titles.push("DM: peer-xyz".to_string());
@@ -3422,8 +3422,8 @@ fn test_state_default_equals_new() {
 
 #[cfg(feature = "tui")]
 mod contacts_blocklist_render_tests {
-    use p2p_app::{TuiRenderState, tui_render::render_peers_content};
-    use ratatui::{Terminal, backend::TestBackend};
+    use p2p_app::{tui_render::render_peers_content, TuiRenderState};
+    use ratatui::{backend::TestBackend, Terminal};
 
     fn contact(contact_id: &str, device_peer_ids: &[&str]) -> p2p_app::contacts::ContactRow {
         p2p_app::contacts::ContactRow {
@@ -3513,7 +3513,7 @@ mod contacts_blocklist_render_tests {
 fn test_render_shares_empty_without_offers_shows_create_hint() {
     use p2p_app::tui_render::render_shares_content;
     use p2p_app::tui_render_state::TuiRenderState;
-    use ratatui::{Terminal, backend::TestBackend};
+    use ratatui::{backend::TestBackend, Terminal};
 
     let mut terminal = Terminal::new(TestBackend::new(120, 20)).expect("terminal");
     let mut state = TuiRenderState::with_sample_data();
@@ -3549,7 +3549,7 @@ fn test_render_shares_shows_discovered_offers_even_without_a_local_share() {
     use p2p_app::shares::{DiscoveredShare, ShareKind, ShareOffer};
     use p2p_app::tui_render::render_shares_content;
     use p2p_app::tui_render_state::TuiRenderState;
-    use ratatui::{Terminal, backend::TestBackend};
+    use ratatui::{backend::TestBackend, Terminal};
 
     let mut terminal = Terminal::new(TestBackend::new(160, 40)).expect("terminal");
     let mut state = TuiRenderState::with_sample_data();
