@@ -1950,7 +1950,7 @@ mod render_tests {
             "settings should show DHT mode: {text:?}"
         );
         assert!(
-            text.contains("(m to cycle off/public/private)"),
+            text.contains("(m/l/p to cycle off/public/private)"),
             "settings should show DHT mode key hint: {text:?}"
         );
         assert!(
