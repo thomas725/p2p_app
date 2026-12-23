@@ -342,13 +342,18 @@ fn start_tox_interop_if_enabled() {
     }
 }
 
+#[cfg(not(feature = "tox"))]
+const fn stop_tox_interop_if_enabled() {}
+
+#[cfg(feature = "tox")]
+fn stop_tox_interop_if_enabled() {
+    let _ = crate::interop::service::stop_tox_service();
+}
+
 /// Stop the p2p node (drops the swarm task).
 #[flutter_rust_bridge::frb(ignore)]
 pub fn stop_node() -> Result<(), String> {
-    #[cfg(feature = "tox")]
-    {
-        let _ = crate::interop::service::stop_tox_service();
-    }
+    stop_tox_interop_if_enabled();
     if let Some(m) = NODE.get() {
         let mut node = lock_node_mutex(m);
         node.cmd_tx.take();
