@@ -71,5 +71,7 @@ pub trait InteropAdapter {
     fn send(&self, to: &ExternalIdentity, msg: OutboundMessage) -> Result<(), String>;
 }
 
+pub mod store;
+
 #[cfg(feature = "tox")]
 pub mod tox;

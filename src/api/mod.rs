@@ -18,6 +18,7 @@ pub mod shares;
 pub use shares::*;
 
 pub mod identity;
+pub mod interop;
 pub use identity::*;
 
 /// Read the persisted database encryption mode (defaults to identity-derived).

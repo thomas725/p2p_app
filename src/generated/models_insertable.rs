@@ -7,9 +7,9 @@
 
 use crate::generated::schema::{
     app_settings, blocked_peers, broadcast_recipients, contacts, device_bindings,
-    dht_routing_cache, dm_outbox, files, group_members, group_messages, groups, identities,
-    message_reactions, message_receipts, messages, network_peers, peer_sessions, peers,
-    share_entries, share_grants, shares, users,
+    dht_routing_cache, dm_outbox, external_contacts, external_messages, files, group_members,
+    group_messages, groups, identities, message_reactions, message_receipts, messages,
+    network_peers, peer_sessions, peers, share_entries, share_grants, shares, tox_savedata, users,
 };
 use diesel::Insertable;
 
@@ -326,4 +326,48 @@ pub struct NewDhtRoutingCacheEntry<'a> {
     pub last_seen: NaiveDateTime,
     pub last_success: Option<NaiveDateTime>,
     pub source: &'a str,
+}
+
+/// Insertable struct for the `external_contacts` table.
+#[derive(Insertable, Debug)]
+#[diesel(table_name = external_contacts)]
+pub struct NewExternalContact {
+    /// External transport namespace (e.g. "tox")
+    pub transport: String,
+    /// Network-native identifier (namespaced by transport)
+    pub external_id: String,
+    /// Human-readable display label
+    pub display: String,
+    /// Creation timestamp (text)
+    pub created_at: String,
+}
+
+/// Insertable struct for the `external_messages` table.
+#[derive(Insertable, Debug)]
+#[diesel(table_name = external_messages)]
+pub struct NewExternalMessage {
+    /// External transport namespace (e.g. "tox")
+    pub transport: String,
+    /// Network-native identifier (namespaced by transport)
+    pub external_id: String,
+    /// Direction: "in" or "out"
+    pub direction: String,
+    /// Message body
+    pub body: String,
+    /// External send timestamp (optional text)
+    pub sent_at: Option<String>,
+    /// Local creation timestamp (text)
+    pub created_at: String,
+}
+
+/// Insertable struct for the `tox_savedata` table.
+#[derive(Insertable, Debug)]
+#[diesel(table_name = tox_savedata)]
+pub struct NewToxSavedata {
+    /// Singleton primary key (1)
+    pub id: i32,
+    /// Serialized toxcore savedata bytes
+    pub savedata: Vec<u8>,
+    /// Last update timestamp (text)
+    pub updated_at: String,
 }

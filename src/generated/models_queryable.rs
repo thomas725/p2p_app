@@ -6,9 +6,10 @@
 #![allow(clippy::all)]
 
 use crate::generated::schema::{
-    app_settings, blocked_peers, contacts, device_bindings, dht_routing_cache, dm_outbox, files,
-    group_members, group_messages, groups, identities, message_reactions, message_receipts,
-    messages, network_peers, peer_sessions, peers, share_entries, share_grants, shares, users,
+    app_settings, blocked_peers, contacts, device_bindings, dht_routing_cache, dm_outbox,
+    external_contacts, external_messages, files, group_members, group_messages, groups, identities,
+    message_reactions, message_receipts, messages, network_peers, peer_sessions, peers,
+    share_entries, share_grants, shares, tox_savedata, users,
 };
 
 use chrono::NaiveDateTime;
@@ -410,4 +411,52 @@ pub struct DhtRoutingCacheRow {
     pub last_success: Option<NaiveDateTime>,
     /// Discovery source (e.g. "`public_dht`")
     pub source: String,
+}
+
+/// Queryable struct for the `external_contacts` table.
+#[derive(Queryable, Selectable, Debug, Clone)]
+#[diesel(table_name = external_contacts)]
+pub struct ExternalContactRow {
+    /// Auto-incremented primary key
+    pub id: i32,
+    /// External transport namespace (e.g. "tox")
+    pub transport: String,
+    /// Network-native identifier (namespaced by transport)
+    pub external_id: String,
+    /// Human-readable display label
+    pub display: String,
+    /// Creation timestamp (text)
+    pub created_at: String,
+}
+
+/// Queryable struct for the `external_messages` table.
+#[derive(Queryable, Selectable, Debug, Clone)]
+#[diesel(table_name = external_messages)]
+pub struct ExternalMessageRow {
+    /// Auto-incremented primary key
+    pub id: i32,
+    /// External transport namespace (e.g. "tox")
+    pub transport: String,
+    /// Network-native identifier (namespaced by transport)
+    pub external_id: String,
+    /// Direction: "in" or "out"
+    pub direction: String,
+    /// Message body
+    pub body: String,
+    /// External send timestamp (optional text)
+    pub sent_at: Option<String>,
+    /// Local creation timestamp (text)
+    pub created_at: String,
+}
+
+/// Queryable struct for the `tox_savedata` table.
+#[derive(Queryable, Selectable, Debug, Clone)]
+#[diesel(table_name = tox_savedata)]
+pub struct ToxSavedataRow {
+    /// Singleton primary key (1)
+    pub id: i32,
+    /// Serialized toxcore savedata bytes
+    pub savedata: Vec<u8>,
+    /// Last update timestamp (text)
+    pub updated_at: String,
 }

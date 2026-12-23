@@ -294,6 +294,36 @@ diesel::table! {
 }
 
 diesel::table! {
+    external_contacts (id) {
+        id -> Integer,
+        transport -> Text,
+        external_id -> Text,
+        display -> Text,
+        created_at -> Text,
+    }
+}
+
+diesel::table! {
+    external_messages (id) {
+        id -> Integer,
+        transport -> Text,
+        external_id -> Text,
+        direction -> Text,
+        body -> Text,
+        sent_at -> Nullable<Text>,
+        created_at -> Text,
+    }
+}
+
+diesel::table! {
+    tox_savedata (id) {
+        id -> Integer,
+        savedata -> Binary,
+        updated_at -> Text,
+    }
+}
+
+diesel::table! {
     share_grants (id) {
         id -> Integer,
         share_id -> Text,
@@ -321,6 +351,8 @@ diesel::allow_tables_to_appear_in_same_query!(
     contacts,
     dm_outbox,
     device_bindings,
+    external_contacts,
+    external_messages,
     files,
     group_members,
     group_messages,
@@ -337,5 +369,6 @@ diesel::allow_tables_to_appear_in_same_query!(
     share_grants,
     shares,
     dht_routing_cache,
+    tox_savedata,
     users,
 );
