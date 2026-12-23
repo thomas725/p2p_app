@@ -127,7 +127,10 @@ fn configure_tox_feature() -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-env-changed=PKG_CONFIG_PATH");
 
     if let Some(lib_dir) = std::env::var_os("TOXCORE_LIB_DIR") {
-        println!("cargo:rustc-link-search=native={}", lib_dir.to_string_lossy());
+        println!(
+            "cargo:rustc-link-search=native={}",
+            lib_dir.to_string_lossy()
+        );
         println!("cargo:rustc-link-lib=toxcore");
         return Ok(());
     }
