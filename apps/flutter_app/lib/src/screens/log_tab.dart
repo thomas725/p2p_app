@@ -24,7 +24,7 @@ class _LogTabState extends State<LogTab> {
   // Only follow the tail while the user is already at the bottom, so scrolling
   // back through older lines isn't yanked away on the next poll.
   bool _atBottom = true;
-  String _emptyNotice = 'No logs yet';
+  String _emptyNotice = '';
 
   @override
   void initState() {
