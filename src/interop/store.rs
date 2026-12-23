@@ -74,18 +74,18 @@ pub fn upsert_external_contact(identity: &ExternalIdentity) -> Result<(), String
     Ok(())
 }
 
-/// Store an inbound external message and ensure its contact exists.
-///
-/// # Errors
-/// Returns an error if the database write fails.
-pub fn record_inbound_external_message(msg: &InboundMessage) -> Result<i32, String> {
-    upsert_external_contact(&msg.from)?;
+fn record_external_message(
+    identity: &ExternalIdentity,
+    direction: crate::interop::MessageDirection,
+    body: &str,
+) -> Result<i32, String> {
+    upsert_external_contact(identity)?;
     let conn = &mut crate::sqlite_connect().map_err(|e| e.to_string())?;
     let row = NewExternalMessage {
-        transport: msg.from.transport.as_str().to_owned(),
-        external_id: msg.from.external_id.clone(),
-        direction: "in".to_owned(),
-        body: msg.body.clone(),
+        transport: identity.transport.as_str().to_owned(),
+        external_id: identity.external_id.clone(),
+        direction: direction.as_str().to_owned(),
+        body: body.to_owned(),
         sent_at: None,
         created_at: Utc::now().to_rfc3339(),
     };
@@ -93,12 +93,31 @@ pub fn record_inbound_external_message(msg: &InboundMessage) -> Result<i32, Stri
         .values(&row)
         .execute(conn)
         .map_err(|e| format!("failed to record external message: {e}"))?;
-    let id = external_messages::table
+    external_messages::table
         .select(external_messages::id)
         .order(external_messages::id.desc())
         .first::<i32>(conn)
-        .map_err(|e| format!("failed to read external message id: {e}"))?;
-    Ok(id)
+        .map_err(|e| format!("failed to read external message id: {e}"))
+}
+
+/// Store an inbound external message and ensure its contact exists.
+///
+/// # Errors
+/// Returns an error if the database write fails.
+pub fn record_inbound_external_message(msg: &InboundMessage) -> Result<i32, String> {
+    record_external_message(
+        &msg.from,
+        crate::interop::MessageDirection::Inbound,
+        &msg.body,
+    )
+}
+
+/// Store an outbound external message and ensure its contact exists.
+///
+/// # Errors
+/// Returns an error if the database write fails.
+pub fn record_outbound_external_message(to: &ExternalIdentity, body: &str) -> Result<i32, String> {
+    record_external_message(to, crate::interop::MessageDirection::Outbound, body)
 }
 
 /// List messages for one external contact.

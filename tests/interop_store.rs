@@ -79,3 +79,40 @@ fn upsert_external_contact_updates_display() {
         assert_eq!(rows[0].body, "hi");
     });
 }
+
+#[test]
+fn message_direction_round_trips() {
+    for (direction, name) in [
+        (p2p_app::interop::MessageDirection::Inbound, "in"),
+        (p2p_app::interop::MessageDirection::Outbound, "out"),
+    ] {
+        assert_eq!(direction.as_str(), name);
+        assert_eq!(
+            p2p_app::interop::MessageDirection::parse(name),
+            Some(direction)
+        );
+    }
+    assert_eq!(p2p_app::interop::MessageDirection::parse("sideways"), None);
+}
+
+#[test]
+fn outbound_external_message_round_trips() {
+    with_test_db(|| {
+        let id = p2p_app::interop::ExternalIdentity {
+            transport: p2p_app::interop::ExternalTransport::Tox,
+            external_id: "PKOUT".to_owned(),
+            display: "peer".to_owned(),
+        };
+        let row_id = p2p_app::interop::store::record_outbound_external_message(&id, "outbound")
+            .expect("record");
+        assert!(row_id > 0);
+        let rows = p2p_app::interop::store::list_external_messages(
+            p2p_app::interop::ExternalTransport::Tox,
+            "PKOUT",
+        )
+        .expect("list");
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].direction, "out");
+        assert_eq!(rows[0].body, "outbound");
+    });
+}

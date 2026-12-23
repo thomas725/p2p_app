@@ -70,6 +70,36 @@ pub struct InboundMessage {
     pub body: String,
 }
 
+/// Direction of a bridged message relative to this node.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MessageDirection {
+    /// Received from the external network.
+    Inbound,
+    /// Sent to the external network.
+    Outbound,
+}
+
+impl MessageDirection {
+    /// Stable DB/wire label.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Inbound => "in",
+            Self::Outbound => "out",
+        }
+    }
+
+    /// Parse a stored label.
+    #[must_use]
+    pub fn parse(value: &str) -> Option<Self> {
+        match value {
+            "in" => Some(Self::Inbound),
+            "out" => Some(Self::Outbound),
+            _ => None,
+        }
+    }
+}
+
 /// Common adapter boundary. Concrete adapters are feature-gated.
 pub trait InteropAdapter {
     /// Human-readable adapter/transport name.
