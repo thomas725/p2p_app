@@ -1241,6 +1241,13 @@ fn dispatches_validate_emoji_behavior() {
 }
 
 #[test]
+fn dispatches_dht_mode_subtitle_behavior() {
+    let actual =
+        methods::dispatch("dhtModeSubtitle", json!({"mode":"off"})).expect("dhtModeSubtitle");
+    assert!(actual.as_str().unwrap_or_default().contains("disable DHT"));
+}
+
+#[test]
 fn dispatches_format_logs_for_copy_behavior() {
     let actual = methods::dispatch("formatLogsForCopy", json!({"logs":["a","b"]}))
         .expect("formatLogsForCopy");

@@ -114,6 +114,7 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "addNetworkPeer"
         | "removeNetworkPeer"
         | "setLanOnly"
+        | "dhtModeSubtitle"
         | "setDhtMode"
         | "setPublicDhtEnabled"
         | "setPublicDhtAddresses"

@@ -1,6 +1,6 @@
 //! Network-config web method dispatch.
 
-use super::{json, parse};
+use super::{json, ok, parse};
 use crate::api;
 use serde_json::Value;
 
@@ -23,6 +23,10 @@ pub(super) fn network_config(method: &str, params: Value) -> Result<Value, Strin
         "setLanOnly" => {
             let p: LanOnlyParams = parse(params)?;
             json(api::set_lan_only(p.enabled))
+        }
+        "dhtModeSubtitle" => {
+            let p: DhtModeParams = parse(params)?;
+            ok(api::dht_mode_subtitle(&p.mode))
         }
         "setDhtMode" => {
             let p: DhtModeParams = parse(params)?;
