@@ -331,13 +331,14 @@ fn start_node_impl(db_path: Option<String>) -> Result<String, String> {
     Ok(peer_id)
 }
 
+#[cfg(not(feature = "tox"))]
+const fn start_tox_interop_if_enabled() {}
+
+#[cfg(feature = "tox")]
 fn start_tox_interop_if_enabled() {
-    #[cfg(feature = "tox")]
-    {
-        match crate::interop::service::start_tox_service() {
-            Ok(pk) => p2plog_debug(format!("Tox interop service started: {pk}")),
-            Err(e) => p2plog_debug(format!("Tox interop service not started: {e}")),
-        }
+    match crate::interop::service::start_tox_service() {
+        Ok(pk) => p2plog_debug(format!("Tox interop service started: {pk}")),
+        Err(e) => p2plog_debug(format!("Tox interop service not started: {e}")),
     }
 }
 
