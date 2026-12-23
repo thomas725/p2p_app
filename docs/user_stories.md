@@ -54,6 +54,10 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Identity/account:** As a user, my install has a local identity and can be
   bound to a user account; I can see my user id/bound devices in Settings/Info.
   (identity tests; Flutter settings/TUI Info)
+- **DHT/discovery mode:** As a user, I can choose DHT/discovery mode
+  (Off/Public/Private) in Settings (and in Flutter's first-run setup) and see
+  the same Rust-owned mode subtitle in TUI and Flutter/web. (Rust fmt/API/web
+  contract tests; Flutter settings/public_dht widget tests; TUI render test)
 - **Device linking:** As a user, I can link another device to my account via a
   signed device-binding intro/claim flow, and I get a clear prompt/confirmation
   when a binding is received. (Rust identity/device-binding tests; Flutter
