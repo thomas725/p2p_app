@@ -29,22 +29,9 @@ fn mapping_targets_dedupes_ipv4_ports_and_skips_v6_and_zero() {
 
 #[test]
 fn mapping_targets_empty_for_no_usable_addrs() {
-    assert_eq!(
-        mapping_targets(&[]),
-        [] as [(
-            p2p_app::port_mapping_fallback::NatPmpProtocol,
-            u16,
-            std::string::String
-        ); 0]
-    );
-    assert_eq!(
-        mapping_targets(&addrs(&["/ip4/192.168.1.99/tcp/0"])),
-        [] as [(
-            p2p_app::port_mapping_fallback::NatPmpProtocol,
-            u16,
-            std::string::String
-        ); 0]
-    );
+    let empty: Vec<(p2p_app::port_mapping_fallback::NatPmpProtocol, u16, String)> = Vec::new();
+    assert_eq!(mapping_targets(&[]), empty);
+    assert_eq!(mapping_targets(&addrs(&["/ip4/192.168.1.99/tcp/0"])), empty);
 }
 
 #[test]
