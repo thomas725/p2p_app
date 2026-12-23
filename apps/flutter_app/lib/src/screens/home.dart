@@ -1313,6 +1313,21 @@ class _FirstRunSetupDialog extends StatefulWidget {
 class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
   String _dhtMode = 'off';
   String _encryptionMode = 'identityDerived';
+  String _dhtSubtitle =
+      'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadDhtSubtitle();
+  }
+
+  Future<void> _loadDhtSubtitle([String? mode]) async {
+    final selected = mode ?? _dhtMode;
+    final subtitle = await nodeApi.dhtModeSubtitle(mode: selected);
+    if (!mounted || selected != _dhtMode) return;
+    setState(() => _dhtSubtitle = subtitle);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1337,17 +1352,14 @@ class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
                 ButtonSegment(value: 'private', label: Text('Private')),
               ],
               selected: {_dhtMode},
-              onSelectionChanged: (s) => setState(() => _dhtMode = s.first),
+              onSelectionChanged: (s) {
+                final mode = s.first;
+                setState(() => _dhtMode = mode);
+                _loadDhtSubtitle(mode);
+              },
             ),
             const SizedBox(height: 8),
-            Text(
-              _dhtMode == 'public'
-                  ? 'Public: join the public IPFS DHT so peers can find you by ID. Connects to public bootstrap nodes and shares reachable addresses.'
-                  : _dhtMode == 'private'
-                  ? 'Private: reserved for a private DHT swarm. Public IPFS bootstrap is not used.'
-                  : 'Off: local/manual only. No public DHT/bootstrap traffic.',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+            Text(_dhtSubtitle, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 16),
             Text(
               'Database encryption',
