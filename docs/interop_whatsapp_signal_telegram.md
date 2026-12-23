@@ -1,12 +1,13 @@
-# WhatsApp / Signal / Telegram interoperability (research)
+# WhatsApp / Signal / Telegram / Tox interoperability (research)
 
 Status: **research / proposal** (not implemented). This document maps what is
 technically and legally possible, and how it could fit p2p_app's architecture.
 
 ## Goal
 
-Let a p2p_app user exchange messages with contacts who use WhatsApp, Signal, or
-Telegram, without forcing those contacts to install p2p_app.
+Let a p2p_app user exchange messages with contacts who use WhatsApp, Signal,
+Telegram, or Tox (e.g. Trifa), without forcing those contacts to install
+p2p_app.
 
 This is desirable but **not the same problem for each network**:
 
@@ -15,6 +16,7 @@ This is desirable but **not the same problem for each network**:
 | WhatsApp | Yes, but EU-only, DMA-gated, Meta-approved partners, E2EE required | Possible (WhatsApp Web / Multi-Device libs), but ToS/risk/maintenance heavy | High |
 | Signal | No public interop program | Possible only as a linked/secondary device bridge; Signal has actively resisted interop | Very high |
 | Telegram | No DMA-style interop; Bot API is official for bots, not for impersonating a user account | MTProto user-client libs exist, but risky for normal user accounts | Medium for bots, high for user-account parity |
+| Tox (Trifa, qTox, etc.) | N/A — Tox is an open P2P protocol (no central owner) | Existing Tox clients/bridges interoperate by speaking Tox; Matrix bridge exists (`mx-puppet-tox`) | Medium-high (a whole second P2P stack), but no ToS/partner gate |
 
 ## Constraints from this project's architecture
 
@@ -104,6 +106,51 @@ Possible shapes:
 3. **Native Rust adapters** (long-term): implement per-network adapters in Rust;
    highest maintenance cost.
 
+## Option C — Tox / Trifa (open P2P protocol, different stack)
+
+Tox is an open, serverless P2P messenger protocol (own DHT, UDP/TCP, friend
+IDs / Tox IDs, NaCl/libsodium crypto). **Trifa** is an Android Tox client; other
+clients include qTox, uTox, Toxic, Antidote, etc. "Interoperability with Trifa"
+effectively means interoperability with the **Tox network/protocol**.
+
+What this means compared to WhatsApp/Signal/Telegram:
+
+- **No central owner / no ToS gate.** Tox is an open protocol; interop is a
+  technical problem, not a partner-approval problem.
+- **Different P2P stack.** Tox is not libp2p: it has its own DHT, onion routing
+  for friend requests, identity (long-term Tox ID / nospam / public key), and
+  message semantics. Speaking Tox means embedding or bridging a Tox
+  implementation, not reusing p2p_app's libp2p transport.
+- **Existing implementations.** The reference C implementation is `c-toxcore`
+  (TokTok). There are also alternative implementations/bindings (e.g.
+  `toxcore-go`, Rust bindings/crates in varying maturity). Existing bridges
+  include `mx-puppet-tox` (Matrix puppet bridge), showing the bridge pattern is
+  workable.
+
+Possible shapes:
+
+1. **Native Tox adapter in Rust** (long-term): embed/bind a Tox core (FFI to
+   c-toxcore, or a mature Rust Tox crate) behind the same `InteropAdapter`
+   boundary. Highest integration, but pulls in a second network stack and its
+   bootstrap/DHT/UDP behavior.
+2. **Tox bridge sidecar/gateway** (lower first step): run a Tox client/daemon as
+   an opt-in local service exposing a narrow local API to p2p_app (same shape as
+   Option B). Avoids linking Tox into the p2p_app node process.
+3. **Matrix/bridge relay** (ops-heavy): bridge Tox via Matrix (`mx-puppet-tox`)
+   — conflicts with p2p_app's no-central-server direction.
+
+Identity/mapping notes:
+
+- A Tox friend is identified by Tox public key / Tox ID (plus nospam/checksum),
+  not a libp2p peer ID. Store as `external_contacts` with
+  `transport=tox` (namespaced), never overload `peers.peer_id`.
+- Tox has its own E2EE; bridged/native-Tox messages would be Tox-E2EE to the Tox
+  peer, while native p2p_app DMs remain p2p_app-E2EE. Provenance must be clear.
+
+Status: **no implementation, no local prototype**. Needs a feasibility spike:
+pick a maintained Tox core (c-toxcore vs toxcore-go vs Rust crate), confirm
+mobile/Android buildability and license, then prototype send/receive 1:1 text.
+
 ## Recommended direction
 
 ### Phase 0 — Document and scope (now)
@@ -174,6 +221,8 @@ Rules:
 - [ ] Design `external_contacts` schema and transport namespace.
 - [ ] Telegram Bot adapter (send/receive text/media subset).
 - [ ] Bridge gateway protocol (local JSON-RPC/HTTP) for Signal/WhatsApp sidecars.
+- [ ] Tox/Trifa feasibility spike: choose maintained core (c-toxcore / toxcore-go / Rust crate), confirm Android/Flutter build + license, prototype 1:1 text send/receive.
+- [ ] Tox adapter (native or sidecar) behind `InteropAdapter`, mapped as `transport=tox`.
 - [ ] Settings UI: enable adapter, show account/link status, show warnings.
 - [ ] Message provenance labels in TUI/Flutter/Web.
 - [ ] Threat-model doc update for bridged transports.

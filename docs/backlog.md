@@ -141,13 +141,15 @@ Plan (in order):
 
 Record: [`archive/2026-12-14_dht_mode_ui_cleanup.md`](archive/2026-12-14_dht_mode_ui_cleanup.md).
 
-### External messenger interoperability (WhatsApp/Signal/Telegram) — **research only**
+### External messenger interoperability (WhatsApp/Signal/Telegram/Tox) — **research only**
 
 Research doc: [`interop_whatsapp_signal_telegram.md`](interop_whatsapp_signal_telegram.md).
 No implementation. WhatsApp official interop is EU DMA partner-gated; Signal has no
 open interop path (bridge-only, with E2EE/ToS caveats); Telegram Bot API is the
-lowest-risk first adapter. Blocked on product/legal decision (DMA partner track vs
-opt-in bridge gateway) before code work.
+lowest-risk first adapter. Tox/Trifa is an open P2P protocol (no ToS gate) but a
+separate stack (own DHT/IDs/crypto) — needs a feasibility spike (c-toxcore vs
+Rust/Go impl, mobile build, license) before code work. Blocked on product/legal
+decision (DMA partner track vs opt-in bridge/adapter) before implementation.
 
 ### Dependency bumps — nothing urgent right now
 
