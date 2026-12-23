@@ -142,11 +142,15 @@ impl DhtMode {
     /// Parse a stored/frontend label.
     #[must_use]
     pub fn parse(value: &str) -> Option<Self> {
-        match value.trim().to_ascii_lowercase().as_str() {
-            "off" => Some(Self::Off),
-            "public" => Some(Self::Public),
-            "private" => Some(Self::Private),
-            _ => None,
+        let value = value.trim();
+        if value.eq_ignore_ascii_case("off") {
+            Some(Self::Off)
+        } else if value.eq_ignore_ascii_case("public") {
+            Some(Self::Public)
+        } else if value.eq_ignore_ascii_case("private") {
+            Some(Self::Private)
+        } else {
+            None
         }
     }
 
