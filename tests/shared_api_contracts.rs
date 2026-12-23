@@ -73,6 +73,12 @@ fn dht_mode_subtitle_api_matches_fmt_for_all_modes() {
 }
 
 #[test]
+fn dht_mode_api_rejects_invalid_mode_before_db_write() {
+    let err = p2p_app::api::set_dht_mode("not-a-mode").unwrap_err();
+    assert!(err.contains("invalid DHT mode"));
+}
+
+#[test]
 fn parse_relay_addrs_blank_input_has_no_default_relay() {
     // Decision (2026-12-20): no default third-party relay ships; an unset or
     // blank relay config must yield no relays, never a built-in endpoint.
