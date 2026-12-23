@@ -280,7 +280,7 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
     )));
     if net.nat_status != "Public" {
         lines.push(SettingsLine::plain(format!(
-            "  Hole punching: {}",
+            "  Hole punching (DCUtR): {}",
             net.hole_punch_status
         )));
     }

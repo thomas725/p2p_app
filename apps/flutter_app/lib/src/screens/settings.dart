@@ -1046,7 +1046,7 @@ class _SettingsState extends State<Settings> {
             if (net.natStatus != 'Public')
               _statusRow(
                 Icons.swap_horiz,
-                'Hole punching',
+                'Hole punching (DCUtR)',
                 net.holePunchStatus,
                 key: const Key('network-hole-punching'),
               ),
