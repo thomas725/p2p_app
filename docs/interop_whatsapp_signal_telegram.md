@@ -235,6 +235,19 @@ Rules:
 - [ ] Message provenance labels in TUI/Flutter/Web.
 - [ ] Threat-model doc update for bridged transports.
 
+## Feasibility overview (what's possible)
+
+| Network | Best realistic path | What it would give | Main blockers / caveats | Implementation status |
+|---|---|---|---|---|
+| WhatsApp | EU DMA partner integration (official) or opt-in Web-bridge sidecar (unofficial) | DMA: legit WA↔p2p_app chats for EU opted-in users. Bridge: self-hosted text/media mirroring. | DMA: EU-only, partner approval, compliance, limited scope. Bridge: ToS/ban risk, churn, bridge sees plaintext. | none |
+| Signal | Opt-in linked-device sidecar/gateway only | Send/receive Signal chats for a linked account. | No official interop; bridge sees decrypted bridged content; registration/primary-account limits; ToS/fragility. | none |
+| Telegram | Bot API adapter first; MTProto user-client only as risky opt-in | Bot: stable bot chats/channels (not user-account parity). MTProto: normal-account mirroring. | Bot cannot impersonate a user. MTProto carries account/ToS/API risk. | none |
+| Tox / Trifa | Feasibility spike → native Tox adapter (c-toxcore/Zoxcore fork via FFI or mature impl) or local sidecar; Matrix relay not preferred | 1:1 Tox chats/files/calls with Tox users (Trifa/qTox/etc.); Trifa-full means supporting Zoxcore fork extensions. | Second P2P stack (DHT/UDP/crypto/IDs), fork divergence (NGC/msgv3/push), Android/FFI packaging, provenance. No ToS gate. | none |
+
+**Suggested order (if ever implemented):** Telegram Bot adapter (lowest risk) →
+Tox feasibility spike/prototype (open protocol, but heavy) → Signal/WhatsApp
+opt-in bridge gateway → WhatsApp DMA track only if an EU/compliance goal exists.
+
 ## Sources
 
 - WhatsApp DMA third-party chats (EU), Nov 14, 2025: https://about.fb.com/news/2025/11/messaging-interoperability-whatsapp-enables-third-party-chats-for-users-in-europe/
