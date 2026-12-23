@@ -298,18 +298,8 @@ class FrbNodeApi implements NodeApi {
       bridge.setLanOnly(enabled: enabled);
 
   @override
-  Future<String> dhtModeSubtitle({required String mode}) async {
-    // FRB fallback mirrors src/fmt.rs::dht_mode_subtitle until regenerated.
-    switch (mode) {
-      case 'off':
-        return 'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.';
-      case 'private':
-        return 'Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies immediately when the node is running.';
-      case 'public':
-      default:
-        return 'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.';
-    }
-  }
+  Future<String> dhtModeSubtitle({required String mode}) async =>
+      dhtModeSubtitleFallback(mode);
 
   @override
   Future<String> getDhtMode() => bridge.getDhtMode();

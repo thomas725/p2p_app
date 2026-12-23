@@ -1027,3 +1027,16 @@ abstract class NodeApi {
   /// returns a download URL served by the node.
   Future<String> resolveAttachmentLocation(String fileId);
 }
+
+/// Fallback mirror of `src/fmt.rs::dht_mode_subtitle` for FRB-less/test use.
+String dhtModeSubtitleFallback(String mode) {
+  switch (mode) {
+    case 'off':
+      return 'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.';
+    case 'private':
+      return 'Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies immediately when the node is running.';
+    case 'public':
+    default:
+      return 'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.';
+  }
+}
