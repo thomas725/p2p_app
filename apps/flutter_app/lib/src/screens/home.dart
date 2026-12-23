@@ -459,9 +459,14 @@ class _HomeScreenState extends State<HomeScreen> {
       await nodeApi.setDhtMode(mode: result.dhtMode);
     } catch (e) {
       if (mounted) {
+        final notice = await resolveNotice(
+          () => nodeApi.settingsDhtModeNotSavedNotice(error: e.toString()),
+          fallback: 'DHT mode not saved: $e',
+        );
+        if (!mounted) return;
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('DHT mode not saved: $e')));
+        ).showSnackBar(SnackBar(content: Text(notice)));
       }
     }
     // Encryption mode is only meaningful for the remote/web-server transport.
