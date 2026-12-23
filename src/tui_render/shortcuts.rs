@@ -26,7 +26,7 @@ pub const fn shortcuts_text(tab_content: &TabContent, kitty: bool) -> &'static s
             "Tab: next | Up/Down: select | Enter: open chat | g: create/join | d: leave | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Settings => {
-            "Tab: next | n: nickname | Ctrl+P: peer info | d: dial | Ctrl+D: find peer ID | Ctrl+F: friend request | Ctrl+G: generate invite | Ctrl+V: accept invite | b/r: add bootstrap/relay | x: remove | l: LAN | p: public DHT | a: any IP | e: edit IPs | t: theme | c: accent | s: sound | o: desktop alert | E: db encryption | F12: mouse | ?: help | Ctrl+Q: quit"
+            "Tab: next | n: nickname | Ctrl+P: peer info | d: dial | Ctrl+D: find peer ID | Ctrl+F: friend request | Ctrl+G: generate invite | Ctrl+V: accept invite | b/r: add bootstrap/relay | x: remove | m/l/p: DHT mode | a: any IP | e: edit IPs | t: theme | c: accent | s: sound | o: desktop alert | E: db encryption | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Direct(_) if kitty => {
             "Tab: next | Ctrl+Up/Down: select | Ctrl+I/Ctrl+P: Peer Info | Ctrl+R: reply | Ctrl+Y: react | Ctrl+C: copy | Ctrl+O: open file | Ctrl+G: open map | Ctrl+L: export GPX | PgUp/PgDn: scroll | Home/End: jump | Enter: send | Del: delete sent | Ctrl+E: edit sent | F12: mouse | ?: help | Ctrl+Q: quit"
@@ -77,7 +77,7 @@ Groups: g create/join | d leave | y confirm leave
 Peer Info: n local nickname | c call | d link device | b block / unblock
 Shares: Up/Down share | Left/Right peer | Ctrl+Up/Down grant | Ctrl+Left/Right file | c create | b bind/clear folder | A add file | R rename | s snapshot | u publish | p private/public | w anon writes | f discover | j/k offer | Enter accept | d mark delete | Ctrl+D publish deletions | D delete share | a add grant | x revoke | m manifest | o re-advertise | r refresh
 Log: Ctrl+C copy all logs | c clear logs
-Settings: n nickname | d dial | Ctrl+D find peer ID | Ctrl+F friend request | Ctrl+G generate invite | Ctrl+V accept invite | b/r add peer | x remove | l LAN only | p public DHT | a any IP | e edit IPs | t dark/light | c accent | s sound | o desktop alert
+Settings: n nickname | d dial | Ctrl+D find peer ID | Ctrl+F friend request | Ctrl+G generate invite | Ctrl+V accept invite | b/r add peer | x remove | m/l/p DHT mode | a any IP | e edit IPs | t dark/light | c accent | s sound | o desktop alert
 
 Prompts own the input; Esc unwinds one layer: active prompt/editor -> reply draft -> message selection -> Chat. Full reference: KEYBOARD_SHORTCUTS.md"
 }

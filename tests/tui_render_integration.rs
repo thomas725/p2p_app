@@ -2290,19 +2290,19 @@ mod render_tests {
         let settings = pane_text(settings_rect);
         let info = pane_text(info_rect);
         assert!(settings.contains("Settings"), "got: {settings:?}");
-        assert!(settings.contains("LAN only:"), "got: {settings:?}");
+        assert!(settings.contains("DHT mode:"), "got: {settings:?}");
         assert!(settings.contains("Network peers (0)"), "got: {settings:?}");
         assert!(info.contains("Info"), "got: {info:?}");
         assert!(info.contains("Peer ID:"), "got: {info:?}");
         assert!(info.contains("Node: Running"), "got: {info:?}");
         assert!(info.contains("Network details:"), "got: {info:?}");
         assert!(!settings.contains("Peer ID:"), "got: {settings:?}");
-        assert!(!info.contains("LAN only:"), "got: {info:?}");
+        assert!(!info.contains("DHT mode:"), "got: {info:?}");
     }
 
     #[test]
     fn test_render_settings_content_network_details() {
-        let mut terminal = Terminal::new(TestBackend::new(120, 80)).unwrap();
+        let mut terminal = Terminal::new(TestBackend::new(120, 120)).unwrap();
         let mut state = TuiRenderState::new();
         let mut network = p2p_app::net_diag::NetworkDetails {
             interfaces: vec![p2p_app::net_diag::NetworkInterfaceInfo {
@@ -2372,10 +2372,14 @@ mod render_tests {
                 && text.contains("bootstrap 2 ok / 0 failed)"),
             "got: {text:?}"
         );
-        assert!(
-            text.contains("DHT announcement: Announced (Announced to the DHT)"),
-            "got: {text:?}"
-        );
+        // DHT announcement line is rendered only in Private mode.
+        if p2p_app::settings::dht_mode() == p2p_app::settings::DhtMode::Private {
+            assert!(
+                text.contains("DHT announcement: Announced")
+                    && text.contains("Announced to the DHT)"),
+                "got: {text:?}"
+            );
+        }
         assert!(text.contains("External addresses:"), "got: {text:?}");
         assert!(
             text.contains("Listen addresses:") && text.contains("/ip4/192.168.1.2/tcp/4001"),
