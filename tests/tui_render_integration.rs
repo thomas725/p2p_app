@@ -1975,7 +1975,7 @@ mod render_tests {
                 .iter()
                 .map(ratatui::buffer::Cell::symbol)
                 .collect();
-            assert!(text.contains("DHT mode: off"), "got: {text:?}");
+            assert!(text.contains("DHT mode: Off"), "got: {text:?}");
             assert!(
                 text.contains("disable DHT, relays and internet bootstrap"),
                 "got: {text:?}"

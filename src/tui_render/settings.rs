@@ -368,7 +368,7 @@ fn settings_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
     let published_ips = crate::settings::public_dht_addresses();
     settings.push(SettingsLine::plain(format!(
         "DHT mode: {}  (m/l/p to cycle off/public/private)",
-        dht_mode.as_str()
+        dht_mode.label()
     )));
     settings.push(SettingsLine::plain(format!(
         "  {}",
