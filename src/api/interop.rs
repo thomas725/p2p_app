@@ -61,3 +61,61 @@ fn parse_transport(value: &str) -> Result<ExternalTransport, String> {
         _ => Err(format!("unknown external transport: {value}")),
     }
 }
+
+/// Start the in-process tox service (feature `tox`).
+///
+/// # Errors
+/// Returns an error if the service cannot start.
+#[cfg(feature = "tox")]
+pub fn start_tox_service() -> Result<String, String> {
+    crate::interop::service::start_tox_service()
+}
+
+/// Stop the in-process tox service (feature `tox`).
+///
+/// # Errors
+/// Returns an error if the service lock is poisoned.
+#[cfg(feature = "tox")]
+pub fn stop_tox_service() -> Result<(), String> {
+    crate::interop::service::stop_tox_service()
+}
+
+/// Send a tox 1:1 message via the running tox service.
+///
+/// # Errors
+/// Returns an error if service is not running or send fails.
+#[cfg(feature = "tox")]
+pub fn tox_send_message(friend_public_key_hex: &str, body: &str) -> Result<(), String> {
+    crate::interop::service::tox_service_send(friend_public_key_hex, body)
+}
+
+/// Get the running tox service public key.
+///
+/// # Errors
+/// Returns an error if service is not running.
+#[cfg(feature = "tox")]
+pub fn tox_service_public_key() -> Result<String, String> {
+    crate::interop::service::tox_service_public_key()
+}
+
+/// Add a tox friend to the running service.
+///
+/// # Errors
+/// Returns an error if service is not running or add fails.
+#[cfg(feature = "tox")]
+pub fn tox_service_add_friend(friend_public_key_hex: &str) -> Result<u32, String> {
+    crate::interop::service::tox_service_add_friend(friend_public_key_hex)
+}
+
+/// Bootstrap running tox service against a node.
+///
+/// # Errors
+/// Returns an error if service is not running or bootstrap fails.
+#[cfg(feature = "tox")]
+pub fn tox_service_bootstrap(host: &str, port: u16, public_key_hex: &str) -> Result<(), String> {
+    let bytes = crate::interop::tox::hex_decode(public_key_hex)?;
+    let pk: [u8; 32] = bytes
+        .try_into()
+        .map_err(|_| "public key must be 32 bytes".to_owned())?;
+    crate::interop::service::tox_service_bootstrap(host, port, pk)
+}

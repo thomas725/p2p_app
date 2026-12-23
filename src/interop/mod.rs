@@ -74,4 +74,7 @@ pub trait InteropAdapter {
 pub mod store;
 
 #[cfg(feature = "tox")]
+pub mod service;
+
+#[cfg(feature = "tox")]
 pub mod tox;
