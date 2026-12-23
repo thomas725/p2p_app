@@ -278,10 +278,12 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
         "  AutoNAT: {}",
         net.autonat_status
     )));
-    lines.push(SettingsLine::plain(format!(
-        "  Hole punching: {}",
-        net.hole_punch_status
-    )));
+    if net.nat_status != "Public" {
+        lines.push(SettingsLine::plain(format!(
+            "  Hole punching: {}",
+            net.hole_punch_status
+        )));
+    }
     lines.push(SettingsLine::plain(format!(
         "  Relay: {}",
         net.relay_summary

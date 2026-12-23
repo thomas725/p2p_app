@@ -1043,12 +1043,13 @@ class _SettingsState extends State<Settings> {
               net.autonatStatus,
               key: const Key('network-autonat'),
             ),
-            _statusRow(
-              Icons.swap_horiz,
-              'Hole punching',
-              net.holePunchStatus,
-              key: const Key('network-hole-punching'),
-            ),
+            if (net.natStatus != 'Public')
+              _statusRow(
+                Icons.swap_horiz,
+                'Hole punching',
+                net.holePunchStatus,
+                key: const Key('network-hole-punching'),
+              ),
             _statusRow(
               Icons.alt_route,
               'Relay',
