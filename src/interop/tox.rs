@@ -73,6 +73,22 @@ unsafe extern "C" fn on_friend_message(
     });
 }
 
+unsafe extern "C" fn on_friend_request(
+    tox: *mut tox_sys::Tox,
+    public_key: *const u8,
+    _message: *const u8,
+    _length: usize,
+    _user_data: *mut c_void,
+) {
+    if tox.is_null() || public_key.is_null() {
+        return;
+    }
+    let mut err: tox_sys::Tox_Err_Friend_Add = 0;
+    unsafe {
+        let _ = tox_sys::tox_friend_add_norequest(tox, public_key, &raw mut err);
+    }
+}
+
 /// Owns a live toxcore instance.
 pub struct ToxNode {
     ptr: *mut tox_sys::Tox,
@@ -455,6 +471,12 @@ impl ToxNode {
     #[must_use]
     pub const fn as_raw(&self) -> *mut tox_sys::Tox {
         self.ptr
+    }
+
+    /// Auto-accept incoming friend requests (adds norequest).
+    pub fn enable_auto_accept_friend_requests(&mut self) {
+        // SAFETY: ptr is valid.
+        unsafe { tox_sys::tox_callback_friend_request(self.ptr, on_friend_request) };
     }
 
     /// Drain received messages captured since the last drain.
