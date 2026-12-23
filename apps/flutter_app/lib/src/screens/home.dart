@@ -1324,9 +1324,13 @@ class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
 
   Future<void> _loadDhtSubtitle([String? mode]) async {
     final selected = mode ?? _dhtMode;
-    final subtitle = await nodeApi.dhtModeSubtitle(mode: selected);
-    if (!mounted || selected != _dhtMode) return;
-    setState(() => _dhtSubtitle = subtitle);
+    try {
+      final subtitle = await nodeApi.dhtModeSubtitle(mode: selected);
+      if (!mounted || selected != _dhtMode) return;
+      setState(() => _dhtSubtitle = subtitle);
+    } catch (_) {
+      // Keep the fallback subtitle when the transport is unavailable.
+    }
   }
 
   @override

@@ -274,7 +274,12 @@ class _SettingsState extends State<Settings> {
   Future<void> _setDhtMode(String mode) async {
     final previous = _dhtMode;
     final previousSubtitle = _dhtModeSubtitleText;
-    final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
+    String subtitle = previousSubtitle;
+    try {
+      subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
+    } catch (_) {
+      // Keep previous subtitle on lookup failure.
+    }
     if (!mounted) return;
     setState(() {
       _dhtMode = mode;
