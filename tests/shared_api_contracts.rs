@@ -57,6 +57,9 @@ fn dht_mode_parse_and_label_round_trip() {
     assert_eq!(DhtMode::Off.as_str(), "off");
     assert_eq!(DhtMode::Public.as_str(), "public");
     assert_eq!(DhtMode::Private.as_str(), "private");
+    assert_eq!(DhtMode::Off.next(), DhtMode::Public);
+    assert_eq!(DhtMode::Public.next(), DhtMode::Private);
+    assert_eq!(DhtMode::Private.next(), DhtMode::Off);
 }
 
 #[test]
