@@ -133,7 +133,6 @@ pub fn get_dht_mode() -> String {
 
 /// Human-readable subtitle for a DHT/discovery mode.
 #[must_use]
-#[flutter_rust_bridge::frb(ignore)]
 pub fn dht_mode_subtitle(mode: &str) -> String {
     crate::fmt::dht_mode_subtitle(mode).to_owned()
 }

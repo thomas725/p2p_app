@@ -127,6 +127,10 @@ Future<String> locationShareStopFailedNotice({required String error}) => RustLib
 Future<String> networkPeerSavedNotice() =>
     RustLib.instance.api.crateApiNoticesNetworkPeerSavedNotice();
 
+/// First-run prompt shown when DHT choice is unset.
+Future<String> firstRunSetupNotice() =>
+    RustLib.instance.api.crateApiNoticesFirstRunSetupNotice();
+
 /// Canonical error text shown when a network peer cannot be saved.
 Future<String> networkPeerNotSavedNotice({required String error}) =>
     RustLib.instance.api.crateApiNoticesNetworkPeerNotSavedNotice(error: error);

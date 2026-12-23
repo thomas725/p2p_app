@@ -117,6 +117,10 @@ Future<void> setLanOnly({required bool enabled}) =>
 /// DHT/discovery mode (`off`, `public`, or `private`).
 Future<String> getDhtMode() => RustLib.instance.api.crateApiNodeGetDhtMode();
 
+/// Human-readable subtitle for a DHT/discovery mode.
+Future<String> dhtModeSubtitle({required String mode}) =>
+    RustLib.instance.api.crateApiNodeDhtModeSubtitle(mode: mode);
+
 /// Persist the DHT/discovery mode (`off`, `public`, or `private`).
 ///
 /// Persists the choice and, when the node is running, applies it to the live

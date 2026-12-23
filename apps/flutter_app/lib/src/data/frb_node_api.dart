@@ -18,6 +18,7 @@ import 'package:p2p_app_flutter/src/rust/api/notices/message.dart'
     as notices_message;
 import 'package:p2p_app_flutter/src/rust/api/notices/share.dart'
     as notices_share;
+import 'package:p2p_app_flutter/src/rust/api/node.dart' as api_node;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
@@ -298,8 +299,8 @@ class FrbNodeApi implements NodeApi {
       bridge.setLanOnly(enabled: enabled);
 
   @override
-  Future<String> dhtModeSubtitle({required String mode}) async =>
-      dhtModeSubtitleFallback(mode);
+  Future<String> dhtModeSubtitle({required String mode}) =>
+      api_node.dhtModeSubtitle(mode: mode);
 
   @override
   Future<String> getDhtMode() => bridge.getDhtMode();
