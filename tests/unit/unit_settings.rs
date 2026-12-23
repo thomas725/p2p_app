@@ -300,3 +300,14 @@ fn api_set_dht_mode_persists_valid_mode() {
         assert_eq!(dht_mode(), DhtMode::Private);
     });
 }
+
+#[test]
+#[serial]
+fn api_set_dht_mode_cycles_like_tui() {
+    with_test_db(|| {
+        crate::api::set_dht_mode("off").expect("set off");
+        let next = dht_mode().next();
+        crate::api::set_dht_mode(next.as_str()).expect("cycle");
+        assert_eq!(dht_mode(), DhtMode::Public);
+    });
+}
