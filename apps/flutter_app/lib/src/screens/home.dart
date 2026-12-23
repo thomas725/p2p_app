@@ -1313,8 +1313,7 @@ class _FirstRunSetupDialog extends StatefulWidget {
 class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
   String _dhtMode = 'off';
   String _encryptionMode = 'identityDerived';
-  String _dhtSubtitle =
-      'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.';
+  String _dhtSubtitle = '';
 
   @override
   void initState() {

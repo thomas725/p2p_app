@@ -180,8 +180,7 @@ class _SettingsState extends State<Settings> {
   List<NetworkPeer>? _networkPeers;
   String? _networkPeersError;
   String _dhtMode = 'public';
-  String _dhtModeSubtitleText =
-      'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.';
+  String _dhtModeSubtitleText = '';
   bool _publicDhtAnyAddress = true;
   List<String> _publicDhtAddresses = const [];
   String _encryptionMode = 'identityDerived';
