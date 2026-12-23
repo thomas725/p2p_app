@@ -1245,6 +1245,13 @@ fn dispatches_dht_mode_subtitle_behavior() {
     let actual =
         methods::dispatch("dhtModeSubtitle", json!({"mode":"off"})).expect("dhtModeSubtitle");
     assert!(actual.as_str().unwrap_or_default().contains("disable DHT"));
+
+    let unknown = methods::dispatch("dhtModeSubtitle", json!({"mode":"unexpected"}))
+        .expect("dhtModeSubtitle unknown");
+    assert_eq!(
+        unknown,
+        json!(p2p_app::fmt::dht_mode_subtitle("unexpected"))
+    );
 }
 
 #[test]
