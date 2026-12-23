@@ -277,3 +277,15 @@ fn corrupt_location_defaults_fall_back_to_the_policy_defaults() {
         assert_eq!(location_defaults(), LocationDefaults::default());
     });
 }
+
+#[test]
+fn dht_mode_next_cycles_and_parse_roundtrips() {
+    assert_eq!(DhtMode::Off.next(), DhtMode::Public);
+    assert_eq!(DhtMode::Public.next(), DhtMode::Private);
+    assert_eq!(DhtMode::Private.next(), DhtMode::Off);
+    for mode in [DhtMode::Off, DhtMode::Public, DhtMode::Private] {
+        assert_eq!(DhtMode::parse(mode.as_str()), Some(mode));
+    }
+    assert_eq!(DhtMode::parse("  PUBLIC "), Some(DhtMode::Public));
+    assert_eq!(DhtMode::parse("unknown"), None);
+}

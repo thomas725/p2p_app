@@ -149,6 +149,16 @@ impl DhtMode {
             _ => None,
         }
     }
+
+    /// Cycle to the next mode for the TUI/settings toggle.
+    #[must_use]
+    pub const fn next(self) -> Self {
+        match self {
+            Self::Off => Self::Public,
+            Self::Public => Self::Private,
+            Self::Private => Self::Off,
+        }
+    }
 }
 
 /// Read the persisted public-DHT choice.
