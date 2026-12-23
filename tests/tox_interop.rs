@@ -426,3 +426,115 @@ fn zoxcore_tox_file_transfer_round_trip() {
     );
     assert_eq!(got.incoming, payload);
 }
+
+#[test]
+fn zoxcore_tox_ftv2_file_transfer_round_trip() {
+    use p2p_app::interop::tox::tox_sys;
+    use core::ffi::c_void;
+    use std::sync::{Mutex, OnceLock};
+
+    const FILE_ID_LEN: usize = 32;
+
+    struct FtState {
+        incoming: Vec<u8>,
+        outgoing: Vec<u8>,
+        incoming_done: bool,
+        kind: u32,
+        file_id: [u8; FILE_ID_LEN],
+    }
+    static A2: OnceLock<Mutex<FtState>> = OnceLock::new();
+    static B2: OnceLock<Mutex<FtState>> = OnceLock::new();
+    fn st(s: &'static OnceLock<Mutex<FtState>>, outgoing: Vec<u8>, file_id: [u8; FILE_ID_LEN]) -> &'static Mutex<FtState> {
+        s.get_or_init(|| Mutex::new(FtState { incoming: Vec::new(), outgoing, incoming_done: false, kind: 0, file_id }))
+    }
+
+    unsafe extern "C" fn recv_cb(
+        tox: *mut tox_sys::Tox, friend_number: u32, file_number: u32, kind: u32,
+        _file_size: u64, _filename: *const u8, _filename_length: usize, user_data: *mut c_void,
+    ) {
+        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        s.lock().unwrap().kind = kind;
+        let mut err = 0;
+        unsafe { tox_sys::tox_file_control(tox, friend_number, file_number, tox_sys::TOX_FILE_CONTROL_RESUME, &mut err); }
+    }
+    unsafe extern "C" fn recv_chunk_cb(
+        _tox: *mut tox_sys::Tox, _friend_number: u32, _file_number: u32, _position: u64,
+        data: *const u8, length: usize, user_data: *mut c_void,
+    ) {
+        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let mut g = s.lock().unwrap();
+        if length == 0 { g.incoming_done = true; return; }
+        let bytes = unsafe { std::slice::from_raw_parts(data, length) };
+        // FTV2 callback gives [file_id(32)][data] (offset stripped by toxcore).
+        if bytes.len() > FILE_ID_LEN {
+            g.incoming.extend_from_slice(&bytes[FILE_ID_LEN..]);
+        } else {
+            g.incoming.extend_from_slice(bytes);
+        }
+    }
+    unsafe extern "C" fn chunk_req_cb(
+        tox: *mut tox_sys::Tox, friend_number: u32, file_number: u32, position: u64,
+        length: usize, user_data: *mut c_void,
+    ) {
+        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let g = s.lock().unwrap();
+        let pos = usize::try_from(position).unwrap_or(usize::MAX);
+        let mut buf = Vec::new();
+        if length == 0 {
+            // final chunk request
+        } else if pos < g.outgoing.len() {
+            let end = (pos + length).min(g.outgoing.len());
+            buf.extend_from_slice(&g.file_id);
+            buf.extend_from_slice(&g.outgoing[pos..end]);
+        }
+        let data = if buf.is_empty() { std::ptr::null() } else { buf.as_ptr() };
+        let len = buf.len();
+        let mut err = 0;
+        unsafe { tox_sys::tox_file_send_chunk(tox, friend_number, file_number, position, data, len, &mut err); }
+    }
+
+    let mut a = ToxNode::new().expect("a");
+    let mut b = ToxNode::new().expect("b");
+    let a_pk = a.public_key();
+    let b_pk = b.public_key();
+    a.bootstrap("127.0.0.1", b.udp_port().expect("bp"), &b_pk).expect("ab");
+    b.bootstrap("127.0.0.1", a.udp_port().expect("ap"), &a_pk).expect("ba");
+    a.add_friend_norequest(&b_pk).expect("add b");
+    b.add_friend_norequest(&a_pk).expect("add a");
+
+    let payload = b"ftv2 payload".to_vec();
+    let mut file_id = [0_u8; FILE_ID_LEN];
+    for (i, b) in file_id.iter_mut().enumerate() { *b = u8::try_from(i).unwrap_or(0); }
+    let sa = st(&A2, payload.clone(), file_id);
+    let sb = st(&B2, Vec::new(), file_id);
+    unsafe {
+        tox_sys::tox_callback_file_chunk_request(a.as_raw(), chunk_req_cb);
+        tox_sys::tox_callback_file_recv(b.as_raw(), recv_cb);
+        tox_sys::tox_callback_file_recv_chunk(b.as_raw(), recv_chunk_cb);
+    }
+
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while Instant::now() < deadline {
+        unsafe { a.iterate_with(sa as *const _ as *mut c_void); }
+        unsafe { b.iterate_with(sb as *const _ as *mut c_void); }
+        if a.friend_connection_status(0).unwrap_or(0) != 0 { break; }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+
+    let name = b"ftv2.bin";
+    let mut err = 0;
+    let file_num = unsafe { tox_sys::tox_file_send(a.as_raw(), 0, tox_sys::TOX_FILE_KIND_FTV2, payload.len() as u64, file_id.as_ptr(), name.as_ptr(), name.len(), &mut err) };
+    assert_eq!(err, 0, "file_send err={err}");
+
+    let deadline = Instant::now() + Duration::from_secs(15);
+    while Instant::now() < deadline {
+        unsafe { a.iterate_with(sa as *const _ as *mut c_void); }
+        unsafe { b.iterate_with(sb as *const _ as *mut c_void); }
+        if sb.lock().unwrap().incoming_done { break; }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let got = sb.lock().unwrap();
+    assert!(got.incoming_done, "ftv2 not done (file_num={file_num}, got={} bytes)", got.incoming.len());
+    assert_eq!(got.incoming, payload);
+    assert_eq!(got.kind, tox_sys::TOX_FILE_KIND_FTV2);
+}
