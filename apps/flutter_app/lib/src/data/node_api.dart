@@ -254,6 +254,9 @@ abstract class NodeApi {
   /// DHT/discovery mode: `off`, `public`, or `private`.
   Future<String> getDhtMode();
 
+  /// Human-readable subtitle for a DHT/discovery mode.
+  Future<String> dhtModeSubtitle({required String mode});
+
   /// Persist the DHT/discovery mode and apply it live when the node is running.
   Future<void> setDhtMode({required String mode});
 

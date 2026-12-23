@@ -43,7 +43,7 @@ extension _SettingsSections on _SettingsState {
               ),
               const SizedBox(height: 8),
               Text(
-                _dhtModeSubtitle(),
+                _dhtModeSubtitleText,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               if (_dhtMode == 'public') ...[
@@ -66,18 +66,6 @@ extension _SettingsSections on _SettingsState {
         ),
       ),
     ];
-  }
-
-  String _dhtModeSubtitle() {
-    switch (_dhtMode) {
-      case 'off':
-        return 'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.';
-      case 'private':
-        return 'Private: reserved for a private DHT swarm (custom announcements). Public IPFS bootstrap is not used. Applies immediately when the node is running.';
-      case 'public':
-      default:
-        return 'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.';
-    }
   }
 
   List<Widget> _publicDhtAddressFields() {

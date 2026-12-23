@@ -180,6 +180,8 @@ class _SettingsState extends State<Settings> {
   List<NetworkPeer>? _networkPeers;
   String? _networkPeersError;
   String _dhtMode = 'public';
+  String _dhtModeSubtitleText =
+      'Public: join the public IPFS DHT for peer routing so friends can find this peer by ID. Applies immediately when the node is running.';
   bool _publicDhtAnyAddress = true;
   List<String> _publicDhtAddresses = const [];
   String _encryptionMode = 'identityDerived';
@@ -256,7 +258,13 @@ class _SettingsState extends State<Settings> {
   Future<void> _refreshLanOnly() async {
     try {
       final mode = await nodeApi.getDhtMode();
-      if (mounted) setState(() => _dhtMode = mode);
+      final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
+      if (mounted) {
+        setState(() {
+          _dhtMode = mode;
+          _dhtModeSubtitleText = subtitle;
+        });
+      }
     } catch (e) {
       debugPrint('Failed to load DHT mode: $e');
     }
@@ -265,12 +273,21 @@ class _SettingsState extends State<Settings> {
   /// Persist the DHT/discovery mode and apply it live when the node is running.
   Future<void> _setDhtMode(String mode) async {
     final previous = _dhtMode;
-    setState(() => _dhtMode = mode);
+    final previousSubtitle = _dhtModeSubtitleText;
+    final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
+    if (!mounted) return;
+    setState(() {
+      _dhtMode = mode;
+      _dhtModeSubtitleText = subtitle;
+    });
     try {
       await nodeApi.setDhtMode(mode: mode);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _dhtMode = previous);
+      setState(() {
+        _dhtMode = previous;
+        _dhtModeSubtitleText = previousSubtitle;
+      });
       final notice = await resolveNotice(
         () => nodeApi.settingsDhtModeNotSavedNotice(error: e.toString()),
         fallback: 'DHT mode not saved: $e',
@@ -323,12 +340,14 @@ class _SettingsState extends State<Settings> {
   Future<void> _refreshPublicDht() async {
     try {
       final mode = await nodeApi.getDhtMode();
+      final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
       final addresses = await nodeApi.getPublicDhtAddresses();
       if (!mounted) {
         return;
       }
       setState(() {
         _dhtMode = mode;
+        _dhtModeSubtitleText = subtitle;
         _publicDhtAddresses = List<String>.unmodifiable(addresses);
         _publicDhtAnyAddress = addresses.isEmpty;
         _publicDhtAddressController.text = addresses.join(', ');
