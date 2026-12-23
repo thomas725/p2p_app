@@ -284,15 +284,17 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
             net.hole_punch_status
         )));
     }
-    lines.push(SettingsLine::plain(format!(
-        "  Relay: {}",
-        net.relay_summary
-    )));
-    let circuit_addrs = net.circuit_listen_addrs();
-    if !circuit_addrs.is_empty() {
-        lines.push(SettingsLine::plain("  Relay circuit listen addresses:"));
-        for addr in &circuit_addrs {
-            lines.push(SettingsLine::plain(format!("    - {addr}")));
+    if net.nat_status != "Public" {
+        lines.push(SettingsLine::plain(format!(
+            "  Relay: {}",
+            net.relay_summary
+        )));
+        let circuit_addrs = net.circuit_listen_addrs();
+        if !circuit_addrs.is_empty() {
+            lines.push(SettingsLine::plain("  Relay circuit listen addresses:"));
+            for addr in &circuit_addrs {
+                lines.push(SettingsLine::plain(format!("    - {addr}")));
+            }
         }
     }
     lines.push(SettingsLine::plain(format!(

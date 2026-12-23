@@ -1050,22 +1050,27 @@ class _SettingsState extends State<Settings> {
                 net.holePunchStatus,
                 key: const Key('network-hole-punching'),
               ),
-            _statusRow(
-              Icons.alt_route,
-              'Relay',
-              net.relaySummary,
-              key: const Key('network-relay'),
-            ),
-            ...() {
-              final circuit = net.listenAddrs
-                  .where((a) => a.contains('/p2p-circuit'))
-                  .toList();
-              if (circuit.isEmpty) return const <Widget>[];
-              return <Widget>[
-                ..._labeledAddresses('Relay circuit listen addresses', circuit),
-                const SizedBox(height: 8),
-              ];
-            }(),
+            if (net.natStatus != 'Public') ...[
+              _statusRow(
+                Icons.alt_route,
+                'Relay',
+                net.relaySummary,
+                key: const Key('network-relay'),
+              ),
+              ...() {
+                final circuit = net.listenAddrs
+                    .where((a) => a.contains('/p2p-circuit'))
+                    .toList();
+                if (circuit.isEmpty) return const <Widget>[];
+                return <Widget>[
+                  ..._labeledAddresses(
+                    'Relay circuit listen addresses',
+                    circuit,
+                  ),
+                  const SizedBox(height: 8),
+                ];
+              }(),
+            ],
             _statusRow(
               Icons.settings_ethernet,
               'UPnP port mapping',
