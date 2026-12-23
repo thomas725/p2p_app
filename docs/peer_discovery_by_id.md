@@ -18,6 +18,9 @@ and the set of local addresses published there are user-controlled.
 - As a user, I can open Settings/Info and see the same Rust-owned network
   status (reachability, AutoNAT, relay, DHT, last connection) in TUI and
   Flutter/web, so I can tell whether public-DHT discovery is working.
+- As a user, I can choose DHT/discovery mode (Off/Public/Private) in Settings
+  (and in Flutter's first-run setup) and see the same Rust-owned mode subtitle
+  in TUI and Flutter/web, so the trade-off is clear before I go online.
 
 ## Why the current dial surfaces are not enough
 
