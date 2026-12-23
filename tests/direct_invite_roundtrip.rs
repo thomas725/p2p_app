@@ -23,7 +23,7 @@ fn generate_then_verify_round_trip() {
             p2p_app::direct_invite::generate(&["/ip4/203.0.113.9/tcp/4001".to_string()], 3600)
                 .expect("generate invite");
         assert_eq!(summary.addresses.len(), 1);
-        assert!(!summary.invite.is_empty());
+        assert_ne!(summary.invite, "");
         assert_eq!(
             summary.peer_id,
             p2p_app::get_local_peer_id()
