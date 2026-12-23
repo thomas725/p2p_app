@@ -223,4 +223,19 @@ void main() {
       expect(find.text('No logs to copy'), findsOneWidget);
     },
   );
+
+  testWidgets('Log tab shows Rust-sourced empty notice from NodeApi', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    fake.getLogsOverride = () => const [];
+    fake.logsEmptyNoticeOverride = () async => 'No logs yet (from Rust)';
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: LogTab()));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('No logs yet (from Rust)'), findsOneWidget);
+  });
 }
