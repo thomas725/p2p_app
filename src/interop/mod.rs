@@ -28,6 +28,18 @@ impl ExternalTransport {
             Self::Tox => "tox",
         }
     }
+
+    /// Parse a stored namespace label.
+    #[must_use]
+    pub fn parse(value: &str) -> Option<Self> {
+        match value {
+            "telegram_bot" => Some(Self::TelegramBot),
+            "signal_bridge" => Some(Self::SignalBridge),
+            "whatsapp_bridge" => Some(Self::WhatsAppBridge),
+            "tox" => Some(Self::Tox),
+            _ => None,
+        }
+    }
 }
 
 /// Namespaced identity on an external network.

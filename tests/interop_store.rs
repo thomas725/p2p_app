@@ -3,19 +3,28 @@ use test_utils::with_test_db;
 
 #[test]
 fn external_transport_names_are_stable() {
-    assert_eq!(
-        p2p_app::interop::ExternalTransport::TelegramBot.as_str(),
-        "telegram_bot"
-    );
-    assert_eq!(
-        p2p_app::interop::ExternalTransport::SignalBridge.as_str(),
-        "signal_bridge"
-    );
-    assert_eq!(
-        p2p_app::interop::ExternalTransport::WhatsAppBridge.as_str(),
-        "whatsapp_bridge"
-    );
-    assert_eq!(p2p_app::interop::ExternalTransport::Tox.as_str(), "tox");
+    for (transport, name) in [
+        (
+            p2p_app::interop::ExternalTransport::TelegramBot,
+            "telegram_bot",
+        ),
+        (
+            p2p_app::interop::ExternalTransport::SignalBridge,
+            "signal_bridge",
+        ),
+        (
+            p2p_app::interop::ExternalTransport::WhatsAppBridge,
+            "whatsapp_bridge",
+        ),
+        (p2p_app::interop::ExternalTransport::Tox, "tox"),
+    ] {
+        assert_eq!(transport.as_str(), name);
+        assert_eq!(
+            p2p_app::interop::ExternalTransport::parse(name),
+            Some(transport)
+        );
+    }
+    assert_eq!(p2p_app::interop::ExternalTransport::parse("unknown"), None);
 }
 
 #[test]
