@@ -128,13 +128,14 @@ fn run_loop(mut node: ToxNode, stop: &AtomicBool, cmd_rx: &mpsc::Receiver<ToxCom
                 .friend_public_key_hex(msg.friend_number)
                 .unwrap_or_else(|_| format!("friend:{}", msg.friend_number));
             let short = external_id.get(..12).unwrap_or(&external_id).to_owned();
+            let body = String::from_utf8_lossy(&msg.body).into_owned();
             let mapped = super::InboundMessage {
                 from: super::ExternalIdentity {
                     transport: super::ExternalTransport::Tox,
                     display: format!("tox:{short}"),
                     external_id,
                 },
-                body: msg.body,
+                body,
             };
             let _ = store::record_inbound_external_message(&mapped);
         }

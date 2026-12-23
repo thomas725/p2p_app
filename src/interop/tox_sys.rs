@@ -12,8 +12,11 @@ pub const TOX_NOSPAM_SIZE: usize = 4;
 pub const TOX_ADDRESS_SIZE: usize = TOX_PUBLIC_KEY_SIZE + TOX_NOSPAM_SIZE + 2;
 
 pub const TOX_MESSAGE_TYPE_NORMAL: i32 = 0;
+pub const TOX_MESSAGE_TYPE_ACTION: i32 = 1;
+pub const TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK: i32 = 2;
 pub const TOX_CONNECTION_NONE: i32 = 0;
 pub const TOX_SAVEDATA_TYPE_TOX_SAVE: i32 = 1;
+pub const TOX_HASH_LENGTH: usize = 32;
 
 #[repr(C)]
 pub struct Tox {
@@ -70,6 +73,7 @@ unsafe extern "C" {
     pub fn tox_self_get_public_key(tox: *const Tox, public_key: *mut u8);
     pub fn tox_self_get_udp_port(tox: *const Tox, error: *mut Tox_Err_Get_Port) -> u16;
     pub fn tox_self_get_connection_status(tox: *const Tox) -> Tox_Connection;
+    pub fn tox_messagev3_get_new_message_id(msg_id: *mut u8) -> bool;
     pub fn tox_bootstrap(
         tox: *mut Tox,
         host: *const core::ffi::c_char,

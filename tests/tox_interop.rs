@@ -1,7 +1,7 @@
 #![cfg(feature = "tox")]
 
 use p2p_app::interop::ExternalTransport;
-use p2p_app::interop::tox::{self, ToxNode};
+use p2p_app::interop::tox::{self, TOX_HASH_LENGTH, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK, ToxNode};
 use std::time::{Duration, Instant};
 
 #[test]
@@ -75,7 +75,11 @@ fn zoxcore_tox_nodes_exchange_friend_message_locally_and_map_to_interop() {
     while Instant::now() < deadline {
         a.iterate();
         b.iterate();
-        got.extend(b.drain_messages().into_iter().map(|m| m.body));
+        got.extend(
+            b.drain_messages()
+                .into_iter()
+                .map(|m| String::from_utf8_lossy(&m.body).into_owned()),
+        );
         if got.iter().any(|m| m == "hello from trifa interop") {
             break;
         }
@@ -116,4 +120,59 @@ fn tox_public_dht_bootstrap_connects() {
     eprintln!("self_connection_status={status}");
     assert!(count > 0, "no bootstrap nodes accepted");
     assert!(status != 0, "did not connect to public Tox DHT");
+}
+
+#[test]
+fn zoxcore_tox_messagev3_id_and_high_level_ack_round_trip() {
+    let msg_id = ToxNode::messagev3_new_id().expect("v3 id");
+    assert_eq!(msg_id.len(), TOX_HASH_LENGTH);
+
+    let mut a = ToxNode::new().expect("tox A");
+    let mut b = ToxNode::new().expect("tox B");
+    let a_pk = a.public_key();
+    let b_pk = b.public_key();
+    let a_port = a.udp_port().expect("a udp port");
+    let b_port = b.udp_port().expect("b udp port");
+    a.bootstrap("127.0.0.1", b_port, &b_pk)
+        .expect("a bootstrap b");
+    b.bootstrap("127.0.0.1", a_port, &a_pk)
+        .expect("b bootstrap a");
+    let a_friend_b = a.add_friend_norequest(&b_pk).expect("a add b");
+    let _b_friend_a = b.add_friend_norequest(&a_pk).expect("b add a");
+
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let mut connected = false;
+    while Instant::now() < deadline {
+        a.iterate();
+        b.iterate();
+        if a.friend_connection_status(a_friend_b).unwrap_or(0) != 0 {
+            connected = true;
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    assert!(connected, "not connected");
+
+    a.send_typed_message(a_friend_b, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK, &msg_id)
+        .expect("send ack");
+
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let mut received = None;
+    while Instant::now() < deadline {
+        a.iterate();
+        b.iterate();
+        for m in b.drain_messages() {
+            if m.message_type == TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK {
+                received = Some(m);
+                break;
+            }
+        }
+        if received.is_some() {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let received = received.expect("ack received");
+    assert_eq!(received.message_type, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK);
+    assert_eq!(received.body, msg_id);
 }

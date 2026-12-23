@@ -12,13 +12,20 @@ use std::sync::{Mutex, PoisonError};
 #[path = "tox_sys.rs"]
 mod tox_sys;
 
+/// Tox message type for Zoxcore high-level ACK.
+pub const TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK: i32 = tox_sys::TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK;
+/// Tox hash length used by message v3 IDs.
+pub const TOX_HASH_LENGTH: usize = tox_sys::TOX_HASH_LENGTH;
+
 /// A message received from a Tox friend.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ReceivedMessage {
     /// Friend number reported by toxcore.
     pub friend_number: u32,
-    /// UTF-8 message body.
-    pub body: String,
+    /// Tox message type (normal/action/high-level-ack).
+    pub message_type: i32,
+    /// Raw message bytes.
+    pub body: Vec<u8>,
 }
 
 struct Inbox {
@@ -47,7 +54,7 @@ impl Inbox {
 unsafe extern "C" fn on_friend_message(
     _tox: *mut tox_sys::Tox,
     friend_number: u32,
-    _type: tox_sys::Tox_Message_Type,
+    message_type: tox_sys::Tox_Message_Type,
     message: *const u8,
     length: usize,
     user_data: *mut c_void,
@@ -59,10 +66,10 @@ unsafe extern "C" fn on_friend_message(
     let inbox = unsafe { &*user_data.cast::<Inbox>() };
     // SAFETY: message points to `length` bytes provided by toxcore for this callback.
     let bytes = unsafe { std::slice::from_raw_parts(message, length) };
-    let body = String::from_utf8_lossy(bytes).into_owned();
     inbox.push(ReceivedMessage {
         friend_number,
-        body,
+        message_type,
+        body: bytes.to_vec(),
     });
 }
 
@@ -278,13 +285,30 @@ impl ToxNode {
     /// # Errors
     /// Returns an error when toxcore rejects the send.
     pub fn send_message(&mut self, friend_number: u32, body: &str) -> Result<u32, String> {
+        self.send_typed_message(
+            friend_number,
+            tox_sys::TOX_MESSAGE_TYPE_NORMAL,
+            body.as_bytes(),
+        )
+    }
+
+    /// Send a typed message to a friend (supports Trifa/Zoxcore ACK type).
+    ///
+    /// # Errors
+    /// Returns an error when toxcore rejects the send.
+    pub fn send_typed_message(
+        &mut self,
+        friend_number: u32,
+        message_type: i32,
+        body: &[u8],
+    ) -> Result<u32, String> {
         let mut err: tox_sys::Tox_Err_Friend_Send_Message = 0;
         // SAFETY: ptr is valid; body bytes are passed with explicit length.
         let msg_id = unsafe {
             tox_sys::tox_friend_send_message(
                 self.ptr,
                 friend_number,
-                tox_sys::TOX_MESSAGE_TYPE_NORMAL,
+                message_type,
                 body.as_ptr(),
                 body.len(),
                 &raw mut err,
@@ -294,6 +318,20 @@ impl ToxNode {
             return Err(format!("tox_friend_send_message failed (err={err})"));
         }
         Ok(msg_id)
+    }
+
+    /// Generate a new message v3 identifier (Zoxcore extension).
+    ///
+    /// # Errors
+    /// Returns an error when toxcore cannot generate an id.
+    pub fn messagev3_new_id() -> Result<[u8; tox_sys::TOX_HASH_LENGTH], String> {
+        let mut out = [0_u8; tox_sys::TOX_HASH_LENGTH];
+        // SAFETY: out is TOX_HASH_LENGTH bytes.
+        let ok = unsafe { tox_sys::tox_messagev3_get_new_message_id(out.as_mut_ptr()) };
+        if !ok {
+            return Err("tox_messagev3_get_new_message_id failed".to_owned());
+        }
+        Ok(out)
     }
 
     /// Query friend connection status (`TOX_CONNECTION_NONE` means offline).
