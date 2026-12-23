@@ -280,6 +280,22 @@ impl ToxNode {
         Ok(friend)
     }
 
+    /// Find friend number by public key.
+    ///
+    /// # Errors
+    /// Returns an error when no friend exists for that key.
+    pub fn friend_by_public_key(&self, public_key: &[u8; 32]) -> Result<u32, String> {
+        let mut err: tox_sys::Tox_Err_Friend_By_Public_Key = 0;
+        // SAFETY: ptr is valid and public_key points to 32 bytes.
+        let friend = unsafe {
+            tox_sys::tox_friend_by_public_key(self.ptr, public_key.as_ptr(), &raw mut err)
+        };
+        if err != 0 {
+            return Err(format!("tox_friend_by_public_key failed (err={err})"));
+        }
+        Ok(friend)
+    }
+
     /// Send a normal text message to a friend.
     ///
     /// # Errors
@@ -440,7 +456,9 @@ impl ToxNode {
     }
 }
 
-fn hex_encode(bytes: &[u8]) -> String {
+/// Encode bytes as lowercase hex.
+#[must_use]
+pub fn hex_encode(bytes: &[u8]) -> String {
     let mut out = String::with_capacity(bytes.len().saturating_mul(2));
     for b in bytes {
         let _ = write!(out, "{b:02x}");

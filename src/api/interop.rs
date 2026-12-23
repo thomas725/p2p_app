@@ -119,3 +119,21 @@ pub fn tox_service_bootstrap(host: &str, port: u16, public_key_hex: &str) -> Res
         .map_err(|_| "public key must be 32 bytes".to_owned())?;
     crate::interop::service::tox_service_bootstrap(host, port, pk)
 }
+
+/// Send a tracked tox msg v3 message via the running service; returns msg id hex.
+///
+/// # Errors
+/// Returns an error if service is not running or send fails.
+#[cfg(feature = "tox")]
+pub fn tox_send_tracked(friend_public_key_hex: &str, body: &str) -> Result<String, String> {
+    crate::interop::service::tox_service_send_tracked(friend_public_key_hex, body)
+}
+
+/// List pending (unacked) tox msg v3 ids.
+///
+/// # Errors
+/// Returns an error if the database read fails.
+pub fn list_tox_pending_msgv3()
+-> Result<Vec<crate::generated::models_queryable::ToxPendingMsgV3Row>, String> {
+    crate::interop::store::list_tox_pending_msgv3()
+}

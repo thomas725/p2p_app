@@ -324,6 +324,17 @@ diesel::table! {
 }
 
 diesel::table! {
+    tox_pending_msgv3 (msg_id_hex) {
+        msg_id_hex -> Text,
+        friend_number -> Integer,
+        body -> Text,
+        created_at -> Text,
+        last_sent_at -> Nullable<Text>,
+        attempts -> Integer,
+    }
+}
+
+diesel::table! {
     share_grants (id) {
         id -> Integer,
         share_id -> Text,
@@ -369,6 +380,7 @@ diesel::allow_tables_to_appear_in_same_query!(
     share_grants,
     shares,
     dht_routing_cache,
+    tox_pending_msgv3,
     tox_savedata,
     users,
 );

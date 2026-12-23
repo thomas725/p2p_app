@@ -9,7 +9,8 @@ use crate::generated::schema::{
     app_settings, blocked_peers, broadcast_recipients, contacts, device_bindings,
     dht_routing_cache, dm_outbox, external_contacts, external_messages, files, group_members,
     group_messages, groups, identities, message_reactions, message_receipts, messages,
-    network_peers, peer_sessions, peers, share_entries, share_grants, shares, tox_savedata, users,
+    network_peers, peer_sessions, peers, share_entries, share_grants, shares, tox_pending_msgv3,
+    tox_savedata, users,
 };
 use diesel::Insertable;
 
@@ -370,4 +371,21 @@ pub struct NewToxSavedata {
     pub savedata: Vec<u8>,
     /// Last update timestamp (text)
     pub updated_at: String,
+}
+/// Insertable struct for the `tox_pending_msgv3` table.
+#[derive(Insertable, Debug)]
+#[diesel(table_name = tox_pending_msgv3)]
+pub struct NewToxPendingMsgV3 {
+    /// Hex-encoded msg v3 id (32 bytes)
+    pub msg_id_hex: String,
+    /// Friend number at send time
+    pub friend_number: i32,
+    /// Message body
+    pub body: String,
+    /// Creation timestamp
+    pub created_at: String,
+    /// Last send attempt timestamp
+    pub last_sent_at: Option<String>,
+    /// Number of send attempts
+    pub attempts: i32,
 }
