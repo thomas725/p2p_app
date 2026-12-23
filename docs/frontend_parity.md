@@ -45,7 +45,7 @@ Legend: ✅ parity / present, ⚠️ partial or different UX, ❌ missing, `N/A`
 
 | Area | TUI | Flutter | Notes |
 |---|---:|---:|---|
-| DHT/discovery mode + addresses | ✅ | ✅ | |
+| DHT/discovery mode + addresses | ✅ | ✅ | Mode subtitle/labels are Rust-owned (`fmt::dht_mode_subtitle` / NodeApi/web). |
 | Network peers / dial / lookup | ✅ | ✅ | |
 | Theme/accent | ✅ | ✅ | |
 | Notifications settings | ✅ | ✅ | Platform delivery differs. |
