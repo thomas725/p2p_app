@@ -18,6 +18,7 @@ pub const TOX_CONNECTION_NONE: i32 = 0;
 pub const TOX_SAVEDATA_TYPE_TOX_SAVE: i32 = 1;
 pub const TOX_HASH_LENGTH: usize = 32;
 pub const TOX_FILE_KIND_DATA: u32 = 0;
+pub const TOX_FILE_KIND_FTV2: u32 = 16;
 pub const TOX_FILE_CONTROL_RESUME: i32 = 0;
 pub const TOX_FILE_CONTROL_CANCEL: i32 = 2;
 
