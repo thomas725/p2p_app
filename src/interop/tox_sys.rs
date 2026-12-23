@@ -29,6 +29,7 @@ pub type Tox_Err_New = i32;
 pub type Tox_Err_Friend_Add = i32;
 pub type Tox_Err_Friend_Send_Message = i32;
 pub type Tox_Err_Friend_Query = i32;
+pub type Tox_Err_Friend_Get_Public_Key = i32;
 pub type Tox_Err_Bootstrap = i32;
 pub type Tox_Err_Get_Port = i32;
 pub type Tox_Err_Options_New = i32;
@@ -93,6 +94,12 @@ unsafe extern "C" {
         friend_number: u32,
         error: *mut Tox_Err_Friend_Query,
     ) -> Tox_Connection;
+    pub fn tox_friend_get_public_key(
+        tox: *const Tox,
+        friend_number: u32,
+        public_key: *mut u8,
+        error: *mut Tox_Err_Friend_Get_Public_Key,
+    ) -> bool;
     pub fn tox_callback_friend_request(tox: *mut Tox, callback: tox_friend_request_cb);
     pub fn tox_callback_friend_message(tox: *mut Tox, callback: tox_friend_message_cb);
 }

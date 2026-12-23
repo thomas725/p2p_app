@@ -124,12 +124,15 @@ fn run_loop(mut node: ToxNode, stop: &AtomicBool, cmd_rx: &mpsc::Receiver<ToxCom
 
         node.iterate();
         for msg in node.drain_messages() {
-            // map by friend public key is unknown in this minimal slice; use friend number as id
+            let external_id = node
+                .friend_public_key_hex(msg.friend_number)
+                .unwrap_or_else(|_| format!("friend:{}", msg.friend_number));
+            let short = external_id.get(..12).unwrap_or(&external_id).to_owned();
             let mapped = super::InboundMessage {
                 from: super::ExternalIdentity {
                     transport: super::ExternalTransport::Tox,
-                    external_id: format!("friend:{}", msg.friend_number),
-                    display: format!("tox-friend:{}", msg.friend_number),
+                    display: format!("tox:{short}"),
+                    external_id,
                 },
                 body: msg.body,
             };

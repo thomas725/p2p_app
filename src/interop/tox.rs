@@ -307,6 +307,30 @@ impl ToxNode {
         Ok(status)
     }
 
+    /// Get a friend's public key as hex.
+    ///
+    /// # Errors
+    /// Returns an error when the friend number is invalid.
+    pub fn friend_public_key_hex(&self, friend_number: u32) -> Result<String, String> {
+        let mut buf = [0_u8; tox_sys::TOX_PUBLIC_KEY_SIZE];
+        let mut err: tox_sys::Tox_Err_Friend_Get_Public_Key = 0;
+        // SAFETY: ptr is valid and buf is TOX_PUBLIC_KEY_SIZE bytes.
+        let ok = unsafe {
+            tox_sys::tox_friend_get_public_key(
+                self.ptr,
+                friend_number,
+                buf.as_mut_ptr(),
+                &raw mut err,
+            )
+        };
+        if !ok || err != 0 {
+            return Err(format!(
+                "tox_friend_get_public_key failed (ok={ok}, err={err})"
+            ));
+        }
+        Ok(hex_encode(&buf))
+    }
+
     /// Run one tox iterate tick and deliver callbacks.
     pub fn iterate(&mut self) {
         let inbox_ptr = (&raw const *self.inbox).cast_mut().cast::<c_void>();

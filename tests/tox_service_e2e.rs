@@ -26,21 +26,24 @@ fn tox_service_receives_and_persists_mapped_message() {
             .expect("peer add service");
 
         let deadline = Instant::now() + Duration::from_secs(10);
-        let mut sent = false;
+        let mut delivered = false;
         while Instant::now() < deadline {
             peer.iterate();
             let _ = peer.send_message(0, "hello via tox service");
-            // message may fail until connected; keep trying
-            let msgs = store::list_external_messages(ExternalTransport::Tox, "friend:0")
+            let msgs = store::list_external_messages(ExternalTransport::Tox, &peer_pk_hex)
                 .unwrap_or_default();
             if msgs.iter().any(|m| m.body == "hello via tox service") {
-                sent = true;
+                delivered = true;
                 break;
             }
             std::thread::sleep(Duration::from_millis(50));
         }
 
         service::stop_tox_service().expect("stop service");
-        assert!(sent, "service did not persist received tox message");
+        assert!(delivered, "service did not persist received tox message");
+        let msgs = store::list_external_messages(ExternalTransport::Tox, &peer_pk_hex)
+            .expect("list after stop");
+        assert_eq!(msgs[0].external_id, peer_pk_hex);
+        assert!(msgs[0].direction == "in");
     });
 }
