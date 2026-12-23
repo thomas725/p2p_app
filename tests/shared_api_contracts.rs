@@ -63,6 +63,16 @@ fn dht_mode_parse_and_label_round_trip() {
 }
 
 #[test]
+fn dht_mode_subtitle_api_matches_fmt_for_all_modes() {
+    for mode in ["off", "private", "public", "unknown"] {
+        assert_eq!(
+            p2p_app::api::dht_mode_subtitle(mode),
+            p2p_app::fmt::dht_mode_subtitle(mode).to_owned()
+        );
+    }
+}
+
+#[test]
 fn parse_relay_addrs_blank_input_has_no_default_relay() {
     // Decision (2026-12-20): no default third-party relay ships; an unset or
     // blank relay config must yield no relays, never a built-in endpoint.
