@@ -22,6 +22,7 @@ fn placeholder_and_label_cases() -> Vec<(&'static str, serde_json::Value, serde_
     cases
 }
 
+#[allow(clippy::too_many_lines)]
 fn placeholder_and_label_cases_a() -> Vec<(&'static str, serde_json::Value, serde_json::Value)> {
     vec![
         (
@@ -249,6 +250,7 @@ fn placeholder_and_label_cases_a() -> Vec<(&'static str, serde_json::Value, serd
     ]
 }
 
+#[allow(clippy::too_many_lines)]
 fn placeholder_and_label_cases_a_tail() -> Vec<(&'static str, serde_json::Value, serde_json::Value)>
 {
     vec![
@@ -1019,7 +1021,8 @@ fn dispatches_format_logs_for_copy() {
 fn dispatches_quick_reactions() {
     let actual = methods::dispatch("quickReactions", json!({})).expect("quickReactions");
     let arr = actual.as_array().expect("array");
-    assert!(!arr.is_empty());
+    let empty: &[serde_json::Value] = &[];
+    assert_ne!(arr.as_slice(), empty);
 }
 
 #[test]
@@ -1273,7 +1276,7 @@ fn dispatches_format_time_hhmm_behavior() {
     let fallback =
         methods::dispatch("formatTimeHhmm", json!({"dt":"bad"})).expect("formatTimeHhmm bad");
     assert!(fallback.is_string());
-    assert!(!fallback.as_str().unwrap_or_default().is_empty());
+    assert_ne!(fallback.as_str().unwrap_or_default(), "");
 }
 
 #[test]

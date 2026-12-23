@@ -96,8 +96,8 @@ fn dht_mode_api_rejects_invalid_mode_before_db_write() {
 fn parse_relay_addrs_blank_input_has_no_default_relay() {
     // Decision (2026-12-20): no default third-party relay ships; an unset or
     // blank relay config must yield no relays, never a built-in endpoint.
-    assert!(p2p_app::relay::parse_relay_addrs("").is_empty());
-    assert!(p2p_app::relay::parse_relay_addrs(" ,  ,").is_empty());
+    assert_eq!(p2p_app::relay::parse_relay_addrs(""), Vec::<_>::new());
+    assert_eq!(p2p_app::relay::parse_relay_addrs(" ,  ,"), Vec::<_>::new());
 }
 
 #[test]
