@@ -83,7 +83,7 @@ pub(super) fn handle_add_network_peer_submission(s: &mut super::state::AppState)
 /// Cycle DHT/discovery mode (`off` -> `public` -> `private`) for next start.
 fn cycle_dht_mode(s: &mut super::state::AppState) {
     let next = p2p_app::settings::dht_mode().next();
-    match p2p_app::settings::set_dht_mode(next) {
+    match p2p_app::api::set_dht_mode(next.as_str()) {
         Ok(()) => p2plog_debug(format!("DHT mode set to {}", next.as_str())),
         Err(error) => {
             s.popup = Some(p2p_app::fmt::settings_dht_mode_not_saved_notice(&error));
