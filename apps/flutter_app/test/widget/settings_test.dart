@@ -974,4 +974,25 @@ void main() {
 
     expect(find.byIcon(Icons.person), findsOneWidget);
   });
+
+  testWidgets('shows Rust-sourced DHT mode subtitle from NodeApi', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    final previous = nodeApi;
+    addTearDown(() => nodeApi = previous);
+    nodeApi = FakeNodeApi()..dhtMode = 'off';
+
+    await tester.pumpWidget(_app(userId: 'user-abc', devices: const []));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byKey(const Key('dht-mode-selector')), findsOneWidget);
+    expect(
+      find.text(
+        'Off: disable DHT, relays and internet bootstrap. mDNS and direct dials still work. Applies immediately when the node is running.',
+      ),
+      findsOneWidget,
+    );
+  });
 }
