@@ -76,6 +76,7 @@ pub mod fmt;
 pub mod friend_request;
 pub mod groups;
 pub mod identity;
+pub mod interop;
 pub mod location;
 pub mod logging;
 pub mod messages;

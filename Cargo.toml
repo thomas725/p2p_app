@@ -72,6 +72,10 @@ tui = [ "dep:ratatui", "dep:ratatui-textarea", "dep:crossterm", "dep:unicode-wid
 tui-audio = [ "dep:cpal" ]
 mobile = [ "basic", "sqlite_bundled", "quic", "dns", "kad", "relay", "nat", "upnp", "flutter_rust_bridge", "attachment-gc" ]
 calls = []
+# Tox/Zoxcore interop (Trifa compatibility). In-process, off by default:
+# pulls in the Tox adapter/bindings. Keep out of default/mobile until
+# explicitly enabled.
+tox = []
 # Blob lifecycle (files lane §12): on-by-default switch for attachment GC —
 # remove stale `.part` partials (incomplete pulls) and orphaned blobs/rows
 # ("overwritten"/superseded attachments). Disable to never delete blob state:
