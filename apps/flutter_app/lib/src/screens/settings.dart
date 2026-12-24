@@ -261,16 +261,18 @@ class _SettingsState extends State<Settings> {
     try {
       final mode = await nodeApi.getDhtMode();
       final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
-      final off = await nodeApi.dhtModeLabel(mode: 'off');
-      final public = await nodeApi.dhtModeLabel(mode: 'public');
-      final private = await nodeApi.dhtModeLabel(mode: 'private');
+      final labels = await Future.wait([
+        nodeApi.dhtModeLabel(mode: 'off'),
+        nodeApi.dhtModeLabel(mode: 'public'),
+        nodeApi.dhtModeLabel(mode: 'private'),
+      ]);
       if (mounted) {
         setState(() {
           _dhtMode = mode;
           _dhtModeSubtitleText = subtitle;
-          _dhtModeLabelOff = off;
-          _dhtModeLabelPublic = public;
-          _dhtModeLabelPrivate = private;
+          _dhtModeLabelOff = labels[0];
+          _dhtModeLabelPublic = labels[1];
+          _dhtModeLabelPrivate = labels[2];
         });
       }
     } catch (e) {
@@ -354,9 +356,11 @@ class _SettingsState extends State<Settings> {
     try {
       final mode = await nodeApi.getDhtMode();
       final subtitle = await nodeApi.dhtModeSubtitle(mode: mode);
-      final off = await nodeApi.dhtModeLabel(mode: 'off');
-      final public = await nodeApi.dhtModeLabel(mode: 'public');
-      final private = await nodeApi.dhtModeLabel(mode: 'private');
+      final labels = await Future.wait([
+        nodeApi.dhtModeLabel(mode: 'off'),
+        nodeApi.dhtModeLabel(mode: 'public'),
+        nodeApi.dhtModeLabel(mode: 'private'),
+      ]);
       final addresses = await nodeApi.getPublicDhtAddresses();
       if (!mounted) {
         return;
@@ -364,9 +368,9 @@ class _SettingsState extends State<Settings> {
       setState(() {
         _dhtMode = mode;
         _dhtModeSubtitleText = subtitle;
-        _dhtModeLabelOff = off;
-        _dhtModeLabelPublic = public;
-        _dhtModeLabelPrivate = private;
+        _dhtModeLabelOff = labels[0];
+        _dhtModeLabelPublic = labels[1];
+        _dhtModeLabelPrivate = labels[2];
         _publicDhtAddresses = List<String>.unmodifiable(addresses);
         _publicDhtAnyAddress = addresses.isEmpty;
         _publicDhtAddressController.text = addresses.join(', ');

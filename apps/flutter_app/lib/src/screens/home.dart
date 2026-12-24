@@ -1332,14 +1332,16 @@ class _FirstRunSetupDialogState extends State<_FirstRunSetupDialog> {
 
   Future<void> _loadDhtLabels() async {
     try {
-      final off = await nodeApi.dhtModeLabel(mode: 'off');
-      final public = await nodeApi.dhtModeLabel(mode: 'public');
-      final private = await nodeApi.dhtModeLabel(mode: 'private');
+      final labels = await Future.wait([
+        nodeApi.dhtModeLabel(mode: 'off'),
+        nodeApi.dhtModeLabel(mode: 'public'),
+        nodeApi.dhtModeLabel(mode: 'private'),
+      ]);
       if (!mounted) return;
       setState(() {
-        _dhtModeLabelOff = off;
-        _dhtModeLabelPublic = public;
-        _dhtModeLabelPrivate = private;
+        _dhtModeLabelOff = labels[0];
+        _dhtModeLabelPublic = labels[1];
+        _dhtModeLabelPrivate = labels[2];
       });
     } catch (_) {
       // Keep fallback labels when the transport is unavailable.
