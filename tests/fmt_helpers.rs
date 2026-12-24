@@ -82,6 +82,15 @@ fn dht_mode_label_covers_modes() {
 }
 
 #[test]
+fn dht_mode_label_and_subtitle_cover_all_modes() {
+    for mode in ["off", "public", "private"] {
+        let label = p2p_app::fmt::dht_mode_label(mode);
+        let subtitle = p2p_app::fmt::dht_mode_subtitle(mode);
+        assert!(subtitle.starts_with(label));
+    }
+}
+
+#[test]
 fn hash_bytes_and_valid_file_id_match() {
     let id = hash_bytes(b"hello");
     assert!(is_valid_file_id(&id));
