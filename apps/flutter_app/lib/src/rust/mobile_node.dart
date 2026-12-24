@@ -11,7 +11,7 @@ import 'reactions.dart';
 import 'reply.dart';
 import 'shares.dart';
 
-// These functions are ignored because they are not marked as `pub`: `blocking_send_cmd`, `lock_node_mutex`, `queue_share_command`, `queue_swarm_command`, `save_outgoing_broadcast_attached`, `save_outgoing_dm_attached`, `start_node_impl`, `try_send_cmd`, `with_cmd_tx`
+// These functions are ignored because they are not marked as `pub`: `blocking_send_cmd`, `lock_node_mutex`, `queue_share_command`, `queue_swarm_command`, `save_outgoing_broadcast_attached`, `save_outgoing_dm_attached`, `start_node_impl`, `start_tox_interop_if_enabled`, `stop_tox_interop_if_enabled`, `try_send_cmd`, `with_cmd_tx`
 // These functions are ignored because they have generic arguments: `serialize_offer`, `serialize_offer`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `IncomingMessageData`, `MobileNode`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
