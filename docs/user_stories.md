@@ -175,3 +175,11 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   fixed fixtures, no shared mutable global state across cases).
 - **Graceful failures:** User-facing failures surface clear notices and keep the
   app usable (no silent drops for send/save/copy/delete flows).
+
+## Interop (experimental)
+- **Tox (feature-gated, off by default):** As an operator with the `tox`
+  feature enabled, the node can run the local Tox interop service and exchange
+  1:1 text with Tox peers through the Rust interop boundary/store (tracked
+  msgv3/ACK paths covered by tests). Real Trifa/Trifa Material client smoke
+  remains a manual step. (interop store/boundary tests; tox feature tests;
+  manual steps in `interop_whatsapp_signal_telegram.md`)
