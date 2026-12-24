@@ -67,6 +67,16 @@ fn dht_mode_parse_and_label_round_trip() {
 }
 
 #[test]
+fn dht_mode_label_api_matches_fmt_for_all_modes() {
+    for mode in ["off", "private", "public", "unknown"] {
+        assert_eq!(
+            p2p_app::api::dht_mode_label(mode),
+            p2p_app::fmt::dht_mode_label(mode).to_owned()
+        );
+    }
+}
+
+#[test]
 fn dht_mode_subtitle_api_matches_fmt_for_all_modes() {
     for mode in ["off", "private", "public", "unknown"] {
         assert_eq!(
