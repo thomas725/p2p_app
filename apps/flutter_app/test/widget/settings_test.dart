@@ -1022,4 +1022,20 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('DHT mode selector shows Rust-sourced labels', (tester) async {
+    _useTallSurface(tester);
+    final previous = nodeApi;
+    addTearDown(() => nodeApi = previous);
+    nodeApi = FakeNodeApi()..dhtMode = 'public';
+
+    await tester.pumpWidget(_app(userId: 'user-abc', devices: const []));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byKey(const Key('dht-mode-selector')), findsOneWidget);
+    expect(find.text('Off'), findsWidgets);
+    expect(find.text('Public'), findsWidgets);
+    expect(find.text('Private'), findsWidgets);
+  });
 }
