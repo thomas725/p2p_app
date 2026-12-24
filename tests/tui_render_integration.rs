@@ -1984,6 +1984,33 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_settings_content_shows_private_dht_mode_after_cycle() {
+        with_settings_db(|| {
+            p2p_app::settings::set_dht_mode(p2p_app::settings::DhtMode::Public)
+                .expect("set public");
+            let next = p2p_app::settings::dht_mode().next();
+            p2p_app::api::set_dht_mode(next.as_str()).expect("cycle to private");
+            let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
+            let state = TuiRenderState::new();
+            terminal
+                .draw(|f| render_settings_content(f, f.area(), &state))
+                .unwrap();
+            let text: String = terminal
+                .backend()
+                .buffer()
+                .content
+                .iter()
+                .map(ratatui::buffer::Cell::symbol)
+                .collect();
+            assert!(text.contains("DHT mode: Private"), "got: {text:?}");
+            assert!(
+                text.contains("Private: reserved for a private DHT swarm"),
+                "got: {text:?}"
+            );
+        });
+    }
+
+    #[test]
     #[cfg(test)]
     fn test_settings_visual_lines_orders_peer_rows_by_peer_id() {
         with_settings_db(|| {
