@@ -10,8 +10,8 @@
 | Avg Lines/Rust File   |       310 |
 | Avg Chars/Rust File   |    11,735 |
 | Total Dart Files      |        98 |
-| Total Dart Lines      |    42,280 |
-| Total Dart Chars      | 1,348,838 |
+| Total Dart Lines      |    42,286 |
+| Total Dart Chars      | 1,348,859 |
 | Avg Lines/Dart File   |       431 |
 | Avg Chars/Dart File   |    13,763 |
 | Total Kotlin Files    |         5 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 313 files, 108,570 lines, 3,853,011 characters
+**Grand Total:** 313 files, 108,576 lines, 3,853,032 characters
 
 ## Rust Source Files
 
@@ -271,7 +271,7 @@
 | tests  | peers.rs                           |   317 |  9264 |     4 | peers module tests                    |
 | tests  | port_mapping_fallback.rs           |   141 |  4961 |     2 | Test file                             |
 | tests  | settings_first_run.rs              |    21 |   666 |     2 | Test file                             |
-| tests  | shared_api_contracts.rs            |   145 |  4935 |     3 | Test file                             |
+| tests  | shared_api_contracts.rs            |   146 |  4994 |     3 | Test file                             |
 | tests  | shares_ops.rs                      |   184 |  6959 |     4 | Test file                             |
 | tests  | sort.rs                            |   159 |  4647 |     3 | Test file                             |
 | tests  | swarm_handler.rs                   |  1292 | 44700 |     8 | swarm_handler module tests            |
@@ -284,11 +284,11 @@
 | tests  | tui_chat.rs                        |   745 | 24245 |     4 | TUI chat functionality tests          |
 | tests  | tui_helpers.rs                     |   437 | 13396 |     3 | TUI helpers tests                     |
 | tests  | tui_integration.rs                 |   728 | 25334 |     4 | TUI integration tests                 |
-| tests  | tui_render_integration.rs          |  3611 | 128589 |     6 | TUI render integration tests          |
+| tests  | tui_render_integration.rs          |  3638 | 129676 |     6 | TUI render integration tests          |
 | tests  | tui_tabs.rs                        |    54 |  1888 |     2 | Test file                             |
 | tests  | tui_tasks.rs                       |   245 |  7811 |     7 | TUI task tests                        |
 | tests  | types.rs                           |   336 |  9948 |     2 | types module tests                    |
-| tests  | web_methods_dispatch.rs            |  1394 | 46084 |     5 | Test file                             |
+| tests  | web_methods_dispatch.rs            |  1397 | 46249 |     5 | Test file                             |
 | unit   | unit_api.rs                        |   269 |  8566 |     4 | Test file                             |
 | unit   | unit_behavior.rs                   |   162 |  5516 |     3 | Unit tests for behavior module        |
 | unit   | unit_bin_p2p_chat_server.rs        |   129 |  3843 |     2 | Test file                             |
@@ -343,7 +343,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 99 test files, 57,498 lines, 1,967,914 characters
+**Total:** 99 test files, 57,529 lines, 1,969,225 characters
 
 ## Dart Source Files
 
@@ -393,7 +393,7 @@
 | lib          | dm_chat_location.dart             |     6 |  3182 |    96 |        - |       - | Dart source file                 |
 | lib          | group_chat.dart                   |     8 | 16102 |   464 |        - |       - | Group chat screen                |
 | lib          | group_list.dart                   |     9 |  9373 |   310 |        - |       - | Group list screen                |
-| lib          | home.dart                         |    10 | 50896 |  1443 |        - |       - | App shell & broadcast chat       |
+| lib          | home.dart                         |    10 | 50903 |  1445 |        - |       - | App shell & broadcast chat       |
 | lib          | home_incoming.dart                |     4 |  2191 |    73 |        - |       - | Dart source file                 |
 | lib          | home_navigation.dart              |    10 | 14841 |   397 |        - |       - | Dart source file                 |
 | lib          | home_swarm_events.dart            |    11 |  8893 |   232 |        - |       - | Dart source file                 |
@@ -409,7 +409,7 @@
 | lib          | nav_bar.dart                      |     3 |  1252 |    34 |        - |       - | Tab navigation bar               |
 | lib          | peer_info.dart                    |     9 | 18097 |   529 |        - |       - | Peer Info screen                 |
 | lib          | peer_nickname_dialog.dart         |     9 |  2641 |    91 |        - |       - | Dart source file                 |
-| lib          | settings.dart                     |    13 | 51135 |  1549 |        - |       - | Settings screen                  |
+| lib          | settings.dart                     |    13 | 51149 |  1553 |        - |       - | Settings screen                  |
 | lib          | settings_dialogs.dart             |    11 |  5926 |   187 |        - |       - | Dart source file                 |
 | lib          | settings_network_peer_dialog.dart |    10 |  4098 |   148 |        - |       - | Dart source file                 |
 | lib          | settings_sections.dart            |    14 | 13429 |   390 |        - |       - | Dart source file                 |
@@ -448,7 +448,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 98 files, 42,280 lines, 1,348,838 characters
+**Total:** 98 files, 42,286 lines, 1,348,859 characters
 
 ## Dart Test Files
 
@@ -509,7 +509,7 @@
 | widget  | settings_dial_peer_test.dart            |   152 |  4838 |     6 | Dart test file                        |
 | widget  | settings_direct_invite_test.dart        |   318 | 11031 |     4 | Dart test file                        |
 | widget  | settings_network_peers_test.dart        |   156 |  4975 |     4 | Dart test file                        |
-| widget  | settings_test.dart                      |  1025 | 31446 |     6 | Settings widget tests                 |
+| widget  | settings_test.dart                      |  1041 | 32019 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart               |   300 |  9560 |     6 | Dart test file                        |
 | widget  | share_flow_test.dart                    |   165 |  5223 |     9 | Dart test file                        |
 | widget  | share_list_test.dart                    |  1508 | 46634 |     9 | Dart test file                        |
@@ -518,7 +518,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 63 test files, 23,856 lines, 750,054 characters
+**Total:** 63 test files, 23,872 lines, 750,627 characters
 
 ## Kotlin Source Files
 
