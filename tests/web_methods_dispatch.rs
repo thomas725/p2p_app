@@ -1268,6 +1268,9 @@ fn dispatches_dht_mode_label_behavior() {
     let mixed =
         methods::dispatch("dhtModeLabel", json!({"mode":" private "})).expect("dhtModeLabel mixed");
     assert_eq!(mixed, json!("Private"));
+    let unknown = methods::dispatch("dhtModeLabel", json!({"mode":"unexpected"}))
+        .expect("dhtModeLabel unknown");
+    assert_eq!(unknown, json!("Public"));
 }
 
 #[test]
