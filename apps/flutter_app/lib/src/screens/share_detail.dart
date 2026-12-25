@@ -12,6 +12,7 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
 import 'package:p2p_app_flutter/src/data/node_api.dart'
     show
         nodeApi,
+        noShareGrantsPlaceholderFallback,
         noShareManifestPlaceholderFallback,
         shareLastEventLabelFallback,
         shareLocalRootNotBoundFallback,
@@ -946,7 +947,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         FutureBuilder<String>(
           future: _noShareGrantsPlaceholderFuture,
           builder: (context, snapshot) =>
-              Text(snapshot.data ?? 'No explicit grants.'),
+              Text(snapshot.data ?? noShareGrantsPlaceholderFallback()),
         ),
       );
     } else {

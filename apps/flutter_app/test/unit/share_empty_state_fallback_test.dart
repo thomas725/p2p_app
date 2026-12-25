@@ -25,5 +25,6 @@ void main() {
     expect(noShareManifestPlaceholderFallback(), 'No manifest yet.');
     expect(shareManifestEmptyPlaceholderFallback(), 'The manifest is empty.');
     expect(shareLocalRootNotBoundFallback(), 'Not bound on this device');
+    expect(noShareGrantsPlaceholderFallback(), 'No explicit grants.');
   });
 }
