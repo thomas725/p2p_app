@@ -209,7 +209,31 @@ void main() {
     expect(methods, contains('setDhtMode'));
   });
 
-  testWidgets('first-run prompt shows Rust-sourced DHT subtitle', (tester) async {
+  testWidgets('first-run prompt shows Rust-sourced DHT labels', (tester) async {
+    final previous = nodeApi;
+    addTearDown(() => nodeApi = previous);
+    final fake = FakeNodeApi()
+      ..publicDhtChoice = 'unset'
+      ..mobilePeerStatus = const MobilePeerStatus(
+        databaseUrl: ':memory:',
+        localPeerId: 'me',
+      )
+      ..networkSizeLabelOverride = (_) async => 'Small';
+    nodeApi = fake;
+
+    await tester.pumpWidget(const MaterialApp(home: HomeScreen()));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.byKey(const Key('public-dht-consent-dialog')), findsOneWidget);
+    expect(find.text('Off'), findsWidgets);
+    expect(find.text('Public'), findsWidgets);
+    expect(find.text('Private'), findsWidgets);
+  });
+
+  testWidgets('first-run prompt shows Rust-sourced DHT subtitle', (
+    tester,
+  ) async {
     final previous = nodeApi;
     addTearDown(() => nodeApi = previous);
     final fake = FakeNodeApi()
