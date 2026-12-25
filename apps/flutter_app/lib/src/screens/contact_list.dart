@@ -773,8 +773,8 @@ class ContactListState extends State<ContactList> {
         final sortIndex = visibleColumns.indexOf(_sortColumn);
         final columnLabels = <int, String>{
           0: 'Name',
-          1: 'DMs',
-          2: 'Broadcasts',
+          1: 'DM',
+          2: 'Broadcast',
           3: 'Last seen',
           4: 'First seen',
         };
