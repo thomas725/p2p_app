@@ -37,14 +37,14 @@ version; `Cargo.toml` is the authority on the *requirement*.
 | `diesel` | `^2.3` | 2.4.0 | The ORM and query builder for SQLite. Features: `sqlite`, `returning_clauses_for_sqlite_3_35`, `chrono`. 2.4.0 widened the `libsqlite3-sys` range to `>=0.17.2, <0.41.0`, unblocking the security-fixed 0.39 line. |
 | `diesel_migrations` | `^2.3` | 2.4.0 | Embeds and runs the SQL migrations in `migrations/` at startup. |
 | `libsqlite3-sys` | `0.39` | 0.39.1 | Native SQLite FFI. Feature `bundled` compiles SQLite in, which Android needs. Optional — behind `sqlite_bundled`. 0.39.1 carries the RUSTSEC-2026-0459 fix; 0.40.0 is out but is a semver-incompatible bump. |
-| `chrono` | `0.4.45` | 0.4.45 | Timestamps for the `TIMESTAMP` columns. Feature `clock`. |
+| `chrono` | `0.4.45` | 0.4.46 | Timestamps for the `TIMESTAMP` columns. Feature `clock`. |
 
 ## Serialization
 
 | Crate | Requirement | Resolved | Why it is here |
 |---|---|---|---|
-| `serde` | `1.0` | 1.0.229 | Derives for every wire and row type. Feature `derive`. |
-| `serde_json` | `1.0` | 1.0.154 | The JSON codec for the direct-message lane and the web server's request bodies. |
+| `serde` | `1.0` | 1.0.230 | Derives for every wire and row type. Feature `derive`. |
+| `serde_json` | `1.0` | 1.0.157 | The JSON codec for the direct-message lane and the web server's request bodies. |
 | `sha2` | `0.11` | 0.11.3 | SHA-256 for content-addressed attachments: an attachment's `file_id` is the hex digest of its bytes. The lock also keeps `sha2 0.10.9` for `snow → libp2p-noise`, whose requirement has not moved. |
 
 ## Frontends
@@ -71,7 +71,7 @@ version; `Cargo.toml` is the authority on the *requirement*.
 | `x25519-dalek` | `3.0` | 3.0.0 | Static and ephemeral X25519 key agreement for the DM envelope. Feature `static_secrets`. |
 | `hkdf` | `0.13` | 0.13.0 | HKDF-SHA256 expands the X25519 shared secret into the ChaCha20-Poly1305 message key. |
 | `chacha20poly1305` | `0.10` | 0.10.1 | AEAD seal/open for sealed DM payloads (`src/e2e.rs`). `default-features = false` with `alloc`. |
-| `getrandom` | `0.4` | 0.4.3 | Ephemeral X25519 keys and nonces for each sealed DM. Older 0.2/0.3 lines remain transitive under other crates. |
+| `getrandom` | `0.4` | 0.4.4 | Ephemeral X25519 keys and nonces for each sealed DM. Older 0.2/0.3 lines remain transitive under other crates. |
 
 ## Development dependencies
 
