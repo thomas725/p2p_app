@@ -536,7 +536,7 @@ async fn test_device_binding_prompt_swallows_wheel_and_tab_click() {
         peer_id: "target-device".to_string(),
         device_pubkey: vec![0xAB, 0xCD],
     });
-    assert_mouse_is_inert(s, "Device-binding intro", 1, |s| {
+    assert_mouse_is_inert(s, "Link device to my account?", 1, |s| {
         let prompt = s
             .device_binding_prompt
             .as_ref()
