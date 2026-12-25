@@ -420,6 +420,35 @@ fn test_share_public_write_label() {
 }
 
 #[test]
+fn test_share_placeholders_match_rust_owned_strings() {
+    assert_eq!(p2p_app::fmt::no_shares_yet_placeholder(), "No shares yet.");
+    assert_eq!(
+        p2p_app::fmt::empty_shares_hint_neutral(false),
+        "Create a private share or wait for a peer to offer one."
+    );
+    assert_eq!(
+        p2p_app::fmt::empty_shares_hint_neutral(true),
+        "Create a private share or accept a discovered offer."
+    );
+    assert_eq!(
+        p2p_app::fmt::no_share_manifest_placeholder(),
+        "No manifest yet."
+    );
+    assert_eq!(
+        p2p_app::fmt::share_manifest_empty_placeholder(),
+        "The manifest is empty."
+    );
+    assert_eq!(
+        p2p_app::fmt::share_local_root_not_bound(),
+        "Not bound on this device"
+    );
+    assert_eq!(
+        p2p_app::fmt::no_share_grants_placeholder(),
+        "No explicit grants."
+    );
+}
+
+#[test]
 fn test_share_kind_and_mode_labels() {
     assert_eq!(
         p2p_app::shares::kind_label(p2p_app::shares::ShareKind::Private),
