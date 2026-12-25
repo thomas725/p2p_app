@@ -5,10 +5,10 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       210 |
-| Total Rust Lines      |    65,743 |
-| Total Rust Chars      | 2,484,695 |
+| Total Rust Lines      |    65,764 |
+| Total Rust Chars      | 2,485,328 |
 | Avg Lines/Rust File   |       313 |
-| Avg Chars/Rust File   |    11,831 |
+| Avg Chars/Rust File   |    11,834 |
 | Total Dart Files      |        99 |
 | Total Dart Lines      |    43,392 |
 | Total Dart Chars      | 1,387,218 |
@@ -20,7 +20,7 @@
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 314 files, 110,201 lines, 3,911,669 characters
+**Grand Total:** 314 files, 110,222 lines, 3,912,302 characters
 
 ## Rust Source Files
 
@@ -77,7 +77,7 @@
 | src/api                 | messaging.rs             |     2 | 12236 |   344 |        - |       - | Source file                                        |
 | src/api                 | mod.rs                   |     3 |  2582 |    75 |        - |       - | FRB API surface                                    |
 | src/api                 | node.rs                  |     2 | 10072 |   291 |        - |       - | Source file                                        |
-| src/api                 | shares.rs                |     3 | 16359 |   457 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/api                 | shares.rs                |     3 | 16561 |   463 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/api/notices         | friend.rs                |     1 |  3382 |   101 |        - |       - | Source file                                        |
 | src/api/notices         | message.rs               |     1 |  2493 |    77 |        - |       - | Source file                                        |
 | src/api/notices         | mod.rs                   |     1 |  9030 |   290 |        - |       - | Module declarations                                |
@@ -233,11 +233,11 @@
 | src/web                 | node_state.rs            |     3 |  2388 |    60 |        - |       - | Source file                                        |
 | src/web                 | placeholders.rs          |     3 |  4026 |    79 |        - |       - | Source file                                        |
 | src/web                 | shares.rs                |     4 |  7800 |   186 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/web                 | shares.rs                |     4 |  7839 |   194 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/web                 | shares.rs                |     1 |  2626 |   109 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | shares.rs                |     4 |  8080 |   201 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | shares.rs                |     1 |  2816 |   117 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 210 files, 65,743 lines, 2,484,695 characters
+**Total:** 210 files, 65,764 lines, 2,485,328 characters
 
 ## Rust Test Files
 
@@ -341,9 +341,9 @@
 | unit   | unit_tui_tabs.rs                   |   333 | 10827 |     3 | Unit tests for TUI tabs               |
 | unit   | unit_tui_test_state.rs             |    99 |  3111 |     2 | Unit tests for TUI test state         |
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
-| unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
+| unit   | unit_web_mod.rs                    |  2513 | 85259 |     9 | Test file                             |
 
-**Total:** 99 test files, 57,744 lines, 1,975,829 characters
+**Total:** 99 test files, 57,745 lines, 1,975,853 characters
 
 ## Dart Source Files
 
