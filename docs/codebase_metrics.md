@@ -10,17 +10,17 @@
 | Avg Lines/Rust File   |       312 |
 | Avg Chars/Rust File   |    11,828 |
 | Total Dart Files      |        99 |
-| Total Dart Lines      |    43,354 |
-| Total Dart Chars      | 1,386,129 |
+| Total Dart Lines      |    43,361 |
+| Total Dart Chars      | 1,386,323 |
 | Avg Lines/Dart File   |       437 |
-| Avg Chars/Dart File   |    14,001 |
+| Avg Chars/Dart File   |    14,003 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 314 files, 110,139 lines, 3,909,854 characters
+**Grand Total:** 314 files, 110,146 lines, 3,910,048 characters
 
 ## Rust Source Files
 
@@ -252,7 +252,7 @@
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   475 | 16744 |     5 | Test file                             |
 | tests  | direct_invite_roundtrip.rs         |    55 |  1805 |     4 | Test file                             |
-| tests  | fmt.rs                             |   440 | 12143 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   469 | 13008 |     2 | fmt module tests                      |
 | tests  | fmt_helpers.rs                     |   124 |  3804 |     2 | Test file                             |
 | tests  | groups.rs                          |    68 |  2062 |     2 | Test file                             |
 | tests  | interop_store.rs                   |   158 |  5495 |     4 | Test file                             |
@@ -343,7 +343,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 99 test files, 57,555 lines, 1,969,606 characters
+**Total:** 99 test files, 57,584 lines, 1,970,471 characters
 
 ## Dart Source Files
 
@@ -388,7 +388,7 @@
 | lib/src/rust | theme.dart                        |     5 |  1851 |    68 |        - |       - | Dart source file                 |
 | lib          | broadcast_chat.dart               |    12 |  5829 |   171 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                  |     9 | 16054 |   499 |        - |       - | Call overlay screen              |
-| lib          | contact_list.dart                 |    13 | 27225 |   809 |        - |       - | Contacts roster screen           |
+| lib          | contact_list.dart                 |    13 | 27223 |   809 |        - |       - | Contacts roster screen           |
 | lib          | contact_nickname_dialog.dart      |     9 |  3487 |   115 |        - |       - | Dart source file                 |
 | lib          | dm_chat.dart                      |     8 | 27876 |   779 |        - |       - | Direct-message chat screen       |
 | lib          | dm_chat_location.dart             |     6 |  3182 |    96 |        - |       - | Dart source file                 |
@@ -415,9 +415,9 @@
 | lib          | settings_network_peer_dialog.dart |    10 |  4098 |   148 |        - |       - | Dart source file                 |
 | lib          | settings_sections.dart            |    14 | 13100 |   387 |        - |       - | Dart source file                 |
 | lib          | share_detail.dart                 |    10 | 35830 |  1073 |        - |       - | Dart source file                 |
-| lib          | share_detail_dialogs.dart         |    10 |  7365 |   243 |        - |       - | Dart source file                 |
+| lib          | share_detail_dialogs.dart         |    10 |  7505 |   249 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart              |    11 |  9012 |   277 |        - |       - | Dart source file                 |
-| lib          | share_list.dart                   |    16 | 14440 |   428 |        - |       - | Dart source file                 |
+| lib          | share_list.dart                   |    16 | 14496 |   429 |        - |       - | Dart source file                 |
 | lib          | share_network.dart                |    11 |  5957 |   178 |        - |       - | Dart source file                 |
 | lib          | share_publish.dart                |     9 | 12842 |   395 |        - |       - | Dart source file                 |
 | lib          | attachments.dart                  |     4 |  3656 |    92 |        - |       - | File picker & opener seams       |
@@ -449,7 +449,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 99 files, 43,354 lines, 1,386,129 characters
+**Total:** 99 files, 43,361 lines, 1,386,323 characters
 
 ## Dart Test Files
 
