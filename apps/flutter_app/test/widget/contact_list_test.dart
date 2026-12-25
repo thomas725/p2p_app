@@ -155,6 +155,22 @@ void main() {
     },
   );
 
+  testWidgets('shows Rust-owned section labels', (tester) async {
+    final previousNodeApi = nodeApi;
+    nodeApi = FakeNodeApi();
+    addTearDown(() => nodeApi = previousNodeApi);
+    final rows = [
+      contact(id: 'u1', name: 'Alice', isUser: true, deviceCount: 1),
+      contact(id: 'p1', name: 'Peer', isUser: false, deviceCount: 1),
+    ];
+    await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Friends (1)'), findsOneWidget);
+    expect(find.text('Discovered peers (1)'), findsOneWidget);
+  });
+
   testWidgets('clicking Name header sorts ascending then toggles descending', (
     tester,
   ) async {
