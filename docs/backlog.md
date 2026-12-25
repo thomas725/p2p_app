@@ -87,41 +87,7 @@ own archive entries.
 
 ## P2 — polish
 
-### Direct-invite QR code (Flutter)
-
-- [x] **Generate direct invite should render a QR code**: done — the generated-invite dialog in `apps/flutter_app/lib/src/screens/settings.dart` renders the invite via `qr_flutter` (`QrCode.fromData` + `QrPainter`, `direct-invite-qr`) above the selectable copied text, with a text fallback for oversized payloads.
-- [x] **Accept direct invite should scan a QR code from camera**: done — Settings gained a "Scan direct invite QR" tile (`direct-invite-scan`) backed by `mobile_scanner` behind the `scanInviteQrOverride` seam (`lib/src/util/invite_qr_scanner.dart`); scanned codes feed the same Rust accept flow as pasted text, and a rejected scan reopens the paste editor prefilled for correction. Android declares the CAMERA permission (camera feature not required).
-
-### Contacts tab parity (TUI)
-
-- [x] **Show Friends/Requests/Discovered structure in TUI contacts**: friends-first ordering, a visible Friend requests block (empty-state included), `Friends (N)` / `Discovered peers (M)` section headers, and explicit "No friends yet." / "No discovered peers." empty-state rows with click/selection-safe visual-row mapping (`9e9efc10`, `d829b1da`, `5b3eb4a1`, `706c1b7e`, `91428d2e`, `a86354c3`).
-
-### FRB lib-test link conflict (test coverage blocker)
-
-- [x] `cargo test -p p2p_app --lib ...` link conflict — **fixed**: `mod frb_generated`
-  is now `#[cfg(all(feature = "mobile", not(test)))]`, so the test harness no
-  longer links a second copy of the `#[no_mangle]` FRB dispatchers (the
-  cdylib copy still exports them; verified with `nm` on the built `.so`).
-  The full `--lib` suite (823 tests) now runs green; exposing it also
-  surfaced and fixed two real web-routing gaps (`chatTopic` /
-  `peerDisplayNameOrShort` missing from the `node_state` route list,
-  `deviceIntroSentNotice`/`sharePublishSelectFilesHint` notice arms
-  unreachable) plus several stale tests.
-
-- [x] FRB codegen (2.13.0) incompatibility — **fixed by full regen**: the
-  earlier `RustLibApi.crateApi*` mismatch no longer occurs (parent-module
-  wrappers landed previously). A clean regen now succeeds and is stable
-  (identical output on re-run, modulo the clippy allowlist re-append). Two
-  API-shape fixes were needed for the regenerated Rust to compile:
-  `api::notices::{friend,message,share}` and `net_diag::quality` became
-  `pub(crate)` so generated code can name them. Hand-written Dart imports
-  updated in the same pass (notices submodules, `net_diag/quality.dart`);
-  `flutter analyze` clean and the full 665-test Flutter suite passes.
-
-- [x] `apps/flutter_app/lib/src/data/frb_node_api.dart` wired
-  `directInviteCopiedNotice` / `directInviteNotAcceptedNotice` to the generated
-  `api/notices.dart` FRB bindings (bindings already existed); no local fallback
-  strings remain.
+None open. (Shipped: direct-invite QR, Contacts-tab parity, FRB lib-test/codegen fixes — see [`archive/2026-12-12_backlog_cleanup_done_items.md`](archive/2026-12-12_backlog_cleanup_done_items.md).)
 
 ### DHT peer/bootstrap persistence (startup)
 

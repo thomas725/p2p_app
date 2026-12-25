@@ -81,3 +81,17 @@ Waived (device adapters, not protocol work — iOS/macOS/Windows need platform a
 Rust owns the notification payload, policy and display text; the TUI, Android
 and browser are thin delivery adapters with one shared focus-suppression rule.
 Full record: [`2026-11-21_notifications.md`](2026-11-21_notifications.md).
+
+## Direct-invite QR (Flutter) — shipped
+
+- Generate direct invite renders a QR code (qr_flutter, with text fallback).
+- Accept direct invite can scan a QR code from camera (mobile_scanner seam; Android CAMERA permission declared, not required).
+
+## Contacts tab parity (TUI) — shipped
+
+- TUI contacts now show Friends/Requests/Discovered structure with friend-first ordering, a Friend requests block (including empty state), `Friends (N)` / `Discovered peers (M)` headers, and explicit empty-state rows (`9e9efc10`, `d829b1da`, `5b3eb4a1`, `706c1b7e`, `91428d2e`, `a86354c3`).
+
+## FRB lib-test link conflict / codegen mismatch — fixed
+
+- `mod frb_generated` is gated with `#[cfg(all(feature = "mobile", not(test)))]`, so the lib test harness no longer links duplicate FRB dispatchers; full `--lib` suite runs.
+- FRB 2.13.0 regenerate path is stable again after API-shape fixes (notices submodules visibility, hand-written Dart import updates); `flutter analyze` and the Flutter test suite pass.
