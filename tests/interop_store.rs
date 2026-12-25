@@ -61,8 +61,10 @@ fn upsert_external_contact_updates_display() {
             display: "old".to_owned(),
         };
         p2p_app::interop::store::upsert_external_contact(&id).expect("insert");
-        let mut updated = id.clone();
-        updated.display = "new".to_owned();
+        let updated = p2p_app::interop::ExternalIdentity {
+            display: "new".to_owned(),
+            ..id
+        };
         p2p_app::interop::store::upsert_external_contact(&updated).expect("update");
 
         let msg = p2p_app::interop::InboundMessage {

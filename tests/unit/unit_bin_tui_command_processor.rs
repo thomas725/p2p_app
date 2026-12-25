@@ -970,7 +970,7 @@ fn test_confirm_edit_message_rejects_empty_body() {
         is_group: false,
         tab_content: p2p_app::tui_tabs::TabContent::Chat,
     });
-    state.chat_input = Default::default();
+    state.chat_input = ratatui_textarea::TextArea::default();
     state.chat_input.insert_str("   ");
     state.input_mode = p2p_app::InputMode::EditingMessage;
 
