@@ -22,20 +22,17 @@ extension _SettingsSections on _SettingsState {
                   ButtonSegment(
                     value: 'off',
                     label: Text(_dhtModeLabelOff),
-                    tooltip:
-                        'LAN/manual only. No public DHT/bootstrap traffic. Use when you only connect on local networks or by direct address.',
+                    tooltip: dhtModeSubtitleFallback('off'),
                   ),
                   ButtonSegment(
                     value: 'public',
                     label: Text(_dhtModeLabelPublic),
-                    tooltip:
-                        'Join the public IPFS DHT for peer-ID lookup over the internet (and AutoNAT probe servers). Uses more connections/bandwidth.',
+                    tooltip: dhtModeSubtitleFallback('public'),
                   ),
                   ButtonSegment(
                     value: 'private',
                     label: Text(_dhtModeLabelPrivate),
-                    tooltip:
-                        'Reserved for a private DHT swarm. Currently behaves like limited discovery; public IPFS bootstrap is not used.',
+                    tooltip: dhtModeSubtitleFallback('private'),
                   ),
                 ],
                 selected: {_dhtMode},
