@@ -733,12 +733,11 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     return _section('Overview', [
       _row('Share ID', _share.shareId),
       _row('Kind', shareKindLabelFallback(_share.kind)),
-      _row('Owner', _share.ownerUserId),
-      _row('Revision', '${_share.revision.toInt()}'),
       _row(
         'Public write',
         sharePublicWriteLabelFallback(publicWrite: _share.publicWrite),
       ),
+      _row('Owner', _share.ownerUserId),
       FutureBuilder<String>(
         future: _localRootNotBoundFuture,
         builder: (context, snapshot) => _row(
@@ -746,6 +745,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
           _share.localRoot ?? snapshot.data ?? shareLocalRootNotBoundFallback(),
         ),
       ),
+      _row('Revision', '${_share.revision.toInt()}'),
       if (_notice != null)
         KeyedSubtree(
           key: const Key('share-detail-last-event'),
