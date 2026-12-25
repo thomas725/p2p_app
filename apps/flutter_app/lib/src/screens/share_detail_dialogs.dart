@@ -199,9 +199,15 @@ class _AddGrantDialogState extends State<_AddGrantDialog> {
             key: const Key('share-grant-mode'),
             initialValue: _mode,
             decoration: const InputDecoration(labelText: 'Access'),
-            items: const [
-              DropdownMenuItem(value: 'readonly', child: Text('readonly')),
-              DropdownMenuItem(value: 'readwrite', child: Text('readwrite')),
+            items: [
+              DropdownMenuItem(
+                value: 'readonly',
+                child: Text(shareModeLabelFallback('readonly')),
+              ),
+              DropdownMenuItem(
+                value: 'readwrite',
+                child: Text(shareModeLabelFallback('readwrite')),
+              ),
             ],
             onChanged: _submitting
                 ? null
