@@ -103,6 +103,18 @@ pub fn handle_shares_tab_shortcut(
             s.reload_shares();
             true
         }
+        crossterm::event::KeyCode::Char('y') => {
+            match s.shares.get(s.share_selection) {
+                Some(share) => {
+                    s.pending_clipboard.push(share.share_id.clone());
+                    s.popup = Some("Share ID copied to clipboard.".to_string());
+                }
+                None => {
+                    s.popup = Some("No share selected to copy.".to_string());
+                }
+            }
+            true
+        }
         _ => false,
     }
 }
