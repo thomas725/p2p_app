@@ -1056,3 +1056,14 @@ String dhtModeLabelFallback(String mode) {
       return 'Public';
   }
 }
+
+/// Fallback mirror of `src/fmt.rs::no_shares_yet_placeholder` for FRB-less/test use.
+String noSharesYetFallback() => 'No shares yet.';
+
+/// Fallback mirror of `src/fmt.rs::empty_shares_hint_neutral` for FRB-less/test use.
+String emptySharesHintNeutralFallback({required bool hasDiscoveredOffers}) {
+  if (hasDiscoveredOffers) {
+    return 'Create a private share or accept a discovered offer.';
+  }
+  return 'Create a private share or wait for a peer to offer one.';
+}

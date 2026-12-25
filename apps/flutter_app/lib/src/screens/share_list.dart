@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
-import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
+import 'package:p2p_app_flutter/src/data/node_api.dart'
+    show emptySharesHintNeutralFallback, noSharesYetFallback, nodeApi;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 
 export 'package:p2p_app_flutter/src/screens/share_detail.dart'
@@ -152,10 +153,13 @@ class _ShareListState extends State<ShareList> {
                       FutureBuilder<List<String>>(
                         future: _emptyStateFuture,
                         builder: (context, snapshot) {
-                          final title = snapshot.data?[0] ?? 'No shares yet.';
+                          final title =
+                              snapshot.data?[0] ?? noSharesYetFallback();
                           final hint =
                               snapshot.data?[1] ??
-                              'Create a private share or wait for a peer to offer one.';
+                              emptySharesHintNeutralFallback(
+                                hasDiscoveredOffers: widget.hasDiscoveredOffers,
+                              );
                           return Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
