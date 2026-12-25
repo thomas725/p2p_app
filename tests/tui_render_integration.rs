@@ -314,6 +314,69 @@ mod render_tests {
     }
 
     #[test]
+    fn test_render_peers_shows_friend_and_discovered_section_labels() {
+        let mut terminal = create_test_terminal();
+        let mut state = TuiRenderState::new();
+        state.contacts = vec![
+            p2p_app::contacts::ContactRow {
+                contact_id: "user-alice".to_string(),
+                is_user: true,
+                display_name: "Alice".to_string(),
+                device_count: 1,
+                device_rows: vec![p2p_app::contacts::ContactDevice {
+                    peer_id: "peer-alice".to_string(),
+                    display_name: "Alice".to_string(),
+                    first_seen: "2026-08-01 10:00:00".to_string(),
+                    last_seen: "2026-08-28 15:26:41".to_string(),
+                    received_nickname: Some("Alice".to_string()),
+                    local_nickname: None,
+                }],
+                first_seen: "2026-08-01 10:00:00".to_string(),
+                last_seen: "2026-08-28 15:26:41".to_string(),
+                dm_count: 0,
+                broadcast_sent_to_peer: 0,
+            },
+            p2p_app::contacts::ContactRow {
+                contact_id: "peer-bob".to_string(),
+                is_user: false,
+                display_name: "Bob".to_string(),
+                device_count: 1,
+                device_rows: vec![p2p_app::contacts::ContactDevice {
+                    peer_id: "peer-bob".to_string(),
+                    display_name: "Bob".to_string(),
+                    first_seen: "2026-08-01 10:00:00".to_string(),
+                    last_seen: "2026-08-28 15:26:41".to_string(),
+                    received_nickname: Some("Bob".to_string()),
+                    local_nickname: None,
+                }],
+                first_seen: "2026-08-01 10:00:00".to_string(),
+                last_seen: "2026-08-28 15:26:41".to_string(),
+                dm_count: 0,
+                broadcast_sent_to_peer: 0,
+            },
+        ];
+
+        terminal
+            .draw(|f| render_peers_content(f, f.area(), &state))
+            .unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect();
+        assert!(
+            text.contains(&p2p_app::fmt::friends_section_label(1)),
+            "got: {text:?}"
+        );
+        assert!(
+            text.contains(&p2p_app::fmt::discovered_peers_section_label(1)),
+            "got: {text:?}"
+        );
+    }
+
+    #[test]
     fn test_render_peers_expands_device_subrows() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
