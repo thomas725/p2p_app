@@ -3672,6 +3672,39 @@ fn test_render_shares_shows_last_event_notice_label() {
 }
 
 #[test]
+fn test_render_shares_list_row_shows_kind_label() {
+    use p2p_app::tui_render::render_shares_content;
+    use p2p_app::tui_render_state::TuiRenderState;
+    use ratatui::{Terminal, backend::TestBackend};
+
+    let mut terminal = Terminal::new(TestBackend::new(120, 20)).expect("terminal");
+    let mut state = TuiRenderState::with_sample_data();
+    state.shares = vec![p2p_app::shares::Share {
+        share_id: "share-1".to_string(),
+        owner_user_id: "owner".to_string(),
+        name: "Docs".to_string(),
+        kind: p2p_app::shares::ShareKind::Public,
+        public_write: false,
+        local_root: None,
+        revision: 2,
+        manifest: None,
+    }];
+    state.share_selection = 0;
+
+    terminal
+        .draw(|f| render_shares_content(f, f.area(), &state))
+        .expect("draw");
+    let text: String = terminal
+        .backend()
+        .buffer()
+        .content
+        .iter()
+        .map(ratatui::buffer::Cell::symbol)
+        .collect();
+    assert!(text.contains("Docs [public] rev 2"), "got: {text:?}");
+}
+
+#[test]
 fn test_render_shares_shows_public_write_label() {
     use p2p_app::tui_render::render_shares_content;
     use p2p_app::tui_render_state::TuiRenderState;
