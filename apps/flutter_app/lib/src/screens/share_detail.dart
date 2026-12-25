@@ -16,7 +16,8 @@ import 'package:p2p_app_flutter/src/data/node_api.dart'
         noShareManifestPlaceholderFallback,
         shareLastEventLabelFallback,
         shareLocalRootNotBoundFallback,
-        shareManifestEmptyPlaceholderFallback;
+        shareManifestEmptyPlaceholderFallback,
+        sharePublicWriteLabelFallback;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
 import 'package:p2p_app_flutter/src/screens/share_publish.dart';
@@ -732,7 +733,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
       _row('Kind', _share.kind),
       _row('Owner', _share.ownerUserId),
       _row('Revision', '${_share.revision.toInt()}'),
-      _row('Public write', _share.publicWrite ? 'yes' : 'no'),
+      _row(
+        'Public write',
+        sharePublicWriteLabelFallback(publicWrite: _share.publicWrite),
+      ),
       FutureBuilder<String>(
         future: _localRootNotBoundFuture,
         builder: (context, snapshot) => _row(

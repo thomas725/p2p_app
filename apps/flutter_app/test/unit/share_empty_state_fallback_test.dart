@@ -27,4 +27,9 @@ void main() {
     expect(shareLocalRootNotBoundFallback(), 'Not bound on this device');
     expect(noShareGrantsPlaceholderFallback(), 'No explicit grants.');
   });
+
+  test('sharePublicWriteLabelFallback matches Rust-owned label', () {
+    expect(sharePublicWriteLabelFallback(publicWrite: true), 'yes');
+    expect(sharePublicWriteLabelFallback(publicWrite: false), 'no');
+  });
 }

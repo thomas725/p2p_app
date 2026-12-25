@@ -42,7 +42,7 @@ fn detail_lines(share: Option<&Share>, state: &TuiRenderState) -> Vec<String> {
         lines.push(format!("Kind: {}", kind_label(share.kind)));
         lines.push(format!(
             "Public write: {}",
-            if share.public_write { "yes" } else { "no" }
+            crate::fmt::share_public_write_label(share.public_write)
         ));
         lines.push(format!("Owner: {}", share.owner_user_id));
         lines.push(format!(

@@ -412,3 +412,9 @@ fn test_group_leave_failed_notice() {
         "Failed to leave group: db locked"
     );
 }
+
+#[test]
+fn test_share_public_write_label() {
+    assert_eq!(p2p_app::fmt::share_public_write_label(true), "yes");
+    assert_eq!(p2p_app::fmt::share_public_write_label(false), "no");
+}

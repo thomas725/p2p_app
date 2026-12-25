@@ -446,6 +446,12 @@ pub const fn share_local_root_not_bound() -> &'static str {
     "Not bound on this device"
 }
 
+/// Display label for a boolean public-write flag.
+#[must_use]
+pub const fn share_public_write_label(public_write: bool) -> &'static str {
+    if public_write { "yes" } else { "no" }
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

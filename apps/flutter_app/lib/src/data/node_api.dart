@@ -1098,6 +1098,10 @@ String shareLocalRootNotBoundFallback() => 'Not bound on this device';
 /// Fallback mirror of `src/fmt.rs::no_share_grants_placeholder` for FRB-less/test use.
 String noShareGrantsPlaceholderFallback() => 'No explicit grants.';
 
+/// Fallback mirror of `src/fmt.rs::share_public_write_label` for FRB-less/test use.
+String sharePublicWriteLabelFallback({required bool publicWrite}) =>
+    publicWrite ? 'yes' : 'no';
+
 /// Fallback mirror of `src/fmt.rs::empty_group_list_placeholder` for FRB-less/test use.
 String emptyGroupListPlaceholderFallback() =>
     'No groups yet. Create or join one!';
