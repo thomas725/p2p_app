@@ -168,6 +168,29 @@ void main() {
     );
   });
 
+  testWidgets('share detail shows shared kind and public-write labels', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: makeShare(
+            'share-a',
+            name: 'Docs',
+            kind: 'public',
+            publicWrite: true,
+          ),
+          loadManifest: (_) async => null,
+          loadGrants: (_) async => const [],
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('public'), findsWidgets);
+    expect(find.text('yes'), findsWidgets);
+  });
+
   testWidgets('detail follows the live share row and Last event notice', (
     tester,
   ) async {
