@@ -1829,9 +1829,10 @@ fn share_peer_selection_uses_canonical_order_and_clamps() {
     s.move_share_peer_selection(KeyCode::Left);
     assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
 
+    // With no preferred peer, selection falls back to the first connected peer.
     s.share_peer_selection = usize::MAX;
     s.clamp_share_peer_selection(None);
-    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-c"));
+    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
 
     // preferred peer is kept when still connected (matches TUI call sites)
     s.share_peer_selection = 0;
