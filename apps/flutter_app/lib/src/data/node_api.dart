@@ -1067,3 +1067,18 @@ String emptySharesHintNeutralFallback({required bool hasDiscoveredOffers}) {
   }
   return 'Create a private share or wait for a peer to offer one.';
 }
+
+/// Fallback mirror of `src/fmt.rs::no_messages_yet_placeholder` for FRB-less/test use.
+String noMessagesYetFallback() => 'No messages yet. Send one!';
+
+/// Fallback mirror of `src/fmt.rs::service_not_running_placeholder` for FRB-less/test use.
+String serviceNotRunningFallback() => 'Start the service to chat.';
+
+/// Fallback mirror of `src/fmt.rs::offline_label` for FRB-less/test use.
+String offlineFallback() => 'Offline';
+
+/// Fallback mirror of `src/fmt.rs::no_dm_messages_placeholder` for FRB-less/test use.
+String noDmMessagesFallback() => 'No messages with this peer.';
+
+/// Fallback mirror of `src/fmt.rs::no_group_messages_placeholder` for FRB-less/test use.
+String noGroupMessagesFallback() => 'No messages in this group yet.';
