@@ -9,8 +9,8 @@ import 'package:p2p_app_flutter/src/data/node_api.dart'
         emptySharesHintNeutralFallback,
         noSharesYetFallback,
         nodeApi,
-        shareKindLabelFallback,
-        shareLastEventLabelFallback;
+        shareLastEventLabelFallback,
+        shareListMetaFallback;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 
 export 'package:p2p_app_flutter/src/screens/share_detail.dart'
@@ -190,7 +190,6 @@ class _ShareListState extends State<ShareList> {
                   separatorBuilder: (_, _) => const Divider(height: 1),
                   itemBuilder: (context, i) {
                     final share = widget.shares[i];
-                    final bound = share.localRoot == null ? '' : ' · bound';
                     return ListTile(
                       key: Key('share-row-${share.shareId}'),
                       leading: const CircleAvatar(
@@ -198,7 +197,11 @@ class _ShareListState extends State<ShareList> {
                       ),
                       title: Text(share.name),
                       subtitle: Text(
-                        '${shareKindLabelFallback(share.kind)} · rev ${share.revision.toInt()}$bound',
+                        shareListMetaFallback(
+                          kind: share.kind,
+                          revision: share.revision.toInt(),
+                          hasLocalRoot: share.localRoot != null,
+                        ),
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => widget.onOpenShare(share),

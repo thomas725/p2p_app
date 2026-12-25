@@ -16,10 +16,13 @@ use ratatui::{
 /// One compact row in the shares list.
 fn share_row(share: &Share) -> String {
     format!(
-        "{} [{}] rev {}",
+        "{}  {}",
         share.name,
-        kind_label(share.kind),
-        share.revision
+        crate::fmt::share_list_meta(
+            kind_label(share.kind),
+            share.revision,
+            share.local_root.is_some()
+        )
     )
 }
 

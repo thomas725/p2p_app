@@ -3701,7 +3701,7 @@ fn test_render_shares_list_row_shows_kind_label() {
         .iter()
         .map(ratatui::buffer::Cell::symbol)
         .collect();
-    assert!(text.contains("Docs [public] rev 2"), "got: {text:?}");
+    assert!(text.contains("Docs  public · rev 2"), "got: {text:?}");
 }
 
 #[test]

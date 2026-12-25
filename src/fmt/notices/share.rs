@@ -452,6 +452,16 @@ pub const fn share_public_write_label(public_write: bool) -> &'static str {
     if public_write { "yes" } else { "no" }
 }
 
+/// Shared share-list subtitle/meta line used by frontends.
+#[must_use]
+pub fn share_list_meta(kind_label: &str, revision: u64, has_local_root: bool) -> String {
+    let mut meta = format!("{kind_label} · rev {revision}");
+    if has_local_root {
+        meta.push_str(" · bound");
+    }
+    meta
+}
+
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
 pub const fn no_dm_messages_placeholder() -> &'static str {

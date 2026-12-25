@@ -42,4 +42,15 @@ void main() {
     expect(shareModeLabelFallback('readonly'), 'readonly');
     expect(shareModeLabelFallback('readwrite'), 'readwrite');
   });
+
+  test('shareListMetaFallback matches Rust-owned format', () {
+    expect(
+      shareListMetaFallback(kind: 'private', revision: 2, hasLocalRoot: false),
+      'private · rev 2',
+    );
+    expect(
+      shareListMetaFallback(kind: 'public', revision: 1, hasLocalRoot: true),
+      'public · rev 1 · bound',
+    );
+  });
 }

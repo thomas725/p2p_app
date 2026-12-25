@@ -1124,6 +1124,17 @@ String shareModeLabelFallback(String mode) {
   }
 }
 
+/// Fallback mirror of `src/fmt.rs::share_list_meta` for FRB-less/test use.
+String shareListMetaFallback({
+  required String kind,
+  required int revision,
+  required bool hasLocalRoot,
+}) {
+  final meta = '${shareKindLabelFallback(kind)} · rev $revision';
+  if (hasLocalRoot) return '$meta · bound';
+  return meta;
+}
+
 /// Fallback mirror of `src/fmt.rs::empty_group_list_placeholder` for FRB-less/test use.
 String emptyGroupListPlaceholderFallback() =>
     'No groups yet. Create or join one!';

@@ -420,6 +420,18 @@ fn test_share_public_write_label() {
 }
 
 #[test]
+fn test_share_list_meta() {
+    assert_eq!(
+        p2p_app::fmt::share_list_meta("private", 2, false),
+        "private · rev 2"
+    );
+    assert_eq!(
+        p2p_app::fmt::share_list_meta("public", 1, true),
+        "public · rev 1 · bound"
+    );
+}
+
+#[test]
 fn test_share_placeholders_match_rust_owned_strings() {
     assert_eq!(p2p_app::fmt::no_shares_yet_placeholder(), "No shares yet.");
     assert_eq!(
