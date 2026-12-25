@@ -7,6 +7,14 @@ pub struct ShareIdParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct IsShareOwnerParams {
+    pub owner_user_id: String,
+    #[serde(default)]
+    pub own_user_id: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct WebCreateShareParams {
     pub name: String,
     pub kind: String,

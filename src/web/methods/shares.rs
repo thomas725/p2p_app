@@ -6,7 +6,7 @@ use serde_json::Value;
 
 use super::super::params::{
     AcceptShareOfferParams, AddFilesToShareParams, AddUploadedFileToShareParams,
-    MergeDiscoveredShareRowsParams, PeerIdParams, PublishShareSnapshotParams,
+    IsShareOwnerParams, MergeDiscoveredShareRowsParams, PeerIdParams, PublishShareSnapshotParams,
     RequestShareManifestParams, SaveShareManifestParams, ShareGrantParams, ShareIdParams,
     ShareVisibilityParams, SnapshotShareParams, WebCreateShareParams,
     WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams,
@@ -58,6 +58,13 @@ pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
             }))
         }
         "listShares" => json(api::list_shares()),
+        "isShareOwner" => {
+            let p: IsShareOwnerParams = parse(params)?;
+            ok(api::is_share_owner(
+                &p.owner_user_id,
+                p.own_user_id.as_deref(),
+            ))
+        }
         m @ ("getShare" | "deleteShare" | "listShareGrants" | "loadShareManifest") => {
             share_id_methods(m, params)
         }

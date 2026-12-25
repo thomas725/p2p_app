@@ -95,6 +95,12 @@ pub struct CreateShareParams {
     pub local_root: Option<String>,
 }
 
+/// Whether the local identity owns a share.
+#[must_use]
+pub fn is_share_owner(owner_user_id: &str, own_user_id: Option<&str>) -> bool {
+    crate::shares::is_share_owner(owner_user_id, own_user_id)
+}
+
 /// Create a share owned by this install's verified user.
 ///
 /// # Errors

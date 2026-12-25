@@ -886,6 +886,7 @@ fn documented_params_methods_are_routed() {
         "blockPeer",
         "unblockPeer",
         "createShare",
+        "isShareOwner",
         "getShare",
         "bindShare",
         "deleteShare",
