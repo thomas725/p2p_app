@@ -1095,6 +1095,12 @@ String shareManifestEmptyPlaceholderFallback() => 'The manifest is empty.';
 /// Fallback mirror of `src/fmt.rs::share_local_root_not_bound` for FRB-less/test use.
 String shareLocalRootNotBoundFallback() => 'Not bound on this device';
 
+/// Fallback mirror of `src/fmt.rs::share_local_root_label` for FRB-less/test use.
+String shareLocalRootLabelFallback(String? localRoot) {
+  if (localRoot == null) return shareLocalRootNotBoundFallback();
+  return localRoot;
+}
+
 /// Fallback mirror of `src/fmt.rs::no_share_grants_placeholder` for FRB-less/test use.
 String noShareGrantsPlaceholderFallback() => 'No explicit grants.';
 

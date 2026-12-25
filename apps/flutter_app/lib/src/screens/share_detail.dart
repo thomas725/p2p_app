@@ -16,7 +16,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart'
         noShareManifestPlaceholderFallback,
         shareKindLabelFallback,
         shareLastEventLabelFallback,
-        shareLocalRootNotBoundFallback,
+        shareLocalRootLabelFallback,
         shareManifestEmptyPlaceholderFallback,
         shareModeLabelFallback,
         sharePublicWriteLabelFallback;
@@ -742,7 +742,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         future: _localRootNotBoundFuture,
         builder: (context, snapshot) => _row(
           'Local root',
-          _share.localRoot ?? snapshot.data ?? shareLocalRootNotBoundFallback(),
+          shareLocalRootLabelFallback(_share.localRoot ?? snapshot.data),
         ),
       ),
       _row('Revision', '${_share.revision.toInt()}'),

@@ -43,6 +43,11 @@ void main() {
     expect(shareModeLabelFallback('readwrite'), 'readwrite');
   });
 
+  test('shareLocalRootLabelFallback matches Rust-owned rule', () {
+    expect(shareLocalRootLabelFallback(null), 'Not bound on this device');
+    expect(shareLocalRootLabelFallback('/tmp/share'), '/tmp/share');
+  });
+
   test('shareListMetaFallback matches Rust-owned format', () {
     expect(
       shareListMetaFallback(kind: 'private', revision: 2, hasLocalRoot: false),

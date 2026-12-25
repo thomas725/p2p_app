@@ -420,6 +420,18 @@ fn test_share_public_write_label() {
 }
 
 #[test]
+fn test_share_local_root_label() {
+    assert_eq!(
+        p2p_app::fmt::share_local_root_label(None),
+        "Not bound on this device"
+    );
+    assert_eq!(
+        p2p_app::fmt::share_local_root_label(Some("/tmp/share")),
+        "/tmp/share"
+    );
+}
+
+#[test]
 fn test_share_list_meta() {
     assert_eq!(
         p2p_app::fmt::share_list_meta("private", 2, false),
