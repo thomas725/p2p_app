@@ -134,6 +134,40 @@ void main() {
     expect(find.text('Last event: peer accepted offer'), findsOneWidget);
   });
 
+  testWidgets('empty share list shows Rust-owned hint by discovery state', (
+    tester,
+  ) async {
+    Future<void> pumpList({required bool hasDiscoveredOffers}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ShareList(
+              shares: const [],
+              onOpenShare: (_) {},
+              hasDiscoveredOffers: hasDiscoveredOffers,
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
+    }
+
+    await pumpList(hasDiscoveredOffers: false);
+    expect(find.text('No shares yet.'), findsOneWidget);
+    expect(
+      find.text('Create a private share or wait for a peer to offer one.'),
+      findsOneWidget,
+    );
+
+    await pumpList(hasDiscoveredOffers: true);
+    expect(find.text('No shares yet.'), findsOneWidget);
+    expect(
+      find.text('Create a private share or accept a discovered offer.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('detail follows the live share row and Last event notice', (
     tester,
   ) async {
