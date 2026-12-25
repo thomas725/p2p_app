@@ -16,4 +16,14 @@ void main() {
       'Create a private share or accept a discovered offer.',
     );
   });
+
+  test('share detail fallbacks match Rust-owned strings', () {
+    expect(
+      shareLastEventLabelFallback('peer accepted'),
+      'Last event: peer accepted',
+    );
+    expect(noShareManifestPlaceholderFallback(), 'No manifest yet.');
+    expect(shareManifestEmptyPlaceholderFallback(), 'The manifest is empty.');
+    expect(shareLocalRootNotBoundFallback(), 'Not bound on this device');
+  });
 }

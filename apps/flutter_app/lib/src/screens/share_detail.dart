@@ -9,7 +9,13 @@ import 'package:p2p_app_flutter/src/rust/mobile_node.dart'
     show MobileAttachment;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
-import 'package:p2p_app_flutter/src/data/node_api.dart' show nodeApi;
+import 'package:p2p_app_flutter/src/data/node_api.dart'
+    show
+        nodeApi,
+        noShareManifestPlaceholderFallback,
+        shareLastEventLabelFallback,
+        shareLocalRootNotBoundFallback,
+        shareManifestEmptyPlaceholderFallback;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
 import 'package:p2p_app_flutter/src/screens/share_publish.dart';
@@ -730,7 +736,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         future: _localRootNotBoundFuture,
         builder: (context, snapshot) => _row(
           'Local root',
-          _share.localRoot ?? snapshot.data ?? 'Not bound on this device',
+          _share.localRoot ?? snapshot.data ?? shareLocalRootNotBoundFallback(),
         ),
       ),
       if (_notice != null)
@@ -740,7 +746,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
             future: _lastEventFuture,
             builder: (context, snapshot) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
-              child: Text(snapshot.data ?? 'Last event: ${_notice!}'),
+              child: Text(
+                snapshot.data ?? shareLastEventLabelFallback(_notice!),
+              ),
             ),
           ),
         ),
@@ -755,7 +763,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         FutureBuilder<String>(
           future: _noManifestPlaceholderFuture,
           builder: (context, snapshot) =>
-              Text(snapshot.data ?? 'No manifest yet.'),
+              Text(snapshot.data ?? noShareManifestPlaceholderFallback()),
         ),
       );
     } else if (manifest.entries.isEmpty) {
@@ -763,7 +771,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         FutureBuilder<String>(
           future: _emptyManifestPlaceholderFuture,
           builder: (context, snapshot) =>
-              Text(snapshot.data ?? 'The manifest is empty.'),
+              Text(snapshot.data ?? shareManifestEmptyPlaceholderFallback()),
         ),
       );
     } else {

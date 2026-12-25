@@ -5,7 +5,11 @@ import 'package:p2p_app_flutter/src/rust/api.dart' show MobileShare;
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 
 import 'package:p2p_app_flutter/src/data/node_api.dart'
-    show emptySharesHintNeutralFallback, noSharesYetFallback, nodeApi;
+    show
+        emptySharesHintNeutralFallback,
+        noSharesYetFallback,
+        nodeApi,
+        shareLastEventLabelFallback;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 
 export 'package:p2p_app_flutter/src/screens/share_detail.dart'
@@ -133,7 +137,7 @@ class _ShareListState extends State<ShareList> {
             child: FutureBuilder<String>(
               future: _lastEventFuture,
               builder: (context, snapshot) => Text(
-                snapshot.data ?? 'Last event: $notice',
+                snapshot.data ?? shareLastEventLabelFallback(notice),
                 style: TextStyle(color: cs.onSurfaceVariant),
               ),
             ),

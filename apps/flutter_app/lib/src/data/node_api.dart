@@ -1082,3 +1082,15 @@ String noDmMessagesFallback() => 'No messages with this peer.';
 
 /// Fallback mirror of `src/fmt.rs::no_group_messages_placeholder` for FRB-less/test use.
 String noGroupMessagesFallback() => 'No messages in this group yet.';
+
+/// Fallback mirror of `src/fmt.rs::share_last_event_label` for FRB-less/test use.
+String shareLastEventLabelFallback(String notice) => 'Last event: $notice';
+
+/// Fallback mirror of `src/fmt.rs::no_share_manifest_placeholder` for FRB-less/test use.
+String noShareManifestPlaceholderFallback() => 'No manifest yet.';
+
+/// Fallback mirror of `src/fmt.rs::share_manifest_empty_placeholder` for FRB-less/test use.
+String shareManifestEmptyPlaceholderFallback() => 'The manifest is empty.';
+
+/// Fallback mirror of `src/fmt.rs::share_local_root_not_bound` for FRB-less/test use.
+String shareLocalRootNotBoundFallback() => 'Not bound on this device';
