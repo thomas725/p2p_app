@@ -118,3 +118,49 @@ pub fn handle_shares_tab_shortcut(
         _ => false,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::handle_shares_tab_shortcut;
+    use crate::tui::state::AppState;
+    use crossterm::event::KeyCode;
+    use tokio::sync::mpsc;
+
+    #[test]
+    fn y_copies_selected_share_id() {
+        let mut s = AppState::default();
+        s.shares.push(p2p_app::shares::Share {
+            share_id: "share-123".to_string(),
+            owner_user_id: "owner".to_string(),
+            name: "Docs".to_string(),
+            kind: p2p_app::shares::ShareKind::Private,
+            public_write: false,
+            local_root: None,
+            revision: 1,
+            manifest: None,
+        });
+        s.share_selection = 0;
+        let (swarm_cmd_tx, _rx) = mpsc::channel(1);
+
+        let handled = handle_shares_tab_shortcut(KeyCode::Char('y'), &mut s, &swarm_cmd_tx);
+
+        assert!(handled);
+        assert_eq!(
+            s.pending_clipboard.last().map(String::as_str),
+            Some("share-123")
+        );
+        assert_eq!(s.popup.as_deref(), Some("Share ID copied to clipboard."));
+    }
+
+    #[test]
+    fn y_without_selected_share_shows_notice() {
+        let mut s = AppState::default();
+        let (swarm_cmd_tx, _rx) = mpsc::channel(1);
+
+        let handled = handle_shares_tab_shortcut(KeyCode::Char('y'), &mut s, &swarm_cmd_tx);
+
+        assert!(handled);
+        assert!(s.pending_clipboard.is_empty());
+        assert_eq!(s.popup.as_deref(), Some("No share selected to copy."));
+    }
+}
