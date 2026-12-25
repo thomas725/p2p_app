@@ -9,6 +9,7 @@ import 'package:p2p_app_flutter/src/data/node_api.dart'
         emptySharesHintNeutralFallback,
         noSharesYetFallback,
         nodeApi,
+        shareKindLabelFallback,
         shareLastEventLabelFallback;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 
@@ -197,7 +198,7 @@ class _ShareListState extends State<ShareList> {
                       ),
                       title: Text(share.name),
                       subtitle: Text(
-                        '${share.kind} · rev ${share.revision.toInt()}$bound',
+                        '${shareKindLabelFallback(share.kind)} · rev ${share.revision.toInt()}$bound',
                       ),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => widget.onOpenShare(share),
