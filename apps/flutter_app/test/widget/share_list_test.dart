@@ -134,6 +134,25 @@ void main() {
     expect(find.text('Last event: peer accepted offer'), findsOneWidget);
   });
 
+  testWidgets('share list uses shared kind label in subtitle', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ShareList(
+            shares: [
+              makeShare('share-a', name: 'Docs', kind: 'public', revision: 2),
+            ],
+            onOpenShare: (_) {},
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('public · rev 2'), findsOneWidget);
+  });
+
   testWidgets('empty share list shows Rust-owned hint by discovery state', (
     tester,
   ) async {
