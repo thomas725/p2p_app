@@ -6,21 +6,21 @@
 |:----------------------|:----------|
 | Total Rust Files      |       210 |
 | Total Rust Lines      |    65,719 |
-| Total Rust Chars      | 2,483,978 |
+| Total Rust Chars      | 2,483,969 |
 | Avg Lines/Rust File   |       312 |
 | Avg Chars/Rust File   |    11,828 |
 | Total Dart Files      |        99 |
-| Total Dart Lines      |    43,341 |
-| Total Dart Chars      | 1,385,527 |
+| Total Dart Lines      |    43,354 |
+| Total Dart Chars      | 1,386,129 |
 | Avg Lines/Dart File   |       437 |
-| Avg Chars/Dart File   |    13,995 |
+| Avg Chars/Dart File   |    14,001 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 314 files, 110,126 lines, 3,909,261 characters
+**Grand Total:** 314 files, 110,139 lines, 3,909,854 characters
 
 ## Rust Source Files
 
@@ -94,7 +94,7 @@
 | src/bin/tui             | command_events.rs        |     5 | 22123 |   566 |        - |       - | Source file                                        |
 | src/bin/tui             | command_processor.rs     |     6 |  2954 |    82 |        - |       - | Event routing & state updates                      |
 | src/bin/tui             | contact_actions.rs       |     7 |  8567 |   230 |        - |       - | Source file                                        |
-| src/bin/tui             | contacts.rs              |     8 | 12530 |   298 |        - |       - | Canonical contacts-roster model                    |
+| src/bin/tui             | contacts.rs              |     8 | 12521 |   298 |        - |       - | Canonical contacts-roster model                    |
 | src/bin/tui             | creation.rs              |     4 |  8297 |   213 |        - |       - | Source file                                        |
 | src/bin/tui             | discovery.rs             |     4 |  3980 |   112 |        - |       - | Source file                                        |
 | src/bin/tui             | dm_message_load.rs       |     4 |  6366 |   159 |        - |       - | Source file                                        |
@@ -237,7 +237,7 @@
 | src/web                 | shares.rs                |     1 |  2626 |   109 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 210 files, 65,719 lines, 2,483,978 characters
+**Total:** 210 files, 65,719 lines, 2,483,969 characters
 
 ## Rust Test Files
 
@@ -354,7 +354,7 @@
 | lib          | frb_node_api.dart                 |     5 | 44407 |  1458 |        - |       - | In-process FRB transport         |
 | lib          | http_node_api.dart                |     8 | 78617 |  2460 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart                |     5 |  2337 |    60 |        - |       - | Dart source file                 |
-| lib          | node_api.dart                     |     4 | 43836 |  1144 |        - |       - | Transport-agnostic node API      |
+| lib          | node_api.dart                     |     4 | 44349 |  1155 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart               |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
 | lib          | shares_json.dart                  |     5 |  3822 |   106 |        - |       - | Dart source file                 |
 | lib/src/rust | identity.dart                     |     3 |  9443 |   242 |        - |       - | Dart source file                 |
@@ -388,7 +388,7 @@
 | lib/src/rust | theme.dart                        |     5 |  1851 |    68 |        - |       - | Dart source file                 |
 | lib          | broadcast_chat.dart               |    12 |  5829 |   171 |        - |       - | Dart source file                 |
 | lib          | call_screen.dart                  |     9 | 16054 |   499 |        - |       - | Call overlay screen              |
-| lib          | contact_list.dart                 |    13 | 27136 |   807 |        - |       - | Contacts roster screen           |
+| lib          | contact_list.dart                 |    13 | 27225 |   809 |        - |       - | Contacts roster screen           |
 | lib          | contact_nickname_dialog.dart      |     9 |  3487 |   115 |        - |       - | Dart source file                 |
 | lib          | dm_chat.dart                      |     8 | 27876 |   779 |        - |       - | Direct-message chat screen       |
 | lib          | dm_chat_location.dart             |     6 |  3182 |    96 |        - |       - | Dart source file                 |
@@ -449,7 +449,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 99 files, 43,341 lines, 1,385,527 characters
+**Total:** 99 files, 43,354 lines, 1,386,129 characters
 
 ## Dart Test Files
 
@@ -464,7 +464,7 @@
 | unit    | call_audio_test.dart                    |    96 |  3495 |     5 | Dart test file                        |
 | unit    | chat_placeholder_fallback_test.dart     |    12 |   516 |     2 | Dart test file                        |
 | unit    | contact_filter_test.dart                |    82 |  1859 |     4 | Dart test file                        |
-| unit    | contact_placeholder_fallback_test.dart  |    12 |   515 |     2 | Dart test file                        |
+| unit    | contact_placeholder_fallback_test.dart  |    19 |   876 |     2 | Dart test file                        |
 | unit    | dht_mode_fallback_test.dart             |    18 |   744 |     2 | Dart test file                        |
 | unit    | fake_node_api_test.dart                 |   615 | 16757 |     5 | Dart test file                        |
 | unit    | group_placeholder_fallback_test.dart    |    11 |   310 |     3 | Dart test file                        |
@@ -490,7 +490,7 @@
 | widget  | attachment_chip_test.dart               |    91 |  2630 |     7 | Attachment chip widget tests          |
 | widget  | broadcast_chat_test.dart                |   330 | 10532 |    12 | Dart test file                        |
 | widget  | call_screen_test.dart                   |   741 | 22445 |    12 | Call screen widget tests              |
-| widget  | contact_list_test.dart                  |  1101 | 36438 |     7 | Contacts roster widget tests          |
+| widget  | contact_list_test.dart                  |  1117 | 37037 |     7 | Contacts roster widget tests          |
 | widget  | device_binding_test.dart                |    75 |  2138 |     3 | Device-binding prompt tests           |
 | widget  | dm_chat_session_test.dart               |   983 | 30753 |     6 | Dart test file                        |
 | widget  | friend_request_test.dart                |   289 |  9160 |     6 | Dart test file                        |
@@ -524,7 +524,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 68 test files, 24,044 lines, 756,466 characters
+**Total:** 68 test files, 24,067 lines, 757,426 characters
 
 ## Kotlin Source Files
 
