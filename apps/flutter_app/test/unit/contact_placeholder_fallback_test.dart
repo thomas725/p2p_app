@@ -9,4 +9,11 @@ void main() {
     expect(noContactsYetFallback(), 'No contacts yet.');
     expect(noContactsMatchFallback(), 'No contacts match.');
   });
+
+  test('contact section label fallbacks match Rust-owned format', () {
+    expect(friendRequestsSectionLabelFallback(0), 'Friend requests (0)');
+    expect(friendRequestsSectionLabelFallback(2), 'Friend requests (2)');
+    expect(friendsSectionLabelFallback(1), 'Friends (1)');
+    expect(discoveredPeersSectionLabelFallback(3), 'Discovered peers (3)');
+  });
 }

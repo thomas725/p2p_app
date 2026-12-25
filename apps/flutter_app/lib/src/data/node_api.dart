@@ -1142,3 +1142,14 @@ String noContactsYetFallback() => 'No contacts yet.';
 
 /// Fallback mirror of `src/fmt.rs::no_contacts_match_placeholder` for FRB-less/test use.
 String noContactsMatchFallback() => 'No contacts match.';
+
+/// Fallback mirror of `src/fmt.rs::friend_requests_section_label` for FRB-less/test use.
+String friendRequestsSectionLabelFallback(int count) =>
+    'Friend requests ($count)';
+
+/// Fallback mirror of `src/fmt.rs::friends_section_label` for FRB-less/test use.
+String friendsSectionLabelFallback(int count) => 'Friends ($count)';
+
+/// Fallback mirror of `src/fmt.rs::discovered_peers_section_label` for FRB-less/test use.
+String discoveredPeersSectionLabelFallback(int count) =>
+    'Discovered peers ($count)';

@@ -576,7 +576,7 @@ class ContactListState extends State<ContactList> {
                     _sectionHeader(
                       context,
                       _friendsLabel(friends.length),
-                      'Friends (${friends.length})',
+                      friendsSectionLabelFallback(friends.length),
                     ),
                     if (friends.isEmpty)
                       _sectionEmpty(_noFriendsLabel)
@@ -585,7 +585,9 @@ class ContactListState extends State<ContactList> {
                     _sectionHeader(
                       context,
                       _requestsLabel(widget.pendingFriendRequests.length),
-                      'Friend requests (${widget.pendingFriendRequests.length})',
+                      friendRequestsSectionLabelFallback(
+                        widget.pendingFriendRequests.length,
+                      ),
                     ),
                     if (!hasRequests)
                       _sectionEmpty(_noPendingRequestsLabel)
@@ -594,7 +596,7 @@ class ContactListState extends State<ContactList> {
                     _sectionHeader(
                       context,
                       _discoveredLabel(discovered.length),
-                      'Discovered peers (${discovered.length})',
+                      discoveredPeersSectionLabelFallback(discovered.length),
                     ),
                     if (discovered.isEmpty)
                       _sectionEmpty(_noDiscoveredLabel)
