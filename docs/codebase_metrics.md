@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       210 |
-| Total Rust Lines      |    65,732 |
-| Total Rust Chars      | 2,484,356 |
+| Total Rust Lines      |    65,737 |
+| Total Rust Chars      | 2,484,501 |
 | Avg Lines/Rust File   |       313 |
 | Avg Chars/Rust File   |    11,830 |
 | Total Dart Files      |        99 |
-| Total Dart Lines      |    43,375 |
-| Total Dart Chars      | 1,386,704 |
+| Total Dart Lines      |    43,381 |
+| Total Dart Chars      | 1,386,922 |
 | Avg Lines/Dart File   |       438 |
-| Avg Chars/Dart File   |    14,007 |
+| Avg Chars/Dart File   |    14,009 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 314 files, 110,173 lines, 3,910,816 characters
+**Grand Total:** 314 files, 110,184 lines, 3,911,179 characters
 
 ## Rust Source Files
 
@@ -144,7 +144,7 @@
 | src/fmt/notices         | message.rs               |     2 |  4138 |   143 |        - |       - | Source file                                        |
 | src/fmt/notices         | mod.rs                   |     1 |  3017 |   101 |        - |       - | Module declarations                                |
 | src/fmt/notices         | peer.rs                  |     2 |  3736 |   128 |        - |       - | Source file                                        |
-| src/fmt/notices         | share.rs                 |     2 | 16218 |   517 |        - |       - | Source file                                        |
+| src/fmt/notices         | share.rs                 |     2 | 16430 |   525 |        - |       - | Source file                                        |
 | src/friend_request      | queue.rs                 |     2 |  2803 |    84 |        - |       - | Source file                                        |
 | src/generated           | columns.rs               |     1 |  5251 |   123 |        - |       - | Auto-generated column definitions                  |
 | src/generated           | mod.rs                   |     0 |   488 |    11 |        - |       - | Module declarations                                |
@@ -209,7 +209,7 @@
 | src/tui_render          | peer_info.rs             |     3 |  2792 |    76 |        - |       - | TUI peer-info renderer                             |
 | src/tui_render          | peers.rs                 |     5 | 14125 |   384 |        - |       - | TUI peers-table renderer                           |
 | src/tui_render          | settings.rs              |     5 | 20653 |   593 |        - |       - | TUI settings renderer                              |
-| src/tui_render          | shares.rs                |     4 |  9218 |   246 |        - |       - | TUI shares renderer                                |
+| src/tui_render          | shares.rs                |     4 |  9151 |   243 |        - |       - | TUI shares renderer                                |
 | src/tui_render          | shortcuts.rs             |     3 |  6898 |   105 |        - |       - | TUI shortcuts/help renderer                        |
 | src/tui_render_state    | helpers.rs               |     4 | 13289 |   391 |        - |       - | Source file                                        |
 | src/tui_render_state    | mod.rs                   |     4 | 19911 |   458 |        - |       - | Module declarations                                |
@@ -237,7 +237,7 @@
 | src/web                 | shares.rs                |     1 |  2626 |   109 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 210 files, 65,732 lines, 2,484,356 characters
+**Total:** 210 files, 65,737 lines, 2,484,501 characters
 
 ## Rust Test Files
 
@@ -252,7 +252,7 @@
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   475 | 16744 |     5 | Test file                             |
 | tests  | direct_invite_roundtrip.rs         |    55 |  1805 |     4 | Test file                             |
-| tests  | fmt.rs                             |   481 | 13270 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   493 | 13536 |     2 | fmt module tests                      |
 | tests  | fmt_helpers.rs                     |   124 |  3804 |     2 | Test file                             |
 | tests  | groups.rs                          |    68 |  2062 |     2 | Test file                             |
 | tests  | interop_store.rs                   |   158 |  5495 |     4 | Test file                             |
@@ -343,7 +343,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 99 test files, 57,692 lines, 1,974,293 characters
+**Total:** 99 test files, 57,704 lines, 1,974,559 characters
 
 ## Dart Source Files
 
@@ -354,7 +354,7 @@
 | lib          | frb_node_api.dart                 |     5 | 44407 |  1458 |        - |       - | In-process FRB transport         |
 | lib          | http_node_api.dart                |     8 | 78617 |  2460 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart                |     5 |  2337 |    60 |        - |       - | Dart source file                 |
-| lib          | node_api.dart                     |     4 | 44668 |  1166 |        - |       - | Transport-agnostic node API      |
+| lib          | node_api.dart                     |     4 | 44896 |  1172 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart               |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
 | lib          | shares_json.dart                  |     5 |  3822 |   106 |        - |       - | Dart source file                 |
 | lib/src/rust | identity.dart                     |     3 |  9443 |   242 |        - |       - | Dart source file                 |
@@ -414,7 +414,7 @@
 | lib          | settings_dialogs.dart             |    11 |  5926 |   187 |        - |       - | Dart source file                 |
 | lib          | settings_network_peer_dialog.dart |    10 |  4098 |   148 |        - |       - | Dart source file                 |
 | lib          | settings_sections.dart            |    14 | 13100 |   387 |        - |       - | Dart source file                 |
-| lib          | share_detail.dart                 |    10 | 35830 |  1073 |        - |       - | Dart source file                 |
+| lib          | share_detail.dart                 |    10 | 35820 |  1073 |        - |       - | Dart source file                 |
 | lib          | share_detail_dialogs.dart         |    10 |  7505 |   249 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart              |    11 |  9012 |   277 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                   |    16 | 14558 |   432 |        - |       - | Dart source file                 |
@@ -449,7 +449,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 99 files, 43,375 lines, 1,386,704 characters
+**Total:** 99 files, 43,381 lines, 1,386,922 characters
 
 ## Dart Test Files
 
@@ -475,7 +475,7 @@
 | unit    | location_test.dart                      |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notice_test.dart                        |    20 |   548 |     3 | Dart test file                        |
 | unit    | notifications_test.dart                 |   117 |  4343 |     5 | Dart test file                        |
-| unit    | share_empty_state_fallback_test.dart    |    56 |  2005 |     3 | Dart test file                        |
+| unit    | share_empty_state_fallback_test.dart    |    61 |  2223 |     3 | Dart test file                        |
 | unit    | shares_json_test.dart                   |    29 |   966 |     3 | Dart test file                        |
 | unit    | ui_utils_test.dart                      |    70 |  2330 |     4 | Dart test file                        |
 | util    | contact_filter_test.dart                |   148 |  4022 |     5 | Dart test file                        |
@@ -518,13 +518,13 @@
 | widget  | settings_test.dart                      |  1041 | 32019 |     6 | Settings widget tests                 |
 | widget  | share_discovery_test.dart               |   300 |  9560 |     6 | Dart test file                        |
 | widget  | share_flow_test.dart                    |   165 |  5223 |     9 | Dart test file                        |
-| widget  | share_list_test.dart                    |  1602 | 49191 |     9 | Dart test file                        |
+| widget  | share_list_test.dart                    |  1619 | 49653 |     9 | Dart test file                        |
 | widget  | share_network_test.dart                 |   305 |  9227 |     7 | Dart test file                        |
 | widget  | share_publish_test.dart                 |   539 | 16414 |     6 | Dart test file                        |
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 68 test files, 24,097 lines, 758,232 characters
+**Total:** 68 test files, 24,119 lines, 758,912 characters
 
 ## Kotlin Source Files
 
