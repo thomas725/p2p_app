@@ -473,6 +473,13 @@ fn test_share_placeholders_match_rust_owned_strings() {
 }
 
 #[test]
+fn test_is_share_owner() {
+    assert!(p2p_app::shares::is_share_owner("u1", Some("u1")));
+    assert!(!p2p_app::shares::is_share_owner("u1", Some("u2")));
+    assert!(!p2p_app::shares::is_share_owner("u1", None));
+}
+
+#[test]
 fn test_share_kind_and_mode_labels() {
     assert_eq!(
         p2p_app::shares::kind_label(p2p_app::shares::ShareKind::Private),

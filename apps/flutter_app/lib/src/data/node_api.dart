@@ -1130,6 +1130,14 @@ String shareModeLabelFallback(String mode) {
   }
 }
 
+/// Fallback mirror of `src/shares.rs::is_share_owner` for FRB-less/test use.
+bool isShareOwnerFallback({
+  required String ownerUserId,
+  required String? ownUserId,
+}) {
+  return ownUserId != null && ownUserId == ownerUserId;
+}
+
 /// Fallback mirror of `src/fmt.rs::share_list_meta` for FRB-less/test use.
 String shareListMetaFallback({
   required String kind,

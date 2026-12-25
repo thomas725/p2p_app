@@ -142,6 +142,12 @@ pub const fn mode_label(mode: ShareMode) -> &'static str {
     }
 }
 
+/// Whether the local identity owns a share.
+#[must_use]
+pub fn is_share_owner(owner_user_id: &str, own_user_id: Option<&str>) -> bool {
+    own_user_id.is_some_and(|id| id == owner_user_id)
+}
+
 /// One file in a share manifest: a validated relative path plus its content
 /// address. The bytes live in the shared blob store, never in the manifest.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]

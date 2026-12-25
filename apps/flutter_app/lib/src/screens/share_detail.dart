@@ -11,6 +11,7 @@ import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareEntry, ShareManifest;
 import 'package:p2p_app_flutter/src/data/node_api.dart'
     show
+        isShareOwnerFallback,
         nodeApi,
         noShareGrantsPlaceholderFallback,
         noShareManifestPlaceholderFallback,
@@ -869,8 +870,10 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   /// stale UI cannot reclassify a peer-owned share.
   bool get _canEditVisibility =>
       widget.onSetVisibility != null &&
-      widget.ownUserId != null &&
-      widget.ownUserId == _share.ownerUserId;
+      isShareOwnerFallback(
+        ownerUserId: _share.ownerUserId,
+        ownUserId: widget.ownUserId,
+      );
 
   Widget _visibilitySection() {
     final isPrivate = _share.kind == 'private';
