@@ -1101,3 +1101,18 @@ String noShareGrantsPlaceholderFallback() => 'No explicit grants.';
 /// Fallback mirror of `src/fmt.rs::empty_group_list_placeholder` for FRB-less/test use.
 String emptyGroupListPlaceholderFallback() =>
     'No groups yet. Create or join one!';
+
+/// Fallback mirror of `src/fmt.rs::no_friends_yet_placeholder` for FRB-less/test use.
+String noFriendsYetFallback() => 'No friends yet.';
+
+/// Fallback mirror of `src/fmt.rs::no_pending_friend_requests_placeholder` for FRB-less/test use.
+String noPendingFriendRequestsFallback() => 'No pending friend requests.';
+
+/// Fallback mirror of `src/fmt.rs::no_discovered_peers_placeholder` for FRB-less/test use.
+String noDiscoveredPeersFallback() => 'No discovered peers.';
+
+/// Fallback mirror of `src/fmt.rs::no_contacts_yet_placeholder` for FRB-less/test use.
+String noContactsYetFallback() => 'No contacts yet.';
+
+/// Fallback mirror of `src/fmt.rs::no_contacts_match_placeholder` for FRB-less/test use.
+String noContactsMatchFallback() => 'No contacts match.';

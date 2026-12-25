@@ -30,11 +30,11 @@ class PendingFriendRequestView {
   final String notice;
 }
 
-const _kNoFriendsLabel = 'No friends yet.';
-const _kNoPendingFriendRequestsLabel = 'No pending friend requests.';
-const _kNoDiscoveredPeersLabel = 'No discovered peers.';
-const _kNoContactsYetLabel = 'No contacts yet.';
-const _kNoContactsMatchLabel = 'No contacts match.';
+final _kNoFriendsLabel = noFriendsYetFallback();
+final _kNoPendingFriendRequestsLabel = noPendingFriendRequestsFallback();
+final _kNoDiscoveredPeersLabel = noDiscoveredPeersFallback();
+final _kNoContactsYetLabel = noContactsYetFallback();
+final _kNoContactsMatchLabel = noContactsMatchFallback();
 
 /// Contacts tab: a sortable table (Rust `sortContacts`-backed) of roster
 /// contacts. One row per contact — a single discovered device or the aggregated
