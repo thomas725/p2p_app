@@ -210,6 +210,23 @@ void main() {
     expect(find.text('yes'), findsWidgets);
   });
 
+  testWidgets('share detail shows shared local-root not-bound label', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: makeShare('share-a', name: 'Docs', kind: 'private'),
+          loadManifest: (_) async => null,
+          loadGrants: (_) async => const [],
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.text('Not bound on this device'), findsOneWidget);
+  });
+
   testWidgets('detail follows the live share row and Last event notice', (
     tester,
   ) async {
