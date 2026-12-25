@@ -227,6 +227,21 @@ void main() {
     expect(find.text('Not bound on this device'), findsOneWidget);
   });
 
+  testWidgets('share detail shows copy share ID action', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ShareDetailScreen(
+          share: makeShare('share-a', name: 'Docs', kind: 'private'),
+          loadManifest: (_) async => null,
+          loadGrants: (_) async => const [],
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('share-copy-id')), findsOneWidget);
+  });
+
   testWidgets('detail follows the live share row and Last event notice', (
     tester,
   ) async {

@@ -2,6 +2,7 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'package:p2p_app_flutter/src/rust/api.dart'
     show MobileShare, MobileShareGrant;
@@ -732,7 +733,35 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
 
   Widget _overviewSection() {
     return _section('Overview', [
-      _row('Share ID', _share.shareId),
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Share ID', style: Theme.of(context).textTheme.labelSmall),
+            const SizedBox(height: 2),
+            Row(
+              children: [
+                Expanded(child: SelectableText(_share.shareId)),
+                IconButton(
+                  key: const Key('share-copy-id'),
+                  icon: const Icon(Icons.copy, size: 18),
+                  tooltip: 'Copy share ID',
+                  onPressed: () async {
+                    await Clipboard.setData(
+                      ClipboardData(text: _share.shareId),
+                    );
+                    if (!mounted) return;
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Share ID copied')),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
       _row('Kind', shareKindLabelFallback(_share.kind)),
       _row(
         'Public write',
