@@ -775,8 +775,8 @@ class ContactListState extends State<ContactList> {
           0: 'Name',
           1: 'DM',
           2: 'Broadcast',
-          3: 'Last seen',
-          4: 'First seen',
+          3: 'Last Seen',
+          4: 'First Seen',
         };
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,

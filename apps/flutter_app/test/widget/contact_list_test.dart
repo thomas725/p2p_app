@@ -181,7 +181,7 @@ void main() {
     await tester.pumpWidget(_app(rows: rows, sortOverride: _sortLikeRust));
     await tester.pump();
 
-    // Default column is Last seen with `_ascending = false` (descending); both
+    // Default column is Last Seen with `_ascending = false` (descending); both
     // contacts have empty last-seen, so the tie-break (contact_id, descending)
     // puts Zulu first.
     expect(_displayNames(tester), ['Zulu', 'Alpha']);
@@ -269,16 +269,16 @@ void main() {
     await tester.pumpWidget(_app(rows: rows, sortOverride: recordingSort));
     await tester.pump();
 
-    // Default state: Last seen, descending. 2026-08-03 > 08-01 > 0 (junk).
+    // Default state: Last Seen, descending. 2026-08-03 > 08-01 > 0 (junk).
     expect(calls.first.$3, ['zulu', 'alpha', 'same']);
 
-    await tester.tap(find.text('Last seen'));
+    await tester.tap(find.text('Last Seen'));
     await tester.pump();
     expect(calls.last.$1, 3);
     expect(calls.last.$2, isTrue);
     expect(calls.last.$3, ['same', 'alpha', 'zulu']);
 
-    await tester.tap(find.text('Last seen'));
+    await tester.tap(find.text('Last Seen'));
     await tester.pump();
     expect(calls.last.$1, 3);
     expect(calls.last.$2, isFalse);
