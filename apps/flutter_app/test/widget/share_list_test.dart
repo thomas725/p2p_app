@@ -116,6 +116,24 @@ void main() {
     expect(effectiveSharePeer(const ['peer-a', 'peer-b'], null), 'peer-a');
   });
 
+  testWidgets('share list shows Rust-owned last-event label', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ShareList(
+            shares: [makeShare('share-a', name: 'Docs', kind: 'private')],
+            onOpenShare: (_) {},
+            notice: 'peer accepted offer',
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byKey(const Key('shares-last-event')), findsOneWidget);
+    expect(find.text('Last event: peer accepted offer'), findsOneWidget);
+  });
+
   testWidgets('detail follows the live share row and Last event notice', (
     tester,
   ) async {
