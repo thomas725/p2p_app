@@ -187,7 +187,7 @@ class _GroupListState extends State<GroupList> {
           FutureBuilder<String>(
             future: widget.nodeApi.emptyGroupListPlaceholder(),
             builder: (context, snapshot) => Text(
-              snapshot.data ?? 'No groups yet. Create or join one!',
+              snapshot.data ?? emptyGroupListPlaceholderFallback(),
               style: TextStyle(color: Colors.grey[500]),
             ),
           ),
