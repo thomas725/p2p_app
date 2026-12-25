@@ -5,22 +5,22 @@
 | Metric                |     Value |
 |:----------------------|:----------|
 | Total Rust Files      |       210 |
-| Total Rust Lines      |    65,737 |
-| Total Rust Chars      | 2,484,501 |
+| Total Rust Lines      |    65,743 |
+| Total Rust Chars      | 2,484,695 |
 | Avg Lines/Rust File   |       313 |
-| Avg Chars/Rust File   |    11,830 |
+| Avg Chars/Rust File   |    11,831 |
 | Total Dart Files      |        99 |
-| Total Dart Lines      |    43,381 |
-| Total Dart Chars      | 1,386,922 |
+| Total Dart Lines      |    43,392 |
+| Total Dart Chars      | 1,387,218 |
 | Avg Lines/Dart File   |       438 |
-| Avg Chars/Dart File   |    14,009 |
+| Avg Chars/Dart File   |    14,012 |
 | Total Kotlin Files    |         5 |
 | Total Kotlin Lines    |     1,066 |
 | Total Kotlin Chars    |    39,756 |
 | Avg Lines/Kotlin File |       213 |
 | Avg Chars/Kotlin File |     7,951 |
 
-**Grand Total:** 314 files, 110,184 lines, 3,911,179 characters
+**Grand Total:** 314 files, 110,201 lines, 3,911,669 characters
 
 ## Rust Source Files
 
@@ -63,7 +63,7 @@
 | src                     | relay.rs                 |     5 |  3764 |    95 |        - |       - | Source file                                        |
 | src                     | reply.rs                 |     4 |  7747 |   206 |        - |       - | Source file                                        |
 | src                     | settings.rs              |     4 | 17216 |   469 |        - |       - | Source file                                        |
-| src                     | shares.rs                |     3 | 14926 |   446 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src                     | shares.rs                |     3 | 15120 |   452 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src                     | shares_json.rs           |     4 |  8316 |   248 |        - |       - | Source file                                        |
 | src                     | sort.rs                  |     3 |  3772 |   110 |        - |       - | Source file                                        |
 | src                     | swarm_handler.rs         |     6 |  9686 |   243 |        - |       - | Network event translation                          |
@@ -237,7 +237,7 @@
 | src/web                 | shares.rs                |     1 |  2626 |   109 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 210 files, 65,737 lines, 2,484,501 characters
+**Total:** 210 files, 65,743 lines, 2,484,695 characters
 
 ## Rust Test Files
 
@@ -252,7 +252,7 @@
 | tests  | db_selection.rs                    |    73 |  2253 |     3 | Database selection tests              |
 | tests  | dht_routing_cache.rs               |   475 | 16744 |     5 | Test file                             |
 | tests  | direct_invite_roundtrip.rs         |    55 |  1805 |     4 | Test file                             |
-| tests  | fmt.rs                             |   493 | 13536 |     2 | fmt module tests                      |
+| tests  | fmt.rs                             |   500 | 13762 |     2 | fmt module tests                      |
 | tests  | fmt_helpers.rs                     |   124 |  3804 |     2 | Test file                             |
 | tests  | groups.rs                          |    68 |  2062 |     2 | Test file                             |
 | tests  | interop_store.rs                   |   158 |  5495 |     4 | Test file                             |
@@ -343,7 +343,7 @@
 | unit   | unit_types.rs                      |   524 | 16945 |     4 | Unit tests for types module           |
 | unit   | unit_web_mod.rs                    |  2512 | 85235 |     9 | Test file                             |
 
-**Total:** 99 test files, 57,737 lines, 1,975,603 characters
+**Total:** 99 test files, 57,744 lines, 1,975,829 characters
 
 ## Dart Source Files
 
@@ -354,7 +354,7 @@
 | lib          | frb_node_api.dart                 |     5 | 44407 |  1458 |        - |       - | In-process FRB transport         |
 | lib          | http_node_api.dart                |     8 | 78617 |  2460 |        - |       - | WebSocket/HTTP transport         |
 | lib          | location_json.dart                |     5 |  2337 |    60 |        - |       - | Dart source file                 |
-| lib          | node_api.dart                     |     4 | 44896 |  1172 |        - |       - | Transport-agnostic node API      |
+| lib          | node_api.dart                     |     4 | 45127 |  1180 |        - |       - | Transport-agnostic node API      |
 | lib          | node_transport.dart               |     4 |  3390 |   105 |        - |       - | Duplex transport abstraction     |
 | lib          | shares_json.dart                  |     5 |  3822 |   106 |        - |       - | Dart source file                 |
 | lib/src/rust | identity.dart                     |     3 |  9443 |   242 |        - |       - | Dart source file                 |
@@ -414,7 +414,7 @@
 | lib          | settings_dialogs.dart             |    11 |  5926 |   187 |        - |       - | Dart source file                 |
 | lib          | settings_network_peer_dialog.dart |    10 |  4098 |   148 |        - |       - | Dart source file                 |
 | lib          | settings_sections.dart            |    14 | 13100 |   387 |        - |       - | Dart source file                 |
-| lib          | share_detail.dart                 |    10 | 35820 |  1073 |        - |       - | Dart source file                 |
+| lib          | share_detail.dart                 |    10 | 35885 |  1076 |        - |       - | Dart source file                 |
 | lib          | share_detail_dialogs.dart         |    10 |  7505 |   249 |        - |       - | Dart source file                 |
 | lib          | share_discovery.dart              |    11 |  9012 |   277 |        - |       - | Dart source file                 |
 | lib          | share_list.dart                   |    16 | 14558 |   432 |        - |       - | Dart source file                 |
@@ -449,7 +449,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |        - |       - | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 99 files, 43,381 lines, 1,386,922 characters
+**Total:** 99 files, 43,392 lines, 1,387,218 characters
 
 ## Dart Test Files
 
@@ -475,7 +475,8 @@
 | unit    | location_test.dart                      |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notice_test.dart                        |    20 |   548 |     3 | Dart test file                        |
 | unit    | notifications_test.dart                 |   117 |  4343 |     5 | Dart test file                        |
-| unit    | share_empty_state_fallback_test.dart    |    61 |  2223 |     3 | Dart test file                        |
+| unit    | reply_sender_label_fallback_test.dart   |    55 |  1217 |     4 | Dart test file                        |
+| unit    | share_empty_state_fallback_test.dart    |    67 |  2526 |     3 | Dart test file                        |
 | unit    | shares_json_test.dart                   |    29 |   966 |     3 | Dart test file                        |
 | unit    | ui_utils_test.dart                      |    70 |  2330 |     4 | Dart test file                        |
 | util    | contact_filter_test.dart                |   148 |  4022 |     5 | Dart test file                        |
@@ -524,7 +525,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 68 test files, 24,119 lines, 758,912 characters
+**Total:** 69 test files, 24,180 lines, 760,432 characters
 
 ## Kotlin Source Files
 
