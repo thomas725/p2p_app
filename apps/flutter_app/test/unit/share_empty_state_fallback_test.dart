@@ -32,4 +32,14 @@ void main() {
     expect(sharePublicWriteLabelFallback(publicWrite: true), 'yes');
     expect(sharePublicWriteLabelFallback(publicWrite: false), 'no');
   });
+
+  test('shareKindLabelFallback matches Rust-owned label', () {
+    expect(shareKindLabelFallback('private'), 'private');
+    expect(shareKindLabelFallback('public'), 'public');
+  });
+
+  test('shareModeLabelFallback matches Rust-owned label', () {
+    expect(shareModeLabelFallback('readonly'), 'readonly');
+    expect(shareModeLabelFallback('readwrite'), 'readwrite');
+  });
 }

@@ -14,9 +14,11 @@ import 'package:p2p_app_flutter/src/data/node_api.dart'
         nodeApi,
         noShareGrantsPlaceholderFallback,
         noShareManifestPlaceholderFallback,
+        shareKindLabelFallback,
         shareLastEventLabelFallback,
         shareLocalRootNotBoundFallback,
         shareManifestEmptyPlaceholderFallback,
+        shareModeLabelFallback,
         sharePublicWriteLabelFallback;
 import 'package:p2p_app_flutter/src/screens/nav_bar.dart';
 import 'package:p2p_app_flutter/src/screens/share_network.dart';
@@ -730,7 +732,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   Widget _overviewSection() {
     return _section('Overview', [
       _row('Share ID', _share.shareId),
-      _row('Kind', _share.kind),
+      _row('Kind', shareKindLabelFallback(_share.kind)),
       _row('Owner', _share.ownerUserId),
       _row('Revision', '${_share.revision.toInt()}'),
       _row(
@@ -960,7 +962,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
           Row(
             key: Key('share-grant-${grant.userId}'),
             children: [
-              Expanded(child: _row(grant.userId, grant.mode)),
+              Expanded(
+                child: _row(grant.userId, shareModeLabelFallback(grant.mode)),
+              ),
               if (widget.onRemoveGrant != null)
                 IconButton(
                   key: Key('share-grant-revoke-${grant.userId}'),

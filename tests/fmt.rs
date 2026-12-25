@@ -418,3 +418,23 @@ fn test_share_public_write_label() {
     assert_eq!(p2p_app::fmt::share_public_write_label(true), "yes");
     assert_eq!(p2p_app::fmt::share_public_write_label(false), "no");
 }
+
+#[test]
+fn test_share_kind_and_mode_labels() {
+    assert_eq!(
+        p2p_app::shares::kind_label(p2p_app::shares::ShareKind::Private),
+        "private"
+    );
+    assert_eq!(
+        p2p_app::shares::kind_label(p2p_app::shares::ShareKind::Public),
+        "public"
+    );
+    assert_eq!(
+        p2p_app::shares::mode_label(p2p_app::shares::ShareMode::ReadOnly),
+        "readonly"
+    );
+    assert_eq!(
+        p2p_app::shares::mode_label(p2p_app::shares::ShareMode::ReadWrite),
+        "readwrite"
+    );
+}

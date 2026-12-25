@@ -1102,6 +1102,28 @@ String noShareGrantsPlaceholderFallback() => 'No explicit grants.';
 String sharePublicWriteLabelFallback({required bool publicWrite}) =>
     publicWrite ? 'yes' : 'no';
 
+/// Fallback mirror of `src/shares.rs::kind_label` for FRB-less/test use.
+String shareKindLabelFallback(String kind) {
+  switch (kind.trim().toLowerCase()) {
+    case 'public':
+      return 'public';
+    case 'private':
+    default:
+      return 'private';
+  }
+}
+
+/// Fallback mirror of `src/shares.rs::mode_label` for FRB-less/test use.
+String shareModeLabelFallback(String mode) {
+  switch (mode.trim().toLowerCase()) {
+    case 'readwrite':
+      return 'readwrite';
+    case 'readonly':
+    default:
+      return 'readonly';
+  }
+}
+
 /// Fallback mirror of `src/fmt.rs::empty_group_list_placeholder` for FRB-less/test use.
 String emptyGroupListPlaceholderFallback() =>
     'No groups yet. Create or join one!';
