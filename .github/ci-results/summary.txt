@@ -2,7 +2,7 @@
 SUMMARY
 ============================================================
 check      exit  result
-fmt        1     FAIL (exit 1)
+fmt        0     PASS
 clippy     101   FAIL (exit 101)
 frb-codegen 1     FAIL (exit 1)
 test       101   FAIL (exit 101)
@@ -11,5 +11,5 @@ minimal    0     PASS
 audit      0     PASS
 doclinks   0     PASS
 docs       101   FAIL (exit 101)
-overall: FAIL (6/9 checks failed)
+overall: FAIL (5/9 checks failed)
 ============================================================
