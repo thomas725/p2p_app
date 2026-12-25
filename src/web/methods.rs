@@ -124,6 +124,7 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
             blocklist(m, params)
         }
         m @ ("createShare"
+        | "isShareOwner"
         | "listShares"
         | "getShare"
         | "bindShare"
@@ -370,6 +371,7 @@ mod tests {
         // that every with-params share method is actually reachable.
         for method in [
             "createShare",
+            "isShareOwner",
             "getShare",
             "bindShare",
             "deleteShare",
