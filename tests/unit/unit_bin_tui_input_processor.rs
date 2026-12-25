@@ -6075,7 +6075,8 @@ fn test_delete_confirmation_failure_surfaces_popup_and_keeps_line() {
             let _ = process_key_event(confirm_key(), &state, &swarm_cmd_tx, &render_tx).await;
 
             let s = state.lock().await;
-            assert!(s.delete_message_prompt.is_none());
+            // Failed delete keeps the confirmation armed for retry.
+            assert!(s.delete_message_prompt.is_some());
             assert_eq!(
                 s.message_db_ids,
                 std::collections::VecDeque::from([Some(5)])
