@@ -31,8 +31,8 @@
 
 // Section: imports
 
-use crate::generated::models_queryable::{ExternalMessageRow, ToxPendingMsgV3Row};
 use crate::api::interop::*;
+use crate::generated::models_queryable::{ExternalMessageRow, ToxPendingMsgV3Row};
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{Lifetimeable, Lockable, transform_result_dco};
 use flutter_rust_bridge::{Handler, IntoIntoDart};

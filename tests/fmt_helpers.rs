@@ -1,7 +1,7 @@
 //! Integration coverage for small formatting/helper functions.
 
 use p2p_app::files::{
-    file_chip, format_file_size, hash_bytes, is_valid_file_id, total_chunks, MessageAttachment,
+    MessageAttachment, file_chip, format_file_size, hash_bytes, is_valid_file_id, total_chunks,
 };
 use p2p_app::fmt::{
     format_ping_loss, format_rtt, now_timestamp, parse_last_seen_ms, peer_id_suffix, short_id_tail,
