@@ -104,12 +104,17 @@ fn find_or_create_unused_db_creates_new_when_existing_locked() {
 #[serial(db)]
 fn get_database_url_prefers_set_url_and_resets() {
     reset_db_url();
-    crate::db::set_db_url("/tmp/db_a.sqlite");
+    let dir = TempDir::new().expect("tempdir");
+    let db_a = dir.path().join("db_a.sqlite");
+    let db_b = dir.path().join("db_b.sqlite");
+    let db_a = db_a.to_string_lossy().to_string();
+    let db_b = db_b.to_string_lossy().to_string();
+    crate::db::set_db_url(&db_a);
     let a = get_database_url();
-    assert_eq!(a, "/tmp/db_a.sqlite");
-    crate::db::set_db_url("/tmp/db_b.sqlite");
+    assert_eq!(a, db_a);
+    crate::db::set_db_url(&db_b);
     let b = get_database_url();
-    assert_eq!(b, "/tmp/db_b.sqlite");
+    assert_eq!(b, db_b);
     reset_db_url();
 }
 
@@ -127,9 +132,12 @@ fn is_db_locked_unreadable_path_treated_as_stale() {
 #[serial(db)]
 fn get_database_url_uses_set_value_across_calls() {
     reset_db_url();
-    crate::db::set_db_url("/tmp/db_cached.sqlite");
-    assert_eq!(get_database_url(), "/tmp/db_cached.sqlite");
-    assert_eq!(get_database_url(), "/tmp/db_cached.sqlite");
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("db_cached.sqlite");
+    let db_path = db_path.to_string_lossy().to_string();
+    crate::db::set_db_url(&db_path);
+    assert_eq!(get_database_url(), db_path);
+    assert_eq!(get_database_url(), db_path);
     reset_db_url();
 }
 
@@ -218,9 +226,12 @@ fn get_database_url_falls_back_when_no_set_url() {
 fn test_database_url_matches_set_url() {
     use crate::db::{get_database_url, reset_db_url};
     reset_db_url();
-    crate::db::set_db_url("/tmp/test_matches_env_var.sqlite");
+    let dir = TempDir::new().expect("tempdir");
+    let db_path = dir.path().join("test_matches_env_var.sqlite");
+    let db_path = db_path.to_string_lossy().to_string();
+    crate::db::set_db_url(&db_path);
     let db_url = get_database_url();
-    assert_eq!(db_url, "/tmp/test_matches_env_var.sqlite");
+    assert_eq!(db_url, db_path);
     reset_db_url();
 }
 
@@ -250,9 +261,12 @@ fn test_reset_db_url_multiple_times() {
     use crate::db::{get_database_url, reset_db_url};
 
     reset_db_url();
-    crate::db::set_db_url("/tmp/test_reset_cache.sqlite");
+    let dir1 = TempDir::new().expect("tempdir");
+    let db_path = dir1.path().join("test_reset_cache.sqlite");
+    let db_path = db_path.to_string_lossy().to_string();
+    crate::db::set_db_url(&db_path);
     let url1 = get_database_url();
-    assert_eq!(url1, "/tmp/test_reset_cache.sqlite");
+    assert_eq!(url1, db_path);
     reset_db_url();
     let dir = TempDir::new().expect("tempdir");
     let old = std::env::current_dir().expect("cwd");
