@@ -598,7 +598,7 @@ async fn test_delete_prompt_swallows_wheel_and_tab_click() {
     s.chat_area_height = 2;
     s.chat_scroll_offset = 0;
     s.begin_delete_message(5, false, "delete me".to_string(), TabContent::Chat);
-    assert_mouse_is_inert(s, "Delete this sent message", 12, |s| {
+    assert_mouse_is_inert(s, "Delete message?", 12, |s| {
         let prompt = s
             .delete_message_prompt
             .as_ref()
