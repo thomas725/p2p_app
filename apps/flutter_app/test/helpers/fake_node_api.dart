@@ -2665,6 +2665,28 @@ class FakeNodeApi implements NodeApi {
         .toList();
   }
 
+  @override
+  List<ContactFilterInput>? filterContactsSync({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  }) {
+    _record('filterContactsSync', contacts.length);
+    final override = filterContactsOverride;
+    if (override != null) return override(contacts, query);
+    if (query.trim().isEmpty) return contacts;
+    return contacts
+        .where(
+          (c) => contactFilterMatches(
+            query: query,
+            contactId: c.contactId,
+            contactDisplayName: c.contactDisplayName,
+            devicePeerIds: c.devicePeerIds,
+            deviceDisplayNames: c.deviceDisplayNames,
+          ),
+        )
+        .toList();
+  }
+
   /// Replaces Rust's canonical contact filtering in [filterContacts] when set.
   List<ContactFilterInput> Function(
     List<ContactFilterInput> contacts,

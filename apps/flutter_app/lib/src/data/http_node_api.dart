@@ -81,14 +81,18 @@ class HttpNodeApi implements NodeApi {
   final Map<String, ui.NameOrigin> _nameOriginCache = {};
   final Map<String, String> _senderLabelCache = {};
   final Map<String, String> _quotedHeaderCache = {};
+  final Map<String, List<ContactFilterInput>> _contactFilterCache = {};
   final Set<String> _timeFormatWarmupKeys = {};
   final Set<String> _nameOriginWarmupKeys = {};
   final Set<String> _senderLabelWarmupKeys = {};
   final Set<String> _quotedHeaderWarmupKeys = {};
+  final Set<String> _contactFilterWarmupKeys = {};
   final Map<String, Future<String>> _timeFormatInFlight = {};
   final Map<String, Future<ui.NameOrigin>> _nameOriginInFlight = {};
   final Map<String, Future<String>> _senderLabelInFlight = {};
   final Map<String, Future<String>> _quotedHeaderInFlight = {};
+  final Map<String, Future<List<ContactFilterInput>>> _contactFilterInFlight =
+      {};
   String? _chatTopic;
 
   void _warmSyncCache<T>(
@@ -1890,17 +1894,56 @@ class HttpNodeApi implements NodeApi {
           })
           as String?;
 
+  String _contactFilterCacheKey(
+    List<ContactFilterInput> contacts,
+    String query,
+  ) => jsonEncode({
+    'contacts': [for (final row in contacts) contactFilterToJson(row)],
+    'query': query,
+  });
+
+  @override
+  List<ContactFilterInput>? filterContactsSync({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  }) {
+    final key = _contactFilterCacheKey(contacts, query);
+    final cached = _contactFilterCache[key];
+    if (cached != null) return cached;
+    _warmSyncCache(
+      key,
+      _contactFilterWarmupKeys,
+      () => filterContacts(contacts: contacts, query: query),
+    );
+    return null;
+  }
+
   @override
   Future<List<ContactFilterInput>> filterContacts({
     required List<ContactFilterInput> contacts,
     required String query,
-  }) async => _list(
-    await _call('filterContacts', {
-      'contacts': [for (final row in contacts) contactFilterToJson(row)],
-      'query': query,
-    }),
-    contactFilterFromJson,
-  );
+  }) async {
+    final key = _contactFilterCacheKey(contacts, query);
+    final cached = _contactFilterCache[key];
+    if (cached != null) return cached;
+    final existing = _contactFilterInFlight[key];
+    if (existing != null) return await existing;
+    final future =
+        _call('filterContacts', {
+          'contacts': [for (final row in contacts) contactFilterToJson(row)],
+          'query': query,
+        }).then((raw) {
+          final value = _list(raw, contactFilterFromJson);
+          _contactFilterCache[key] = value;
+          return value;
+        });
+    _contactFilterInFlight[key] = future;
+    try {
+      return await future;
+    } finally {
+      _contactFilterInFlight.remove(key);
+    }
+  }
 
   // ── Calls ─────────────────────────────────────────────────────────────────
 

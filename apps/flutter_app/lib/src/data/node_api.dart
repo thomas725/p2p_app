@@ -782,6 +782,14 @@ abstract class NodeApi {
     required String query,
   });
 
+  /// Synchronous variant of [filterContacts] for render paths. The
+  /// in-process transport answers from Rust sync; the remote transport
+  /// returns a memoized Rust answer, or `null` on a cold miss.
+  List<ContactFilterInput>? filterContactsSync({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  });
+
   // --- Calls (signaling + Rust-owned media transport) ---
 
   Future<String> startCall({required String peerId});

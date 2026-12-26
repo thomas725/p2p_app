@@ -145,10 +145,32 @@ class ContactListState extends State<ContactList> {
   int _dmCount(MobileContactRow c) => c.dmCount.toInt();
   int _broadcastCount(MobileContactRow c) => c.broadcastSentToPeer.toInt();
 
-  /// Local mirror of Rust's contact-match rule, used only as a synchronous
-  /// fallback before the async Rust-backed filter resolves.
+  List<ContactFilterInput> _contactFilterInputs() => [
+    for (final c in widget.rows)
+      ContactFilterInput(
+        contactId: c.contactId,
+        contactDisplayName: c.displayName,
+        devicePeerIds: [for (final d in c.deviceRows) d.peerId],
+        deviceDisplayNames: [for (final d in c.deviceRows) d.displayName],
+      ),
+  ];
+
+  /// Synchronous visible rows for first render. Prefer the Rust sync filter;
+  /// the local mirror remains only for a cold HTTP cache / unavailable API.
   List<MobileContactRow> _visibleRowsLocal() {
     if (_query.isEmpty) return widget.rows;
+    try {
+      final filtered = nodeApi.filterContactsSync(
+        contacts: _contactFilterInputs(),
+        query: _query,
+      );
+      if (filtered != null) {
+        final keep = {for (final f in filtered) f.contactId};
+        return widget.rows.where((c) => keep.contains(c.contactId)).toList();
+      }
+    } catch (_) {
+      // Fall through to the local mirror below.
+    }
     return widget.rows
         .where(
           (c) => contactFilterMatches(
@@ -169,15 +191,7 @@ class ContactListState extends State<ContactList> {
   /// happens before the Rust sort, which stays the single ordering authority.
   Future<List<MobileContactRow>> _visibleRows() async {
     if (_query.isEmpty) return widget.rows;
-    final inputs = [
-      for (final c in widget.rows)
-        ContactFilterInput(
-          contactId: c.contactId,
-          contactDisplayName: c.displayName,
-          devicePeerIds: [for (final d in c.deviceRows) d.peerId],
-          deviceDisplayNames: [for (final d in c.deviceRows) d.displayName],
-        ),
-    ];
+    final inputs = _contactFilterInputs();
     try {
       final filtered = await nodeApi.filterContacts(
         contacts: inputs,

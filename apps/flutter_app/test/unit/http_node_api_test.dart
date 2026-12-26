@@ -1180,6 +1180,47 @@ void main() {
       );
     });
 
+    test('filterContactsSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      const input = ContactFilterInput(
+        contactId: 'user-1',
+        contactDisplayName: 'Alice',
+        devicePeerIds: ['peer-a'],
+        deviceDisplayNames: ['Phone'],
+      );
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'filterContacts') {
+          fake.respond(request, ok: [HttpNodeApi.contactFilterToJson(input)]);
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(
+        api.filterContactsSync(contacts: const [input], query: 'ali'),
+        isNull,
+      );
+      expect(
+        api.filterContactsSync(contacts: const [input], query: 'ali'),
+        isNull,
+      );
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      final warmed = api.filterContactsSync(
+        contacts: const [input],
+        query: 'ali',
+      );
+      expect(warmed, isNotNull);
+      expect(warmed!.single.contactId, 'user-1');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'filterContacts'),
+        hasLength(1),
+      );
+    });
+
     test('chatTopic returns Rust-owned topic', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {

@@ -1089,6 +1089,12 @@ class FrbNodeApi implements NodeApi {
     required String query,
   }) async => mobile.filterContacts(contacts: contacts, query: query);
 
+  @override
+  List<ContactFilterInput>? filterContactsSync({
+    required List<ContactFilterInput> contacts,
+    required String query,
+  }) => mobile.filterContacts(contacts: contacts, query: query);
+
   // ── Calls ─────────────────────────────────────────────────────────────────
 
   @override

@@ -144,5 +144,30 @@ void main() {
         expect(empty.length, rows.length);
       },
     );
+
+    test('FakeNodeApi.filterContactsSync mirrors Rust cases', () {
+      final api = FakeNodeApi();
+      const rows = [
+        ContactFilterInput(
+          contactId: 'alice-id',
+          contactDisplayName: 'Alice',
+          devicePeerIds: ['peer-1'],
+          deviceDisplayNames: ['Laptop'],
+        ),
+        ContactFilterInput(
+          contactId: 'bob-id',
+          contactDisplayName: 'Bob',
+          devicePeerIds: ['peer-2'],
+          deviceDisplayNames: ['Desk'],
+        ),
+      ];
+
+      expect(
+        api.filterContactsSync(contacts: rows, query: 'desk')!.single.contactId,
+        'bob-id',
+      );
+      expect(api.filterContactsSync(contacts: rows, query: '   '), rows);
+      expect(api.filterContactsSync(contacts: rows, query: 'zzz'), isEmpty);
+    });
   });
 }
