@@ -100,14 +100,17 @@ final _network = NetworkDetails(
   dhtAnnounceAt: 1700000000,
 );
 
-NetworkDetails _networkWithListenAddrs(List<String> listenAddrs) {
+NetworkDetails _networkWithListenAddrs(
+  List<String> listenAddrs, {
+  String? natStatus,
+}) {
   return NetworkDetails(
     interfaces: _network.interfaces,
     listenAddrs: listenAddrs,
     externalAddrs: _network.externalAddrs,
     externalCandidates: _network.externalCandidates,
     reachability: _network.reachability,
-    natStatus: _network.natStatus,
+    natStatus: natStatus ?? _network.natStatus,
     natPublicAddr: _network.natPublicAddr,
     natProbeSuccesses: _network.natProbeSuccesses,
     natProbeFailures: _network.natProbeFailures,
@@ -223,7 +226,9 @@ void main() {
       find.text('Public (/ip4/198.51.100.9/tcp/4001) — probes 2 ok / 1 failed'),
       findsOneWidget,
     );
-    expect(find.text('1/3 succeeded'), findsOneWidget);
+    // Hole-punch status is hidden once AutoNAT confirms public reachability.
+    expect(find.text('1/3 succeeded'), findsNothing);
+    expect(find.byKey(const Key('network-hole-punching')), findsNothing);
     expect(
       find.text('Reserved via 12D3KooWRelay (12D3KooWRelay)'),
       findsOneWidget,
@@ -244,6 +249,25 @@ void main() {
     expect(find.text('IPv4: 192.168.1.2'), findsOneWidget);
     expect(find.text('IPv6: fe80::1'), findsOneWidget);
     expect(find.text('lo — no MAC (loopback)'), findsOneWidget);
+  });
+
+  testWidgets('Settings shows hole-punch status when not public', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        networkDetails: ValueNotifier(
+          _networkWithListenAddrs(_network.listenAddrs, natStatus: 'Private'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('network-hole-punching')), findsOneWidget);
+    expect(find.text('1/3 succeeded'), findsOneWidget);
   });
 
   testWidgets('Network details repaint when the notifier updates', (
