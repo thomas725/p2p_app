@@ -3256,7 +3256,7 @@ fn test_d_key_on_peer_info_sends_device_intro() {
 }
 
 #[test]
-#[serial(logging)]
+#[serial]
 fn test_c_key_on_log_tab_clears_logs() {
     p2p_app::init_logging();
     p2p_app::clear_tui_logs();
@@ -3296,7 +3296,7 @@ fn test_c_key_on_log_tab_clears_logs() {
 }
 
 #[test]
-#[serial(logging)]
+#[serial]
 fn test_ctrl_c_on_log_tab_copies_all_logs() {
     p2p_app::init_logging();
     p2p_app::clear_tui_logs();
@@ -7019,6 +7019,22 @@ async fn test_log_tab_copy_then_clear_flow() {
     assert_eq!(pending.len(), 1, "{pending:?}");
     assert!(pending[0].contains("first flow line"), "{pending:?}");
     assert!(pending[0].contains("second flow line"), "{pending:?}");
+    assert_eq!(
+        state.lock().await.popup.as_deref(),
+        Some(p2p_app::fmt::logs_copied_notice())
+    );
+
+    // The copy confirmation is the active popup layer; Esc dismisses only it,
+    // so the following bare `c` reaches the Log-tab clear shortcut.
+    let exited = process_key_event(
+        KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE),
+        &state,
+        &swarm_cmd_tx,
+        &render_tx,
+    )
+    .await;
+    assert!(!exited);
+    assert!(state.lock().await.popup.is_none());
 
     let exited = process_key_event(
         KeyEvent::new(KeyCode::Char('c'), KeyModifiers::NONE),
@@ -10018,6 +10034,11 @@ fn test_share_manifest_rename_prompt_publishes_a_rust_built_revision() {
 #[tokio::test]
 async fn test_share_manifest_rename_requires_selected_share() {
     let mut state = test_app_state();
+    // `AppState::new` reloads shares from the process-global DB; this case is
+    // specifically about having no selected share, so make that explicit
+    // instead of depending on parallel tests' DB contents.
+    state.shares.clear();
+    state.share_selection = 0;
     state.active_tab = shares_tab_index(&state);
     let mut session = KeySession::new(state);
     assert!(!session.press_char('R').await);
