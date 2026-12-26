@@ -8,7 +8,7 @@ use super::super::params::{
     AcceptShareOfferParams, AddFilesToShareParams, AddUploadedFileToShareParams,
     IsShareOwnerParams, MergeDiscoveredShareRowsParams, PeerIdParams, PublishShareSnapshotParams,
     RequestShareManifestParams, SaveShareManifestParams, ShareGrantParams, ShareIdParams,
-    ShareVisibilityParams, SnapshotShareParams, WebCreateShareParams,
+    SharePublicWriteLabelParams, ShareVisibilityParams, SnapshotShareParams, WebCreateShareParams,
     WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams,
 };
 
@@ -64,6 +64,10 @@ pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
                 &p.owner_user_id,
                 p.own_user_id.as_deref(),
             ))
+        }
+        "sharePublicWriteLabel" => {
+            let p: SharePublicWriteLabelParams = parse(params)?;
+            ok(api::share_public_write_label(p.public_write))
         }
         m @ ("getShare" | "deleteShare" | "listShareGrants" | "loadShareManifest") => {
             share_id_methods(m, params)

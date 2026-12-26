@@ -101,6 +101,12 @@ pub fn is_share_owner(owner_user_id: &str, own_user_id: Option<&str>) -> bool {
     crate::shares::is_share_owner(owner_user_id, own_user_id)
 }
 
+/// Canonical label for a share's public-write flag.
+#[must_use]
+pub fn share_public_write_label(public_write: bool) -> &'static str {
+    crate::fmt::share_public_write_label(public_write)
+}
+
 /// Create a share owned by this install's verified user.
 ///
 /// # Errors

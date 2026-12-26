@@ -125,6 +125,7 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         }
         m @ ("createShare"
         | "isShareOwner"
+        | "sharePublicWriteLabel"
         | "listShares"
         | "getShare"
         | "bindShare"

@@ -15,6 +15,12 @@ pub struct IsShareOwnerParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct SharePublicWriteLabelParams {
+    pub public_write: bool,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct WebCreateShareParams {
     pub name: String,
     pub kind: String,
