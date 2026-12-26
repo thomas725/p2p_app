@@ -43,6 +43,51 @@ import 'package:p2p_app_flutter/src/rust/settings.dart' show LocationDefaults;
 import 'package:p2p_app_flutter/src/rust/shares.dart'
     show ShareManifest, ShareOffer;
 
+/// Memoized Rust answer for a pure sync-render helper.
+///
+/// [load] is the async NodeApi method, so the memo populates through the
+/// same deduped fetch that direct async callers use. A cold sync miss starts
+/// that fetch in the background and returns `null` until it lands.
+class _SyncMemo<T> {
+  final Map<String, T> _cache = {};
+  final Set<String> _warmupKeys = {};
+  final Map<String, Future<T>> _inFlight = {};
+
+  T? sync(String key, Future<T> Function() load) {
+    final cached = _cache[key];
+    if (cached != null) return cached;
+    if (_warmupKeys.add(key)) {
+      unawaited(() async {
+        try {
+          await load();
+        } catch (_) {
+          // Cold miss: Dart fallback stays active until next render.
+        } finally {
+          _warmupKeys.remove(key);
+        }
+      }());
+    }
+    return null;
+  }
+
+  Future<T> loadMemoized(String key, Future<T> Function() fetch) async {
+    final cached = _cache[key];
+    if (cached != null) return cached;
+    final existing = _inFlight[key];
+    if (existing != null) return await existing;
+    final future = fetch().then((value) {
+      _cache[key] = value;
+      return value;
+    });
+    _inFlight[key] = future;
+    try {
+      return await future;
+    } finally {
+      _inFlight.remove(key);
+    }
+  }
+}
+
 /// [NodeApi] over a running `p2p_chat_server`: every call is one JSON
 /// request frame on the WebSocket (`{id, method, params}` answered by
 /// `{id, ok|err}`), attachment bytes go over `POST /api/upload`, and the
@@ -74,43 +119,15 @@ class HttpNodeApi implements NodeApi {
   int _nextId = 0;
   void Function(SwarmEventJson event)? _onEvent;
 
-  /// Rust-computed `formatTimeHhmm` results by input string. The function is
-  /// pure, so a memo hit is exactly Rust's answer (see
-  /// [formatTimeHhmmSync]).
-  final Map<String, String> _timeFormatCache = {};
-  final Map<String, ui.NameOrigin> _nameOriginCache = {};
-  final Map<String, String> _senderLabelCache = {};
-  final Map<String, String> _quotedHeaderCache = {};
-  final Map<String, List<ContactFilterInput>> _contactFilterCache = {};
-  final Set<String> _timeFormatWarmupKeys = {};
-  final Set<String> _nameOriginWarmupKeys = {};
-  final Set<String> _senderLabelWarmupKeys = {};
-  final Set<String> _quotedHeaderWarmupKeys = {};
-  final Set<String> _contactFilterWarmupKeys = {};
-  final Map<String, Future<String>> _timeFormatInFlight = {};
-  final Map<String, Future<ui.NameOrigin>> _nameOriginInFlight = {};
-  final Map<String, Future<String>> _senderLabelInFlight = {};
-  final Map<String, Future<String>> _quotedHeaderInFlight = {};
-  final Map<String, Future<List<ContactFilterInput>>> _contactFilterInFlight =
-      {};
+  /// Memoized Rust answers for pure sync-render helpers. A memo hit is
+  /// exactly Rust's answer (see the `*Sync` methods below).
+  final _SyncMemo<String> _timeFormatMemo = _SyncMemo<String>();
+  final _SyncMemo<ui.NameOrigin> _nameOriginMemo = _SyncMemo<ui.NameOrigin>();
+  final _SyncMemo<String> _senderLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _quotedHeaderMemo = _SyncMemo<String>();
+  final _SyncMemo<List<ContactFilterInput>> _contactFilterMemo =
+      _SyncMemo<List<ContactFilterInput>>();
   String? _chatTopic;
-
-  void _warmSyncCache<T>(
-    String key,
-    Set<String> inFlight,
-    Future<T> Function() load,
-  ) {
-    if (!inFlight.add(key)) return;
-    unawaited(() async {
-      try {
-        await load();
-      } catch (_) {
-        // Cold miss: Dart fallback stays active until next render.
-      } finally {
-        inFlight.remove(key);
-      }
-    }());
-  }
 
   @override
   bool get isRemoteTransport => true;
@@ -1906,44 +1923,25 @@ class HttpNodeApi implements NodeApi {
   List<ContactFilterInput>? filterContactsSync({
     required List<ContactFilterInput> contacts,
     required String query,
-  }) {
-    final key = _contactFilterCacheKey(contacts, query);
-    final cached = _contactFilterCache[key];
-    if (cached != null) return cached;
-    _warmSyncCache(
-      key,
-      _contactFilterWarmupKeys,
-      () => filterContacts(contacts: contacts, query: query),
-    );
-    return null;
-  }
+  }) => _contactFilterMemo.sync(
+    _contactFilterCacheKey(contacts, query),
+    () => filterContacts(contacts: contacts, query: query),
+  );
 
   @override
   Future<List<ContactFilterInput>> filterContacts({
     required List<ContactFilterInput> contacts,
     required String query,
-  }) async {
-    final key = _contactFilterCacheKey(contacts, query);
-    final cached = _contactFilterCache[key];
-    if (cached != null) return cached;
-    final existing = _contactFilterInFlight[key];
-    if (existing != null) return await existing;
-    final future =
-        _call('filterContacts', {
-          'contacts': [for (final row in contacts) contactFilterToJson(row)],
-          'query': query,
-        }).then((raw) {
-          final value = _list(raw, contactFilterFromJson);
-          _contactFilterCache[key] = value;
-          return value;
-        });
-    _contactFilterInFlight[key] = future;
-    try {
-      return await future;
-    } finally {
-      _contactFilterInFlight.remove(key);
-    }
-  }
+  }) => _contactFilterMemo.loadMemoized(
+    _contactFilterCacheKey(contacts, query),
+    () async => _list(
+      await _call('filterContacts', {
+        'contacts': [for (final row in contacts) contactFilterToJson(row)],
+        'query': query,
+      }),
+      contactFilterFromJson,
+    ),
+  );
 
   // ── Calls ─────────────────────────────────────────────────────────────────
 
@@ -2213,31 +2211,15 @@ class HttpNodeApi implements NodeApi {
   // ── Pure UI helpers (Rust is the single source) ───────────────────────────
 
   @override
-  String? formatTimeHhmmSync({required String dt}) {
-    final cached = _timeFormatCache[dt];
-    if (cached != null) return cached;
-    _warmSyncCache(dt, _timeFormatWarmupKeys, () => formatTimeHhmm(dt: dt));
-    return null;
-  }
+  String? formatTimeHhmmSync({required String dt}) =>
+      _timeFormatMemo.sync(dt, () => formatTimeHhmm(dt: dt));
 
   @override
-  Future<String> formatTimeHhmm({required String dt}) async {
-    final cached = _timeFormatCache[dt];
-    if (cached != null) return cached;
-    final existing = _timeFormatInFlight[dt];
-    if (existing != null) return await existing;
-    final future = _call('formatTimeHhmm', {'dt': dt}).then((raw) {
-      final value = raw as String;
-      _timeFormatCache[dt] = value;
-      return value;
-    });
-    _timeFormatInFlight[dt] = future;
-    try {
-      return await future;
-    } finally {
-      _timeFormatInFlight.remove(dt);
-    }
-  }
+  Future<String> formatTimeHhmm({required String dt}) =>
+      _timeFormatMemo.loadMemoized(
+        dt,
+        () async => await _call('formatTimeHhmm', {'dt': dt}) as String,
+      );
 
   @override
   Future<String> getDbEncryptionMode() async =>
@@ -2261,51 +2243,33 @@ class HttpNodeApi implements NodeApi {
   ui.NameOrigin? nameOriginSync({
     String? localNickname,
     String? receivedNickname,
-  }) {
-    final key = _nameOriginCacheKey(localNickname, receivedNickname);
-    final cached = _nameOriginCache[key];
-    if (cached != null) return cached;
-    _warmSyncCache(
-      key,
-      _nameOriginWarmupKeys,
-      () => nameOrigin(
-        localNickname: localNickname,
-        receivedNickname: receivedNickname,
-      ),
-    );
-    return null;
-  }
+  }) => _nameOriginMemo.sync(
+    _nameOriginCacheKey(localNickname, receivedNickname),
+    () => nameOrigin(
+      localNickname: localNickname,
+      receivedNickname: receivedNickname,
+    ),
+  );
 
   @override
   Future<ui.NameOrigin> nameOrigin({
     String? localNickname,
     String? receivedNickname,
-  }) async {
-    final key = _nameOriginCacheKey(localNickname, receivedNickname);
-    final cached = _nameOriginCache[key];
-    if (cached != null) return cached;
-    final existing = _nameOriginInFlight[key];
-    if (existing != null) return await existing;
-    final future =
-        _call('nameOrigin', {
-          'localNickname': localNickname,
-          'receivedNickname': receivedNickname,
-        }).then((raw) {
-          final map = raw as Map;
-          final value = ui.NameOrigin(
-            label: map['label'] as String,
-            detail: map['detail'] as String,
-          );
-          _nameOriginCache[key] = value;
-          return value;
-        });
-    _nameOriginInFlight[key] = future;
-    try {
-      return await future;
-    } finally {
-      _nameOriginInFlight.remove(key);
-    }
-  }
+  }) => _nameOriginMemo.loadMemoized(
+    _nameOriginCacheKey(localNickname, receivedNickname),
+    () async {
+      final map =
+          await _call('nameOrigin', {
+                'localNickname': localNickname,
+                'receivedNickname': receivedNickname,
+              })
+              as Map;
+      return ui.NameOrigin(
+        label: map['label'] as String,
+        detail: map['detail'] as String,
+      );
+    },
+  );
 
   String _senderLabelCacheKey(
     String? senderNickname,
@@ -2318,88 +2282,48 @@ class HttpNodeApi implements NodeApi {
     String? senderNickname,
     String? peerId,
     required bool isOwn,
-  }) {
-    final key = _senderLabelCacheKey(senderNickname, peerId, isOwn);
-    final cached = _senderLabelCache[key];
-    if (cached != null) return cached;
-    _warmSyncCache(
-      key,
-      _senderLabelWarmupKeys,
-      () => messageSenderLabel(
-        senderNickname: senderNickname,
-        peerId: peerId,
-        isOwn: isOwn,
-      ),
-    );
-    return null;
-  }
+  }) => _senderLabelMemo.sync(
+    _senderLabelCacheKey(senderNickname, peerId, isOwn),
+    () => messageSenderLabel(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+    ),
+  );
 
   @override
   Future<String> messageSenderLabel({
     String? senderNickname,
     String? peerId,
     required bool isOwn,
-  }) async {
-    final key = _senderLabelCacheKey(senderNickname, peerId, isOwn);
-    final cached = _senderLabelCache[key];
-    if (cached != null) return cached;
-    final existing = _senderLabelInFlight[key];
-    if (existing != null) return await existing;
-    final future =
-        _call('messageSenderLabel', {
-          'senderNickname': senderNickname,
-          'peerId': peerId,
-          'isOwn': isOwn,
-        }).then((raw) {
-          final value = raw as String;
-          _senderLabelCache[key] = value;
-          return value;
-        });
-    _senderLabelInFlight[key] = future;
-    try {
-      return await future;
-    } finally {
-      _senderLabelInFlight.remove(key);
-    }
-  }
+  }) => _senderLabelMemo.loadMemoized(
+    _senderLabelCacheKey(senderNickname, peerId, isOwn),
+    () async =>
+        await _call('messageSenderLabel', {
+              'senderNickname': senderNickname,
+              'peerId': peerId,
+              'isOwn': isOwn,
+            })
+            as String,
+  );
 
   String _quotedHeaderCacheKey(ReplyRef reply) =>
       '${reply.msgId}\u0000${reply.sender}\u0000${reply.preview}';
 
   @override
-  String? quotedHeaderSync({required ReplyRef reply}) {
-    final key = _quotedHeaderCacheKey(reply);
-    final cached = _quotedHeaderCache[key];
-    if (cached != null) return cached;
-    _warmSyncCache(
-      key,
-      _quotedHeaderWarmupKeys,
-      () => quotedHeader(reply: reply),
-    );
-    return null;
-  }
+  String? quotedHeaderSync({required ReplyRef reply}) => _quotedHeaderMemo.sync(
+    _quotedHeaderCacheKey(reply),
+    () => quotedHeader(reply: reply),
+  );
 
   @override
-  Future<String> quotedHeader({required ReplyRef reply}) async {
-    final key = _quotedHeaderCacheKey(reply);
-    final cached = _quotedHeaderCache[key];
-    if (cached != null) return cached;
-    final existing = _quotedHeaderInFlight[key];
-    if (existing != null) return await existing;
-    final future = _call('quotedHeader', {'reply': replyToJson(reply)}).then((
-      raw,
-    ) {
-      final value = raw as String;
-      _quotedHeaderCache[key] = value;
-      return value;
-    });
-    _quotedHeaderInFlight[key] = future;
-    try {
-      return await future;
-    } finally {
-      _quotedHeaderInFlight.remove(key);
-    }
-  }
+  Future<String> quotedHeader({required ReplyRef reply}) =>
+      _quotedHeaderMemo.loadMemoized(
+        _quotedHeaderCacheKey(reply),
+        () async =>
+            await _call('quotedHeader', {'reply': replyToJson(reply)})
+                as String,
+      );
 
   @override
   String? editedMarkerSync() => null;
