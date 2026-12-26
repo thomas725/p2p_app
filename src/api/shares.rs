@@ -103,7 +103,7 @@ pub fn is_share_owner(owner_user_id: &str, own_user_id: Option<&str>) -> bool {
 
 /// Canonical label for a share's public-write flag.
 #[must_use]
-pub fn share_public_write_label(public_write: bool) -> &'static str {
+pub const fn share_public_write_label(public_write: bool) -> &'static str {
     crate::fmt::share_public_write_label(public_write)
 }
 

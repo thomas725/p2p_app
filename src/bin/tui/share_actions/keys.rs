@@ -160,7 +160,7 @@ mod tests {
         let handled = handle_shares_tab_shortcut(KeyCode::Char('y'), &mut s, &swarm_cmd_tx);
 
         assert!(handled);
-        assert!(s.pending_clipboard.is_empty());
+        assert_eq!(s.pending_clipboard, Vec::<String>::new());
         assert_eq!(s.popup.as_deref(), Some("No share selected to copy."));
     }
 }
