@@ -28,7 +28,6 @@ import 'package:p2p_app_flutter/src/rust/location/track.dart'
 import 'package:p2p_app_flutter/src/rust/frb_generated.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart' as ui;
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart' as mobile;
-import 'package:p2p_app_flutter/src/util/share_peers.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart' as node;
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
@@ -1075,14 +1074,14 @@ class FrbNodeApi implements NodeApi {
   @override
   Future<List<String>> canonicalPeerIds({
     required List<String> peerIds,
-  }) async => (peerIds.toSet().toList()..sort());
+  }) async => mobile.canonicalPeerIds(peerIds: peerIds);
 
   @override
   Future<String?> selectConnectedPeer({
     required List<String> peerIds,
     String? preferred,
   }) async =>
-      effectiveSharePeer(connectedShareActionPeerIds(peerIds), preferred);
+      mobile.selectConnectedPeer(peerIds: peerIds, preferred: preferred);
 
   @override
   Future<List<ContactFilterInput>> filterContacts({

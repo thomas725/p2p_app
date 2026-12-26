@@ -1115,6 +1115,8 @@ void main() {
     expect(find.byKey(const Key('share-public-write')), findsOneWidget);
     expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
 
+    await tester.ensureVisible(find.byKey(const Key('share-public-write')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('share-public-write')));
     await tester.pumpAndSettle();
     expect(calls.last, ['share-a', 'public', true]);
