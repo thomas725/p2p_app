@@ -92,7 +92,8 @@ final _network = NetworkDetails(
   dhtStatus:
       'connected (Server, 7 routing peers, 3 cached hints; bootstrap 2 ok / 0 failed)',
   autonatStatus: 'Public (/ip4/198.51.100.9/tcp/4001) — probes 2 ok / 1 failed',
-  holePunchStatus: '1/3 succeeded',
+  // Rust snapshot hides DCUtR status (empty) once AutoNAT is Public.
+  holePunchStatus: '',
   relaySummary: 'Reserved via 12D3KooWRelay (12D3KooWRelay)',
   dhtAnnouncementSummary: 'Announced (Published to DHT)',
   dhtAnnounced: true,
@@ -103,6 +104,7 @@ final _network = NetworkDetails(
 NetworkDetails _networkWithListenAddrs(
   List<String> listenAddrs, {
   String? natStatus,
+  String? holePunchStatus,
 }) {
   return NetworkDetails(
     interfaces: _network.interfaces,
@@ -129,7 +131,7 @@ NetworkDetails _networkWithListenAddrs(
     dhtRoutingCacheHints: _network.dhtRoutingCacheHints,
     dhtStatus: _network.dhtStatus,
     autonatStatus: _network.autonatStatus,
-    holePunchStatus: _network.holePunchStatus,
+    holePunchStatus: holePunchStatus ?? _network.holePunchStatus,
     relaySummary: _network.relaySummary,
     dhtAnnouncementSummary: _network.dhtAnnouncementSummary,
     dhtAnnounced: _network.dhtAnnounced,
@@ -260,7 +262,11 @@ void main() {
         userId: 'user-abc',
         devices: const [],
         networkDetails: ValueNotifier(
-          _networkWithListenAddrs(_network.listenAddrs, natStatus: 'Private'),
+          _networkWithListenAddrs(
+            _network.listenAddrs,
+            natStatus: 'Private',
+            holePunchStatus: '1/3 succeeded',
+          ),
         ),
       ),
     );

@@ -1849,8 +1849,8 @@ mod render_tests {
         assert!(text.contains("DHT: connected"), "got: {text:?}");
         assert!(text.contains("AutoNAT: Public"), "got: {text:?}");
         assert!(
-            text.contains("Hole punching (DCUtR): 1/3 succeeded"),
-            "got: {text:?}"
+            !text.contains("Hole punching (DCUtR):"),
+            "public AutoNAT hides DCUtR status: {text:?}"
         );
         assert!(
             text.contains("Relay: Reserved via 12D3KooWRelay"),
@@ -1985,8 +1985,8 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("Hole punching (DCUtR): 1/3 succeeded"),
-            "got: {text:?}"
+            !text.contains("Hole punching (DCUtR):"),
+            "public AutoNAT hides DCUtR status: {text:?}"
         );
         assert!(
             text.contains("Relay: Reserved via 12D3KooWRelay (12D3KooWRelay)"),
@@ -2474,8 +2474,8 @@ mod render_tests {
             "got: {text:?}"
         );
         assert!(
-            text.contains("Hole punching (DCUtR): 1/3 succeeded"),
-            "got: {text:?}"
+            !text.contains("Hole punching (DCUtR):"),
+            "public AutoNAT hides DCUtR status: {text:?}"
         );
         assert!(
             text.contains("Relay: Reserved via 12D3KooWRelay (12D3KooWRelay)"),

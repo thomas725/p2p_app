@@ -348,7 +348,8 @@ fn network_details_refresh_summaries_recomputes_derived_fields() {
         details.dht_announcement_summary_text()
     );
     assert!(details.autonat_status.contains("Public"));
-    assert!(details.hole_punch_status.contains("1/3"));
+    // Public reachability hides DCUtR status in both frontends.
+    assert_eq!(details.hole_punch_status, "");
     assert!(details.relay_summary.contains("Reserved via 12D3KooWRelay"));
     assert!(details.dht_announcement_summary.contains("Announced"));
 }
@@ -428,6 +429,8 @@ fn network_details_autonat_hole_punch_and_relay_summaries() {
         details.autonat_status_summary(),
         "Public (/ip4/198.51.100.9/tcp/4001) — probes 2 ok / 1 failed"
     );
+    assert_eq!(details.hole_punch_status_summary(), "");
+    details.nat_status = "Private".to_string();
     assert_eq!(details.hole_punch_status_summary(), "1/3 succeeded");
     assert_eq!(
         details.relay_status_summary(),

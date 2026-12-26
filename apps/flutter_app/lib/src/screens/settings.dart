@@ -1062,7 +1062,7 @@ class _SettingsState extends State<Settings> {
               net.autonatStatus,
               key: const Key('network-autonat'),
             ),
-            if (net.natStatus != 'Public')
+            if (net.holePunchStatus.isNotEmpty)
               _statusRow(
                 Icons.swap_horiz,
                 'Hole punching (DCUtR)',

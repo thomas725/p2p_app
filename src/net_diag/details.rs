@@ -37,8 +37,15 @@ impl NetworkDetails {
     }
 
     /// Canonical hole-punch status summary shown by both frontends.
+    ///
+    /// Empty when `AutoNAT` has confirmed a public address: `DCUtR` hole punching
+    /// is only relevant behind NAT, so both frontends omit the row entirely
+    /// instead of duplicating the `nat_status` check.
     #[must_use]
     pub fn hole_punch_status_summary(&self) -> String {
+        if self.nat_status == "Public" {
+            return String::new();
+        }
         format!(
             "{}/{} succeeded",
             self.hole_punch_successes, self.hole_punch_attempts
