@@ -34,6 +34,10 @@ and is recorded in
 
 None. (Dioxus frontend was replaced by Flutter and must not be added back; TUI + Flutter are the supported frontends.)
 
+## Known issues
+
+- `cargo test --bin p2p_chat_tui` is not fully green in parallel runs (reported 713 passed / 5 failed on 2026-12-26): remaining failures include `test_targeted_verbs_use_the_selected_row_through_real_keys` (fails alone; Ctrl+R does not arm a reply draft in that test path) and several order-sensitive prompt/log/share cases. Needs isolated reproduction and fix.
+
 ---
 
 ## P1 — planned work
