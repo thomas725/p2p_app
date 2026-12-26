@@ -1097,7 +1097,7 @@ class _SettingsState extends State<Settings> {
               net.dhtStatus,
               key: const Key('network-dht'),
             ),
-            if (_dhtMode == 'private')
+            if (net.dhtAnnouncementSummary.isNotEmpty)
               _statusRow(
                 Icons.campaign,
                 'DHT announcement',

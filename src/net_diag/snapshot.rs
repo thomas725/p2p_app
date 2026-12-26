@@ -48,6 +48,11 @@ pub fn snapshot() -> NetworkDetails {
     };
     details.interfaces = cached_interfaces();
     details.refresh_summaries();
+    // DHT announcement details are Private-mode only; encode that decision
+    // in the snapshot so frontends render a non-empty summary uniformly.
+    if crate::settings::dht_mode() != crate::settings::DhtMode::Private {
+        details.dht_announcement_summary.clear();
+    }
     details
 }
 

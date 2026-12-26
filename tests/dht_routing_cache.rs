@@ -355,6 +355,31 @@ fn network_details_refresh_summaries_recomputes_derived_fields() {
 }
 
 #[test]
+fn snapshot_hides_dht_announcement_unless_private_mode() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("tempdir");
+    let db = dir.path().join("dht-announcement-visibility.db");
+    p2p_app::db::set_db_url(db.to_str().expect("db path"));
+    p2p_app::db::init_database().expect("init db");
+    p2p_app::net_diag::reset();
+    p2p_app::net_diag::record_dht_announce_result(true, "Published to DHT");
+
+    p2p_app::settings::set_dht_mode(p2p_app::settings::DhtMode::Public).expect("set public");
+    assert_eq!(p2p_app::net_diag::snapshot().dht_announcement_summary, "");
+
+    p2p_app::settings::set_dht_mode(p2p_app::settings::DhtMode::Private).expect("set private");
+    assert_eq!(
+        p2p_app::net_diag::snapshot().dht_announcement_summary,
+        "Announced (Published to DHT)"
+    );
+
+    p2p_app::net_diag::reset();
+    p2p_app::db::reset_db_url();
+}
+
+#[test]
 fn clear_resets_cached_hint_count_in_net_diag() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()

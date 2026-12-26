@@ -105,6 +105,7 @@ NetworkDetails _networkWithListenAddrs(
   List<String> listenAddrs, {
   String? natStatus,
   String? holePunchStatus,
+  String? dhtAnnouncementSummary,
 }) {
   return NetworkDetails(
     interfaces: _network.interfaces,
@@ -133,7 +134,8 @@ NetworkDetails _networkWithListenAddrs(
     autonatStatus: _network.autonatStatus,
     holePunchStatus: holePunchStatus ?? _network.holePunchStatus,
     relaySummary: _network.relaySummary,
-    dhtAnnouncementSummary: _network.dhtAnnouncementSummary,
+    dhtAnnouncementSummary:
+        dhtAnnouncementSummary ?? _network.dhtAnnouncementSummary,
     dhtAnnounced: _network.dhtAnnounced,
     dhtAnnounceStatus: _network.dhtAnnounceStatus,
     dhtAnnounceAt: _network.dhtAnnounceAt,
@@ -274,6 +276,27 @@ void main() {
 
     expect(find.byKey(const Key('network-hole-punching')), findsOneWidget);
     expect(find.text('1/3 succeeded'), findsOneWidget);
+  });
+
+  testWidgets('Settings hides DHT announcement for non-Private snapshot', (
+    tester,
+  ) async {
+    _useTallSurface(tester);
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        networkDetails: ValueNotifier(
+          _networkWithListenAddrs(
+            _network.listenAddrs,
+            dhtAnnouncementSummary: '',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('network-dht-announcement')), findsNothing);
   });
 
   testWidgets('Network details repaint when the notifier updates', (

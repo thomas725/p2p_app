@@ -301,7 +301,7 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
     )));
 
     lines.push(SettingsLine::plain(format!("  DHT: {}", net.dht_status)));
-    if crate::settings::dht_mode() == crate::settings::DhtMode::Private {
+    if !net.dht_announcement_summary.is_empty() {
         lines.push(SettingsLine::plain(format!(
             "  DHT announcement: {}",
             net.dht_announcement_summary

@@ -2452,6 +2452,8 @@ mod render_tests {
         network.hole_punch_status = network.hole_punch_status_summary();
         network.relay_summary = network.relay_status_summary();
         network.dht_announcement_summary = network.dht_announcement_summary_text();
+        // Simulate the Rust snapshot for non-Private DHT mode.
+        network.dht_announcement_summary.clear();
         state.network = network;
 
         terminal
@@ -2486,14 +2488,12 @@ mod render_tests {
                 && text.contains("bootstrap 2 ok / 0 failed)"),
             "got: {text:?}"
         );
-        // DHT announcement line is rendered only in Private mode.
-        if p2p_app::settings::dht_mode() == p2p_app::settings::DhtMode::Private {
-            assert!(
-                text.contains("DHT announcement: Announced")
-                    && text.contains("Announced to the DHT)"),
-                "got: {text:?}"
-            );
-        }
+        // The Rust snapshot clears the announcement summary outside Private
+        // mode, so the renderer omits the row.
+        assert!(
+            !text.contains("DHT announcement:"),
+            "non-Private snapshot hides announcement: {text:?}"
+        );
         assert!(text.contains("External addresses:"), "got: {text:?}");
         assert!(
             text.contains("Listen addresses:") && text.contains("/ip4/192.168.1.2/tcp/4001"),
