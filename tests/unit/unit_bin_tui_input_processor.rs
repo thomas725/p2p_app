@@ -8503,6 +8503,19 @@ fn test_targeted_verbs_use_the_selected_row_through_real_keys() {
                     s.pending_clipboard,
                     vec!["12:01 [Me] middle body".to_string()]
                 );
+                assert_eq!(
+                    s.popup.as_deref(),
+                    Some(p2p_app::fmt::message_copied_notice())
+                );
+            }
+
+            // The copy confirmation is the active popup layer: Esc dismisses
+            // only that layer, leaving the selected row targeted for Ctrl+R.
+            assert!(!session.press_code(KeyCode::Esc).await);
+            {
+                let s = session.state.lock().await;
+                assert!(s.popup.is_none());
+                assert_eq!(s.message_selection_index(&dm), Some(1));
             }
 
             assert!(!session.press_ctrl_char('r').await);
