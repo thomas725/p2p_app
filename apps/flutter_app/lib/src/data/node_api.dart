@@ -1147,19 +1147,6 @@ String dhtModeSubtitleFallback(String mode) {
   }
 }
 
-/// Fallback mirror of `src/fmt.rs::dht_mode_label` for FRB-less/test use.
-String dhtModeLabelFallback(String mode) {
-  switch (mode.trim().toLowerCase()) {
-    case 'off':
-      return 'Off';
-    case 'private':
-      return 'Private';
-    case 'public':
-    default:
-      return 'Public';
-  }
-}
-
 /// Fallback mirror of `src/fmt.rs::no_shares_yet_placeholder` for FRB-less/test use.
 String noSharesYetFallback() => 'No shares yet.';
 
