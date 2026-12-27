@@ -101,6 +101,7 @@ pub(super) fn dispatch(method: &str, params: Value) -> Result<Value, String> {
                 p.permission_granted,
             ))
         }
+        "webMotionAccelerationThreshold" => ok(crate::location::WEB_MOTION_ACCELERATION_THRESHOLD),
         other => Err(format!("method not routed to location: {other}")),
     }
 }

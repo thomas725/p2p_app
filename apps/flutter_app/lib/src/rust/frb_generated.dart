@@ -88,7 +88,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1070272265;
+  int get rustContentHash => -738381459;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -994,6 +994,20 @@ abstract class RustLibApi extends BaseApi {
   Future<bool> crateApiIdentityValidateEmoji({required String emoji});
 
   Future<bool> crateApiIdentityValidateNickname({required String nickname});
+
+  bool crateApiLocationWebAccelerationIndicatesMotion({
+    required double x,
+    required double y,
+    required double z,
+    required double threshold,
+  });
+
+  String? crateApiLocationWebLocationUnavailableReason({
+    required bool secureContext,
+    required bool permissionGranted,
+  });
+
+  double crateApiLocationWebMotionAccelerationThreshold();
 
   RustArcIncrementStrongCountFnType
   get rust_arc_increment_strong_count_ExternalMessageRow;
@@ -9458,6 +9472,107 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(
         debugName: "validate_nickname",
         argNames: ["nickname"],
+      );
+
+  @override
+  bool crateApiLocationWebAccelerationIndicatesMotion({
+    required double x,
+    required double y,
+    required double z,
+    required double threshold,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_f_64(x, serializer);
+          sse_encode_f_64(y, serializer);
+          sse_encode_f_64(z, serializer);
+          sse_encode_f_64(threshold, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 272,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bool,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiLocationWebAccelerationIndicatesMotionConstMeta,
+        argValues: [x, y, z, threshold],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiLocationWebAccelerationIndicatesMotionConstMeta =>
+      const TaskConstMeta(
+        debugName: "web_acceleration_indicates_motion",
+        argNames: ["x", "y", "z", "threshold"],
+      );
+
+  @override
+  String? crateApiLocationWebLocationUnavailableReason({
+    required bool secureContext,
+    required bool permissionGranted,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_bool(secureContext, serializer);
+          sse_encode_bool(permissionGranted, serializer);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 273,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_String,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiLocationWebLocationUnavailableReasonConstMeta,
+        argValues: [secureContext, permissionGranted],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiLocationWebLocationUnavailableReasonConstMeta =>
+      const TaskConstMeta(
+        debugName: "web_location_unavailable_reason",
+        argNames: ["secureContext", "permissionGranted"],
+      );
+
+  @override
+  double crateApiLocationWebMotionAccelerationThreshold() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          return pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 274,
+          )!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_f_64,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiLocationWebMotionAccelerationThresholdConstMeta,
+        argValues: [],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiLocationWebMotionAccelerationThresholdConstMeta =>
+      const TaskConstMeta(
+        debugName: "web_motion_acceleration_threshold",
+        argNames: [],
       );
 
   RustArcIncrementStrongCountFnType

@@ -170,7 +170,8 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "sendLocationToDevices"
         | "setLocationDefaults"
         | "webAccelerationIndicatesMotion"
-        | "webLocationUnavailableReason") => location::dispatch(m, params),
+        | "webLocationUnavailableReason"
+        | "webMotionAccelerationThreshold") => location::dispatch(m, params),
         "unreadCountLabel" => {
             #[derive(serde::Deserialize)]
             struct P {

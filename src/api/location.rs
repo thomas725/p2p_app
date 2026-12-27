@@ -118,6 +118,30 @@ pub fn list_location_recipients() -> Result<Vec<crate::location::LocationRecipie
     crate::location::list_location_recipients()
 }
 
+/// Gravity-compensated browser acceleration (m/s^2) that counts as movement.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn web_motion_acceleration_threshold() -> f64 {
+    crate::location::WEB_MOTION_ACCELERATION_THRESHOLD
+}
+
+/// Whether one gravity-compensated browser acceleration sample is movement.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn web_acceleration_indicates_motion(x: f64, y: f64, z: f64, threshold: f64) -> bool {
+    crate::location::web_acceleration_indicates_motion(x, y, z, threshold)
+}
+
+/// Why browser Geolocation cannot be used, or `None` when it can.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn web_location_unavailable_reason(
+    secure_context: bool,
+    permission_granted: bool,
+) -> Option<String> {
+    crate::location::web_location_unavailable_reason(secure_context, permission_granted)
+}
+
 /// Share one canonical location body with selected or all same-user devices.
 ///
 /// The body must come from [`build_location_message`]: a plain DM that merely

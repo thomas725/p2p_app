@@ -8,6 +8,8 @@
 
 import 'dart:async';
 
+import 'package:p2p_app_flutter/src/rust/api/location.dart' as rust_location;
+
 /// One raw device fix. Validity is checked in Rust, never here.
 class LocationSample {
   const LocationSample({
@@ -95,23 +97,47 @@ String? locationDeviceUnavailableReason(LocationAdapter adapter) {
 const double webMotionAccelerationThreshold = 0.5;
 
 /// Whether one gravity-compensated browser acceleration sample is movement.
+///
+/// Prefers the Rust-owned rule (shared with web dispatch) and falls back to the
+/// local mirror when RustLib is unavailable (e.g. VM widget tests).
 bool webAccelerationIndicatesMotion({
   required double x,
   required double y,
   required double z,
   double threshold = webMotionAccelerationThreshold,
-}) => x * x + y * y + z * z > threshold * threshold;
+}) {
+  try {
+    return rust_location.webAccelerationIndicatesMotion(
+      x: x,
+      y: y,
+      z: z,
+      threshold: threshold,
+    );
+  } catch (_) {
+    return x * x + y * y + z * z > threshold * threshold;
+  }
+}
 
 /// Why the browser Geolocation API cannot be used, or `null` when it can.
+///
+/// Prefers the Rust-owned rule (shared with web dispatch) and falls back to the
+/// local mirror when RustLib is unavailable (e.g. VM widget tests).
 String? webLocationUnavailableReason({
   required bool secureContext,
   required bool permissionGranted,
 }) {
-  if (!secureContext) {
-    return 'Location sharing needs a secure context (HTTPS or localhost).';
+  try {
+    return rust_location.webLocationUnavailableReason(
+      secureContext: secureContext,
+      permissionGranted: permissionGranted,
+    );
+  } catch (_) {
+    if (!secureContext) {
+      return 'Location sharing needs a secure context (HTTPS or localhost).';
+    }
+    if (!permissionGranted) {
+      return 'Location permission was denied in the browser.';
+    }
+    return null;
   }
-  if (!permissionGranted) {
-    return 'Location permission was denied in the browser.';
-  }
-  return null;
 }

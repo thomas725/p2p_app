@@ -129,6 +129,32 @@ Future<List<LocationTrackPointRow>> locationTrackPointRows({
 Future<List<LocationRecipient>> listLocationRecipients() =>
     RustLib.instance.api.crateApiLocationListLocationRecipients();
 
+/// Gravity-compensated browser acceleration (m/s^2) that counts as movement.
+double webMotionAccelerationThreshold() =>
+    RustLib.instance.api.crateApiLocationWebMotionAccelerationThreshold();
+
+/// Whether one gravity-compensated browser acceleration sample is movement.
+bool webAccelerationIndicatesMotion({
+  required double x,
+  required double y,
+  required double z,
+  required double threshold,
+}) => RustLib.instance.api.crateApiLocationWebAccelerationIndicatesMotion(
+  x: x,
+  y: y,
+  z: z,
+  threshold: threshold,
+);
+
+/// Why browser Geolocation cannot be used, or `None` when it can.
+String? webLocationUnavailableReason({
+  required bool secureContext,
+  required bool permissionGranted,
+}) => RustLib.instance.api.crateApiLocationWebLocationUnavailableReason(
+  secureContext: secureContext,
+  permissionGranted: permissionGranted,
+);
+
 /// Share one canonical location body with selected or all same-user devices.
 ///
 /// The body must come from [`build_location_message`]: a plain DM that merely
