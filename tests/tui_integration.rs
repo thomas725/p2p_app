@@ -649,8 +649,51 @@ fn test_tui_mixed_tab_session_simulation() {
 fn test_tui_contacts_search_sort_peerinfo_simulation() {
     // Simulates a realistic Contacts-tab session: filter the roster by a
     // search query, re-sort, open a peer's PeerInfo, then close it again.
-    // Exercises the DynamicTabs invariants that back the Contacts/PeerInfo
-    // flows without a live network or input processor.
+    // Exercises the Rust-owned contact matching/sort and DynamicTabs invariants
+    // that back the Contacts/PeerInfo flows without a live network.
+    use p2p_app::contacts::{
+        ContactDevice, ContactRow, contact_matches_fields, sort_canonical_rows,
+    };
+
+    fn row(contact_id: &str, display_name: &str, peer_id: &str) -> ContactRow {
+        ContactRow {
+            contact_id: contact_id.to_string(),
+            is_user: true,
+            display_name: display_name.to_string(),
+            device_count: 1,
+            device_rows: vec![ContactDevice {
+                peer_id: peer_id.to_string(),
+                display_name: display_name.to_string(),
+                first_seen: "2024-01-01 00:00:00".to_string(),
+                last_seen: "2024-01-01 00:00:00".to_string(),
+                received_nickname: None,
+                local_nickname: None,
+            }],
+            first_seen: "2024-01-01 00:00:00".to_string(),
+            last_seen: "2024-01-01 00:00:00".to_string(),
+            dm_count: 0,
+            broadcast_sent_to_peer: 0,
+        }
+    }
+
+    // Roster contains two contacts; user types "alpha" in the search box.
+    let mut rows = vec![
+        row("b", "Beta", "peer-beta"),
+        row("a", "Alpha", "peer-alpha"),
+    ];
+    rows.retain(|r| {
+        contact_matches_fields(
+            "alpha",
+            &r.contact_id,
+            &r.display_name,
+            r.device_rows.iter().map(|d| d.peer_id.as_str()),
+            r.device_rows.iter().map(|d| d.display_name.as_str()),
+        )
+    });
+    let _ = sort_canonical_rows(&mut rows, 0, true);
+    assert_eq!(rows.len(), 1);
+    assert_eq!(rows[0].contact_id, "a");
+
     let mut tabs = p2p_app::tui_tabs::DynamicTabs::new();
     let base = tabs.total_tab_count();
     assert_eq!(base, 6);
