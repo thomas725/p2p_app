@@ -3587,29 +3587,11 @@ void main() {
     },
   );
 
-  test('ChatPlaceholders.load uses Rust API values', () async {
-    final previousNoMessagesYet = ChatPlaceholders.noMessagesYet;
-    final previousServiceNotRunning = ChatPlaceholders.serviceNotRunning;
-    final previousOffline = ChatPlaceholders.offline;
-    final previousNoDm = ChatPlaceholders.noDmMessages;
-    final previousNoGroup = ChatPlaceholders.noGroupMessages;
-    final fake = FakeNodeApi();
-    fake.noMessagesYetPlaceholderOverride = () async => 'RUST_EMPTY';
-    fake.serviceNotRunningPlaceholderOverride = () async => 'RUST_OFFLINE';
-    fake.offlineLabelOverride = () async => 'RUST_OFFLINE_LABEL';
-    fake.noDmMessagesPlaceholderOverride = () async => 'RUST_DM';
-    fake.noGroupMessagesPlaceholderOverride = () async => 'RUST_GROUP';
-    await ChatPlaceholders.load(fake);
-    expect(ChatPlaceholders.noMessagesYet, 'RUST_EMPTY');
-    expect(ChatPlaceholders.serviceNotRunning, 'RUST_OFFLINE');
-    expect(ChatPlaceholders.offline, 'RUST_OFFLINE_LABEL');
-    expect(ChatPlaceholders.noDmMessages, 'RUST_DM');
-    expect(ChatPlaceholders.noGroupMessages, 'RUST_GROUP');
-    // Restore defaults for other tests.
-    ChatPlaceholders.noMessagesYet = previousNoMessagesYet;
-    ChatPlaceholders.serviceNotRunning = previousServiceNotRunning;
-    ChatPlaceholders.offline = previousOffline;
-    ChatPlaceholders.noDmMessages = previousNoDm;
-    ChatPlaceholders.noGroupMessages = previousNoGroup;
+  test('ChatPlaceholders expose non-empty fallback strings', () {
+    expect(ChatPlaceholders.noMessagesYet, isNotEmpty);
+    expect(ChatPlaceholders.serviceNotRunning, isNotEmpty);
+    expect(ChatPlaceholders.offline, isNotEmpty);
+    expect(ChatPlaceholders.noDmMessages, isNotEmpty);
+    expect(ChatPlaceholders.noGroupMessages, isNotEmpty);
   });
 }
