@@ -10,7 +10,8 @@
     clippy::borrow_as_ptr,
     clippy::as_underscore,
     clippy::multiple_unsafe_ops_per_block,
-    clippy::undocumented_unsafe_blocks
+    clippy::undocumented_unsafe_blocks,
+    clippy::too_many_lines
 )]
 
 use p2p_app::interop::ExternalTransport;
