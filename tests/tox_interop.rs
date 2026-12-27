@@ -533,16 +533,19 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
         user_data: *mut c_void,
     ) {
         let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
-        let g = s.lock().unwrap();
-        let pos = usize::try_from(position).unwrap_or(usize::MAX);
-        let mut buf = Vec::new();
-        if length == 0 {
-            // final chunk request
-        } else if pos < g.outgoing.len() {
-            let end = (pos + length).min(g.outgoing.len());
-            buf.extend_from_slice(&g.file_id);
-            buf.extend_from_slice(&g.outgoing[pos..end]);
-        }
+        let buf = {
+            let g = s.lock().unwrap();
+            let pos = usize::try_from(position).unwrap_or(usize::MAX);
+            let mut buf = Vec::new();
+            if length == 0 {
+                // final chunk request
+            } else if pos < g.outgoing.len() {
+                let end = (pos + length).min(g.outgoing.len());
+                buf.extend_from_slice(&g.file_id);
+                buf.extend_from_slice(&g.outgoing[pos..end]);
+            }
+            buf
+        };
         let data = if buf.is_empty() {
             std::ptr::null()
         } else {
