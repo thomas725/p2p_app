@@ -410,16 +410,21 @@ def get_dart_test_purpose(filepath: str) -> str:
 
 def normalize_dart_path(filepath: str) -> Tuple[str, str]:
     path = Path(filepath)
-    if 'src/rust' in filepath:
-        return ('lib/src/rust', path.name)
-    elif 'lib/' in filepath:
-        return ('lib', path.name)
-    elif 'test/' in filepath:
-        parts = path.parts
-        rel = '/'.join(parts[parts.index('test') + 1:]) if 'test' in parts else path.name
-        return (str(Path(rel).parent) if '/' in rel else 'test', path.name)
-    else:
-        return (str(path.parent), path.name)
+    parts = path.parts
+    # Strip the Flutter app prefix so folders read like lib/... or test/...
+    if DART_APP_DIR in filepath:
+        rel = Path(filepath).relative_to(DART_APP_DIR)
+        parent = str(rel.parent)
+        return (parent if parent != '.' else '.', path.name)
+    if 'lib' in parts:
+        idx = parts.index('lib')
+        rel = Path(*parts[idx:])
+        return (str(rel.parent), path.name)
+    if 'test' in parts:
+        idx = parts.index('test')
+        rel = Path(*parts[idx:])
+        return (str(rel.parent), path.name)
+    return (str(path.parent), path.name)
 
 
 def collect_dart_files(dart_coverage: Dict[str, Tuple[int, int]]) -> List[Tuple]:
