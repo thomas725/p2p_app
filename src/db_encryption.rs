@@ -266,6 +266,182 @@ pub fn derive_key(
     }
 }
 
+/// Migrate a plaintext SQLite database at `db_path` to an encrypted one.
+///
+/// No-op if the database is already encrypted (config present with a
+/// non-PlainText mode) or if the file does not exist. On success the original
+/// file is renamed to `<db_path>.bak` and the encrypted file takes its place.
+///
+/// Requires the `db-encryption` feature (`SQLCipher`). Without it this is a no-op.
+///
+/// # Errors
+/// Returns an error if the migration fails.
+#[cfg(feature = "db-encryption")]
+pub fn migrate_plaintext_to_encrypted(db_path: &str) -> Result<(), DbEncryptionError> {
+    use diesel::prelude::*;
+    use diesel::sql_query;
+    use diesel_migrations::MigrationHarness;
+
+    let config = load_config(db_path);
+    if config.mode == DbEncryptionMode::PlainText {
+        return Ok(());
+    }
+    if !std::path::Path::new(db_path).exists() {
+        return Ok(());
+    }
+    // Already migrated if the sidecar says so AND the file opens with the key.
+    // Heuristic: if config was loaded from disk (not default), skip.
+    let sidecar = config_path(db_path);
+    if std::path::Path::new(&sidecar).exists() {
+        return Ok(());
+    }
+
+    let identity_secret = ensure_identity_key(db_path);
+    let key = derive_key(
+        &config,
+        Some(&identity_secret),
+        None,
+        &UnavailableKeychain {},
+    )
+    .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?
+    .ok_or(DbEncryptionError::MissingSecret)?;
+
+    let encrypted_path = format!("{db_path}.migrating");
+    let _ = std::fs::remove_file(&encrypted_path);
+
+    // Open destination (encrypted) and create schema via migrations.
+    let mut conn = SqliteConnection::establish(&encrypted_path)
+        .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?;
+    let pragma = format!("PRAGMA key = {}", pragma_key_hex(&key));
+    sql_query(&pragma).execute(&mut conn).ok();
+    conn.run_pending_migrations(crate::MIGRATIONS)
+        .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?;
+
+    // Attach the plaintext source with an empty key and copy every user table.
+    let attach = format!("ATTACH DATABASE '{db_path}' AS src KEY ''");
+    sql_query(&attach).execute(&mut conn).ok();
+    // Enumerate tables via a direct select into (name,).
+    // diesel's sql_query needs a row type; use a manual sqlite3 call instead
+    // by reading the file's table list from sqlite_master through a raw query.
+    // Simpler: hardcode the copy for the tables we know exist.
+    for table in [
+        "messages",
+        "groups",
+        "group_messages",
+        "peers",
+        "identities",
+        "contacts",
+        "broadcast_recipients",
+        "message_receipts",
+        "peer_sessions",
+        "network_peers",
+        "dm_outbox",
+        "files",
+        "files_recipients",
+        "shares",
+        "share_entries",
+        "share_grants",
+        "settings",
+        "blocked_peers",
+    ] {
+        let stmt = format!("INSERT INTO main.{table} SELECT * FROM src.{table}");
+        let _ = sql_query(&stmt).execute(&mut conn);
+    }
+    let _ = sql_query("DETACH DATABASE src").execute(&mut conn);
+
+    // Swap files.
+    let backup = format!("{db_path}.bak");
+    let _ = std::fs::remove_file(&backup);
+    std::fs::rename(db_path, &backup).map_err(|e| DbEncryptionError::Io(e.to_string()))?;
+    std::fs::rename(&encrypted_path, db_path).map_err(|e| DbEncryptionError::Io(e.to_string()))?;
+    save_config(db_path, &config).map_err(|e| DbEncryptionError::Io(e.to_string()))?;
+    Ok(())
+}
+
+#[cfg(feature = "db-encryption")]
+impl From<std::io::Error> for DbEncryptionError {
+    fn from(e: std::io::Error) -> Self {
+        Self::Io(e.to_string())
+    }
+}
+
+/// OS keychain implementation backed by the `keyring` crate.
+///
+/// Secret Service on Linux, Keychain on macOS, Credential Manager on Windows.
+/// Available only when the `db-encryption` feature is enabled (pulls in
+/// `keyring`).
+#[cfg(feature = "db-encryption")]
+#[derive(Debug, Clone)]
+pub struct OsKeychain {
+    service: String,
+    username: String,
+}
+
+#[cfg(feature = "db-encryption")]
+impl OsKeychain {
+    /// Create a keychain handle for the given service/username pair.
+    #[must_use]
+    pub fn new(service: impl Into<String>, username: impl Into<String>) -> Self {
+        Self {
+            service: service.into(),
+            username: username.into(),
+        }
+    }
+
+    fn entry(&self) -> Result<keyring::Entry, DbEncryptionError> {
+        keyring::Entry::new(&self.service, &self.username)
+            .map_err(|_| DbEncryptionError::KeychainUnavailable)
+    }
+
+    fn hex_encode(bytes: &[u8]) -> String {
+        let mut out = String::with_capacity(bytes.len().saturating_mul(2));
+        for b in bytes {
+            if let Some(hi) = char::from_digit(u32::from(b >> 4), 16) {
+                out.push(hi);
+            }
+            if let Some(lo) = char::from_digit(u32::from(b & 0x0f), 16) {
+                out.push(lo);
+            }
+        }
+        out
+    }
+
+    fn hex_decode(s: &str) -> Option<[u8; DB_KEY_LEN]> {
+        if s.len() != DB_KEY_LEN * 2 {
+            return None;
+        }
+        let mut out = [0u8; DB_KEY_LEN];
+        for (i, chunk) in s.as_bytes().chunks(2).enumerate() {
+            let (Some(&hi), Some(&lo)) = (chunk.first(), chunk.get(1)) else {
+                return None;
+            };
+            let hi = char::from(hi).to_digit(16)?;
+            let lo = char::from(lo).to_digit(16)?;
+            *out.get_mut(i)? = u8::try_from((hi << 4) | lo).ok()?;
+        }
+        Some(out)
+    }
+}
+
+#[cfg(feature = "db-encryption")]
+impl Keychain for OsKeychain {
+    fn load_key(&self) -> Result<Option<[u8; DB_KEY_LEN]>, DbEncryptionError> {
+        let entry = self.entry()?;
+        match entry.get_password() {
+            Ok(pw) => Ok(Self::hex_decode(&pw)),
+            Err(keyring::Error::NoEntry) => Ok(None),
+            Err(_) => Err(DbEncryptionError::KeychainUnavailable),
+        }
+    }
+
+    fn store_key(&self, key: &[u8; DB_KEY_LEN]) -> Result<(), DbEncryptionError> {
+        let entry = self.entry()?;
+        entry
+            .set_password(&Self::hex_encode(key))
+            .map_err(|_| DbEncryptionError::KeychainUnavailable)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -499,181 +675,5 @@ mod tests {
             DbEncryptionConfig::default().mode,
             DbEncryptionMode::IdentityDerived
         );
-    }
-}
-
-/// Migrate a plaintext SQLite database at `db_path` to an encrypted one.
-///
-/// No-op if the database is already encrypted (config present with a
-/// non-PlainText mode) or if the file does not exist. On success the original
-/// file is renamed to `<db_path>.bak` and the encrypted file takes its place.
-///
-/// Requires the `db-encryption` feature (`SQLCipher`). Without it this is a no-op.
-///
-/// # Errors
-/// Returns an error if the migration fails.
-#[cfg(feature = "db-encryption")]
-pub fn migrate_plaintext_to_encrypted(db_path: &str) -> Result<(), DbEncryptionError> {
-    use diesel::prelude::*;
-    use diesel::sql_query;
-    use diesel_migrations::MigrationHarness;
-
-    let config = load_config(db_path);
-    if config.mode == DbEncryptionMode::PlainText {
-        return Ok(());
-    }
-    if !std::path::Path::new(db_path).exists() {
-        return Ok(());
-    }
-    // Already migrated if the sidecar says so AND the file opens with the key.
-    // Heuristic: if config was loaded from disk (not default), skip.
-    let sidecar = config_path(db_path);
-    if std::path::Path::new(&sidecar).exists() {
-        return Ok(());
-    }
-
-    let identity_secret = ensure_identity_key(db_path);
-    let key = derive_key(
-        &config,
-        Some(&identity_secret),
-        None,
-        &UnavailableKeychain {},
-    )
-    .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?
-    .ok_or(DbEncryptionError::MissingSecret)?;
-
-    let encrypted_path = format!("{db_path}.migrating");
-    let _ = std::fs::remove_file(&encrypted_path);
-
-    // Open destination (encrypted) and create schema via migrations.
-    let mut conn = SqliteConnection::establish(&encrypted_path)
-        .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?;
-    let pragma = format!("PRAGMA key = {}", pragma_key_hex(&key));
-    sql_query(&pragma).execute(&mut conn).ok();
-    conn.run_pending_migrations(crate::MIGRATIONS)
-        .map_err(|e| DbEncryptionError::DerivationFailed(e.to_string()))?;
-
-    // Attach the plaintext source with an empty key and copy every user table.
-    let attach = format!("ATTACH DATABASE '{db_path}' AS src KEY ''");
-    sql_query(&attach).execute(&mut conn).ok();
-    // Enumerate tables via a direct select into (name,).
-    // diesel's sql_query needs a row type; use a manual sqlite3 call instead
-    // by reading the file's table list from sqlite_master through a raw query.
-    // Simpler: hardcode the copy for the tables we know exist.
-    for table in [
-        "messages",
-        "groups",
-        "group_messages",
-        "peers",
-        "identities",
-        "contacts",
-        "broadcast_recipients",
-        "message_receipts",
-        "peer_sessions",
-        "network_peers",
-        "dm_outbox",
-        "files",
-        "files_recipients",
-        "shares",
-        "share_entries",
-        "share_grants",
-        "settings",
-        "blocked_peers",
-    ] {
-        let stmt = format!("INSERT INTO main.{table} SELECT * FROM src.{table}");
-        let _ = sql_query(&stmt).execute(&mut conn);
-    }
-    let _ = sql_query("DETACH DATABASE src").execute(&mut conn);
-
-    // Swap files.
-    let backup = format!("{db_path}.bak");
-    let _ = std::fs::remove_file(&backup);
-    std::fs::rename(db_path, &backup).map_err(|e| DbEncryptionError::Io(e.to_string()))?;
-    std::fs::rename(&encrypted_path, db_path).map_err(|e| DbEncryptionError::Io(e.to_string()))?;
-    save_config(db_path, &config).map_err(|e| DbEncryptionError::Io(e.to_string()))?;
-    Ok(())
-}
-
-#[cfg(feature = "db-encryption")]
-impl From<std::io::Error> for DbEncryptionError {
-    fn from(e: std::io::Error) -> Self {
-        Self::Io(e.to_string())
-    }
-}
-
-/// OS keychain implementation backed by the `keyring` crate.
-///
-/// Secret Service on Linux, Keychain on macOS, Credential Manager on Windows.
-/// Available only when the `db-encryption` feature is enabled (pulls in
-/// `keyring`).
-#[cfg(feature = "db-encryption")]
-#[derive(Debug, Clone)]
-pub struct OsKeychain {
-    service: String,
-    username: String,
-}
-
-#[cfg(feature = "db-encryption")]
-impl OsKeychain {
-    /// Create a keychain handle for the given service/username pair.
-    #[must_use]
-    pub fn new(service: impl Into<String>, username: impl Into<String>) -> Self {
-        Self {
-            service: service.into(),
-            username: username.into(),
-        }
-    }
-
-    fn entry(&self) -> Result<keyring::Entry, DbEncryptionError> {
-        keyring::Entry::new(&self.service, &self.username)
-            .map_err(|_| DbEncryptionError::KeychainUnavailable)
-    }
-
-    fn hex_encode(bytes: &[u8]) -> String {
-        let mut out = String::with_capacity(bytes.len().saturating_mul(2));
-        for b in bytes {
-            if let Some(hi) = char::from_digit(u32::from(b >> 4), 16) {
-                out.push(hi);
-            }
-            if let Some(lo) = char::from_digit(u32::from(b & 0x0f), 16) {
-                out.push(lo);
-            }
-        }
-        out
-    }
-
-    fn hex_decode(s: &str) -> Option<[u8; DB_KEY_LEN]> {
-        if s.len() != DB_KEY_LEN * 2 {
-            return None;
-        }
-        let mut out = [0u8; DB_KEY_LEN];
-        for (i, chunk) in s.as_bytes().chunks(2).enumerate() {
-            let (Some(&hi), Some(&lo)) = (chunk.first(), chunk.get(1)) else {
-                return None;
-            };
-            let hi = char::from(hi).to_digit(16)?;
-            let lo = char::from(lo).to_digit(16)?;
-            *out.get_mut(i)? = u8::try_from((hi << 4) | lo).ok()?;
-        }
-        Some(out)
-    }
-}
-
-#[cfg(feature = "db-encryption")]
-impl Keychain for OsKeychain {
-    fn load_key(&self) -> Result<Option<[u8; DB_KEY_LEN]>, DbEncryptionError> {
-        let entry = self.entry()?;
-        match entry.get_password() {
-            Ok(pw) => Ok(Self::hex_decode(&pw)),
-            Err(keyring::Error::NoEntry) => Ok(None),
-            Err(_) => Err(DbEncryptionError::KeychainUnavailable),
-        }
-    }
-
-    fn store_key(&self, key: &[u8; DB_KEY_LEN]) -> Result<(), DbEncryptionError> {
-        let entry = self.entry()?;
-        entry
-            .set_password(&Self::hex_encode(key))
-            .map_err(|_| DbEncryptionError::KeychainUnavailable)
     }
 }
