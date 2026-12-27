@@ -456,20 +456,38 @@ abstract class NodeApi {
   Future<String> serviceNotRunningPlaceholder();
   Future<String> offlineLabel();
   Future<String> noSharesYetPlaceholder();
+
+  /// Synchronous variant of [noSharesYetPlaceholder]; `null` means a cold remote miss.
+  String? noSharesYetPlaceholderSync();
   Future<String> emptyGroupListPlaceholder();
   Future<String> noFriendsYetPlaceholder();
   Future<String> noPendingFriendRequestsPlaceholder();
   Future<String> noDiscoveredPeersPlaceholder();
   Future<String> contactsEmptyPlaceholder({required bool searchActive});
   Future<String> noShareManifestPlaceholder();
+
+  /// Synchronous variant of [noShareManifestPlaceholder]; `null` means a cold remote miss.
+  String? noShareManifestPlaceholderSync();
   Future<String> shareManifestEmptyPlaceholder();
+
+  /// Synchronous variant of [shareManifestEmptyPlaceholder]; `null` means a cold remote miss.
+  String? shareManifestEmptyPlaceholderSync();
   Future<String> noShareGrantsPlaceholder();
+
+  /// Synchronous variant of [noShareGrantsPlaceholder]; `null` means a cold remote miss.
+  String? noShareGrantsPlaceholderSync();
   Future<String> shareNetworkNoPeersPlaceholder();
   Future<String> shareDiscoveryNoPeersPlaceholder();
   Future<String> shareDiscoveryNoOffersPlaceholder();
   Future<String> shareLocalRootNotBound();
   Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers});
+
+  /// Synchronous variant of [emptySharesHintNeutral]; `null` means a cold remote miss.
+  String? emptySharesHintNeutralSync({required bool hasDiscoveredOffers});
   Future<String> shareLastEventLabel({required String notice});
+
+  /// Synchronous variant of [shareLastEventLabel]; `null` means a cold remote miss.
+  String? shareLastEventLabelSync({required String notice});
   Future<String> noDmMessagesPlaceholder();
   Future<String> noGroupMessagesPlaceholder();
   Future<String?> unreadCountLabel({required int count});

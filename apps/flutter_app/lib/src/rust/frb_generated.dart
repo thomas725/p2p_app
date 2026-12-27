@@ -251,7 +251,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiNoticesEmptyGroupListPlaceholder();
 
-  Future<String> crateApiNoticesEmptySharesHintNeutral({
+  String crateApiNoticesEmptySharesHintNeutral({
     required bool hasDiscoveredOffers,
   });
 
@@ -569,11 +569,11 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiNoticesFriendNoPendingFriendRequestsPlaceholder();
 
-  Future<String> crateApiNoticesNoShareGrantsPlaceholder();
+  String crateApiNoticesNoShareGrantsPlaceholder();
 
-  Future<String> crateApiNoticesNoShareManifestPlaceholder();
+  String crateApiNoticesNoShareManifestPlaceholder();
 
-  Future<String> crateApiNoticesNoSharesYetPlaceholder();
+  String crateApiNoticesNoSharesYetPlaceholder();
 
   Future<String> crateApiNoticesOfflineLabel();
 
@@ -852,9 +852,7 @@ abstract class RustLibApi extends BaseApi {
 
   String crateApiSharesShareKindLabel({required String kind});
 
-  Future<String> crateApiNoticesShareShareLastEventLabel({
-    required String notice,
-  });
+  String crateApiNoticesShareShareLastEventLabel({required String notice});
 
   String crateApiSharesShareListMeta({
     required String kind,
@@ -868,7 +866,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<String> crateApiNoticesShareShareManifestEmptyNotice();
 
-  Future<String> crateApiNoticesShareShareManifestEmptyPlaceholder();
+  String crateApiNoticesShareShareManifestEmptyPlaceholder();
 
   Future<String> crateApiNoticesShareShareManifestRefreshRequiredNotice();
 
@@ -2448,20 +2446,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesEmptySharesHintNeutral({
+  String crateApiNoticesEmptySharesHintNeutral({
     required bool hasDiscoveredOffers,
   }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_bool(hasDiscoveredOffers, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 47,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 47)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -5617,17 +5610,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesNoShareGrantsPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesNoShareGrantsPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 151,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -5647,17 +5639,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesNoShareManifestPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesNoShareManifestPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 152,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -5677,17 +5668,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesNoSharesYetPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesNoSharesYetPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 153,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -8093,20 +8083,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "share_kind_label", argNames: ["kind"]);
 
   @override
-  Future<String> crateApiNoticesShareShareLastEventLabel({
-    required String notice,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesShareShareLastEventLabel({required String notice}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(notice, serializer);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 226,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -8252,17 +8239,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesShareShareManifestEmptyPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesShareShareManifestEmptyPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 231,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,

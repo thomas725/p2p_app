@@ -51,40 +51,6 @@ class ShareList extends StatefulWidget {
 }
 
 class _ShareListState extends State<ShareList> {
-  late Future<List<String>> _emptyStateFuture;
-  Future<String>? _lastEventFuture;
-  String? _lastEventNotice;
-
-  @override
-  void initState() {
-    super.initState();
-    _emptyStateFuture = _loadEmptyState();
-    _syncLastEventFuture();
-  }
-
-  @override
-  void didUpdateWidget(covariant ShareList oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.hasDiscoveredOffers != widget.hasDiscoveredOffers) {
-      _emptyStateFuture = _loadEmptyState();
-    }
-    if (oldWidget.notice != widget.notice) {
-      _syncLastEventFuture();
-    }
-  }
-
-  void _syncLastEventFuture() {
-    final notice = widget.notice;
-    if (notice == null || notice.isEmpty) {
-      _lastEventNotice = null;
-      _lastEventFuture = null;
-      return;
-    }
-    if (_lastEventNotice == notice && _lastEventFuture != null) return;
-    _lastEventNotice = notice;
-    _lastEventFuture = nodeApi.shareLastEventLabel(notice: notice);
-  }
-
   String _shareListMeta(MobileShare share) {
     try {
       return nodeApi.shareListMetaSync(
@@ -105,13 +71,6 @@ class _ShareListState extends State<ShareList> {
       );
     }
   }
-
-  Future<List<String>> _loadEmptyState() => Future.wait<String>([
-    nodeApi.noSharesYetPlaceholder(),
-    nodeApi.emptySharesHintNeutral(
-      hasDiscoveredOffers: widget.hasDiscoveredOffers,
-    ),
-  ]);
 
   @override
   Widget build(BuildContext context) {
@@ -156,12 +115,10 @@ class _ShareListState extends State<ShareList> {
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             color: cs.surfaceContainerHighest,
-            child: FutureBuilder<String>(
-              future: _lastEventFuture,
-              builder: (context, snapshot) => Text(
-                snapshot.data ?? shareLastEventLabelFallback(notice),
-                style: TextStyle(color: cs.onSurfaceVariant),
-              ),
+            child: Text(
+              nodeApi.shareLastEventLabelSync(notice: notice) ??
+                  shareLastEventLabelFallback(notice),
+              style: TextStyle(color: cs.onSurfaceVariant),
             ),
           ),
         Expanded(
@@ -176,13 +133,15 @@ class _ShareListState extends State<ShareList> {
                         color: Colors.grey[400],
                       ),
                       const SizedBox(height: 8),
-                      FutureBuilder<List<String>>(
-                        future: _emptyStateFuture,
-                        builder: (context, snapshot) {
+                      Builder(
+                        builder: (context) {
                           final title =
-                              snapshot.data?[0] ?? noSharesYetFallback();
+                              nodeApi.noSharesYetPlaceholderSync() ??
+                              noSharesYetFallback();
                           final hint =
-                              snapshot.data?[1] ??
+                              nodeApi.emptySharesHintNeutralSync(
+                                hasDiscoveredOffers: widget.hasDiscoveredOffers,
+                              ) ??
                               emptySharesHintNeutralFallback(
                                 hasDiscoveredOffers: widget.hasDiscoveredOffers,
                               );

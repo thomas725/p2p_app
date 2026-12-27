@@ -569,7 +569,11 @@ class FrbNodeApi implements NodeApi {
   Future<String> offlineLabel() => bridge.offlineLabel();
 
   @override
-  Future<String> noSharesYetPlaceholder() => bridge.noSharesYetPlaceholder();
+  Future<String> noSharesYetPlaceholder() async =>
+      bridge.noSharesYetPlaceholder();
+
+  @override
+  String? noSharesYetPlaceholderSync() => bridge.noSharesYetPlaceholder();
 
   @override
   Future<String> emptyGroupListPlaceholder() async =>
@@ -590,16 +594,27 @@ class FrbNodeApi implements NodeApi {
       searchActive ? 'No contacts match.' : 'No contacts yet.';
 
   @override
-  Future<String> noShareManifestPlaceholder() =>
+  Future<String> noShareManifestPlaceholder() async =>
       bridge.noShareManifestPlaceholder();
 
   @override
-  Future<String> shareManifestEmptyPlaceholder() =>
+  String? noShareManifestPlaceholderSync() =>
+      bridge.noShareManifestPlaceholder();
+
+  @override
+  Future<String> shareManifestEmptyPlaceholder() async =>
       notices_share.shareManifestEmptyPlaceholder();
 
   @override
-  Future<String> noShareGrantsPlaceholder() =>
+  String? shareManifestEmptyPlaceholderSync() =>
+      notices_share.shareManifestEmptyPlaceholder();
+
+  @override
+  Future<String> noShareGrantsPlaceholder() async =>
       bridge.noShareGrantsPlaceholder();
+
+  @override
+  String? noShareGrantsPlaceholderSync() => bridge.noShareGrantsPlaceholder();
 
   @override
   Future<String> shareNetworkNoPeersPlaceholder() =>
@@ -618,11 +633,21 @@ class FrbNodeApi implements NodeApi {
       notices_share.shareLocalRootNotBound();
 
   @override
-  Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
+  Future<String> emptySharesHintNeutral({
+    required bool hasDiscoveredOffers,
+  }) async =>
       bridge.emptySharesHintNeutral(hasDiscoveredOffers: hasDiscoveredOffers);
 
   @override
-  Future<String> shareLastEventLabel({required String notice}) =>
+  String? emptySharesHintNeutralSync({required bool hasDiscoveredOffers}) =>
+      bridge.emptySharesHintNeutral(hasDiscoveredOffers: hasDiscoveredOffers);
+
+  @override
+  Future<String> shareLastEventLabel({required String notice}) async =>
+      notices_share.shareLastEventLabel(notice: notice);
+
+  @override
+  String? shareLastEventLabelSync({required String notice}) =>
       notices_share.shareLastEventLabel(notice: notice);
 
   @override

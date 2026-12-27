@@ -239,13 +239,11 @@ Future<String> sharePublishSelectFilesHint() =>
     RustLib.instance.api.crateApiNoticesShareSharePublishSelectFilesHint();
 
 /// Label for the latest share-lane event.
-Future<String> shareLastEventLabel({required String notice}) => RustLib
-    .instance
-    .api
+String shareLastEventLabel({required String notice}) => RustLib.instance.api
     .crateApiNoticesShareShareLastEventLabel(notice: notice);
 
 /// Placeholder shown when a share manifest has no entries.
-Future<String> shareManifestEmptyPlaceholder() =>
+String shareManifestEmptyPlaceholder() =>
     RustLib.instance.api.crateApiNoticesShareShareManifestEmptyPlaceholder();
 
 /// Placeholder shown when share network actions have no connected peers.

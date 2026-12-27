@@ -5,23 +5,23 @@
 | Metric                |                Value |
 |:----------------------|:---------------------|
 | Total Rust Files      |                  210 |
-| Total Rust Lines      |               66,264 |
-| Total Rust Chars      |            2,505,108 |
+| Total Rust Lines      |               66,237 |
+| Total Rust Chars      |            2,504,603 |
 | Avg Lines/Rust File   |                  315 |
-| Avg Chars/Rust File   |               11,929 |
+| Avg Chars/Rust File   |               11,926 |
 | Total Dart Files      |                   99 |
-| Total Dart Lines      |               44,098 |
-| Total Dart Chars      |            1,410,013 |
+| Total Dart Lines      |               44,133 |
+| Total Dart Chars      |            1,411,529 |
 | Avg Lines/Dart File   |                  445 |
-| Avg Chars/Dart File   |               14,242 |
-| Covered Dart Lines    | 6,484 / 15,145 (43%) |
+| Avg Chars/Dart File   |               14,257 |
+| Covered Dart Lines    | 6,373 / 14,918 (43%) |
 | Total Kotlin Files    |                    5 |
 | Total Kotlin Lines    |                1,066 |
 | Total Kotlin Chars    |               39,756 |
 | Avg Lines/Kotlin File |                  213 |
 | Avg Chars/Kotlin File |                7,951 |
 
-**Grand Total:** 314 files, 111,428 lines, 3,954,877 characters
+**Grand Total:** 314 files, 111,436 lines, 3,955,888 characters
 
 ## Rust Source Files
 
@@ -43,7 +43,7 @@
 | src                     | file_transfer.rs         |     5 | 17881 |   451 |        - |       - | Source file                                        |
 | src                     | files.rs                 |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                   |     4 |  9654 |   284 |        - |       - | Formatting & display utilities                     |
-| src                     | frb_generated.rs         |     7 | 582508 | 14325 |        - |       - | flutter_rust_bridge codegen                        |
+| src                     | frb_generated.rs         |     7 | 581799 | 14292 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs        |     6 | 23104 |   631 |        - |       - | Source file                                        |
 | src                     | groups.rs                |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs              |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
@@ -81,8 +81,8 @@
 | src/api                 | shares.rs                |     3 | 18146 |   509 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/api/notices         | friend.rs                |     1 |  3382 |   101 |        - |       - | Source file                                        |
 | src/api/notices         | message.rs               |     1 |  2493 |    77 |        - |       - | Source file                                        |
-| src/api/notices         | mod.rs                   |     1 |  9030 |   290 |        - |       - | Module declarations                                |
-| src/api/notices         | share.rs                 |     2 |  9419 |   278 |        - |       - | Source file                                        |
+| src/api/notices         | mod.rs                   |     1 |  9166 |   294 |        - |       - | Module declarations                                |
+| src/api/notices         | share.rs                 |     2 |  9487 |   280 |        - |       - | Source file                                        |
 | src/behavior            | wire.rs                  |     3 | 20391 |   507 |        - |       - | Source file                                        |
 | src/bin                 | p2p_chat.rs              |     7 |  8639 |   243 |        - |       - | CLI chat application                               |
 | src/bin                 | p2p_chat_server.rs       |     4 |  5335 |   150 |        - |       - | Headless node + web server entry point             |
@@ -238,7 +238,7 @@
 | src/web                 | shares.rs                |     1 |  3542 |   150 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 210 files, 66,264 lines, 2,505,108 characters
+**Total:** 210 files, 66,237 lines, 2,504,603 characters
 
 ## Rust Test Files
 
@@ -352,26 +352,26 @@
 |:-------------|:----------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
 | lib          | main.dart                         |     5 |  3163 |   108 |       40 |  50.00% | Flutter app entry point          |
 | lib          | chat_message_ext.dart             |     3 |  2342 |    60 |       25 | 100.00% | Hand-written message helpers     |
-| lib          | frb_node_api.dart                 |     5 | 45862 |  1506 |      550 |  13.27% | In-process FRB transport         |
-| lib          | http_node_api.dart                |     9 | 84822 |  2655 |     1105 |  47.51% | WebSocket/HTTP transport         |
+| lib          | frb_node_api.dart                 |     5 | 46612 |  1531 |      533 |  13.32% | In-process FRB transport         |
+| lib          | http_node_api.dart                |     9 | 86865 |  2713 |     1025 |  42.54% | WebSocket/HTTP transport         |
 | lib          | location_json.dart                |     5 |  2337 |    60 |       37 |   0.00% | Dart source file                 |
-| lib          | node_api.dart                     |     4 | 47113 |  1226 |       46 | 100.00% | Transport-agnostic node API      |
+| lib          | node_api.dart                     |     4 | 47966 |  1244 |       46 | 100.00% | Transport-agnostic node API      |
 | lib          | node_transport.dart               |     4 |  3390 |   105 |       27 |   0.00% | Duplex transport abstraction     |
 | lib          | shares_json.dart                  |     5 |  3822 |   106 |       64 |  93.75% | Dart source file                 |
 | lib/src/rust | identity.dart                     |     3 |  9443 |   242 |       46 |   4.35% | Dart source file                 |
 | lib/src/rust | interop.dart                      |     2 |  2271 |    64 |       10 |   0.00% | Dart source file                 |
 | lib/src/rust | location.dart                     |     2 |  5640 |   151 |       26 |   0.00% | Dart source file                 |
 | lib/src/rust | messaging.dart                    |     5 | 12442 |   347 |       71 |   0.00% | Dart source file                 |
-| lib/src/rust | node.dart                         |     3 |  9878 |   252 |       59 |  18.64% | Dart source file                 |
+| lib/src/rust | node.dart                         |     3 |  9878 |   252 |       59 |  15.25% | Dart source file                 |
 | lib/src/rust | friend.dart                       |     3 |  4022 |    97 |       54 |   0.00% | Dart source file                 |
 | lib/src/rust | message.dart                      |     4 |  3112 |    75 |       37 |   5.41% | Dart source file                 |
-| lib/src/rust | share.dart                        |     3 | 10902 |   265 |      120 |  18.33% | Dart source file                 |
-| lib/src/rust | notices.dart                      |     3 |  9524 |   227 |      108 |   7.41% | Dart source file                 |
-| lib/src/rust | shares.dart                       |     5 | 17153 |   523 |      130 |  11.54% | Dart source file                 |
+| lib/src/rust | share.dart                        |     3 | 10876 |   263 |      120 |  18.33% | Dart source file                 |
+| lib/src/rust | notices.dart                      |     3 |  9492 |   227 |      108 |   7.41% | Dart source file                 |
+| lib/src/rust | shares.dart                       |     5 | 17153 |   523 |      118 |  12.71% | Dart source file                 |
 | lib/src/rust | api.dart                          |     0 |   209 |     7 |        - |       - | FRB API bindings (generated)     |
 | lib/src/rust | connected.dart                    |     5 |  1601 |    49 |       10 |  10.00% | Dart source file                 |
 | lib/src/rust | direct_invite.dart                |     5 |  2420 |    83 |       24 |   8.33% | Dart source file                 |
-| lib/src/rust | frb_generated.dart                |     7 | 424787 | 13962 |     5429 |   0.04% | flutter_rust_bridge codegen      |
+| lib/src/rust | frb_generated.dart                |     7 | 424468 | 13948 |     5351 |   0.04% | flutter_rust_bridge codegen      |
 | lib/src/rust | frb_generated.io.dart             |     5 | 43706 |  1688 |       19 |   0.00% | FRB IO bindings (generated)      |
 | lib/src/rust | frb_generated.web.dart            |     4 | 41454 |  1672 |        - |       - | FRB web bindings (generated)     |
 | lib/src/rust | track.dart                        |     5 |  2792 |    88 |       25 |   4.00% | Dart source file                 |
@@ -379,7 +379,7 @@
 | lib/src/rust | mobile_api.dart                   |     5 | 22921 |   670 |      202 |  15.84% | Mobile API bindings (generated)  |
 | lib/src/rust | mobile_node.dart                  |     5 | 16830 |   538 |      166 |   4.22% | Mobile node bindings (generated) |
 | lib/src/rust | quality.dart                      |     5 |  2255 |    70 |       19 |   5.26% | Dart source file                 |
-| lib/src/rust | net_diag.dart                     |     5 |  8695 |   271 |       88 |   1.14% | Dart source file                 |
+| lib/src/rust | net_diag.dart                     |     5 |  8695 |   271 |       80 |   1.25% | Dart source file                 |
 | lib/src/rust | network_config.dart               |     5 |  1182 |    43 |       10 |  10.00% | Dart source file                 |
 | lib/src/rust | notifications.dart                |     5 |  2232 |    76 |       23 |   8.70% | Dart source file                 |
 | lib/src/rust | reactions.dart                    |     5 |  1113 |    37 |        9 |  11.11% | Dart source file                 |
@@ -411,14 +411,14 @@
 | lib          | nav_bar.dart                      |     3 |  1252 |    34 |        5 | 100.00% | Tab navigation bar               |
 | lib          | peer_info.dart                    |     9 | 18097 |   529 |      191 |  92.15% | Peer Info screen                 |
 | lib          | peer_nickname_dialog.dart         |     9 |  2641 |    91 |       39 |  92.31% | Dart source file                 |
-| lib          | settings.dart                     |    13 | 51203 |  1553 |      684 |  91.81% | Settings screen                  |
+| lib          | settings.dart                     |    13 | 51203 |  1553 |      687 |  91.41% | Settings screen                  |
 | lib          | settings_dialogs.dart             |    11 |  5926 |   187 |       66 |  89.39% | Dart source file                 |
 | lib          | settings_network_peer_dialog.dart |    10 |  4098 |   148 |       52 |  92.31% | Dart source file                 |
-| lib          | settings_sections.dart            |    14 | 13300 |   396 |      156 |  92.95% | Dart source file                 |
-| lib          | share_detail.dart                 |    11 | 38264 |  1153 |      539 |  86.09% | Dart source file                 |
+| lib          | settings_sections.dart            |    14 | 13300 |   396 |      152 |  89.47% | Dart source file                 |
+| lib          | share_detail.dart                 |    11 | 37625 |  1144 |      517 |  88.20% | Dart source file                 |
 | lib          | share_detail_dialogs.dart         |    10 |  7491 |   249 |      110 |  98.18% | Dart source file                 |
 | lib          | share_discovery.dart              |    11 |  9012 |   277 |      118 |  85.59% | Dart source file                 |
-| lib          | share_list.dart                   |    16 | 14904 |   447 |      174 |  91.95% | Dart source file                 |
+| lib          | share_list.dart                   |    16 | 13790 |   406 |      165 |  96.36% | Dart source file                 |
 | lib          | share_network.dart                |    11 |  5957 |   178 |       73 | 100.00% | Dart source file                 |
 | lib          | share_publish.dart                |     9 | 12842 |   395 |      178 |  93.26% | Dart source file                 |
 | lib          | attachments.dart                  |     4 |  3656 |    92 |       25 |  48.00% | File picker & opener seams       |
@@ -450,13 +450,13 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |       15 |  86.67% | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 99 files, 44,098 lines, 1,410,013 characters (6484/15145 testable lines covered, 43%)
+**Total:** 99 files, 44,133 lines, 1,411,529 characters (6373/14918 testable lines covered, 43%)
 
 ## Dart Test Files
 
 | Folder  | File                                    | Lines | Chars | Depth | Description                           |
 |:--------|:----------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                      |  3024 | 100347 |     6 | In-memory node fake                   |
+| helpers | fake_node_api.dart                      |  3046 | 101019 |     6 | In-memory node fake                   |
 | unit    | api_test.dart                           |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                   |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                     |    47 |  1429 |     4 | Dart test file                        |
@@ -526,7 +526,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 69 test files, 24,701 lines, 777,487 characters
+**Total:** 69 test files, 24,723 lines, 778,159 characters
 
 ## Kotlin Source Files
 

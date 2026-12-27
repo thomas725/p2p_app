@@ -140,6 +140,13 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _shareListMetaMemo = _SyncMemo<String>();
   final _SyncMemo<String> _dhtModeLabelMemo = _SyncMemo<String>();
   final _SyncMemo<String> _dhtModeSubtitleMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noSharesYetPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noShareManifestPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _shareManifestEmptyPlaceholderMemo =
+      _SyncMemo<String>();
+  final _SyncMemo<String> _noShareGrantsPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _emptySharesHintNeutralMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _shareLastEventLabelMemo = _SyncMemo<String>();
   String? _chatTopic;
 
   @override
@@ -1285,8 +1292,15 @@ class HttpNodeApi implements NodeApi {
   Future<String> offlineLabel() async => await _call('offlineLabel') as String;
 
   @override
-  Future<String> noSharesYetPlaceholder() async =>
-      await _call('noSharesYetPlaceholder') as String;
+  Future<String> noSharesYetPlaceholder() =>
+      _noSharesYetPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noSharesYetPlaceholder') as String,
+      );
+
+  @override
+  String? noSharesYetPlaceholderSync() =>
+      _noSharesYetPlaceholderMemo.sync('value', noSharesYetPlaceholder);
 
   @override
   Future<String> emptyGroupListPlaceholder() async =>
@@ -1310,16 +1324,40 @@ class HttpNodeApi implements NodeApi {
           as String;
 
   @override
-  Future<String> noShareManifestPlaceholder() async =>
-      await _call('noShareManifestPlaceholder') as String;
+  Future<String> noShareManifestPlaceholder() =>
+      _noShareManifestPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noShareManifestPlaceholder') as String,
+      );
 
   @override
-  Future<String> shareManifestEmptyPlaceholder() async =>
-      await _call('shareManifestEmptyPlaceholder') as String;
+  String? noShareManifestPlaceholderSync() =>
+      _noShareManifestPlaceholderMemo.sync('value', noShareManifestPlaceholder);
 
   @override
-  Future<String> noShareGrantsPlaceholder() async =>
-      await _call('noShareGrantsPlaceholder') as String;
+  Future<String> shareManifestEmptyPlaceholder() =>
+      _shareManifestEmptyPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('shareManifestEmptyPlaceholder') as String,
+      );
+
+  @override
+  String? shareManifestEmptyPlaceholderSync() =>
+      _shareManifestEmptyPlaceholderMemo.sync(
+        'value',
+        shareManifestEmptyPlaceholder,
+      );
+
+  @override
+  Future<String> noShareGrantsPlaceholder() =>
+      _noShareGrantsPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noShareGrantsPlaceholder') as String,
+      );
+
+  @override
+  String? noShareGrantsPlaceholderSync() =>
+      _noShareGrantsPlaceholderMemo.sync('value', noShareGrantsPlaceholder);
 
   @override
   Future<String> shareNetworkNoPeersPlaceholder() async =>
@@ -1338,17 +1376,37 @@ class HttpNodeApi implements NodeApi {
       await _call('shareLocalRootNotBound') as String;
 
   @override
-  Future<String> emptySharesHintNeutral({
-    required bool hasDiscoveredOffers,
-  }) async =>
-      await _call('emptySharesHintNeutral', {
-            'hasDiscoveredOffers': hasDiscoveredOffers,
-          })
-          as String;
+  Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
+      _emptySharesHintNeutralMemo.loadMemoized(
+        '$hasDiscoveredOffers',
+        () async =>
+            await _call('emptySharesHintNeutral', {
+                  'hasDiscoveredOffers': hasDiscoveredOffers,
+                })
+                as String,
+      );
 
   @override
-  Future<String> shareLastEventLabel({required String notice}) async =>
-      await _call('shareLastEventLabel', {'notice': notice}) as String;
+  String? emptySharesHintNeutralSync({required bool hasDiscoveredOffers}) =>
+      _emptySharesHintNeutralMemo.sync(
+        '$hasDiscoveredOffers',
+        () => emptySharesHintNeutral(hasDiscoveredOffers: hasDiscoveredOffers),
+      );
+
+  @override
+  Future<String> shareLastEventLabel({required String notice}) =>
+      _shareLastEventLabelMemo.loadMemoized(
+        notice,
+        () async =>
+            await _call('shareLastEventLabel', {'notice': notice}) as String,
+      );
+
+  @override
+  String? shareLastEventLabelSync({required String notice}) =>
+      _shareLastEventLabelMemo.sync(
+        notice,
+        () => shareLastEventLabel(notice: notice),
+      );
 
   @override
   Future<String> noDmMessagesPlaceholder() async =>

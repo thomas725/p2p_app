@@ -1495,6 +1495,9 @@ class FakeNodeApi implements NodeApi {
   }
 
   @override
+  String? noSharesYetPlaceholderSync() => noSharesYetFallback();
+
+  @override
   Future<String> emptyGroupListPlaceholder() =>
       Future.value('No groups yet. Create or join one!');
 
@@ -1531,6 +1534,10 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No manifest yet.');
   }
 
+  @override
+  String? noShareManifestPlaceholderSync() =>
+      noShareManifestPlaceholderFallback();
+
   Future<String> Function()? shareManifestEmptyPlaceholderOverride;
   @override
   Future<String> shareManifestEmptyPlaceholder() {
@@ -1540,6 +1547,10 @@ class FakeNodeApi implements NodeApi {
     return Future.value('The manifest is empty.');
   }
 
+  @override
+  String? shareManifestEmptyPlaceholderSync() =>
+      shareManifestEmptyPlaceholderFallback();
+
   Future<String> Function()? noShareGrantsPlaceholderOverride;
   @override
   Future<String> noShareGrantsPlaceholder() {
@@ -1548,6 +1559,9 @@ class FakeNodeApi implements NodeApi {
     if (override != null) return override();
     return Future.value('No explicit grants.');
   }
+
+  @override
+  String? noShareGrantsPlaceholderSync() => noShareGrantsPlaceholderFallback();
 
   Future<String> Function()? shareNetworkNoPeersPlaceholderOverride;
   @override
@@ -1605,6 +1619,10 @@ class FakeNodeApi implements NodeApi {
     );
   }
 
+  @override
+  String? emptySharesHintNeutralSync({required bool hasDiscoveredOffers}) =>
+      emptySharesHintNeutralFallback(hasDiscoveredOffers: hasDiscoveredOffers);
+
   Future<String> Function({required String notice})?
   shareLastEventLabelOverride;
   @override
@@ -1614,6 +1632,10 @@ class FakeNodeApi implements NodeApi {
     if (override != null) return override(notice: notice);
     return Future.value('Last event: $notice');
   }
+
+  @override
+  String? shareLastEventLabelSync({required String notice}) =>
+      shareLastEventLabelFallback(notice);
 
   Future<String> Function()? noDmMessagesPlaceholderOverride;
   @override

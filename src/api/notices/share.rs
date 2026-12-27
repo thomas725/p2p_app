@@ -243,12 +243,14 @@ pub fn share_publish_select_files_hint() -> String {
 
 /// Label for the latest share-lane event.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn share_last_event_label(notice: &str) -> String {
     crate::fmt::share_last_event_label(notice)
 }
 
 /// Placeholder shown when a share manifest has no entries.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn share_manifest_empty_placeholder() -> String {
     crate::fmt::share_manifest_empty_placeholder().to_owned()
 }

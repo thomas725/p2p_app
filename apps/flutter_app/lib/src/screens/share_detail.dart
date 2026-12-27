@@ -181,9 +181,6 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   String? _visibilityError;
   String? _folderError;
   bool _folderBusy = false;
-  late final Future<String> _noManifestPlaceholderFuture;
-  late final Future<String> _emptyManifestPlaceholderFuture;
-  late final Future<String> _noShareGrantsPlaceholderFuture;
   late final Future<String> _localRootNotBoundFuture;
   Future<String>? _lastEventFuture;
   String? _lastEventNotice;
@@ -197,9 +194,6 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
   void initState() {
     super.initState();
     _share = widget.share;
-    _noManifestPlaceholderFuture = nodeApi.noShareManifestPlaceholder();
-    _emptyManifestPlaceholderFuture = nodeApi.shareManifestEmptyPlaceholder();
-    _noShareGrantsPlaceholderFuture = nodeApi.noShareGrantsPlaceholder();
     _localRootNotBoundFuture = nodeApi.shareLocalRootNotBound();
     widget.shareRows?.addListener(_onShareRowsChanged);
     widget.notice?.addListener(_onNoticeChanged);
@@ -804,18 +798,16 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     final children = <Widget>[];
     if (manifest == null) {
       children.add(
-        FutureBuilder<String>(
-          future: _noManifestPlaceholderFuture,
-          builder: (context, snapshot) =>
-              Text(snapshot.data ?? noShareManifestPlaceholderFallback()),
+        Text(
+          nodeApi.noShareManifestPlaceholderSync() ??
+              noShareManifestPlaceholderFallback(),
         ),
       );
     } else if (manifest.entries.isEmpty) {
       children.add(
-        FutureBuilder<String>(
-          future: _emptyManifestPlaceholderFuture,
-          builder: (context, snapshot) =>
-              Text(snapshot.data ?? shareManifestEmptyPlaceholderFallback()),
+        Text(
+          nodeApi.shareManifestEmptyPlaceholderSync() ??
+              shareManifestEmptyPlaceholderFallback(),
         ),
       );
     } else {
@@ -1032,10 +1024,9 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     final children = <Widget>[];
     if (_grants.isEmpty) {
       children.add(
-        FutureBuilder<String>(
-          future: _noShareGrantsPlaceholderFuture,
-          builder: (context, snapshot) =>
-              Text(snapshot.data ?? noShareGrantsPlaceholderFallback()),
+        Text(
+          nodeApi.noShareGrantsPlaceholderSync() ??
+              noShareGrantsPlaceholderFallback(),
         ),
       );
     } else {

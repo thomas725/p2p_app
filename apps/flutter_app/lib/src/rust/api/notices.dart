@@ -7,19 +7,19 @@ import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Placeholder shown when no file shares exist.
-Future<String> noSharesYetPlaceholder() =>
+String noSharesYetPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoSharesYetPlaceholder();
 
 /// Placeholder shown when a share has no manifest yet.
-Future<String> noShareManifestPlaceholder() =>
+String noShareManifestPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoShareManifestPlaceholder();
 
 /// Placeholder shown when a private share has no explicit grants.
-Future<String> noShareGrantsPlaceholder() =>
+String noShareGrantsPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoShareGrantsPlaceholder();
 
 /// Neutral empty-shares hint for UIs without TUI keybindings.
-Future<String> emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
+String emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
     RustLib.instance.api.crateApiNoticesEmptySharesHintNeutral(
       hasDiscoveredOffers: hasDiscoveredOffers,
     );

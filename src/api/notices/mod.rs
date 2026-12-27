@@ -15,24 +15,28 @@ pub use friend::*;
 
 /// Placeholder shown when no file shares exist.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn no_shares_yet_placeholder() -> String {
     crate::fmt::no_shares_yet_placeholder().to_owned()
 }
 
 /// Placeholder shown when a share has no manifest yet.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn no_share_manifest_placeholder() -> String {
     crate::fmt::no_share_manifest_placeholder().to_owned()
 }
 
 /// Placeholder shown when a private share has no explicit grants.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn no_share_grants_placeholder() -> String {
     crate::fmt::no_share_grants_placeholder().to_owned()
 }
 
 /// Neutral empty-shares hint for UIs without TUI keybindings.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {
     crate::fmt::empty_shares_hint_neutral(has_discovered_offers).to_owned()
 }
