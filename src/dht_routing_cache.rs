@@ -109,13 +109,12 @@ fn upsert_one(
     source: &str,
     dial_succeeded: bool,
 ) -> color_eyre::Result<()> {
-    let addrs: Vec<Multiaddr> = addresses.to_vec();
-    if addrs.is_empty() {
+    if addresses.is_empty() {
         return Ok(());
     }
     let peer = peer_id.to_string();
     let now = now_naive();
-    let addresses_json = encode_addresses(&addrs);
+    let addresses_json = encode_addresses(addresses);
     let last_success = if dial_succeeded { Some(now) } else { None };
     let row = NewDhtRoutingCacheEntry {
         peer_id: &peer,
