@@ -124,6 +124,11 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         m @ ("isPeerBlocked" | "blockPeer" | "unblockPeer" | "listBlockedPeers") => {
             blocklist(m, params)
         }
+        m @ ("recordInboundExternalMessage"
+        | "listExternalMessages"
+        | "saveToxSavedata"
+        | "loadToxSavedata"
+        | "listToxPendingMsgv3") => interop(m, params),
         m @ ("createShare"
         | "isShareOwner"
         | "sharePublicWriteLabel"
@@ -253,6 +258,9 @@ use contacts::contacts;
 
 mod ui_helpers;
 use ui_helpers::ui_helpers;
+
+mod interop;
+use interop::interop;
 
 // --- Serialization + param helpers ---
 

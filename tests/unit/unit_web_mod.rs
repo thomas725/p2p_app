@@ -1772,6 +1772,8 @@ fn documented_no_params_methods_stay_in_the_dispatch_table() {
         "shareManifestEmptyNotice",
         "sharePublishSelectFilesHint",
         "listLocationRecipients",
+        "loadToxSavedata",
+        "listToxPendingMsgv3",
         "editedMarker",
     ] {
         assert!(

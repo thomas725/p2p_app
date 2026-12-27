@@ -430,7 +430,7 @@ pub struct ExternalContactRow {
 }
 
 /// Queryable struct for the `external_messages` table.
-#[derive(Queryable, Selectable, Debug, Clone)]
+#[derive(Queryable, Selectable, Debug, Clone, serde::Serialize)]
 #[diesel(table_name = external_messages)]
 pub struct ExternalMessageRow {
     /// Auto-incremented primary key
@@ -462,7 +462,7 @@ pub struct ToxSavedataRow {
 }
 
 /// Queryable struct for the `tox_pending_msgv3` table.
-#[derive(Queryable, Selectable, Debug, Clone)]
+#[derive(Queryable, Selectable, Debug, Clone, serde::Serialize)]
 #[diesel(table_name = tox_pending_msgv3)]
 pub struct ToxPendingMsgV3Row {
     /// Hex-encoded msg v3 id (32 bytes)
