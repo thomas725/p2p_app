@@ -153,7 +153,7 @@ fn contacts_search_simulation_filter_sort_clear_is_idempotent() {
     assert_eq!(ids, vec!["a", "c"]);
 
     // Clearing the query restores the full roster (sorted canonically).
-    let mut restored = all.clone();
+    let mut restored = all;
     restored.retain(|r| {
         contact_matches_fields(
             "   ",
