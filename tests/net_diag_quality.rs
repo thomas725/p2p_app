@@ -5,6 +5,7 @@ use p2p_app::net_diag::{
 };
 
 #[test]
+#[serial_test::serial]
 fn peer_quality_tracks_rtt_and_loss() {
     reset();
     record_ping_rtt("peer-a", 12.0);
@@ -25,6 +26,7 @@ fn peer_quality_tracks_rtt_and_loss() {
 }
 
 #[test]
+#[serial_test::serial]
 fn dht_recorders_update_snapshot_and_announce_payload() {
     use p2p_app::net_diag::{
         announce_record_json, record_dht_bootstrap, record_dht_mode, record_dht_routing_peers,
@@ -50,6 +52,7 @@ fn dht_recorders_update_snapshot_and_announce_payload() {
 }
 
 #[test]
+#[serial_test::serial]
 fn upnp_expiry_keeps_shared_external_addr() {
     use p2p_app::net_diag::{
         expire_external_addr, record_upnp_mapped, record_upnp_mapping_expired, reset, snapshot,
@@ -83,6 +86,7 @@ fn upnp_expiry_keeps_shared_external_addr() {
 }
 
 #[test]
+#[serial_test::serial]
 fn reachability_recorders_update_snapshot() {
     use p2p_app::net_diag::{
         record_external_addr, record_hole_punch, record_listen_addr, record_nat_probe,
@@ -115,6 +119,7 @@ fn reachability_recorders_update_snapshot() {
 }
 
 #[test]
+#[serial_test::serial]
 fn interfaces_are_sorted_by_name() {
     use p2p_app::net_diag::interfaces;
     reset();
@@ -127,6 +132,7 @@ fn interfaces_are_sorted_by_name() {
 }
 
 #[test]
+#[serial_test::serial]
 fn relay_recorders_and_loopback_helper() {
     use p2p_app::net_diag::{
         expire_relay_reservation, is_loopback_addr, record_relay_reservation, record_relay_status,
@@ -158,6 +164,7 @@ fn relay_recorders_and_loopback_helper() {
 }
 
 #[test]
+#[serial_test::serial]
 fn snapshot_defaults_after_reset() {
     use p2p_app::net_diag::{reset, snapshot};
     reset();
@@ -174,6 +181,7 @@ fn snapshot_defaults_after_reset() {
 }
 
 #[test]
+#[serial_test::serial]
 fn network_details_summaries_and_announce_addresses() {
     use p2p_app::net_diag::NetworkDetails;
     let mut details = NetworkDetails {

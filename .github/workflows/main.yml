@@ -109,6 +109,11 @@ jobs:
           exit $CLIPPY_EXIT
         continue-on-error: true
       
+      - name: Setup Flutter (for FRB codegen)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
       - name: Check FRB generated bindings are up to date
         run: |
           set +e

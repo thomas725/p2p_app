@@ -292,7 +292,7 @@ fn zoxcore_tox_file_transfer_round_trip() {
         _filename_length: usize,
         user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         let _ = s;
         let mut err = 0;
         unsafe {
@@ -314,7 +314,7 @@ fn zoxcore_tox_file_transfer_round_trip() {
         length: usize,
         user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         let mut g = s.lock().unwrap();
         if length == 0 {
             g.incoming_done = true;
@@ -331,9 +331,9 @@ fn zoxcore_tox_file_transfer_round_trip() {
         length: usize,
         user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         let g = s.lock().unwrap();
-        let pos = position as usize;
+        let pos = usize::try_from(position).unwrap_or(0);
         let end = (pos + length).min(g.outgoing.len());
         let data = if pos < end {
             g.outgoing[pos..end].as_ptr()
@@ -379,10 +379,10 @@ fn zoxcore_tox_file_transfer_round_trip() {
     let deadline = Instant::now() + Duration::from_secs(10);
     while Instant::now() < deadline {
         unsafe {
-            a.iterate_with(sa as *const _ as *mut c_void);
+            a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());
         }
         unsafe {
-            b.iterate_with(sb as *const _ as *mut c_void);
+            b.iterate_with(std::ptr::from_ref(&sb).cast_mut().cast());
         }
         if a.friend_connection_status(0).unwrap_or(0) != 0 {
             break;
@@ -397,7 +397,7 @@ fn zoxcore_tox_file_transfer_round_trip() {
             a.as_raw(),
             0,
             tox_sys::TOX_FILE_KIND_DATA,
-            payload.len() as u64,
+            u64::try_from(payload.len()).unwrap_or(u64::MAX),
             std::ptr::null(),
             name.as_ptr(),
             name.len(),
@@ -409,10 +409,10 @@ fn zoxcore_tox_file_transfer_round_trip() {
     let deadline = Instant::now() + Duration::from_secs(10);
     while Instant::now() < deadline {
         unsafe {
-            a.iterate_with(sa as *const _ as *mut c_void);
+            a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());
         }
         unsafe {
-            b.iterate_with(sb as *const _ as *mut c_void);
+            b.iterate_with(std::ptr::from_ref(&sb).cast_mut().cast());
         }
         if sb.lock().unwrap().incoming_done {
             break;
@@ -470,7 +470,7 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
         _filename_length: usize,
         user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         s.lock().unwrap().kind = kind;
         let mut err = 0;
         unsafe {
@@ -492,7 +492,7 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
         length: usize,
         user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         let mut g = s.lock().unwrap();
         if length == 0 {
             g.incoming_done = true;
@@ -514,7 +514,7 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
         length: usize,
         user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         let g = s.lock().unwrap();
         let pos = usize::try_from(position).unwrap_or(usize::MAX);
         let mut buf = Vec::new();
@@ -572,10 +572,10 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
     let deadline = Instant::now() + Duration::from_secs(10);
     while Instant::now() < deadline {
         unsafe {
-            a.iterate_with(sa as *const _ as *mut c_void);
+            a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());
         }
         unsafe {
-            b.iterate_with(sb as *const _ as *mut c_void);
+            b.iterate_with(std::ptr::from_ref(&sb).cast_mut().cast());
         }
         if a.friend_connection_status(0).unwrap_or(0) != 0 {
             break;
@@ -590,7 +590,7 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
             a.as_raw(),
             0,
             tox_sys::TOX_FILE_KIND_FTV2,
-            payload.len() as u64,
+            u64::try_from(payload.len()).unwrap_or(u64::MAX),
             file_id.as_ptr(),
             name.as_ptr(),
             name.len(),
@@ -602,10 +602,10 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
     let deadline = Instant::now() + Duration::from_secs(15);
     while Instant::now() < deadline {
         unsafe {
-            a.iterate_with(sa as *const _ as *mut c_void);
+            a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());
         }
         unsafe {
-            b.iterate_with(sb as *const _ as *mut c_void);
+            b.iterate_with(std::ptr::from_ref(&sb).cast_mut().cast());
         }
         if sb.lock().unwrap().incoming_done {
             break;
