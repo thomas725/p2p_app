@@ -21,6 +21,8 @@ Start here if you do not know which file to open.
 | [identity.md](identity.md) | Users, devices, signed claims, and the contacts roster | yes |
 | [peer_discovery_by_id.md](peer_discovery_by_id.md) | Shipped public-DHT `PeerId` → address resolution, friend-request consent, and signed account proofs | yes (design) |
 | [e2e_encryption.md](e2e_encryption.md) | The end-to-end DM lane (US-042), its sealed store-and-forward outbox, threat model and limits | yes |
+| [frontend_parity.md](frontend_parity.md) | Living TUI ↔ Flutter parity matrix (what differs, and why) | yes |
+| [web_and_tui_parity_analysis.md](web_and_tui_parity_analysis.md) | Why web/TUI-only surfaces differ (by-design vs real gaps) | yes |
 | [interop_whatsapp_signal_telegram.md](interop_whatsapp_signal_telegram.md) | WhatsApp/Signal/Telegram/Tox interoperability research (DMA, bridges, Tox feasibility, phased plan) | research |
 | [android_sqlite.md](android_sqlite.md) | Why Android embeds its own SQLite | yes |
 | [codebase_metrics.md](codebase_metrics.md) | Generated line/char/nesting metrics per source file | generated — do not hand-edit |
