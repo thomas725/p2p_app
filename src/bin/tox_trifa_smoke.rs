@@ -19,7 +19,9 @@ fn run(
 ) -> Result<(), String> {
     let mut friend_number: Option<u32> = None;
     let mut sent = false;
-    let deadline = Instant::now() + Duration::from_secs(120);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(120))
+        .ok_or("deadline overflow")?;
     while Instant::now() < deadline {
         node.iterate();
         if let (Some(peer), None) = (peer_tox_id.as_deref(), friend_number) {
@@ -27,18 +29,18 @@ fn run(
             friend_number = Some(node.add_friend_norequest(&pk)?);
             println!("added_friend={}", friend_number.unwrap_or(u32::MAX));
         }
-        if let Some(f) = friend_number {
-            if let Ok(status) = node.friend_connection_status(f) {
-                if status != 0 && !sent {
-                    let mut tracker = p2p_app::interop::tox::MsgV3AckTracker::new();
-                    let msg_id = node.send_msgv3_tracked(f, &message, &mut tracker)?;
-                    println!(
-                        "sent_msgv3_id={}",
-                        p2p_app::interop::tox::hex_encode(&msg_id)
-                    );
-                    sent = true;
-                }
-            }
+        if let Some(f) = friend_number
+            && let Ok(status) = node.friend_connection_status(f)
+            && status != 0
+            && !sent
+        {
+            let mut tracker = p2p_app::interop::tox::MsgV3AckTracker::new();
+            let msg_id = node.send_msgv3_tracked(f, &message, &mut tracker)?;
+            println!(
+                "sent_msgv3_id={}",
+                p2p_app::interop::tox::hex_encode(&msg_id)
+            );
+            sent = true;
         }
         for m in node.drain_messages() {
             let text = String::from_utf8_lossy(&m.body).into_owned();
@@ -82,7 +84,7 @@ fn main() -> Result<(), String> {
             "--peer" => peer_tox_id = args.next(),
             "--message" => message = args.next().unwrap_or(message),
             "--save" => {
-                save_path = std::path::PathBuf::from(args.next().ok_or("--save needs path")?)
+                save_path = std::path::PathBuf::from(args.next().ok_or("--save needs path")?);
             }
             "--help" => {
                 println!(
@@ -104,7 +106,9 @@ fn main() -> Result<(), String> {
     println!("tox_id={}", node.address_hex());
     println!("tox_public_key={}", node.public_key_hex());
     println!("bootstrap_accepted={}", node.bootstrap_public());
-    let deadline = Instant::now() + Duration::from_secs(30);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(30))
+        .ok_or("deadline overflow")?;
     while Instant::now() < deadline {
         node.iterate();
         let status = node.self_connection_status();
