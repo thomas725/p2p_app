@@ -90,7 +90,7 @@ jobs:
           echo "TOXCORE_INCLUDE_DIR=$PREFIX/include" >> "$GITHUB_ENV"
           echo "PKG_CONFIG_PATH=$TOX_LIB/pkgconfig:${PKG_CONFIG_PATH:-}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=$TOX_LIB:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
-          echo "toxcore built: TOXCORE_LIB_DIR=$TOX_LIB
+          echo "toxcore built: TOXCORE_LIB_DIR=$TOX_LIB"
 
       # ============================================================
       # Phase 1: Coverage (Rust + Dart + Kotlin)
