@@ -73,6 +73,22 @@ pub struct SendLocationParams {
     pub body: String,
 }
 
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WebAccelerationParams {
+    pub x: f64,
+    pub y: f64,
+    pub z: f64,
+    pub threshold: Option<f64>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct WebLocationUnavailableParams {
+    pub secure_context: bool,
+    pub permission_granted: bool,
+}
+
 /// Web JSON mirror of the flat FRB location-share DTO (camelCase on the wire).
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

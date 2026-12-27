@@ -168,7 +168,9 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "locationTrackUrl"
         | "locationTrackPointRows"
         | "sendLocationToDevices"
-        | "setLocationDefaults") => location::dispatch(m, params),
+        | "setLocationDefaults"
+        | "webAccelerationIndicatesMotion"
+        | "webLocationUnavailableReason") => location::dispatch(m, params),
         "unreadCountLabel" => {
             #[derive(serde::Deserialize)]
             struct P {
@@ -311,6 +313,8 @@ mod tests {
             "locationTrackPointRows",
             "sendLocationToDevices",
             "setLocationDefaults",
+            "webAccelerationIndicatesMotion",
+            "webLocationUnavailableReason",
         ] {
             let err = dispatch(method, Value::Null).expect_err("missing params must fail");
             assert!(
@@ -369,6 +373,8 @@ mod tests {
             "locationTrackPointRows",
             "sendLocationToDevices",
             "setLocationDefaults",
+            "webAccelerationIndicatesMotion",
+            "webLocationUnavailableReason",
         ] {
             let err = ui_helpers(method, Value::Null)
                 .expect_err("location methods must stay out of ui_helpers");
@@ -377,6 +383,26 @@ mod tests {
                 "{method}: unexpected error: {err}"
             );
         }
+    }
+
+    #[test]
+    fn location_web_motion_helpers_are_routed() {
+        let moving = dispatch(
+            "webAccelerationIndicatesMotion",
+            json!({"x":1.0,"y":0.0,"z":0.0,"threshold":0.5}),
+        )
+        .expect("motion");
+        assert_eq!(moving, json!(true));
+
+        let reason = dispatch(
+            "webLocationUnavailableReason",
+            json!({"secureContext":false,"permissionGranted":true}),
+        )
+        .expect("reason");
+        assert_eq!(
+            reason,
+            json!("Location sharing needs a secure context (HTTPS or localhost).")
+        );
     }
 
     #[test]

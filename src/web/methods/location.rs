@@ -7,7 +7,7 @@ use super::super::params::{
     BuildLocationMessageParams, IsLocationMessageParams, LoadLocationTrackParams,
     LocationGpxParams, LocationQueryDueParams, LocationSendDueParams, LocationSessionParams,
     LocationTrackPointRowsParams, LocationTrackUrlParams, ParseLocationIntervalParams,
-    SendLocationParams, parse,
+    SendLocationParams, WebAccelerationParams, WebLocationUnavailableParams, parse,
 };
 use super::{json, ok};
 use crate::api;
@@ -84,6 +84,22 @@ pub(super) fn dispatch(method: &str, params: Value) -> Result<Value, String> {
         "setLocationDefaults" => {
             let p: crate::settings::LocationDefaults = parse(params)?;
             json(api::set_location_defaults(p))
+        }
+        "webAccelerationIndicatesMotion" => {
+            let p: WebAccelerationParams = parse(params)?;
+            let threshold = p
+                .threshold
+                .unwrap_or(crate::location::WEB_MOTION_ACCELERATION_THRESHOLD);
+            ok(crate::location::web_acceleration_indicates_motion(
+                p.x, p.y, p.z, threshold,
+            ))
+        }
+        "webLocationUnavailableReason" => {
+            let p: WebLocationUnavailableParams = parse(params)?;
+            ok(crate::location::web_location_unavailable_reason(
+                p.secure_context,
+                p.permission_granted,
+            ))
         }
         other => Err(format!("method not routed to location: {other}")),
     }
