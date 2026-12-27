@@ -569,6 +569,39 @@ pub fn location_recipient_peer_ids(
         .collect()
 }
 
+/// Gravity-compensated browser acceleration (m/s^2) that counts as movement.
+///
+/// This is a raw sensor debounce, not sharing policy: Rust decides how often to
+/// sample and what to do with the answer.
+pub const WEB_MOTION_ACCELERATION_THRESHOLD: f64 = 0.5;
+
+/// Whether one gravity-compensated browser acceleration sample is movement.
+///
+/// Uses `hypot` to avoid manual multiplication/addition (and to keep the
+/// threshold comparison numerically stable).
+#[must_use]
+pub fn web_acceleration_indicates_motion(x: f64, y: f64, z: f64, threshold: f64) -> bool {
+    x.hypot(y).hypot(z) > threshold
+}
+
+/// Why the browser Geolocation API cannot be used, or `None` when it can.
+///
+/// This is a browser fact only. Rust owns sharing policy; this helper keeps the
+/// reason string canonical for frontends that report unavailable sensors.
+#[must_use]
+pub fn web_location_unavailable_reason(
+    secure_context: bool,
+    permission_granted: bool,
+) -> Option<String> {
+    if !secure_context {
+        return Some("Location sharing needs a secure context (HTTPS or localhost).".to_string());
+    }
+    if !permission_granted {
+        return Some("Location permission was denied in the browser.".to_string());
+    }
+    None
+}
+
 #[cfg(test)]
 #[path = "../tests/unit/unit_location.rs"]
 mod tests;

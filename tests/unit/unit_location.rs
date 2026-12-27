@@ -485,3 +485,55 @@ fn parse_location_time_filter_handles_forms() {
     // invalid
     assert!(parse_location_time_filter("not-a-time", now).is_err());
 }
+
+#[test]
+fn web_acceleration_indicates_motion_uses_threshold() {
+    use super::{WEB_MOTION_ACCELERATION_THRESHOLD, web_acceleration_indicates_motion};
+    // Exactly at rest is not motion.
+    assert!(!web_acceleration_indicates_motion(
+        0.0,
+        0.0,
+        0.0,
+        WEB_MOTION_ACCELERATION_THRESHOLD
+    ));
+    // Small noise below threshold is not motion.
+    assert!(!web_acceleration_indicates_motion(
+        0.1,
+        0.1,
+        0.1,
+        WEB_MOTION_ACCELERATION_THRESHOLD
+    ));
+    // Clear movement above threshold is motion.
+    assert!(web_acceleration_indicates_motion(
+        1.0,
+        0.0,
+        0.0,
+        WEB_MOTION_ACCELERATION_THRESHOLD
+    ));
+    // Threshold boundary: magnitude equal to threshold is not motion (strict >).
+    assert!(!web_acceleration_indicates_motion(
+        WEB_MOTION_ACCELERATION_THRESHOLD,
+        0.0,
+        0.0,
+        WEB_MOTION_ACCELERATION_THRESHOLD
+    ));
+}
+
+#[test]
+fn web_location_unavailable_reason_is_canonical() {
+    use super::web_location_unavailable_reason;
+    assert_eq!(
+        web_location_unavailable_reason(false, true).as_deref(),
+        Some("Location sharing needs a secure context (HTTPS or localhost).")
+    );
+    assert_eq!(
+        web_location_unavailable_reason(true, false).as_deref(),
+        Some("Location permission was denied in the browser.")
+    );
+    assert_eq!(web_location_unavailable_reason(true, true), None);
+    // Insecure context takes precedence over permission state.
+    assert_eq!(
+        web_location_unavailable_reason(false, false).as_deref(),
+        Some("Location sharing needs a secure context (HTTPS or localhost).")
+    );
+}
