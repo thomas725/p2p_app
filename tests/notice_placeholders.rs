@@ -235,3 +235,27 @@ fn copy_notice_wrappers_are_stable() {
         "Failed to clear logs"
     );
 }
+
+#[test]
+fn chat_empty_placeholders_are_stable() {
+    assert_eq!(
+        fmt::no_dm_messages_placeholder(),
+        "No messages with this peer."
+    );
+    assert_eq!(
+        fmt::no_group_messages_placeholder(),
+        "No messages in this group yet."
+    );
+    assert_eq!(
+        fmt::no_dm_broadcast_messages_placeholder(),
+        "No broadcast messages"
+    );
+    assert_eq!(
+        p2p_app::api::no_dm_messages_placeholder(),
+        "No messages with this peer."
+    );
+    assert_eq!(
+        p2p_app::api::no_group_messages_placeholder(),
+        "No messages in this group yet."
+    );
+}
