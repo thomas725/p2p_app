@@ -167,7 +167,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiNodeClearLogs();
 
-  Future<String> crateApiNoticesFriendContactsEmptyPlaceholder({
+  String crateApiNoticesFriendContactsEmptyPlaceholder({
     required bool searchActive,
   });
 
@@ -1613,20 +1613,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "clear_logs", argNames: []);
 
   @override
-  Future<String> crateApiNoticesFriendContactsEmptyPlaceholder({
+  String crateApiNoticesFriendContactsEmptyPlaceholder({
     required bool searchActive,
   }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_bool(searchActive, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 20,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 20)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,

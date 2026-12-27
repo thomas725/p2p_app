@@ -482,6 +482,9 @@ abstract class NodeApi {
   /// Synchronous variant of [noDiscoveredPeersPlaceholder]; `null` means a cold remote miss.
   String? noDiscoveredPeersPlaceholderSync();
   Future<String> contactsEmptyPlaceholder({required bool searchActive});
+
+  /// Synchronous variant of [contactsEmptyPlaceholder]; `null` means a cold remote miss.
+  String? contactsEmptyPlaceholderSync({required bool searchActive});
   Future<String> noShareManifestPlaceholder();
 
   /// Synchronous variant of [noShareManifestPlaceholder]; `null` means a cold remote miss.

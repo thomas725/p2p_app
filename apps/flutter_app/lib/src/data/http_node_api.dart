@@ -158,6 +158,7 @@ class HttpNodeApi implements NodeApi {
       _SyncMemo<String>();
   final _SyncMemo<String> _noDiscoveredPeersPlaceholderMemo =
       _SyncMemo<String>();
+  final _SyncMemo<String> _contactsEmptyPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _friendRequestsSectionLabelMemo = _SyncMemo<String>();
   final _SyncMemo<String> _friendsSectionLabelMemo = _SyncMemo<String>();
   final _SyncMemo<String> _discoveredPeersSectionLabelMemo =
@@ -1381,9 +1382,22 @@ class HttpNodeApi implements NodeApi {
       );
 
   @override
-  Future<String> contactsEmptyPlaceholder({required bool searchActive}) async =>
-      await _call('contactsEmptyPlaceholder', {'searchActive': searchActive})
-          as String;
+  Future<String> contactsEmptyPlaceholder({required bool searchActive}) =>
+      _contactsEmptyPlaceholderMemo.loadMemoized(
+        '$searchActive',
+        () async =>
+            await _call('contactsEmptyPlaceholder', {
+                  'searchActive': searchActive,
+                })
+                as String,
+      );
+
+  @override
+  String? contactsEmptyPlaceholderSync({required bool searchActive}) =>
+      _contactsEmptyPlaceholderMemo.sync(
+        '$searchActive',
+        () => contactsEmptyPlaceholder(searchActive: searchActive),
+      );
 
   @override
   Future<String> noShareManifestPlaceholder() =>

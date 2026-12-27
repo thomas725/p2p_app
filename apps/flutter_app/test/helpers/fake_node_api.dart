@@ -1530,6 +1530,8 @@ class FakeNodeApi implements NodeApi {
 
   Future<String> Function({required bool searchActive})?
   contactsEmptyPlaceholderOverride;
+  String? Function({required bool searchActive})?
+  contactsEmptyPlaceholderSyncOverride;
 
   @override
   Future<String> contactsEmptyPlaceholder({required bool searchActive}) {
@@ -1539,6 +1541,13 @@ class FakeNodeApi implements NodeApi {
     return Future.value(
       searchActive ? 'No contacts match.' : 'No contacts yet.',
     );
+  }
+
+  @override
+  String? contactsEmptyPlaceholderSync({required bool searchActive}) {
+    final syncOverride = contactsEmptyPlaceholderSyncOverride;
+    if (syncOverride != null) return syncOverride(searchActive: searchActive);
+    return searchActive ? noContactsMatchFallback() : noContactsYetFallback();
   }
 
   Future<String> Function()? noShareManifestPlaceholderOverride;

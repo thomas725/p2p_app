@@ -616,7 +616,11 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> contactsEmptyPlaceholder({required bool searchActive}) async =>
-      searchActive ? 'No contacts match.' : 'No contacts yet.';
+      notices_friend.contactsEmptyPlaceholder(searchActive: searchActive);
+
+  @override
+  String? contactsEmptyPlaceholderSync({required bool searchActive}) =>
+      notices_friend.contactsEmptyPlaceholder(searchActive: searchActive);
 
   @override
   Future<String> noShareManifestPlaceholder() async =>

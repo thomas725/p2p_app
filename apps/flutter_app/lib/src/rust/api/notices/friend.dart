@@ -87,7 +87,7 @@ String noDiscoveredPeersPlaceholder() =>
     RustLib.instance.api.crateApiNoticesFriendNoDiscoveredPeersPlaceholder();
 
 /// Placeholder for the contacts list: no-match when searching, else no-contacts-yet.
-Future<String> contactsEmptyPlaceholder({required bool searchActive}) => RustLib
+String contactsEmptyPlaceholder({required bool searchActive}) => RustLib
     .instance
     .api
     .crateApiNoticesFriendContactsEmptyPlaceholder(searchActive: searchActive);

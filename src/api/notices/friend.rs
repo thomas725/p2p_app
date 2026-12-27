@@ -102,6 +102,7 @@ pub fn no_discovered_peers_placeholder() -> String {
 
 /// Placeholder for the contacts list: no-match when searching, else no-contacts-yet.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn contacts_empty_placeholder(search_active: bool) -> String {
     crate::fmt::contacts_empty_placeholder(search_active).to_owned()
 }

@@ -56,9 +56,6 @@ String get _kNoDiscoveredPeersLabel {
   }
 }
 
-final _kNoContactsYetLabel = noContactsYetFallback();
-final _kNoContactsMatchLabel = noContactsMatchFallback();
-
 /// Contacts tab: a sortable table (Rust `sortContacts`-backed) of roster
 /// contacts. One row per contact — a single discovered device or the aggregated
 /// best-device row of a multi-device user. Multi-device contacts expand into
@@ -152,8 +149,8 @@ class ContactListState extends State<ContactList> {
   /// re-sorts; sorted input only reorders, never drops, contacts).
   final Set<String> _expanded = {};
 
-  String _emptyLabel = _kNoContactsYetLabel;
-  String _noMatchLabel = _kNoContactsMatchLabel;
+  String _emptyLabel = noContactsYetFallback();
+  String _noMatchLabel = noContactsMatchFallback();
   String _noFriendsLabel = _kNoFriendsLabel;
   String _noPendingRequestsLabel = _kNoPendingFriendRequestsLabel;
   String _noDiscoveredLabel = _kNoDiscoveredPeersLabel;
@@ -261,13 +258,20 @@ class ContactListState extends State<ContactList> {
 
   Future<void> _loadEmptyLabels() async {
     try {
-      final empty = await nodeApi.contactsEmptyPlaceholder(searchActive: false);
-      final noMatch = await nodeApi.contactsEmptyPlaceholder(
-        searchActive: true,
-      );
-      final noFriends = await nodeApi.noFriendsYetPlaceholder();
-      final noPending = await nodeApi.noPendingFriendRequestsPlaceholder();
-      final noDiscovered = await nodeApi.noDiscoveredPeersPlaceholder();
+      final empty =
+          nodeApi.contactsEmptyPlaceholderSync(searchActive: false) ??
+          noContactsYetFallback();
+      final noMatch =
+          nodeApi.contactsEmptyPlaceholderSync(searchActive: true) ??
+          noContactsMatchFallback();
+      final noFriends =
+          nodeApi.noFriendsYetPlaceholderSync() ?? noFriendsYetFallback();
+      final noPending =
+          nodeApi.noPendingFriendRequestsPlaceholderSync() ??
+          noPendingFriendRequestsFallback();
+      final noDiscovered =
+          nodeApi.noDiscoveredPeersPlaceholderSync() ??
+          noDiscoveredPeersFallback();
       if (!mounted) return;
       setState(() {
         _emptyLabel = empty;
