@@ -98,6 +98,9 @@ class NetworkDetails {
   /// Unix seconds of the last successful announcement.
   final double? dhtAnnounceAt;
 
+  /// Non-loopback interface IPs offered as published-DHT address choices.
+  final List<String> candidatePublicDhtIps;
+
   const NetworkDetails({
     required this.interfaces,
     required this.listenAddrs,
@@ -129,6 +132,7 @@ class NetworkDetails {
     required this.dhtAnnounced,
     required this.dhtAnnounceStatus,
     this.dhtAnnounceAt,
+    required this.candidatePublicDhtIps,
   });
 
   @override
@@ -162,7 +166,8 @@ class NetworkDetails {
       upnpMappings.hashCode ^
       dhtAnnounced.hashCode ^
       dhtAnnounceStatus.hashCode ^
-      dhtAnnounceAt.hashCode;
+      dhtAnnounceAt.hashCode ^
+      candidatePublicDhtIps.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -198,7 +203,8 @@ class NetworkDetails {
           upnpMappings == other.upnpMappings &&
           dhtAnnounced == other.dhtAnnounced &&
           dhtAnnounceStatus == other.dhtAnnounceStatus &&
-          dhtAnnounceAt == other.dhtAnnounceAt;
+          dhtAnnounceAt == other.dhtAnnounceAt &&
+          candidatePublicDhtIps == other.candidatePublicDhtIps;
 }
 
 /// One OS network interface with its MAC and IP addresses.

@@ -10179,6 +10179,7 @@ impl SseDecode for crate::net_diag::NetworkDetails {
         let mut var_dhtAnnounced = <bool>::sse_decode(deserializer);
         let mut var_dhtAnnounceStatus = <String>::sse_decode(deserializer);
         let mut var_dhtAnnounceAt = <Option<f64>>::sse_decode(deserializer);
+        let mut var_candidatePublicDhtIps = <Vec<String>>::sse_decode(deserializer);
         return crate::net_diag::NetworkDetails {
             interfaces: var_interfaces,
             listen_addrs: var_listenAddrs,
@@ -10210,6 +10211,7 @@ impl SseDecode for crate::net_diag::NetworkDetails {
             dht_announced: var_dhtAnnounced,
             dht_announce_status: var_dhtAnnounceStatus,
             dht_announce_at: var_dhtAnnounceAt,
+            candidate_public_dht_ips: var_candidatePublicDhtIps,
         };
     }
 }
@@ -12594,6 +12596,7 @@ impl flutter_rust_bridge::IntoDart for crate::net_diag::NetworkDetails {
             self.dht_announced.into_into_dart().into_dart(),
             self.dht_announce_status.into_into_dart().into_dart(),
             self.dht_announce_at.into_into_dart().into_dart(),
+            self.candidate_public_dht_ips.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -13683,6 +13686,7 @@ impl SseEncode for crate::net_diag::NetworkDetails {
         <bool>::sse_encode(self.dht_announced, serializer);
         <String>::sse_encode(self.dht_announce_status, serializer);
         <Option<f64>>::sse_encode(self.dht_announce_at, serializer);
+        <Vec<String>>::sse_encode(self.candidate_public_dht_ips, serializer);
     }
 }
 

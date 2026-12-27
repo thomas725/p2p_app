@@ -381,17 +381,9 @@ class _SettingsState extends State<Settings> {
   }
 
   /// Non-loopback IPs from the live interface diagnostics, for the picker.
-  List<String> _candidatePublicDhtIps() {
-    final ips = <String>[];
-    for (final interface in _network?.interfaces ?? const []) {
-      for (final ip in [...interface.ipv4, ...interface.ipv6]) {
-        if (!ip.startsWith('127.') && ip != '::1' && !ips.contains(ip)) {
-          ips.add(ip);
-        }
-      }
-    }
-    return ips;
-  }
+  /// Rust derives these in the network snapshot (`candidatePublicDhtIps`).
+  List<String> _candidatePublicDhtIps() =>
+      _network?.candidatePublicDhtIps ?? const [];
 
   void _addPublicDhtIp(String ip) {
     final values = _publicDhtAddressController.text

@@ -438,6 +438,10 @@ class HttpNodeApi implements NodeApi {
       dhtAnnounced: m['dhtAnnounced'] as bool,
       dhtAnnounceStatus: m['dhtAnnounceStatus'] as String,
       dhtAnnounceAt: (m['dhtAnnounceAt'] as num?)?.toDouble(),
+      candidatePublicDhtIps: _list(
+        m['candidatePublicDhtIps'],
+        (item) => item as String,
+      ),
     );
   }
 

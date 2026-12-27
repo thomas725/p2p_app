@@ -527,6 +527,38 @@ fn circuit_listen_addrs_filters_only_circuit_addresses() {
 }
 
 #[test]
+fn candidate_public_dht_ips_dedupes_and_excludes_loopback() {
+    let mut details = NetworkDetails {
+        interfaces: vec![
+            crate::net_diag::NetworkInterfaceInfo {
+                name: "eth0".to_string(),
+                mac: None,
+                ipv4: vec!["192.168.1.2".to_string(), "127.0.0.1".to_string()],
+                ipv6: vec!["fe80::1".to_string()],
+                internal: false,
+            },
+            crate::net_diag::NetworkInterfaceInfo {
+                name: "eth1".to_string(),
+                mac: None,
+                ipv4: vec!["192.168.1.2".to_string(), "10.0.0.5".to_string()],
+                ipv6: vec!["::1".to_string()],
+                internal: false,
+            },
+        ],
+        ..NetworkDetails::default()
+    };
+    details.refresh_summaries();
+    assert_eq!(
+        details.candidate_public_dht_ips,
+        vec![
+            "192.168.1.2".to_string(),
+            "fe80::1".to_string(),
+            "10.0.0.5".to_string()
+        ]
+    );
+}
+
+#[test]
 #[serial(net_diag)]
 fn upnp_expiry_keeps_external_addr_while_another_mapping_uses_it() {
     reset();

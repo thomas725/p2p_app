@@ -100,6 +100,8 @@ pub struct NetworkDetails {
     pub dht_announce_status: String,
     /// Unix seconds of the last successful announcement.
     pub dht_announce_at: Option<f64>,
+    /// Non-loopback interface IPs offered as published-DHT address choices.
+    pub candidate_public_dht_ips: Vec<String>,
 }
 
 impl Default for NetworkDetails {
@@ -135,6 +137,7 @@ impl Default for NetworkDetails {
             dht_announced: false,
             dht_announce_status: "Not announced yet".to_string(),
             dht_announce_at: None,
+            candidate_public_dht_ips: Vec::new(),
         };
         value.refresh_summaries();
         value

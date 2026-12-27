@@ -99,6 +99,7 @@ final _network = NetworkDetails(
   dhtAnnounced: true,
   dhtAnnounceStatus: 'Published to DHT',
   dhtAnnounceAt: 1700000000,
+  candidatePublicDhtIps: const ['192.168.1.2', 'fe80::1'],
 );
 
 NetworkDetails _networkWithListenAddrs(
@@ -139,6 +140,7 @@ NetworkDetails _networkWithListenAddrs(
     dhtAnnounced: _network.dhtAnnounced,
     dhtAnnounceStatus: _network.dhtAnnounceStatus,
     dhtAnnounceAt: _network.dhtAnnounceAt,
+    candidatePublicDhtIps: _network.candidatePublicDhtIps,
   );
 }
 
@@ -295,6 +297,30 @@ void main() {
     expect(find.text('Relay circuit listen addresses'), findsOneWidget);
     // Also listed under Listen addresses.
     expect(find.text(circuit), findsNWidgets(2));
+  });
+
+  testWidgets('Settings shows Rust candidate public DHT IPs', (tester) async {
+    _useTallSurface(tester);
+    final previousApi = nodeApi;
+    addTearDown(() => nodeApi = previousApi);
+    nodeApi = FakeNodeApi()
+      ..dhtMode = 'public'
+      ..publicDhtAddresses = const ['203.0.113.7'];
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        networkDetails: ValueNotifier(_network),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.byKey(const Key('public-dht-address-192.168.1.2')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('public-dht-address-fe80::1')), findsOneWidget);
+    expect(find.byKey(const Key('public-dht-address-127.0.0.1')), findsNothing);
   });
 
   testWidgets('Settings hides DHT announcement for non-Private snapshot', (

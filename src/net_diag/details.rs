@@ -95,8 +95,24 @@ impl NetworkDetails {
         format!("{} ({})", self.upnp_status, self.upnp_mappings.join(", "))
     }
 
+    fn compute_candidate_public_dht_ips(&self) -> Vec<String> {
+        let mut ips: Vec<String> = Vec::new();
+        for interface in &self.interfaces {
+            for ip in interface.ipv4.iter().chain(&interface.ipv6) {
+                if ip.starts_with("127.") || ip == "::1" || ip == "0:0:0:0:0:0:0:1" {
+                    continue;
+                }
+                if !ips.contains(ip) {
+                    ips.push(ip.clone());
+                }
+            }
+        }
+        ips
+    }
+
     /// Refresh derived frontend-visible summary strings from raw fields.
     pub fn refresh_summaries(&mut self) {
+        self.candidate_public_dht_ips = self.compute_candidate_public_dht_ips();
         self.dht_status = self.dht_status_summary();
         self.autonat_status = self.autonat_status_summary();
         self.hole_punch_status = self.hole_punch_status_summary();

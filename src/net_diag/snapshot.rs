@@ -44,6 +44,7 @@ pub fn snapshot() -> NetworkDetails {
             dht_announced: live.dht_announced,
             dht_announce_status: live.dht_announce_status.clone(),
             dht_announce_at: live.dht_announce_at,
+            candidate_public_dht_ips: Vec::new(),
         }
     };
     details.interfaces = cached_interfaces();

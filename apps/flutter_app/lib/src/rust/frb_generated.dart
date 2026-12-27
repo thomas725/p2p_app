@@ -10268,8 +10268,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   NetworkDetails dco_decode_network_details(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 30)
-      throw Exception('unexpected arr length: expect 30 but see ${arr.length}');
+    if (arr.length != 31)
+      throw Exception('unexpected arr length: expect 31 but see ${arr.length}');
     return NetworkDetails(
       interfaces: dco_decode_list_network_interface_info(arr[0]),
       listenAddrs: dco_decode_list_String(arr[1]),
@@ -10301,6 +10301,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       dhtAnnounced: dco_decode_bool(arr[27]),
       dhtAnnounceStatus: dco_decode_String(arr[28]),
       dhtAnnounceAt: dco_decode_opt_box_autoadd_f_64(arr[29]),
+      candidatePublicDhtIps: dco_decode_list_String(arr[30]),
     );
   }
 
@@ -11823,6 +11824,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_dhtAnnounced = sse_decode_bool(deserializer);
     var var_dhtAnnounceStatus = sse_decode_String(deserializer);
     var var_dhtAnnounceAt = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_candidatePublicDhtIps = sse_decode_list_String(deserializer);
     return NetworkDetails(
       interfaces: var_interfaces,
       listenAddrs: var_listenAddrs,
@@ -11854,6 +11856,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       dhtAnnounced: var_dhtAnnounced,
       dhtAnnounceStatus: var_dhtAnnounceStatus,
       dhtAnnounceAt: var_dhtAnnounceAt,
+      candidatePublicDhtIps: var_candidatePublicDhtIps,
     );
   }
 
@@ -13354,6 +13357,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.dhtAnnounced, serializer);
     sse_encode_String(self.dhtAnnounceStatus, serializer);
     sse_encode_opt_box_autoadd_f_64(self.dhtAnnounceAt, serializer);
+    sse_encode_list_String(self.candidatePublicDhtIps, serializer);
   }
 
   @protected
