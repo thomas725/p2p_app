@@ -329,22 +329,17 @@ fn render_network_details(lines: &mut Vec<SettingsLine>, net: &crate::net_diag::
         lines.push(SettingsLine::plain("    —"));
     }
     for iface in &net.interfaces {
-        let mac = iface.mac.as_deref().unwrap_or("no MAC");
-        let loopback = if iface.internal { " (loopback)" } else { "" };
-        lines.push(SettingsLine::plain(format!(
-            "    {} — {mac}{loopback}",
-            iface.name
-        )));
-        if !iface.ipv4.is_empty() {
+        lines.push(SettingsLine::plain(format!("    {}", iface.heading)));
+        if !iface.ipv4_summary.is_empty() {
             lines.push(SettingsLine::plain(format!(
                 "      IPv4: {}",
-                iface.ipv4.join(", ")
+                iface.ipv4_summary
             )));
         }
-        if !iface.ipv6.is_empty() {
+        if !iface.ipv6_summary.is_empty() {
             lines.push(SettingsLine::plain(format!(
                 "      IPv6: {}",
-                iface.ipv6.join(", ")
+                iface.ipv6_summary
             )));
         }
     }

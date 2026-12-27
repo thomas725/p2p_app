@@ -311,6 +311,9 @@ fn group_interfaces_folds_addresses_per_name() {
     assert_eq!(eth0.ipv4, vec!["192.168.1.2", "10.0.0.2"]);
     assert_eq!(eth0.ipv6, vec!["::1"]);
     assert!(!eth0.internal);
+    assert_eq!(eth0.heading, "eth0 — aa:bb:cc:dd:ee:ff");
+    assert_eq!(eth0.ipv4_summary, "192.168.1.2, 10.0.0.2");
+    assert_eq!(eth0.ipv6_summary, "::1");
 
     let wlan0 = rows.get(2).expect("wlan0 row");
     assert!(wlan0.mac.is_none(), "empty MACs are dropped");
@@ -536,6 +539,7 @@ fn candidate_public_dht_ips_dedupes_and_excludes_loopback() {
                 ipv4: vec!["192.168.1.2".to_string(), "127.0.0.1".to_string()],
                 ipv6: vec!["fe80::1".to_string()],
                 internal: false,
+                ..Default::default()
             },
             crate::net_diag::NetworkInterfaceInfo {
                 name: "eth1".to_string(),
@@ -543,6 +547,7 @@ fn candidate_public_dht_ips_dedupes_and_excludes_loopback() {
                 ipv4: vec!["192.168.1.2".to_string(), "10.0.0.5".to_string()],
                 ipv6: vec!["::1".to_string()],
                 internal: false,
+                ..Default::default()
             },
         ],
         ..NetworkDetails::default()
@@ -556,6 +561,10 @@ fn candidate_public_dht_ips_dedupes_and_excludes_loopback() {
             "10.0.0.5".to_string()
         ]
     );
+    let eth0 = details.interfaces.first().expect("eth0");
+    assert_eq!(eth0.heading, "eth0 — no MAC");
+    assert_eq!(eth0.ipv4_summary, "192.168.1.2, 127.0.0.1");
+    assert_eq!(eth0.ipv6_summary, "fe80::1");
 }
 
 #[test]

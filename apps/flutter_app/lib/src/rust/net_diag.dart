@@ -224,12 +224,24 @@ class NetworkInterfaceInfo {
   /// Whether this is a loopback (or otherwise not remotely reachable) device.
   final bool internal;
 
+  /// Canonical heading line shown by both frontends.
+  final String heading;
+
+  /// Comma-joined IPv4 addresses (empty when none).
+  final String ipv4Summary;
+
+  /// Comma-joined IPv6 addresses (empty when none).
+  final String ipv6Summary;
+
   const NetworkInterfaceInfo({
     required this.name,
     this.mac,
     required this.ipv4,
     required this.ipv6,
     required this.internal,
+    required this.heading,
+    required this.ipv4Summary,
+    required this.ipv6Summary,
   });
 
   @override
@@ -238,7 +250,10 @@ class NetworkInterfaceInfo {
       mac.hashCode ^
       ipv4.hashCode ^
       ipv6.hashCode ^
-      internal.hashCode;
+      internal.hashCode ^
+      heading.hashCode ^
+      ipv4Summary.hashCode ^
+      ipv6Summary.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -249,5 +264,8 @@ class NetworkInterfaceInfo {
           mac == other.mac &&
           ipv4 == other.ipv4 &&
           ipv6 == other.ipv6 &&
-          internal == other.internal;
+          internal == other.internal &&
+          heading == other.heading &&
+          ipv4Summary == other.ipv4Summary &&
+          ipv6Summary == other.ipv6Summary;
 }

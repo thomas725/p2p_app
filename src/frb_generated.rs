@@ -10224,12 +10224,18 @@ impl SseDecode for crate::net_diag::NetworkInterfaceInfo {
         let mut var_ipv4 = <Vec<String>>::sse_decode(deserializer);
         let mut var_ipv6 = <Vec<String>>::sse_decode(deserializer);
         let mut var_internal = <bool>::sse_decode(deserializer);
+        let mut var_heading = <String>::sse_decode(deserializer);
+        let mut var_ipv4Summary = <String>::sse_decode(deserializer);
+        let mut var_ipv6Summary = <String>::sse_decode(deserializer);
         return crate::net_diag::NetworkInterfaceInfo {
             name: var_name,
             mac: var_mac,
             ipv4: var_ipv4,
             ipv6: var_ipv6,
             internal: var_internal,
+            heading: var_heading,
+            ipv4_summary: var_ipv4Summary,
+            ipv6_summary: var_ipv6Summary,
         };
     }
 }
@@ -12621,6 +12627,9 @@ impl flutter_rust_bridge::IntoDart for crate::net_diag::NetworkInterfaceInfo {
             self.ipv4.into_into_dart().into_dart(),
             self.ipv6.into_into_dart().into_dart(),
             self.internal.into_into_dart().into_dart(),
+            self.heading.into_into_dart().into_dart(),
+            self.ipv4_summary.into_into_dart().into_dart(),
+            self.ipv6_summary.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -13698,6 +13707,9 @@ impl SseEncode for crate::net_diag::NetworkInterfaceInfo {
         <Vec<String>>::sse_encode(self.ipv4, serializer);
         <Vec<String>>::sse_encode(self.ipv6, serializer);
         <bool>::sse_encode(self.internal, serializer);
+        <String>::sse_encode(self.heading, serializer);
+        <String>::sse_encode(self.ipv4_summary, serializer);
+        <String>::sse_encode(self.ipv6_summary, serializer);
     }
 }
 

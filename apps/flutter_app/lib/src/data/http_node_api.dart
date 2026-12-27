@@ -396,6 +396,9 @@ class HttpNodeApi implements NodeApi {
       ipv4: _list(m['ipv4'], (item) => item as String),
       ipv6: _list(m['ipv6'], (item) => item as String),
       internal: m['internal'] as bool,
+      heading: m['heading'] as String? ?? '',
+      ipv4Summary: m['ipv4Summary'] as String? ?? '',
+      ipv6Summary: m['ipv6Summary'] as String? ?? '',
     );
   }
 

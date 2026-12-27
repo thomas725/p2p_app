@@ -1,8 +1,19 @@
 //! `NetworkDetails` summary and address-selection helpers.
 
-use super::NetworkDetails;
 use super::is_loopback_addr;
 use super::relay::address_has_ip;
+use super::{NetworkDetails, NetworkInterfaceInfo};
+
+impl NetworkInterfaceInfo {
+    /// Refresh derived frontend-visible display fields from raw fields.
+    pub fn refresh_display_fields(&mut self) {
+        let mac = self.mac.as_deref().unwrap_or("no MAC");
+        let loopback = if self.internal { " (loopback)" } else { "" };
+        self.heading = format!("{} — {mac}{loopback}", self.name);
+        self.ipv4_summary = self.ipv4.join(", ");
+        self.ipv6_summary = self.ipv6.join(", ");
+    }
+}
 
 /// Listen addresses that are relayed circuit addresses.
 #[must_use]
@@ -112,6 +123,9 @@ impl NetworkDetails {
 
     /// Refresh derived frontend-visible summary strings from raw fields.
     pub fn refresh_summaries(&mut self) {
+        for interface in &mut self.interfaces {
+            interface.refresh_display_fields();
+        }
         self.candidate_public_dht_ips = self.compute_candidate_public_dht_ips();
         self.dht_status = self.dht_status_summary();
         self.autonat_status = self.autonat_status_summary();

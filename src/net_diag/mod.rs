@@ -34,6 +34,12 @@ pub struct NetworkInterfaceInfo {
     pub ipv6: Vec<String>,
     /// Whether this is a loopback (or otherwise not remotely reachable) device.
     pub internal: bool,
+    /// Canonical heading line shown by both frontends.
+    pub heading: String,
+    /// Comma-joined IPv4 addresses (empty when none).
+    pub ipv4_summary: String,
+    /// Comma-joined IPv6 addresses (empty when none).
+    pub ipv6_summary: String,
 }
 
 /// Everything the "network details" views show.

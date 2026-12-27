@@ -69,5 +69,8 @@ pub fn group_interfaces(list: Vec<NetworkInterface>) -> Vec<NetworkInterfaceInfo
         }
     }
     rows.sort_by(|a, b| a.name.cmp(&b.name));
+    for row in &mut rows {
+        row.refresh_display_fields();
+    }
     rows
 }

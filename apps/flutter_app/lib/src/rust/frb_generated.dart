@@ -10309,14 +10309,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   NetworkInterfaceInfo dco_decode_network_interface_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
     return NetworkInterfaceInfo(
       name: dco_decode_String(arr[0]),
       mac: dco_decode_opt_String(arr[1]),
       ipv4: dco_decode_list_String(arr[2]),
       ipv6: dco_decode_list_String(arr[3]),
       internal: dco_decode_bool(arr[4]),
+      heading: dco_decode_String(arr[5]),
+      ipv4Summary: dco_decode_String(arr[6]),
+      ipv6Summary: dco_decode_String(arr[7]),
     );
   }
 
@@ -11870,12 +11873,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_ipv4 = sse_decode_list_String(deserializer);
     var var_ipv6 = sse_decode_list_String(deserializer);
     var var_internal = sse_decode_bool(deserializer);
+    var var_heading = sse_decode_String(deserializer);
+    var var_ipv4Summary = sse_decode_String(deserializer);
+    var var_ipv6Summary = sse_decode_String(deserializer);
     return NetworkInterfaceInfo(
       name: var_name,
       mac: var_mac,
       ipv4: var_ipv4,
       ipv6: var_ipv6,
       internal: var_internal,
+      heading: var_heading,
+      ipv4Summary: var_ipv4Summary,
+      ipv6Summary: var_ipv6Summary,
     );
   }
 
@@ -13371,6 +13380,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_list_String(self.ipv4, serializer);
     sse_encode_list_String(self.ipv6, serializer);
     sse_encode_bool(self.internal, serializer);
+    sse_encode_String(self.heading, serializer);
+    sse_encode_String(self.ipv4Summary, serializer);
+    sse_encode_String(self.ipv6Summary, serializer);
   }
 
   @protected

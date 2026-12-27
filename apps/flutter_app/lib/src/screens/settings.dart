@@ -1128,14 +1128,15 @@ class _SettingsState extends State<Settings> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${iface.name} — ${iface.mac ?? 'no MAC'}'
-                '${iface.internal ? ' (loopback)' : ''}',
+                iface.heading,
                 style: Theme.of(
                   context,
                 ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
               ),
-              if (iface.ipv4.isNotEmpty) Text('IPv4: ${iface.ipv4.join(', ')}'),
-              if (iface.ipv6.isNotEmpty) Text('IPv6: ${iface.ipv6.join(', ')}'),
+              if (iface.ipv4Summary.isNotEmpty)
+                Text('IPv4: ${iface.ipv4Summary}'),
+              if (iface.ipv6Summary.isNotEmpty)
+                Text('IPv6: ${iface.ipv6Summary}'),
             ],
           ),
         ),
