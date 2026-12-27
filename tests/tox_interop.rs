@@ -64,7 +64,9 @@ fn zoxcore_tox_nodes_exchange_friend_message_locally_and_map_to_interop() {
     let a_friend_b = a.add_friend_norequest(&b_pk).expect("a add b");
     let b_friend_a = b.add_friend_norequest(&a_pk).expect("b add a");
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     let mut connected = false;
     while Instant::now() < deadline {
         a.iterate();
@@ -83,7 +85,9 @@ fn zoxcore_tox_nodes_exchange_friend_message_locally_and_map_to_interop() {
     a.send_message(a_friend_b, "hello from trifa interop")
         .expect("send");
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     let mut got: Vec<String> = Vec::new();
     while Instant::now() < deadline {
         a.iterate();
@@ -118,7 +122,9 @@ fn tox_public_dht_bootstrap_connects() {
     let mut node = ToxNode::new().expect("tox_new");
     let count = node.bootstrap_public();
     eprintln!("bootstrap requests accepted: {count}");
-    let deadline = Instant::now() + Duration::from_secs(30);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(30))
+        .expect("deadline overflow");
     let mut status = 0;
     while Instant::now() < deadline {
         node.iterate();
@@ -153,7 +159,9 @@ fn zoxcore_tox_messagev3_id_and_high_level_ack_round_trip() {
     let a_friend_b = a.add_friend_norequest(&b_pk).expect("a add b");
     let _b_friend_a = b.add_friend_norequest(&a_pk).expect("b add a");
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     let mut connected = false;
     while Instant::now() < deadline {
         a.iterate();
@@ -169,7 +177,9 @@ fn zoxcore_tox_messagev3_id_and_high_level_ack_round_trip() {
     a.send_typed_message(a_friend_b, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK, &msg_id)
         .expect("send ack");
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     let mut received = None;
     while Instant::now() < deadline {
         a.iterate();
@@ -205,7 +215,9 @@ fn zoxcore_msgv3_tracked_message_gets_high_level_ack() {
     let a_friend_b = a.add_friend_norequest(&b_pk).expect("a add b");
     let b_friend_a = b.add_friend_norequest(&a_pk).expect("b add a");
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     while Instant::now() < deadline {
         a.iterate();
         b.iterate();
@@ -224,7 +236,9 @@ fn zoxcore_msgv3_tracked_message_gets_high_level_ack() {
     assert_eq!(tracker.pending_count(), 1);
     assert!(!tracker.is_acked(&msg_id));
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     let mut ack_sent = false;
     let mut acked = false;
     while Instant::now() < deadline {
@@ -376,7 +390,9 @@ fn zoxcore_tox_file_transfer_round_trip() {
     }
 
     // wait connected
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     while Instant::now() < deadline {
         unsafe {
             a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());
@@ -406,7 +422,9 @@ fn zoxcore_tox_file_transfer_round_trip() {
     };
     assert_eq!(err, 0);
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     while Instant::now() < deadline {
         unsafe {
             a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());
@@ -569,7 +587,9 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
         tox_sys::tox_callback_file_recv_chunk(b.as_raw(), recv_chunk_cb);
     }
 
-    let deadline = Instant::now() + Duration::from_secs(10);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(10))
+        .expect("deadline overflow");
     while Instant::now() < deadline {
         unsafe {
             a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());
@@ -599,7 +619,9 @@ fn zoxcore_tox_ftv2_file_transfer_round_trip() {
     };
     assert_eq!(err, 0, "file_send err={err}");
 
-    let deadline = Instant::now() + Duration::from_secs(15);
+    let deadline = Instant::now()
+        .checked_add(Duration::from_secs(15))
+        .expect("deadline overflow");
     while Instant::now() < deadline {
         unsafe {
             a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast());

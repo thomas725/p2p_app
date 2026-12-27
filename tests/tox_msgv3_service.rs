@@ -29,7 +29,9 @@ fn tox_service_msgv3_tracks_resends_and_auto_acks() {
             .expect("peer add service");
 
         // Wait for connection.
-        let deadline = Instant::now() + Duration::from_secs(10);
+        let deadline = Instant::now()
+            .checked_add(Duration::from_secs(10))
+            .expect("deadline overflow");
         while Instant::now() < deadline {
             peer.iterate();
             if peer.friend_connection_status(0).unwrap_or(0) != 0 {
@@ -40,7 +42,9 @@ fn tox_service_msgv3_tracks_resends_and_auto_acks() {
 
         // 1) Send tracked from service; peer acks; pending should clear.
         let msg_id_hex = {
-            let deadline = Instant::now() + Duration::from_secs(10);
+            let deadline = Instant::now()
+                .checked_add(Duration::from_secs(10))
+                .expect("deadline overflow");
             loop {
                 peer.iterate();
                 match api::interop::tox_send_tracked(&peer_pk_hex, "hello tracked") {
@@ -55,7 +59,9 @@ fn tox_service_msgv3_tracks_resends_and_auto_acks() {
         let pending = api::interop::list_tox_pending_msgv3().expect("pending");
         assert!(pending.iter().any(|p| p.msg_id_hex == msg_id_hex));
 
-        let deadline = Instant::now() + Duration::from_secs(10);
+        let deadline = Instant::now()
+            .checked_add(Duration::from_secs(10))
+            .expect("deadline overflow");
         let mut cleared = false;
         while Instant::now() < deadline {
             peer.iterate();
@@ -80,7 +86,9 @@ fn tox_service_msgv3_tracks_resends_and_auto_acks() {
         let _peer_msg_id = peer
             .send_msgv3_tracked(0, "hello from peer", &mut tracker)
             .expect("peer send tracked");
-        let deadline = Instant::now() + Duration::from_secs(10);
+        let deadline = Instant::now()
+            .checked_add(Duration::from_secs(10))
+            .expect("deadline overflow");
         let mut stored = false;
         let mut acked = false;
         while Instant::now() < deadline {
@@ -135,7 +143,9 @@ fn tox_service_resends_pending_msgv3() {
         peer.add_friend_norequest(&service_pk_arr)
             .expect("peer add service");
 
-        let deadline = Instant::now() + Duration::from_secs(10);
+        let deadline = Instant::now()
+            .checked_add(Duration::from_secs(10))
+            .expect("deadline overflow");
         while Instant::now() < deadline {
             peer.iterate();
             if peer.friend_connection_status(0).unwrap_or(0) != 0 {
@@ -148,17 +158,20 @@ fn tox_service_resends_pending_msgv3() {
         store::upsert_tox_pending_msgv3(&msg_id_hex, friend_num, "resent by service")
             .expect("upsert pending");
 
-        let deadline = Instant::now() + Duration::from_secs(12);
+        let deadline = Instant::now()
+            .checked_add(Duration::from_secs(12))
+            .expect("deadline overflow");
         let mut received = false;
         while Instant::now() < deadline {
             peer.iterate();
             for m in peer.drain_messages() {
                 let text = String::from_utf8_lossy(&m.body).into_owned();
-                if let Some((id, body)) = ToxNode::parse_msgv3_payload(&text) {
-                    if interop::tox::hex_encode(&id) == msg_id_hex && body == "resent by service" {
-                        let _ = peer.send_high_level_ack(0, &id);
-                        received = true;
-                    }
+                if let Some((id, body)) = ToxNode::parse_msgv3_payload(&text)
+                    && interop::tox::hex_encode(&id) == msg_id_hex
+                    && body == "resent by service"
+                {
+                    let _ = peer.send_high_level_ack(0, &id);
+                    received = true;
                 }
             }
             let pending = api::interop::list_tox_pending_msgv3().expect("pending");

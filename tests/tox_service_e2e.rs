@@ -25,7 +25,9 @@ fn tox_service_receives_and_persists_mapped_message() {
         peer.add_friend_norequest(&service_pk_arr)
             .expect("peer add service");
 
-        let deadline = Instant::now() + Duration::from_secs(10);
+        let deadline = Instant::now()
+            .checked_add(Duration::from_secs(10))
+            .expect("deadline overflow");
         let mut delivered = false;
         while Instant::now() < deadline {
             peer.iterate();
