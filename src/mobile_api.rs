@@ -474,15 +474,14 @@ pub fn filter_contacts(
     contacts: Vec<ContactFilterInput>,
     query: String,
 ) -> Vec<ContactFilterInput> {
-    let needle = query.trim();
-    if needle.is_empty() {
+    if query.trim().is_empty() {
         return contacts;
     }
     contacts
         .into_iter()
         .filter(|c| {
             crate::contacts::contact_matches_fields(
-                needle,
+                &query,
                 &c.contact_id,
                 &c.contact_display_name,
                 c.device_peer_ids.iter().map(String::as_str),
