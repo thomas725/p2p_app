@@ -10,6 +10,8 @@
 #   scripts/build-linux-desktop.sh --debug      # debug bundle
 #   scripts/build-linux-desktop.sh --reuse-lib  # skip cargo build (faster, but
 #                                                # risky if Rust code changed)
+#   scripts/build-linux-desktop.sh --tox        # include Tox interop (builds
+#                                                # Zoxcore toxcore if needed)
 #
 # Output:
 #   apps/flutter_app/build/linux/x64/<profile>/bundle/
@@ -21,6 +23,7 @@ cd "$repo_root"
 profile=release
 flutter_flags=()
 reuse_lib=0
+tox=0
 
 usage() {
     awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "${BASH_SOURCE[0]}"
@@ -39,6 +42,9 @@ while [[ $# -gt 0 ]]; do
         --reuse-lib)
             reuse_lib=1
             ;;
+        --tox)
+            tox=1
+            ;;
         -h | --help)
             usage
             exit 0
@@ -55,14 +61,26 @@ done
 command -v cargo >/dev/null 2>&1 || { printf 'error: cargo not found in PATH\n' >&2; exit 1; }
 command -v flutter >/dev/null 2>&1 || { printf 'error: flutter not found in PATH\n' >&2; exit 1; }
 
+tox_prefix="${TOXCORE_PREFIX:-$repo_root/target/toxcore/prefix}"
+tox_lib_dir="$tox_prefix/lib64"
+if [[ $tox -eq 1 && ! -f "$tox_lib_dir/libtoxcore.so" ]]; then
+    printf '==> building Zoxcore toxcore (missing %s)\n' "$tox_lib_dir/libtoxcore.so"
+    "$repo_root/scripts/build-toxcore.sh"
+fi
+
 # The GTK bundle loads libp2p_app.so (FRB stem "p2p_app") via dlopen.
 # Always rebuild by default so the .so cannot be stale relative to the Dart
 # FRB bindings (a stale .so causes "Content hash ... different from Rust side").
 if [[ $reuse_lib -eq 1 && -f target/release/libp2p_app.so ]]; then
     printf '==> reusing existing target/release/libp2p_app.so (--reuse-lib; risky if Rust changed)\n'
 else
-    printf '==> cargo build --lib --release (libp2p_app.so for the Flutter Linux bundle)\n'
-    cargo build --lib --release
+    if [[ $tox -eq 1 ]]; then
+        printf '==> cargo build --lib --release --features tox (libp2p_app.so with Tox interop)\n'
+        TOXCORE_LIB_DIR="$tox_lib_dir" TOXCORE_INCLUDE_DIR="$tox_prefix/include" cargo build --lib --release --features tox
+    else
+        printf '==> cargo build --lib --release (libp2p_app.so for the Flutter Linux bundle)\n'
+        cargo build --lib --release
+    fi
 fi
 
 printf '==> flutter pub get\n'
@@ -88,12 +106,14 @@ cp -f target/release/libp2p_app.so "${bundle_dir}/lib/libp2p_app.so"
 # Some Flutter engine builds do not include $ORIGIN/lib in their dlopen search
 # context, so provide a small launcher that sets LD_LIBRARY_PATH.
 launcher="${bundle_dir}/run-p2p-chat.sh"
-cat > "${launcher}" <<'LAUNCH'
+cat > "${launcher}" <<LAUNCH
 #!/usr/bin/env bash
 set -euo pipefail
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-export LD_LIBRARY_PATH="${here}/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec "${here}/p2p_app_flutter" "$@"
+here="\$(cd "\$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
+extra_libs=""
+if [[ $tox -eq 1 && -d "$tox_lib_dir" ]]; then extra_libs="$tox_lib_dir:"; fi
+export LD_LIBRARY_PATH="\${extra_libs}\${here}/lib\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
+exec "\${here}/p2p_app_flutter" "\$@"
 LAUNCH
 chmod +x "${launcher}"
 printf '\nBuilt Flutter Linux desktop bundle:\n'
