@@ -779,7 +779,7 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> deleteMessageConfirmTitle({required int count}) async =>
-      count == 1 ? 'Delete message?' : 'Delete $count messages?';
+      notices_message.deleteMessageConfirmTitle(count: count);
 
   @override
   Future<String> deleteMessageConfirmBody() async =>
@@ -795,7 +795,7 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> shareDeleteConfirmTitle({required String name}) async =>
-      'Delete share "$name"?';
+      notices_share.shareDeleteConfirmTitle(name: name);
 
   @override
   Future<String> shareDeleteConfirmBody() async =>
@@ -803,7 +803,7 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> groupLeaveConfirmTitle({required String displayName}) async =>
-      'Leave group "$displayName"?';
+      bridge.groupLeaveConfirmTitle(displayName: displayName);
 
   @override
   Future<String> groupLeaveConfirmBody() async =>
