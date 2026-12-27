@@ -61,7 +61,36 @@ jobs:
           sudo apt-get install -y \
             libsqlite3-dev \
             libasound2-dev \
-            pkg-config
+            pkg-config \
+            libsodium-dev \
+            cmake \
+            build-essential
+
+      - name: Build vendored toxcore (for --all-features / feature=tox)
+        if: steps.skip-check.outputs.skip != 'true'
+        run: |
+          git submodule update --init --depth 1 vendor/c-toxcore
+          ROOT="$PWD"
+          SRC="$ROOT/vendor/c-toxcore"
+          BUILD="$ROOT/target/toxcore/build"
+          PREFIX="$ROOT/target/toxcore/prefix"
+          mkdir -p "$BUILD"
+          cmake -S "$SRC" -B "$BUILD" \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DBOOTSTRAP_DAEMON=OFF -DBUILD_TOXAV=OFF -DUNITTEST=OFF \
+            -DBUILD_MISC_TESTS=OFF -DAUTOTEST=OFF \
+            -DENABLE_SHARED=ON -DENABLE_STATIC=OFF \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$PREFIX"
+          cmake --build "$BUILD" -j4
+          cmake --install "$BUILD"
+          TOX_LIB="$PREFIX/lib"
+          if [ -d "$PREFIX/lib64" ]; then TOX_LIB="$PREFIX/lib64"; fi
+          echo "TOXCORE_LIB_DIR=$TOX_LIB" >> "$GITHUB_ENV"
+          echo "TOXCORE_INCLUDE_DIR=$PREFIX/include" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=$TOX_LIB/pkgconfig:${PKG_CONFIG_PATH:-}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$TOX_LIB:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          echo "toxcore built: TOXCORE_LIB_DIR=$TOX_LIB
 
       # ============================================================
       # Phase 1: Coverage (Rust + Dart + Kotlin)
