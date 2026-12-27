@@ -276,27 +276,11 @@ def get_test_file_purpose(filepath: str) -> str:
 
 def normalize_path_for_display(filepath: str) -> Tuple[str, str]:
     path = Path(filepath)
-    parts = path.parts
     if path.name == 'build.rs':
         return ('/', 'build.rs')
-    elif parts[:4] == ('src', 'bin', 'tui', 'render_loop'):
-        return ('src/bin/tui/render_loop', path.name)
-    elif parts[:3] == ('src', 'bin', 'tui'):
-        return ('src/bin/tui', path.name)
-    elif parts[:2] == ('src', 'bin'):
-        return ('src/bin', path.name)
-    elif parts[:2] == ('src', 'generated'):
-        return ('src/generated', path.name)
-    elif parts[:2] == ('src', 'tui_render'):
-        return ('src/tui_render', path.name)
-    elif parts[:2] == ('src', 'web'):
-        return ('src/web', path.name)
-    elif parts[:1] == ('src',):
-        # Keep nested module folders visible (e.g. src/shares, src/mobile_node)
-        # so two files that share a basename cannot collapse into one row.
-        return (str(path.parent), path.name)
-    else:
-        return (str(path.parent), path.name)
+    # Keep nested module folders visible so same-basename files never collapse
+    # into one row (e.g. src/web/methods/location.rs vs src/web/params/location.rs).
+    return (str(path.parent), path.name)
 
 
 def collect_files(coverage_per_file: Dict[str, Tuple[int, int]]) -> List[Tuple]:

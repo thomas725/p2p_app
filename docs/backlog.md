@@ -87,26 +87,6 @@ own archive entries.
 
 ## P2 — polish
 
-None open. (Shipped: direct-invite QR, Contacts-tab parity, FRB lib-test/codegen fixes — see [`archive/2026-12-12_backlog_cleanup_done_items.md`](archive/2026-12-12_backlog_cleanup_done_items.md).)
-
-### DHT peer/bootstrap persistence (startup)
-
-- [x] **Persist and reload DHT routing/bootstrap peers across restarts**: audited — `dht_routing_cache` already persists lookup results and reloads via `dial_cached_dht_hints` at startup, and live "routing peers" is a k-bucket count. But connected k-bucket entries were never persisted, so they did not survive restart. `refresh_dht_routing` now batch-persists Connected k-bucket entries (gated on public-DHT + blocklist, one prune per batch) via `dht_routing_cache::upsert_peers`; reload path unchanged.
-
-### NAT traversal / reachability (AutoNAT + relay + DCUtR)
-
-Plan (in order):
-- [x] **Apply AutoNAT-confirmed public addresses**: when AutoNAT reports `Public(addr)`, call `swarm.add_external_address(addr)` so Identify/Kademlia advertise a reachable address (`src/swarm_handler.rs`, `a4cbc4b4`).
-- [x] **Default/configured relay-v2 for hole punching**: resolved by decision (2026-12-20) — **no default third-party relay ships** (reservations route reachability through the relay peer; an open relay is also an abuse magnet). Client configuration already existed (`P2P_RELAY` env ∪ persisted `relay` network peers, read at node start). Documented how to run your own reservable relay node (`P2P_RELAY_SERVER=1`, LAN-only off) and verify the reservation in Network details in [`architecture.md`](architecture.md) § Network entry points; DCUtR then upgrades the relayed connection. The mechanism is pinned by `parse_relay_addrs_blank_input_has_no_default_relay` (`tests/shared_api_contracts.rs`).
-- [x] **Surface relay/DCUtR/AutoNAT status clearly** — **done** (TUI/Flutter Network details show AutoNAT status/probes, relay reservation status, circuit listen addresses, and DCUtR hole-punch outcomes via `net_diag` snapshot; see `src/tui_render/settings.rs`, `apps/flutter_app/lib/src/screens/settings.dart`).
-- [x] **Optional router port mapping (UPnP IGD)**: done — libp2p `upnp` behaviour (default/mobile features) maps the actual listen ports, renews before lease expiry, and removes mappings when listeners close; all events are handled (external addr advertised + AutoNAT-probed, expiry only un-advertised when no mapping still uses it) and surfaced via `net_diag` in both frontends. LAN-only mode now disables the behaviour at build time (`Toggle` off + `Disabled (LAN-only mode)` status), like bootstrap/relays; pinned by `upnp_behaviour_is_off_in_lan_only_mode_and_on_otherwise`.
-- [x] **NAT-PMP port mapping**: implemented as a fallback — when UPnP IGD reports `GatewayNotFound`, the swarm handler maps the actual listen ports over NAT-PMP (RFC 6886, `natpmp` crate, behind the `upnp` feature and the same LAN-only `Toggle` gating), advertises/AutoNAT-probes them like IGD mappings, surfaces them via the existing `record_upnp_*` path, and renews at half-life from a generation-stopped background task (`src/port_mapping_fallback.rs`). Note: `igd-next` 0.18 turned out to have no PCP/NAT-PMP code, hence the dedicated `natpmp` crate.
-- [x] **PCP (RFC 6887) port mapping**: implemented as the second fallback behind NAT-PMP — a minimal MAP client (`src/port_mapping_fallback.rs`: 60-byte request/response codec validated against RFC 6887 §7/§11, gateway from the default route, same nonce across retransmits, 2s timeout ×3) tried when NAT-PMP maps nothing, behind the same `upnp`-feature/LAN-only gating and `record_upnp_*` surfacing. Options/PEER opcode are out of scope.
-
-### DHT mode 3-state + hide dead announcement UI — **shipped**
-
-Record: [`archive/2026-12-14_dht_mode_ui_cleanup.md`](archive/2026-12-14_dht_mode_ui_cleanup.md).
-
 ### External messenger interoperability (WhatsApp/Signal/Telegram/Tox) — **research + Tox spike**
 
 Research doc: [`interop_whatsapp_signal_telegram.md`](interop_whatsapp_signal_telegram.md).
@@ -141,10 +121,6 @@ direct rows are deliberate pins or semver-incompatible majors (see
 is empty.
 
 Details: [`dependencies.md`](dependencies.md).
-
-### Notification sounds (US-027) and desktop notifications (US-028) — **shipped**
-
-Record: [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifications.md) (also summarized in [`archive/2026-12-12_backlog_cleanup_done_items.md`](archive/2026-12-12_backlog_cleanup_done_items.md)).
 
 ---
 
@@ -341,6 +317,9 @@ here so they are not mistaken for unfinished work.
 | TUI DM/group unread banners + scroll fidelity | 2026-11-23 | [`archive/2026-11-23_tui_dm_group_unread.md`](archive/2026-11-23_tui_dm_group_unread.md) |
 | TUI Log "Copy All" parity (`Ctrl+C`, OSC 52) | 2026-11-23 | [`archive/2026-11-23_tui_log_copy_all.md`](archive/2026-11-23_tui_log_copy_all.md) |
 | TUI clipboard parity (`Ctrl+C`, OSC 52) | 2026-11-23 | [`archive/2026-11-23_tui_clipboard.md`](archive/2026-11-23_tui_clipboard.md) |
+| DHT peer/bootstrap persistence across restarts | 2026-12-14 | `c95fd126` |
+| NAT traversal / reachability (AutoNAT, relay-v2/DCUtR, UPnP/NAT-PMP/PCP) | 2026-12-20 | `a4cbc4b4` + follow-up commits (see this section in git history) |
+| DHT mode 3-state + hide dead announcement UI | 2026-12-14 | [`archive/2026-12-14_dht_mode_ui_cleanup.md`](archive/2026-12-14_dht_mode_ui_cleanup.md) |
 | Notification sounds + desktop alerts (US-027/US-028) | 2026-11-21 | [`archive/2026-11-21_notifications.md`](archive/2026-11-21_notifications.md) |
 | LAN-only mode toggle (US-051) | 2026-11-21 | [`archive/2026-11-21_lan_only_mode.md`](archive/2026-11-21_lan_only_mode.md) |
 | Public bootstrap nodes / internet discovery (US-050) | 2026-11-12 | [`archive/2026-11-12_public_bootstrap_discovery.md`](archive/2026-11-12_public_bootstrap_discovery.md) |
