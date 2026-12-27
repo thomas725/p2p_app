@@ -2,8 +2,7 @@
 
 use p2p_app::api;
 use p2p_app::interop::{
-    self, ExternalTransport, store, tox::TOX_HASH_LENGTH, tox::TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK,
-    tox::ToxNode,
+    self, store, tox::TOX_HASH_LENGTH, tox::TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK, tox::ToxNode,
 };
 use p2p_app_test_support as test_utils;
 use std::time::{Duration, Instant};
@@ -50,7 +49,7 @@ fn tox_service_msgv3_tracks_resends_and_auto_acks() {
                 match api::interop::tox_send_tracked(&peer_pk_hex, "hello tracked") {
                     Ok(id) => break id,
                     Err(_) if Instant::now() < deadline => {
-                        std::thread::sleep(Duration::from_millis(50))
+                        std::thread::sleep(Duration::from_millis(50));
                     }
                     Err(e) => panic!("send tracked: {e}"),
                 }
