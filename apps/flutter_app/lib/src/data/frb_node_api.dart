@@ -558,15 +558,26 @@ class FrbNodeApi implements NodeApi {
       notices_message.messageBodyEmptyNotice();
 
   @override
-  Future<String> noMessagesYetPlaceholder() =>
+  Future<String> noMessagesYetPlaceholder() async =>
       notices_message.noMessagesYetPlaceholder();
 
   @override
-  Future<String> serviceNotRunningPlaceholder() =>
+  String? noMessagesYetPlaceholderSync() =>
+      notices_message.noMessagesYetPlaceholder();
+
+  @override
+  Future<String> serviceNotRunningPlaceholder() async =>
       bridge.serviceNotRunningPlaceholder();
 
   @override
-  Future<String> offlineLabel() => bridge.offlineLabel();
+  String? serviceNotRunningPlaceholderSync() =>
+      bridge.serviceNotRunningPlaceholder();
+
+  @override
+  Future<String> offlineLabel() async => bridge.offlineLabel();
+
+  @override
+  String? offlineLabelSync() => bridge.offlineLabel();
 
   @override
   Future<String> noSharesYetPlaceholder() async =>
@@ -651,10 +662,18 @@ class FrbNodeApi implements NodeApi {
       notices_share.shareLastEventLabel(notice: notice);
 
   @override
-  Future<String> noDmMessagesPlaceholder() => bridge.noDmMessagesPlaceholder();
+  Future<String> noDmMessagesPlaceholder() async =>
+      bridge.noDmMessagesPlaceholder();
 
   @override
-  Future<String> noGroupMessagesPlaceholder() =>
+  String? noDmMessagesPlaceholderSync() => bridge.noDmMessagesPlaceholder();
+
+  @override
+  Future<String> noGroupMessagesPlaceholder() async =>
+      bridge.noGroupMessagesPlaceholder();
+
+  @override
+  String? noGroupMessagesPlaceholderSync() =>
       bridge.noGroupMessagesPlaceholder();
 
   @override

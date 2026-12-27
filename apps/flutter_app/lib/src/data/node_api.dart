@@ -453,8 +453,17 @@ abstract class NodeApi {
 
   /// Canonical notice shown when logs were copied to the clipboard.
   Future<String> noMessagesYetPlaceholder();
+
+  /// Synchronous variant of [noMessagesYetPlaceholder]; `null` means a cold remote miss.
+  String? noMessagesYetPlaceholderSync();
   Future<String> serviceNotRunningPlaceholder();
+
+  /// Synchronous variant of [serviceNotRunningPlaceholder]; `null` means a cold remote miss.
+  String? serviceNotRunningPlaceholderSync();
   Future<String> offlineLabel();
+
+  /// Synchronous variant of [offlineLabel]; `null` means a cold remote miss.
+  String? offlineLabelSync();
   Future<String> noSharesYetPlaceholder();
 
   /// Synchronous variant of [noSharesYetPlaceholder]; `null` means a cold remote miss.
@@ -489,7 +498,13 @@ abstract class NodeApi {
   /// Synchronous variant of [shareLastEventLabel]; `null` means a cold remote miss.
   String? shareLastEventLabelSync({required String notice});
   Future<String> noDmMessagesPlaceholder();
+
+  /// Synchronous variant of [noDmMessagesPlaceholder]; `null` means a cold remote miss.
+  String? noDmMessagesPlaceholderSync();
   Future<String> noGroupMessagesPlaceholder();
+
+  /// Synchronous variant of [noGroupMessagesPlaceholder]; `null` means a cold remote miss.
+  String? noGroupMessagesPlaceholderSync();
   Future<String?> unreadCountLabel({required int count});
   Future<String> messagesCopiedNotice({required int count});
   Future<String> logsEmptyNotice();

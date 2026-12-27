@@ -147,6 +147,12 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _noShareGrantsPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _emptySharesHintNeutralMemo = _SyncMemo<String>();
   final _SyncMemo<String> _shareLastEventLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noMessagesYetPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _serviceNotRunningPlaceholderMemo =
+      _SyncMemo<String>();
+  final _SyncMemo<String> _offlineLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noDmMessagesPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noGroupMessagesPlaceholderMemo = _SyncMemo<String>();
   String? _chatTopic;
 
   @override
@@ -1281,15 +1287,38 @@ class HttpNodeApi implements NodeApi {
       await _call('messageBodyEmptyNotice') as String;
 
   @override
-  Future<String> noMessagesYetPlaceholder() async =>
-      await _call('noMessagesYetPlaceholder') as String;
+  Future<String> noMessagesYetPlaceholder() =>
+      _noMessagesYetPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noMessagesYetPlaceholder') as String,
+      );
 
   @override
-  Future<String> serviceNotRunningPlaceholder() async =>
-      await _call('serviceNotRunningPlaceholder') as String;
+  String? noMessagesYetPlaceholderSync() =>
+      _noMessagesYetPlaceholderMemo.sync('value', noMessagesYetPlaceholder);
 
   @override
-  Future<String> offlineLabel() async => await _call('offlineLabel') as String;
+  Future<String> serviceNotRunningPlaceholder() =>
+      _serviceNotRunningPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('serviceNotRunningPlaceholder') as String,
+      );
+
+  @override
+  String? serviceNotRunningPlaceholderSync() =>
+      _serviceNotRunningPlaceholderMemo.sync(
+        'value',
+        serviceNotRunningPlaceholder,
+      );
+
+  @override
+  Future<String> offlineLabel() => _offlineLabelMemo.loadMemoized(
+    'value',
+    () async => await _call('offlineLabel') as String,
+  );
+
+  @override
+  String? offlineLabelSync() => _offlineLabelMemo.sync('value', offlineLabel);
 
   @override
   Future<String> noSharesYetPlaceholder() =>
@@ -1409,12 +1438,26 @@ class HttpNodeApi implements NodeApi {
       );
 
   @override
-  Future<String> noDmMessagesPlaceholder() async =>
-      await _call('noDmMessagesPlaceholder') as String;
+  Future<String> noDmMessagesPlaceholder() =>
+      _noDmMessagesPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noDmMessagesPlaceholder') as String,
+      );
 
   @override
-  Future<String> noGroupMessagesPlaceholder() async =>
-      await _call('noGroupMessagesPlaceholder') as String;
+  String? noDmMessagesPlaceholderSync() =>
+      _noDmMessagesPlaceholderMemo.sync('value', noDmMessagesPlaceholder);
+
+  @override
+  Future<String> noGroupMessagesPlaceholder() =>
+      _noGroupMessagesPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noGroupMessagesPlaceholder') as String,
+      );
+
+  @override
+  String? noGroupMessagesPlaceholderSync() =>
+      _noGroupMessagesPlaceholderMemo.sync('value', noGroupMessagesPlaceholder);
 
   @override
   Future<String?> unreadCountLabel({required int count}) async =>

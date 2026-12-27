@@ -23,7 +23,7 @@ Future<String> messageDeleteFailedNotice({required String err}) => RustLib
     .crateApiNoticesMessageMessageDeleteFailedNotice(err: err);
 
 /// Placeholder shown when a chat has no messages yet.
-Future<String> noMessagesYetPlaceholder() =>
+String noMessagesYetPlaceholder() =>
     RustLib.instance.api.crateApiNoticesMessageNoMessagesYetPlaceholder();
 
 /// Canonical summary shown after deleting selected sent messages locally.

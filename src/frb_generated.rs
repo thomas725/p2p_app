@@ -4956,16 +4956,15 @@ fn wire__crate__api__notices__friend__no_discovered_peers_placeholder_impl(
     )
 }
 fn wire__crate__api__notices__no_dm_messages_placeholder_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "no_dm_messages_placeholder",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -4978,12 +4977,10 @@ fn wire__crate__api__notices__no_dm_messages_placeholder_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::notices::no_dm_messages_placeholder())?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::notices::no_dm_messages_placeholder())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -5022,16 +5019,15 @@ fn wire__crate__api__notices__friend__no_friends_yet_placeholder_impl(
     )
 }
 fn wire__crate__api__notices__no_group_messages_placeholder_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "no_group_messages_placeholder",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -5044,27 +5040,23 @@ fn wire__crate__api__notices__no_group_messages_placeholder_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::no_group_messages_placeholder())?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::notices::no_group_messages_placeholder())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
 fn wire__crate__api__notices__message__no_messages_yet_placeholder_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "no_messages_yet_placeholder",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -5077,13 +5069,11 @@ fn wire__crate__api__notices__message__no_messages_yet_placeholder_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::message::no_messages_yet_placeholder())?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::notices::message::no_messages_yet_placeholder())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -5209,16 +5199,15 @@ fn wire__crate__api__notices__no_shares_yet_placeholder_impl(
     )
 }
 fn wire__crate__api__notices__offline_label_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "offline_label",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -5231,12 +5220,10 @@ fn wire__crate__api__notices__offline_label_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::notices::offline_label())?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::notices::offline_label())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -6367,16 +6354,15 @@ fn wire__crate__api__identity__send_typing_impl(
     )
 }
 fn wire__crate__api__notices__service_not_running_placeholder_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "service_not_running_placeholder",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -6389,13 +6375,11 @@ fn wire__crate__api__notices__service_not_running_placeholder_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok =
-                        Ok::<_, ()>(crate::api::notices::service_not_running_placeholder())?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::notices::service_not_running_placeholder())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -11387,25 +11371,7 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        146 => wire__crate__api__notices__no_dm_messages_placeholder_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
         147 => wire__crate__api__notices__friend__no_friends_yet_placeholder_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        148 => wire__crate__api__notices__no_group_messages_placeholder_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        149 => wire__crate__api__notices__message__no_messages_yet_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
@@ -11417,7 +11383,6 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        154 => wire__crate__api__notices__offline_label_impl(port, ptr, rust_vec_len, data_len),
         156 => wire__crate__api__node__peer_display_name_or_short_impl(
             port,
             ptr,
@@ -11514,12 +11479,6 @@ fn pde_ffi_dispatcher_primary_impl(
             data_len,
         ),
         186 => wire__crate__api__identity__send_typing_impl(port, ptr, rust_vec_len, data_len),
-        187 => wire__crate__api__notices__service_not_running_placeholder_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
         188 => {
             wire__crate__api__identity__set_call_media_mute_impl(port, ptr, rust_vec_len, data_len)
         }
@@ -11896,6 +11855,19 @@ fn pde_ffi_dispatcher_sync_impl(
         96 => wire__crate__api__shares__is_share_owner_impl(ptr, rust_vec_len, data_len),
         135 => wire__crate__mobile_api__message_sender_label_impl(ptr, rust_vec_len, data_len),
         138 => wire__crate__mobile_api__name_origin_impl(ptr, rust_vec_len, data_len),
+        146 => {
+            wire__crate__api__notices__no_dm_messages_placeholder_impl(ptr, rust_vec_len, data_len)
+        }
+        148 => wire__crate__api__notices__no_group_messages_placeholder_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        149 => wire__crate__api__notices__message__no_messages_yet_placeholder_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         151 => {
             wire__crate__api__notices__no_share_grants_placeholder_impl(ptr, rust_vec_len, data_len)
         }
@@ -11907,11 +11879,17 @@ fn pde_ffi_dispatcher_sync_impl(
         153 => {
             wire__crate__api__notices__no_shares_yet_placeholder_impl(ptr, rust_vec_len, data_len)
         }
+        154 => wire__crate__api__notices__offline_label_impl(ptr, rust_vec_len, data_len),
         155 => wire__crate__mobile_api__parse_location_interval_impl(ptr, rust_vec_len, data_len),
         160 => wire__crate__mobile_api__preview_line_impl(ptr, rust_vec_len, data_len),
         163 => wire__crate__mobile_api__quoted_header_impl(ptr, rust_vec_len, data_len),
         168 => wire__crate__mobile_api__reply_draft_impl(ptr, rust_vec_len, data_len),
         180 => wire__crate__mobile_api__select_connected_peer_impl(ptr, rust_vec_len, data_len),
+        187 => wire__crate__api__notices__service_not_running_placeholder_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         225 => wire__crate__api__shares__share_kind_label_impl(ptr, rust_vec_len, data_len),
         226 => wire__crate__api__notices__share__share_last_event_label_impl(
             ptr,

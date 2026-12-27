@@ -1467,6 +1467,9 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No messages yet. Send one!');
   }
 
+  @override
+  String? noMessagesYetPlaceholderSync() => noMessagesYetFallback();
+
   Future<String> Function()? serviceNotRunningPlaceholderOverride;
   @override
   Future<String> serviceNotRunningPlaceholder() {
@@ -1476,6 +1479,9 @@ class FakeNodeApi implements NodeApi {
     return Future.value('Start the service to chat.');
   }
 
+  @override
+  String? serviceNotRunningPlaceholderSync() => serviceNotRunningFallback();
+
   Future<String> Function()? offlineLabelOverride;
   @override
   Future<String> offlineLabel() {
@@ -1484,6 +1490,9 @@ class FakeNodeApi implements NodeApi {
     if (override != null) return override();
     return Future.value('Offline');
   }
+
+  @override
+  String? offlineLabelSync() => offlineFallback();
 
   Future<String> Function()? noSharesYetPlaceholderOverride;
   @override
@@ -1646,6 +1655,9 @@ class FakeNodeApi implements NodeApi {
     return Future.value('No messages with this peer.');
   }
 
+  @override
+  String? noDmMessagesPlaceholderSync() => noDmMessagesFallback();
+
   Future<String> Function()? noGroupMessagesPlaceholderOverride;
   @override
   Future<String> noGroupMessagesPlaceholder() {
@@ -1654,6 +1666,9 @@ class FakeNodeApi implements NodeApi {
     if (override != null) return override();
     return Future.value('No messages in this group yet.');
   }
+
+  @override
+  String? noGroupMessagesPlaceholderSync() => noGroupMessagesFallback();
 
   Future<String?> Function({required int count})? unreadCountLabelOverride;
   @override

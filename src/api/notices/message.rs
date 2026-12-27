@@ -18,6 +18,7 @@ pub fn message_delete_failed_notice(err: &str) -> String {
 
 /// Placeholder shown when a chat has no messages yet.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn no_messages_yet_placeholder() -> String {
     crate::fmt::no_messages_yet_placeholder().to_owned()
 }

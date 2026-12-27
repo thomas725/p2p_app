@@ -43,12 +43,14 @@ pub fn empty_shares_hint_neutral(has_discovered_offers: bool) -> String {
 
 /// Placeholder shown when a DM conversation has no messages yet.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn no_dm_messages_placeholder() -> String {
     crate::fmt::no_dm_messages_placeholder().to_owned()
 }
 
 /// Placeholder shown when a group conversation has no messages yet.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn no_group_messages_placeholder() -> String {
     crate::fmt::no_group_messages_placeholder().to_owned()
 }
@@ -217,12 +219,14 @@ pub const fn no_contacts_match_placeholder() -> &'static str {
 
 /// Placeholder shown when the node/service is not running.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn service_not_running_placeholder() -> String {
     crate::fmt::service_not_running_placeholder().to_owned()
 }
 
 /// Short status label shown when the service is offline.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn offline_label() -> String {
     crate::fmt::offline_label().to_owned()
 }

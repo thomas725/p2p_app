@@ -25,11 +25,11 @@ String emptySharesHintNeutral({required bool hasDiscoveredOffers}) =>
     );
 
 /// Placeholder shown when a DM conversation has no messages yet.
-Future<String> noDmMessagesPlaceholder() =>
+String noDmMessagesPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoDmMessagesPlaceholder();
 
 /// Placeholder shown when a group conversation has no messages yet.
-Future<String> noGroupMessagesPlaceholder() =>
+String noGroupMessagesPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoGroupMessagesPlaceholder();
 
 /// Neutral unread-count label shared by frontends.
@@ -167,12 +167,11 @@ Future<void> noContactsMatchPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoContactsMatchPlaceholder();
 
 /// Placeholder shown when the node/service is not running.
-Future<String> serviceNotRunningPlaceholder() =>
+String serviceNotRunningPlaceholder() =>
     RustLib.instance.api.crateApiNoticesServiceNotRunningPlaceholder();
 
 /// Short status label shown when the service is offline.
-Future<String> offlineLabel() =>
-    RustLib.instance.api.crateApiNoticesOfflineLabel();
+String offlineLabel() => RustLib.instance.api.crateApiNoticesOfflineLabel();
 
 /// Canonical error text shown when creating a group fails.
 Future<String> groupCreateFailedNotice({required String err}) =>
