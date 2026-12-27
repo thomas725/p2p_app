@@ -46,19 +46,8 @@ fn merge_discovered_share_rows(params: Value) -> Result<Value, String> {
     json(Ok(out))
 }
 
-pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
+fn share_label_methods(method: &str, params: Value) -> Result<Value, String> {
     match method {
-        "createShare" => {
-            let p: WebCreateShareParams = parse(params)?;
-            reject_web_share_root(p.local_root.as_deref())?;
-            json(api::create_share(api::CreateShareParams {
-                name: p.name,
-                kind: p.kind,
-                public_write: p.public_write,
-                local_root: None,
-            }))
-        }
-        "listShares" => json(api::list_shares()),
         "isShareOwner" => {
             let p: IsShareOwnerParams = parse(params)?;
             ok(api::is_share_owner(&p.owner_user_id, p.own_user_id))
@@ -83,6 +72,34 @@ pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
             let p: ShareListMetaParams = parse(params)?;
             ok(api::share_list_meta(p.kind, p.revision, p.has_local_root))
         }
+        other => Err(format!("method not routed to share labels: {other}")),
+    }
+}
+
+pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
+    if matches!(
+        method,
+        "isShareOwner"
+            | "sharePublicWriteLabel"
+            | "shareKindLabel"
+            | "shareModeLabel"
+            | "shareLocalRootLabel"
+            | "shareListMeta"
+    ) {
+        return share_label_methods(method, params);
+    }
+    match method {
+        "createShare" => {
+            let p: WebCreateShareParams = parse(params)?;
+            reject_web_share_root(p.local_root.as_deref())?;
+            json(api::create_share(api::CreateShareParams {
+                name: p.name,
+                kind: p.kind,
+                public_write: p.public_write,
+                local_root: None,
+            }))
+        }
+        "listShares" => json(api::list_shares()),
         m @ ("getShare" | "deleteShare" | "listShareGrants" | "loadShareManifest") => {
             share_id_methods(m, params)
         }

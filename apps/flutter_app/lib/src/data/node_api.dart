@@ -257,8 +257,14 @@ abstract class NodeApi {
   /// Human-readable label for a DHT/discovery mode.
   Future<String> dhtModeLabel({required String mode});
 
+  /// Synchronous variant of [dhtModeLabel]; `null` means a cold remote miss.
+  String? dhtModeLabelSync({required String mode});
+
   /// Human-readable subtitle for a DHT/discovery mode.
   Future<String> dhtModeSubtitle({required String mode});
+
+  /// Synchronous variant of [dhtModeSubtitle]; `null` means a cold remote miss.
+  String? dhtModeSubtitleSync({required String mode});
 
   /// Persist the DHT/discovery mode and apply it live when the node is running.
   Future<void> setDhtMode({required String mode});

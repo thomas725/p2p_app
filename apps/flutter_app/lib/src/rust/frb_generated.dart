@@ -204,9 +204,9 @@ abstract class RustLibApi extends BaseApi {
     required String label,
   });
 
-  Future<String> crateApiNodeDhtModeLabel({required String mode});
+  String crateApiNodeDhtModeLabel({required String mode});
 
-  Future<String> crateApiNodeDhtModeSubtitle({required String mode});
+  String crateApiNodeDhtModeSubtitle({required String mode});
 
   Future<void> crateApiMessagingDialPeer({required String address});
 
@@ -1992,18 +1992,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNodeDhtModeLabel({required String mode}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNodeDhtModeLabel({required String mode}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(mode, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 32,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 32)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -2020,18 +2015,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "dht_mode_label", argNames: ["mode"]);
 
   @override
-  Future<String> crateApiNodeDhtModeSubtitle({required String mode}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNodeDhtModeSubtitle({required String mode}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_String(mode, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 33,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 33)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,

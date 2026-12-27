@@ -138,6 +138,8 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _shareModeLabelMemo = _SyncMemo<String>();
   final _SyncMemo<String> _shareLocalRootLabelMemo = _SyncMemo<String>();
   final _SyncMemo<String> _shareListMetaMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _dhtModeLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _dhtModeSubtitleMemo = _SyncMemo<String>();
   String? _chatTopic;
 
   @override
@@ -955,12 +957,26 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
-  Future<String> dhtModeLabel({required String mode}) async =>
-      await _call('dhtModeLabel', {'mode': mode}) as String;
+  Future<String> dhtModeLabel({required String mode}) =>
+      _dhtModeLabelMemo.loadMemoized(
+        mode,
+        () async => await _call('dhtModeLabel', {'mode': mode}) as String,
+      );
 
   @override
-  Future<String> dhtModeSubtitle({required String mode}) async =>
-      await _call('dhtModeSubtitle', {'mode': mode}) as String;
+  String? dhtModeLabelSync({required String mode}) =>
+      _dhtModeLabelMemo.sync(mode, () => dhtModeLabel(mode: mode));
+
+  @override
+  Future<String> dhtModeSubtitle({required String mode}) =>
+      _dhtModeSubtitleMemo.loadMemoized(
+        mode,
+        () async => await _call('dhtModeSubtitle', {'mode': mode}) as String,
+      );
+
+  @override
+  String? dhtModeSubtitleSync({required String mode}) =>
+      _dhtModeSubtitleMemo.sync(mode, () => dhtModeSubtitle(mode: mode));
 
   @override
   Future<String> getDhtMode() async => await _call('getDhtMode') as String;

@@ -298,11 +298,19 @@ class FrbNodeApi implements NodeApi {
       bridge.setLanOnly(enabled: enabled);
 
   @override
-  Future<String> dhtModeLabel({required String mode}) =>
+  Future<String> dhtModeLabel({required String mode}) async =>
       api_node.dhtModeLabel(mode: mode);
 
   @override
-  Future<String> dhtModeSubtitle({required String mode}) =>
+  String? dhtModeLabelSync({required String mode}) =>
+      api_node.dhtModeLabel(mode: mode);
+
+  @override
+  Future<String> dhtModeSubtitle({required String mode}) async =>
+      api_node.dhtModeSubtitle(mode: mode);
+
+  @override
+  String? dhtModeSubtitleSync({required String mode}) =>
       api_node.dhtModeSubtitle(mode: mode);
 
   @override

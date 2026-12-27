@@ -2,6 +2,15 @@ part of 'settings.dart';
 
 /// Settings sections extracted from `_SettingsState`.
 extension _SettingsSections on _SettingsState {
+  String _dhtModeSubtitle(String mode) {
+    try {
+      return nodeApi.dhtModeSubtitleSync(mode: mode) ??
+          dhtModeSubtitleFallback(mode);
+    } catch (_) {
+      return dhtModeSubtitleFallback(mode);
+    }
+  }
+
   List<Widget> _discoverySection(BuildContext context) {
     return [
       const SizedBox(height: 8),
@@ -22,17 +31,17 @@ extension _SettingsSections on _SettingsState {
                   ButtonSegment(
                     value: 'off',
                     label: Text(_dhtModeLabelOff),
-                    tooltip: dhtModeSubtitleFallback('off'),
+                    tooltip: _dhtModeSubtitle('off'),
                   ),
                   ButtonSegment(
                     value: 'public',
                     label: Text(_dhtModeLabelPublic),
-                    tooltip: dhtModeSubtitleFallback('public'),
+                    tooltip: _dhtModeSubtitle('public'),
                   ),
                   ButtonSegment(
                     value: 'private',
                     label: Text(_dhtModeLabelPrivate),
-                    tooltip: dhtModeSubtitleFallback('private'),
+                    tooltip: _dhtModeSubtitle('private'),
                   ),
                 ],
                 selected: {_dhtMode},

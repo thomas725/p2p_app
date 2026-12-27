@@ -853,7 +853,15 @@ class FakeNodeApi implements NodeApi {
       dhtModeLabelFallback(mode);
 
   @override
+  String? dhtModeLabelSync({required String mode}) =>
+      dhtModeLabelFallback(mode);
+
+  @override
   Future<String> dhtModeSubtitle({required String mode}) async =>
+      dhtModeSubtitleFallback(mode);
+
+  @override
+  String? dhtModeSubtitleSync({required String mode}) =>
       dhtModeSubtitleFallback(mode);
 
   @override

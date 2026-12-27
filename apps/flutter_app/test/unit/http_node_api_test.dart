@@ -1438,6 +1438,56 @@ void main() {
       }
     });
 
+    test('dhtModeLabelSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'dhtModeLabel') {
+          fake.respond(request, ok: 'Public');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.dhtModeLabelSync(mode: 'public'), isNull);
+      expect(api.dhtModeLabelSync(mode: 'public'), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.dhtModeLabelSync(mode: 'public'), 'Public');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'dhtModeLabel'),
+        hasLength(1),
+      );
+    });
+
+    test('dhtModeSubtitleSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'dhtModeSubtitle') {
+          fake.respond(request, ok: 'Public: join the public IPFS DHT');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.dhtModeSubtitleSync(mode: 'public'), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(
+        api.dhtModeSubtitleSync(mode: 'public'),
+        'Public: join the public IPFS DHT',
+      );
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'dhtModeSubtitle'),
+        hasLength(1),
+      );
+    });
+
     test('chatTopic returns Rust-owned topic', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {

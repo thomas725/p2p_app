@@ -1107,16 +1107,15 @@ fn wire__crate__api__notices__friend__device_intro_sent_notice_impl(
     )
 }
 fn wire__crate__api__node__dht_mode_label_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "dht_mode_label",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -1130,26 +1129,23 @@ fn wire__crate__api__node__dht_mode_label_impl(
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_mode = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::node::dht_mode_label(&api_mode))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::node::dht_mode_label(&api_mode))?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
 fn wire__crate__api__node__dht_mode_subtitle_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "dht_mode_subtitle",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -1163,12 +1159,10 @@ fn wire__crate__api__node__dht_mode_subtitle_impl(
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_mode = <String>::sse_decode(&mut deserializer);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>(crate::api::node::dht_mode_subtitle(&api_mode))?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::node::dht_mode_subtitle(&api_mode))?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -10988,8 +10982,6 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        32 => wire__crate__api__node__dht_mode_label_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__node__dht_mode_subtitle_impl(port, ptr, rust_vec_len, data_len),
         34 => wire__crate__api__messaging__dial_peer_impl(port, ptr, rust_vec_len, data_len),
         35 => wire__crate__api__notices__dial_peer_failed_notice_impl(
             port,
@@ -11944,6 +11936,8 @@ fn pde_ffi_dispatcher_sync_impl(
         15 => wire__crate__mobile_api__canonical_peer_ids_impl(ptr, rust_vec_len, data_len),
         17 => wire__crate__mobile_api__chat_topic_impl(ptr, rust_vec_len, data_len),
         18 => wire__crate__mobile_api__circuit_listen_addrs_impl(ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__node__dht_mode_label_impl(ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__node__dht_mode_subtitle_impl(ptr, rust_vec_len, data_len),
         45 => wire__crate__mobile_api__edited_marker_impl(ptr, rust_vec_len, data_len),
         49 => wire__crate__mobile_api__filter_contacts_impl(ptr, rust_vec_len, data_len),
         51 => wire__crate__mobile_api__format_clipboard_message_impl(ptr, rust_vec_len, data_len),
