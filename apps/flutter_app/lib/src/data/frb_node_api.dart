@@ -1095,6 +1095,10 @@ class FrbNodeApi implements NodeApi {
     required String query,
   }) => mobile.filterContacts(contacts: contacts, query: query);
 
+  @override
+  List<String>? circuitListenAddrsSync({required List<String> listenAddrs}) =>
+      mobile.circuitListenAddrs(listenAddrs: listenAddrs);
+
   // ── Calls ─────────────────────────────────────────────────────────────────
 
   @override

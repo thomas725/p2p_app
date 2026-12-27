@@ -142,6 +142,7 @@ impl Default for NetworkDetails {
 }
 
 mod details;
+pub use details::circuit_listen_addrs;
 
 mod snapshot;
 pub use snapshot::{reset, snapshot};

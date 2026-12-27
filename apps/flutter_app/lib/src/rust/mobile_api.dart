@@ -151,6 +151,13 @@ String? selectConnectedPeer({
   preferred: preferred,
 );
 
+/// Relay circuit listen addresses from a snapshot's listen list, using the
+/// same rule as the TUI Settings pane.
+List<String> circuitListenAddrs({required List<String> listenAddrs}) => RustLib
+    .instance
+    .api
+    .crateMobileApiCircuitListenAddrs(listenAddrs: listenAddrs);
+
 /// Sort bound devices the way the TUI does: peer ID first, then `bound_at`
 /// as a stable tie-break. Both keys are compared as strings (peer IDs are
 /// ASCII and `bound_at` is a canonical `%Y-%m-%d %H:%M:%S` timestamp, so

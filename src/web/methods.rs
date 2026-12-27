@@ -101,6 +101,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "canonicalPeerIds"
         | "selectConnectedPeer"
         | "sortDevices"
+        | "circuitListenAddrs"
         | "filterContacts") => contacts(m, params),
         m @ ("startCall" | "sendCallSignal" | "startCallMedia" | "stopCallMedia"
         | "sendCallMedia" | "setCallMediaMute") => calls(m, params),

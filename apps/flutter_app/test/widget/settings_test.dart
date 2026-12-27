@@ -278,6 +278,25 @@ void main() {
     expect(find.text('1/3 succeeded'), findsOneWidget);
   });
 
+  testWidgets('Settings shows relay circuit listen addresses', (tester) async {
+    _useTallSurface(tester);
+    const circuit = '/ip4/203.0.113.10/tcp/4001/p2p/relay/p2p-circuit';
+    await tester.pumpWidget(
+      _app(
+        userId: 'user-abc',
+        devices: const [],
+        networkDetails: ValueNotifier(
+          _networkWithListenAddrs([..._network.listenAddrs, circuit]),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Relay circuit listen addresses'), findsOneWidget);
+    // Also listed under Listen addresses.
+    expect(find.text(circuit), findsNWidgets(2));
+  });
+
   testWidgets('Settings hides DHT announcement for non-Private snapshot', (
     tester,
   ) async {

@@ -420,6 +420,14 @@ pub fn select_connected_peer(peer_ids: Vec<String>, preferred: Option<String>) -
     crate::connected::select_preferred_peer(&sorted, preferred.as_deref()).map(str::to_owned)
 }
 
+/// Relay circuit listen addresses from a snapshot's listen list, using the
+/// same rule as the TUI Settings pane.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn circuit_listen_addrs(listen_addrs: Vec<String>) -> Vec<String> {
+    crate::net_diag::circuit_listen_addrs(&listen_addrs)
+}
+
 #[flutter_rust_bridge::frb(ignore)]
 impl crate::sort::BoundDeviceRow for MobileDeviceInfo {
     fn peer_id(&self) -> &str {

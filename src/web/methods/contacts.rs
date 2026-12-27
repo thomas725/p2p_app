@@ -5,8 +5,8 @@ use crate::{api, mobile_api};
 use serde_json::Value;
 
 use super::super::params::{
-    FilterContactsParams, SelectConnectedPeerParams, SortContactsParams, SortDevicesParams,
-    SortPeerIdsParams,
+    CircuitListenAddrsParams, FilterContactsParams, SelectConnectedPeerParams, SortContactsParams,
+    SortDevicesParams, SortPeerIdsParams,
 };
 
 pub(super) fn contacts(method: &str, params: Value) -> Result<Value, String> {
@@ -39,6 +39,10 @@ pub(super) fn contacts(method: &str, params: Value) -> Result<Value, String> {
         "filterContacts" => {
             let p: FilterContactsParams = parse(params)?;
             ok(mobile_api::filter_contacts(p.contacts, p.query))
+        }
+        "circuitListenAddrs" => {
+            let p: CircuitListenAddrsParams = parse(params)?;
+            ok(crate::net_diag::circuit_listen_addrs(&p.listen_addrs))
         }
         other => Err(format!("method not routed to contacts: {other}")),
     }

@@ -250,6 +250,12 @@ pub struct SortPeerIdsParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct CircuitListenAddrsParams {
+    pub listen_addrs: Vec<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SelectConnectedPeerParams {
     pub peer_ids: Vec<String>,
     pub preferred: Option<String>,

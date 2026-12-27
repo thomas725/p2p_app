@@ -2687,6 +2687,12 @@ class FakeNodeApi implements NodeApi {
         .toList();
   }
 
+  @override
+  List<String>? circuitListenAddrsSync({required List<String> listenAddrs}) {
+    _record('circuitListenAddrsSync', listenAddrs.length);
+    return listenAddrs.where((a) => a.contains('/p2p-circuit')).toList();
+  }
+
   /// Replaces Rust's canonical contact filtering in [filterContacts] when set.
   List<ContactFilterInput> Function(
     List<ContactFilterInput> contacts,

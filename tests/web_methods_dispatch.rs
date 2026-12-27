@@ -686,7 +686,7 @@ fn dispatches_ui_helper_methods() {
 #[test]
 fn dispatches_network_and_blocklist_param_validation() {
     // Parse happens before DB/action, proving routing reaches the split dispatchers.
-    for method in ["addNetworkPeer", "isPeerBlocked"] {
+    for method in ["addNetworkPeer", "isPeerBlocked", "circuitListenAddrs"] {
         let err =
             methods::dispatch(method, json!({})).expect_err("missing params should fail parse");
         assert!(err.contains("invalid params"), "{method}: {err}");

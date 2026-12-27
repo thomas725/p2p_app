@@ -865,6 +865,7 @@ fn documented_params_methods_are_routed() {
         "sortContacts",
         "sortPeerIds",
         "sortDevices",
+        "circuitListenAddrs",
         "filterContacts",
         "startCall",
         "sendCallSignal",

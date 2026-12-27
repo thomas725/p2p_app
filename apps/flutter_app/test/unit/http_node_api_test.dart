@@ -1221,6 +1221,34 @@ void main() {
       );
     });
 
+    test('circuitListenAddrsSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      const addrs = [
+        '/ip4/192.168.1.2/tcp/4001',
+        '/ip4/203.0.113.10/tcp/4001/p2p/relay/p2p-circuit',
+      ];
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'circuitListenAddrs') {
+          fake.respond(request, ok: [addrs[1]]);
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.circuitListenAddrsSync(listenAddrs: addrs), isNull);
+      expect(api.circuitListenAddrsSync(listenAddrs: addrs), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.circuitListenAddrsSync(listenAddrs: addrs), [addrs[1]]);
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'circuitListenAddrs'),
+        hasLength(1),
+      );
+    });
+
     test('chatTopic returns Rust-owned topic', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {

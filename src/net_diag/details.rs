@@ -4,6 +4,16 @@ use super::NetworkDetails;
 use super::is_loopback_addr;
 use super::relay::address_has_ip;
 
+/// Listen addresses that are relayed circuit addresses.
+#[must_use]
+pub fn circuit_listen_addrs(listen_addrs: &[String]) -> Vec<String> {
+    listen_addrs
+        .iter()
+        .filter(|a| a.contains("/p2p-circuit"))
+        .cloned()
+        .collect()
+}
+
 impl NetworkDetails {
     /// Canonical DHT status summary shown by both frontends.
     #[must_use]
@@ -115,11 +125,7 @@ impl NetworkDetails {
     /// Listen addresses that are relayed circuit addresses.
     #[must_use]
     pub fn circuit_listen_addrs(&self) -> Vec<String> {
-        self.listen_addrs
-            .iter()
-            .filter(|a| a.contains("/p2p-circuit"))
-            .cloned()
-            .collect()
+        circuit_listen_addrs(&self.listen_addrs)
     }
 
     /// Addresses to advertise in the DHT peer record.

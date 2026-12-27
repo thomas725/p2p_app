@@ -790,6 +790,10 @@ abstract class NodeApi {
     required String query,
   });
 
+  /// Relay-circuit subset of a listen-address list, computed by Rust.
+  /// Synchronous variant for render paths; `null` means a cold remote miss.
+  List<String>? circuitListenAddrsSync({required List<String> listenAddrs});
+
   // --- Calls (signaling + Rust-owned media transport) ---
 
   Future<String> startCall({required String peerId});

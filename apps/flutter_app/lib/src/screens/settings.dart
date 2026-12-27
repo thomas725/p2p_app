@@ -1037,6 +1037,15 @@ class _SettingsState extends State<Settings> {
     ];
   }
 
+  List<String> _circuitListenAddrs(NetworkDetails net) {
+    try {
+      return nodeApi.circuitListenAddrsSync(listenAddrs: net.listenAddrs) ??
+          net.listenAddrs.where((a) => a.contains('/p2p-circuit')).toList();
+    } catch (_) {
+      return net.listenAddrs.where((a) => a.contains('/p2p-circuit')).toList();
+    }
+  }
+
   Widget _networkDetailsCard(NetworkDetails net) {
     return Card(
       key: const Key('network-details-card'),
@@ -1076,9 +1085,7 @@ class _SettingsState extends State<Settings> {
               key: const Key('network-relay'),
             ),
             ...() {
-              final circuit = net.listenAddrs
-                  .where((a) => a.contains('/p2p-circuit'))
-                  .toList();
+              final circuit = _circuitListenAddrs(net);
               if (circuit.isEmpty) return const <Widget>[];
               return <Widget>[
                 ..._labeledAddresses('Relay circuit listen addresses', circuit),

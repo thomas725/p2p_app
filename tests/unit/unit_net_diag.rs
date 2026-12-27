@@ -520,6 +520,10 @@ fn circuit_listen_addrs_filters_only_circuit_addresses() {
         details.circuit_listen_addrs(),
         vec!["/ip4/203.0.113.10/tcp/4001/p2p/12D3KooWrelay/p2p-circuit".to_string()]
     );
+    assert_eq!(
+        crate::net_diag::circuit_listen_addrs(&details.listen_addrs),
+        details.circuit_listen_addrs()
+    );
 }
 
 #[test]

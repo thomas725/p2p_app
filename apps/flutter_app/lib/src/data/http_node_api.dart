@@ -127,6 +127,8 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _quotedHeaderMemo = _SyncMemo<String>();
   final _SyncMemo<List<ContactFilterInput>> _contactFilterMemo =
       _SyncMemo<List<ContactFilterInput>>();
+  final _SyncMemo<List<String>> _circuitListenAddrsMemo =
+      _SyncMemo<List<String>>();
   String? _chatTopic;
 
   @override
@@ -1942,6 +1944,22 @@ class HttpNodeApi implements NodeApi {
       contactFilterFromJson,
     ),
   );
+
+  @override
+  List<String>? circuitListenAddrsSync({required List<String> listenAddrs}) =>
+      _circuitListenAddrsMemo.sync(
+        jsonEncode(listenAddrs),
+        () => _circuitListenAddrs(listenAddrs),
+      );
+
+  Future<List<String>> _circuitListenAddrs(List<String> listenAddrs) =>
+      _circuitListenAddrsMemo.loadMemoized(
+        jsonEncode(listenAddrs),
+        () async => _list(
+          await _call('circuitListenAddrs', {'listenAddrs': listenAddrs}),
+          (raw) => raw as String,
+        ),
+      );
 
   // ── Calls ─────────────────────────────────────────────────────────────────
 
