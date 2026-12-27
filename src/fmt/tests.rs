@@ -430,3 +430,19 @@ fn location_track_failed_notice_strings_are_stable() {
         "Could not export location track: boom"
     );
 }
+
+#[test]
+fn edited_marker_is_idempotent_and_strippable() {
+    let line = "hello";
+    let edited = with_edited_marker(line);
+    assert_eq!(edited, "hello (edited)");
+    assert_eq!(with_edited_marker(&edited), "hello (edited)");
+    assert_eq!(without_edited_marker(&edited), "hello");
+    assert_eq!(without_edited_marker(line), "hello");
+    assert_eq!(with_edited_marker_if(true, line), "hello (edited)");
+    assert_eq!(with_edited_marker_if(false, line), "hello");
+    assert_eq!(
+        with_edited_marker_if(true, "already (edited)"),
+        "already (edited)"
+    );
+}
