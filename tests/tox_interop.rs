@@ -31,14 +31,14 @@ fn tox_identity_savedata_round_trips_and_public_bootstrap_nodes_load() {
     let pk_before = node.public_key_hex();
     let addr_before = node.address_hex();
     let saved = node.savedata();
-    assert!(!saved.is_empty());
+    assert!(!saved.is_empty(), "savedata must not be empty");
 
     let restored = ToxNode::from_savedata(&saved).expect("restore");
     assert_eq!(restored.public_key_hex(), pk_before);
     assert_eq!(restored.address_hex(), addr_before);
 
     let nodes = tox::default_bootstrap_nodes();
-    assert!(!nodes.is_empty());
+    assert!(!nodes.is_empty(), "bootstrap nodes must not be empty");
     // Exercises public-bootstrap code path (network may be unavailable).
     let mut boot = ToxNode::new().expect("boot node");
     let _count = boot.bootstrap_public();
@@ -354,7 +354,7 @@ fn zoxcore_tox_file_transfer_round_trip() {
         } else {
             std::ptr::null()
         };
-        let len = if pos < end { end - pos } else { 0 };
+        let len = end.saturating_sub(pos);
         let mut err = 0;
         unsafe {
             tox_sys::tox_file_send_chunk(
