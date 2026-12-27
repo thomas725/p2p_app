@@ -106,12 +106,18 @@ cp -f target/release/libp2p_app.so "${bundle_dir}/lib/libp2p_app.so"
 # Some Flutter engine builds do not include $ORIGIN/lib in their dlopen search
 # context, so provide a small launcher that sets LD_LIBRARY_PATH.
 launcher="${bundle_dir}/run-p2p-chat.sh"
+sodium_lib_dir=""
+if [[ $tox -eq 1 ]]; then
+    sodium_lib_dir=$(find /nix/store -maxdepth 4 -name 'libsodium.so.26' -path '*1.0.22*' 2>/dev/null | head -1 || true)
+    if [[ -n "$sodium_lib_dir" ]]; then sodium_lib_dir="$(dirname "$sodium_lib_dir")"; fi
+fi
 cat > "${launcher}" <<LAUNCH
 #!/usr/bin/env bash
 set -euo pipefail
 here="\$(cd "\$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
 extra_libs=""
 if [[ $tox -eq 1 && -d "$tox_lib_dir" ]]; then extra_libs="$tox_lib_dir:"; fi
+if [[ -n "$sodium_lib_dir" && -d "$sodium_lib_dir" ]]; then extra_libs="$sodium_lib_dir:\${extra_libs}"; fi
 export LD_LIBRARY_PATH="\${extra_libs}\${here}/lib\${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}"
 exec "\${here}/p2p_app_flutter" "\$@"
 LAUNCH
