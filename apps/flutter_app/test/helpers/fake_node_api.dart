@@ -850,11 +850,19 @@ class FakeNodeApi implements NodeApi {
 
   @override
   Future<String> dhtModeLabel({required String mode}) async =>
-      dhtModeLabelFallback(mode);
+      switch (mode.trim().toLowerCase()) {
+        'off' => 'Off',
+        'private' => 'Private',
+        _ => 'Public',
+      };
 
   @override
   String? dhtModeLabelSync({required String mode}) =>
-      dhtModeLabelFallback(mode);
+      switch (mode.trim().toLowerCase()) {
+        'off' => 'Off',
+        'private' => 'Private',
+        _ => 'Public',
+      };
 
   @override
   Future<String> dhtModeSubtitle({required String mode}) async =>
