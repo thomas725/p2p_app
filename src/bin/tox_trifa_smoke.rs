@@ -14,8 +14,8 @@ fn parse_peer(hex: &str) -> Result<[u8; 32], String> {
 fn run(
     node: &mut ToxNode,
     save_path: &std::path::Path,
-    peer_tox_id: Option<String>,
-    message: String,
+    peer_tox_id: Option<&str>,
+    message: &str,
 ) -> Result<(), String> {
     let mut friend_number: Option<u32> = None;
     let mut sent = false;
@@ -24,7 +24,7 @@ fn run(
         .ok_or("deadline overflow")?;
     while Instant::now() < deadline {
         node.iterate();
-        if let (Some(peer), None) = (peer_tox_id.as_deref(), friend_number) {
+        if let (Some(peer), None) = (peer_tox_id, friend_number) {
             let pk = parse_peer(peer)?;
             friend_number = Some(node.add_friend_norequest(&pk)?);
             println!("added_friend={}", friend_number.unwrap_or(u32::MAX));
@@ -120,5 +120,5 @@ fn main() -> Result<(), String> {
             node.iteration_interval_ms().max(50),
         )));
     }
-    run(&mut node, &save_path, peer_tox_id, message)
+    run(&mut node, &save_path, peer_tox_id.as_deref(), &message)
 }
