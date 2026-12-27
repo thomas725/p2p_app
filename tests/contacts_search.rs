@@ -119,6 +119,17 @@ fn mobile_api_filter_contacts_uses_canonical_rule() {
 }
 
 #[test]
+fn sort_canonical_rows_returns_sorted_copy() {
+    let rows = vec![row("b", "Bob", "peer-b"), row("a", "Alice", "peer-a")];
+    let sorted = sort_canonical_rows(&rows, 0, true);
+    let ids: Vec<&str> = sorted.iter().map(|r| r.contact_id.as_str()).collect();
+    assert_eq!(ids, vec!["a", "b"]);
+    // Original order is unchanged (function returns a sorted copy).
+    let original_ids: Vec<&str> = rows.iter().map(|r| r.contact_id.as_str()).collect();
+    assert_eq!(original_ids, vec!["b", "a"]);
+}
+
+#[test]
 fn contacts_search_simulation_filter_sort_clear_is_idempotent() {
     // Simulates the Contacts-tab flow: type a query, sort, clear query.
     let all = vec![
