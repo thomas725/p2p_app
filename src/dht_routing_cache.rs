@@ -59,8 +59,8 @@ fn row_to_hint(row: DhtRoutingCacheRow) -> DhtRoutingHint {
     }
 }
 
-fn valid_peer_id(peer_id: &str) -> Option<PeerId> {
-    PeerId::from_str(peer_id).ok()
+fn is_valid_peer_id(peer_id: &str) -> bool {
+    PeerId::from_str(peer_id).is_ok()
 }
 
 /// Insert or update a public-DHT routing hint for `peer_id`.
@@ -187,7 +187,7 @@ pub fn load_startup_hints(
 
     let mut out = Vec::new();
     for row in rows {
-        if valid_peer_id(&row.peer_id).is_none() {
+        if !is_valid_peer_id(&row.peer_id) {
             continue;
         }
         let hint = row_to_hint(row);
