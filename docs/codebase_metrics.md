@@ -6,15 +6,15 @@ Using existing apps/flutter_app/coverage/lcov.info
 | Metric                |                Value |
 |:----------------------|:---------------------|
 | Total Rust Files      |                  210 |
-| Total Rust Lines      |               66,034 |
-| Total Rust Chars      |            2,496,289 |
-| Avg Lines/Rust File   |                  314 |
-| Avg Chars/Rust File   |               11,887 |
+| Total Rust Lines      |               66,251 |
+| Total Rust Chars      |            2,504,726 |
+| Avg Lines/Rust File   |                  315 |
+| Avg Chars/Rust File   |               11,927 |
 | Total Dart Files      |                   99 |
-| Total Dart Lines      |               43,745 |
-| Total Dart Chars      |            1,399,406 |
-| Avg Lines/Dart File   |                  441 |
-| Avg Chars/Dart File   |               14,135 |
+| Total Dart Lines      |               44,069 |
+| Total Dart Chars      |            1,408,952 |
+| Avg Lines/Dart File   |                  445 |
+| Avg Chars/Dart File   |               14,231 |
 | Covered Dart Lines    | 6,373 / 14,918 (43%) |
 | Total Kotlin Files    |                    5 |
 | Total Kotlin Lines    |                1,066 |
@@ -22,7 +22,7 @@ Using existing apps/flutter_app/coverage/lcov.info
 | Avg Lines/Kotlin File |                  213 |
 | Avg Chars/Kotlin File |                7,951 |
 
-**Grand Total:** 314 files, 110,845 lines, 3,935,451 characters
+**Grand Total:** 314 files, 111,386 lines, 3,953,434 characters
 
 ## Rust Source Files
 
@@ -44,7 +44,7 @@ Using existing apps/flutter_app/coverage/lcov.info
 | src                     | file_transfer.rs         |     5 | 17881 |   451 |        - |       - | Source file                                        |
 | src                     | files.rs                 |     4 | 17116 |   458 |        - |       - | Content-addressed attachment store                 |
 | src                     | fmt.rs                   |     4 |  9654 |   284 |        - |       - | Formatting & display utilities                     |
-| src                     | frb_generated.rs         |     7 | 576956 | 14200 |        - |       - | flutter_rust_bridge codegen                        |
+| src                     | frb_generated.rs         |     7 | 582666 | 14331 |        - |       - | flutter_rust_bridge codegen                        |
 | src                     | friend_request.rs        |     6 | 23104 |   631 |        - |       - | Source file                                        |
 | src                     | groups.rs                |     3 | 17711 |   460 |        - |       - | Group management & persistence                     |
 | src                     | identity.rs              |     4 | 18540 |   477 |        - |       - | Users, account keys & device bindings              |
@@ -79,7 +79,7 @@ Using existing apps/flutter_app/coverage/lcov.info
 | src/api                 | messaging.rs             |     2 | 12236 |   344 |        - |       - | Source file                                        |
 | src/api                 | mod.rs                   |     3 |  2582 |    75 |        - |       - | FRB API surface                                    |
 | src/api                 | node.rs                  |     2 | 10072 |   291 |        - |       - | Source file                                        |
-| src/api                 | shares.rs                |     3 | 16841 |   471 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/api                 | shares.rs                |     3 | 18146 |   509 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/api/notices         | friend.rs                |     1 |  3382 |   101 |        - |       - | Source file                                        |
 | src/api/notices         | message.rs               |     1 |  2493 |    77 |        - |       - | Source file                                        |
 | src/api/notices         | mod.rs                   |     1 |  9030 |   290 |        - |       - | Module declarations                                |
@@ -227,7 +227,7 @@ Using existing apps/flutter_app/coverage/lcov.info
 | src/web                 | location.rs              |     4 |  3350 |    90 |        - |       - | Source file                                        |
 | src/web                 | location.rs              |     3 |  7074 |   268 |        - |       - | Source file                                        |
 | src/web                 | messages.rs              |     4 |  3132 |    88 |        - |       - | Message persistence & retrieval                    |
-| src/web                 | methods.rs               |     5 | 22239 |   642 |        - |       - | Web JSON method dispatch                           |
+| src/web                 | methods.rs               |     5 | 22351 |   646 |        - |       - | Web JSON method dispatch                           |
 | src/web                 | mod.rs                   |     4 | 11094 |   266 |        - |       - | Module declarations                                |
 | src/web                 | mod.rs                   |     7 | 20638 |   521 |        - |       - | Web server (axum HTTP+WS)                          |
 | src/web                 | mod.rs                   |     1 |  7872 |   302 |        - |       - | Module declarations                                |
@@ -235,11 +235,11 @@ Using existing apps/flutter_app/coverage/lcov.info
 | src/web                 | node_state.rs            |     3 |  2388 |    60 |        - |       - | Source file                                        |
 | src/web                 | placeholders.rs          |     3 |  4026 |    79 |        - |       - | Source file                                        |
 | src/web                 | shares.rs                |     4 |  7800 |   186 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/web                 | shares.rs                |     4 |  8225 |   202 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
-| src/web                 | shares.rs                |     1 |  2953 |   123 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | shares.rs                |     4 |  8946 |   219 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
+| src/web                 | shares.rs                |     1 |  3542 |   150 |        - |       - | File shares & folder sync (ACLs, manifests, apply) |
 | src/web                 | ui_helpers.rs            |     5 |  3077 |    87 |        - |       - | Source file                                        |
 
-**Total:** 210 files, 66,034 lines, 2,496,289 characters
+**Total:** 210 files, 66,251 lines, 2,504,726 characters
 
 ## Rust Test Files
 
@@ -353,10 +353,10 @@ Using existing apps/flutter_app/coverage/lcov.info
 |:-------------|:----------------------------------|------:|------:|------:|---------:|--------:|---------------------------------:|
 | lib          | main.dart                         |     5 |  3163 |   108 |       40 |  50.00% | Flutter app entry point          |
 | lib          | chat_message_ext.dart             |     3 |  2342 |    60 |       25 | 100.00% | Hand-written message helpers     |
-| lib          | frb_node_api.dart                 |     5 | 45015 |  1475 |      533 |  13.32% | In-process FRB transport         |
-| lib          | http_node_api.dart                |     9 | 81800 |  2554 |     1025 |  42.54% | WebSocket/HTTP transport         |
+| lib          | frb_node_api.dart                 |     5 | 45628 |  1498 |      533 |  13.32% | In-process FRB transport         |
+| lib          | http_node_api.dart                |     9 | 84265 |  2639 |     1025 |  42.54% | WebSocket/HTTP transport         |
 | lib          | location_json.dart                |     5 |  2337 |    60 |       37 |   0.00% | Dart source file                 |
-| lib          | node_api.dart                     |     4 | 46098 |  1200 |       46 | 100.00% | Transport-agnostic node API      |
+| lib          | node_api.dart                     |     4 | 46845 |  1220 |       46 | 100.00% | Transport-agnostic node API      |
 | lib          | node_transport.dart               |     4 |  3390 |   105 |       27 |   0.00% | Duplex transport abstraction     |
 | lib          | shares_json.dart                  |     5 |  3822 |   106 |       64 |  93.75% | Dart source file                 |
 | lib/src/rust | identity.dart                     |     3 |  9443 |   242 |       46 |   4.35% | Dart source file                 |
@@ -368,11 +368,11 @@ Using existing apps/flutter_app/coverage/lcov.info
 | lib/src/rust | message.dart                      |     4 |  3112 |    75 |       37 |   5.41% | Dart source file                 |
 | lib/src/rust | share.dart                        |     3 | 10902 |   265 |      120 |  18.33% | Dart source file                 |
 | lib/src/rust | notices.dart                      |     3 |  9524 |   227 |      108 |   7.41% | Dart source file                 |
-| lib/src/rust | shares.dart                       |     5 | 16280 |   500 |      118 |  12.71% | Dart source file                 |
+| lib/src/rust | shares.dart                       |     5 | 17153 |   523 |      118 |  12.71% | Dart source file                 |
 | lib/src/rust | api.dart                          |     0 |   209 |     7 |        - |       - | FRB API bindings (generated)     |
 | lib/src/rust | connected.dart                    |     5 |  1601 |    49 |       10 |  10.00% | Dart source file                 |
 | lib/src/rust | direct_invite.dart                |     5 |  2420 |    83 |       24 |   8.33% | Dart source file                 |
-| lib/src/rust | frb_generated.dart                |     7 | 421157 | 13840 |     5351 |   0.04% | flutter_rust_bridge codegen      |
+| lib/src/rust | frb_generated.dart                |     7 | 424969 | 13972 |     5351 |   0.04% | flutter_rust_bridge codegen      |
 | lib/src/rust | frb_generated.io.dart             |     5 | 43706 |  1688 |       19 |   0.00% | FRB IO bindings (generated)      |
 | lib/src/rust | frb_generated.web.dart            |     4 | 41454 |  1672 |        - |       - | FRB web bindings (generated)     |
 | lib/src/rust | track.dart                        |     5 |  2792 |    88 |       25 |   4.00% | Dart source file                 |
@@ -416,10 +416,10 @@ Using existing apps/flutter_app/coverage/lcov.info
 | lib          | settings_dialogs.dart             |    11 |  5926 |   187 |       66 |  89.39% | Dart source file                 |
 | lib          | settings_network_peer_dialog.dart |    10 |  4098 |   148 |       52 |  92.31% | Dart source file                 |
 | lib          | settings_sections.dart            |    14 | 13100 |   387 |      152 |  89.47% | Dart source file                 |
-| lib          | share_detail.dart                 |    11 | 37560 |  1127 |      517 |  88.20% | Dart source file                 |
-| lib          | share_detail_dialogs.dart         |    10 |  7505 |   249 |      110 |  98.18% | Dart source file                 |
+| lib          | share_detail.dart                 |    11 | 38264 |  1153 |      517 |  88.20% | Dart source file                 |
+| lib          | share_detail_dialogs.dart         |    10 |  7491 |   249 |      110 |  98.18% | Dart source file                 |
 | lib          | share_discovery.dart              |    11 |  9012 |   277 |      118 |  85.59% | Dart source file                 |
-| lib          | share_list.dart                   |    16 | 14558 |   432 |      165 |  96.36% | Dart source file                 |
+| lib          | share_list.dart                   |    16 | 14904 |   447 |      165 |  96.36% | Dart source file                 |
 | lib          | share_network.dart                |    11 |  5957 |   178 |       73 | 100.00% | Dart source file                 |
 | lib          | share_publish.dart                |     9 | 12842 |   395 |      178 |  93.26% | Dart source file                 |
 | lib          | attachments.dart                  |     4 |  3656 |    92 |       25 |  48.00% | File picker & opener seams       |
@@ -451,13 +451,13 @@ Using existing apps/flutter_app/coverage/lcov.info
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |       15 |  86.67% | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 99 files, 43,745 lines, 1,399,406 characters (6373/14918 testable lines covered, 43%)
+**Total:** 99 files, 44,069 lines, 1,408,952 characters (6373/14918 testable lines covered, 43%)
 
 ## Dart Test Files
 
 | Folder  | File                                    | Lines | Chars | Depth | Description                           |
 |:--------|:----------------------------------------|------:|------:|------:|--------------------------------------:|
-| helpers | fake_node_api.dart                      |  2993 | 99558 |     6 | In-memory node fake                   |
+| helpers | fake_node_api.dart                      |  3016 | 100139 |     6 | In-memory node fake                   |
 | unit    | api_test.dart                           |    32 |   895 |     4 | Dart API layer unit tests             |
 | unit    | attachments_test.dart                   |   129 |  4028 |     5 | Attachment helper tests               |
 | unit    | blocklist_test.dart                     |    47 |  1429 |     4 | Dart test file                        |
@@ -472,7 +472,7 @@ Using existing apps/flutter_app/coverage/lcov.info
 | unit    | group_placeholder_fallback_test.dart    |    11 |   310 |     3 | Dart test file                        |
 | unit    | http_node_api_contact_filter_test.dart  |    22 |   833 |     3 | Dart test file                        |
 | unit    | http_node_api_network_details_test.dart |   109 |  3765 |     5 | Dart test file                        |
-| unit    | http_node_api_test.dart                 |  1502 | 49460 |    10 | Web transport wire-contract tests     |
+| unit    | http_node_api_test.dart                 |  1551 | 51227 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart              |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart                      |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notice_test.dart                        |    20 |   548 |     3 | Dart test file                        |
@@ -527,7 +527,7 @@ Using existing apps/flutter_app/coverage/lcov.info
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 69 test files, 24,571 lines, 773,201 characters
+**Total:** 69 test files, 24,643 lines, 775,549 characters
 
 ## Kotlin Source Files
 

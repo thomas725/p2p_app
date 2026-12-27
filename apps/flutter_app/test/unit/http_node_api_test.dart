@@ -1389,6 +1389,55 @@ void main() {
       );
     });
 
+    test('share label sync helpers warm Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        switch (request['method']) {
+          case 'shareKindLabel':
+            fake.respond(request, ok: 'public');
+          case 'shareModeLabel':
+            fake.respond(request, ok: 'readonly');
+          case 'shareLocalRootLabel':
+            fake.respond(request, ok: 'Not bound on this device');
+          case 'shareListMeta':
+            fake.respond(request, ok: 'public · rev 2');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.shareKindLabelSync(kind: 'public'), isNull);
+      expect(api.shareModeLabelSync(mode: 'readonly'), isNull);
+      expect(api.shareLocalRootLabelSync(), isNull);
+      expect(
+        api.shareListMetaSync(kind: 'public', revision: 2, hasLocalRoot: false),
+        isNull,
+      );
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.shareKindLabelSync(kind: 'public'), 'public');
+      expect(api.shareModeLabelSync(mode: 'readonly'), 'readonly');
+      expect(api.shareLocalRootLabelSync(), 'Not bound on this device');
+      expect(
+        api.shareListMetaSync(kind: 'public', revision: 2, hasLocalRoot: false),
+        'public · rev 2',
+      );
+      for (final method in [
+        'shareKindLabel',
+        'shareModeLabel',
+        'shareLocalRootLabel',
+        'shareListMeta',
+      ]) {
+        expect(
+          fake.sentFrames
+              .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+              .where((m) => m == method),
+          hasLength(1),
+        );
+      }
+    });
+
     test('chatTopic returns Rust-owned topic', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {

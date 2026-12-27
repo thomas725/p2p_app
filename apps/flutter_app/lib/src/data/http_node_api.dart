@@ -134,6 +134,10 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _formatClipboardMemo = _SyncMemo<String>();
   final _SyncMemo<bool> _isShareOwnerMemo = _SyncMemo<bool>();
   final _SyncMemo<String> _sharePublicWriteLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _shareKindLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _shareModeLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _shareLocalRootLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _shareListMetaMemo = _SyncMemo<String>();
   String? _chatTopic;
 
   @override
@@ -2046,6 +2050,87 @@ class HttpNodeApi implements NodeApi {
         '$publicWrite',
         () => _sharePublicWriteLabel(publicWrite),
       );
+
+  Future<String> _shareKindLabel(String kind) =>
+      _shareKindLabelMemo.loadMemoized(
+        kind,
+        () async => await _call('shareKindLabel', {'kind': kind}) as String,
+      );
+
+  @override
+  String? shareKindLabelSync({required String kind}) =>
+      _shareKindLabelMemo.sync(kind, () => _shareKindLabel(kind));
+
+  Future<String> _shareModeLabel(String mode) =>
+      _shareModeLabelMemo.loadMemoized(
+        mode,
+        () async => await _call('shareModeLabel', {'mode': mode}) as String,
+      );
+
+  @override
+  String? shareModeLabelSync({required String mode}) =>
+      _shareModeLabelMemo.sync(mode, () => _shareModeLabel(mode));
+
+  Future<String> _shareLocalRootLabel(String? localRoot) =>
+      _shareLocalRootLabelMemo.loadMemoized(
+        localRoot ?? '',
+        () async =>
+            await _call('shareLocalRootLabel', {'localRoot': localRoot})
+                as String,
+      );
+
+  @override
+  String? shareLocalRootLabelSync({String? localRoot}) =>
+      _shareLocalRootLabelMemo.sync(
+        localRoot ?? '',
+        () => _shareLocalRootLabel(localRoot),
+      );
+
+  Map<String, dynamic> _shareListMetaParams({
+    required String kind,
+    required PlatformInt64 revision,
+    required bool hasLocalRoot,
+  }) => {
+    'kind': kind,
+    'revision': revision.toInt(),
+    'hasLocalRoot': hasLocalRoot,
+  };
+
+  Future<String> _shareListMeta({
+    required String kind,
+    required PlatformInt64 revision,
+    required bool hasLocalRoot,
+  }) {
+    final params = _shareListMetaParams(
+      kind: kind,
+      revision: revision,
+      hasLocalRoot: hasLocalRoot,
+    );
+    return _shareListMetaMemo.loadMemoized(
+      jsonEncode(params),
+      () async => await _call('shareListMeta', params) as String,
+    );
+  }
+
+  @override
+  String? shareListMetaSync({
+    required String kind,
+    required PlatformInt64 revision,
+    required bool hasLocalRoot,
+  }) => _shareListMetaMemo.sync(
+    jsonEncode(
+      _shareListMetaParams(
+        kind: kind,
+        revision: revision,
+        hasLocalRoot: hasLocalRoot,
+      ),
+    ),
+    () => _shareListMeta(
+      kind: kind,
+      revision: revision,
+      hasLocalRoot: hasLocalRoot,
+    ),
+  );
 
   @override
   Future<List<MobileShare>> listShares() async {

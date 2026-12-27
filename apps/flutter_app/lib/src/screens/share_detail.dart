@@ -35,6 +35,16 @@ import 'package:p2p_app_flutter/src/util/share_peers.dart'
 
 part 'share_detail_dialogs.dart';
 
+/// Rust sync mode label, with the local mirror only for cold-miss fallbacks.
+String _shareModeLabel(String mode) {
+  try {
+    return nodeApi.shareModeLabelSync(mode: mode) ??
+        shareModeLabelFallback(mode);
+  } catch (_) {
+    return shareModeLabelFallback(mode);
+  }
+}
+
 class ShareDetailScreen extends StatefulWidget {
   const ShareDetailScreen({
     super.key,
@@ -762,14 +772,14 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
           ],
         ),
       ),
-      _row('Kind', shareKindLabelFallback(_share.kind)),
+      _row('Kind', _shareKindLabel()),
       _row('Public write', _sharePublicWriteLabel()),
       _row('Owner', _share.ownerUserId),
       FutureBuilder<String>(
         future: _localRootNotBoundFuture,
         builder: (context, snapshot) => _row(
           'Local root',
-          shareLocalRootLabelFallback(_share.localRoot ?? snapshot.data),
+          _shareLocalRootLabel(_share.localRoot ?? snapshot.data),
         ),
       ),
       _row('Revision', '${_share.revision.toInt()}'),
@@ -890,6 +900,24 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
           ),
         ),
     ]);
+  }
+
+  String _shareKindLabel() {
+    try {
+      return nodeApi.shareKindLabelSync(kind: _share.kind) ??
+          shareKindLabelFallback(_share.kind);
+    } catch (_) {
+      return shareKindLabelFallback(_share.kind);
+    }
+  }
+
+  String _shareLocalRootLabel(String? localRoot) {
+    try {
+      return nodeApi.shareLocalRootLabelSync(localRoot: localRoot) ??
+          shareLocalRootLabelFallback(localRoot);
+    } catch (_) {
+      return shareLocalRootLabelFallback(localRoot);
+    }
   }
 
   String _sharePublicWriteLabel() {
@@ -1016,9 +1044,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
           Row(
             key: Key('share-grant-${grant.userId}'),
             children: [
-              Expanded(
-                child: _row(grant.userId, shareModeLabelFallback(grant.mode)),
-              ),
+              Expanded(child: _row(grant.userId, _shareModeLabel(grant.mode))),
               if (widget.onRemoveGrant != null)
                 IconButton(
                   key: Key('share-grant-revoke-${grant.userId}'),

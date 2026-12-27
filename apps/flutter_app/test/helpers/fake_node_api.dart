@@ -2790,6 +2790,29 @@ class FakeNodeApi implements NodeApi {
       sharePublicWriteLabelFallback(publicWrite: publicWrite);
 
   @override
+  String? shareKindLabelSync({required String kind}) =>
+      shareKindLabelFallback(kind);
+
+  @override
+  String? shareModeLabelSync({required String mode}) =>
+      shareModeLabelFallback(mode);
+
+  @override
+  String? shareLocalRootLabelSync({String? localRoot}) =>
+      shareLocalRootLabelFallback(localRoot);
+
+  @override
+  String? shareListMetaSync({
+    required String kind,
+    required PlatformInt64 revision,
+    required bool hasLocalRoot,
+  }) => shareListMetaFallback(
+    kind: kind,
+    revision: revision.toInt(),
+    hasLocalRoot: hasLocalRoot,
+  );
+
+  @override
   Future<List<MobileShare>> listShares() async {
     _record('listShares');
     final call = ++listSharesCallCount;

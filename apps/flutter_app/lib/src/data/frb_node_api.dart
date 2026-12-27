@@ -1142,6 +1142,29 @@ class FrbNodeApi implements NodeApi {
       bridge.sharePublicWriteLabel(publicWrite: publicWrite);
 
   @override
+  String? shareKindLabelSync({required String kind}) =>
+      bridge.shareKindLabel(kind: kind);
+
+  @override
+  String? shareModeLabelSync({required String mode}) =>
+      bridge.shareModeLabel(mode: mode);
+
+  @override
+  String? shareLocalRootLabelSync({String? localRoot}) =>
+      bridge.shareLocalRootLabel(localRoot: localRoot);
+
+  @override
+  String? shareListMetaSync({
+    required String kind,
+    required PlatformInt64 revision,
+    required bool hasLocalRoot,
+  }) => bridge.shareListMeta(
+    kind: kind,
+    revision: BigInt.from(revision.toInt()),
+    hasLocalRoot: hasLocalRoot,
+  );
+
+  @override
   Future<List<bridge.MobileShare>> listShares() => bridge.listShares();
 
   @override

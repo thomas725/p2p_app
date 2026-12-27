@@ -8,6 +8,7 @@ use super::super::params::{
     AcceptShareOfferParams, AddFilesToShareParams, AddUploadedFileToShareParams,
     IsShareOwnerParams, MergeDiscoveredShareRowsParams, PeerIdParams, PublishShareSnapshotParams,
     RequestShareManifestParams, SaveShareManifestParams, ShareGrantParams, ShareIdParams,
+    ShareKindLabelParams, ShareListMetaParams, ShareLocalRootLabelParams, ShareModeLabelParams,
     SharePublicWriteLabelParams, ShareVisibilityParams, SnapshotShareParams, WebCreateShareParams,
     WebRenameShareManifestEntryParams, WebReviseShareManifestForDeletionParams,
 };
@@ -65,6 +66,22 @@ pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
         "sharePublicWriteLabel" => {
             let p: SharePublicWriteLabelParams = parse(params)?;
             ok(api::share_public_write_label(p.public_write))
+        }
+        "shareKindLabel" => {
+            let p: ShareKindLabelParams = parse(params)?;
+            ok(api::share_kind_label(p.kind))
+        }
+        "shareModeLabel" => {
+            let p: ShareModeLabelParams = parse(params)?;
+            ok(api::share_mode_label(p.mode))
+        }
+        "shareLocalRootLabel" => {
+            let p: ShareLocalRootLabelParams = parse(params)?;
+            ok(api::share_local_root_label(p.local_root))
+        }
+        "shareListMeta" => {
+            let p: ShareListMetaParams = parse(params)?;
+            ok(api::share_list_meta(p.kind, p.revision, p.has_local_root))
         }
         m @ ("getShare" | "deleteShare" | "listShareGrants" | "loadShareManifest") => {
             share_id_methods(m, params)

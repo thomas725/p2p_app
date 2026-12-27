@@ -85,6 +85,27 @@ class _ShareListState extends State<ShareList> {
     _lastEventFuture = nodeApi.shareLastEventLabel(notice: notice);
   }
 
+  String _shareListMeta(MobileShare share) {
+    try {
+      return nodeApi.shareListMetaSync(
+            kind: share.kind,
+            revision: share.revision,
+            hasLocalRoot: share.localRoot != null,
+          ) ??
+          shareListMetaFallback(
+            kind: share.kind,
+            revision: share.revision.toInt(),
+            hasLocalRoot: share.localRoot != null,
+          );
+    } catch (_) {
+      return shareListMetaFallback(
+        kind: share.kind,
+        revision: share.revision.toInt(),
+        hasLocalRoot: share.localRoot != null,
+      );
+    }
+  }
+
   Future<List<String>> _loadEmptyState() => Future.wait<String>([
     nodeApi.noSharesYetPlaceholder(),
     nodeApi.emptySharesHintNeutral(
@@ -196,13 +217,7 @@ class _ShareListState extends State<ShareList> {
                         child: Icon(Icons.folder_shared),
                       ),
                       title: Text(share.name),
-                      subtitle: Text(
-                        shareListMetaFallback(
-                          kind: share.kind,
-                          revision: share.revision.toInt(),
-                          hasLocalRoot: share.localRoot != null,
-                        ),
-                      ),
+                      subtitle: Text(_shareListMeta(share)),
                       trailing: const Icon(Icons.chevron_right),
                       onTap: () => widget.onOpenShare(share),
                     );

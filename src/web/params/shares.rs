@@ -21,6 +21,33 @@ pub struct SharePublicWriteLabelParams {
 
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ShareKindLabelParams {
+    pub kind: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShareModeLabelParams {
+    pub mode: String,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShareLocalRootLabelParams {
+    #[serde(default)]
+    pub local_root: Option<String>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ShareListMetaParams {
+    pub kind: String,
+    pub revision: u64,
+    pub has_local_root: bool,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct WebCreateShareParams {
     pub name: String,
     pub kind: String,

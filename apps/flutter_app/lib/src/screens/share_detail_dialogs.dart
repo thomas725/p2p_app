@@ -202,11 +202,11 @@ class _AddGrantDialogState extends State<_AddGrantDialog> {
             items: [
               DropdownMenuItem(
                 value: 'readonly',
-                child: Text(shareModeLabelFallback('readonly')),
+                child: Text(_shareModeLabel('readonly')),
               ),
               DropdownMenuItem(
                 value: 'readwrite',
-                child: Text(shareModeLabelFallback('readwrite')),
+                child: Text(_shareModeLabel('readwrite')),
               ),
             ],
             onChanged: _submitting

@@ -22,6 +22,29 @@ String sharePublicWriteLabel({required bool publicWrite}) => RustLib
     .api
     .crateApiSharesSharePublicWriteLabel(publicWrite: publicWrite);
 
+/// Canonical label for a share kind string (`public` else `private`).
+String shareKindLabel({required String kind}) =>
+    RustLib.instance.api.crateApiSharesShareKindLabel(kind: kind);
+
+/// Canonical label for a grant mode string (`readwrite` else `readonly`).
+String shareModeLabel({required String mode}) =>
+    RustLib.instance.api.crateApiSharesShareModeLabel(mode: mode);
+
+/// Canonical label for a share's local root.
+String shareLocalRootLabel({String? localRoot}) => RustLib.instance.api
+    .crateApiSharesShareLocalRootLabel(localRoot: localRoot);
+
+/// Canonical share-list meta line from a kind string, revision, and bound flag.
+String shareListMeta({
+  required String kind,
+  required BigInt revision,
+  required bool hasLocalRoot,
+}) => RustLib.instance.api.crateApiSharesShareListMeta(
+  kind: kind,
+  revision: revision,
+  hasLocalRoot: hasLocalRoot,
+);
+
 /// Create a share owned by this install's verified user.
 ///
 /// # Errors

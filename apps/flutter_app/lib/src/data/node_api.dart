@@ -826,6 +826,26 @@ abstract class NodeApi {
   /// render paths; `null` means a cold remote miss.
   String? sharePublicWriteLabelSync({required bool publicWrite});
 
+  /// Canonical share-kind label. Synchronous variant for render paths;
+  /// `null` means a cold remote miss.
+  String? shareKindLabelSync({required String kind});
+
+  /// Canonical grant-mode label. Synchronous variant for render paths;
+  /// `null` means a cold remote miss.
+  String? shareModeLabelSync({required String mode});
+
+  /// Canonical local-root label. Synchronous variant for render paths;
+  /// `null` means a cold remote miss.
+  String? shareLocalRootLabelSync({String? localRoot});
+
+  /// Canonical share-list meta line. Synchronous variant for render paths;
+  /// `null` means a cold remote miss.
+  String? shareListMetaSync({
+    required String kind,
+    required PlatformInt64 revision,
+    required bool hasLocalRoot,
+  });
+
   Future<List<MobileShare>> listShares();
 
   Future<MobileShare?> getShare(String shareId);

@@ -109,6 +109,44 @@ pub fn share_public_write_label(public_write: bool) -> String {
     crate::fmt::share_public_write_label(public_write).to_string()
 }
 
+/// Canonical label for a share kind string (`public` else `private`).
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn share_kind_label(kind: String) -> String {
+    let kind = if kind.trim().eq_ignore_ascii_case("public") {
+        crate::shares::ShareKind::Public
+    } else {
+        crate::shares::ShareKind::Private
+    };
+    crate::shares::kind_label(kind).to_string()
+}
+
+/// Canonical label for a grant mode string (`readwrite` else `readonly`).
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn share_mode_label(mode: String) -> String {
+    let mode = if mode.trim().eq_ignore_ascii_case("readwrite") {
+        crate::shares::ShareMode::ReadWrite
+    } else {
+        crate::shares::ShareMode::ReadOnly
+    };
+    crate::shares::mode_label(mode).to_string()
+}
+
+/// Canonical label for a share's local root.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn share_local_root_label(local_root: Option<String>) -> String {
+    crate::fmt::share_local_root_label(local_root.as_deref())
+}
+
+/// Canonical share-list meta line from a kind string, revision, and bound flag.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn share_list_meta(kind: String, revision: u64, has_local_root: bool) -> String {
+    crate::fmt::share_list_meta(&share_kind_label(kind), revision, has_local_root)
+}
+
 /// Create a share owned by this install's verified user.
 ///
 /// # Errors
