@@ -588,7 +588,10 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> emptyGroupListPlaceholder() async =>
-      'No groups yet. Create or join one!';
+      bridge.emptyGroupListPlaceholder();
+
+  @override
+  String? emptyGroupListPlaceholderSync() => bridge.emptyGroupListPlaceholder();
 
   @override
   Future<String> noFriendsYetPlaceholder() async =>

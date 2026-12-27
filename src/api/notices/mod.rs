@@ -201,8 +201,9 @@ pub fn dial_peer_failed_notice(address: &str, error: &str) -> String {
 
 /// Placeholder shown when no groups exist.
 #[must_use]
-pub const fn empty_group_list_placeholder() -> &'static str {
-    crate::fmt::empty_group_list_placeholder()
+#[flutter_rust_bridge::frb(sync)]
+pub fn empty_group_list_placeholder() -> String {
+    crate::fmt::empty_group_list_placeholder().to_owned()
 }
 
 /// Placeholder shown when no contacts exist.

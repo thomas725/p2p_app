@@ -155,7 +155,7 @@ Future<String> dialPeerFailedNotice({
 );
 
 /// Placeholder shown when no groups exist.
-Future<void> emptyGroupListPlaceholder() =>
+String emptyGroupListPlaceholder() =>
     RustLib.instance.api.crateApiNoticesEmptyGroupListPlaceholder();
 
 /// Placeholder shown when no contacts exist.

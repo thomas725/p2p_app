@@ -247,7 +247,7 @@ abstract class RustLibApi extends BaseApi {
 
   String crateMobileApiEditedMarker();
 
-  Future<void> crateApiNoticesEmptyGroupListPlaceholder();
+  String crateApiNoticesEmptyGroupListPlaceholder();
 
   String crateApiNoticesEmptySharesHintNeutral({
     required bool hasDiscoveredOffers,
@@ -2402,20 +2402,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "edited_marker", argNames: []);
 
   @override
-  Future<void> crateApiNoticesEmptyGroupListPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesEmptyGroupListPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 46,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 46)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesEmptyGroupListPlaceholderConstMeta,

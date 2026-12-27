@@ -184,10 +184,10 @@ class _GroupListState extends State<GroupList> {
         children: [
           Icon(Icons.groups_outlined, size: 48, color: Colors.grey[400]),
           const SizedBox(height: 8),
-          FutureBuilder<String>(
-            future: widget.nodeApi.emptyGroupListPlaceholder(),
-            builder: (context, snapshot) => Text(
-              snapshot.data ?? emptyGroupListPlaceholderFallback(),
+          Builder(
+            builder: (context) => Text(
+              widget.nodeApi.emptyGroupListPlaceholderSync() ??
+                  emptyGroupListPlaceholderFallback(),
               style: TextStyle(color: Colors.grey[500]),
             ),
           ),

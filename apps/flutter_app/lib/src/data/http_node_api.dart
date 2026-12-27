@@ -141,6 +141,7 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _dhtModeLabelMemo = _SyncMemo<String>();
   final _SyncMemo<String> _dhtModeSubtitleMemo = _SyncMemo<String>();
   final _SyncMemo<String> _noSharesYetPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _emptyGroupListPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _noShareManifestPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _shareManifestEmptyPlaceholderMemo =
       _SyncMemo<String>();
@@ -1342,8 +1343,15 @@ class HttpNodeApi implements NodeApi {
       _noSharesYetPlaceholderMemo.sync('value', noSharesYetPlaceholder);
 
   @override
-  Future<String> emptyGroupListPlaceholder() async =>
-      await _call('emptyGroupListPlaceholder') as String;
+  Future<String> emptyGroupListPlaceholder() =>
+      _emptyGroupListPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('emptyGroupListPlaceholder') as String,
+      );
+
+  @override
+  String? emptyGroupListPlaceholderSync() =>
+      _emptyGroupListPlaceholderMemo.sync('value', emptyGroupListPlaceholder);
 
   @override
   Future<String> noFriendsYetPlaceholder() =>

@@ -1575,16 +1575,15 @@ fn wire__crate__mobile_api__edited_marker_impl(
     )
 }
 fn wire__crate__api__notices__empty_group_list_placeholder_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "empty_group_list_placeholder",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -1597,14 +1596,10 @@ fn wire__crate__api__notices__empty_group_list_placeholder_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::empty_group_list_placeholder();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::notices::empty_group_list_placeholder())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -10963,12 +10958,6 @@ fn pde_ffi_dispatcher_primary_impl(
             data_len,
         ),
         44 => wire__crate__api__messaging__edit_message_impl(port, ptr, rust_vec_len, data_len),
-        46 => wire__crate__api__notices__empty_group_list_placeholder_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
         48 => wire__crate__api__notices__friend__enter_peer_id_to_lookup_notice_impl(
             port,
             ptr,
@@ -11786,6 +11775,11 @@ fn pde_ffi_dispatcher_sync_impl(
             data_len,
         ),
         45 => wire__crate__mobile_api__edited_marker_impl(ptr, rust_vec_len, data_len),
+        46 => wire__crate__api__notices__empty_group_list_placeholder_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         47 => {
             wire__crate__api__notices__empty_shares_hint_neutral_impl(ptr, rust_vec_len, data_len)
         }
