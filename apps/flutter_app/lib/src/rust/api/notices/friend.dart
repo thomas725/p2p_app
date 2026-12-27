@@ -63,31 +63,27 @@ Future<String> deviceIntroSentNotice({required String label}) => RustLib
     .crateApiNoticesFriendDeviceIntroSentNotice(label: label);
 
 /// Section label for pending friend requests.
-Future<String> friendRequestsSectionLabel({required int count}) => RustLib
-    .instance
-    .api
+String friendRequestsSectionLabel({required int count}) => RustLib.instance.api
     .crateApiNoticesFriendFriendRequestsSectionLabel(count: count);
 
 /// Section label for friends/known-user contacts.
-Future<String> friendsSectionLabel({required int count}) =>
+String friendsSectionLabel({required int count}) =>
     RustLib.instance.api.crateApiNoticesFriendFriendsSectionLabel(count: count);
 
 /// Section label for discovered peers.
-Future<String> discoveredPeersSectionLabel({required int count}) => RustLib
-    .instance
-    .api
+String discoveredPeersSectionLabel({required int count}) => RustLib.instance.api
     .crateApiNoticesFriendDiscoveredPeersSectionLabel(count: count);
 
 /// Placeholder shown when the friends section is empty.
-Future<void> noFriendsYetPlaceholder() =>
+String noFriendsYetPlaceholder() =>
     RustLib.instance.api.crateApiNoticesFriendNoFriendsYetPlaceholder();
 
 /// Placeholder shown when there are no pending friend requests.
-Future<void> noPendingFriendRequestsPlaceholder() => RustLib.instance.api
+String noPendingFriendRequestsPlaceholder() => RustLib.instance.api
     .crateApiNoticesFriendNoPendingFriendRequestsPlaceholder();
 
 /// Placeholder shown when the discovered-peers section is empty.
-Future<void> noDiscoveredPeersPlaceholder() =>
+String noDiscoveredPeersPlaceholder() =>
     RustLib.instance.api.crateApiNoticesFriendNoDiscoveredPeersPlaceholder();
 
 /// Placeholder for the contacts list: no-match when searching, else no-contacts-yet.

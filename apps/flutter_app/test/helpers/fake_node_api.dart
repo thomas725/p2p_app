@@ -1512,14 +1512,21 @@ class FakeNodeApi implements NodeApi {
 
   @override
   Future<String> noFriendsYetPlaceholder() => Future.value('No friends yet.');
+  @override
+  String? noFriendsYetPlaceholderSync() => noFriendsYetFallback();
 
   @override
   Future<String> noPendingFriendRequestsPlaceholder() =>
       Future.value('No pending friend requests.');
+  @override
+  String? noPendingFriendRequestsPlaceholderSync() =>
+      noPendingFriendRequestsFallback();
 
   @override
   Future<String> noDiscoveredPeersPlaceholder() =>
       Future.value('No discovered peers.');
+  @override
+  String? noDiscoveredPeersPlaceholderSync() => noDiscoveredPeersFallback();
 
   Future<String> Function({required bool searchActive})?
   contactsEmptyPlaceholderOverride;
@@ -1949,14 +1956,23 @@ class FakeNodeApi implements NodeApi {
   @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
       'Friend requests ($count)';
+  @override
+  String? friendRequestsSectionLabelSync({required int count}) =>
+      friendRequestsSectionLabelFallback(count);
 
   @override
   Future<String> friendsSectionLabel({required int count}) async =>
       'Friends ($count)';
+  @override
+  String? friendsSectionLabelSync({required int count}) =>
+      friendsSectionLabelFallback(count);
 
   @override
   Future<String> discoveredPeersSectionLabel({required int count}) async =>
       'Discovered peers ($count)';
+  @override
+  String? discoveredPeersSectionLabelSync({required int count}) =>
+      discoveredPeersSectionLabelFallback(count);
 
   Future<String> Function(String error)? shareDeleteFailedNoticeOverride;
 

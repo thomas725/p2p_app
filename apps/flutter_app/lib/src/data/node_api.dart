@@ -470,8 +470,17 @@ abstract class NodeApi {
   String? noSharesYetPlaceholderSync();
   Future<String> emptyGroupListPlaceholder();
   Future<String> noFriendsYetPlaceholder();
+
+  /// Synchronous variant of [noFriendsYetPlaceholder]; `null` means a cold remote miss.
+  String? noFriendsYetPlaceholderSync();
   Future<String> noPendingFriendRequestsPlaceholder();
+
+  /// Synchronous variant of [noPendingFriendRequestsPlaceholder]; `null` means a cold remote miss.
+  String? noPendingFriendRequestsPlaceholderSync();
   Future<String> noDiscoveredPeersPlaceholder();
+
+  /// Synchronous variant of [noDiscoveredPeersPlaceholder]; `null` means a cold remote miss.
+  String? noDiscoveredPeersPlaceholderSync();
   Future<String> contactsEmptyPlaceholder({required bool searchActive});
   Future<String> noShareManifestPlaceholder();
 
@@ -570,8 +579,17 @@ abstract class NodeApi {
   Future<String> groupLeaveConfirmButton();
   Future<String> groupLeaveMenuLabel();
   Future<String> friendRequestsSectionLabel({required int count});
+
+  /// Synchronous variant of [friendRequestsSectionLabel]; `null` means a cold remote miss.
+  String? friendRequestsSectionLabelSync({required int count});
   Future<String> friendsSectionLabel({required int count});
+
+  /// Synchronous variant of [friendsSectionLabel]; `null` means a cold remote miss.
+  String? friendsSectionLabelSync({required int count});
   Future<String> discoveredPeersSectionLabel({required int count});
+
+  /// Synchronous variant of [discoveredPeersSectionLabel]; `null` means a cold remote miss.
+  String? discoveredPeersSectionLabelSync({required int count});
 
   /// Canonical error text shown when deleting a local share fails.
   Future<String> shareDeleteFailedNotice({required String error});

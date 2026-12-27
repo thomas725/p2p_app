@@ -30,9 +30,32 @@ class PendingFriendRequestView {
   final String notice;
 }
 
-final _kNoFriendsLabel = noFriendsYetFallback();
-final _kNoPendingFriendRequestsLabel = noPendingFriendRequestsFallback();
-final _kNoDiscoveredPeersLabel = noDiscoveredPeersFallback();
+String get _kNoFriendsLabel {
+  try {
+    return nodeApi.noFriendsYetPlaceholderSync() ?? noFriendsYetFallback();
+  } catch (_) {
+    return noFriendsYetFallback();
+  }
+}
+
+String get _kNoPendingFriendRequestsLabel {
+  try {
+    return nodeApi.noPendingFriendRequestsPlaceholderSync() ??
+        noPendingFriendRequestsFallback();
+  } catch (_) {
+    return noPendingFriendRequestsFallback();
+  }
+}
+
+String get _kNoDiscoveredPeersLabel {
+  try {
+    return nodeApi.noDiscoveredPeersPlaceholderSync() ??
+        noDiscoveredPeersFallback();
+  } catch (_) {
+    return noDiscoveredPeersFallback();
+  }
+}
+
 final _kNoContactsYetLabel = noContactsYetFallback();
 final _kNoContactsMatchLabel = noContactsMatchFallback();
 

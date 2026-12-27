@@ -60,38 +60,44 @@ pub fn device_intro_sent_notice(label: &str) -> String {
 
 /// Section label for pending friend requests.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn friend_requests_section_label(count: u32) -> String {
     crate::fmt::friend_requests_section_label(usize::try_from(count).unwrap_or(usize::MAX))
 }
 
 /// Section label for friends/known-user contacts.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn friends_section_label(count: u32) -> String {
     crate::fmt::friends_section_label(usize::try_from(count).unwrap_or(usize::MAX))
 }
 
 /// Section label for discovered peers.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn discovered_peers_section_label(count: u32) -> String {
     crate::fmt::discovered_peers_section_label(usize::try_from(count).unwrap_or(usize::MAX))
 }
 
 /// Placeholder shown when the friends section is empty.
 #[must_use]
-pub const fn no_friends_yet_placeholder() -> &'static str {
-    crate::fmt::no_friends_yet_placeholder()
+#[flutter_rust_bridge::frb(sync)]
+pub fn no_friends_yet_placeholder() -> String {
+    crate::fmt::no_friends_yet_placeholder().to_owned()
 }
 
 /// Placeholder shown when there are no pending friend requests.
 #[must_use]
-pub const fn no_pending_friend_requests_placeholder() -> &'static str {
-    crate::fmt::no_pending_friend_requests_placeholder()
+#[flutter_rust_bridge::frb(sync)]
+pub fn no_pending_friend_requests_placeholder() -> String {
+    crate::fmt::no_pending_friend_requests_placeholder().to_owned()
 }
 
 /// Placeholder shown when the discovered-peers section is empty.
 #[must_use]
-pub const fn no_discovered_peers_placeholder() -> &'static str {
-    crate::fmt::no_discovered_peers_placeholder()
+#[flutter_rust_bridge::frb(sync)]
+pub fn no_discovered_peers_placeholder() -> String {
+    crate::fmt::no_discovered_peers_placeholder().to_owned()
 }
 
 /// Placeholder for the contacts list: no-match when searching, else no-contacts-yet.

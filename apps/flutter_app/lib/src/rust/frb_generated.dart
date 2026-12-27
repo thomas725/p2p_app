@@ -229,9 +229,7 @@ abstract class RustLibApi extends BaseApi {
     required String error,
   });
 
-  Future<String> crateApiNoticesFriendDiscoveredPeersSectionLabel({
-    required int count,
-  });
+  String crateApiNoticesFriendDiscoveredPeersSectionLabel({required int count});
 
   Future<String> crateApiNoticesMessageDmAttachmentSendFailedNotice({
     required String err,
@@ -283,11 +281,9 @@ abstract class RustLibApi extends BaseApi {
     required String peerId,
   });
 
-  Future<String> crateApiNoticesFriendFriendRequestsSectionLabel({
-    required int count,
-  });
+  String crateApiNoticesFriendFriendRequestsSectionLabel({required int count});
 
-  Future<String> crateApiNoticesFriendFriendsSectionLabel({required int count});
+  String crateApiNoticesFriendFriendsSectionLabel({required int count});
 
   Future<DirectInviteSummary> crateApiMessagingGenerateDirectInvite({
     required List<String> addresses,
@@ -557,17 +553,17 @@ abstract class RustLibApi extends BaseApi {
 
   Future<void> crateApiNoticesNoContactsYetPlaceholder();
 
-  Future<void> crateApiNoticesFriendNoDiscoveredPeersPlaceholder();
+  String crateApiNoticesFriendNoDiscoveredPeersPlaceholder();
 
   String crateApiNoticesNoDmMessagesPlaceholder();
 
-  Future<void> crateApiNoticesFriendNoFriendsYetPlaceholder();
+  String crateApiNoticesFriendNoFriendsYetPlaceholder();
 
   String crateApiNoticesNoGroupMessagesPlaceholder();
 
   String crateApiNoticesMessageNoMessagesYetPlaceholder();
 
-  Future<void> crateApiNoticesFriendNoPendingFriendRequestsPlaceholder();
+  String crateApiNoticesFriendNoPendingFriendRequestsPlaceholder();
 
   String crateApiNoticesNoShareGrantsPlaceholder();
 
@@ -2256,20 +2252,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesFriendDiscoveredPeersSectionLabel({
+  String crateApiNoticesFriendDiscoveredPeersSectionLabel({
     required int count,
   }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_u_32(count, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 41,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 41)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -2740,20 +2731,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesFriendFriendRequestsSectionLabel({
-    required int count,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesFriendFriendRequestsSectionLabel({required int count}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_u_32(count, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 57,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 57)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -2773,20 +2757,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<String> crateApiNoticesFriendFriendsSectionLabel({
-    required int count,
-  }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesFriendFriendsSectionLabel({required int count}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_u_32(count, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 58,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 58)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -5427,20 +5404,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesFriendNoDiscoveredPeersPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesFriendNoDiscoveredPeersPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 145,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesFriendNoDiscoveredPeersPlaceholderConstMeta,
@@ -5487,20 +5463,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesFriendNoFriendsYetPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesFriendNoFriendsYetPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 147,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesFriendNoFriendsYetPlaceholderConstMeta,
@@ -5575,20 +5550,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesFriendNoPendingFriendRequestsPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesFriendNoPendingFriendRequestsPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 150,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta:

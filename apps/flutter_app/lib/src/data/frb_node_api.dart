@@ -591,14 +591,28 @@ class FrbNodeApi implements NodeApi {
       'No groups yet. Create or join one!';
 
   @override
-  Future<String> noFriendsYetPlaceholder() async => 'No friends yet.';
+  Future<String> noFriendsYetPlaceholder() async =>
+      notices_friend.noFriendsYetPlaceholder();
+
+  @override
+  String? noFriendsYetPlaceholderSync() =>
+      notices_friend.noFriendsYetPlaceholder();
 
   @override
   Future<String> noPendingFriendRequestsPlaceholder() async =>
-      'No pending friend requests.';
+      notices_friend.noPendingFriendRequestsPlaceholder();
 
   @override
-  Future<String> noDiscoveredPeersPlaceholder() async => 'No discovered peers.';
+  String? noPendingFriendRequestsPlaceholderSync() =>
+      notices_friend.noPendingFriendRequestsPlaceholder();
+
+  @override
+  Future<String> noDiscoveredPeersPlaceholder() async =>
+      notices_friend.noDiscoveredPeersPlaceholder();
+
+  @override
+  String? noDiscoveredPeersPlaceholderSync() =>
+      notices_friend.noDiscoveredPeersPlaceholder();
 
   @override
   Future<String> contactsEmptyPlaceholder({required bool searchActive}) async =>
@@ -794,15 +808,27 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>
-      'Friend requests ($count)';
+      notices_friend.friendRequestsSectionLabel(count: count);
+
+  @override
+  String? friendRequestsSectionLabelSync({required int count}) =>
+      notices_friend.friendRequestsSectionLabel(count: count);
 
   @override
   Future<String> friendsSectionLabel({required int count}) async =>
-      'Friends ($count)';
+      notices_friend.friendsSectionLabel(count: count);
+
+  @override
+  String? friendsSectionLabelSync({required int count}) =>
+      notices_friend.friendsSectionLabel(count: count);
 
   @override
   Future<String> discoveredPeersSectionLabel({required int count}) async =>
-      'Discovered peers ($count)';
+      notices_friend.discoveredPeersSectionLabel(count: count);
+
+  @override
+  String? discoveredPeersSectionLabelSync({required int count}) =>
+      notices_friend.discoveredPeersSectionLabel(count: count);
 
   @override
   Future<String> shareDeleteFailedNotice({required String error}) =>

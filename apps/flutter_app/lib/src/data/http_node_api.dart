@@ -153,6 +153,15 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _offlineLabelMemo = _SyncMemo<String>();
   final _SyncMemo<String> _noDmMessagesPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _noGroupMessagesPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noFriendsYetPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noPendingFriendRequestsPlaceholderMemo =
+      _SyncMemo<String>();
+  final _SyncMemo<String> _noDiscoveredPeersPlaceholderMemo =
+      _SyncMemo<String>();
+  final _SyncMemo<String> _friendRequestsSectionLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _friendsSectionLabelMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _discoveredPeersSectionLabelMemo =
+      _SyncMemo<String>();
   String? _chatTopic;
 
   @override
@@ -1336,16 +1345,40 @@ class HttpNodeApi implements NodeApi {
       await _call('emptyGroupListPlaceholder') as String;
 
   @override
-  Future<String> noFriendsYetPlaceholder() async =>
-      await _call('noFriendsYetPlaceholder') as String;
+  Future<String> noFriendsYetPlaceholder() =>
+      _noFriendsYetPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noFriendsYetPlaceholder') as String,
+      );
+  @override
+  String? noFriendsYetPlaceholderSync() =>
+      _noFriendsYetPlaceholderMemo.sync('value', noFriendsYetPlaceholder);
 
   @override
-  Future<String> noPendingFriendRequestsPlaceholder() async =>
-      await _call('noPendingFriendRequestsPlaceholder') as String;
+  Future<String> noPendingFriendRequestsPlaceholder() =>
+      _noPendingFriendRequestsPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noPendingFriendRequestsPlaceholder') as String,
+      );
+  @override
+  String? noPendingFriendRequestsPlaceholderSync() =>
+      _noPendingFriendRequestsPlaceholderMemo.sync(
+        'value',
+        noPendingFriendRequestsPlaceholder,
+      );
 
   @override
-  Future<String> noDiscoveredPeersPlaceholder() async =>
-      await _call('noDiscoveredPeersPlaceholder') as String;
+  Future<String> noDiscoveredPeersPlaceholder() =>
+      _noDiscoveredPeersPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noDiscoveredPeersPlaceholder') as String,
+      );
+  @override
+  String? noDiscoveredPeersPlaceholderSync() =>
+      _noDiscoveredPeersPlaceholderMemo.sync(
+        'value',
+        noDiscoveredPeersPlaceholder,
+      );
 
   @override
   Future<String> contactsEmptyPlaceholder({required bool searchActive}) async =>
@@ -1594,16 +1627,48 @@ class HttpNodeApi implements NodeApi {
       await _call('groupLeaveMenuLabel') as String;
 
   @override
-  Future<String> friendRequestsSectionLabel({required int count}) async =>
-      await _call('friendRequestsSectionLabel', {'count': count}) as String;
+  Future<String> friendRequestsSectionLabel({required int count}) =>
+      _friendRequestsSectionLabelMemo.loadMemoized(
+        '$count',
+        () async =>
+            await _call('friendRequestsSectionLabel', {'count': count})
+                as String,
+      );
+  @override
+  String? friendRequestsSectionLabelSync({required int count}) =>
+      _friendRequestsSectionLabelMemo.sync(
+        '$count',
+        () => friendRequestsSectionLabel(count: count),
+      );
 
   @override
-  Future<String> friendsSectionLabel({required int count}) async =>
-      await _call('friendsSectionLabel', {'count': count}) as String;
+  Future<String> friendsSectionLabel({required int count}) =>
+      _friendsSectionLabelMemo.loadMemoized(
+        '$count',
+        () async =>
+            await _call('friendsSectionLabel', {'count': count}) as String,
+      );
+  @override
+  String? friendsSectionLabelSync({required int count}) =>
+      _friendsSectionLabelMemo.sync(
+        '$count',
+        () => friendsSectionLabel(count: count),
+      );
 
   @override
-  Future<String> discoveredPeersSectionLabel({required int count}) async =>
-      await _call('discoveredPeersSectionLabel', {'count': count}) as String;
+  Future<String> discoveredPeersSectionLabel({required int count}) =>
+      _discoveredPeersSectionLabelMemo.loadMemoized(
+        '$count',
+        () async =>
+            await _call('discoveredPeersSectionLabel', {'count': count})
+                as String,
+      );
+  @override
+  String? discoveredPeersSectionLabelSync({required int count}) =>
+      _discoveredPeersSectionLabelMemo.sync(
+        '$count',
+        () => discoveredPeersSectionLabel(count: count),
+      );
 
   @override
   Future<String> shareDeleteFailedNotice({required String error}) async =>
