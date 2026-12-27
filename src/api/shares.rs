@@ -96,17 +96,15 @@ pub struct CreateShareParams {
 }
 
 /// Whether the local identity owns a share.
-///
-/// Web-only: FRB would map `Option<&str>` to an opaque type, so Dart
-/// frontends use the mirrored fallback / web method instead.
 #[must_use]
-#[flutter_rust_bridge::frb(ignore)]
-pub fn is_share_owner(owner_user_id: &str, own_user_id: Option<&str>) -> bool {
-    crate::shares::is_share_owner(owner_user_id, own_user_id)
+#[flutter_rust_bridge::frb(sync)]
+pub fn is_share_owner(owner_user_id: &str, own_user_id: Option<String>) -> bool {
+    crate::shares::is_share_owner(owner_user_id, own_user_id.as_deref())
 }
 
 /// Canonical label for a share's public-write flag.
 #[must_use]
+#[flutter_rust_bridge::frb(sync)]
 pub fn share_public_write_label(public_write: bool) -> String {
     crate::fmt::share_public_write_label(public_write).to_string()
 }

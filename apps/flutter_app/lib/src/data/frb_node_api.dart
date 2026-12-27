@@ -1134,6 +1134,14 @@ class FrbNodeApi implements NodeApi {
   // ── Versioned file shares ────────────────────────────────────────────────
 
   @override
+  bool? isShareOwnerSync({required String ownerUserId, String? ownUserId}) =>
+      bridge.isShareOwner(ownerUserId: ownerUserId, ownUserId: ownUserId);
+
+  @override
+  String? sharePublicWriteLabelSync({required bool publicWrite}) =>
+      bridge.sharePublicWriteLabel(publicWrite: publicWrite);
+
+  @override
   Future<List<bridge.MobileShare>> listShares() => bridge.listShares();
 
   @override

@@ -132,6 +132,8 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _editedMarkerMemo = _SyncMemo<String>();
   final _SyncMemo<String> _formatLogsMemo = _SyncMemo<String>();
   final _SyncMemo<String> _formatClipboardMemo = _SyncMemo<String>();
+  final _SyncMemo<bool> _isShareOwnerMemo = _SyncMemo<bool>();
+  final _SyncMemo<String> _sharePublicWriteLabelMemo = _SyncMemo<String>();
   String? _chatTopic;
 
   @override
@@ -2008,6 +2010,42 @@ class HttpNodeApi implements NodeApi {
       _call('setCallMediaMute', {'muted': muted});
 
   // ── Versioned file shares ────────────────────────────────────────────────
+
+  String _isShareOwnerCacheKey(String ownerUserId, String? ownUserId) =>
+      '$ownerUserId\u0000${ownUserId ?? ''}';
+
+  Future<bool> _isShareOwner(String ownerUserId, String? ownUserId) =>
+      _isShareOwnerMemo.loadMemoized(
+        _isShareOwnerCacheKey(ownerUserId, ownUserId),
+        () async =>
+            await _call('isShareOwner', {
+                  'ownerUserId': ownerUserId,
+                  'ownUserId': ownUserId,
+                })
+                as bool,
+      );
+
+  @override
+  bool? isShareOwnerSync({required String ownerUserId, String? ownUserId}) =>
+      _isShareOwnerMemo.sync(
+        _isShareOwnerCacheKey(ownerUserId, ownUserId),
+        () => _isShareOwner(ownerUserId, ownUserId),
+      );
+
+  Future<String> _sharePublicWriteLabel(bool publicWrite) =>
+      _sharePublicWriteLabelMemo.loadMemoized(
+        '$publicWrite',
+        () async =>
+            await _call('sharePublicWriteLabel', {'publicWrite': publicWrite})
+                as String,
+      );
+
+  @override
+  String? sharePublicWriteLabelSync({required bool publicWrite}) =>
+      _sharePublicWriteLabelMemo.sync(
+        '$publicWrite',
+        () => _sharePublicWriteLabel(publicWrite),
+      );
 
   @override
   Future<List<MobileShare>> listShares() async {

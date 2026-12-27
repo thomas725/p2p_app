@@ -763,10 +763,7 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
         ),
       ),
       _row('Kind', shareKindLabelFallback(_share.kind)),
-      _row(
-        'Public write',
-        sharePublicWriteLabelFallback(publicWrite: _share.publicWrite),
-      ),
+      _row('Public write', _sharePublicWriteLabel()),
       _row('Owner', _share.ownerUserId),
       FutureBuilder<String>(
         future: _localRootNotBoundFuture,
@@ -895,14 +892,39 @@ class _ShareDetailScreenState extends State<ShareDetailScreen> {
     ]);
   }
 
-  /// Visibility controls are owner-only; Rust repeats the same check so a
-  /// stale UI cannot reclassify a peer-owned share.
-  bool get _canEditVisibility =>
-      widget.onSetVisibility != null &&
-      isShareOwnerFallback(
+  String _sharePublicWriteLabel() {
+    try {
+      return nodeApi.sharePublicWriteLabelSync(
+            publicWrite: _share.publicWrite,
+          ) ??
+          sharePublicWriteLabelFallback(publicWrite: _share.publicWrite);
+    } catch (_) {
+      return sharePublicWriteLabelFallback(publicWrite: _share.publicWrite);
+    }
+  }
+
+  bool _isShareOwner() {
+    try {
+      return nodeApi.isShareOwnerSync(
+            ownerUserId: _share.ownerUserId,
+            ownUserId: widget.ownUserId,
+          ) ??
+          isShareOwnerFallback(
+            ownerUserId: _share.ownerUserId,
+            ownUserId: widget.ownUserId,
+          );
+    } catch (_) {
+      return isShareOwnerFallback(
         ownerUserId: _share.ownerUserId,
         ownUserId: widget.ownUserId,
       );
+    }
+  }
+
+  /// Visibility controls are owner-only; Rust repeats the same check so a
+  /// stale UI cannot reclassify a peer-owned share.
+  bool get _canEditVisibility =>
+      widget.onSetVisibility != null && _isShareOwner();
 
   Widget _visibilitySection() {
     final isPrivate = _share.kind == 'private';

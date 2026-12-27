@@ -60,10 +60,7 @@ pub(super) fn shares(method: &str, params: Value) -> Result<Value, String> {
         "listShares" => json(api::list_shares()),
         "isShareOwner" => {
             let p: IsShareOwnerParams = parse(params)?;
-            ok(api::is_share_owner(
-                &p.owner_user_id,
-                p.own_user_id.as_deref(),
-            ))
+            ok(api::is_share_owner(&p.owner_user_id, p.own_user_id))
         }
         "sharePublicWriteLabel" => {
             let p: SharePublicWriteLabelParams = parse(params)?;

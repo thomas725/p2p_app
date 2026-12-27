@@ -2782,6 +2782,14 @@ class FakeNodeApi implements NodeApi {
   addFilesToShareOverride;
 
   @override
+  bool? isShareOwnerSync({required String ownerUserId, String? ownUserId}) =>
+      isShareOwnerFallback(ownerUserId: ownerUserId, ownUserId: ownUserId);
+
+  @override
+  String? sharePublicWriteLabelSync({required bool publicWrite}) =>
+      sharePublicWriteLabelFallback(publicWrite: publicWrite);
+
+  @override
   Future<List<MobileShare>> listShares() async {
     _record('listShares');
     final call = ++listSharesCallCount;

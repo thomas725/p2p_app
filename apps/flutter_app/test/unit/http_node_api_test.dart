@@ -1342,6 +1342,53 @@ void main() {
       );
     });
 
+    test('isShareOwnerSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'isShareOwner') {
+          fake.respond(request, ok: true);
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.isShareOwnerSync(ownerUserId: 'u1', ownUserId: 'u1'), isNull);
+      expect(api.isShareOwnerSync(ownerUserId: 'u1', ownUserId: 'u1'), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.isShareOwnerSync(ownerUserId: 'u1', ownUserId: 'u1'), isTrue);
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'isShareOwner'),
+        hasLength(1),
+      );
+    });
+
+    test('sharePublicWriteLabelSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'sharePublicWriteLabel') {
+          fake.respond(request, ok: 'yes');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.sharePublicWriteLabelSync(publicWrite: true), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.sharePublicWriteLabelSync(publicWrite: true), 'yes');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'sharePublicWriteLabel'),
+        hasLength(1),
+      );
+    });
+
     test('chatTopic returns Rust-owned topic', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {

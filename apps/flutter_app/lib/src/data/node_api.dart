@@ -818,6 +818,14 @@ abstract class NodeApi {
 
   // --- Versioned file shares / folder sync ---
 
+  /// Whether [ownUserId] owns a share owned by [ownerUserId]. Synchronous
+  /// variant for render paths; `null` means a cold remote miss.
+  bool? isShareOwnerSync({required String ownerUserId, String? ownUserId});
+
+  /// Canonical public-write label (`yes`/`no`). Synchronous variant for
+  /// render paths; `null` means a cold remote miss.
+  String? sharePublicWriteLabelSync({required bool publicWrite});
+
   Future<List<MobileShare>> listShares();
 
   Future<MobileShare?> getShare(String shareId);

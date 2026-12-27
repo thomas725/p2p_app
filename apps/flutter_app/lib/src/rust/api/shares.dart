@@ -9,10 +9,15 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `local_share_owner`, `parse_share_kind`, `parse_share_mode`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`, `from`, `from`
-// These functions are ignored (category: IgnoreBecauseExplicitAttribute): `is_share_owner`
+
+/// Whether the local identity owns a share.
+bool isShareOwner({required String ownerUserId, String? ownUserId}) => RustLib
+    .instance
+    .api
+    .crateApiSharesIsShareOwner(ownerUserId: ownerUserId, ownUserId: ownUserId);
 
 /// Canonical label for a share's public-write flag.
-Future<String> sharePublicWriteLabel({required bool publicWrite}) => RustLib
+String sharePublicWriteLabel({required bool publicWrite}) => RustLib
     .instance
     .api
     .crateApiSharesSharePublicWriteLabel(publicWrite: publicWrite);
