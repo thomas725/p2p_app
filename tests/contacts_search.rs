@@ -76,7 +76,7 @@ fn contact_search_filter_then_sort_preserves_visible_rows() {
             r.device_rows.iter().map(|d| d.display_name.as_str()),
         )
     });
-    let _ = sort_canonical_rows(&rows, 0, true);
+    let rows = sort_canonical_rows(&rows, 0, true);
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].contact_id, "a");
 }
@@ -116,4 +116,43 @@ fn mobile_api_filter_contacts_uses_canonical_rule() {
     // Blank query returns all rows.
     let all = filter_contacts(rows, "  ".to_string());
     assert_eq!(all.len(), 2);
+}
+
+#[test]
+fn contacts_search_simulation_filter_sort_clear_is_idempotent() {
+    // Simulates the Contacts-tab flow: type a query, sort, clear query.
+    let all = vec![
+        row("c", "Carol", "peer-c"),
+        row("a", "Alice", "peer-a"),
+        row("b", "Bob", "peer-b"),
+    ];
+
+    let mut visible = all.clone();
+    visible.retain(|r| {
+        contact_matches_fields(
+            "a",
+            &r.contact_id,
+            &r.display_name,
+            r.device_rows.iter().map(|d| d.peer_id.as_str()),
+            r.device_rows.iter().map(|d| d.display_name.as_str()),
+        )
+    });
+    let visible = sort_canonical_rows(&visible, 0, true);
+    let ids: Vec<&str> = visible.iter().map(|r| r.contact_id.as_str()).collect();
+    assert_eq!(ids, vec!["a", "c"]);
+
+    // Clearing the query restores the full roster (sorted canonically).
+    let mut restored = all.clone();
+    restored.retain(|r| {
+        contact_matches_fields(
+            "   ",
+            &r.contact_id,
+            &r.display_name,
+            r.device_rows.iter().map(|d| d.peer_id.as_str()),
+            r.device_rows.iter().map(|d| d.display_name.as_str()),
+        )
+    });
+    let restored = sort_canonical_rows(&restored, 0, true);
+    let restored_ids: Vec<&str> = restored.iter().map(|r| r.contact_id.as_str()).collect();
+    assert_eq!(restored_ids, vec!["a", "b", "c"]);
 }

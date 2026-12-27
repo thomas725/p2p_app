@@ -690,7 +690,7 @@ fn test_tui_contacts_search_sort_peerinfo_simulation() {
             r.device_rows.iter().map(|d| d.display_name.as_str()),
         )
     });
-    let _ = sort_canonical_rows(&mut rows, 0, true);
+    let rows = sort_canonical_rows(&rows, 0, true);
     assert_eq!(rows.len(), 1);
     assert_eq!(rows[0].contact_id, "a");
 
