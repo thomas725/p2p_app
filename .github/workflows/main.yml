@@ -121,14 +121,7 @@ jobs:
             set -e
             cargo install flutter_rust_bridge_codegen --version 2.13.0 --locked
             flutter_rust_bridge_codegen generate
-            python3 - <<'PY2'
-p='src/frb_generated.rs'
-t=open(p).read()
-old="use crate::api::interop::*;\nuse flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};"
-if old in t:
-    t=t.replace(old, "use crate::api::interop::*;\nuse crate::generated::models_queryable::{ExternalMessageRow, ToxPendingMsgV3Row};\nuse flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};",1)
-    open(p,'w').write(t)
-PY2
+            python3 -c "p='src/frb_generated.rs'; t=open(p).read(); old=\"use crate::api::interop::*;\\nuse flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};\"; new=\"use crate::api::interop::*;\\nuse crate::generated::models_queryable::{ExternalMessageRow, ToxPendingMsgV3Row};\\nuse flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};\"; open(p,'w').write(t.replace(old,new,1)) if old in t else None"
             python3 scripts/normalize_frb_generated.py
             cargo fmt --all
             rm -f src/frb_generated.h
