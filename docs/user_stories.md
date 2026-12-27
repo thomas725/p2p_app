@@ -50,6 +50,12 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
   shows a clear error and keeps my entered text so I can correct it. (Flutter
   dialog/inline-error tests; TUI prompt tests)
 
+- **Location sharing:** As a user, I can share a one-off or continued location
+  in a DM with selected devices of my account; the app validates cadence/expiry
+  and renders canonical location/track text (web/TUI/Flutter share Rust-owned
+  rules). (location Rust tests; web location dispatch tests; Flutter location
+  util tests)
+
 ## Identity, contacts & safety
 - **Identity/account:** As a user, my install has a local identity and can be
   bound to a user account; I can see my user id/bound devices in Settings/Info.
