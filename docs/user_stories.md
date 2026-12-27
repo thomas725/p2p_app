@@ -54,6 +54,11 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Identity/account:** As a user, my install has a local identity and can be
   bound to a user account; I can see my user id/bound devices in Settings/Info.
   (identity tests; Flutter settings/TUI Info)
+- **Contacts search:** As a user, I can filter Contacts by a case-insensitive
+  query matching contact id/name or any device peer id/display name; clearing
+  the query restores the full roster. (Rust `contacts::contact_matches_fields` /
+  `mobile_api::filter_contacts` contract tests; TUI contacts search simulation;
+  Flutter contact list uses the same Rust-owned rule with local fallback)
 - **DHT/discovery mode:** As a user, I can choose DHT/discovery mode
   (Off/Public/Private) in Settings (and in Flutter's first-run setup) and see
   the same Rust-owned mode subtitle in TUI and Flutter/web. (Rust fmt/API/web
