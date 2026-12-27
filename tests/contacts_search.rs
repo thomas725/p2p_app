@@ -97,10 +97,23 @@ fn mobile_api_filter_contacts_uses_canonical_rule() {
             device_display_names: vec!["Bob Laptop".to_string()],
         },
     ];
-    let filtered = filter_contacts(rows.clone(), "abc-123".to_string());
+
+    // Matches by device peer id (case-insensitive).
+    let filtered = filter_contacts(rows.clone(), "ABC-123".to_string());
     assert_eq!(filtered.len(), 1);
     assert_eq!(filtered[0].contact_id, "user-a");
 
+    // Matches by device display name.
+    let by_device_name = filter_contacts(rows.clone(), "laptop".to_string());
+    assert_eq!(by_device_name.len(), 1);
+    assert_eq!(by_device_name[0].contact_id, "user-b");
+
+    // Matches by contact id.
+    let by_contact_id = filter_contacts(rows.clone(), "USER-B".to_string());
+    assert_eq!(by_contact_id.len(), 1);
+    assert_eq!(by_contact_id[0].contact_id, "user-b");
+
+    // Blank query returns all rows.
     let all = filter_contacts(rows, "  ".to_string());
     assert_eq!(all.len(), 2);
 }
