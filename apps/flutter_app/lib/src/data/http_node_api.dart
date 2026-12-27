@@ -129,6 +129,9 @@ class HttpNodeApi implements NodeApi {
       _SyncMemo<List<ContactFilterInput>>();
   final _SyncMemo<List<String>> _circuitListenAddrsMemo =
       _SyncMemo<List<String>>();
+  final _SyncMemo<String> _editedMarkerMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _formatLogsMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _formatClipboardMemo = _SyncMemo<String>();
   String? _chatTopic;
 
   @override
@@ -2351,22 +2354,54 @@ class HttpNodeApi implements NodeApi {
       );
 
   @override
-  String? editedMarkerSync() => null;
+  String? editedMarkerSync() =>
+      _editedMarkerMemo.sync('', () => editedMarker());
 
   @override
-  Future<String> editedMarker() async {
-    final raw = await _call('editedMarker');
-    return raw as String;
+  Future<String> editedMarker() => _editedMarkerMemo.loadMemoized(
+    '',
+    () async => await _call('editedMarker') as String,
+  );
+
+  @override
+  String? formatLogsForCopySync({required List<String> logs}) {
+    if (logs.isEmpty) return null;
+    return _formatLogsMemo.sync(
+      jsonEncode(logs),
+      () async => await formatLogsForCopy(logs: logs) as String,
+    );
   }
-
-  @override
-  String? formatLogsForCopySync({required List<String> logs}) => null;
 
   @override
   Future<String?> formatLogsForCopy({required List<String> logs}) async {
-    final raw = await _call('formatLogsForCopy', {'logs': logs});
-    return raw as String?;
+    if (logs.isEmpty) return null;
+    return _formatLogsMemo.loadMemoized(
+      jsonEncode(logs),
+      () async => await _call('formatLogsForCopy', {'logs': logs}) as String,
+    );
   }
+
+  Map<String, dynamic> _formatClipboardParams({
+    String? senderNickname,
+    String? peerId,
+    required bool isOwn,
+    required String content,
+    required bool edited,
+    required String timestamp,
+    ReplyRef? reply,
+    String? attachmentName,
+    int? attachmentSize,
+  }) => {
+    'senderNickname': senderNickname,
+    'peerId': peerId,
+    'isOwn': isOwn,
+    'content': content,
+    'edited': edited,
+    'timestamp': timestamp,
+    'reply': reply == null ? null : replyToJson(reply),
+    'attachmentName': attachmentName,
+    'attachmentSize': attachmentSize,
+  };
 
   @override
   String? formatClipboardMessageSync({
@@ -2379,7 +2414,33 @@ class HttpNodeApi implements NodeApi {
     ReplyRef? reply,
     String? attachmentName,
     int? attachmentSize,
-  }) => null;
+  }) {
+    final params = _formatClipboardParams(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+      content: content,
+      edited: edited,
+      timestamp: timestamp,
+      reply: reply,
+      attachmentName: attachmentName,
+      attachmentSize: attachmentSize,
+    );
+    return _formatClipboardMemo.sync(
+      jsonEncode(params),
+      () => formatClipboardMessage(
+        senderNickname: senderNickname,
+        peerId: peerId,
+        isOwn: isOwn,
+        content: content,
+        edited: edited,
+        timestamp: timestamp,
+        reply: reply,
+        attachmentName: attachmentName,
+        attachmentSize: attachmentSize,
+      ),
+    );
+  }
 
   @override
   Future<String> formatClipboardMessage({
@@ -2392,19 +2453,22 @@ class HttpNodeApi implements NodeApi {
     ReplyRef? reply,
     String? attachmentName,
     int? attachmentSize,
-  }) async {
-    final raw = await _call('formatClipboardMessage', {
-      'senderNickname': senderNickname,
-      'peerId': peerId,
-      'isOwn': isOwn,
-      'content': content,
-      'edited': edited,
-      'timestamp': timestamp,
-      'reply': reply == null ? null : replyToJson(reply),
-      'attachmentName': attachmentName,
-      'attachmentSize': attachmentSize,
-    });
-    return raw as String;
+  }) {
+    final params = _formatClipboardParams(
+      senderNickname: senderNickname,
+      peerId: peerId,
+      isOwn: isOwn,
+      content: content,
+      edited: edited,
+      timestamp: timestamp,
+      reply: reply,
+      attachmentName: attachmentName,
+      attachmentSize: attachmentSize,
+    );
+    return _formatClipboardMemo.loadMemoized(
+      jsonEncode(params),
+      () async => await _call('formatClipboardMessage', params) as String,
+    );
   }
 
   @override

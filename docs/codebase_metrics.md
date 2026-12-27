@@ -10,10 +10,10 @@
 | Avg Lines/Rust File   |                  314 |
 | Avg Chars/Rust File   |               11,881 |
 | Total Dart Files      |                   99 |
-| Total Dart Lines      |               43,571 |
-| Total Dart Chars      |            1,393,827 |
+| Total Dart Lines      |               43,635 |
+| Total Dart Chars      |            1,395,670 |
 | Avg Lines/Dart File   |                  440 |
-| Avg Chars/Dart File   |               14,079 |
+| Avg Chars/Dart File   |               14,097 |
 | Covered Dart Lines    | 6,373 / 14,918 (43%) |
 | Total Kotlin Files    |                    5 |
 | Total Kotlin Lines    |                1,066 |
@@ -21,7 +21,7 @@
 | Avg Lines/Kotlin File |                  213 |
 | Avg Chars/Kotlin File |                7,951 |
 
-**Grand Total:** 314 files, 110,649 lines, 3,928,647 characters
+**Grand Total:** 314 files, 110,713 lines, 3,930,490 characters
 
 ## Rust Source Files
 
@@ -353,7 +353,7 @@
 | lib          | main.dart                         |     5 |  3163 |   108 |       40 |  50.00% | Flutter app entry point          |
 | lib          | chat_message_ext.dart             |     3 |  2342 |    60 |       25 | 100.00% | Hand-written message helpers     |
 | lib          | frb_node_api.dart                 |     5 | 44706 |  1467 |      533 |  13.32% | In-process FRB transport         |
-| lib          | http_node_api.dart                |     8 | 78620 |  2452 |     1025 |  42.54% | WebSocket/HTTP transport         |
+| lib          | http_node_api.dart                |     8 | 80463 |  2516 |     1025 |  42.54% | WebSocket/HTTP transport         |
 | lib          | location_json.dart                |     5 |  2337 |    60 |       37 |   0.00% | Dart source file                 |
 | lib          | node_api.dart                     |     4 | 45688 |  1192 |       46 | 100.00% | Transport-agnostic node API      |
 | lib          | node_transport.dart               |     4 |  3390 |   105 |       27 |   0.00% | Duplex transport abstraction     |
@@ -450,7 +450,7 @@
 | lib          | ui_utils.dart                     |     3 |  3698 |   109 |       15 |  86.67% | Shared formatting & env helpers  |
 | lib          | web_audio.dart                    |     4 |  1794 |    53 |        - |       - | Dart source file                 |
 
-**Total:** 99 files, 43,571 lines, 1,393,827 characters (6373/14918 testable lines covered, 43%)
+**Total:** 99 files, 43,635 lines, 1,395,670 characters (6373/14918 testable lines covered, 43%)
 
 ## Dart Test Files
 
@@ -471,7 +471,7 @@
 | unit    | group_placeholder_fallback_test.dart    |    11 |   310 |     3 | Dart test file                        |
 | unit    | http_node_api_contact_filter_test.dart  |    22 |   833 |     3 | Dart test file                        |
 | unit    | http_node_api_network_details_test.dart |   109 |  3765 |     5 | Dart test file                        |
-| unit    | http_node_api_test.dart                 |  1362 | 44810 |    10 | Web transport wire-contract tests     |
+| unit    | http_node_api_test.dart                 |  1455 | 47723 |    10 | Web transport wire-contract tests     |
 | unit    | location_session_test.dart              |   488 | 14981 |     6 | Dart test file                        |
 | unit    | location_test.dart                      |   186 |  6323 |     6 | Dart test file                        |
 | unit    | notice_test.dart                        |    20 |   548 |     3 | Dart test file                        |
@@ -526,7 +526,7 @@
 | widget  | share_upload_test.dart                  |   247 |  7600 |     9 | Dart test file                        |
 | test    | widget_test.dart                        |    21 |   624 |     2 | Widget smoke tests                    |
 
-**Total:** 69 test files, 24,423 lines, 768,240 characters
+**Total:** 69 test files, 24,516 lines, 771,153 characters
 
 ## Kotlin Source Files
 

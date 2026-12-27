@@ -1249,6 +1249,99 @@ void main() {
       );
     });
 
+    test('editedMarkerSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'editedMarker') {
+          fake.respond(request, ok: ' (edited)');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.editedMarkerSync(), isNull);
+      expect(api.editedMarkerSync(), isNull);
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(api.editedMarkerSync(), ' (edited)');
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'editedMarker'),
+        hasLength(1),
+      );
+    });
+
+    test('formatLogsForCopySync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'formatLogsForCopy') {
+          fake.respond(request, ok: 'line one\nline two');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(api.formatLogsForCopySync(logs: const []), isNull);
+      expect(
+        api.formatLogsForCopySync(logs: const ['line one', 'line two']),
+        isNull,
+      );
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(
+        api.formatLogsForCopySync(logs: const ['line one', 'line two']),
+        'line one\nline two',
+      );
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'formatLogsForCopy'),
+        hasLength(1),
+      );
+    });
+
+    test('formatClipboardMessageSync warms Rust cache on cold miss', () async {
+      final fake = FakeRemoteTransport();
+      fake.onSend = (frame) {
+        final request = jsonDecode(frame) as Map<String, dynamic>;
+        if (request['method'] == 'formatClipboardMessage') {
+          fake.respond(request, ok: 'Alice: hello');
+        }
+      };
+      final api = HttpNodeApi(connect: () async => fake);
+
+      expect(
+        api.formatClipboardMessageSync(
+          isOwn: true,
+          content: 'hello',
+          edited: false,
+          timestamp: '10:00',
+        ),
+        isNull,
+      );
+      await FakeRemoteTransport.pump();
+      await FakeRemoteTransport.pump();
+
+      expect(
+        api.formatClipboardMessageSync(
+          isOwn: true,
+          content: 'hello',
+          edited: false,
+          timestamp: '10:00',
+        ),
+        'Alice: hello',
+      );
+      expect(
+        fake.sentFrames
+            .map((f) => (jsonDecode(f) as Map<String, dynamic>)['method'])
+            .where((m) => m == 'formatClipboardMessage'),
+        hasLength(1),
+      );
+    });
+
     test('chatTopic returns Rust-owned topic', () async {
       final fake = FakeRemoteTransport();
       fake.onSend = (frame) {
