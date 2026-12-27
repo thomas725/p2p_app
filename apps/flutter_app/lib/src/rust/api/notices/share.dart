@@ -21,7 +21,7 @@ Future<String> shareDeleteConfirmTitle({required String name}) => RustLib
     .crateApiNoticesShareShareDeleteConfirmTitle(name: name);
 
 /// Body for the local share-delete confirmation dialog.
-Future<void> shareDeleteConfirmBody() =>
+String shareDeleteConfirmBody() =>
     RustLib.instance.api.crateApiNoticesShareShareDeleteConfirmBody();
 
 /// Canonical error text shown when creating a local share fails.

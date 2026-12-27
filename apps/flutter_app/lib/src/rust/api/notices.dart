@@ -204,15 +204,15 @@ Future<String> groupLeaveConfirmTitle({required String displayName}) => RustLib
     .crateApiNoticesGroupLeaveConfirmTitle(displayName: displayName);
 
 /// Body for the local group-leave confirmation dialog.
-Future<void> groupLeaveConfirmBody() =>
+String groupLeaveConfirmBody() =>
     RustLib.instance.api.crateApiNoticesGroupLeaveConfirmBody();
 
 /// Confirm button label for the local group-leave dialog.
-Future<void> groupLeaveConfirmButton() =>
+String groupLeaveConfirmButton() =>
     RustLib.instance.api.crateApiNoticesGroupLeaveConfirmButton();
 
 /// Menu label for leaving a group.
-Future<void> groupLeaveMenuLabel() =>
+String groupLeaveMenuLabel() =>
     RustLib.instance.api.crateApiNoticesGroupLeaveMenuLabel();
 
 /// Canonical error text shown when sending a group message fails.

@@ -18,8 +18,9 @@ pub fn share_delete_confirm_title(name: &str) -> String {
 
 /// Body for the local share-delete confirmation dialog.
 #[must_use]
-pub const fn share_delete_confirm_body() -> &'static str {
-    crate::fmt::share_delete_confirm_body()
+#[flutter_rust_bridge::frb(sync)]
+pub fn share_delete_confirm_body() -> String {
+    crate::fmt::share_delete_confirm_body().to_owned()
 }
 
 /// Canonical error text shown when creating a local share fails.

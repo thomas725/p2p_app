@@ -783,13 +783,15 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> deleteMessageConfirmBody() async =>
-      'This hides the message only on this device. Other people keep their copies; no retraction is sent.';
+      notices_message.deleteMessageConfirmBody();
 
   @override
-  Future<String> deleteMessageConfirmButton() async => 'Delete';
+  Future<String> deleteMessageConfirmButton() async =>
+      notices_message.deleteMessageConfirmButton();
 
   @override
-  Future<String> deleteMessageCancelButton() async => 'Cancel';
+  Future<String> deleteMessageCancelButton() async =>
+      notices_message.deleteMessageCancelButton();
 
   @override
   Future<String> shareDeleteConfirmTitle({required String name}) async =>
@@ -797,7 +799,7 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> shareDeleteConfirmBody() async =>
-      'This removes the share, its entries and grants from this device. Files in the bound folder and stored blobs are kept; peers that already accepted the share keep their copy.';
+      notices_share.shareDeleteConfirmBody();
 
   @override
   Future<String> groupLeaveConfirmTitle({required String displayName}) async =>
@@ -805,13 +807,14 @@ class FrbNodeApi implements NodeApi {
 
   @override
   Future<String> groupLeaveConfirmBody() async =>
-      'This deletes the group and its history from this device. Other members keep their copy.';
+      bridge.groupLeaveConfirmBody();
 
   @override
-  Future<String> groupLeaveConfirmButton() async => 'Leave';
+  Future<String> groupLeaveConfirmButton() async =>
+      bridge.groupLeaveConfirmButton();
 
   @override
-  Future<String> groupLeaveMenuLabel() async => 'Leave group…';
+  Future<String> groupLeaveMenuLabel() async => bridge.groupLeaveMenuLabel();
 
   @override
   Future<String> friendRequestsSectionLabel({required int count}) async =>

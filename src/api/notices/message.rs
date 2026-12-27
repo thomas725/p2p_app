@@ -37,20 +37,23 @@ pub fn delete_message_confirm_title(count: u32) -> String {
 
 /// Body for the local message-delete confirmation dialog.
 #[must_use]
-pub const fn delete_message_confirm_body() -> &'static str {
-    crate::fmt::delete_message_confirm_body()
+#[flutter_rust_bridge::frb(sync)]
+pub fn delete_message_confirm_body() -> String {
+    crate::fmt::delete_message_confirm_body().to_owned()
 }
 
 /// Confirm button label for the local message-delete dialog.
 #[must_use]
-pub const fn delete_message_confirm_button() -> &'static str {
-    crate::fmt::delete_message_confirm_button()
+#[flutter_rust_bridge::frb(sync)]
+pub fn delete_message_confirm_button() -> String {
+    crate::fmt::delete_message_confirm_button().to_owned()
 }
 
 /// Cancel button label for the local message-delete dialog.
 #[must_use]
-pub const fn delete_message_cancel_button() -> &'static str {
-    crate::fmt::delete_message_cancel_button()
+#[flutter_rust_bridge::frb(sync)]
+pub fn delete_message_cancel_button() -> String {
+    crate::fmt::delete_message_cancel_button().to_owned()
 }
 
 /// Canonical error text shown when sending a direct message fails.

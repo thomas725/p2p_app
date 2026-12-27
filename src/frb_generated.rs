@@ -864,16 +864,15 @@ fn wire__crate__api__messaging__delete_message_impl(
     )
 }
 fn wire__crate__api__notices__message__delete_message_cancel_button_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "delete_message_cancel_button",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -886,28 +885,24 @@ fn wire__crate__api__notices__message__delete_message_cancel_button_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::message::delete_message_cancel_button();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::notices::message::delete_message_cancel_button())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
 fn wire__crate__api__notices__message__delete_message_confirm_body_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "delete_message_confirm_body",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -920,28 +915,24 @@ fn wire__crate__api__notices__message__delete_message_confirm_body_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::message::delete_message_confirm_body();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::notices::message::delete_message_confirm_body())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
 fn wire__crate__api__notices__message__delete_message_confirm_button_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "delete_message_confirm_button",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -954,14 +945,11 @@ fn wire__crate__api__notices__message__delete_message_confirm_button_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::message::delete_message_confirm_button();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::notices::message::delete_message_confirm_button())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -2873,16 +2861,15 @@ fn wire__crate__api__notices__group_joined_notice_impl(
     )
 }
 fn wire__crate__api__notices__group_leave_confirm_body_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "group_leave_confirm_body",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -2895,28 +2882,23 @@ fn wire__crate__api__notices__group_leave_confirm_body_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::group_leave_confirm_body();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::notices::group_leave_confirm_body())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
 fn wire__crate__api__notices__group_leave_confirm_button_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "group_leave_confirm_button",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -2929,14 +2911,10 @@ fn wire__crate__api__notices__group_leave_confirm_button_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::group_leave_confirm_button();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::notices::group_leave_confirm_button())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -3010,16 +2988,15 @@ fn wire__crate__api__notices__group_leave_failed_notice_impl(
     )
 }
 fn wire__crate__api__notices__group_leave_menu_label_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "group_leave_menu_label",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -3032,14 +3009,10 @@ fn wire__crate__api__notices__group_leave_menu_label_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::group_leave_menu_label();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Ok::<_, ()>(crate::api::notices::group_leave_menu_label())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -7154,16 +7127,15 @@ fn wire__crate__api__notices__share__share_created_notice_impl(
     )
 }
 fn wire__crate__api__notices__share__share_delete_confirm_body_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "share_delete_confirm_body",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -7176,14 +7148,11 @@ fn wire__crate__api__notices__share__share_delete_confirm_body_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, ()>((move || {
-                    let output_ok = Ok::<_, ()>({
-                        crate::api::notices::share::share_delete_confirm_body();
-                    })?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Ok::<_, ()>(crate::api::notices::share::share_delete_confirm_body())?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -10874,24 +10843,6 @@ fn pde_ffi_dispatcher_primary_impl(
         22 => wire__crate__api__shares__create_share_impl(port, ptr, rust_vec_len, data_len),
         23 => wire__crate__api__messaging__delete_group_impl(port, ptr, rust_vec_len, data_len),
         24 => wire__crate__api__messaging__delete_message_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__notices__message__delete_message_cancel_button_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        26 => wire__crate__api__notices__message__delete_message_confirm_body_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        27 => wire__crate__api__notices__message__delete_message_confirm_button_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
         28 => wire__crate__api__notices__message__delete_message_confirm_title_impl(
             port,
             ptr,
@@ -11065,18 +11016,6 @@ fn pde_ffi_dispatcher_primary_impl(
         85 => {
             wire__crate__api__notices__group_joined_notice_impl(port, ptr, rust_vec_len, data_len)
         }
-        86 => wire__crate__api__notices__group_leave_confirm_body_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        87 => wire__crate__api__notices__group_leave_confirm_button_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
         88 => wire__crate__api__notices__group_leave_confirm_title_impl(
             port,
             ptr,
@@ -11084,12 +11023,6 @@ fn pde_ffi_dispatcher_primary_impl(
             data_len,
         ),
         89 => wire__crate__api__notices__group_leave_failed_notice_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
-        90 => wire__crate__api__notices__group_leave_menu_label_impl(
             port,
             ptr,
             rust_vec_len,
@@ -11503,12 +11436,6 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        211 => wire__crate__api__notices__share__share_delete_confirm_body_impl(
-            port,
-            ptr,
-            rust_vec_len,
-            data_len,
-        ),
         212 => wire__crate__api__notices__share__share_delete_confirm_title_impl(
             port,
             ptr,
@@ -11767,6 +11694,21 @@ fn pde_ffi_dispatcher_sync_impl(
             rust_vec_len,
             data_len,
         ),
+        25 => wire__crate__api__notices__message__delete_message_cancel_button_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        26 => wire__crate__api__notices__message__delete_message_confirm_body_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        27 => wire__crate__api__notices__message__delete_message_confirm_button_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
         32 => wire__crate__api__node__dht_mode_label_impl(ptr, rust_vec_len, data_len),
         33 => wire__crate__api__node__dht_mode_subtitle_impl(ptr, rust_vec_len, data_len),
         41 => wire__crate__api__notices__friend__discovered_peers_section_label_impl(
@@ -11800,6 +11742,11 @@ fn pde_ffi_dispatcher_sync_impl(
         64 => {
             wire__crate__mobile_api__get_dht_routing_cache_count_impl(ptr, rust_vec_len, data_len)
         }
+        86 => wire__crate__api__notices__group_leave_confirm_body_impl(ptr, rust_vec_len, data_len),
+        87 => {
+            wire__crate__api__notices__group_leave_confirm_button_impl(ptr, rust_vec_len, data_len)
+        }
+        90 => wire__crate__api__notices__group_leave_menu_label_impl(ptr, rust_vec_len, data_len),
         94 => wire__crate__mobile_api__is_at_bottom_impl(ptr, rust_vec_len, data_len),
         96 => wire__crate__api__shares__is_share_owner_impl(ptr, rust_vec_len, data_len),
         135 => wire__crate__mobile_api__message_sender_label_impl(ptr, rust_vec_len, data_len),
@@ -11850,6 +11797,11 @@ fn pde_ffi_dispatcher_sync_impl(
         168 => wire__crate__mobile_api__reply_draft_impl(ptr, rust_vec_len, data_len),
         180 => wire__crate__mobile_api__select_connected_peer_impl(ptr, rust_vec_len, data_len),
         187 => wire__crate__api__notices__service_not_running_placeholder_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        211 => wire__crate__api__notices__share__share_delete_confirm_body_impl(
             ptr,
             rust_vec_len,
             data_len,

@@ -270,20 +270,23 @@ pub fn group_leave_confirm_title(display_name: &str) -> String {
 
 /// Body for the local group-leave confirmation dialog.
 #[must_use]
-pub const fn group_leave_confirm_body() -> &'static str {
-    crate::fmt::group_leave_confirm_body()
+#[flutter_rust_bridge::frb(sync)]
+pub fn group_leave_confirm_body() -> String {
+    crate::fmt::group_leave_confirm_body().to_owned()
 }
 
 /// Confirm button label for the local group-leave dialog.
 #[must_use]
-pub const fn group_leave_confirm_button() -> &'static str {
-    crate::fmt::group_leave_confirm_button()
+#[flutter_rust_bridge::frb(sync)]
+pub fn group_leave_confirm_button() -> String {
+    crate::fmt::group_leave_confirm_button().to_owned()
 }
 
 /// Menu label for leaving a group.
 #[must_use]
-pub const fn group_leave_menu_label() -> &'static str {
-    crate::fmt::group_leave_menu_label()
+#[flutter_rust_bridge::frb(sync)]
+pub fn group_leave_menu_label() -> String {
+    crate::fmt::group_leave_menu_label().to_owned()
 }
 
 /// Canonical error text shown when sending a group message fails.

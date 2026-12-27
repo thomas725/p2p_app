@@ -184,11 +184,11 @@ abstract class RustLibApi extends BaseApi {
     required bool isGroup,
   });
 
-  Future<void> crateApiNoticesMessageDeleteMessageCancelButton();
+  String crateApiNoticesMessageDeleteMessageCancelButton();
 
-  Future<void> crateApiNoticesMessageDeleteMessageConfirmBody();
+  String crateApiNoticesMessageDeleteMessageConfirmBody();
 
-  Future<void> crateApiNoticesMessageDeleteMessageConfirmButton();
+  String crateApiNoticesMessageDeleteMessageConfirmButton();
 
   Future<String> crateApiNoticesMessageDeleteMessageConfirmTitle({
     required int count,
@@ -350,9 +350,9 @@ abstract class RustLibApi extends BaseApi {
     required String displayName,
   });
 
-  Future<void> crateApiNoticesGroupLeaveConfirmBody();
+  String crateApiNoticesGroupLeaveConfirmBody();
 
-  Future<void> crateApiNoticesGroupLeaveConfirmButton();
+  String crateApiNoticesGroupLeaveConfirmButton();
 
   Future<String> crateApiNoticesGroupLeaveConfirmTitle({
     required String displayName,
@@ -360,7 +360,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<String> crateApiNoticesGroupLeaveFailedNotice({required String err});
 
-  Future<void> crateApiNoticesGroupLeaveMenuLabel();
+  String crateApiNoticesGroupLeaveMenuLabel();
 
   Future<String> crateApiNoticesGroupLeftNotice({required String displayName});
 
@@ -797,7 +797,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<String> crateApiNoticesShareShareCreatedNotice({required String name});
 
-  Future<void> crateApiNoticesShareShareDeleteConfirmBody();
+  String crateApiNoticesShareShareDeleteConfirmBody();
 
   Future<String> crateApiNoticesShareShareDeleteConfirmTitle({
     required String name,
@@ -1762,20 +1762,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesMessageDeleteMessageCancelButton() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesMessageDeleteMessageCancelButton() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 25,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 25)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesMessageDeleteMessageCancelButtonConstMeta,
@@ -1792,20 +1787,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesMessageDeleteMessageConfirmBody() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesMessageDeleteMessageConfirmBody() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 26,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesMessageDeleteMessageConfirmBodyConstMeta,
@@ -1822,20 +1812,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesMessageDeleteMessageConfirmButton() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesMessageDeleteMessageConfirmButton() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 27,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 27)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesMessageDeleteMessageConfirmButtonConstMeta,
@@ -3542,20 +3527,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesGroupLeaveConfirmBody() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesGroupLeaveConfirmBody() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 86,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 86)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesGroupLeaveConfirmBodyConstMeta,
@@ -3569,20 +3549,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "group_leave_confirm_body", argNames: []);
 
   @override
-  Future<void> crateApiNoticesGroupLeaveConfirmButton() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesGroupLeaveConfirmButton() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 87,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 87)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesGroupLeaveConfirmButtonConstMeta,
@@ -3663,20 +3638,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesGroupLeaveMenuLabel() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesGroupLeaveMenuLabel() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 90,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 90)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesGroupLeaveMenuLabelConstMeta,
@@ -7550,20 +7520,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesShareShareDeleteConfirmBody() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesShareShareDeleteConfirmBody() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 211,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesShareShareDeleteConfirmBodyConstMeta,

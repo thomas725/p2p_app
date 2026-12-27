@@ -42,15 +42,15 @@ Future<String> deleteMessageConfirmTitle({required int count}) => RustLib
     .crateApiNoticesMessageDeleteMessageConfirmTitle(count: count);
 
 /// Body for the local message-delete confirmation dialog.
-Future<void> deleteMessageConfirmBody() =>
+String deleteMessageConfirmBody() =>
     RustLib.instance.api.crateApiNoticesMessageDeleteMessageConfirmBody();
 
 /// Confirm button label for the local message-delete dialog.
-Future<void> deleteMessageConfirmButton() =>
+String deleteMessageConfirmButton() =>
     RustLib.instance.api.crateApiNoticesMessageDeleteMessageConfirmButton();
 
 /// Cancel button label for the local message-delete dialog.
-Future<void> deleteMessageCancelButton() =>
+String deleteMessageCancelButton() =>
     RustLib.instance.api.crateApiNoticesMessageDeleteMessageCancelButton();
 
 /// Canonical error text shown when sending a direct message fails.

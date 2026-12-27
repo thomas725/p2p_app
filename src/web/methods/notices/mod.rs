@@ -258,9 +258,9 @@ pub(super) fn notices(method: &str, params: Value) -> Result<Value, String> {
         "groupLeftNotice" => display_notice(params, crate::fmt::group_left_notice),
         "groupLeaveFailedNotice" => error_notice(params, crate::fmt::group_leave_failed_notice),
         "groupLeaveConfirmTitle" => display_notice(params, api::group_leave_confirm_title),
-        "groupLeaveConfirmBody" => ok(api::group_leave_confirm_body().to_owned()),
-        "groupLeaveConfirmButton" => ok(api::group_leave_confirm_button().to_owned()),
-        "groupLeaveMenuLabel" => ok(api::group_leave_menu_label().to_owned()),
+        "groupLeaveConfirmBody" => ok(api::group_leave_confirm_body()),
+        "groupLeaveConfirmButton" => ok(api::group_leave_confirm_button()),
+        "groupLeaveMenuLabel" => ok(api::group_leave_menu_label()),
         other => shares::share_notices(other, params),
     }
 }
