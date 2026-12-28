@@ -86,6 +86,18 @@ fi
 printf '==> flutter pub get\n'
 (cd apps/flutter_app && flutter pub get)
 
+# CMake caches embed absolute source/build paths. This checkout can be reached
+# via either /home/user/project or its btrfs mount path; drop a cache created
+# through the other spelling instead of failing the Flutter build.
+linux_build_dir="apps/flutter_app/build/linux/x64/${profile}"
+cmake_cache="${linux_build_dir}/CMakeCache.txt"
+expected_cmake_home="${repo_root}/apps/flutter_app/linux"
+if [[ -f "$cmake_cache" ]] && ! grep -qx "CMAKE_HOME_DIRECTORY:INTERNAL=${expected_cmake_home}" "$cmake_cache"; then
+    printf '==> removing stale CMake cache for %s (created for a different checkout path)\n' "$linux_build_dir"
+    rm -f "$cmake_cache"
+    rm -rf "${linux_build_dir}/CMakeFiles"
+fi
+
 printf '==> flutter build linux (%s)\n' "$profile"
 (cd apps/flutter_app && flutter build linux "${flutter_flags[@]}")
 
