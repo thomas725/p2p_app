@@ -35,7 +35,7 @@ fn run(
             && !sent
         {
             let mut tracker = p2p_app::interop::tox::MsgV3AckTracker::new();
-            let msg_id = node.send_msgv3_tracked(f, &message, &mut tracker)?;
+            let msg_id = node.send_msgv3_tracked(f, message, &mut tracker)?;
             println!(
                 "sent_msgv3_id={}",
                 p2p_app::interop::tox::hex_encode(&msg_id)

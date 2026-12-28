@@ -1,7 +1,7 @@
 #![cfg(feature = "tox")]
 
 use p2p_app::api;
-use p2p_app::interop::{self, ExternalTransport, tox::ToxNode};
+use p2p_app::interop::{self, tox::ToxNode};
 use p2p_app_test_support as test_utils;
 use std::time::{Duration, Instant};
 
@@ -14,7 +14,7 @@ fn tox_service_lifecycle_api_receives_and_lists_message() {
         let service_pk_arr: [u8; 32] = service_pk_bytes.try_into().expect("pk len");
 
         let mut peer = ToxNode::new().expect("peer");
-        let peer_pk = peer.public_key();
+        let _peer_pk = peer.public_key();
         let peer_pk_hex = peer.public_key_hex();
         let peer_port = peer.udp_port().expect("peer port");
 
