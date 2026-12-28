@@ -602,6 +602,18 @@ pub fn web_location_unavailable_reason(
     None
 }
 
+/// Canonical reason when a device location permission is denied.
+#[must_use]
+pub fn location_permission_denied_reason() -> String {
+    "Location permission was denied on this device.".to_owned()
+}
+
+/// Canonical reason when a device location fix is unavailable.
+#[must_use]
+pub fn location_unavailable_reason() -> String {
+    "Location is unavailable on this device.".to_owned()
+}
+
 #[cfg(test)]
 #[path = "../tests/unit/unit_location.rs"]
 mod tests;

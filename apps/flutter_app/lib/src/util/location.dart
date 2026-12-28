@@ -141,3 +141,27 @@ String? webLocationUnavailableReason({
     return null;
   }
 }
+
+/// Canonical reason when a device location permission is denied.
+///
+/// Prefers the Rust-owned rule (shared across frontends) and falls back to the
+/// local mirror when RustLib is unavailable (e.g. VM widget tests).
+String deviceLocationPermissionDeniedReason() {
+  try {
+    return rust_location.locationPermissionDeniedReason();
+  } catch (_) {
+    return 'Location permission was denied on this device.';
+  }
+}
+
+/// Canonical reason when a device location fix is unavailable.
+///
+/// Prefers the Rust-owned rule (shared across frontends) and falls back to the
+/// local mirror when RustLib is unavailable (e.g. VM widget tests).
+String deviceLocationUnavailableReason() {
+  try {
+    return rust_location.locationUnavailableReason();
+  } catch (_) {
+    return 'Location is unavailable on this device.';
+  }
+}

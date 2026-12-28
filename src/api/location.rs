@@ -142,6 +142,20 @@ pub fn web_location_unavailable_reason(
     crate::location::web_location_unavailable_reason(secure_context, permission_granted)
 }
 
+/// Canonical reason when a device location permission is denied.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn location_permission_denied_reason() -> String {
+    crate::location::location_permission_denied_reason()
+}
+
+/// Canonical reason when a device location fix is unavailable.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn location_unavailable_reason() -> String {
+    crate::location::location_unavailable_reason()
+}
+
 /// Share one canonical location body with selected or all same-user devices.
 ///
 /// The body must come from [`build_location_message`]: a plain DM that merely

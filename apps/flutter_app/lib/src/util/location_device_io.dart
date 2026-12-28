@@ -42,14 +42,14 @@ class MethodChannelLocationAdapter
         _unavailableReason = null;
         return true;
       }
-      _unavailableReason = 'Location permission was denied on this device.';
+      _unavailableReason = deviceLocationPermissionDeniedReason();
       return false;
     } on MissingPluginException {
-      _unavailableReason = 'Location is unavailable on this device.';
+      _unavailableReason = deviceLocationUnavailableReason();
       return false;
     } on PlatformException catch (e) {
       _unavailableReason =
-          e.message ?? 'Location permission was denied on this device.';
+          e.message ?? deviceLocationPermissionDeniedReason();
       return false;
     }
   }
@@ -60,15 +60,15 @@ class MethodChannelLocationAdapter
     try {
       raw = await _channel.invokeMethod<Map<dynamic, dynamic>>('getLocation');
     } on MissingPluginException {
-      _unavailableReason = 'Location is unavailable on this device.';
+      _unavailableReason = deviceLocationUnavailableReason();
       return null;
     } on PlatformException catch (e) {
       _unavailableReason =
-          e.message ?? 'Location is unavailable on this device.';
+          e.message ?? deviceLocationUnavailableReason();
       return null;
     }
     if (raw is! Map) {
-      _unavailableReason = 'Location is unavailable on this device.';
+      _unavailableReason = deviceLocationUnavailableReason();
       return null;
     }
     final latitude = _readDouble(raw['latitude']);
@@ -76,7 +76,7 @@ class MethodChannelLocationAdapter
     final accuracy = _readDouble(raw['accuracy']);
     if (latitude == null || longitude == null || accuracy == null) {
       // Rust rejects an implausible fix; here a malformed map is simply no fix.
-      _unavailableReason = 'Location is unavailable on this device.';
+      _unavailableReason = deviceLocationUnavailableReason();
       return null;
     }
     _unavailableReason = null;

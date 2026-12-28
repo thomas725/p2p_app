@@ -102,6 +102,10 @@ pub(super) fn dispatch(method: &str, params: Value) -> Result<Value, String> {
             ))
         }
         "webMotionAccelerationThreshold" => ok(crate::location::WEB_MOTION_ACCELERATION_THRESHOLD),
+        "locationPermissionDeniedReason" => {
+            ok(crate::location::location_permission_denied_reason())
+        }
+        "locationUnavailableReason" => ok(crate::location::location_unavailable_reason()),
         other => Err(format!("method not routed to location: {other}")),
     }
 }

@@ -537,3 +537,16 @@ fn web_location_unavailable_reason_is_canonical() {
         Some("Location sharing needs a secure context (HTTPS or localhost).")
     );
 }
+
+#[test]
+fn device_location_reasons_are_canonical() {
+    use super::{location_permission_denied_reason, location_unavailable_reason};
+    assert_eq!(
+        location_permission_denied_reason(),
+        "Location permission was denied on this device."
+    );
+    assert_eq!(
+        location_unavailable_reason(),
+        "Location is unavailable on this device."
+    );
+}

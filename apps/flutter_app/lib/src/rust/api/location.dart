@@ -155,6 +155,14 @@ String? webLocationUnavailableReason({
   permissionGranted: permissionGranted,
 );
 
+/// Canonical reason when a device location permission is denied.
+String locationPermissionDeniedReason() =>
+    RustLib.instance.api.crateApiLocationLocationPermissionDeniedReason();
+
+/// Canonical reason when a device location fix is unavailable.
+String locationUnavailableReason() =>
+    RustLib.instance.api.crateApiLocationLocationUnavailableReason();
+
 /// Share one canonical location body with selected or all same-user devices.
 ///
 /// The body must come from [`build_location_message`]: a plain DM that merely

@@ -47,4 +47,20 @@ void main() {
       );
     });
   });
+
+  group('device location reason helpers', () {
+    test('permission denied reason is canonical', () {
+      expect(
+        deviceLocationPermissionDeniedReason(),
+        'Location permission was denied on this device.',
+      );
+    });
+
+    test('unavailable reason is canonical', () {
+      expect(
+        deviceLocationUnavailableReason(),
+        'Location is unavailable on this device.',
+      );
+    });
+  });
 }

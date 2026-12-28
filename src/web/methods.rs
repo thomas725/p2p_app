@@ -172,7 +172,9 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "setLocationDefaults"
         | "webAccelerationIndicatesMotion"
         | "webLocationUnavailableReason"
-        | "webMotionAccelerationThreshold") => location::dispatch(m, params),
+        | "webMotionAccelerationThreshold"
+        | "locationPermissionDeniedReason"
+        | "locationUnavailableReason") => location::dispatch(m, params),
         "unreadCountLabel" => {
             #[derive(serde::Deserialize)]
             struct P {
@@ -377,6 +379,8 @@ mod tests {
             "setLocationDefaults",
             "webAccelerationIndicatesMotion",
             "webLocationUnavailableReason",
+            "locationPermissionDeniedReason",
+            "locationUnavailableReason",
         ] {
             let err = ui_helpers(method, Value::Null)
                 .expect_err("location methods must stay out of ui_helpers");
