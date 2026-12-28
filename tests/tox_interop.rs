@@ -302,7 +302,7 @@ fn zoxcore_tox_file_transfer_round_trip() {
         _tox: *mut tox_sys::Tox, _friend_number: u32, _file_number: u32, _position: u64,
         data: *const u8, length: usize, user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         let mut g = s.lock().unwrap();
         if length == 0 { g.incoming_done = true; return; }
         let bytes = unsafe { std::slice::from_raw_parts(data, length) };
@@ -313,7 +313,7 @@ fn zoxcore_tox_file_transfer_round_trip() {
         tox: *mut tox_sys::Tox, friend_number: u32, file_number: u32, position: u64,
         length: usize, user_data: *mut c_void,
     ) {
-        let s = unsafe { &*(user_data as *const Mutex<FtState>) };
+        let s = unsafe { &*user_data.cast::<std::sync::Mutex<FtState>>() };
         let (data, len) = {
             let g = s.lock().unwrap();
             let pos = usize::try_from(position).unwrap_or(usize::MAX);
@@ -321,6 +321,7 @@ fn zoxcore_tox_file_transfer_round_trip() {
             if pos < end {
                 let chunk = g.outgoing[pos..end].to_vec();
                 let l = chunk.len();
+                drop(g);
                 (chunk, l)
             } else {
                 (Vec::new(), 0usize)
@@ -351,21 +352,21 @@ fn zoxcore_tox_file_transfer_round_trip() {
 
     let deadline = Instant::now() + Duration::from_secs(10);
     while Instant::now() < deadline {
-        unsafe { a.iterate_with(sa as *const _ as *mut c_void); }
-        unsafe { b.iterate_with(sb as *const _ as *mut c_void); }
+        unsafe { a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast()); }
+        unsafe { b.iterate_with(std::ptr::from_ref(&sb).cast_mut().cast()); }
         if a.friend_connection_status(0).unwrap_or(0) != 0 { break; }
         std::thread::sleep(Duration::from_millis(20));
     }
 
     let name = b"hello.txt";
     let mut err = 0;
-    let file_num = unsafe { tox_sys::tox_file_send(a.as_raw(), 0, tox_sys::TOX_FILE_KIND_DATA, payload.len() as u64, std::ptr::null(), name.as_ptr(), name.len(), &mut err) };
+    let file_num = unsafe { tox_sys::tox_file_send(a.as_raw(), 0, tox_sys::TOX_FILE_KIND_DATA, u64::try_from(payload.len()).unwrap_or(u64::MAX), std::ptr::null(), name.as_ptr(), name.len(), &mut err) };
     assert_eq!(err, 0);
 
     let deadline = Instant::now() + Duration::from_secs(10);
     while Instant::now() < deadline {
-        unsafe { a.iterate_with(sa as *const _ as *mut c_void); }
-        unsafe { b.iterate_with(sb as *const _ as *mut c_void); }
+        unsafe { a.iterate_with(std::ptr::from_ref(&sa).cast_mut().cast()); }
+        unsafe { b.iterate_with(std::ptr::from_ref(&sb).cast_mut().cast()); }
         if sb.lock().unwrap().incoming_done { break; }
         std::thread::sleep(Duration::from_millis(20));
     }
