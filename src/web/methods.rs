@@ -128,7 +128,8 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "listExternalMessages"
         | "saveToxSavedata"
         | "loadToxSavedata"
-        | "listToxPendingMsgv3") => interop(m, params),
+        | "listToxPendingMsgv3"
+        | "getToxPublicKey") => interop(m, params),
         m @ ("createShare"
         | "isShareOwner"
         | "sharePublicWriteLabel"

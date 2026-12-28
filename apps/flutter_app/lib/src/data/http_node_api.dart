@@ -1006,6 +1006,12 @@ class HttpNodeApi implements NodeApi {
   Future<String> getDhtMode() async => await _call('getDhtMode') as String;
 
   @override
+  Future<String?> getToxPublicKey() async {
+    final value = await _call('getToxPublicKey');
+    return value as String?;
+  }
+
+  @override
   Future<void> setDhtMode({required String mode}) async {
     await _call('setDhtMode', {'mode': mode});
   }

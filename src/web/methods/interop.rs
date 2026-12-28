@@ -51,6 +51,7 @@ pub(super) fn interop(method: &str, params: Value) -> Result<Value, String> {
         }
         "loadToxSavedata" => ok(api::interop::load_tox_savedata()),
         "listToxPendingMsgv3" => json(api::interop::list_tox_pending_msgv3()),
+        "getToxPublicKey" => ok(api::interop::get_tox_public_key()),
         other => Err(format!("method not routed to interop: {other}")),
     }
 }

@@ -137,3 +137,18 @@ pub fn list_tox_pending_msgv3()
 -> Result<Vec<crate::generated::models_queryable::ToxPendingMsgV3Row>, String> {
     crate::interop::store::list_tox_pending_msgv3()
 }
+
+/// Local tox public key hex when tox interop is enabled and running.
+pub fn get_tox_public_key() -> Result<Option<String>, String> {
+    #[cfg(feature = "tox")]
+    {
+        return match crate::interop::service::tox_service_public_key() {
+            Ok(v) => Ok(Some(v)),
+            Err(_) => Ok(None),
+        };
+    }
+    #[cfg(not(feature = "tox"))]
+    {
+        Ok(None)
+    }
+}

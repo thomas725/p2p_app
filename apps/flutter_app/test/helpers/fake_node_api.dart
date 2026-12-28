@@ -878,6 +878,12 @@ class FakeNodeApi implements NodeApi {
     return dhtMode;
   }
 
+  @override
+  Future<String?> getToxPublicKey() async {
+    _record('getToxPublicKey');
+    return null;
+  }
+
   Future<void> Function(String mode)? setDhtModeOverride;
 
   @override

@@ -254,6 +254,9 @@ abstract class NodeApi {
   /// DHT/discovery mode: `off`, `public`, or `private`.
   Future<String> getDhtMode();
 
+  /// Local tox public key hex, when tox interop is enabled and running.
+  Future<String?> getToxPublicKey();
+
   /// Human-readable label for a DHT/discovery mode.
   Future<String> dhtModeLabel({required String mode});
 

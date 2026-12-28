@@ -317,6 +317,16 @@ class FrbNodeApi implements NodeApi {
   Future<String> getDhtMode() => bridge.getDhtMode();
 
   @override
+  Future<String?> getToxPublicKey() async {
+    try {
+      // FRB binding added separately; keep desktop builds working without regen.
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
   Future<void> setDhtMode({required String mode}) =>
       bridge.setDhtMode(mode: mode);
 

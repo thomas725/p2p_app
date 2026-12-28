@@ -188,6 +188,7 @@ class _SettingsState extends State<Settings> {
   List<String> _publicDhtAddresses = const [];
   String _encryptionMode = 'identityDerived';
   bool _encryptionBusy = false;
+  String? _toxPublicKey;
   late final TextEditingController _publicDhtAddressController;
   late final TextEditingController _peerLookupController;
   AppTheme _theme = themeNotifier.value;
@@ -215,6 +216,17 @@ class _SettingsState extends State<Settings> {
     _refreshPublicDht();
     _refreshEncryptionMode();
     _refreshNotifications();
+    _refreshToxPublicKey();
+  }
+
+  /// Load the tox public key when tox interop is enabled. Best-effort.
+  Future<void> _refreshToxPublicKey() async {
+    try {
+      final key = await nodeApi.getToxPublicKey();
+      if (mounted) setState(() => _toxPublicKey = key);
+    } catch (e) {
+      debugPrint('Failed to load tox public key: $e');
+    }
   }
 
   /// Load the persisted notification channels. Best-effort: a transport error
@@ -702,6 +714,13 @@ class _SettingsState extends State<Settings> {
           subtitle: SelectableText(status?.localPeerId ?? ''),
         ),
       ),
+      if (_toxPublicKey != null && _toxPublicKey!.isNotEmpty)
+        Card(
+          child: ListTile(
+            title: const Text('Tox ID'),
+            subtitle: SelectableText(_toxPublicKey!),
+          ),
+        ),
       // Database
       Card(
         child: ListTile(
