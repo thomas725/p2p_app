@@ -57,6 +57,13 @@ Future<Uint8List?> loadToxSavedata() =>
 Future<List<ToxPendingMsgV3Row>> listToxPendingMsgv3() =>
     RustLib.instance.api.crateApiInteropListToxPendingMsgv3();
 
+/// Local tox public key hex when tox interop is enabled and running.
+///
+/// # Errors
+/// Returns an error if the tox service key cannot be read.
+Future<String?> getToxPublicKey() =>
+    RustLib.instance.api.crateApiInteropGetToxPublicKey();
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner< ExternalMessageRow>>
 abstract class ExternalMessageRow implements RustOpaqueInterface {}
 
