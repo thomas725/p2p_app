@@ -5912,7 +5912,7 @@ fn test_edit_attachment_message_keeps_one_chip_and_a_clean_prefill() {
                     ["body"],
                     "the editor starts from the stored text, not the rendered chip"
                 );
-                s.begin_edit_message(saved.id, false, "edited".to_string(), TabContent::Chat);
+                s.chat_input = ratatui_textarea::TextArea::from(vec!["edited".to_string()]);
             }
             let enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::empty());
             assert!(!process_key_event(enter, &state, &swarm_cmd_tx, &render_tx).await);
