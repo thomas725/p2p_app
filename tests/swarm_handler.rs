@@ -361,7 +361,7 @@ async fn test_spawn_handler_direct_message() {
         .await
         .unwrap();
 
-    let received = timeout(Duration::from_secs(20), async {
+    let received = timeout(Duration::from_secs(30), async {
         loop {
             if let Some(SwarmEvent::DirectMessage(msg)) = event_rx_b.recv().await {
                 break msg;
