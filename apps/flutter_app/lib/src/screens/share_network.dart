@@ -9,7 +9,7 @@ import 'package:p2p_app_flutter/src/util/share_peers.dart'
 /// Network actions for one share: ask a connected peer for the latest manifest
 /// and re-advertise our copy of the offer to that peer.
 ///
-/// Peer IDs, not display names, are the protocol-level identity here; Home
+/// Device IDs, not display names, are the protocol-level identity here; Home
 /// supplies the currently connected peers. Both actions go through `NodeApi`,
 /// so they behave identically on FRB and over the browser's JSON transport.
 class ShareNetworkSection extends StatefulWidget {

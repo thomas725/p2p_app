@@ -351,7 +351,7 @@ extension _HomeNavigation on _HomeScreenState {
   }
 
   // A broadcast bubble's body opens the signed sender, never the relay. Own
-  // rows carry no peer id and have no peer-info target.
+  // rows carry no device id and have no peer-info target.
   void _openBroadcastMessagePeerInfo(ChatMessage message) {
     final peerId = message.peerId;
     if (peerId != null) _openPeerInfoForPeerId(peerId);

@@ -108,7 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<MobileContactRow> get _contacts => _contactRows.value;
   set _contacts(List<MobileContactRow> rows) => _contactRows.value = rows;
 
-  /// Peer ids currently muted (on the blocklist). Muted contacts stay in the
+  /// Device IDs currently muted (on the blocklist). Muted contacts stay in the
   /// roster and keep their history; the Contacts table just marks them.
   Set<String> _blockedPeerIds = <String>{};
 
@@ -178,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ),
   );
 
-  /// Live node status (peer id, nickname, db url), broadcast to the Settings page.
+  /// Live node status (device id, nickname, db url), broadcast to the Settings page.
   final ValueNotifier<MobilePeerStatus?> _statusNotifier =
       ValueNotifier<MobilePeerStatus?>(null);
 
@@ -735,7 +735,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await _refreshRoster();
   }
 
-  /// Resolve a peer id to the best available display name: roster entry,
+  /// Resolve a device id to the best available display name: roster entry,
   /// Rust-owned resolver, then local short-id fallback.
   Future<String> _displayNameForPeer(String peerId) async {
     final peer = _peers.where((p) => p.peerId == peerId).firstOrNull;
@@ -835,9 +835,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   /// Send the local decision for a verified friend request. [responder] is the
-  /// inviter's peer id carried by the incoming event: Rust checks it against the
+  /// inviter's device id carried by the incoming event: Rust checks it against the
   /// stored invite before signing, so a stale/foreign id cannot decide another
-  /// invite. This install's own peer id would never match that stored sender.
+  /// invite. This install's own device id would never match that stored sender.
   Future<void> _respondFriendRequest(
     String requestId,
     String responder,

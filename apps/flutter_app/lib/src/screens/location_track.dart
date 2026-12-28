@@ -1,6 +1,6 @@
 // One sending device's received location track.
 //
-// The track is always scoped to exactly one sender peer id: two devices bound
+// The track is always scoped to exactly one sender device id: two devices bound
 // into the same account must never mix their samples. Rust owns the relative /
 // ISO time filter grammar, the GPX document and the capped map URL; this screen
 // passes the raw field text straight through and renders what it gets back.

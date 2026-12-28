@@ -425,7 +425,7 @@ pub struct AppState {
     /// ([`p2p_app::InputMode::AddingNetworkPeer`]); `None` otherwise.
     pub network_peer_kind: Option<p2p_app::network_config::NetworkPeerKind>,
 
-    /// Peer ID whose public-DHT lookup is in flight. The editor is closed while
+    /// Device ID whose public-DHT lookup is in flight. The editor is closed while
     /// the query runs; a failed result reopens it with this exact text.
     pub pending_peer_lookup: Option<String>,
 

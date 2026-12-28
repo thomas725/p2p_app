@@ -41,7 +41,7 @@ Future<void> promptDeviceBinding(
 ///
 /// [requestId] is the opaque, per-request correlation id; Rust resolves it and
 /// matches it against the stored invite's sender before signing the decision.
-/// It is deliberately not this install's own peer id.
+/// It is deliberately not this install's own device id.
 ///
 /// [respond] performs the signed decision (defaults to the FFI-backed
 /// `respondFriendRequest` in production; injectable for widget tests).

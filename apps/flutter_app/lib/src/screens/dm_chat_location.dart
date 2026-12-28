@@ -81,7 +81,7 @@ extension _DmChatLocation on _DmChatScreenState {
   }
 
   /// Open this sender's device-scoped track. The DM partner is never resolved
-  /// through a user/contact: the stable peer id is the only key Rust needs.
+  /// through a user/contact: the stable device id is the only key Rust needs.
   void _openLocationTrack() {
     Navigator.push(
       context,

@@ -1188,7 +1188,7 @@ class _SettingsState extends State<Settings> {
     );
   }
 
-  /// Resolve a peer id to its roster display name, falling back to the
+  /// Resolve a device id to its roster display name, falling back to the
   /// Rust-owned display-name rule for peers that have left the roster.
   String _peerDisplay(String peerId) {
     for (final p in widget.peers) {

@@ -14,7 +14,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Open the export prompt for the device behind an active Direct tab.
 ///
-/// The peer id is captured now, so an export can never follow a later tab
+/// The device id is captured now, so an export can never follow a later tab
 /// change or mix two devices of the same account. Other tabs are a no-op.
 pub fn arm_export_prompt(state: &mut AppState, tab: &TabContent) {
     let TabContent::Direct(peer_id) = tab else {

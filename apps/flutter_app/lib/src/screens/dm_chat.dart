@@ -64,7 +64,7 @@ class DmChatScreen extends StatefulWidget {
   /// widget tests supply a fake so no plugin channel is touched.
   final LocationAdapter Function()? locationAdapterFactory;
 
-  /// Optional live Home roster. The DM partner is keyed by its stable peer id,
+  /// Optional live Home roster. The DM partner is keyed by its stable device id,
   /// so an open chat shows the current display name after a roster refresh.
   /// The constructor snapshot remains the fallback for standalone embeds.
   final ValueListenable<List<MobilePeerRecord>>? peerRows;

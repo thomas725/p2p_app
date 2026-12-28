@@ -221,7 +221,7 @@ pub(super) fn handle_chat_action_shortcut(
         // send it as Enter, so it could never be a reliable chat shortcut.
         crossterm::event::KeyCode::Char('g') if is_ctrl => open_target_location(s, tab),
         // `Ctrl+L` arms a one-device `from;to` export on a Direct tab. The
-        // peer id is captured in the prompt, so switching tabs cannot mix
+        // device id is captured in the prompt, so switching tabs cannot mix
         // tracks from two devices of the same account.
         crossterm::event::KeyCode::Char('l') if is_ctrl => {
             super::location_export::arm_export_prompt(s, tab);
