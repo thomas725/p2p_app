@@ -5903,10 +5903,13 @@ fn test_edit_attachment_message_keeps_one_chip_and_a_clean_prefill() {
             let (swarm_cmd_tx, _) = mpsc::channel(4);
             let (render_tx, _) = mpsc::channel(4);
 
+            let ctrl_e = KeyEvent::new(KeyCode::Char('e'), KeyModifiers::CONTROL);
+            assert!(!process_key_event(ctrl_e, &state, &swarm_cmd_tx, &render_tx).await);
             {
                 let mut s = state.lock().await;
-                s.begin_edit_message(saved.id, false, "body".to_string(), TabContent::Chat);
-                s.chat_input = ratatui_textarea::TextArea::from(vec!["edited".to_string()]);
+                s.chat_input.select_all();
+                s.chat_input.cut();
+                s.chat_input.insert_str("edited");
             }
             let enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::empty());
             assert!(!process_key_event(enter, &state, &swarm_cmd_tx, &render_tx).await);
