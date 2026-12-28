@@ -160,6 +160,10 @@ void main() {
       // No handler installed: the channel throws MissingPluginException.
       final adapter = MethodChannelLocationAdapter();
       expect(await adapter.sample(), isNull);
+      expect(
+        locationDeviceUnavailableReason(adapter),
+        deviceLocationUnavailableReason(),
+      );
       expect(await adapter.isMoving(), isTrue);
       await adapter.close();
       await adapter.close();
