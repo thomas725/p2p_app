@@ -2,6 +2,8 @@
 
 use crate::interop::{self, ExternalTransport, InboundMessage};
 
+pub use crate::generated::models_queryable::{ExternalMessageRow, ToxPendingMsgV3Row};
+
 /// Store an inbound external message (and upsert its contact).
 ///
 /// # Errors
@@ -31,7 +33,7 @@ pub fn record_inbound_external_message(
 pub fn list_external_messages(
     transport: &str,
     external_id: &str,
-) -> Result<Vec<crate::generated::models_queryable::ExternalMessageRow>, String> {
+) -> Result<Vec<ExternalMessageRow>, String> {
     let transport = parse_transport(transport)?;
     interop::store::list_external_messages(transport, external_id)
 }
@@ -133,8 +135,7 @@ pub fn tox_send_tracked(friend_public_key_hex: &str, body: &str) -> Result<Strin
 ///
 /// # Errors
 /// Returns an error if the database read fails.
-pub fn list_tox_pending_msgv3()
--> Result<Vec<crate::generated::models_queryable::ToxPendingMsgV3Row>, String> {
+pub fn list_tox_pending_msgv3() -> Result<Vec<ToxPendingMsgV3Row>, String> {
     crate::interop::store::list_tox_pending_msgv3()
 }
 

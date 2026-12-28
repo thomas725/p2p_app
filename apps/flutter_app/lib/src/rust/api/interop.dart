@@ -64,8 +64,8 @@ Future<List<ToxPendingMsgV3Row>> listToxPendingMsgv3() =>
 Future<String?> getToxPublicKey() =>
     RustLib.instance.api.crateApiInteropGetToxPublicKey();
 
-// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner< ExternalMessageRow>>
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ExternalMessageRow>>
 abstract class ExternalMessageRow implements RustOpaqueInterface {}
 
-// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner< ToxPendingMsgV3Row>>
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ToxPendingMsgV3Row>>
 abstract class ToxPendingMsgV3Row implements RustOpaqueInterface {}
