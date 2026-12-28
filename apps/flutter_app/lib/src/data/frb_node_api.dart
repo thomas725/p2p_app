@@ -19,6 +19,7 @@ import 'package:p2p_app_flutter/src/rust/api/notices/message.dart'
 import 'package:p2p_app_flutter/src/rust/api/notices/share.dart'
     as notices_share;
 import 'package:p2p_app_flutter/src/rust/api/node.dart' as api_node;
+import 'package:p2p_app_flutter/src/rust/api/interop.dart' as api_interop;
 import 'package:p2p_app_flutter/src/rust/direct_invite.dart'
     show DirectInviteAcceptResult, DirectInviteSummary;
 import 'package:p2p_app_flutter/src/rust/location.dart' as location;
@@ -317,14 +318,7 @@ class FrbNodeApi implements NodeApi {
   Future<String> getDhtMode() => bridge.getDhtMode();
 
   @override
-  Future<String?> getToxPublicKey() async {
-    try {
-      // FRB binding added separately; keep desktop builds working without regen.
-      return null;
-    } catch (_) {
-      return null;
-    }
-  }
+  Future<String?> getToxPublicKey() => api_interop.getToxPublicKey();
 
   @override
   Future<void> setDhtMode({required String mode}) =>
