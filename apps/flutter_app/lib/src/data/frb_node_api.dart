@@ -598,6 +598,20 @@ class FrbNodeApi implements NodeApi {
   String? emptyGroupListPlaceholderSync() => bridge.emptyGroupListPlaceholder();
 
   @override
+  Future<String> noContactsYetPlaceholder() async =>
+      bridge.noContactsYetPlaceholder();
+
+  @override
+  String? noContactsYetPlaceholderSync() => bridge.noContactsYetPlaceholder();
+
+  @override
+  Future<String> noContactsMatchPlaceholder() async =>
+      bridge.noContactsMatchPlaceholder();
+
+  @override
+  String? noContactsMatchPlaceholderSync() => bridge.noContactsMatchPlaceholder();
+
+  @override
   Future<String> noFriendsYetPlaceholder() async =>
       notices_friend.noFriendsYetPlaceholder();
 

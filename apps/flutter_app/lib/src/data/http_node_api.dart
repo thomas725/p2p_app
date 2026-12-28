@@ -142,6 +142,8 @@ class HttpNodeApi implements NodeApi {
   final _SyncMemo<String> _dhtModeSubtitleMemo = _SyncMemo<String>();
   final _SyncMemo<String> _noSharesYetPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _emptyGroupListPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noContactsYetPlaceholderMemo = _SyncMemo<String>();
+  final _SyncMemo<String> _noContactsMatchPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _noShareManifestPlaceholderMemo = _SyncMemo<String>();
   final _SyncMemo<String> _shareManifestEmptyPlaceholderMemo =
       _SyncMemo<String>();
@@ -1358,6 +1360,28 @@ class HttpNodeApi implements NodeApi {
   @override
   String? emptyGroupListPlaceholderSync() =>
       _emptyGroupListPlaceholderMemo.sync('value', emptyGroupListPlaceholder);
+
+  @override
+  Future<String> noContactsYetPlaceholder() =>
+      _noContactsYetPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noContactsYetPlaceholder') as String,
+      );
+
+  @override
+  String? noContactsYetPlaceholderSync() =>
+      _noContactsYetPlaceholderMemo.sync('value', noContactsYetPlaceholder);
+
+  @override
+  Future<String> noContactsMatchPlaceholder() =>
+      _noContactsMatchPlaceholderMemo.loadMemoized(
+        'value',
+        () async => await _call('noContactsMatchPlaceholder') as String,
+      );
+
+  @override
+  String? noContactsMatchPlaceholderSync() =>
+      _noContactsMatchPlaceholderMemo.sync('value', noContactsMatchPlaceholder);
 
   @override
   Future<String> noFriendsYetPlaceholder() =>

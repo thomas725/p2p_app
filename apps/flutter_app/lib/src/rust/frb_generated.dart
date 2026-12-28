@@ -555,9 +555,9 @@ abstract class RustLibApi extends BaseApi {
     required PlatformInt64 peerCount,
   });
 
-  Future<void> crateApiNoticesNoContactsMatchPlaceholder();
+  String crateApiNoticesNoContactsMatchPlaceholder();
 
-  Future<void> crateApiNoticesNoContactsYetPlaceholder();
+  String crateApiNoticesNoContactsYetPlaceholder();
 
   String crateApiNoticesFriendNoDiscoveredPeersPlaceholder();
 
@@ -5409,20 +5409,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesNoContactsMatchPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesNoContactsMatchPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 146,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesNoContactsMatchPlaceholderConstMeta,
@@ -5439,20 +5438,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<void> crateApiNoticesNoContactsYetPlaceholder() {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  String crateApiNoticesNoContactsYetPlaceholder() {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          pdeCallFfi(
+          return pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
             funcId: 147,
-            port: port_,
-          );
+          )!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_unit,
+          decodeSuccessData: sse_decode_String,
           decodeErrorData: null,
         ),
         constMeta: kCrateApiNoticesNoContactsYetPlaceholderConstMeta,

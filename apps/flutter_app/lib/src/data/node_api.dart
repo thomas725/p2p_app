@@ -475,6 +475,14 @@ abstract class NodeApi {
 
   /// Synchronous variant of [emptyGroupListPlaceholder]; `null` means a cold remote miss.
   String? emptyGroupListPlaceholderSync();
+  Future<String> noContactsYetPlaceholder();
+
+  /// Synchronous variant of [noContactsYetPlaceholder]; `null` means a cold remote miss.
+  String? noContactsYetPlaceholderSync();
+  Future<String> noContactsMatchPlaceholder();
+
+  /// Synchronous variant of [noContactsMatchPlaceholder]; `null` means a cold remote miss.
+  String? noContactsMatchPlaceholderSync();
   Future<String> noFriendsYetPlaceholder();
 
   /// Synchronous variant of [noFriendsYetPlaceholder]; `null` means a cold remote miss.

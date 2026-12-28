@@ -159,11 +159,11 @@ String emptyGroupListPlaceholder() =>
     RustLib.instance.api.crateApiNoticesEmptyGroupListPlaceholder();
 
 /// Placeholder shown when no contacts exist.
-Future<void> noContactsYetPlaceholder() =>
+String noContactsYetPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoContactsYetPlaceholder();
 
 /// Placeholder shown when a contact search has no matches.
-Future<void> noContactsMatchPlaceholder() =>
+String noContactsMatchPlaceholder() =>
     RustLib.instance.api.crateApiNoticesNoContactsMatchPlaceholder();
 
 /// Placeholder shown when the node/service is not running.

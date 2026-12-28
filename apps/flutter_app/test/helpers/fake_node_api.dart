@@ -1529,6 +1529,20 @@ class FakeNodeApi implements NodeApi {
       emptyGroupListPlaceholderFallback();
 
   @override
+  Future<String> noContactsYetPlaceholder() =>
+      Future.value(noContactsYetFallback());
+
+  @override
+  String? noContactsYetPlaceholderSync() => noContactsYetFallback();
+
+  @override
+  Future<String> noContactsMatchPlaceholder() =>
+      Future.value(noContactsMatchFallback());
+
+  @override
+  String? noContactsMatchPlaceholderSync() => noContactsMatchFallback();
+
+  @override
   Future<String> noFriendsYetPlaceholder() => Future.value('No friends yet.');
   @override
   String? noFriendsYetPlaceholderSync() => noFriendsYetFallback();

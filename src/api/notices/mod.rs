@@ -208,14 +208,16 @@ pub fn empty_group_list_placeholder() -> String {
 
 /// Placeholder shown when no contacts exist.
 #[must_use]
-pub const fn no_contacts_yet_placeholder() -> &'static str {
-    crate::fmt::no_contacts_yet_placeholder()
+#[flutter_rust_bridge::frb(sync)]
+pub fn no_contacts_yet_placeholder() -> String {
+    crate::fmt::no_contacts_yet_placeholder().to_owned()
 }
 
 /// Placeholder shown when a contact search has no matches.
 #[must_use]
-pub const fn no_contacts_match_placeholder() -> &'static str {
-    crate::fmt::no_contacts_match_placeholder()
+#[flutter_rust_bridge::frb(sync)]
+pub fn no_contacts_match_placeholder() -> String {
+    crate::fmt::no_contacts_match_placeholder().to_owned()
 }
 
 /// Placeholder shown when the node/service is not running.
