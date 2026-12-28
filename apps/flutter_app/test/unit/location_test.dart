@@ -106,6 +106,17 @@ void main() {
       },
     );
 
+    test('denied permission uses canonical Rust-owned reason', () async {
+      messenger.setMockMethodCallHandler(channel, (call) async => false);
+      final adapter = MethodChannelLocationAdapter();
+
+      expect(await adapter.requestPermission(), isFalse);
+      expect(
+        locationDeviceUnavailableReason(adapter),
+        deviceLocationPermissionDeniedReason(),
+      );
+    });
+
     test('converts a native fix map into an unvalidated sample', () async {
       final calls = <MethodCall>[];
       messenger.setMockMethodCallHandler(channel, (call) async {
