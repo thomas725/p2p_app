@@ -62,5 +62,12 @@ void main() {
         'Location is unavailable on this device.',
       );
     });
+
+    test('Noop adapter uses canonical unavailable reason', () {
+      expect(
+        locationDeviceUnavailableReason(const NoopLocationAdapter()),
+        deviceLocationUnavailableReason(),
+      );
+    });
   });
 }

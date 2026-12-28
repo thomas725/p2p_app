@@ -82,7 +82,7 @@ String? locationDeviceUnavailableReason(LocationAdapter adapter) {
     return (adapter as LocationUnavailableReporter).locationUnavailableReason;
   }
   return adapter is NoopLocationAdapter
-      ? 'Location sharing is unavailable on this device.'
+      ? deviceLocationUnavailableReason()
       : null;
 }
 
