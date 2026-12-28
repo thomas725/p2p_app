@@ -415,7 +415,7 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
     let mut info: Vec<SettingsLine> = Vec::new();
     info.push(SettingsLine::section("Identity"));
     info.push(SettingsLine::plain(format!(
-        "Peer ID: {}",
+        "Device ID: {}",
         state.local_peer_id
     )));
     match &state.own_user_id {

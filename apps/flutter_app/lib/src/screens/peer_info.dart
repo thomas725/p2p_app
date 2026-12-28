@@ -389,7 +389,7 @@ class _PeerInfoScreenState extends State<PeerInfoScreen> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 12),
-            Text('Peer ID', style: Theme.of(context).textTheme.labelSmall),
+            Text('Device ID', style: Theme.of(context).textTheme.labelSmall),
             const SizedBox(height: 4),
             SelectableText(
               peer.peerId,

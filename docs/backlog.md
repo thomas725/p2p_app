@@ -87,6 +87,8 @@ own archive entries.
 
 ## P2 — polish
 
+- [ ] **Rename `peer_id` to `device_id` across code/protocol/storage**: UI labels now say "Device ID" (peer id = per-install/device libp2p identity; user id = account). Rename the internal name everywhere later (Rust fields, DB columns/migrations, wire payloads, FRB/web, TUI/Flutter code, docs) to avoid coder confusion. Big compatibility touch — plan carefully.
+
 ### External messenger interoperability (WhatsApp/Signal/Telegram/Tox) — **research + Tox spike**
 
 Research doc: [`interop_whatsapp_signal_telegram.md`](interop_whatsapp_signal_telegram.md).

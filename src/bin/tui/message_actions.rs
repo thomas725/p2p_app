@@ -203,7 +203,7 @@ async fn commit_reaction(
         }
     };
     let Some(actor) = p2p_app::peers::local_peer_id_string() else {
-        s.popup = Some("Local peer id is not available".to_string());
+        s.popup = Some("Local device ID is not available".to_string());
         return;
     };
     // Recipients come from the message's scope, never from the emoji itself.

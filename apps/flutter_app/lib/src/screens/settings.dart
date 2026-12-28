@@ -695,10 +695,10 @@ class _SettingsState extends State<Settings> {
   List<Widget> _deviceInfoSection(MobilePeerStatus? status) {
     final platformLabel = widget.isAndroid ? 'Android' : 'Desktop';
     return [
-      // Peer ID
+      // Device ID
       Card(
         child: ListTile(
-          title: const Text('Peer ID'),
+          title: const Text('Device ID'),
           subtitle: SelectableText(status?.localPeerId ?? ''),
         ),
       ),
@@ -844,7 +844,7 @@ class _SettingsState extends State<Settings> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Find a peer by ID',
+              'Find a device by ID',
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 8),
@@ -852,7 +852,7 @@ class _SettingsState extends State<Settings> {
               key: const Key('peer-lookup-field'),
               controller: _peerLookupController,
               decoration: const InputDecoration(
-                labelText: 'Peer ID',
+                labelText: 'Device ID',
                 hintText: '12D3Koo…',
                 helperText: 'Queries the public DHT when discovery is enabled.',
               ),

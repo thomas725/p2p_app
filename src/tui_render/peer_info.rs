@@ -38,7 +38,7 @@ pub fn render_peer_info_content(
 
     let mut lines: Vec<String> = Vec::new();
     lines.push(format!("Peer: {display}"));
-    lines.push(format!("Peer ID: {peer_id}"));
+    lines.push(format!("Device ID: {peer_id}"));
     lines.push(format!("Origin: {}", origin.label));
     lines.push(format!("  {}", origin.detail));
     if let Some(n) = local {

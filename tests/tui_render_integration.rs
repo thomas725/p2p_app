@@ -2407,10 +2407,10 @@ mod render_tests {
         assert!(settings.contains("DHT mode:"), "got: {settings:?}");
         assert!(settings.contains("Network peers (0)"), "got: {settings:?}");
         assert!(info.contains("Info"), "got: {info:?}");
-        assert!(info.contains("Peer ID:"), "got: {info:?}");
+        assert!(info.contains("Device ID:"), "got: {info:?}");
         assert!(info.contains("Node: Running"), "got: {info:?}");
         assert!(info.contains("Network details:"), "got: {info:?}");
-        assert!(!settings.contains("Peer ID:"), "got: {settings:?}");
+        assert!(!settings.contains("Device ID:"), "got: {settings:?}");
         assert!(!info.contains("DHT mode:"), "got: {info:?}");
     }
 
@@ -2671,7 +2671,7 @@ mod render_tests {
             .map(ratatui::buffer::Cell::symbol)
             .collect();
         assert!(
-            text.contains("Peer ID: peer-not-in-roster"),
+            text.contains("Device ID: peer-not-in-roster"),
             "got: {text:?}"
         );
         assert!(!text.contains("Direct messages"), "got: {text:?}");
