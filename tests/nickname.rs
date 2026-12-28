@@ -245,8 +245,9 @@ fn test_set_peer_received_nickname_overwrite() {
 #[test]
 fn test_get_peer_display_name_assigns_generated_petname_for_silent_peer() {
     with_test_db(|| {
-        // A silent peer (no announced/local nickname) gets a stable generated
-        // petname on first lookup, persisted so subsequent lookups match.
+        // A silent known peer (no announced/local nickname) gets a stable
+        // generated petname on first lookup, persisted so subsequent lookups match.
+        p2p_app::peers::save_peer("12D3KooWABCDEFGH", &[]).unwrap();
         let name1 = p2p_app::nickname::get_peer_display_name("12D3KooWABCDEFGH").unwrap();
         let name2 = p2p_app::nickname::get_peer_display_name("12D3KooWABCDEFGH").unwrap();
         assert_eq!(name1, name2, "generated petname must be stable");
