@@ -387,7 +387,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<List<String>> crateApiMessagingListBlockedPeers();
 
-  Future<List<ExternalMessageRow>> crateApiInteropListExternalMessages({
+  Future<List<ExternalMessageInfo>> crateApiInteropListExternalMessages({
     required String transport,
     required String externalId,
   });
@@ -404,7 +404,7 @@ abstract class RustLibApi extends BaseApi {
 
   Future<List<MobileShare>> crateApiSharesListShares();
 
-  Future<List<ToxPendingMsgV3Row>> crateApiInteropListToxPendingMsgv3();
+  Future<List<ToxPendingMsgV3Info>> crateApiInteropListToxPendingMsgv3();
 
   Future<List<ChatMessage>> crateApiMessagingLoadBroadcastMessages({
     required PlatformInt64 limit,
@@ -1014,24 +1014,6 @@ abstract class RustLibApi extends BaseApi {
   });
 
   double crateApiLocationWebMotionAccelerationThreshold();
-
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_ExternalMessageRow;
-
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_ExternalMessageRow;
-
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_ExternalMessageRowPtr;
-
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_ToxPendingMsgV3Row;
-
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_ToxPendingMsgV3Row;
-
-  CrossPlatformFinalizerArg
-  get rust_arc_decrement_strong_count_ToxPendingMsgV3RowPtr;
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -3917,7 +3899,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "list_blocked_peers", argNames: []);
 
   @override
-  Future<List<ExternalMessageRow>> crateApiInteropListExternalMessages({
+  Future<List<ExternalMessageInfo>> crateApiInteropListExternalMessages({
     required String transport,
     required String externalId,
   }) {
@@ -3935,8 +3917,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow,
+          decodeSuccessData: sse_decode_list_external_message_info,
           decodeErrorData: sse_decode_String,
         ),
         constMeta: kCrateApiInteropListExternalMessagesConstMeta,
@@ -4094,7 +4075,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "list_shares", argNames: []);
 
   @override
-  Future<List<ToxPendingMsgV3Row>> crateApiInteropListToxPendingMsgv3() {
+  Future<List<ToxPendingMsgV3Info>> crateApiInteropListToxPendingMsgv3() {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
@@ -4107,8 +4088,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
         },
         codec: SseCodec(
-          decodeSuccessData:
-              sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row,
+          decodeSuccessData: sse_decode_list_tox_pending_msg_v_3_info,
           decodeErrorData: sse_decode_String,
         ),
         constMeta: kCrateApiInteropListToxPendingMsgv3ConstMeta,
@@ -9664,64 +9644,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         argNames: [],
       );
 
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_ExternalMessageRow => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow;
-
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_ExternalMessageRow => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow;
-
-  RustArcIncrementStrongCountFnType
-  get rust_arc_increment_strong_count_ToxPendingMsgV3Row => wire
-      .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row;
-
-  RustArcDecrementStrongCountFnType
-  get rust_arc_decrement_strong_count_ToxPendingMsgV3Row => wire
-      .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row;
-
-  @protected
-  ExternalMessageRow
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return ExternalMessageRowImpl.frbInternalDcoDecode(raw as List<dynamic>);
-  }
-
-  @protected
-  ToxPendingMsgV3Row
-  dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return ToxPendingMsgV3RowImpl.frbInternalDcoDecode(raw as List<dynamic>);
-  }
-
   @protected
   int dco_decode_CastedPrimitive_usize(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     throw UnimplementedError(
       'Not implemented in this codec, please use the other one',
     );
-  }
-
-  @protected
-  ExternalMessageRow
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return ExternalMessageRowImpl.frbInternalDcoDecode(raw as List<dynamic>);
-  }
-
-  @protected
-  ToxPendingMsgV3Row
-  dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return ToxPendingMsgV3RowImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -10006,6 +9934,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ExternalMessageInfo dco_decode_external_message_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return ExternalMessageInfo(
+      id: dco_decode_i_32(arr[0]),
+      transport: dco_decode_String(arr[1]),
+      externalId: dco_decode_String(arr[2]),
+      direction: dco_decode_String(arr[3]),
+      body: dco_decode_String(arr[4]),
+      sentAt: dco_decode_opt_String(arr[5]),
+      createdAt: dco_decode_String(arr[6]),
+    );
+  }
+
+  @protected
   double dco_decode_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as double;
@@ -10065,32 +10010,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<ExternalMessageRow>
-  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>)
-        .map(
-          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow,
-        )
-        .toList();
-  }
-
-  @protected
-  List<ToxPendingMsgV3Row>
-  dco_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    dynamic raw,
-  ) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>)
-        .map(
-          dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row,
-        )
-        .toList();
-  }
-
-  @protected
   List<String> dco_decode_list_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_String).toList();
@@ -10118,6 +10037,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<ContactSortInput> dco_decode_list_contact_sort_input(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_contact_sort_input).toList();
+  }
+
+  @protected
+  List<ExternalMessageInfo> dco_decode_list_external_message_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_external_message_info)
+        .toList();
   }
 
   @protected
@@ -10258,6 +10185,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<ShareEntry> dco_decode_list_share_entry(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_share_entry).toList();
+  }
+
+  @protected
+  List<ToxPendingMsgV3Info> dco_decode_list_tox_pending_msg_v_3_info(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_tox_pending_msg_v_3_info)
+        .toList();
   }
 
   @protected
@@ -10908,6 +10845,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ToxPendingMsgV3Info dco_decode_tox_pending_msg_v_3_info(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return ToxPendingMsgV3Info(
+      msgIdHex: dco_decode_String(arr[0]),
+      friendNumber: dco_decode_i_32(arr[1]),
+      body: dco_decode_String(arr[2]),
+      createdAt: dco_decode_String(arr[3]),
+      lastSentAt: dco_decode_opt_String(arr[4]),
+      attempts: dco_decode_i_32(arr[5]),
+    );
+  }
+
+  @protected
   int dco_decode_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
@@ -10938,58 +10891,10 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  ExternalMessageRow
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return ExternalMessageRowImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
-  }
-
-  @protected
-  ToxPendingMsgV3Row
-  sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return ToxPendingMsgV3RowImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
-  }
-
-  @protected
   int sse_decode_CastedPrimitive_usize(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_usize(deserializer);
     return inner.toInt();
-  }
-
-  @protected
-  ExternalMessageRow
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return ExternalMessageRowImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
-  }
-
-  @protected
-  ToxPendingMsgV3Row
-  sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return ToxPendingMsgV3RowImpl.frbInternalSseDecode(
-      sse_decode_usize(deserializer),
-      sse_decode_i_32(deserializer),
-    );
   }
 
   @protected
@@ -11320,6 +11225,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ExternalMessageInfo sse_decode_external_message_info(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_i_32(deserializer);
+    var var_transport = sse_decode_String(deserializer);
+    var var_externalId = sse_decode_String(deserializer);
+    var var_direction = sse_decode_String(deserializer);
+    var var_body = sse_decode_String(deserializer);
+    var var_sentAt = sse_decode_opt_String(deserializer);
+    var var_createdAt = sse_decode_String(deserializer);
+    return ExternalMessageInfo(
+      id: var_id,
+      transport: var_transport,
+      externalId: var_externalId,
+      direction: var_direction,
+      body: var_body,
+      sentAt: var_sentAt,
+      createdAt: var_createdAt,
+    );
+  }
+
+  @protected
   double sse_decode_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getFloat64();
@@ -11386,44 +11314,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<ExternalMessageRow>
-  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    var len_ = sse_decode_i_32(deserializer);
-    var ans_ = <ExternalMessageRow>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(
-        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-          deserializer,
-        ),
-      );
-    }
-    return ans_;
-  }
-
-  @protected
-  List<ToxPendingMsgV3Row>
-  sse_decode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    var len_ = sse_decode_i_32(deserializer);
-    var ans_ = <ToxPendingMsgV3Row>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(
-        sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-          deserializer,
-        ),
-      );
-    }
-    return ans_;
-  }
-
-  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -11485,6 +11375,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <ContactSortInput>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_contact_sort_input(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ExternalMessageInfo> sse_decode_list_external_message_info(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ExternalMessageInfo>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_external_message_info(deserializer));
     }
     return ans_;
   }
@@ -11743,6 +11647,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <ShareEntry>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_share_entry(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ToxPendingMsgV3Info> sse_decode_list_tox_pending_msg_v_3_info(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ToxPendingMsgV3Info>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tox_pending_msg_v_3_info(deserializer));
     }
     return ans_;
   }
@@ -12599,6 +12517,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ToxPendingMsgV3Info sse_decode_tox_pending_msg_v_3_info(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_msgIdHex = sse_decode_String(deserializer);
+    var var_friendNumber = sse_decode_i_32(deserializer);
+    var var_body = sse_decode_String(deserializer);
+    var var_createdAt = sse_decode_String(deserializer);
+    var var_lastSentAt = sse_decode_opt_String(deserializer);
+    var var_attempts = sse_decode_i_32(deserializer);
+    return ToxPendingMsgV3Info(
+      msgIdHex: var_msgIdHex,
+      friendNumber: var_friendNumber,
+      body: var_body,
+      createdAt: var_createdAt,
+      lastSentAt: var_lastSentAt,
+      attempts: var_attempts,
+    );
+  }
+
+  @protected
   int sse_decode_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint32();
@@ -12628,61 +12567,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    ExternalMessageRow self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as ExternalMessageRowImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
-  }
-
-  @protected
-  void
-  sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    ToxPendingMsgV3Row self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as ToxPendingMsgV3RowImpl).frbInternalSseEncode(move: true),
-      serializer,
-    );
-  }
-
-  @protected
   void sse_encode_CastedPrimitive_usize(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(sseEncodeCastedPrimitiveU64(self), serializer);
-  }
-
-  @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    ExternalMessageRow self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as ExternalMessageRowImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
-  }
-
-  @protected
-  void
-  sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    ToxPendingMsgV3Row self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_usize(
-      (self as ToxPendingMsgV3RowImpl).frbInternalSseEncode(move: null),
-      serializer,
-    );
   }
 
   @protected
@@ -12979,6 +12866,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_external_message_info(
+    ExternalMessageInfo self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.id, serializer);
+    sse_encode_String(self.transport, serializer);
+    sse_encode_String(self.externalId, serializer);
+    sse_encode_String(self.direction, serializer);
+    sse_encode_String(self.body, serializer);
+    sse_encode_opt_String(self.sentAt, serializer);
+    sse_encode_String(self.createdAt, serializer);
+  }
+
+  @protected
   void sse_encode_f_64(double self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putFloat64(self);
@@ -13029,38 +12931,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_String(self.label, serializer);
     sse_encode_String(self.timestamp, serializer);
     sse_encode_String(self.display, serializer);
-  }
-
-  @protected
-  void
-  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-    List<ExternalMessageRow> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerExternalMessageRow(
-        item,
-        serializer,
-      );
-    }
-  }
-
-  @protected
-  void
-  sse_encode_list_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-    List<ToxPendingMsgV3Row> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerToxPendingMsgV3Row(
-        item,
-        serializer,
-      );
-    }
   }
 
   @protected
@@ -13117,6 +12987,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_contact_sort_input(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_external_message_info(
+    List<ExternalMessageInfo> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_external_message_info(item, serializer);
     }
   }
 
@@ -13365,6 +13247,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_share_entry(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_tox_pending_msg_v_3_info(
+    List<ToxPendingMsgV3Info> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tox_pending_msg_v_3_info(item, serializer);
     }
   }
 
@@ -14002,6 +13896,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_tox_pending_msg_v_3_info(
+    ToxPendingMsgV3Info self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.msgIdHex, serializer);
+    sse_encode_i_32(self.friendNumber, serializer);
+    sse_encode_String(self.body, serializer);
+    sse_encode_String(self.createdAt, serializer);
+    sse_encode_opt_String(self.lastSentAt, serializer);
+    sse_encode_i_32(self.attempts, serializer);
+  }
+
+  @protected
   void sse_encode_u_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint32(self);
@@ -14029,52 +13937,4 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putBigUint64(self);
   }
-}
-
-@sealed
-class ExternalMessageRowImpl extends RustOpaque implements ExternalMessageRow {
-  // Not to be used by end users
-  ExternalMessageRowImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
-
-  // Not to be used by end users
-  ExternalMessageRowImpl.frbInternalSseDecode(
-    BigInt ptr,
-    int externalSizeOnNative,
-  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
-
-  static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_ExternalMessageRow,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_ExternalMessageRow,
-    rustArcDecrementStrongCountPtr: RustLib
-        .instance
-        .api
-        .rust_arc_decrement_strong_count_ExternalMessageRowPtr,
-  );
-}
-
-@sealed
-class ToxPendingMsgV3RowImpl extends RustOpaque implements ToxPendingMsgV3Row {
-  // Not to be used by end users
-  ToxPendingMsgV3RowImpl.frbInternalDcoDecode(List<dynamic> wire)
-    : super.frbInternalDcoDecode(wire, _kStaticData);
-
-  // Not to be used by end users
-  ToxPendingMsgV3RowImpl.frbInternalSseDecode(
-    BigInt ptr,
-    int externalSizeOnNative,
-  ) : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
-
-  static final _kStaticData = RustArcStaticData(
-    rustArcIncrementStrongCount:
-        RustLib.instance.api.rust_arc_increment_strong_count_ToxPendingMsgV3Row,
-    rustArcDecrementStrongCount:
-        RustLib.instance.api.rust_arc_decrement_strong_count_ToxPendingMsgV3Row,
-    rustArcDecrementStrongCountPtr: RustLib
-        .instance
-        .api
-        .rust_arc_decrement_strong_count_ToxPendingMsgV3RowPtr,
-  );
 }

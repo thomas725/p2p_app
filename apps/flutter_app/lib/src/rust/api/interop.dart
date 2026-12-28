@@ -7,6 +7,7 @@ import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `parse_transport`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `fmt`, `fmt`, `from`, `from`
 
 /// Store an inbound external message (and upsert its contact).
 ///
@@ -28,7 +29,7 @@ Future<int> recordInboundExternalMessage({
 ///
 /// # Errors
 /// Returns an error if the transport is unknown or the database read fails.
-Future<List<ExternalMessageRow>> listExternalMessages({
+Future<List<ExternalMessageInfo>> listExternalMessages({
   required String transport,
   required String externalId,
 }) => RustLib.instance.api.crateApiInteropListExternalMessages(
@@ -54,7 +55,7 @@ Future<Uint8List?> loadToxSavedata() =>
 ///
 /// # Errors
 /// Returns an error if the database read fails.
-Future<List<ToxPendingMsgV3Row>> listToxPendingMsgv3() =>
+Future<List<ToxPendingMsgV3Info>> listToxPendingMsgv3() =>
     RustLib.instance.api.crateApiInteropListToxPendingMsgv3();
 
 /// Local tox public key hex when tox interop is enabled and running.
@@ -64,8 +65,86 @@ Future<List<ToxPendingMsgV3Row>> listToxPendingMsgv3() =>
 Future<String?> getToxPublicKey() =>
     RustLib.instance.api.crateApiInteropGetToxPublicKey();
 
-// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ExternalMessageRow>>
-abstract class ExternalMessageRow implements RustOpaqueInterface {}
+/// Stored external message returned to frontends.
+class ExternalMessageInfo {
+  final int id;
+  final String transport;
+  final String externalId;
+  final String direction;
+  final String body;
+  final String? sentAt;
+  final String createdAt;
 
-// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ToxPendingMsgV3Row>>
-abstract class ToxPendingMsgV3Row implements RustOpaqueInterface {}
+  const ExternalMessageInfo({
+    required this.id,
+    required this.transport,
+    required this.externalId,
+    required this.direction,
+    required this.body,
+    this.sentAt,
+    required this.createdAt,
+  });
+
+  @override
+  int get hashCode =>
+      id.hashCode ^
+      transport.hashCode ^
+      externalId.hashCode ^
+      direction.hashCode ^
+      body.hashCode ^
+      sentAt.hashCode ^
+      createdAt.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ExternalMessageInfo &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          transport == other.transport &&
+          externalId == other.externalId &&
+          direction == other.direction &&
+          body == other.body &&
+          sentAt == other.sentAt &&
+          createdAt == other.createdAt;
+}
+
+/// Pending tox msg v3 returned to frontends.
+class ToxPendingMsgV3Info {
+  final String msgIdHex;
+  final int friendNumber;
+  final String body;
+  final String createdAt;
+  final String? lastSentAt;
+  final int attempts;
+
+  const ToxPendingMsgV3Info({
+    required this.msgIdHex,
+    required this.friendNumber,
+    required this.body,
+    required this.createdAt,
+    this.lastSentAt,
+    required this.attempts,
+  });
+
+  @override
+  int get hashCode =>
+      msgIdHex.hashCode ^
+      friendNumber.hashCode ^
+      body.hashCode ^
+      createdAt.hashCode ^
+      lastSentAt.hashCode ^
+      attempts.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ToxPendingMsgV3Info &&
+          runtimeType == other.runtimeType &&
+          msgIdHex == other.msgIdHex &&
+          friendNumber == other.friendNumber &&
+          body == other.body &&
+          createdAt == other.createdAt &&
+          lastSentAt == other.lastSentAt &&
+          attempts == other.attempts;
+}

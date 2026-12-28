@@ -1,8 +1,57 @@
 //! External-transport interop API (storage/mapping; tox send is feature-gated).
 
 use crate::interop::{self, ExternalTransport, InboundMessage};
+use serde::Serialize;
 
-pub use crate::generated::models_queryable::{ExternalMessageRow, ToxPendingMsgV3Row};
+/// Stored external message returned to frontends.
+#[derive(Debug, Clone, Serialize)]
+pub struct ExternalMessageInfo {
+    pub id: i32,
+    pub transport: String,
+    pub external_id: String,
+    pub direction: String,
+    pub body: String,
+    pub sent_at: Option<String>,
+    pub created_at: String,
+}
+
+impl From<crate::generated::models_queryable::ExternalMessageRow> for ExternalMessageInfo {
+    fn from(row: crate::generated::models_queryable::ExternalMessageRow) -> Self {
+        Self {
+            id: row.id,
+            transport: row.transport,
+            external_id: row.external_id,
+            direction: row.direction,
+            body: row.body,
+            sent_at: row.sent_at,
+            created_at: row.created_at,
+        }
+    }
+}
+
+/// Pending tox msg v3 returned to frontends.
+#[derive(Debug, Clone, Serialize)]
+pub struct ToxPendingMsgV3Info {
+    pub msg_id_hex: String,
+    pub friend_number: i32,
+    pub body: String,
+    pub created_at: String,
+    pub last_sent_at: Option<String>,
+    pub attempts: i32,
+}
+
+impl From<crate::generated::models_queryable::ToxPendingMsgV3Row> for ToxPendingMsgV3Info {
+    fn from(row: crate::generated::models_queryable::ToxPendingMsgV3Row) -> Self {
+        Self {
+            msg_id_hex: row.msg_id_hex,
+            friend_number: row.friend_number,
+            body: row.body,
+            created_at: row.created_at,
+            last_sent_at: row.last_sent_at,
+            attempts: row.attempts,
+        }
+    }
+}
 
 /// Store an inbound external message (and upsert its contact).
 ///
@@ -33,9 +82,14 @@ pub fn record_inbound_external_message(
 pub fn list_external_messages(
     transport: &str,
     external_id: &str,
-) -> Result<Vec<ExternalMessageRow>, String> {
+) -> Result<Vec<ExternalMessageInfo>, String> {
     let transport = parse_transport(transport)?;
-    interop::store::list_external_messages(transport, external_id)
+    Ok(
+        interop::store::list_external_messages(transport, external_id)?
+            .into_iter()
+            .map(ExternalMessageInfo::from)
+            .collect(),
+    )
 }
 
 /// Save toxcore savedata bytes.
@@ -135,8 +189,11 @@ pub fn tox_send_tracked(friend_public_key_hex: &str, body: &str) -> Result<Strin
 ///
 /// # Errors
 /// Returns an error if the database read fails.
-pub fn list_tox_pending_msgv3() -> Result<Vec<ToxPendingMsgV3Row>, String> {
-    crate::interop::store::list_tox_pending_msgv3()
+pub fn list_tox_pending_msgv3() -> Result<Vec<ToxPendingMsgV3Info>, String> {
+    Ok(crate::interop::store::list_tox_pending_msgv3()?
+        .into_iter()
+        .map(ToxPendingMsgV3Info::from)
+        .collect())
 }
 
 /// Local tox public key hex when tox interop is enabled and running.
