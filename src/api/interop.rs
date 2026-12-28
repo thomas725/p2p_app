@@ -141,14 +141,17 @@ pub fn list_tox_pending_msgv3()
 /// Local tox public key hex when tox interop is enabled and running.
 ///
 /// # Errors
-/// Returns an error if the tox state cannot be read.
+/// Returns an error if the tox service key cannot be read.
+#[cfg(feature = "tox")]
 pub fn get_tox_public_key() -> Result<Option<String>, String> {
-    #[cfg(feature = "tox")]
-    {
-        Ok(crate::interop::service::tox_service_public_key().ok())
-    }
-    #[cfg(not(feature = "tox"))]
-    {
-        Ok(None)
-    }
+    crate::interop::service::tox_service_public_key().map_or(Ok(None), |v| Ok(Some(v)))
+}
+
+/// Local tox public key hex when tox interop is enabled and running.
+///
+/// # Errors
+/// Returns an error if the tox service key cannot be read.
+#[cfg(not(feature = "tox"))]
+pub const fn get_tox_public_key() -> Result<Option<String>, String> {
+    Ok(None)
 }
