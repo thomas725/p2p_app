@@ -146,9 +146,6 @@ own archive entries.
 
 From the 2027-01-01 gap analysis above (context there):
 
-- [ ] **Group delivery indicators** — group rows hardcode
-  `ChatMessage.confirmed = false`; per-member acks would need a group ack
-  payload on the group topic.
 - [ ] **Image thumbnails in Flutter chat bubbles** (TUI stays chip-only).
 - [ ] **Rename `peer_id` to `device_id` across code/protocol/storage**: UI labels now say "Device ID" (peer id = per-install/device libp2p identity; user id = account). Rename the internal name everywhere later (Rust fields, DB columns/migrations, wire payloads, FRB/web, TUI/Flutter code, docs) to avoid coder confusion. Big compatibility touch — plan carefully.
 
