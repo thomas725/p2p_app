@@ -258,6 +258,14 @@ fn test_dm_receipt_prefix_with_receipt() {
 }
 
 #[test]
+fn test_dm_seen_suffix_marks_read_rows() {
+    let seen = std::collections::HashSet::from(["msg-1".to_string()]);
+    assert_eq!(dm_seen_suffix(Some("msg-1"), &seen), " (seen)");
+    assert_eq!(dm_seen_suffix(Some("msg-2"), &seen), "");
+    assert_eq!(dm_seen_suffix(None, &seen), "");
+}
+
+#[test]
 fn test_tui_render_state_debug_format() {
     let state = TuiRenderState::new();
     let debug_str = format!("{state:?}");
