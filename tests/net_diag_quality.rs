@@ -69,11 +69,11 @@ fn upnp_expiry_keeps_shared_external_addr() {
     );
     let snap = snapshot();
     assert_eq!(snap.upnp_mappings.len(), 1);
-    assert!(snap.external_addrs.contains(&external.to_string()));
+    assert!(snap.external_addrs.iter().any(|a| a == external));
 
     expire_external_addr(external);
     assert!(
-        snapshot().external_addrs.contains(&external.to_string()),
+        snapshot().external_addrs.iter().any(|a| a == external),
         "generic expiry keeps an addr a live UPnP mapping still uses"
     );
 
@@ -106,7 +106,8 @@ fn reachability_recorders_update_snapshot() {
     assert_eq!(snap.listen_addrs.len(), 1, "duplicate listen addr deduped");
     assert!(
         snap.external_addrs
-            .contains(&"/ip4/203.0.113.7/tcp/4001".to_string())
+            .iter()
+            .any(|a| a == "/ip4/203.0.113.7/tcp/4001")
     );
     assert_eq!(snap.nat_status, "Public");
     assert_eq!(snap.nat_probe_successes, 1);
@@ -213,7 +214,7 @@ fn network_details_summaries_and_announce_addresses() {
         !reachable.iter().any(|a| a.contains("127.0.0.1")),
         "loopback excluded"
     );
-    assert!(reachable.contains(&"/ip4/203.0.113.7/tcp/4001".to_string()));
+    assert!(reachable.iter().any(|a| a == "/ip4/203.0.113.7/tcp/4001"));
 
     // Behind NAT with a relay reservation, only circuit addresses announce.
     details.nat_status = "Private".to_string();

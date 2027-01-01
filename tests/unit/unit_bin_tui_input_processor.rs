@@ -5911,7 +5911,7 @@ fn test_edit_attachment_message_keeps_one_chip_and_a_clean_prefill() {
                 // Reset explicitly: select/cut can be flaky on some textarea states.
                 s.chat_input.select_all();
                 s.chat_input.cut();
-                s.chat_input = Default::default();
+                s.chat_input = ratatui_textarea::TextArea::default();
                 s.chat_input.insert_str("edited");
             }
             let enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::empty());

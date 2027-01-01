@@ -777,8 +777,8 @@ fn test_restore_unsent_broadcast_restores_draft_and_removes_unsent_row() {
     state.chat_input = ratatui_textarea::TextArea::default();
     restore_unsent_broadcast(&mut state, "hello");
     assert!(state.messages.is_empty());
-    assert!(state.message_ids.is_empty());
-    assert!(state.message_db_ids.is_empty());
+    assert_eq!(state.message_ids.len(), 0);
+    assert_eq!(state.message_db_ids.len(), 0);
     assert_eq!(state.chat_input.lines().join("\n"), "hello");
 }
 
@@ -800,9 +800,9 @@ fn test_restore_unsent_dm_restores_draft_and_removes_unsent_row() {
     );
     state.chat_input = ratatui_textarea::TextArea::default();
     restore_unsent_dm(&mut state, "peer-1", "secret");
-    assert!(state.dm_messages["peer-1"].is_empty());
-    assert!(state.dm_message_ids["peer-1"].is_empty());
-    assert!(state.dm_message_db_ids["peer-1"].is_empty());
+    assert_eq!(state.dm_messages["peer-1"].len(), 0);
+    assert_eq!(state.dm_message_ids["peer-1"].len(), 0);
+    assert_eq!(state.dm_message_db_ids["peer-1"].len(), 0);
     assert_eq!(state.chat_input.lines().join("\n"), "secret");
 }
 
@@ -823,10 +823,10 @@ fn test_restore_unsent_group_restores_draft_and_removes_unsent_row() {
     );
     state.chat_input = ratatui_textarea::TextArea::default();
     restore_unsent_group(&mut state, "grp-1", "group msg");
-    assert!(state.group_messages["grp-1"].is_empty());
-    assert!(state.group_message_ids["grp-1"].is_empty());
-    assert!(state.group_message_db_ids["grp-1"].is_empty());
-    assert!(state.group_message_peer_ids["grp-1"].is_empty());
+    assert_eq!(state.group_messages["grp-1"].len(), 0);
+    assert_eq!(state.group_message_ids["grp-1"].len(), 0);
+    assert_eq!(state.group_message_db_ids["grp-1"].len(), 0);
+    assert_eq!(state.group_message_peer_ids["grp-1"].len(), 0);
     assert_eq!(state.chat_input.lines().join("\n"), "group msg");
 }
 
@@ -870,7 +870,7 @@ async fn test_send_dm_queue_failure_restores_draft() {
         None,
     )
     .await;
-    assert!(state.dm_messages["peer-1"].is_empty());
+    assert_eq!(state.dm_messages["peer-1"].len(), 0);
     assert_eq!(state.chat_input.lines().join("\n"), "hello");
     assert!(
         state
@@ -896,7 +896,7 @@ async fn test_send_group_queue_failure_restores_draft() {
         None,
     )
     .await;
-    assert!(state.group_messages["grp-1"].is_empty());
+    assert_eq!(state.group_messages["grp-1"].len(), 0);
     assert_eq!(state.chat_input.lines().join("\n"), "hello");
     assert!(
         state
