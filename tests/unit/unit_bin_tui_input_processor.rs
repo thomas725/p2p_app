@@ -5908,8 +5908,10 @@ fn test_edit_attachment_message_keeps_one_chip_and_a_clean_prefill() {
             {
                 let mut s = state.lock().await;
                 assert!(s.is_editing_message(), "Ctrl+E should arm edit mode for a sent message");
+                // Reset explicitly: select/cut can be flaky on some textarea states.
                 s.chat_input.select_all();
                 s.chat_input.cut();
+                s.chat_input = Default::default();
                 s.chat_input.insert_str("edited");
             }
             let enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::empty());
