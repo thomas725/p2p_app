@@ -77,6 +77,13 @@ pub struct GroupMessage {
     pub attachment: Option<MessageAttachment>,
     /// Immutable reply snapshot (US-006); `None` for an ordinary message.
     pub reply_to: Option<ReplyRef>,
+    /// Group delivery-receipt target (kind 3): this control message confirms
+    /// the member persisted that group message. Empty content, never acked
+    /// again, never persisted as a chat row.
+    pub ack_for: Option<String>,
+    /// Group read-receipt target (kind 4, opt-in "seen"): the member viewed
+    /// that group message. Only sent when read receipts are enabled.
+    pub seen_for: Option<String>,
 }
 
 /// Backfill request sent on a group's backfill topic on (re)subscribe

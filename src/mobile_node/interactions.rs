@@ -181,6 +181,19 @@ pub fn send_typing(peer_id: String, is_typing: bool) -> Result<(), String> {
 /// Queue an opt-in read receipt ("seen") for one message. The privacy toggle
 /// is enforced here (Rust owns the policy, not the caller): when read
 /// receipts are disabled nothing is queued and `false` is returned.
+/// Queue an opt-in group read receipt ("seen") for one group message. The
+/// privacy toggle is enforced here, exactly like the DM path.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn send_group_seen_receipt(group_id: String, msg_id: String) -> Result<bool, String> {
+    if !crate::settings::read_receipts_enabled() {
+        return Ok(false);
+    }
+    if !try_send_cmd(SwarmCommand::SendGroupSeenReceipt { group_id, msg_id }) {
+        return Err("Failed to queue group seen receipt: node not running".into());
+    }
+    Ok(true)
+}
+
 #[flutter_rust_bridge::frb(ignore)]
 pub fn send_seen_receipt(peer_id: String, msg_id: String) -> Result<bool, String> {
     if !crate::settings::read_receipts_enabled() {

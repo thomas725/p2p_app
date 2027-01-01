@@ -419,6 +419,7 @@ class HttpNodeApi implements NodeApi {
       content: m['content'] as String,
       peerId: m['peerId'] as String?,
       sent: m['sent'] as bool,
+      confirmed: m['confirmed'] as bool? ?? false,
       edited: m['edited'] as bool? ?? false,
       msgId: m['msgId'] as String?,
       replyTo: replyFromJson(m['replyTo']),
@@ -1048,6 +1049,10 @@ class HttpNodeApi implements NodeApi {
       ((await _call('dmSeenMessageIds', {'msgIds': msgIds})) as List<dynamic>)
           .whereType<String>()
           .toList();
+
+  @override
+  Future<bool> markGroupSeen({required String groupId, required String msgId}) async =>
+      await _call('markGroupSeen', {'groupId': groupId, 'msgId': msgId}) as bool;
 
   @override
   Future<String> dhtModeLabel({required String mode}) =>

@@ -321,9 +321,9 @@ pub fn load_location_track(
 /// Returns an error if the database insert fails.
 mod receipts;
 pub use receipts::{
-    RECEIPT_KIND_DELIVERY_BROADCAST, RECEIPT_KIND_DELIVERY_DM, RECEIPT_KIND_SEEN,
-    confirmed_message_ids, incoming_dm_exists, load_receipts, message_is_dm, save_receipt,
-    seen_message_ids,
+    RECEIPT_KIND_DELIVERY_BROADCAST, RECEIPT_KIND_DELIVERY_DM, RECEIPT_KIND_DELIVERY_GROUP,
+    RECEIPT_KIND_SEEN, RECEIPT_KIND_SEEN_GROUP, confirmed_message_ids, incoming_dm_exists,
+    load_receipts, message_is_dm, save_receipt, seen_message_ids,
 };
 
 mod stats;

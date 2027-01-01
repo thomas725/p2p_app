@@ -898,6 +898,16 @@ class FakeNodeApi implements NodeApi {
     return msgIds.where(seenMessageIds.contains).toList();
   }
 
+  /// (groupId, msgId) pairs [markGroupSeen] was called with, in order.
+  final List<(String, String)> markGroupSeenCalls = [];
+
+  @override
+  Future<bool> markGroupSeen({required String groupId, required String msgId}) async {
+    _record('markGroupSeen', msgId);
+    markGroupSeenCalls.add((groupId, msgId));
+    return readReceipts;
+  }
+
   @override
   Future<bool> getLanOnly() async {
     _record('getLanOnly');

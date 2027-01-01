@@ -86,7 +86,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "saveOutgoingDm"
         | "saveIncomingMessage") => messages(m, params),
         m @ ("createGroup" | "listGroups" | "loadGroupMessages" | "saveOutgoingGroup"
-        | "acceptGroupInvite" | "deleteGroup") => groups(m, params),
+        | "acceptGroupInvite" | "deleteGroup" | "markGroupSeen") => groups(m, params),
         m @ ("setSelfNickname"
         | "setPeerLocalNickname"
         | "setContactNickname"

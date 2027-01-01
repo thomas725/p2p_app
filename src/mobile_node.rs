@@ -568,9 +568,9 @@ pub fn save_incoming_message(data: IncomingMessageData) -> Result<ChatMessage, S
 mod interactions;
 pub use interactions::{
     accept_device_binding, get_reactions, respond_friend_request, send_call_media,
-    send_call_signal, send_device_binding_intro, send_friend_request, send_seen_receipt,
-    send_typing, set_call_media_mute, start_call, start_call_media, stop_call_media,
-    toggle_reaction,
+    send_call_signal, send_device_binding_intro, send_friend_request, send_group_seen_receipt,
+    send_seen_receipt, send_typing, set_call_media_mute, start_call, start_call_media,
+    stop_call_media, toggle_reaction,
 };
 
 #[flutter_rust_bridge::frb(ignore)]
@@ -607,6 +607,10 @@ pub struct MobileGroupMessage {
     pub peer_id: Option<String>,
     /// True for a message we sent.
     pub sent: bool,
+    /// True once any member acknowledged this (outgoing) message (kind-3
+    /// delivery or kind-4 read receipt); history loaders fill it in one
+    /// batched query.
+    pub confirmed: bool,
     /// True when the body was edited locally after sending (US-005). Device-only,
     /// filled from the row's `edited_at` marker on history loads.
     pub edited: bool,

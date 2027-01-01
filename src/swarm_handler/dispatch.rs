@@ -7,7 +7,9 @@
 use super::build_broadcast_message_with_reply;
 use super::discovery::{apply_dht_mode, start_peer_lookup};
 use super::dm::{retry_outbox_rows, send_dm, send_seen_receipt};
-use super::groups::{publish_group, subscribe_to_group, unsubscribe_from_group};
+use super::groups::{
+    publish_group, publish_group_receipt, subscribe_to_group, unsubscribe_from_group,
+};
 use super::shares::handle_share_command;
 use super::signaling::{handle_call_media_command, send_call_signal, send_reaction, send_typing};
 use super::trust::{send_device_binding, send_friend_decision, send_friend_request};
@@ -104,6 +106,9 @@ pub(super) async fn handle_command(
         }
         SwarmCommand::SendSeenReceipt { peer_id, msg_id } => {
             send_seen_receipt(&peer_id, &msg_id, swarm);
+        }
+        SwarmCommand::SendGroupSeenReceipt { group_id, msg_id } => {
+            publish_group_receipt(&group_id, None, Some(&msg_id), swarm);
         }
         SwarmCommand::SendReaction { peer_ids, signal } => {
             send_reaction(&peer_ids, signal.as_ref(), swarm);

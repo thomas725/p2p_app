@@ -375,6 +375,7 @@ void main() {
           peerId: 'peer-abc',
           msgId: 'dm-1',
           sent: false,
+          confirmed: false,
           senderNickname: 'Alice',
         ),
       ];
@@ -704,6 +705,7 @@ void main() {
         peerId: 'peer-abc',
         msgId: 'dm-1',
         sent: false,
+        confirmed: false,
         senderNickname: 'Alice',
       ),
       chatMessage(id: 2, msgId: 'dm-1'),
@@ -965,6 +967,7 @@ void main() {
         peerId: 'peer-abc',
         msgId: 'file-1',
         sent: false,
+        confirmed: false,
         senderNickname: 'Alice',
         attachment: attachment,
       ),
@@ -984,6 +987,7 @@ void main() {
         peerId: 'peer-abc',
         msgId: 'file-2',
         sent: false,
+        confirmed: false,
         senderNickname: 'Alice',
         attachment: attachment,
       ),
@@ -1136,6 +1140,7 @@ void main() {
         content: 'private hello',
         peerId: 'peer-abc',
         sent: false,
+        confirmed: false,
       ),
     ];
     fake.loadBroadcastMessagesOverride = (_) => [
@@ -1268,6 +1273,7 @@ void main() {
           msgId: 'dm-1',
           senderNickname: 'Alice',
           sent: false,
+          confirmed: false,
         ),
       ];
     fake.saveOutgoingDmOverride = (peerId, content, replyTo) =>
@@ -1317,6 +1323,7 @@ void main() {
           peerId: 'peer-abc',
           msgId: '',
           sent: false,
+          confirmed: false,
           senderNickname: 'Alice',
         ),
       ];
@@ -1380,6 +1387,7 @@ void main() {
           content: 'theirs',
           peerId: '1234567890abcdef',
           sent: false,
+          confirmed: false,
           msgId: 'dm-2',
         ),
         chatMessage(
@@ -1387,6 +1395,7 @@ void main() {
           content: 'named',
           peerId: 'peer-abc',
           sent: false,
+          confirmed: false,
           msgId: 'dm-3',
           senderNickname: 'Alice',
         ),
@@ -1649,6 +1658,7 @@ void main() {
           content: 'theirs',
           peerId: 'peer-abc',
           sent: false,
+          confirmed: false,
           msgId: 'dm-8',
         ),
       ];
@@ -1717,6 +1727,7 @@ void main() {
           id: 11,
           content: 'group mine',
           sent: true,
+          confirmed: false,
           edited: false,
           createdAt: '2026-01-01 10:00:00',
           reactions: const [],
@@ -1752,6 +1763,7 @@ void main() {
           id: 12,
           content: 'keep group msg',
           sent: true,
+          confirmed: false,
           edited: false,
           createdAt: '2026-01-01 10:00:00',
           reactions: const [],
@@ -1783,6 +1795,7 @@ void main() {
       id: 1,
       content: 'history row',
       sent: false,
+      confirmed: false,
       edited: false,
       createdAt: '2026-01-01 10:00:00',
       reactions: const [],
@@ -1798,6 +1811,7 @@ void main() {
         id: 2,
         content: content,
         sent: true,
+        confirmed: false,
         edited: false,
         createdAt: '2026-01-01 10:01:00',
         reactions: const [],
@@ -1859,6 +1873,7 @@ void main() {
             peerId: peerId,
             msgId: msgId,
             sent: false,
+            confirmed: false,
             attachment: attachment,
             encrypted: encrypted,
           );
@@ -1913,6 +1928,7 @@ void main() {
             msgId: msgId,
             replyTo: replyTo,
             sent: false,
+            confirmed: false,
             encrypted: encrypted,
           );
         };
@@ -2263,6 +2279,7 @@ void main() {
           content: 'from peer',
           peerId: 'peer-abc',
           sent: false,
+          confirmed: false,
           senderNickname: 'Peer Sender',
         ),
       ];
@@ -2301,6 +2318,7 @@ void main() {
           content: 'from group peer',
           peerId: 'group-sender',
           sent: false,
+          confirmed: false,
           edited: false,
           senderNickname: 'Group Sender',
           createdAt: '2026-01-01 10:00:00',
@@ -2346,6 +2364,7 @@ void main() {
                 peerId: 'peer-abc',
                 content: 'from peer',
                 sent: false,
+                confirmed: false,
               ),
             ],
             scrollController: ScrollController(),
@@ -2469,6 +2488,7 @@ void main() {
                   id: 13,
                   peerId: 'peer-abc',
                   sent: false,
+                  confirmed: false,
                   senderNickname: 'Alice',
                 ),
                 isOwn: false,
@@ -2482,6 +2502,7 @@ void main() {
                   content: '',
                   attachment: liveAttachment,
                   sent: false,
+                  confirmed: false,
                 ),
                 isOwn: false,
                 onBodyTap: () => bodies++,
@@ -2522,6 +2543,7 @@ void main() {
               peerId: 'peer-abc',
               content: '[Location] 1.0,2.0 @1 https://maps.example/route',
               sent: false,
+              confirmed: false,
             ),
             isOwn: false,
             onBodyTap: () => bodies++,
@@ -2600,6 +2622,7 @@ void main() {
           content: 'from a stale row',
           peerId: 'row-other',
           sent: false,
+          confirmed: false,
           senderNickname: 'Other',
         ),
       ];
@@ -2631,6 +2654,7 @@ void main() {
           content: 'from group peer',
           peerId: 'group-sender',
           sent: false,
+          confirmed: false,
           edited: false,
           senderNickname: 'Group Sender',
           createdAt: '2026-01-01 10:00:00',
@@ -2735,6 +2759,7 @@ void main() {
         msgId: 'dm-a',
         senderNickname: 'Alice',
         sent: false,
+        confirmed: false,
       ),
       chatMessage(
         id: 2,
@@ -2743,6 +2768,7 @@ void main() {
         msgId: 'dm-b',
         senderNickname: 'Bob',
         sent: false,
+        confirmed: false,
       ),
     ];
     fake.replyDraftOverride = (msgId, nickname, peerId, content, attachment) =>
@@ -2796,6 +2822,7 @@ void main() {
         msgId: 'dm-a',
         senderNickname: 'Alice',
         sent: false,
+        confirmed: false,
       ),
       chatMessage(
         id: 2,
@@ -2804,6 +2831,7 @@ void main() {
         msgId: 'dm-b',
         senderNickname: 'Bob',
         sent: false,
+        confirmed: false,
       ),
     ];
     fake.replyDraftOverride = (msgId, nickname, peerId, content, attachment) =>
@@ -2929,6 +2957,7 @@ void main() {
           id: 34,
           content: content,
           sent: true,
+          confirmed: false,
           edited: false,
           createdAt: '2026-01-01 10:02:00',
           reactions: const [],
@@ -3057,6 +3086,7 @@ void main() {
           content: 'from another device',
           peerId: 'sender-1',
           sent: false,
+          confirmed: false,
           senderNickname: 'Stale Sender',
         ),
       ];
@@ -3101,6 +3131,7 @@ void main() {
       id: 1,
       content: 'history row',
       sent: false,
+      confirmed: false,
       edited: false,
       createdAt: '2026-01-01 10:00:00',
       reactions: const [],
@@ -3109,6 +3140,7 @@ void main() {
       id: 2,
       content: 'sent during reload',
       sent: true,
+      confirmed: false,
       edited: false,
       createdAt: '2026-01-01 10:01:00',
       reactions: const [],

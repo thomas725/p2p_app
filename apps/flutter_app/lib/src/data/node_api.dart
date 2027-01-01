@@ -285,6 +285,11 @@ abstract class NodeApi {
   /// one batched round trip (DM seen decorations on history load).
   Future<List<String>> dmSeenMessageIds({required List<String> msgIds});
 
+  /// Publish an opt-in read receipt ("seen", kind 4) for one group message we
+  /// received. Rust owns the policy: returns false (sends nothing) while the
+  /// privacy toggle is off.
+  Future<bool> markGroupSeen({required String groupId, required String msgId});
+
   /// DHT/discovery mode: `off`, `public`, or `private`.
   Future<String> getDhtMode();
 

@@ -62,6 +62,36 @@ pub(super) fn is_nickname_only_group_msg(group_msg: &crate::GroupMessage) -> boo
     )
 }
 
+/// Record and surface one group delivery/read receipt control message.
+/// Returns `true` when the inbound message was a receipt (the caller stops).
+async fn handle_group_receipt(
+    group_msg: &crate::GroupMessage,
+    peer_id_str: &str,
+    event_tx: &mpsc::Sender<SwarmEvent>,
+) -> bool {
+    let (target, kind) = if let Some(target) = &group_msg.ack_for {
+        (target, crate::messages::RECEIPT_KIND_DELIVERY_GROUP)
+    } else if let Some(target) = &group_msg.seen_for {
+        (target, crate::messages::RECEIPT_KIND_SEEN_GROUP)
+    } else {
+        return false;
+    };
+    if let Err(e) =
+        crate::messages::save_receipt(target, peer_id_str, kind, crate::current_timestamp())
+    {
+        p2plog_debug(format!("Failed to save group receipt: {e}"));
+    }
+    let _ = event_tx
+        .send(SwarmEvent::Receipt {
+            peer_id: peer_id_str.to_string(),
+            ack_for: target.clone(),
+            kind,
+            received_at: group_msg.sent_at,
+        })
+        .await;
+    true
+}
+
 pub(super) async fn handle_group_message(
     message: gossipsub::Message,
     author: libp2p::PeerId,
@@ -86,6 +116,12 @@ pub(super) async fn handle_group_message(
             // idempotent per (group_id, peer_id).
             if let Err(e) = crate::groups::record_group_member(group_id, &peer_id_str) {
                 p2plog_debug(format!("Failed to record group member: {e:?}"));
+            }
+            // Group delivery/read receipts are control traffic on the same
+            // topic: record them, notify, and stop — never persisted as chat
+            // rows, never acked again (that would ping-pong forever).
+            if handle_group_receipt(&group_msg, &peer_id_str, event_tx).await {
+                return;
             }
             // A nickname-only group message is a name update, not chat content.
             // Record it and notify frontends, but never persist an empty chat row.
@@ -161,11 +197,16 @@ pub(super) async fn handle_group_message(
                     content: group_msg.content,
                     peer_id: peer_id_str,
                     nickname: group_msg.nickname,
-                    msg_id: Some(event_msg_id),
+                    msg_id: Some(event_msg_id.clone()),
                     attachment: group_msg.attachment,
                     reply_to: group_msg.reply_to,
                 }))
                 .await;
+
+            // Delivery receipt (opt-in per-member): tell the group we
+            // persisted this row, on the same topic. Control traffic is
+            // never itself acked (see the inbound branch above).
+            publish_group_receipt(group_id, Some(&event_msg_id), None, swarm);
         }
         Err(e) => {
             p2plog_debug(format!(
@@ -242,6 +283,8 @@ pub(super) fn handle_backfill_request(
                 .as_deref()
                 .and_then(crate::files::attachment_from_json),
             reply_to: row.reply_to_json.as_deref().and_then(crate::reply::decode),
+            ack_for: None,
+            seen_for: None,
         };
         let Ok(json) = serde_json::to_string(&msg) else {
             continue;
@@ -274,6 +317,8 @@ pub fn build_group_message_with_reply(
         msg_id,
         attachment,
         reply_to: crate::reply::canonicalized_option(reply_to),
+        ack_for: None,
+        seen_for: None,
     }
 }
 pub(super) fn publish_group(
@@ -304,6 +349,37 @@ pub(super) fn publish_group(
                 p2plog_error(format!("Failed to publish group message: {e:?}"));
             }
         }
+    }
+}
+
+/// Publish a group delivery (`ack_for`) or read (`seen_for`) receipt control
+/// message on the group topic. Exactly one target is set. Receipts are
+/// best-effort gossip: a publish failure never blocks the chat path.
+pub(super) fn publish_group_receipt(
+    group_id: &str,
+    ack_for: Option<&str>,
+    seen_for: Option<&str>,
+    swarm: &mut Swarm<AppBehaviour>,
+) {
+    let msg = crate::GroupMessage {
+        group_id: group_id.to_string(),
+        content: String::new(),
+        sent_at: Some(current_timestamp()),
+        nickname: None,
+        msg_id: None,
+        attachment: None,
+        reply_to: None,
+        ack_for: ack_for.map(str::to_string),
+        seen_for: seen_for.map(str::to_string),
+    };
+    let topic = gossipsub::IdentTopic::new(crate::groups::group_topic(group_id));
+    if let Ok(json) = serde_json::to_string(&msg)
+        && let Err(e) = swarm
+            .behaviour_mut()
+            .gossipsub
+            .publish(topic, json.as_bytes())
+    {
+        p2plog_error(format!("Failed to publish group receipt: {e:?}"));
     }
 }
 

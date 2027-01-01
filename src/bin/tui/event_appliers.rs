@@ -137,6 +137,20 @@ pub(super) fn is_dm_receipt(state: &AppState, ack_for: &str) -> bool {
     })
 }
 
+/// Pure state mutation for group receipts (kinds 3/4): tick the matching
+/// group transcript row (parity with Flutter's group confirmed tick).
+pub(super) fn apply_group_receipt_to_state(state: &mut AppState, ack_for: &str) {
+    for (group_id, ids) in &state.group_message_ids {
+        if let Some(idx) = ids.iter().position(|id| id.as_deref() == Some(ack_for))
+            && let Some(msgs) = state.group_messages.get_mut(group_id)
+            && let Some(line) = msgs.get_mut(idx)
+            && !line.starts_with("✓ ")
+        {
+            *line = format!("✓ {line}");
+        }
+    }
+}
+
 /// Pure state mutation for receipts
 pub(super) fn apply_receipt_to_state(
     state: &mut AppState,

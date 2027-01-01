@@ -339,6 +339,10 @@ class FrbNodeApi implements NodeApi {
       Future.value(bridge.dmSeenMessageIds(msgIds: msgIds));
 
   @override
+  Future<bool> markGroupSeen({required String groupId, required String msgId}) =>
+      bridge.markGroupSeen(groupId: groupId, msgId: msgId);
+
+  @override
   Future<String> dhtModeLabel({required String mode}) async =>
       api_node.dhtModeLabel(mode: mode);
 

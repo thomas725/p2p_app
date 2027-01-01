@@ -65,6 +65,14 @@ pub struct SearchChatMessagesParams {
     pub limit: i64,
 }
 
+/// Group read receipt (kind-4 "seen"): viewed group message id.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MarkGroupSeenParams {
+    pub group_id: String,
+    pub msg_id: String,
+}
+
 /// Batched seen lookup (kind-2 ids among the sent messages given).
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

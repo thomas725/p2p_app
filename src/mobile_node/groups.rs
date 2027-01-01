@@ -44,6 +44,7 @@ pub(super) fn group_message_to_mobile(
         content: msg.content,
         peer_id: msg.peer_id,
         sent: msg.sent == 1,
+        confirmed: false,
         edited: msg.edited_at.is_some(),
         msg_id: msg.msg_id,
         reply_to: msg.reply_to_json.as_deref().and_then(crate::reply::decode),
@@ -146,6 +147,18 @@ pub fn load_group_messages(
         .map(group_message_to_mobile)
         .collect();
     hydrate_group_reactions(&mut out);
+    // Delivery/read receipts (kinds 3/4 share the receipts table): one
+    // batched query decorates our rows with the confirmed tick.
+    let acked_ids: Vec<String> = out
+        .iter()
+        .filter(|m| m.sent)
+        .filter_map(|m| m.msg_id.clone())
+        .collect();
+    if let Ok(acked) = crate::messages::confirmed_message_ids(&acked_ids) {
+        for m in &mut out {
+            m.confirmed = m.sent && m.msg_id.as_ref().is_some_and(|id| acked.contains(id));
+        }
+    }
     Ok(out)
 }
 

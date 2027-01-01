@@ -103,6 +103,19 @@ Future<bool> markDmSeen({required String peerId, required String msgId}) =>
       msgId: msgId,
     );
 
+/// Publish an opt-in read receipt ("seen") for one group message we received.
+///
+/// Rust owns the policy: nothing is sent when read receipts are disabled.
+///
+/// # Errors
+/// Returns an error if the node is not running and the receipt could not be
+/// queued.
+Future<bool> markGroupSeen({required String groupId, required String msgId}) =>
+    RustLib.instance.api.crateApiMessagingMarkGroupSeen(
+      groupId: groupId,
+      msgId: msgId,
+    );
+
 /// Which of the given message ids a recipient marked as read (kind-2). The
 /// batched counterpart of the delivery tick: the DM screen decorates its
 /// loaded rows in one round trip instead of a query per row.

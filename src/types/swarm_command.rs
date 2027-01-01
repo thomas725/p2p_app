@@ -154,6 +154,14 @@ pub enum SwarmCommand {
         /// The original message's `msg_id` the reader has viewed
         msg_id: String,
     },
+    /// Publish an opt-in group read receipt ("seen", kind 4) on a group topic.
+    /// Same policy rule as [`Self::SendSeenReceipt`]: gated by the API layer.
+    SendGroupSeenReceipt {
+        /// Group whose topic carries the receipt
+        group_id: String,
+        /// The original group message's id the reader has viewed
+        msg_id: String,
+    },
     /// Send a reaction change to a peer over the dedicated reaction lane
     /// (US-008). The command carries full peer lists because a DM reaction goes
     /// only to the partner while a broadcast/group reaction fans out to every

@@ -193,7 +193,11 @@ fn test_organize_receipts_seen_kind_2() {
     }];
     let (b, d, seen) = organize_receipts(&receipts);
     assert_eq!(b.len(), 0);
-    assert_eq!(d.len(), 1, "a read implies delivery, so it lands in the DM map too");
+    assert_eq!(
+        d.len(),
+        1,
+        "a read implies delivery, so it lands in the DM map too"
+    );
     assert!(seen.contains("dm-seen"));
 }
 

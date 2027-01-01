@@ -1,8 +1,8 @@
 //! Read-receipt policy and persistence (opt-in "seen", kind 2).
 
 use p2p_app::messages::{
-    RECEIPT_KIND_DELIVERY_BROADCAST, RECEIPT_KIND_DELIVERY_DM, RECEIPT_KIND_SEEN, save_receipt,
-    seen_message_ids,
+    RECEIPT_KIND_DELIVERY_BROADCAST, RECEIPT_KIND_DELIVERY_DM, RECEIPT_KIND_DELIVERY_GROUP,
+    RECEIPT_KIND_SEEN, RECEIPT_KIND_SEEN_GROUP, save_receipt, seen_message_ids,
 };
 use p2p_app_test_support as test_utils;
 
@@ -11,6 +11,8 @@ fn receipt_kinds_keep_their_wire_values() {
     assert_eq!(RECEIPT_KIND_DELIVERY_BROADCAST, 0);
     assert_eq!(RECEIPT_KIND_DELIVERY_DM, 1);
     assert_eq!(RECEIPT_KIND_SEEN, 2);
+    assert_eq!(RECEIPT_KIND_DELIVERY_GROUP, 3);
+    assert_eq!(RECEIPT_KIND_SEEN_GROUP, 4);
 }
 
 #[test]

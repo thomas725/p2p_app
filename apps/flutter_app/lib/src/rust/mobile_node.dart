@@ -345,6 +345,11 @@ class MobileGroupMessage {
   /// True for a message we sent.
   final bool sent;
 
+  /// True once any member acknowledged this (outgoing) message (kind-3
+  /// delivery or kind-4 read receipt); history loaders fill it in one
+  /// batched query.
+  final bool confirmed;
+
   /// True when the body was edited locally after sending (US-005). Device-only,
   /// filled from the row's `edited_at` marker on history loads.
   final bool edited;
@@ -376,6 +381,7 @@ class MobileGroupMessage {
     required this.content,
     this.peerId,
     required this.sent,
+    required this.confirmed,
     required this.edited,
     this.msgId,
     this.replyTo,
@@ -392,6 +398,7 @@ class MobileGroupMessage {
       content.hashCode ^
       peerId.hashCode ^
       sent.hashCode ^
+      confirmed.hashCode ^
       edited.hashCode ^
       msgId.hashCode ^
       replyTo.hashCode ^
@@ -410,6 +417,7 @@ class MobileGroupMessage {
           content == other.content &&
           peerId == other.peerId &&
           sent == other.sent &&
+          confirmed == other.confirmed &&
           edited == other.edited &&
           msgId == other.msgId &&
           replyTo == other.replyTo &&

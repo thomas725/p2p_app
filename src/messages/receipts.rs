@@ -11,6 +11,10 @@ pub const RECEIPT_KIND_DELIVERY_DM: i32 = 1;
 /// Read receipt ("seen"): the recipient viewed the message. Opt-in — only
 /// sent when the reader enabled read receipts in Settings.
 pub const RECEIPT_KIND_SEEN: i32 = 2;
+/// Group delivery ack: one member persisted that group message.
+pub const RECEIPT_KIND_DELIVERY_GROUP: i32 = 3;
+/// Group read receipt ("seen", opt-in) for one group message.
+pub const RECEIPT_KIND_SEEN_GROUP: i32 = 4;
 
 /// Save a delivery/read receipt (idempotent on msg/peer/kind).
 ///

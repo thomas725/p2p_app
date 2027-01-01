@@ -681,6 +681,85 @@ async fn test_spawn_handler_seen_receipt() {
     );
 }
 
+/// Group delivery receipt (kind 3): B persists A's group message and acks it
+/// on the group topic; A surfaces a kind-3 `Receipt`. The ack itself is
+/// control traffic — never persisted as a chat row, never acked again.
+#[tokio::test]
+async fn test_spawn_handler_group_delivery_receipt() {
+    let _db = IsolatedSwarmDb::init();
+    let (mut swarm_a, peer_a) = build_test_swarm();
+    let (mut swarm_b, peer_b) = build_test_swarm();
+
+    connect_swarms(&mut swarm_a, &peer_a, &mut swarm_b, &peer_b).await;
+
+    let (_handle_a, mut event_rx_a, cmd_tx_a) =
+        spawn_swarm_handler(swarm_a, CHAT_TOPIC.to_string());
+    let (_handle_b, mut event_rx_b, cmd_tx_b) =
+        spawn_swarm_handler(swarm_b, CHAT_TOPIC.to_string());
+
+    for tx in [&cmd_tx_a, &cmd_tx_b] {
+        tx.send(SwarmCommand::SubscribeGroup {
+            group_id: "g-receipt".to_string(),
+        })
+        .await
+        .unwrap();
+    }
+    // Let gossipsub mesh the group topic before publishing.
+    tokio::time::sleep(Duration::from_secs(2)).await;
+
+    cmd_tx_a
+        .send(SwarmCommand::PublishGroup {
+            group_id: "g-receipt".to_string(),
+            content: "group hello".to_string(),
+            nickname: Some("tester".to_string()),
+            msg_id: Some("g-ack-1".to_string()),
+            attachment: None,
+            reply_to: None,
+        })
+        .await
+        .unwrap();
+
+    timeout(Duration::from_secs(120), async {
+        loop {
+            if let Some(SwarmEvent::GroupMessage(_)) = event_rx_b.recv().await {
+                break;
+            }
+        }
+    })
+    .await
+    .expect("Timeout waiting for group message on B");
+
+    let receipt = timeout(Duration::from_secs(120), async {
+        loop {
+            if let Some(SwarmEvent::Receipt { kind, ack_for, .. }) = event_rx_a.recv().await {
+                break (kind, ack_for);
+            }
+        }
+    })
+    .await
+    .expect("Timeout waiting for group receipt on A");
+
+    assert_eq!(receipt.0, p2p_app::messages::RECEIPT_KIND_DELIVERY_GROUP);
+    assert_eq!(receipt.1, "g-ack-1");
+
+    // The ack control message must not surface as a chat row on B.
+    let chat_row = timeout(Duration::from_millis(300), async {
+        loop {
+            match event_rx_b.recv().await {
+                Some(SwarmEvent::GroupMessage(_)) => break true,
+                Some(_) => continue,
+                None => break false,
+            }
+        }
+    })
+    .await
+    .unwrap_or(false);
+    assert!(
+        !chat_row,
+        "group receipt control traffic must not render as chat"
+    );
+}
+
 /// A receipt-only DM (empty content, `ack_for` set) for a broadcast message
 /// should surface as a `Receipt` event for the original broadcaster.
 #[tokio::test]

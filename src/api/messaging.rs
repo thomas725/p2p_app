@@ -99,6 +99,17 @@ pub fn mark_dm_seen(peer_id: String, msg_id: String) -> Result<bool, String> {
     crate::mobile_node::send_seen_receipt(peer_id, msg_id)
 }
 
+/// Publish an opt-in read receipt ("seen") for one group message we received.
+///
+/// Rust owns the policy: nothing is sent when read receipts are disabled.
+///
+/// # Errors
+/// Returns an error if the node is not running and the receipt could not be
+/// queued.
+pub fn mark_group_seen(group_id: String, msg_id: String) -> Result<bool, String> {
+    crate::mobile_node::send_group_seen_receipt(group_id, msg_id)
+}
+
 /// Which of the given message ids a recipient marked as read (kind-2). The
 /// batched counterpart of the delivery tick: the DM screen decorates its
 /// loaded rows in one round trip instead of a query per row.

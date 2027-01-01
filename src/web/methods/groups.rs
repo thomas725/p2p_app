@@ -4,10 +4,16 @@ use super::{json, parse};
 use crate::{api, mobile_node};
 use serde_json::Value;
 
-use super::super::params::{GroupIdParams, GroupLimitParams, NameParams, SendGroupParams};
+use super::super::params::{
+    GroupIdParams, GroupLimitParams, MarkGroupSeenParams, NameParams, SendGroupParams,
+};
 
 pub(super) fn groups(method: &str, params: Value) -> Result<Value, String> {
     match method {
+        "markGroupSeen" => {
+            let p: MarkGroupSeenParams = parse(params)?;
+            json(api::mark_group_seen(p.group_id, p.msg_id))
+        }
         "createGroup" => {
             let p: NameParams = parse(params)?;
             json(api::create_group(&p.name))

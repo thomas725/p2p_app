@@ -149,9 +149,8 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     attachment: m.attachment,
     // Group messages are never end-to-end encrypted (multi-recipient).
     encrypted: false,
-    // Group messages carry no per-recipient receipt tracking, so they never
-    // show a delivery tick.
-    confirmed: false,
+    // Group delivery/read receipts (kinds 3/4): any member's ack ticks it.
+    confirmed: m.confirmed,
     // …and the group wire format carries no latency either.
     latency: null,
     reactions: m.reactions,
@@ -162,6 +161,24 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   void _openMessageSenderPeerInfo(ChatMessage message) {
     final peerId = message.peerId;
     if (peerId != null) widget.onOpenPeerInfo?.call(peerId);
+  }
+
+  /// Send the opt-in group read receipt (kind 4) for the newest inbound row.
+  /// Fire-and-forget: Rust refuses while the privacy toggle is off.
+  Future<void> _markGroupRead() async {
+    String? newestInboundId;
+    for (final m in _messages.reversed) {
+      if (!m.origin.sent && m.msgId != null) {
+        newestInboundId = m.msgId;
+        break;
+      }
+    }
+    if (newestInboundId == null) return;
+    try {
+      await nodeApi.markGroupSeen(groupId: _groupId, msgId: newestInboundId);
+    } catch (_) {
+      // A missing node never breaks viewing the group.
+    }
   }
 
   Future<void> _loadHistory() async {
@@ -184,6 +201,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           ..addAll(live);
         _loading = false;
       });
+      unawaited(_markGroupRead());
       scrollToBottom(_scrollController);
     } catch (_) {
       if (!mounted || generation != _historyGeneration) return;
