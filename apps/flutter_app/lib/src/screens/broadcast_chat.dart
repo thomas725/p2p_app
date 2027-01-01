@@ -113,6 +113,14 @@ class _BroadcastChatState extends State<BroadcastChat> {
                   ),
                   const Spacer(),
                   IconButton(
+                    key: const Key('broadcast-export'),
+                    icon: const Icon(Icons.file_download_outlined, size: 20),
+                    tooltip: 'Export transcript',
+                    color: cs.onPrimaryContainer,
+                    onPressed: () =>
+                        unawaited(exportConversationTranscript(nodeApi)),
+                  ),
+                  IconButton(
                     key: const Key('broadcast-search'),
                     icon: const Icon(Icons.search, size: 20),
                     tooltip: 'Search conversation',

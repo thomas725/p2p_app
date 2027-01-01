@@ -103,6 +103,7 @@ mod tui {
     #[cfg(test)]
     #[path = "../../../tests/unit/unit_bin_tui_test_helpers.rs"]
     pub mod test_helpers;
+    pub mod transcript_export;
 }
 
 /// Options for the optional in-process web frontend ("both frontends, one

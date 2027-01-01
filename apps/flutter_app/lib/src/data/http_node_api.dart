@@ -820,6 +820,19 @@ class HttpNodeApi implements NodeApi {
   );
 
   @override
+  Future<String> exportChatTranscript({
+    String? peerId,
+    String? groupId,
+    int limit = 1000,
+  }) async =>
+      (await _call('exportChatTranscript', {
+            'peerId': peerId,
+            'groupId': groupId,
+            'limit': limit,
+          }))
+          as String;
+
+  @override
   Future<void> deleteMessage({required int messageId, required bool isGroup}) =>
       _call('deleteMessage', {'messageId': messageId, 'isGroup': isGroup});
 

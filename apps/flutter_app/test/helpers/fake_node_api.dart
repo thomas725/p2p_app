@@ -516,6 +516,16 @@ class FakeNodeApi implements NodeApi {
   /// Returned by [searchChatMessages] when set; otherwise the call throws.
   List<ChatSearchResult> Function(String query)? searchChatMessagesOverride;
 
+  @override
+  Future<String> exportChatTranscript({
+    String? peerId,
+    String? groupId,
+    int limit = 1000,
+  }) async {
+    _record('exportChatTranscript', peerId ?? groupId ?? 'broadcast');
+    return 'exported transcript';
+  }
+
   /// Called by [deleteMessage]. Tests may leave it unset and assert via [calls]
   /// instead; an override is useful for injecting a failure.
   Future<void> Function(int messageId, bool isGroup)? deleteMessageOverride;

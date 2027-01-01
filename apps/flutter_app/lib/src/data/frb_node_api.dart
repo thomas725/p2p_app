@@ -154,6 +154,19 @@ class FrbNodeApi implements NodeApi {
   );
 
   @override
+  Future<String> exportChatTranscript({
+    String? peerId,
+    String? groupId,
+    int limit = 1000,
+  }) => Future.value(
+    bridge.exportChatTranscript(
+      peerId: peerId,
+      groupId: groupId,
+      limit: PlatformInt64Util.from(limit),
+    ),
+  );
+
+  @override
   Future<void> deleteMessage({required int messageId, required bool isGroup}) =>
       bridge.deleteMessage(messageId: messageId, isGroup: isGroup);
 
@@ -622,7 +635,8 @@ class FrbNodeApi implements NodeApi {
       bridge.noContactsMatchPlaceholder();
 
   @override
-  String? noContactsMatchPlaceholderSync() => bridge.noContactsMatchPlaceholder();
+  String? noContactsMatchPlaceholderSync() =>
+      bridge.noContactsMatchPlaceholder();
 
   @override
   Future<String> noFriendsYetPlaceholder() async =>

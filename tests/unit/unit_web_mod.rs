@@ -838,6 +838,7 @@ fn documented_params_methods_are_routed() {
         "loadBroadcastMessages",
         "loadDmMessages",
         "searchChatMessages",
+        "exportChatTranscript",
         "deleteMessage",
         "editMessage",
         "sendTyping",

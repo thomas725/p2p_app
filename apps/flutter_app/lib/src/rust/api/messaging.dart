@@ -294,6 +294,25 @@ Future<MobileGroup> acceptGroupInvite({required String groupId}) =>
 Future<void> deleteGroup({required String groupId}) =>
     RustLib.instance.api.crateApiMessagingDeleteGroup(groupId: groupId);
 
+/// Render one conversation's stored history as export text.
+///
+/// Scope picked from the flat arguments exactly like the search facade:
+/// `group_id` wins, then `peer_id` (DM), both `None` = broadcast chat.
+/// Every display string (sender label, body, timestamp) is produced by the
+/// canonical Rust formatter, so frontends only save the returned text.
+///
+/// # Errors
+/// Returns an error if the history query fails.
+String exportChatTranscript({
+  String? peerId,
+  String? groupId,
+  required PlatformInt64 limit,
+}) => RustLib.instance.api.crateApiMessagingExportChatTranscript(
+  peerId: peerId,
+  groupId: groupId,
+  limit: limit,
+);
+
 /// Fields for persisting one incoming broadcast or DM.
 ///
 /// FRB 2.13 emits one Dart named argument per Rust parameter, so grouping the

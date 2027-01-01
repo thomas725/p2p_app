@@ -73,6 +73,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "shortIdTail"
         | "loadDmMessages"
         | "searchChatMessages"
+        | "exportChatTranscript"
         | "deleteMessage"
         | "editMessage"
         | "sendTyping"

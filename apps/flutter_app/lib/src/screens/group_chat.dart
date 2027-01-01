@@ -13,6 +13,7 @@ import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/event_bus.dart';
+import 'package:p2p_app_flutter/src/util/chat_export.dart';
 import 'package:p2p_app_flutter/src/util/notifications.dart'
     show ConversationFocusGuard, pushFocusedConversation;
 
@@ -408,6 +409,13 @@ class _GroupChatScreenState extends State<GroupChatScreen>
                 _chatBodyKey.currentState?.jumpToMessage(hit.messageId),
           ),
         ),
+      ),
+      IconButton(
+        key: const Key('group-export'),
+        icon: const Icon(Icons.file_download_outlined),
+        tooltip: 'Export transcript',
+        onPressed: () =>
+            unawaited(exportConversationTranscript(nodeApi, groupId: _groupId)),
       ),
       Padding(
         padding: const EdgeInsets.only(right: 16),

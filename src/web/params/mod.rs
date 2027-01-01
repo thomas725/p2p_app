@@ -65,6 +65,16 @@ pub struct SearchChatMessagesParams {
     pub limit: i64,
 }
 
+/// Transcript export over one conversation: same scope rule as search
+/// (`group_id` wins, then `peer_id`, both absent = broadcast chat).
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExportChatTranscriptParams {
+    pub peer_id: Option<String>,
+    pub group_id: Option<String>,
+    pub limit: i64,
+}
+
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupLimitParams {

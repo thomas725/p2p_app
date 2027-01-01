@@ -165,10 +165,11 @@ class ChatMessageOrigin {
           sent == other.sent;
 }
 
-/// One message-history search hit, shared by the Flutter/web search
-/// surfaces. Every display string (sender label, snippet, timestamp) is
-/// produced by Rust from the canonical chat formatting rules, so a frontend
-/// only renders rows and never rebuilds them.
+/// One message-history search hit, shared by the Flutter/web search surfaces.
+///
+/// Every display string (sender label, snippet, timestamp) is produced by
+/// Rust from the canonical chat formatting rules, so a frontend only renders
+/// rows and never rebuilds them.
 class ChatSearchResult {
   /// DB row id of the hit (`messages` or `group_messages`).
   final int messageId;

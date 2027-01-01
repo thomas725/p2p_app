@@ -226,6 +226,11 @@ pub(super) fn handle_chat_action_shortcut(
         crossterm::event::KeyCode::Char('l') if is_ctrl => {
             super::location_export::arm_export_prompt(s, tab);
         }
+        // `Ctrl+X` exports the active conversation as text (broadcast, DM or
+        // group scope from the tab); the file name and body are Rust-owned.
+        crossterm::event::KeyCode::Char('x') if is_ctrl => {
+            super::transcript_export::export_active_conversation(s, tab);
+        }
         // `Ctrl+C` is owned by `handle_clipboard_shortcut`, which runs first so
         // it can also serve the Log tab without this function's chat-only guard.
         _ => return false,

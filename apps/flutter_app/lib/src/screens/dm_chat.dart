@@ -26,6 +26,7 @@ import 'package:p2p_app_flutter/src/util/attachments.dart';
 import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/reply.dart';
 import 'package:p2p_app_flutter/src/util/ui_utils.dart';
+import 'package:p2p_app_flutter/src/util/chat_export.dart';
 
 part 'dm_chat_location.dart';
 
@@ -708,6 +709,13 @@ class _DmChatScreenState extends State<DmChatScreen>
                 _chatBodyKey.currentState?.jumpToMessage(hit.messageId),
           ),
         ),
+      ),
+      IconButton(
+        key: const Key('dm-export'),
+        icon: const Icon(Icons.file_download_outlined),
+        tooltip: 'Export transcript',
+        onPressed: () =>
+            unawaited(exportConversationTranscript(nodeApi, peerId: _peerId)),
       ),
       IconButton(
         key: const Key('dm-location'),

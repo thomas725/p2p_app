@@ -5,9 +5,9 @@ use crate::{api, mobile_node};
 use serde_json::Value;
 
 use super::super::params::{
-    DeleteMessageParams, EditMessageParams, EmojiParams, LimitParams, MsgIdParams, PeerLimitParams,
-    PreviewLineParams, ReactionParams, SaveIncomingParams, SearchChatMessagesParams, SendDmParams,
-    SendParams, ShortIdTailParams, TypingParams,
+    DeleteMessageParams, EditMessageParams, EmojiParams, ExportChatTranscriptParams, LimitParams,
+    MsgIdParams, PeerLimitParams, PreviewLineParams, ReactionParams, SaveIncomingParams,
+    SearchChatMessagesParams, SendDmParams, SendParams, ShortIdTailParams, TypingParams,
 };
 
 pub(super) fn messages(method: &str, params: Value) -> Result<Value, String> {
@@ -33,6 +33,10 @@ pub(super) fn messages(method: &str, params: Value) -> Result<Value, String> {
             json(api::search_chat_messages(
                 p.peer_id, p.group_id, p.query, p.limit,
             ))
+        }
+        "exportChatTranscript" => {
+            let p: ExportChatTranscriptParams = parse(params)?;
+            json(api::export_chat_transcript(p.peer_id, p.group_id, p.limit))
         }
         "deleteMessage" => {
             let p: DeleteMessageParams = parse(params)?;

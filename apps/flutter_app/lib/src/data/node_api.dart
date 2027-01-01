@@ -138,6 +138,15 @@ abstract class NodeApi {
     int limit = 100,
   });
 
+  /// Export one conversation's stored history as text (same scope rule as
+  /// [searchChatMessages]). Every display string is Rust-formatted; the
+  /// caller only saves the returned text.
+  Future<String> exportChatTranscript({
+    String? peerId,
+    String? groupId,
+    int limit = 1000,
+  });
+
   /// Locally hide one sent message (broadcast/DM when [isGroup] is false,
   /// group message when it is true). This is a tombstone on this device only:
   /// no retraction is sent and other peers keep their copy.

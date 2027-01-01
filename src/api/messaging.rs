@@ -361,3 +361,22 @@ pub fn accept_group_invite(group_id: String) -> Result<MobileGroup, String> {
 pub fn delete_group(group_id: String) -> Result<(), String> {
     crate::mobile_node::delete_group(group_id)
 }
+/// Render one conversation's stored history as export text.
+///
+/// Scope picked from the flat arguments exactly like the search facade:
+/// `group_id` wins, then `peer_id` (DM), both `None` = broadcast chat.
+/// Every display string (sender label, body, timestamp) is produced by the
+/// canonical Rust formatter, so frontends only save the returned text.
+///
+/// # Errors
+/// Returns an error if the history query fails.
+#[flutter_rust_bridge::frb(sync)]
+pub fn export_chat_transcript(
+    peer_id: Option<String>,
+    group_id: Option<String>,
+    limit: i64,
+) -> Result<String, String> {
+    let limit_usize = usize::try_from(limit).unwrap_or(usize::MAX);
+    crate::export::chat_transcript_text(peer_id.as_deref(), group_id.as_deref(), limit_usize)
+        .map_err(|e| e.to_string())
+}

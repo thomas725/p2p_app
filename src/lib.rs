@@ -70,6 +70,7 @@ pub mod dht_routing_cache;
 pub mod direct_invite;
 pub mod dm_outbox;
 pub mod e2e;
+pub mod export;
 pub mod file_transfer;
 pub mod files;
 pub mod fmt;
