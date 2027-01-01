@@ -144,7 +144,7 @@ fn test_deduplicate_peers_skips_duplicates() {
 
 #[test]
 fn test_organize_receipts_empty() {
-    let (b, d) = organize_receipts(&[]);
+    let (b, d, seen) = organize_receipts(&[]);
     assert_eq!(b.len(), 0);
     assert_eq!(d.len(), 0);
 }
@@ -159,7 +159,7 @@ fn test_organize_receipts_broadcast_kind_0() {
         confirmed_at: 100.0,
         created_at: dt("2024-01-01 12:00:00"),
     }];
-    let (b, d) = organize_receipts(&receipts);
+    let (b, d, seen) = organize_receipts(&receipts);
     assert_eq!(b.len(), 1);
     assert_eq!(b.get("msg-1").unwrap().get("peer-a"), Some(&100.0));
     assert_eq!(d.len(), 0);
@@ -175,10 +175,26 @@ fn test_organize_receipts_dm_kind_1() {
         confirmed_at: 200.0,
         created_at: dt("2024-01-01 12:00:00"),
     }];
-    let (b, d) = organize_receipts(&receipts);
+    let (b, d, seen) = organize_receipts(&receipts);
     assert_eq!(b.len(), 0);
     assert_eq!(d.len(), 1);
     assert_eq!(d.get("dm-1"), Some(&("peer-b".to_string(), 200.0)));
+}
+
+#[test]
+fn test_organize_receipts_seen_kind_2() {
+    let receipts = [MessageReceipt {
+        id: 1,
+        msg_id: "dm-seen".to_string(),
+        peer_id: "peer-b".to_string(),
+        kind: p2p_app::messages::RECEIPT_KIND_SEEN,
+        confirmed_at: 300.0,
+        created_at: dt("2024-01-01 12:00:00"),
+    }];
+    let (b, d, seen) = organize_receipts(&receipts);
+    assert_eq!(b.len(), 0);
+    assert_eq!(d.len(), 1, "a read implies delivery, so it lands in the DM map too");
+    assert!(seen.contains("dm-seen"));
 }
 
 #[test]
@@ -201,7 +217,7 @@ fn test_organize_receipts_mixed() {
             created_at: dt("2024-01-01 12:00:00"),
         },
     ];
-    let (b, d) = organize_receipts(&receipts);
+    let (b, d, seen) = organize_receipts(&receipts);
     assert_eq!(b.len(), 1);
     assert_eq!(d.len(), 1);
 }
@@ -226,7 +242,7 @@ fn test_organize_receipts_multiple_peers_same_msg() {
             created_at: dt("2024-01-01 12:00:00"),
         },
     ];
-    let (b, d) = organize_receipts(&receipts);
+    let (b, d, seen) = organize_receipts(&receipts);
     assert_eq!(b.len(), 1);
     assert_eq!(b.get("b-1").unwrap().len(), 2);
     assert_eq!(d.len(), 0);

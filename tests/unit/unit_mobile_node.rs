@@ -136,7 +136,7 @@ fn test_event_to_json_receipt() {
     let j = event_to_json(SwarmEvent::Receipt {
         peer_id: "p1".into(),
         ack_for: "msg-42".into(),
-        kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
+        kind: crate::messages::RECEIPT_KIND_DELIVERY_DM,
         received_at: Some(1000.0),
     });
     assert_eq!(j.event_type, "receipt");
@@ -854,7 +854,7 @@ fn test_process_event_ignored_variants() {
         process_event_for_mobile(&SwarmEvent::Receipt {
             peer_id: "p1".into(),
             ack_for: "m1".into(),
-            kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
+            kind: crate::messages::RECEIPT_KIND_DELIVERY_DM,
             received_at: None,
         })
         .is_none()

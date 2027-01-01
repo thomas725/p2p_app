@@ -23,6 +23,7 @@ fn test_direct_message_debug() {
         nickname: Some("TestNick".to_string()),
         msg_id: Some("msg-1".to_string()),
         ack_for: None,
+        seen_for: None,
         received_at: None,
         group_id: None,
         attachment: None,
@@ -127,6 +128,7 @@ fn test_swarm_event_debug() {
     let receipt = SwarmEvent::Receipt {
         peer_id: "peer3".to_string(),
         ack_for: "msg-abc".to_string(),
+        kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
         received_at: Some(1_234_567_890.0),
     };
     let receipt_debug = format!("{receipt:?}");

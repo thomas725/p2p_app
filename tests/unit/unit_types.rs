@@ -52,7 +52,7 @@ fn test_swarm_event_receipt() {
     let event = SwarmEvent::Receipt {
         peer_id: "peer1".to_string(),
         ack_for: "msg-1".to_string(),
-        kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
+        kind: crate::messages::RECEIPT_KIND_DELIVERY_DM,
         received_at: Some(123_456.0),
     };
     match event {
@@ -386,7 +386,7 @@ fn test_receipt_no_timestamp() {
     let event = SwarmEvent::Receipt {
         peer_id: "peer1".to_string(),
         ack_for: "msg-1".to_string(),
-        kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
+        kind: crate::messages::RECEIPT_KIND_DELIVERY_DM,
         received_at: None,
     };
     match event {
@@ -512,7 +512,7 @@ fn test_nickname_only_event_methods_agree_on_every_lane() {
             !SwarmEvent::Receipt {
                 peer_id: "peer1".to_string(),
                 ack_for: "m1".to_string(),
-                kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
+                kind: crate::messages::RECEIPT_KIND_DELIVERY_DM,
                 received_at: None,
             }
             .is_nickname_only()
