@@ -837,6 +837,7 @@ fn documented_params_methods_are_routed() {
         "lookupPeer",
         "loadBroadcastMessages",
         "loadDmMessages",
+        "searchChatMessages",
         "deleteMessage",
         "editMessage",
         "sendTyping",

@@ -647,3 +647,49 @@ fn load_group_messages_after_is_strict_bounded_and_oldest_first() {
         assert_eq!(ids, ["bf-1", "bf-2"], "strict `>` skips the zero watermark");
     });
 }
+
+#[test]
+#[serial(db)]
+fn search_group_messages_scopes_and_skips_tombstones() {
+    with_test_db(|| {
+        let group = create_public_group("searchable").expect("create");
+        let other = create_public_group("other").expect("create other");
+        let meta = GroupMessageMeta {
+            sender_nickname: None,
+            msg_id: None,
+            sent_at: None,
+            attachment: None,
+            reply_to: None,
+        };
+        save_incoming_group_message(&group.group_id, "peer-a", "needle here", meta.clone())
+            .expect("save hit");
+        save_incoming_group_message(&other.group_id, "peer-a", "needle elsewhere", meta)
+            .expect("save other group");
+
+        // Group-scoped, case-insensitive.
+        let hits = search_group_messages(&group.group_id, "NEEDLE", 50).expect("search");
+        assert_eq!(hits.len(), 1);
+        assert_eq!(hits[0].content, "needle here");
+
+        // Blank needle never matches everything.
+        assert!(
+            search_group_messages(&group.group_id, " ", 50)
+                .expect("blank")
+                .is_empty()
+        );
+
+        // Locally deleted rows are skipped (outgoing rows are the deletable ones).
+        let doomed = save_outgoing_group_message(
+            &group.group_id,
+            "needle doomed",
+            GroupMessageMeta::default(),
+        )
+        .expect("save doomed");
+        mark_group_message_deleted(doomed.id).expect("delete");
+        let after = search_group_messages(&group.group_id, "needle", 50).expect("after");
+        assert!(
+            !after.iter().any(|m| m.id == doomed.id),
+            "tombstoned group rows must not surface in search"
+        );
+    });
+}

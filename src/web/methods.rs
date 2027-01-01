@@ -72,6 +72,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "previewLine"
         | "shortIdTail"
         | "loadDmMessages"
+        | "searchChatMessages"
         | "deleteMessage"
         | "editMessage"
         | "sendTyping"

@@ -32,6 +32,28 @@ Future<List<ChatMessage>> loadDmMessages({
   limit: limit,
 );
 
+/// Search one conversation's stored history (broadcast, DM or group).
+///
+/// Scope selection: `group_id` wins, then `peer_id`, both `None` means the
+/// broadcast chat. Results are oldest-first display rows produced entirely by
+/// Rust (sender label, snippet, timestamp); a blank query returns no rows.
+/// `limit` clamps like the history loaders (a negative value means "every
+/// match").
+///
+/// # Errors
+/// Returns an error if the underlying query fails.
+Future<List<ChatSearchResult>> searchChatMessages({
+  String? peerId,
+  String? groupId,
+  required String query,
+  required PlatformInt64 limit,
+}) => RustLib.instance.api.crateApiMessagingSearchChatMessages(
+  peerId: peerId,
+  groupId: groupId,
+  query: query,
+  limit: limit,
+);
+
 /// Count unread broadcasts for the "N new" badge.
 ///
 /// The marker lives in Rust `app_settings` so TUI, Flutter and web agree after

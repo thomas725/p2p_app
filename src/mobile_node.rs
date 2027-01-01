@@ -104,6 +104,35 @@ pub struct ChatMessage {
     pub reactions: Vec<crate::reactions::ReactionSummary>,
 }
 
+/// One message-history search hit, shared by the Flutter/web search surfaces.
+///
+/// Every display string (sender label, snippet, timestamp) is produced by
+/// Rust from the canonical chat formatting rules, so a frontend only renders
+/// rows and never rebuilds them.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ChatSearchResult {
+    /// DB row id of the hit (`messages` or `group_messages`).
+    pub message_id: i32,
+    /// True when the hit is a `group_messages` row.
+    pub is_group: bool,
+    /// Group id of a group hit (`None` otherwise).
+    pub group_id: Option<String>,
+    /// Sender peer id (incoming) or conversation partner (outgoing DM);
+    /// `None` for our own broadcast rows.
+    pub peer_id: Option<String>,
+    /// Canonical sender display label (nickname → `Me` for own rows →
+    /// short peer-id tail → `Unknown`).
+    pub sender_label: String,
+    /// Body rendered exactly like a transcript row (attachment chip for
+    /// attachment-only rows, edited marker, `[e2e] ` prefix when sealed).
+    pub snippet: String,
+    /// `HH:MM` send time when recorded, else the stored timestamp.
+    pub timestamp: String,
+    /// True when this row was sent by us.
+    pub sent: bool,
+}
+
 #[cfg(test)]
 use event_json::default_event;
 use event_json::event_to_json;
@@ -444,6 +473,9 @@ pub fn disconnect_peer(peer_id: &str) {
 }
 
 mod messages_io;
+mod search;
+
+pub use search::search_chat_messages;
 
 /// [`save_outgoing_broadcast`] with a pre-stored attachment (files lane §12).
 pub(crate) fn save_outgoing_broadcast_attached(

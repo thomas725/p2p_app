@@ -5,7 +5,10 @@ use crate::{
     generated::schema::messages::dsl::messages,
 };
 use color_eyre::eyre::Context;
-use diesel::{ExpressionMethods, QueryDsl, RunQueryDsl as _, SelectableHelper as _};
+use diesel::{
+    ExpressionMethods, QueryDsl, RunQueryDsl as _, SelectableHelper as _,
+    expression_methods::{EscapeExpressionMethods, TextExpressionMethods},
+};
 
 /// Optional metadata for message creation
 #[derive(Default)]
@@ -183,6 +186,64 @@ pub fn load_direct_messages(target_peer: &str, limit: usize) -> color_eyre::Resu
         .load(conn)?;
     msgs.reverse();
     Ok(msgs)
+}
+
+/// Which conversation [`search_chat_rows`] searches.
+///
+/// The variants are deliberately exclusive: broadcast and DM rows share the
+/// `messages` table, so one query must never mix them.
+#[derive(Clone, Copy, Debug)]
+pub enum ChatSearchScope<'a> {
+    /// Gossipsub broadcast history (the chat topic).
+    Broadcast,
+    /// DM history with one partner device.
+    Direct(&'a str),
+}
+
+/// Case-insensitive substring search over one conversation's stored bodies.
+///
+/// Matching is SQLite `LIKE` (ASCII case-insensitive) with the needle's
+/// wildcards escaped by [`crate::fmt::like_pattern`], so a query containing
+/// `%` or `_` matches literally. Tombstoned rows (locally deleted) are
+/// excluded. Like [`load_direct_messages`], the cap applies to the *newest*
+/// matches: select DESC + `LIMIT`, then reverse, so callers receive a
+/// chronological list of the most recent hits. A blank needle returns no
+/// rows instead of matching everything.
+///
+/// # Errors
+/// Returns an error if the database query fails.
+pub fn search_chat_rows(
+    scope: ChatSearchScope<'_>,
+    needle: &str,
+    limit: usize,
+) -> color_eyre::Result<Vec<Message>> {
+    use crate::generated::schema::messages::dsl as msg_dsl;
+
+    if needle.trim().is_empty() {
+        return Ok(Vec::new());
+    }
+    let pattern = crate::fmt::like_pattern(needle);
+    let conn = &mut crate::sqlite_connect()?;
+    let mut query = messages
+        .filter(msg_dsl::deleted_at.is_null())
+        .filter(msg_dsl::content.like(pattern).escape('\\'))
+        .into_boxed();
+    query = match scope {
+        ChatSearchScope::Broadcast => query
+            .filter(msg_dsl::topic.eq(crate::CHAT_TOPIC))
+            .filter(msg_dsl::is_direct.eq(0)),
+        ChatSearchScope::Direct(peer) => query
+            .filter(msg_dsl::target_peer.eq(peer))
+            .filter(msg_dsl::is_direct.eq(1)),
+    };
+    let mut rows = query
+        .order_by(msg_dsl::created_at.desc())
+        .then_order_by(msg_dsl::id.desc())
+        .limit(crate::usize_limit_to_i64(limit))
+        .select(Message::as_select())
+        .load(conn)?;
+    rows.reverse();
+    Ok(rows)
 }
 
 /// Load one device's received location track, optionally filtered by a

@@ -43,7 +43,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 579234724;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 521299087;
 
 // Section: executor
 
@@ -6134,6 +6134,47 @@ fn wire__crate__api__interop__save_tox_savedata_impl(
         },
     )
 }
+fn wire__crate__api__messaging__search_chat_messages_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "search_chat_messages",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_peer_id = <Option<String>>::sse_decode(&mut deserializer);
+            let api_group_id = <Option<String>>::sse_decode(&mut deserializer);
+            let api_query = <String>::sse_decode(&mut deserializer);
+            let api_limit = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = crate::api::messaging::search_chat_messages(
+                        api_peer_id,
+                        api_group_id,
+                        api_query,
+                        api_limit,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__mobile_api__select_connected_peer_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -9507,6 +9548,30 @@ impl SseDecode for crate::mobile_node::ChatMessageOrigin {
     }
 }
 
+impl SseDecode for crate::mobile_node::ChatSearchResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_messageId = <i32>::sse_decode(deserializer);
+        let mut var_isGroup = <bool>::sse_decode(deserializer);
+        let mut var_groupId = <Option<String>>::sse_decode(deserializer);
+        let mut var_peerId = <Option<String>>::sse_decode(deserializer);
+        let mut var_senderLabel = <String>::sse_decode(deserializer);
+        let mut var_snippet = <String>::sse_decode(deserializer);
+        let mut var_timestamp = <String>::sse_decode(deserializer);
+        let mut var_sent = <bool>::sse_decode(deserializer);
+        return crate::mobile_node::ChatSearchResult {
+            message_id: var_messageId,
+            is_group: var_isGroup,
+            group_id: var_groupId,
+            peer_id: var_peerId,
+            sender_label: var_senderLabel,
+            snippet: var_snippet,
+            timestamp: var_timestamp,
+            sent: var_sent,
+        };
+    }
+}
+
 impl SseDecode for crate::mobile_api::ContactFilterInput {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -9714,6 +9779,20 @@ impl SseDecode for Vec<crate::mobile_node::ChatMessage> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::mobile_node::ChatMessage>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::mobile_node::ChatSearchResult> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::mobile_node::ChatSearchResult>::sse_decode(
+                deserializer,
+            ));
         }
         return ans_;
     }
@@ -11487,360 +11566,366 @@ fn pde_ffi_dispatcher_primary_impl(
             wire__crate__api__shares__save_share_manifest_impl(port, ptr, rust_vec_len, data_len)
         }
         182 => wire__crate__api__interop__save_tox_savedata_impl(port, ptr, rust_vec_len, data_len),
-        184 => wire__crate__api__identity__send_call_media_impl(port, ptr, rust_vec_len, data_len),
-        185 => wire__crate__api__identity__send_call_signal_impl(port, ptr, rust_vec_len, data_len),
-        186 => wire__crate__api__identity__send_device_binding_intro_impl(
+        183 => wire__crate__api__messaging__search_chat_messages_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        187 => {
+        185 => wire__crate__api__identity__send_call_media_impl(port, ptr, rust_vec_len, data_len),
+        186 => wire__crate__api__identity__send_call_signal_impl(port, ptr, rust_vec_len, data_len),
+        187 => wire__crate__api__identity__send_device_binding_intro_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        188 => {
             wire__crate__api__identity__send_friend_request_impl(port, ptr, rust_vec_len, data_len)
         }
-        188 => wire__crate__api__location__send_location_to_devices_impl(
+        189 => wire__crate__api__location__send_location_to_devices_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        189 => wire__crate__api__identity__send_typing_impl(port, ptr, rust_vec_len, data_len),
-        191 => {
+        190 => wire__crate__api__identity__send_typing_impl(port, ptr, rust_vec_len, data_len),
+        192 => {
             wire__crate__api__identity__set_call_media_mute_impl(port, ptr, rust_vec_len, data_len)
         }
-        192 => {
+        193 => {
             wire__crate__api__identity__set_contact_nickname_impl(port, ptr, rust_vec_len, data_len)
         }
-        193 => wire__crate__api__node__set_dht_mode_impl(port, ptr, rust_vec_len, data_len),
-        194 => wire__crate__api__node__set_lan_only_impl(port, ptr, rust_vec_len, data_len),
-        195 => wire__crate__api__location__set_location_defaults_impl(
+        194 => wire__crate__api__node__set_dht_mode_impl(port, ptr, rust_vec_len, data_len),
+        195 => wire__crate__api__node__set_lan_only_impl(port, ptr, rust_vec_len, data_len),
+        196 => wire__crate__api__location__set_location_defaults_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        196 => wire__crate__api__node__set_notification_settings_impl(
+        197 => wire__crate__api__node__set_notification_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        197 => wire__crate__api__identity__set_peer_local_nickname_impl(
+        198 => wire__crate__api__identity__set_peer_local_nickname_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        198 => {
+        199 => {
             wire__crate__api__node__set_public_dht_addresses_impl(port, ptr, rust_vec_len, data_len)
         }
-        199 => {
+        200 => {
             wire__crate__api__node__set_public_dht_enabled_impl(port, ptr, rust_vec_len, data_len)
         }
-        200 => {
+        201 => {
             wire__crate__api__identity__set_self_nickname_impl(port, ptr, rust_vec_len, data_len)
         }
-        201 => wire__crate__api__shares__set_share_grant_impl(port, ptr, rust_vec_len, data_len),
-        202 => {
+        202 => wire__crate__api__shares__set_share_grant_impl(port, ptr, rust_vec_len, data_len),
+        203 => {
             wire__crate__api__shares__set_share_visibility_impl(port, ptr, rust_vec_len, data_len)
         }
-        203 => wire__crate__api__node__set_theme_impl(port, ptr, rust_vec_len, data_len),
-        204 => wire__crate__api__notices__settings_dht_addresses_not_saved_notice_impl(
+        204 => wire__crate__api__node__set_theme_impl(port, ptr, rust_vec_len, data_len),
+        205 => wire__crate__api__notices__settings_dht_addresses_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        205 => wire__crate__api__notices__settings_dht_mode_not_saved_notice_impl(
+        206 => wire__crate__api__notices__settings_dht_mode_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        206 => wire__crate__api__notices__settings_notification_not_saved_notice_impl(
+        207 => wire__crate__api__notices__settings_notification_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        207 => wire__crate__api__notices__settings_theme_not_saved_notice_impl(
+        208 => wire__crate__api__notices__settings_theme_not_saved_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        208 => wire__crate__api__notices__share__share_add_files_failed_notice_impl(
+        209 => wire__crate__api__notices__share__share_add_files_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        209 => wire__crate__api__notices__share__share_bind_folder_failed_notice_impl(
+        210 => wire__crate__api__notices__share__share_bind_folder_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        210 => wire__crate__api__notices__share__share_bind_folder_required_notice_impl(
+        211 => wire__crate__api__notices__share__share_bind_folder_required_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        211 => wire__crate__api__notices__share__share_clear_folder_failed_notice_impl(
+        212 => wire__crate__api__notices__share__share_clear_folder_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        212 => wire__crate__api__notices__share__share_create_failed_notice_impl(
+        213 => wire__crate__api__notices__share__share_create_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        213 => wire__crate__api__notices__share__share_created_notice_impl(
+        214 => wire__crate__api__notices__share__share_created_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        215 => wire__crate__api__notices__share__share_delete_confirm_title_impl(
+        216 => wire__crate__api__notices__share__share_delete_confirm_title_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        216 => wire__crate__api__notices__share__share_delete_failed_notice_impl(
+        217 => wire__crate__api__notices__share__share_delete_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        217 => wire__crate__api__notices__share__share_deleted_notice_impl(
+        218 => wire__crate__api__notices__share__share_deleted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        218 => wire__crate__api__notices__share__share_deletion_submitted_notice_impl(
+        219 => wire__crate__api__notices__share__share_deletion_submitted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        219 => wire__crate__api__notices__share__share_discovered_add_failed_notice_impl(
+        220 => wire__crate__api__notices__share__share_discovered_add_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        220 => wire__crate__api__notices__share__share_discovered_added_notice_impl(
+        221 => wire__crate__api__notices__share__share_discovered_added_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        221 => wire__crate__api__notices__share__share_discovery_no_offers_placeholder_impl(
+        222 => wire__crate__api__notices__share__share_discovery_no_offers_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        222 => wire__crate__api__notices__share__share_discovery_no_peers_placeholder_impl(
+        223 => wire__crate__api__notices__share__share_discovery_no_peers_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        223 => wire__crate__api__notices__share__share_discovery_request_failed_notice_impl(
+        224 => wire__crate__api__notices__share__share_discovery_request_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        224 => wire__crate__api__notices__share__share_discovery_requested_notice_impl(
+        225 => wire__crate__api__notices__share__share_discovery_requested_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        225 => wire__crate__api__notices__share__share_grant_revoke_failed_notice_impl(
+        226 => wire__crate__api__notices__share__share_grant_revoke_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        226 => wire__crate__api__notices__share__share_grant_set_failed_notice_impl(
+        227 => wire__crate__api__notices__share__share_grant_set_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        227 => wire__crate__api__notices__share__share_initial_revision_no_previous_notice_impl(
+        228 => wire__crate__api__notices__share__share_initial_revision_no_previous_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        232 => wire__crate__api__notices__share__share_local_root_not_bound_impl(
+        233 => wire__crate__api__notices__share__share_local_root_not_bound_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        233 => wire__crate__api__notices__share__share_manifest_empty_notice_impl(
+        234 => wire__crate__api__notices__share__share_manifest_empty_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        235 => wire__crate__api__notices__share__share_manifest_refresh_required_notice_impl(
+        236 => wire__crate__api__notices__share__share_manifest_refresh_required_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        236 => wire__crate__api__notices__share__share_manifest_request_failed_notice_impl(
+        237 => wire__crate__api__notices__share__share_manifest_request_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        237 => wire__crate__api__notices__share__share_manifest_requested_notice_impl(
+        238 => wire__crate__api__notices__share__share_manifest_requested_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        238 => wire__crate__api__notices__share__share_manifest_stale_for_publish_notice_impl(
+        239 => wire__crate__api__notices__share__share_manifest_stale_for_publish_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        240 => wire__crate__api__notices__share__share_network_no_peers_placeholder_impl(
+        241 => wire__crate__api__notices__share__share_network_no_peers_placeholder_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        241 => wire__crate__api__notices__share__share_offer_build_failed_notice_impl(
+        242 => wire__crate__api__notices__share__share_offer_build_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        242 => wire__crate__api__notices__share__share_pick_files_failed_notice_impl(
+        243 => wire__crate__api__notices__share__share_pick_files_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        243 => wire__crate__api__notices__share__share_pick_folder_failed_notice_impl(
+        244 => wire__crate__api__notices__share__share_pick_folder_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        245 => wire__crate__api__notices__share__share_publish_failed_notice_impl(
+        246 => wire__crate__api__notices__share__share_publish_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        246 => wire__crate__api__notices__share__share_publish_peer_required_notice_impl(
+        247 => wire__crate__api__notices__share__share_publish_peer_required_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        247 => wire__crate__api__notices__share__share_publish_select_files_hint_impl(
+        248 => wire__crate__api__notices__share__share_publish_select_files_hint_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        248 => wire__crate__api__notices__share__share_readvertise_failed_notice_impl(
+        249 => wire__crate__api__notices__share__share_readvertise_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        249 => wire__crate__api__notices__share__share_readvertised_notice_impl(
+        250 => wire__crate__api__notices__share__share_readvertised_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        250 => wire__crate__api__notices__share__share_rename_peer_required_notice_impl(
+        251 => wire__crate__api__notices__share__share_rename_peer_required_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        251 => wire__crate__api__notices__share__share_rename_submitted_notice_impl(
+        252 => wire__crate__api__notices__share__share_rename_submitted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        252 => wire__crate__api__notices__share__share_revision_submitted_notice_impl(
+        253 => wire__crate__api__notices__share__share_revision_submitted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        253 => wire__crate__api__notices__share__share_snapshot_failed_notice_impl(
+        254 => wire__crate__api__notices__share__share_snapshot_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        254 => wire__crate__api__notices__share__share_snapshot_submitted_notice_impl(
+        255 => wire__crate__api__notices__share__share_snapshot_submitted_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        255 => wire__crate__api__notices__share__share_upload_file_failed_notice_impl(
+        256 => wire__crate__api__notices__share__share_upload_file_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        256 => wire__crate__api__notices__share__share_upload_no_bytes_notice_impl(
+        257 => wire__crate__api__notices__share__share_upload_no_bytes_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        257 => wire__crate__api__notices__share__share_visibility_change_failed_notice_impl(
+        258 => wire__crate__api__notices__share__share_visibility_change_failed_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        258 => wire__crate__api__notices__share__share_visibility_notice_impl(
+        259 => wire__crate__api__notices__share__share_visibility_notice_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        260 => wire__crate__api__shares__snapshot_share_impl(port, ptr, rust_vec_len, data_len),
-        264 => wire__crate__api__identity__start_call_impl(port, ptr, rust_vec_len, data_len),
-        265 => wire__crate__api__identity__start_call_media_impl(port, ptr, rust_vec_len, data_len),
-        266 => wire__crate__api__node__start_node_impl(port, ptr, rust_vec_len, data_len),
-        267 => wire__crate__api__node__start_node_auto_impl(port, ptr, rust_vec_len, data_len),
-        268 => wire__crate__api__identity__stop_call_media_impl(port, ptr, rust_vec_len, data_len),
-        269 => wire__crate__api__node__stop_node_impl(port, ptr, rust_vec_len, data_len),
-        270 => wire__crate__api__identity__toggle_reaction_impl(port, ptr, rust_vec_len, data_len),
-        271 => wire__crate__api__messaging__unblock_peer_impl(port, ptr, rust_vec_len, data_len),
-        272 => {
+        261 => wire__crate__api__shares__snapshot_share_impl(port, ptr, rust_vec_len, data_len),
+        265 => wire__crate__api__identity__start_call_impl(port, ptr, rust_vec_len, data_len),
+        266 => wire__crate__api__identity__start_call_media_impl(port, ptr, rust_vec_len, data_len),
+        267 => wire__crate__api__node__start_node_impl(port, ptr, rust_vec_len, data_len),
+        268 => wire__crate__api__node__start_node_auto_impl(port, ptr, rust_vec_len, data_len),
+        269 => wire__crate__api__identity__stop_call_media_impl(port, ptr, rust_vec_len, data_len),
+        270 => wire__crate__api__node__stop_node_impl(port, ptr, rust_vec_len, data_len),
+        271 => wire__crate__api__identity__toggle_reaction_impl(port, ptr, rust_vec_len, data_len),
+        272 => wire__crate__api__messaging__unblock_peer_impl(port, ptr, rust_vec_len, data_len),
+        273 => {
             wire__crate__api__notices__unread_count_label_impl(port, ptr, rust_vec_len, data_len)
         }
-        273 => wire__crate__api__identity__validate_emoji_impl(port, ptr, rust_vec_len, data_len),
-        274 => {
+        274 => wire__crate__api__identity__validate_emoji_impl(port, ptr, rust_vec_len, data_len),
+        275 => {
             wire__crate__api__identity__validate_nickname_impl(port, ptr, rust_vec_len, data_len)
         }
         _ => unreachable!(),
@@ -11982,47 +12067,47 @@ fn pde_ffi_dispatcher_sync_impl(
         163 => wire__crate__mobile_api__preview_line_impl(ptr, rust_vec_len, data_len),
         166 => wire__crate__mobile_api__quoted_header_impl(ptr, rust_vec_len, data_len),
         171 => wire__crate__mobile_api__reply_draft_impl(ptr, rust_vec_len, data_len),
-        183 => wire__crate__mobile_api__select_connected_peer_impl(ptr, rust_vec_len, data_len),
-        190 => wire__crate__api__notices__service_not_running_placeholder_impl(
+        184 => wire__crate__mobile_api__select_connected_peer_impl(ptr, rust_vec_len, data_len),
+        191 => wire__crate__api__notices__service_not_running_placeholder_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        214 => wire__crate__api__notices__share__share_delete_confirm_body_impl(
+        215 => wire__crate__api__notices__share__share_delete_confirm_body_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        228 => wire__crate__api__shares__share_kind_label_impl(ptr, rust_vec_len, data_len),
-        229 => wire__crate__api__notices__share__share_last_event_label_impl(
+        229 => wire__crate__api__shares__share_kind_label_impl(ptr, rust_vec_len, data_len),
+        230 => wire__crate__api__notices__share__share_last_event_label_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        230 => wire__crate__api__shares__share_list_meta_impl(ptr, rust_vec_len, data_len),
-        231 => wire__crate__api__shares__share_local_root_label_impl(ptr, rust_vec_len, data_len),
-        234 => wire__crate__api__notices__share__share_manifest_empty_placeholder_impl(
+        231 => wire__crate__api__shares__share_list_meta_impl(ptr, rust_vec_len, data_len),
+        232 => wire__crate__api__shares__share_local_root_label_impl(ptr, rust_vec_len, data_len),
+        235 => wire__crate__api__notices__share__share_manifest_empty_placeholder_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        239 => wire__crate__api__shares__share_mode_label_impl(ptr, rust_vec_len, data_len),
-        244 => wire__crate__api__shares__share_public_write_label_impl(ptr, rust_vec_len, data_len),
-        259 => wire__crate__mobile_api__short_id_tail_impl(ptr, rust_vec_len, data_len),
-        261 => wire__crate__mobile_api__sort_contacts_impl(ptr, rust_vec_len, data_len),
-        262 => wire__crate__mobile_api__sort_devices_impl(ptr, rust_vec_len, data_len),
-        263 => wire__crate__mobile_api__sort_peer_ids_impl(ptr, rust_vec_len, data_len),
-        275 => wire__crate__api__location__web_acceleration_indicates_motion_impl(
+        240 => wire__crate__api__shares__share_mode_label_impl(ptr, rust_vec_len, data_len),
+        245 => wire__crate__api__shares__share_public_write_label_impl(ptr, rust_vec_len, data_len),
+        260 => wire__crate__mobile_api__short_id_tail_impl(ptr, rust_vec_len, data_len),
+        262 => wire__crate__mobile_api__sort_contacts_impl(ptr, rust_vec_len, data_len),
+        263 => wire__crate__mobile_api__sort_devices_impl(ptr, rust_vec_len, data_len),
+        264 => wire__crate__mobile_api__sort_peer_ids_impl(ptr, rust_vec_len, data_len),
+        276 => wire__crate__api__location__web_acceleration_indicates_motion_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        276 => wire__crate__api__location__web_location_unavailable_reason_impl(
+        277 => wire__crate__api__location__web_location_unavailable_reason_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        277 => wire__crate__api__location__web_motion_acceleration_threshold_impl(
+        278 => wire__crate__api__location__web_motion_acceleration_threshold_impl(
             ptr,
             rust_vec_len,
             data_len,
@@ -12141,6 +12226,33 @@ impl flutter_rust_bridge::IntoIntoDart<crate::mobile_node::ChatMessageOrigin>
     for crate::mobile_node::ChatMessageOrigin
 {
     fn into_into_dart(self) -> crate::mobile_node::ChatMessageOrigin {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::mobile_node::ChatSearchResult {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.message_id.into_into_dart().into_dart(),
+            self.is_group.into_into_dart().into_dart(),
+            self.group_id.into_into_dart().into_dart(),
+            self.peer_id.into_into_dart().into_dart(),
+            self.sender_label.into_into_dart().into_dart(),
+            self.snippet.into_into_dart().into_dart(),
+            self.timestamp.into_into_dart().into_dart(),
+            self.sent.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::mobile_node::ChatSearchResult
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::mobile_node::ChatSearchResult>
+    for crate::mobile_node::ChatSearchResult
+{
+    fn into_into_dart(self) -> crate::mobile_node::ChatSearchResult {
         self
     }
 }
@@ -13290,6 +13402,20 @@ impl SseEncode for crate::mobile_node::ChatMessageOrigin {
     }
 }
 
+impl SseEncode for crate::mobile_node::ChatSearchResult {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.message_id, serializer);
+        <bool>::sse_encode(self.is_group, serializer);
+        <Option<String>>::sse_encode(self.group_id, serializer);
+        <Option<String>>::sse_encode(self.peer_id, serializer);
+        <String>::sse_encode(self.sender_label, serializer);
+        <String>::sse_encode(self.snippet, serializer);
+        <String>::sse_encode(self.timestamp, serializer);
+        <bool>::sse_encode(self.sent, serializer);
+    }
+}
+
 impl SseEncode for crate::mobile_api::ContactFilterInput {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -13434,6 +13560,16 @@ impl SseEncode for Vec<crate::mobile_node::ChatMessage> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::mobile_node::ChatMessage>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::mobile_node::ChatSearchResult> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::mobile_node::ChatSearchResult>::sse_encode(item, serializer);
         }
     }
 }

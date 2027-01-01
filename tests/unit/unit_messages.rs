@@ -683,3 +683,75 @@ fn mark_broadcast_viewed_on_empty_history_switches_to_id_mode() {
         assert_eq!(broadcast_unread_count(), 1);
     });
 }
+
+#[test]
+#[serial(db)]
+fn search_chat_rows_scopes_escapes_and_skips_tombstones() {
+    with_test_db(|| {
+        save_message("hello broadcast", None, crate::CHAT_TOPIC, false, None).expect("save");
+        save_message("no match here", None, "other-topic", false, None).expect("save");
+        save_message(
+            "secret hello dm",
+            Some("peer-a"),
+            crate::CHAT_TOPIC,
+            true,
+            Some("peer-b"),
+        )
+        .expect("save dm");
+
+        // Broadcast scope: case-insensitive, chat topic only.
+        let hits = search_chat_rows(ChatSearchScope::Broadcast, "HELLO", 50).expect("search");
+        assert_eq!(hits.len(), 1, "topic-isolated case-insensitive match");
+        assert_eq!(hits[0].content, "hello broadcast");
+
+        // DM scope is isolated from broadcasts and keyed on the partner.
+        let dm_hits = search_chat_rows(ChatSearchScope::Direct("peer-b"), "hello", 50).expect("dm");
+        assert_eq!(dm_hits.len(), 1);
+        assert_eq!(dm_hits[0].content, "secret hello dm");
+        assert!(
+            search_chat_rows(ChatSearchScope::Direct("peer-z"), "hello", 50)
+                .expect("other partner")
+                .is_empty()
+        );
+
+        // A blank needle never matches everything.
+        assert!(
+            search_chat_rows(ChatSearchScope::Broadcast, "   ", 50)
+                .expect("blank")
+                .is_empty()
+        );
+
+        // Wildcards in the needle match literally.
+        save_message("100% sure", None, crate::CHAT_TOPIC, false, None).expect("save pct");
+        let pct = search_chat_rows(ChatSearchScope::Broadcast, "0%", 50).expect("pct");
+        assert_eq!(pct.len(), 1);
+        assert_eq!(pct[0].content, "100% sure");
+        assert!(
+            search_chat_rows(ChatSearchScope::Broadcast, "_", 50)
+                .expect("underscore")
+                .is_empty(),
+            "a bare `_` wildcard must not match every single char"
+        );
+
+        // The cap applies to the newest matches, returned oldest-first.
+        save_message("hello two", None, crate::CHAT_TOPIC, false, None).expect("save 2");
+        let third =
+            save_message("hello three", None, crate::CHAT_TOPIC, false, None).expect("save 3");
+        let bounded = search_chat_rows(ChatSearchScope::Broadcast, "hello", 2).expect("bound");
+        let ids: Vec<i32> = bounded.iter().map(|m| m.id).collect();
+        assert_eq!(bounded.len(), 2, "newest-cap keeps two of three matches");
+        assert_eq!(ids[1], third.id, "newest match present, oldest-first order");
+
+        // Tombstoned rows are skipped.
+        let doomed =
+            save_message("hello doomed", None, crate::CHAT_TOPIC, false, None).expect("doomed");
+        mark_message_sent(doomed.id).expect("mark sent");
+        mark_message_deleted(doomed.id).expect("delete");
+        let after_delete =
+            search_chat_rows(ChatSearchScope::Broadcast, "hello", 50).expect("after delete");
+        assert!(
+            !after_delete.iter().any(|m| m.id == doomed.id),
+            "locally deleted rows must not surface in search"
+        );
+    });
+}

@@ -14,7 +14,7 @@ import 'shares.dart';
 // These functions are ignored because they are not marked as `pub`: `blocking_send_cmd`, `lock_node_mutex`, `queue_share_command`, `queue_swarm_command`, `save_outgoing_broadcast_attached`, `save_outgoing_dm_attached`, `start_node_impl`, `start_tox_interop_if_enabled`, `stop_tox_interop_if_enabled`, `try_send_cmd`, `with_cmd_tx`
 // These functions are ignored because they have generic arguments: `serialize_offer`, `serialize_offer`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `IncomingMessageData`, `MobileNode`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `dial_peer`, `disconnect_peer`, `get_known_peers`, `load_broadcast_messages`, `load_dm_messages`, `lookup_peer`, `save_incoming_message`, `save_outgoing_broadcast`, `save_outgoing_dm`, `start_node_auto`, `start_node`, `stop_node`
 
 /// Absolute on-disk path for a received attachment's blob (files lane §12).
@@ -162,6 +162,75 @@ class ChatMessageOrigin {
       other is ChatMessageOrigin &&
           runtimeType == other.runtimeType &&
           isBroadcast == other.isBroadcast &&
+          sent == other.sent;
+}
+
+/// One message-history search hit, shared by the Flutter/web search
+/// surfaces. Every display string (sender label, snippet, timestamp) is
+/// produced by Rust from the canonical chat formatting rules, so a frontend
+/// only renders rows and never rebuilds them.
+class ChatSearchResult {
+  /// DB row id of the hit (`messages` or `group_messages`).
+  final int messageId;
+
+  /// True when the hit is a `group_messages` row.
+  final bool isGroup;
+
+  /// Group id of a group hit (`None` otherwise).
+  final String? groupId;
+
+  /// Sender peer id (incoming) or conversation partner (outgoing DM);
+  /// `None` for our own broadcast rows.
+  final String? peerId;
+
+  /// Canonical sender display label (nickname → `Me` for own rows →
+  /// short peer-id tail → `Unknown`).
+  final String senderLabel;
+
+  /// Body rendered exactly like a transcript row (attachment chip for
+  /// attachment-only rows, edited marker, `[e2e] ` prefix when sealed).
+  final String snippet;
+
+  /// `HH:MM` send time when recorded, else the stored timestamp.
+  final String timestamp;
+
+  /// True when this row was sent by us.
+  final bool sent;
+
+  const ChatSearchResult({
+    required this.messageId,
+    required this.isGroup,
+    this.groupId,
+    this.peerId,
+    required this.senderLabel,
+    required this.snippet,
+    required this.timestamp,
+    required this.sent,
+  });
+
+  @override
+  int get hashCode =>
+      messageId.hashCode ^
+      isGroup.hashCode ^
+      groupId.hashCode ^
+      peerId.hashCode ^
+      senderLabel.hashCode ^
+      snippet.hashCode ^
+      timestamp.hashCode ^
+      sent.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ChatSearchResult &&
+          runtimeType == other.runtimeType &&
+          messageId == other.messageId &&
+          isGroup == other.isGroup &&
+          groupId == other.groupId &&
+          peerId == other.peerId &&
+          senderLabel == other.senderLabel &&
+          snippet == other.snippet &&
+          timestamp == other.timestamp &&
           sent == other.sent;
 }
 

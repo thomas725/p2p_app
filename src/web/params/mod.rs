@@ -54,6 +54,17 @@ pub struct EditMessageParams {
     pub content: String,
 }
 
+/// History search over one conversation: `group_id` wins, then `peer_id`,
+/// both absent means the broadcast chat.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SearchChatMessagesParams {
+    pub peer_id: Option<String>,
+    pub group_id: Option<String>,
+    pub query: String,
+    pub limit: i64,
+}
+
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupLimitParams {

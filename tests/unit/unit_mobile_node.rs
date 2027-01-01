@@ -1294,3 +1294,95 @@ fn test_save_outgoing_group_errors_when_node_not_running() {
         "message was saved locally before queue attempt"
     );
 }
+
+#[test]
+#[serial(db)]
+fn test_search_chat_messages_facade_scopes_and_maps_rows() {
+    let _guard = p2p_app_test_support::test_db_lock()
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
+    let dir = tempfile::tempdir().expect("tempdir");
+    let db_url = dir
+        .path()
+        .join("search.sqlite")
+        .to_string_lossy()
+        .into_owned();
+    crate::reset_db_url();
+    crate::db::set_db_url(&db_url);
+    crate::init_database().expect("init db");
+
+    // Broadcast, DM and group rows all containing the needle.
+    let meta = crate::messages::MessageMeta {
+        sender_nickname: Some("alice".to_string()),
+        ..Default::default()
+    };
+    crate::save_message_with_meta(
+        "find me",
+        Some("peer-a"),
+        crate::CHAT_TOPIC,
+        false,
+        None,
+        meta,
+    )
+    .expect("save broadcast");
+    crate::save_message_with_meta(
+        "find me too",
+        Some("peer-a"),
+        crate::CHAT_TOPIC,
+        true,
+        Some("peer-b"),
+        crate::messages::MessageMeta::default(),
+    )
+    .expect("save dm");
+    let group = crate::groups::create_public_group("search").expect("create group");
+    crate::groups::save_incoming_group_message(
+        &group.group_id,
+        "peer-a",
+        "find me as well",
+        crate::groups::GroupMessageMeta {
+            sender_nickname: Some("alice".to_string()),
+            ..Default::default()
+        },
+    )
+    .expect("save group");
+
+    // Broadcast scope (both scope args None).
+    let broadcast =
+        super::search_chat_messages(None, None, "FIND".into(), 50).expect("broadcast search");
+    assert_eq!(broadcast.len(), 1);
+    assert!(!broadcast[0].is_group);
+    assert_eq!(broadcast[0].snippet, "find me");
+    assert_eq!(broadcast[0].sender_label, "alice");
+    assert!(!broadcast[0].sent);
+    assert!(!broadcast[0].timestamp.is_empty());
+
+    // DM scope keys on the partner.
+    let dm = super::search_chat_messages(Some("peer-b".into()), None, "find".into(), 50)
+        .expect("dm search");
+    assert_eq!(dm.len(), 1);
+    assert_eq!(dm[0].snippet, "find me too");
+    assert_eq!(dm[0].peer_id.as_deref(), Some("peer-a"));
+
+    // Group scope wins over the DM argument and carries the group id.
+    let group_hits = super::search_chat_messages(
+        Some("peer-b".into()),
+        Some(group.group_id.clone()),
+        "find".into(),
+        50,
+    )
+    .expect("group search");
+    assert_eq!(group_hits.len(), 1);
+    assert!(group_hits[0].is_group);
+    assert_eq!(
+        group_hits[0].group_id.as_deref(),
+        Some(group.group_id.as_str())
+    );
+    assert_eq!(group_hits[0].snippet, "find me as well");
+
+    // A blank query returns no rows on every scope.
+    assert!(
+        super::search_chat_messages(None, None, "  ".into(), 50)
+            .expect("blank")
+            .is_empty()
+    );
+}

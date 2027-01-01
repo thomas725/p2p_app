@@ -24,6 +24,25 @@ pub fn load_dm_messages(peer_id: String, limit: i64) -> Result<Vec<ChatMessage>,
     crate::mobile_node::load_dm_messages(peer_id, limit)
 }
 
+/// Search one conversation's stored history (broadcast, DM or group).
+///
+/// Scope selection: `group_id` wins, then `peer_id`, both `None` means the
+/// broadcast chat. Results are oldest-first display rows produced entirely by
+/// Rust (sender label, snippet, timestamp); a blank query returns no rows.
+/// `limit` clamps like the history loaders (a negative value means "every
+/// match").
+///
+/// # Errors
+/// Returns an error if the underlying query fails.
+pub fn search_chat_messages(
+    peer_id: Option<String>,
+    group_id: Option<String>,
+    query: String,
+    limit: i64,
+) -> Result<Vec<crate::mobile_node::ChatSearchResult>, String> {
+    crate::mobile_node::search_chat_messages(peer_id, group_id, query, limit)
+}
+
 /// Count unread broadcasts for the "N new" badge.
 ///
 /// The marker lives in Rust `app_settings` so TUI, Flutter and web agree after

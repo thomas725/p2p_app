@@ -14,6 +14,7 @@ use crate::generated::schema::{group_members, group_messages, groups, message_re
 use color_eyre::eyre::Context;
 use diesel::{
     ExpressionMethods, OptionalExtension, QueryDsl, RunQueryDsl as _, SelectableHelper as _,
+    expression_methods::{EscapeExpressionMethods, TextExpressionMethods},
 };
 
 /// Optional metadata for a group message (mirrors [`crate::messages::MessageMeta`]).
@@ -453,6 +454,39 @@ pub fn load_group_messages(group_id: &str, limit: usize) -> color_eyre::Result<V
         .select(GroupMessage::as_select())
         .load(conn)
         .wrap_err("failed to load group messages")
+}
+
+/// Case-insensitive substring search over one group's stored bodies.
+///
+/// Same contract as [`crate::messages::search_chat_rows`]: SQLite `LIKE`
+/// (ASCII case-insensitive) with the needle's wildcards escaped, tombstones
+/// excluded, the cap applied to the *newest* matches, oldest-first result. A
+/// blank needle returns no rows.
+///
+/// # Errors
+/// Returns an error if the database query fails.
+pub fn search_group_messages(
+    group_id: &str,
+    needle: &str,
+    limit: usize,
+) -> color_eyre::Result<Vec<GroupMessage>> {
+    if needle.trim().is_empty() {
+        return Ok(Vec::new());
+    }
+    let pattern = crate::fmt::like_pattern(needle);
+    let conn = &mut crate::sqlite_connect()?;
+    let mut rows = group_messages::table
+        .filter(group_messages::group_id.eq(group_id))
+        .filter(group_messages::deleted_at.is_null())
+        .filter(group_messages::content.like(pattern).escape('\\'))
+        .order_by(group_messages::created_at.desc())
+        .then_order_by(group_messages::id.desc())
+        .limit(crate::usize_limit_to_i64(limit))
+        .select(GroupMessage::as_select())
+        .load(conn)
+        .wrap_err("failed to search group messages")?;
+    rows.reverse();
+    Ok(rows)
 }
 
 #[cfg(test)]

@@ -166,6 +166,23 @@ pub fn unread_count_label(count: usize) -> Option<String> {
     }
 }
 
+/// SQLite `LIKE` pattern (`%needle%`) that matches the needle *literally*:
+/// `%`, `_` and `\` are escaped so a query containing wildcards cannot widen
+/// the search. The paired diesel expression must carry `.escape('\\')`.
+#[must_use]
+pub fn like_pattern(needle: &str) -> String {
+    let mut out = String::with_capacity(needle.len().saturating_add(2));
+    out.push('%');
+    for ch in needle.chars() {
+        if matches!(ch, '%' | '_' | '\\') {
+            out.push('\\');
+        }
+        out.push(ch);
+    }
+    out.push('%');
+    out
+}
+
 /// The last 3 characters of a peer ID, used as a human-friendly `(suffix)` hint beside a nickname.
 ///
 /// Taking the *tail* (like Git short hashes) reads as a distinctive end marker
