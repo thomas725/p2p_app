@@ -24,8 +24,10 @@ pub struct GcStats {
 /// store entries nothing can use any more.
 ///
 /// Two classes are swept:
-/// - **Incomplete**: `.part` partials from interrupted pulls (crashes, aborted
-///   transfers) with no transfer in flight backing them.
+/// - **Incomplete**: `.part` partials from abandoned pulls (crashes, aborted
+///   transfers) with no transfer in flight and no stored reference backing
+///   them — a message or share manifest still wanting the blob keeps its
+///   partial alive as resumable progress.
 /// - **Overwritten/orphaned**: full blobs no live message references (superseded
 ///   content after a DB reset or message loss), blobs detached from their
 ///   `files` row, and `files` rows whose blob is missing on disk.
@@ -48,12 +50,16 @@ pub fn gc<S: std::hash::BuildHasher>(
     })
 }
 
-/// Remove every `.part` partial whose `file_id` has no transfer in flight and
-/// that is older than `grace`; returns how many were deleted.
+/// Remove every `.part` partial whose `file_id` has no transfer in flight, is
+/// not referenced by any stored message or share manifest, and is older than
+/// `grace`; returns how many were deleted. Referenced partials are resumable
+/// progress (a killed process leaves the bytes; the next pull continues from
+/// the last chunk), so they survive until their reference disappears.
 fn sweep_incomplete_parts<S: std::hash::BuildHasher>(
     active: &HashSet<String, S>,
     grace: Duration,
 ) -> color_eyre::Result<usize> {
+    let referenced = referenced_file_ids()?;
     let mut removed = 0usize;
     for entry in std::fs::read_dir(files_dir()?).wrap_err("failed to scan attachment store")? {
         let entry = entry.wrap_err("failed to read attachment store entry")?;
@@ -61,7 +67,10 @@ fn sweep_incomplete_parts<S: std::hash::BuildHasher>(
         let Some(file_id) = name.strip_suffix(".part") else {
             continue;
         };
-        if active.contains(file_id) || !blob_older_than(entry.path().as_path(), grace) {
+        if active.contains(file_id)
+            || referenced.contains(file_id)
+            || !blob_older_than(entry.path().as_path(), grace)
+        {
             continue;
         }
         if std::fs::remove_file(entry.path()).is_ok() {

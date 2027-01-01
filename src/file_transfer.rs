@@ -368,18 +368,34 @@ async fn handle_file_transfer_response(
             ) {
                 return;
             }
-            // A zero-length file completes immediately.
-            if size == 0 {
-                let receiving = receiving_files()
+            // A resumed `.part` may already hold every advertised byte (a
+            // killed process after the last chunk, before `finalize`), and a
+            // zero-length file completes immediately: both finish without
+            // requesting any chunk.
+            let progress = {
+                let transfers = receiving_files()
                     .lock()
-                    .unwrap_or_else(PoisonError::into_inner)
-                    .remove(&file_id)
-                    .map(|transfer| transfer.file);
-                if let Some(receiving) = receiving {
-                    finish_received_file(receiving, peer_id_str, event_tx).await;
+                    .unwrap_or_else(PoisonError::into_inner);
+                transfers
+                    .get(&file_id)
+                    .map(|transfer| transfer.file.received)
+            };
+            match progress {
+                Some(received) if received >= size => {
+                    let receiving = receiving_files()
+                        .lock()
+                        .unwrap_or_else(PoisonError::into_inner)
+                        .remove(&file_id)
+                        .map(|transfer| transfer.file);
+                    if let Some(receiving) = receiving {
+                        finish_received_file(receiving, peer_id_str, event_tx).await;
+                    }
                 }
-            } else {
-                request_file_chunk(swarm, &peer, &file_id, 0);
+                Some(received) => {
+                    let first_chunk = received.div_euclid(crate::files::FILE_CHUNK_SIZE);
+                    request_file_chunk(swarm, &peer, &file_id, first_chunk);
+                }
+                None => {}
             }
         }
         "chunk" => {

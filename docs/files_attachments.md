@@ -258,7 +258,9 @@ feature (part of `default` and `mobile`) is the enable/disable knob — disabled
 the store never deletes anything.
 
 - `files::gc(active, grace)` sweeps two classes: **incomplete** `.part` partials
-  of interrupted pulls (no transfer in flight for them) and **overwritten /
+  of abandoned pulls (no transfer in flight *and* no stored reference for
+  them — a message or share manifest still wanting the blob keeps its
+  partial alive as resumable progress) and **overwritten /
   orphaned** full blobs no live message references (superseded after DB reset /
   message loss), blobs detached from their `files` row, and `files` rows whose
   blob is missing on disk.
@@ -269,12 +271,14 @@ the store never deletes anything.
 - Runs at startup in both frontends (TUI `main_loop.rs`, mobile
   `start_node_impl`). In-flight transfers are excluded by the active `file_id`
   set; blobs younger than `files::GC_GRACE` (1 min) are skipped.
-- A transfer interrupted mid-run keeps its `.part` until the next restart clears
-  the in-flight map; the restart sweep then removes it as stale. Independently
-  of GC, starting a fresh receive for the same content address discards any
-  leftover `.part` in `ReceivingFile::new` — so a crash plus a fast restart
-  (inside `GC_GRACE`) cannot append new chunks after stale bytes and fail the
-  final hash check.
+- Interrupted pulls **resume**: a `.part` left by a killed process is picked
+  back up in `ReceivingFile::new` when its length is chunk-aligned and within
+  the advertised size — the pull continues from `received / FILE_CHUNK_SIZE`
+  and `finalize` still hash-verifies the assembled blob. A misaligned (torn
+  append) or oversized partial cannot be trusted and is discarded, restarting
+  from chunk 0. The GC keeps a referenced `.part` alive until its message or
+  manifest reference disappears, so resume works across restarts, not just
+  inside the grace window.
 
 ## Open follow-ups
 
