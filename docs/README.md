@@ -19,6 +19,7 @@ Start here if you do not know which file to open.
 | [web_frontend.md](web_frontend.md) | The Flutter Web display client over a Rust node server | yes |
 | [files_attachments.md](files_attachments.md) | File attachments over chat (files lane) | yes |
 | [location_sharing.md](location_sharing.md) | DM location sharing/export: Rust-owned policy/text, frontend sensor duties | yes |
+| [device_id_rename_plan.md](device_id_rename_plan.md) | Staged `peer_id` → `device_id` rename plan (blast radius, compat constraints, order) | plan |
 | [identity.md](identity.md) | Users, devices, signed claims, and the contacts roster | yes |
 | [peer_discovery_by_id.md](peer_discovery_by_id.md) | Shipped public-DHT `PeerId` → address resolution, friend-request consent, and signed account proofs | yes (design) |
 | [e2e_encryption.md](e2e_encryption.md) | The end-to-end DM lane (US-042), its sealed store-and-forward outbox, threat model and limits | yes |
