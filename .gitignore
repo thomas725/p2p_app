@@ -1,6 +1,8 @@
 /target
 *.db
 *.db.lock
+*.db.key
+*.db.files
 **/__pycache__
 
 # NixOS dev dependencies direnv temp folder

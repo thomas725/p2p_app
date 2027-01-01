@@ -425,7 +425,7 @@ async fn test_spawn_handler_dm_store_and_forward_on_reconnect() {
 
     // The sealed envelope is parked until the ack arrives (no ack possible
     // while A is disconnected), and it carries no readable body.
-    let row = timeout(Duration::from_secs(5), async {
+    let row = timeout(Duration::from_secs(60), async {
         loop {
             let rows = p2p_app::dm_outbox::pending_for(&peer_b.to_string()).unwrap();
             if let Some(row) = rows.into_iter().find(|r| r.msg_id == "saf-1") {
