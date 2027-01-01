@@ -64,6 +64,27 @@ pub fn file_chip(attachment: &MessageAttachment) -> String {
     )
 }
 
+/// Whether an attachment should render as an image thumbnail.
+///
+/// Rust owns this presentation decision so both frontends (and future ones)
+/// agree: the MIME hint wins when present (`image/*` except SVG, which the
+/// platform image decoders don't rasterize inline); otherwise the filename
+/// extension decides (png/jpg/jpeg/gif/webp/bmp/avif).
+#[must_use]
+pub fn is_image_attachment(mime: Option<&str>, name: &str) -> bool {
+    if let Some(mime) = mime {
+        let mime = mime.trim().to_ascii_lowercase();
+        return mime.starts_with("image/") && mime != "image/svg+xml";
+    }
+    match name.rsplit('.').next() {
+        Some(ext) => matches!(
+            ext.to_ascii_lowercase().as_str(),
+            "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" | "avif"
+        ),
+        None => false,
+    }
+}
+
 /// Human-readable byte size: `512 B`, `1.5 KiB`, `64 MiB` — binary units
 /// (1 KiB = 1024 B), at most one decimal, trailing `.0` dropped.
 ///

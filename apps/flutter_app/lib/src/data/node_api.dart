@@ -290,6 +290,11 @@ abstract class NodeApi {
   /// privacy toggle is off.
   Future<bool> markGroupSeen({required String groupId, required String msgId});
 
+  /// Whether an attachment should render as an image thumbnail (Rust owns the
+  /// decision; synchronous like the other label helpers, with a local mirror
+  /// as the FRB-less/test fallback in [attachmentIsImageFallback]).
+  bool attachmentIsImageSync({String? mime, required String name});
+
   /// DHT/discovery mode: `off`, `public`, or `private`.
   Future<String> getDhtMode();
 
@@ -1301,6 +1306,24 @@ String noPendingFriendRequestsFallback() => 'No pending friend requests.';
 
 /// Fallback mirror of `src/fmt.rs::no_discovered_peers_placeholder` for FRB-less/test use.
 String noDiscoveredPeersFallback() => 'No discovered peers.';
+
+/// Fallback mirror of `files::is_image_attachment` for FRB-less/test use.
+bool attachmentIsImageFallback({String? mime, required String name}) {
+  if (mime != null) {
+    final m = mime.trim().toLowerCase();
+    return m.startsWith('image/') && m != 'image/svg+xml';
+  }
+  final ext = name.contains('.') ? name.split('.').last.toLowerCase() : '';
+  return const {
+    'png',
+    'jpg',
+    'jpeg',
+    'gif',
+    'webp',
+    'bmp',
+    'avif',
+  }.contains(ext);
+}
 
 /// Fallback mirror of `src/fmt.rs::no_contacts_yet_placeholder` for FRB-less/test use.
 String noContactsYetFallback() => 'No contacts yet.';

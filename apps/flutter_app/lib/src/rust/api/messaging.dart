@@ -350,6 +350,14 @@ String exportChatTranscript({
   limit: limit,
 );
 
+/// Whether an attachment should render as an image thumbnail (Raster formats
+/// only; SVG never renders inline). Rust owns the decision; the frontend
+/// only decodes the blob it is handed when this returns `true`.
+bool attachmentIsImage({String? mime, required String name}) => RustLib
+    .instance
+    .api
+    .crateApiMessagingAttachmentIsImage(mime: mime, name: name);
+
 /// Fields for persisting one incoming broadcast or DM.
 ///
 /// FRB 2.13 emits one Dart named argument per Rust parameter, so grouping the

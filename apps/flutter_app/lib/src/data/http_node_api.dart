@@ -1051,8 +1051,16 @@ class HttpNodeApi implements NodeApi {
           .toList();
 
   @override
-  Future<bool> markGroupSeen({required String groupId, required String msgId}) async =>
-      await _call('markGroupSeen', {'groupId': groupId, 'msgId': msgId}) as bool;
+  Future<bool> markGroupSeen({
+    required String groupId,
+    required String msgId,
+  }) async =>
+      await _call('markGroupSeen', {'groupId': groupId, 'msgId': msgId})
+          as bool;
+
+  @override
+  bool attachmentIsImageSync({String? mime, required String name}) =>
+      attachmentIsImageFallback(mime: mime, name: name);
 
   @override
   Future<String> dhtModeLabel({required String mode}) =>

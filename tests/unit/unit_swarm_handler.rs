@@ -421,6 +421,7 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendSeenReceipt { .. }
+        | SwarmCommand::SendGroupSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }
@@ -475,6 +476,7 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendSeenReceipt { .. }
+        | SwarmCommand::SendGroupSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }
@@ -547,6 +549,8 @@ fn test_is_nickname_only_group_msg_detects_name_update() {
         msg_id: None,
         attachment: None,
         reply_to: None,
+        ack_for: None,
+        seen_for: None,
     };
     assert!(is_nickname_only_group_msg(&msg));
 }
@@ -561,6 +565,8 @@ fn test_is_nickname_only_group_msg_rejects_real_messages() {
         msg_id: None,
         attachment: None,
         reply_to: None,
+        ack_for: None,
+        seen_for: None,
     };
     assert!(!is_nickname_only_group_msg(&crate::GroupMessage {
         content: "hello".into(),

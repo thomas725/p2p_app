@@ -5,10 +5,10 @@ use crate::{api, mobile_node};
 use serde_json::Value;
 
 use super::super::params::{
-    DeleteMessageParams, DmSeenMessageIdsParams, EditMessageParams, EmojiParams,
-    ExportChatTranscriptParams, LimitParams, MarkDmSeenParams, MsgIdParams, PeerLimitParams,
-    PreviewLineParams, ReactionParams, SaveIncomingParams, SearchChatMessagesParams, SendDmParams,
-    SendParams, ShortIdTailParams, TypingParams,
+    AttachmentIsImageParams, DeleteMessageParams, DmSeenMessageIdsParams, EditMessageParams,
+    EmojiParams, ExportChatTranscriptParams, LimitParams, MarkDmSeenParams, MsgIdParams,
+    PeerLimitParams, PreviewLineParams, ReactionParams, SaveIncomingParams,
+    SearchChatMessagesParams, SendDmParams, SendParams, ShortIdTailParams, TypingParams,
 };
 
 pub(super) fn messages(method: &str, params: Value) -> Result<Value, String> {
@@ -42,6 +42,10 @@ pub(super) fn messages(method: &str, params: Value) -> Result<Value, String> {
         "markDmSeen" => {
             let p: MarkDmSeenParams = parse(params)?;
             json(api::mark_dm_seen(p.peer_id, p.msg_id))
+        }
+        "attachmentIsImage" => {
+            let p: AttachmentIsImageParams = parse(params)?;
+            ok(api::attachment_is_image(p.mime, p.name))
         }
         "dmSeenMessageIds" => {
             let p: DmSeenMessageIdsParams = parse(params)?;

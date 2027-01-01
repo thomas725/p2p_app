@@ -98,7 +98,7 @@ class _AttachmentChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final chip = GestureDetector(
       onTap: onOpen,
       child: Container(
         margin: const EdgeInsets.only(top: 4),
@@ -134,6 +134,74 @@ class _AttachmentChip extends StatelessWidget {
           ],
         ),
       ),
+    );
+    // Image attachments get a decoded thumbnail above the chip (Rust owns
+    // the is-image decision); any resolution/decode failure degrades to the
+    // plain chip.
+    bool isImage = false;
+    try {
+      isImage = nodeApi.attachmentIsImageSync(
+        mime: attachment.mime,
+        name: attachment.name,
+      );
+    } catch (_) {
+      isImage = attachmentIsImageFallback(
+        mime: attachment.mime,
+        name: attachment.name,
+      );
+    }
+    if (!isImage) return chip;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _AttachmentThumb(
+          fileId: attachment.fileId,
+          remote: nodeApi.isRemoteTransport,
+        ),
+        chip,
+      ],
+    );
+  }
+}
+
+/// Decoded thumbnail for one image attachment. Resolves the blob location
+/// once; failures render nothing (the caller keeps the plain chip).
+class _AttachmentThumb extends StatefulWidget {
+  const _AttachmentThumb({required this.fileId, required this.remote});
+
+  final String fileId;
+  final bool remote;
+
+  @override
+  State<_AttachmentThumb> createState() => _AttachmentThumbState();
+}
+
+class _AttachmentThumbState extends State<_AttachmentThumb> {
+  String? _location;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolve();
+  }
+
+  Future<void> _resolve() async {
+    try {
+      final location = await nodeApi.resolveAttachmentLocation(widget.fileId);
+      if (mounted) setState(() => _location = location);
+    } catch (_) {
+      // No blob (yet): the chip alone is the honest affordance.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final location = _location;
+    if (location == null) return const SizedBox.shrink();
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: thumbnailImage(location, remote: widget.remote),
     );
   }
 }

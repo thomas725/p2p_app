@@ -65,6 +65,14 @@ pub struct SearchChatMessagesParams {
     pub limit: i64,
 }
 
+/// Image-thumbnail decision for one attachment descriptor.
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AttachmentIsImageParams {
+    pub mime: Option<String>,
+    pub name: String,
+}
+
 /// Group read receipt (kind-4 "seen"): viewed group message id.
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

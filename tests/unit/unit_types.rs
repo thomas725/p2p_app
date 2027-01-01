@@ -131,6 +131,7 @@ fn test_swarm_command_publish() {
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendSeenReceipt { .. }
+        | SwarmCommand::SendGroupSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }
@@ -180,6 +181,7 @@ fn test_swarm_command_send_dm() {
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendSeenReceipt { .. }
+        | SwarmCommand::SendGroupSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }
@@ -269,6 +271,7 @@ fn test_swarm_command_clone() {
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendSeenReceipt { .. }
+        | SwarmCommand::SendGroupSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }

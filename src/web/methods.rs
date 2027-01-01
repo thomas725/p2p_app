@@ -76,6 +76,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "exportChatTranscript"
         | "markDmSeen"
         | "dmSeenMessageIds"
+        | "attachmentIsImage"
         | "deleteMessage"
         | "editMessage"
         | "sendTyping"

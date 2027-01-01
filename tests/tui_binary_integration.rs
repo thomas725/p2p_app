@@ -89,6 +89,7 @@ fn test_swarm_command_variants() {
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
         | SwarmCommand::SendSeenReceipt { .. }
+        | SwarmCommand::SendGroupSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }

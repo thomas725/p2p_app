@@ -840,6 +840,7 @@ fn documented_params_methods_are_routed() {
         "searchChatMessages",
         "exportChatTranscript",
         "markDmSeen",
+        "attachmentIsImage",
         "markGroupSeen",
         "dmSeenMessageIds",
         "setReadReceipts",

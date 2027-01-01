@@ -902,11 +902,18 @@ class FakeNodeApi implements NodeApi {
   final List<(String, String)> markGroupSeenCalls = [];
 
   @override
-  Future<bool> markGroupSeen({required String groupId, required String msgId}) async {
+  Future<bool> markGroupSeen({
+    required String groupId,
+    required String msgId,
+  }) async {
     _record('markGroupSeen', msgId);
     markGroupSeenCalls.add((groupId, msgId));
     return readReceipts;
   }
+
+  @override
+  bool attachmentIsImageSync({String? mime, required String name}) =>
+      attachmentIsImageFallback(mime: mime, name: name);
 
   @override
   Future<bool> getLanOnly() async {

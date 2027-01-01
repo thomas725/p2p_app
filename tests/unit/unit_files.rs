@@ -601,3 +601,20 @@ fn gc_removes_orphans_and_broken_rows_keeps_referenced() {
         assert!(!files_dir().expect("store").join(&rowless_id).exists());
     });
 }
+
+#[test]
+fn is_image_attachment_prefers_mime_then_extension() {
+    use super::is_image_attachment;
+    // MIME wins when present.
+    assert!(is_image_attachment(Some("image/png"), "photo.txt"));
+    assert!(is_image_attachment(Some("IMAGE/JPEG"), "photo.bin"));
+    assert!(!is_image_attachment(Some("text/plain"), "photo.png"));
+    assert!(!is_image_attachment(Some("image/svg+xml"), "icon.svg"));
+    assert!(!is_image_attachment(Some("application/pdf"), "doc.png"));
+    // Extension fallback when the hint is absent.
+    assert!(is_image_attachment(None, "photo.JPG"));
+    assert!(is_image_attachment(None, "anim.webp"));
+    assert!(!is_image_attachment(None, "notes.txt"));
+    assert!(!is_image_attachment(None, "noext"));
+    assert!(!is_image_attachment(None, "archive.tar.gz"));
+}

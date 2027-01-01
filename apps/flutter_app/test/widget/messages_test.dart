@@ -221,6 +221,62 @@ void main() {
     expect(find.byIcon(Icons.visibility_outlined), findsNothing);
   });
 
+  testWidgets('image attachments render a thumbnail above the chip', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi()
+      ..resolveAttachmentLocationOverride = (_) => '/tmp/photo.png';
+    nodeApi = fake;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MessageBubble(
+            message: chatMessage(
+              attachment: const MobileAttachment(
+                fileId: 'img-1',
+                name: 'photo.png',
+                size: 4096,
+                sizeLabel: '4 KiB',
+                chip: '[file] photo.png (4 KiB)',
+                mime: 'image/png',
+              ),
+            ),
+            isOwn: true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // The chip stays; the thumbnail widget is attempted above it (a missing
+    // file degrades to an empty box, never an error surface).
+    expect(find.text('[file] photo.png (4 KiB)'), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
+  });
+
+  testWidgets('non-image attachments never attempt a thumbnail', (
+    tester,
+  ) async {
+    final fake = FakeNodeApi();
+    nodeApi = fake;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MessageBubble(
+            message: chatMessage(attachment: liveAttachment),
+            isOwn: true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('[file] notes.txt (2 KiB)'), findsOneWidget);
+    expect(find.byType(Image), findsNothing);
+    expect(
+      fake.calls.where((c) => c.method == 'resolveAttachmentLocation'),
+      isEmpty,
+    );
+  });
+
   testWidgets('unconfirmed and incoming bubbles show no tick', (tester) async {
     await tester.pumpWidget(
       MaterialApp(

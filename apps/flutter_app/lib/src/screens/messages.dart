@@ -15,6 +15,7 @@ import 'package:p2p_app_flutter/src/util/ui_utils.dart';
 import 'package:p2p_app_flutter/src/util/text_prompt_dialog.dart';
 import 'package:p2p_app_flutter/src/util/chat_placeholders.dart';
 import 'package:p2p_app_flutter/src/util/chat_export.dart';
+import 'package:p2p_app_flutter/src/util/thumbnail_image.dart';
 
 part 'messages_bubble_widgets.dart';
 part 'broadcast_chat.dart';

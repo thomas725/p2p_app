@@ -418,3 +418,12 @@ pub fn export_chat_transcript(
     crate::export::chat_transcript_text(peer_id.as_deref(), group_id.as_deref(), limit_usize)
         .map_err(|e| e.to_string())
 }
+
+/// Whether an attachment should render as an image thumbnail (Raster formats
+/// only; SVG never renders inline). Rust owns the decision; the frontend
+/// only decodes the blob it is handed when this returns `true`.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn attachment_is_image(mime: Option<String>, name: String) -> bool {
+    crate::files::is_image_attachment(mime.as_deref(), &name)
+}
