@@ -156,17 +156,6 @@ From the 2027-01-01 gap analysis above (context there):
 - [ ] **Chat transcript export** (text/JSON) beyond the location GPX export —
   Rust-owned formatter, both frontends.
 - [ ] **Image thumbnails in Flutter chat bubbles** (TUI stays chip-only).
-- [ ] **Swarm e2e flake under full-suite parallel load** —
-  `test_spawn_handler_dm_store_and_forward_on_reconnect` times out on its 60 s
-  delivery wait when all 21 swarm tests run in parallel on a many-core box
-  (passes in isolation, twice verified 2027-01-01). The handler log shows
-  `Failed to record DM retry attempt: failed to read DM attempt count` —
-  SQLite contention is the likely cause: `build_test_swarm_with_db_identity`
-  resolves the *default* DB (a shared `sqlite_1.db` in the repo root, which
-  also leaves a stray `sqlite_1.db.key` sidecar behind after runs) instead of
-  a per-test temp DB. Candidate fix: isolated DBs for the swarm e2e lane or
-  `serial_test` serialization of the spawn-handler tests.
-
 - [ ] **Rename `peer_id` to `device_id` across code/protocol/storage**: UI labels now say "Device ID" (peer id = per-install/device libp2p identity; user id = account). Rename the internal name everywhere later (Rust fields, DB columns/migrations, wire payloads, FRB/web, TUI/Flutter code, docs) to avoid coder confusion. Big compatibility touch — plan carefully.
 
 ### External messenger interoperability (WhatsApp/Signal/Telegram/Tox) — **research + Tox spike**

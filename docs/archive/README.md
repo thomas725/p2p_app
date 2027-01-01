@@ -15,6 +15,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 |---|---|---|
 | [2026-04-27_dm_tab_improvements.md](2026-04-27_dm_tab_improvements.md) | Split DM tab: peer broadcasts above the direct thread, with independent scrolling | 2026-04-27 |
 | [2027-01-01_message_history_search.md](2027-01-01_message_history_search.md) | Conversation-scoped message search in Rust core + TUI/Flutter/web with jump-to-row | 2027-01-01 |
+| [2027-01-01_swarm_e2e_db_isolation.md](2027-01-01_swarm_e2e_db_isolation.md) | Per-test temp DBs for the swarm spawn-handler lane (root cause of the e2e DM-timeout flake) | 2027-01-01 |
 | [2026-08-29_tui_peerinfo_tab_and_peer_table.md](2026-08-29_tui_peerinfo_tab_and_peer_table.md) | TUI PeerInfo tab + the sortable peer table | 2026-08-29 |
 | [2026-09-01_tui_polish_and_peer_perf.md](2026-09-01_tui_polish_and_peer_perf.md) | ConnectedTracker, paging, stateful `Table`, display-name memoization | 2026-09-01 |
 | [2026-09-02_mobile_frb_flutter_parity.md](2026-09-02_mobile_frb_flutter_parity.md) | Sortable peer table, single-round-trip stats, FRB 2.13.0 | 2026-09-02 |
