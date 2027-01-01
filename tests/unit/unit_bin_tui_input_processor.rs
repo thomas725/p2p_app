@@ -5918,7 +5918,11 @@ fn test_edit_attachment_message_keeps_one_chip_and_a_clean_prefill() {
             assert!(!process_key_event(enter, &state, &swarm_cmd_tx, &render_tx).await);
 
             let loaded = p2p_app::load_messages("test-net", 10).expect("reload");
-            assert_eq!(loaded[0].content, "edited");
+            let edited = loaded
+                .iter()
+                .find(|m| m.id == saved.id)
+                .expect("saved message present after edit");
+            assert_eq!(edited.content, "edited");
             let s = state.lock().await;
             let chip = p2p_app::files::file_chip(&attachment);
             assert_eq!(
