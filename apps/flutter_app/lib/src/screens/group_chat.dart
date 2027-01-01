@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 
+import 'package:p2p_app_flutter/src/data/chat_message_ext.dart';
 import 'package:p2p_app_flutter/src/data/node_api.dart';
 import 'package:p2p_app_flutter/src/rust/mobile_node.dart';
 import 'package:p2p_app_flutter/src/rust/reply.dart';
@@ -65,6 +66,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   /// Incremented per initial history load so a reply arriving after the fetch
   /// started cannot clobber messages received live in the meantime.
   int _historyGeneration = 0;
+
+  /// Wire message ids this peer has marked read (kind-4 seen receipts).
+  final Set<String> _seenMsgIds = {};
 
   /// Frozen quote for the next group message we send; independent of selection.
   ReplyRef? _replyTo;
@@ -201,6 +205,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           ..addAll(live);
         _loading = false;
       });
+      unawaited(_loadSeenIds());
       unawaited(_markGroupRead());
       scrollToBottom(_scrollController);
     } catch (_) {
@@ -250,6 +255,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
         final incoming = added.where((m) => !m.sent);
         if (incoming.isNotEmpty && !atBottom) unreadCount += incoming.length;
       });
+      unawaited(_loadSeenIds());
       scrollToBottom(_scrollController);
     } catch (_) {
     } finally {
@@ -277,6 +283,49 @@ class _GroupChatScreenState extends State<GroupChatScreen>
     if (mounted) setState(() {});
   }
 
+  /// Flip the delivery tick on the message a receipt acknowledged.
+  void _markConfirmed(String msgId) {
+    final idx = confirmedMessageIndex(_messages, msgId);
+    if (idx < 0 || _messages[idx].confirmed) return;
+    setState(() => _messages[idx] = _messages[idx].withConfirmed(true));
+  }
+
+  /// Mark a message as read (kind-2/4 seen). A read implies delivery.
+  void _markSeen(String msgId) {
+    final idx = confirmedMessageIndex(_messages, msgId);
+    if (idx < 0 || _seenMsgIds.contains(msgId)) return;
+    setState(() {
+      _seenMsgIds.add(msgId);
+      _messages[idx] = _messages[idx].withConfirmed(true);
+    });
+  }
+
+  /// Load read-receipt ids for this group's sent rows in one batched round trip.
+  Future<void> _loadSeenIds() async {
+    try {
+      final sentIds = _messages
+          .where((m) => m.origin.sent && m.msgId != null)
+          .map((m) => m.msgId!)
+          .toList(growable: false);
+      if (sentIds.isEmpty) return;
+      final seen = await nodeApi
+          .dmSeenMessageIds(msgIds: sentIds)
+          .catchError((Object _) => const <String>[]);
+      if (!mounted || seen.isEmpty) return;
+      setState(() {
+        _seenMsgIds.addAll(seen);
+        for (var i = 0; i < _messages.length; i++) {
+          final id = _messages[i].msgId;
+          if (id != null && seen.contains(id) && !_messages[i].confirmed) {
+            _messages[i] = _messages[i].withConfirmed(true);
+          }
+        }
+      });
+    } catch (e) {
+      debugPrint('Failed to load seen receipts: $e');
+    }
+  }
+
   void _handleGroupEvent(SwarmEventJson event) {
     if (!mounted) return;
     if (event.eventType == 'reaction') {
@@ -284,6 +333,16 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       // and forward so other open chat views see the same change.
       if (event.msgId != null) {
         unawaited(_applyReaction(event.msgId!));
+      }
+      _previousSink?.call(event);
+      return;
+    }
+    if (event.eventType == 'receipt') {
+      final kind = int.tryParse(event.content ?? '');
+      if (event.msgId != null && (kind == 2 || kind == 4)) {
+        _markSeen(event.msgId!);
+      } else if (event.msgId != null) {
+        _markConfirmed(event.msgId!);
       }
       _previousSink?.call(event);
       return;
@@ -463,6 +522,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
           MessageChatBody(
             key: _chatBodyKey,
             messages: _messages,
+            seenMsgIds: _seenMsgIds,
             scrollController: _scrollController,
             loading: _loading,
             emptyText: ChatPlaceholders.noGroupMessages,
