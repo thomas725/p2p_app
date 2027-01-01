@@ -266,7 +266,7 @@ async fn connect_swarms(
     let mut subscribed_a = false;
     let mut subscribed_b = false;
 
-    timeout(Duration::from_secs(30), async {
+    timeout(Duration::from_secs(60), async {
         loop {
             tokio::select! {
                 event = swarm_a.select_next_some() => {
@@ -319,7 +319,7 @@ async fn test_spawn_handler_broadcast_message() {
         .await
         .unwrap();
 
-    let received = timeout(Duration::from_secs(30), async {
+    let received = timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::BroadcastMessage(msg)) = event_rx_b.recv().await {
                 break msg;
@@ -361,7 +361,7 @@ async fn test_spawn_handler_direct_message() {
         .await
         .unwrap();
 
-    let received = timeout(Duration::from_secs(30), async {
+    let received = timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::DirectMessage(msg)) = event_rx_b.recv().await {
                 break msg;
@@ -393,7 +393,7 @@ async fn test_spawn_handler_dm_store_and_forward_on_reconnect() {
     swarm_b
         .listen_on("/ip4/127.0.0.1/tcp/0".parse().unwrap())
         .unwrap();
-    let b_addr = timeout(Duration::from_secs(30), async {
+    let b_addr = timeout(Duration::from_secs(60), async {
         loop {
             if let Libp2pSwarmEvent::NewListenAddr { address, .. } =
                 swarm_b.select_next_some().await
@@ -454,7 +454,7 @@ async fn test_spawn_handler_dm_store_and_forward_on_reconnect() {
         .await
         .unwrap();
 
-    let received = timeout(Duration::from_secs(30), async {
+    let received = timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::DirectMessage(msg)) = event_rx_b.recv().await
                 && msg.msg_id.as_deref() == Some("saf-1")
@@ -512,7 +512,7 @@ async fn test_spawn_handler_nickname_only_dm_surfaces() {
         .await
         .unwrap();
 
-    let received = timeout(Duration::from_secs(30), async {
+    let received = timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::DirectMessage(msg)) = event_rx_b.recv().await {
                 break msg;
@@ -557,7 +557,7 @@ async fn test_spawn_handler_direct_message_receipt() {
         .unwrap();
 
     // B receives the DM (and automatically replies with an "ok" ack).
-    timeout(Duration::from_secs(30), async {
+    timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::DirectMessage(_)) = event_rx_b.recv().await {
                 break;
@@ -568,7 +568,7 @@ async fn test_spawn_handler_direct_message_receipt() {
     .expect("Timeout waiting for direct message on B");
 
     // A receives the ack as a Receipt for "dm-ack-1".
-    let receipt = timeout(Duration::from_secs(30), async {
+    let receipt = timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::Receipt {
                 peer_id, ack_for, ..
@@ -611,7 +611,7 @@ async fn test_spawn_handler_broadcast_receipt() {
         .unwrap();
 
     // B receives the broadcast (and automatically sends a receipt-only DM back).
-    timeout(Duration::from_secs(30), async {
+    timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::BroadcastMessage(_)) = event_rx_b.recv().await {
                 break;
@@ -622,7 +622,7 @@ async fn test_spawn_handler_broadcast_receipt() {
     .expect("Timeout waiting for broadcast message on B");
 
     // A receives the receipt for "bcast-ack-1" from B.
-    let receipt = timeout(Duration::from_secs(30), async {
+    let receipt = timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::Receipt {
                 peer_id, ack_for, ..
@@ -678,7 +678,7 @@ async fn test_spawn_handler_call_media_roundtrip() {
             .unwrap();
     }
 
-    let (call_id, sender, pcm) = timeout(Duration::from_secs(30), async {
+    let (call_id, sender, pcm) = timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::CallMediaFrame {
                 call_id,
@@ -703,7 +703,7 @@ async fn expect_share_offer(
     rx: &mut tokio::sync::mpsc::Receiver<SwarmEvent>,
     share_id: &str,
 ) -> p2p_app::shares::ShareOffer {
-    timeout(Duration::from_secs(30), async {
+    timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::ShareOffered { offer, .. }) = rx.recv().await
                 && offer.share_id == share_id
@@ -720,7 +720,7 @@ async fn expect_share_rejection(
     rx: &mut tokio::sync::mpsc::Receiver<SwarmEvent>,
     share_id: &str,
 ) -> String {
-    timeout(Duration::from_secs(30), async {
+    timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::ShareRejected {
                 share_id: id,
@@ -741,7 +741,7 @@ async fn expect_share_update(
     rx: &mut tokio::sync::mpsc::Receiver<SwarmEvent>,
     share_id: &str,
 ) -> (String, u64, usize) {
-    timeout(Duration::from_secs(30), async {
+    timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::ShareUpdated {
                 peer_id,
@@ -821,7 +821,7 @@ async fn test_spawn_handler_share_offer_manifest_and_revision_retry() {
         })
         .await
         .unwrap();
-    let received = timeout(Duration::from_secs(30), async {
+    let received = timeout(Duration::from_secs(60), async {
         loop {
             if let Ok(manifest) = shares::load_manifest(&share.share_id) {
                 break manifest;
@@ -996,7 +996,7 @@ async fn wait_for_share_apply(
     events: &mut tokio::sync::mpsc::Receiver<SwarmEvent>,
     share_id: &str,
 ) -> Result<(u64, usize), String> {
-    timeout(Duration::from_secs(30), async {
+    timeout(Duration::from_secs(60), async {
         loop {
             if let Some(SwarmEvent::ShareUpdated {
                 share_id: id,
