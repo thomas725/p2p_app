@@ -1,0 +1,3749 @@
+============================================================
+CI/CD Pipeline Results
+============================================================
+
+Timestamp: 2027-01-01 17:14:27 UTC
+Commit: 918f6ff130ba5994325adeaaeb83e82b45fcc188
+Branch: refs/heads/main
+Run ID: 53169740764
+
+============================================================
+SUMMARY
+============================================================
+check      exit  result
+fmt        0     PASS
+clippy     101   FAIL (exit 101)
+frb-codegen 1     FAIL (exit 1)
+test       101   FAIL (exit 101)
+build      0     PASS
+minimal    0     PASS
+audit      1     FAIL (exit 1)
+doclinks   0     PASS
+docs       0     PASS
+overall: FAIL (4/9 checks failed)
+============================================================
+
+============================================================
+Detailed Logs
+============================================================
+
+
+============================================================
+Phase 1 - Code Quality
+============================================================
+
+--- fmt [PASS] ---
+Exit code: 0
+
+--- clippy [FAIL (exit 101)] ---
+[1m[92m    Updating[0m crates.io index
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m adler2 v2.0.1
+[1m[92m  Downloaded[0m aes v0.8.4
+[1m[92m  Downloaded[0m aead v0.5.2
+[1m[92m  Downloaded[0m ident_case v1.0.1
+[1m[92m  Downloaded[0m crypto-common v0.1.7
+[1m[92m  Downloaded[0m castaway v0.2.4
+[1m[92m  Downloaded[0m anstyle-query v1.1.5
+[1m[92m  Downloaded[0m asn1-rs-impl v0.2.0
+[1m[92m  Downloaded[0m asn1-rs-derive v0.6.0
+[1m[92m  Downloaded[0m idna_adapter v1.2.2
+[1m[92m  Downloaded[0m arrayref v0.3.9
+[1m[92m  Downloaded[0m block-padding v0.4.2
+[1m[92m  Downloaded[0m base45 v3.2.0
+[1m[92m  Downloaded[0m cpufeatures v0.3.1
+[1m[92m  Downloaded[0m block-buffer v0.10.4
+[1m[92m  Downloaded[0m cpubits v0.1.1
+[1m[92m  Downloaded[0m cfg_aliases v0.2.2
+[1m[92m  Downloaded[0m asn1_der v0.7.7
+[1m[92m  Downloaded[0m async-executor v1.14.1
+[1m[92m  Downloaded[0m async-broadcast v0.7.2
+[1m[92m  Downloaded[0m axum-core v0.5.6
+[1m[92m  Downloaded[0m convert_case v0.10.0
+[1m[92m  Downloaded[0m color-spantrace v0.3.0
+[1m[92m  Downloaded[0m approx v0.5.1
+[1m[92m  Downloaded[0m build-target v0.4.0
+[1m[92m  Downloaded[0m cfg-if v1.0.5
+[1m[92m  Downloaded[0m base-x v0.2.11
+[1m[92m  Downloaded[0m atomic v0.5.3
+[1m[92m  Downloaded[0m clap_lex v1.1.1
+[1m[92m  Downloaded[0m atomic v0.6.1
+[1m[92m  Downloaded[0m block-buffer v0.12.1
+[1m[92m  Downloaded[0m bit-set v0.5.3
+[1m[92m  Downloaded[0m atomic-waker v1.1.2
+[1m[92m  Downloaded[0m base256emoji v1.0.2
+[1m[92m  Downloaded[0m by_address v1.2.1
+[1m[92m  Downloaded[0m crunchy v0.2.4
+[1m[92m  Downloaded[0m cpufeatures v0.2.17
+[1m[92m  Downloaded[0m asynchronous-codec v0.7.0
+[1m[92m  Downloaded[0m serde_spanned v1.1.3
+[1m[92m  Downloaded[0m allo-isolate v0.1.27
+[1m[92m  Downloaded[0m anstyle v1.0.14
+[1m[92m  Downloaded[0m async-channel v2.5.0
+[1m[92m  Downloaded[0m async-recursion v1.2.0
+[1m[92m  Downloaded[0m anstream v1.0.0
+[1m[92m  Downloaded[0m async-signal v0.2.15
+[1m[92m  Downloaded[0m bitflags v1.3.2
+[1m[92m  Downloaded[0m colorchoice v1.0.5
+[1m[92m  Downloaded[0m async-trait v0.1.92
+[1m[92m  Downloaded[0m byteorder v1.5.0
+[1m[92m  Downloaded[0m critical-section v1.2.0
+[1m[92m  Downloaded[0m serial_test_derive v4.0.1
+[1m[92m  Downloaded[0m autocfg v1.5.1
+[1m[92m  Downloaded[0m alsa-sys v0.4.0
+[1m[92m  Downloaded[0m concurrent-queue v2.5.0
+[1m[92m  Downloaded[0m icu_provider v2.3.1
+[1m[92m  Downloaded[0m lru-slab v0.1.3
+[1m[92m  Downloaded[0m async-lock v3.5.0
+[1m[92m  Downloaded[0m inout v0.2.6
+[1m[92m  Downloaded[0m anyhow v1.0.104
+[1m[92m  Downloaded[0m bs58 v0.5.1
+[1m[92m  Downloaded[0m inout v0.1.4
+[1m[92m  Downloaded[0m match-lookup v0.1.3
+[1m[92m  Downloaded[0m blocking v1.7.0
+[1m[92m  Downloaded[0m cmake v0.1.58
+[1m[92m  Downloaded[0m cmov v0.5.4
+[1m[92m  Downloaded[0m chacha20 v0.9.1
+[1m[92m  Downloaded[0m cipher v0.4.4
+[1m[92m  Downloaded[0m const-str v0.4.3
+[1m[92m  Downloaded[0m anstyle-parse v1.0.0
+[1m[92m  Downloaded[0m async-process v2.6.0
+[1m[92m  Downloaded[0m async-task v4.8.0
+[1m[92m  Downloaded[0m bit-vec v0.6.3
+[1m[92m  Downloaded[0m crossbeam-epoch v0.9.21
+[1m[92m  Downloaded[0m addr2line v0.25.1
+[1m[92m  Downloaded[0m cbc v0.2.1
+[1m[92m  Downloaded[0m cbor4ii v1.2.3
+[1m[92m  Downloaded[0m chacha20 v0.10.2
+[1m[92m  Downloaded[0m cipher v0.5.2
+[1m[92m  Downloaded[0m clap_derive v4.6.9
+[1m[92m  Downloaded[0m lazy_static v1.5.0
+[1m[92m  Downloaded[0m allocator-api2 v0.2.21
+[1m[92m  Downloaded[0m async-io v2.6.0
+[1m[92m  Downloaded[0m alsa v0.11.0
+[1m[92m  Downloaded[0m bytemuck v1.25.2
+[1m[92m  Downloaded[0m clap v4.6.10
+[1m[92m  Downloaded[0m crossbeam-utils v0.8.23
+[1m[92m  Downloaded[0m blake2 v0.10.6
+[1m[92m  Downloaded[0m const-oid v0.10.2
+[1m[92m  Downloaded[0m chacha20poly1305 v0.10.1
+[1m[92m  Downloaded[0m subtle v2.6.1
+[1m[92m  Downloaded[0m attohttpc v0.30.1
+[1m[92m  Downloaded[0m bytes v1.12.1
+[1m[92m  Downloaded[0m static_assertions v1.1.0
+[1m[92m  Downloaded[0m base64 v0.22.1
+[1m[92m  Downloaded[0m base64 v0.23.1
+[1m[92m  Downloaded[0m bitflags v2.13.2
+[1m[92m  Downloaded[0m crossbeam-channel v0.5.17
+[1m[92m  Downloaded[0m idna v1.1.0
+[1m[92m  Downloaded[0m itoa v1.0.18
+[1m[92m  Downloaded[0m mac_address v1.1.8
+[1m[92m  Downloaded[0m memmem v0.1.1
+[1m[92m  Downloaded[0m md-5 v0.10.6
+[1m[92m  Downloaded[0m socket2 v0.6.5
+[1m[92m  Downloaded[0m termios v0.3.3
+[1m[92m  Downloaded[0m asn1-rs v0.7.2
+[1m[92m  Downloaded[0m backtrace v0.3.76
+[1m[92m  Downloaded[0m bumpalo v3.20.3
+[1m[92m  Downloaded[0m cc v1.4.7
+[1m[92m  Downloaded[0m compact_str v0.9.1
+[1m[92m  Downloaded[0m migrations_internals v2.4.0
+[1m[92m  Downloaded[0m num-conv v0.2.2
+[1m[92m  Downloaded[0m aes v0.9.4
+[1m[92m  Downloaded[0m matchers v0.2.0
+[1m[92m  Downloaded[0m memoffset v0.9.1
+[1m[92m  Downloaded[0m mime v0.3.17
+[1m[92m  Downloaded[0m thiserror-impl v1.0.69
+[1m[92m  Downloaded[0m aes-gcm v0.10.3
+[1m[92m  Downloaded[0m crossterm v0.29.0
+[1m[92m  Downloaded[0m tower-layer v0.3.3
+[1m[92m  Downloaded[0m aho-corasick v1.1.5
+[1m[92m  Downloaded[0m axum v0.8.9
+[1m[92m  Downloaded[0m clap_builder v4.6.10
+[1m[92m  Downloaded[0m tinyvec v1.13.3
+[1m[92m  Downloaded[0m tracing-log v0.2.0
+[1m[92m  Downloaded[0m cpal v0.18.2
+[1m[92m  Downloaded[0m tokio-tungstenite v0.29.0
+[1m[92m  Downloaded[0m toml_edit v0.25.19+spec-1.1.0
+[1m[92m  Downloaded[0m unicase v2.10.0
+[1m[92m  Downloaded[0m universal-hash v0.5.1
+[1m[92m  Downloaded[0m wasm-bindgen-macro v0.2.108
+[1m[92m  Downloaded[0m aws-lc-rs v1.18.1
+[1m[92m  Downloaded[0m chrono v0.4.46
+[1m[92m  Downloaded[0m tracing-error v0.2.1
+[1m[92m  Downloaded[0m want v0.3.1
+[1m[92m  Downloaded[0m wasm-bindgen v0.2.108
+[1m[92m  Downloaded[0m writeable v0.6.4
+[1m[92m  Downloaded[0m yamux v0.14.0
+[1m[92m  Downloaded[0m crypto-common v0.2.2
+[1m[92m  Downloaded[0m dasp_sample v0.11.0
+[1m[92m  Downloaded[0m xmltree v0.10.3
+[1m[92m  Downloaded[0m ctr v0.9.2
+[1m[92m  Downloaded[0m diesel_attribute_parser v0.1.0
+[1m[92m  Downloaded[0m displaydoc v0.2.7
+[1m[92m  Downloaded[0m tagptr v0.2.0
+[1m[92m  Downloaded[0m enumflags2_derive v0.7.12
+[1m[92m  Downloaded[0m memory-stats v1.2.0
+[1m[92m  Downloaded[0m digest v0.11.3
+[1m[92m  Downloaded[0m document-features v0.2.12
+[1m[92m  Downloaded[0m downcast-rs v2.0.2
+[1m[92m  Downloaded[0m fnv v1.0.7
+[1m[92m  Downloaded[0m migrations_macros v2.4.0
+[1m[92m  Downloaded[0m num v0.4.3
+[1m[92m  Downloaded[0m futures-task v0.3.34
+[1m[92m  Downloaded[0m libp2p-yamux v0.48.0
+[1m[92m  Downloaded[0m nohash-hasher v0.2.0
+[1m[92m  Downloaded[0m equivalent v1.0.2
+[1m[92m  Downloaded[0m errno v0.3.14
+[1m[92m  Downloaded[0m form_urlencoded v1.2.3
+[1m[92m  Downloaded[0m gloo-timers v0.2.6
+[1m[92m  Downloaded[0m libp2p-swarm-derive v0.36.0
+[1m[92m  Downloaded[0m num-derive v0.4.2
+[1m[92m  Downloaded[0m ctutils v0.4.7
+[1m[92m  Downloaded[0m if-watch v3.2.2
+[1m[92m  Downloaded[0m opaque-debug v0.3.1
+[1m[92m  Downloaded[0m petname-macros v3.2.0
+[1m[92m  Downloaded[0m phf v0.11.3
+[1m[92m  Downloaded[0m foldhash v0.2.0
+[1m[92m  Downloaded[0m futures-sink v0.3.34
+[1m[92m  Downloaded[0m libp2p-allow-block-list v0.7.0
+[1m[92m  Downloaded[0m indenter v0.3.4
+[1m[92m  Downloaded[0m instability v0.3.13
+[1m[92m  Downloaded[0m lab v0.11.0
+[1m[92m  Downloaded[0m zerotrie v0.2.5
+[1m[92m  Downloaded[0m csscolorparser v0.6.2
+[1m[92m  Downloaded[0m ordered-float v4.6.0
+[1m[92m  Downloaded[0m piper v0.2.5
+[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.2
+[1m[92m  Downloaded[0m pest_generator v2.9.1
+[1m[92m  Downloaded[0m pin-project-lite v0.2.17
+[1m[92m  Downloaded[0m pkg-config v0.3.34
+[1m[92m  Downloaded[0m prost-codec v0.4.0
+[1m[92m  Downloaded[0m httparse v1.10.1
+[1m[92m  Downloaded[0m pin-project-internal v1.1.13
+[1m[92m  Downloaded[0m num-iter v0.1.46
+[1m[92m  Downloaded[0m libp2p-tls v0.7.0
+[1m[92m  Downloaded[0m quote v1.0.47
+[1m[92m  Downloaded[0m libp2p-noise v0.47.0
+[1m[92m  Downloaded[0m multihash v0.19.5
+[1m[92m  Downloaded[0m multistream-select v0.14.0
+[1m[92m  Downloaded[0m netlink-packet-core v0.8.2
+[1m[92m  Downloaded[0m num-complex v0.4.6
+[1m[92m  Downloaded[0m signature v3.0.0
+[1m[92m  Downloaded[0m time-core v0.1.9
+[1m[92m  Downloaded[0m libp2p-connection-limits v0.7.0
+[1m[92m  Downloaded[0m libp2p-tcp v0.45.0
+[1m[92m  Downloaded[0m libp2p-upnp v0.7.0
+[1m[92m  Downloaded[0m mime_guess v2.0.5
+[1m[92m  Downloaded[0m netlink-proto v0.12.2
+[1m[92m  Downloaded[0m netlink-sys v0.8.8
+[1m[92m  Downloaded[0m shlex v2.0.1
+[1m[92m  Downloaded[0m jobserver v0.1.35
+[1m[92m  Downloaded[0m libp2p-dns v0.45.0
+[1m[92m  Downloaded[0m libp2p-memory-connection-limits v0.6.0
+[1m[92m  Downloaded[0m libp2p-ping v0.48.0
+[1m[92m  Downloaded[0m line-clipping v0.3.8
+[1m[92m  Downloaded[0m lock_api v0.4.14
+[1m[92m  Downloaded[0m multibase v0.9.3
+[1m[92m  Downloaded[0m natpmp v0.5.0
+[1m[92m  Downloaded[0m netdev v0.31.0
+[1m[92m  Downloaded[0m nu-ansi-term v0.50.3
+[1m[92m  Downloaded[0m ordered-stream v0.2.0
+[1m[92m  Downloaded[0m prost-derive v0.14.4
+[1m[92m  Downloaded[0m scopeguard v1.2.0
+[1m[92m  Downloaded[0m threadpool v1.8.1
+[1m[92m  Downloaded[0m indoc v2.0.7
+[1m[92m  Downloaded[0m ipnet v2.12.2
+[1m[92m  Downloaded[0m kasuari v0.4.12
+[1m[92m  Downloaded[0m keyring-core v1.1.0
+[1m[92m  Downloaded[0m libp2p-dcutr v0.15.0
+[1m[92m  Downloaded[0m libp2p-identify v0.48.0
+[1m[92m  Downloaded[0m libp2p-identity v0.3.0
+[1m[92m  Downloaded[0m libp2p-mdns v0.49.0
+[1m[92m  Downloaded[0m libp2p-metrics v0.18.0
+[1m[92m  Downloaded[0m libp2p-request-response v0.30.0
+[1m[92m  Downloaded[0m litrs v1.0.0
+[1m[92m  Downloaded[0m lru v0.18.4
+[1m[92m  Downloaded[0m matchit v0.8.4
+[1m[92m  Downloaded[0m network-interface v2.0.5
+[1m[92m  Downloaded[0m num-integer v0.1.47
+[1m[92m  Downloaded[0m polling v3.11.0
+[1m[92m  Downloaded[0m resolv-conf v0.7.6
+[1m[92m  Downloaded[0m ryu v1.0.23
+[1m[92m  Downloaded[0m secret-service v5.2.0
+[1m[92m  Downloaded[0m semver v1.0.28
+[1m[92m  Downloaded[0m sha2 v0.10.9
+[1m[92m  Downloaded[0m sha2 v0.11.3
+[1m[92m  Downloaded[0m sqlstate v0.2.0
+[1m[92m  Downloaded[0m syn v3.0.10
+[1m[92m  Downloaded[0m tempfile v3.27.0
+[1m[92m  Downloaded[0m time-macros v0.2.32
+[1m[92m  Downloaded[0m tinystr v0.8.4
+[1m[92m  Downloaded[0m unicode-width v0.2.3
+[1m[92m  Downloaded[0m vcpkg v0.2.15
+[1m[92m  Downloaded[0m version_check v0.9.5
+[1m[92m  Downloaded[0m web-time v1.1.0
+[1m[92m  Downloaded[0m wezterm-blob-leases v0.1.1
+[1m[92m  Downloaded[0m yasna v0.5.2
+[1m[92m  Downloaded[0m yasna v0.6.0
+[1m[92m  Downloaded[0m yoke v0.8.3
+[1m[92m  Downloaded[0m yoke-derive v0.8.3
+[1m[92m  Downloaded[0m derive_more v2.1.1
+[1m[92m  Downloaded[0m euclid v0.22.14
+[1m[92m  Downloaded[0m futures-bounded v0.3.0
+[1m[92m  Downloaded[0m http-body v1.1.0
+[1m[92m  Downloaded[0m http-range-header v0.4.2
+[1m[92m  Downloaded[0m icu_normalizer_data v2.3.0
+[1m[92m  Downloaded[0m igd-next v0.17.1
+[1m[92m  Downloaded[0m libp2p-quic v0.14.0
+[1m[92m  Downloaded[0m litemap v0.8.3
+[1m[92m  Downloaded[0m percent-encoding v2.3.2
+[1m[92m  Downloaded[0m quinn v0.11.12
+[1m[92m  Downloaded[0m quinn-udp v0.5.16
+[1m[92m  Downloaded[0m termina v0.3.3
+[1m[92m  Downloaded[0m time v0.3.55
+[1m[92m  Downloaded[0m wezterm-bidi v0.2.3
+[1m[92m  Downloaded[0m xml-rs v0.8.29
+[1m[92m  Downloaded[0m diesel_migrations v2.4.0
+[1m[92m  Downloaded[0m diesel_table_macro_syntax v0.4.0
+[1m[92m  Downloaded[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m  Downloaded[0m fs_extra v1.3.0
+[1m[92m  Downloaded[0m ghash v0.5.1
+[1m[92m  Downloaded[0m http-body-util v0.1.5
+[1m[92m  Downloaded[0m httpdate v1.0.3
+[1m[92m  Downloaded[0m hybrid-array v0.4.15
+[1m[92m  Downloaded[0m icu_properties v2.3.0
+[1m[92m  Downloaded[0m libp2p-autonat v0.16.0
+[1m[92m  Downloaded[0m libp2p-core v0.44.0
+[1m[92m  Downloaded[0m log v0.4.34
+[1m[92m  Downloaded[0m multiaddr v0.19.0
+[1m[92m  Downloaded[0m rand_pcg v0.10.2
+[1m[92m  Downloaded[0m ratatui-crossterm v0.1.2
+[1m[92m  Downloaded[0m rustc-hash v2.1.3
+[1m[92m  Downloaded[0m rustc_version v0.4.1
+[1m[92m  Downloaded[0m serde_repr v0.1.21
+[1m[92m  Downloaded[0m serde_urlencoded v0.7.1
+[1m[92m  Downloaded[0m serial_test v4.0.1
+[1m[92m  Downloaded[0m x509-parser v0.18.1
+[1m[92m  Downloaded[0m zbus v5.19.0
+[1m[92m  Downloaded[0m zbus-secret-service-keyring-store v1.0.1
+[1m[92m  Downloaded[0m zcheapstr v1.4.0
+[1m[92m  Downloaded[0m diesel_derives v2.4.0
+[1m[92m  Downloaded[0m digest v0.10.7
+[1m[92m  Downloaded[0m dsl_auto_type v0.3.0
+[1m[92m  Downloaded[0m dtoa v1.0.11
+[1m[92m  Downloaded[0m futures v0.3.34
+[1m[92m  Downloaded[0m getrandom v0.3.4
+[1m[92m  Downloaded[0m getrandom v0.4.4
+[1m[92m  Downloaded[0m h2 v0.4.19
+[1m[92m  Downloaded[0m hyper-util v0.1.20
+[1m[92m  Downloaded[0m iana-time-zone v0.1.65
+[1m[92m  Downloaded[0m icu_normalizer v2.3.0
+[1m[92m  Downloaded[0m indexmap v2.14.2
+[1m[92m  Downloaded[0m js-sys v0.3.85
+[1m[92m  Downloaded[0m keyring v4.2.0
+[1m[92m  Downloaded[0m libp2p v0.57.1
+[1m[92m  Downloaded[0m libp2p-relay v0.22.0
+[1m[92m  Downloaded[0m libp2p-swarm v0.48.0
+[1m[92m  Downloaded[0m memchr v2.8.3
+[1m[92m  Downloaded[0m minimal-lexical v0.2.1
+[1m[92m  Downloaded[0m miniz_oxide v0.8.9
+[1m[92m  Downloaded[0m mio v1.2.6
+[1m[92m  Downloaded[0m nom v7.1.3
+[1m[92m  Downloaded[0m num-bigint v0.4.8
+[1m[92m  Downloaded[0m pest v2.9.1
+[1m[92m  Downloaded[0m pest_meta v2.9.1
+[1m[92m  Downloaded[0m proc-macro2 v1.0.107
+[1m[92m  Downloaded[0m rand v0.8.8
+[1m[92m  Downloaded[0m rand v0.9.5
+[1m[92m  Downloaded[0m rand v0.10.3
+[1m[92m  Downloaded[0m ratatui v0.30.2
+[1m[92m  Downloaded[0m serde_core v1.0.230
+[1m[92m  Downloaded[0m serde_path_to_error v0.1.20
+[1m[92m  Downloaded[0m stable_deref_trait v1.2.1
+[1m[92m  Downloaded[0m strsim v0.11.1
+[1m[92m  Downloaded[0m sysinfo v0.38.4
+[1m[92m  Downloaded[0m thiserror-impl v2.0.20
+[1m[92m  Downloaded[0m thread_local v1.1.10
+[1m[92m  Downloaded[0m tokio-macros v2.7.2
+[1m[92m  Downloaded[0m tracing-core v0.1.36
+[1m[92m  Downloaded[0m try-lock v0.2.5
+[1m[92m  Downloaded[0m tungstenite v0.29.0
+[1m[92m  Downloaded[0m typenum v1.20.1
+[1m[92m  Downloaded[0m url v2.5.9
+[1m[92m  Downloaded[0m utf8parse v0.2.2
+[1m[92m  Downloaded[0m x25519-dalek v3.0.0
+[1m[92m  Downloaded[0m zbus_macros v5.19.0
+[1m[92m  Downloaded[0m zbus_names v4.3.5
+[1m[92m  Downloaded[0m zerocopy v0.8.63
+[1m[92m  Downloaded[0m zerofrom v0.1.8
+[1m[92m  Downloaded[0m color-eyre v0.6.5
+[1m[92m  Downloaded[0m der-parser v10.0.0
+[1m[92m  Downloaded[0m deranged v0.5.8
+[1m[92m  Downloaded[0m event-listener-strategy v0.5.4
+[1m[92m  Downloaded[0m eyre v0.6.14
+[1m[92m  Downloaded[0m generic-array v0.14.7
+[1m[92m  Downloaded[0m getrandom v0.2.17
+[1m[92m  Downloaded[0m http v1.5.0
+[1m[92m  Downloaded[0m hyper v1.11.1
+[1m[92m  Downloaded[0m icu_collections v2.3.0
+[1m[92m  Downloaded[0m icu_locale_core v2.3.0
+[1m[92m  Downloaded[0m icu_properties_data v2.3.0
+[1m[92m  Downloaded[0m itertools v0.14.0
+[1m[92m  Downloaded[0m jiff-core v1.1.1
+[1m[92m  Downloaded[0m libm v0.2.16
+[1m[92m  Downloaded[0m libp2p-gossipsub v0.50.1
+[1m[92m  Downloaded[0m libp2p-kad v0.49.0
+[1m[92m  Downloaded[0m netlink-packet-route v0.28.0
+[1m[92m  Downloaded[0m num-rational v0.4.2
+[1m[92m  Downloaded[0m num-traits v0.2.19
+[1m[92m  Downloaded[0m pest_derive v2.9.1
+[1m[92m  Downloaded[0m ppv-lite86 v0.2.21
+[1m[92m  Downloaded[0m quinn-proto v0.11.19
+[1m[92m  Downloaded[0m ratatui-core v0.1.2
+[1m[92m  Downloaded[0m syn v1.0.109
+[1m[92m  Downloaded[0m tracing-subscriber v0.3.23
+[1m[92m  Downloaded[0m uuid v1.26.1
+[1m[92m  Downloaded[0m curve25519-dalek v5.1.0
+[1m[92m  Downloaded[0m fancy-regex v0.11.0
+[1m[92m  Downloaded[0m fastbloom v0.17.0
+[1m[92m  Downloaded[0m fastrand v2.5.0
+[1m[92m  Downloaded[0m moka v0.12.16
+[1m[92m  Downloaded[0m nix v0.29.0
+[1m[92m  Downloaded[0m petname v3.2.0
+[1m[92m  Downloaded[0m rustc-demangle v0.1.28
+[1m[92m  Downloaded[0m sync_wrapper v1.0.2
+[1m[92m  Downloaded[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m  Downloaded[0m tower v0.5.3
+[1m[92m  Downloaded[0m tower-service v0.3.3
+[1m[92m  Downloaded[0m hickory-net v0.26.3
+[1m[92m  Downloaded[0m hickory-proto v0.26.3
+[1m[92m  Downloaded[0m nix v0.30.1
+[1m[92m  Downloaded[0m poly1305 v0.8.0
+[1m[92m  Downloaded[0m send_wrapper v0.4.0
+[1m[92m  Downloaded[0m serde v1.0.230
+[1m[92m  Downloaded[0m sharded-slab v0.1.7
+[1m[92m  Downloaded[0m signal-hook-mio v0.2.5
+[1m[92m  Downloaded[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m  Downloaded[0m tower-http v0.7.1
+[1m[92m  Downloaded[0m zerofrom-derive v0.1.8
+[1m[92m  Downloaded[0m jiff v1.1.1
+[1m[92m  Downloaded[0m phf_shared v0.11.3
+[1m[92m  Downloaded[0m polyval v0.6.2
+[1m[92m  Downloaded[0m prefix-trie v0.8.4
+[1m[92m  Downloaded[0m rand_chacha v0.9.0
+[1m[92m  Downloaded[0m rtnetlink v0.20.0
+[1m[92m  Downloaded[0m rustls-webpki v0.103.16
+[1m[92m  Downloaded[0m serde_derive v1.0.230
+[1m[92m  Downloaded[0m siphasher v1.0.3
+[1m[92m  Downloaded[0m strum v0.28.0
+[1m[92m  Downloaded[0m terminfo v0.9.0
+[1m[92m  Downloaded[0m toml v1.2.1+spec-1.1.0
+[1m[92m  Downloaded[0m vtparse v0.6.2
+[1m[92m  Downloaded[0m wasm-bindgen-macro-support v0.2.108
+[1m[92m  Downloaded[0m wezterm-color-types v0.3.0
+[1m[92m  Downloaded[0m zeroize v1.9.0
+[1m[92m  Downloaded[0m event-listener v5.4.2
+[1m[92m  Downloaded[0m futures-channel v0.3.34
+[1m[92m  Downloaded[0m futures-core v0.3.34
+[1m[92m  Downloaded[0m libc v0.2.192
+[1m[92m  Downloaded[0m phf_codegen v0.11.3
+[1m[92m  Downloaded[0m proc-macro-crate v3.5.0
+[1m[92m  Downloaded[0m prometheus-client v0.25.1
+[1m[92m  Downloaded[0m prometheus-client-derive-encode v0.5.1
+[1m[92m  Downloaded[0m prost v0.14.4
+[1m[92m  Downloaded[0m rand_core v0.6.4
+[1m[92m  Downloaded[0m rusticata-macros v4.1.0
+[1m[92m  Downloaded[0m rustls-pki-types v1.15.1
+[1m[92m  Downloaded[0m rustversion v1.0.23
+[1m[92m  Downloaded[0m tokio v1.55.0
+[1m[92m  Downloaded[0m tokio-util v0.7.19
+[1m[92m  Downloaded[0m unicode-ident v1.0.26
+[1m[92m  Downloaded[0m unsigned-varint v0.8.0
+[1m[92m  Downloaded[0m untrusted v0.9.0
+[1m[92m  Downloaded[0m palette_math v0.7.7
+[1m[92m  Downloaded[0m parking v2.2.1
+[1m[92m  Downloaded[0m rw-stream-sink v0.5.0
+[1m[92m  Downloaded[0m tracing-attributes v0.1.31
+[1m[92m  Downloaded[0m ucd-trie v0.1.7
+[1m[92m  Downloaded[0m unicode-truncate v2.0.1
+[1m[92m  Downloaded[0m utf8_iter v1.0.4
+[1m[92m  Downloaded[0m num_cpus v1.17.0
+[1m[92m  Downloaded[0m num_threads v0.1.7
+[1m[92m  Downloaded[0m oid-registry v0.8.1
+[1m[92m  Downloaded[0m paste v1.0.15
+[1m[92m  Downloaded[0m pem v3.0.6
+[1m[92m  Downloaded[0m uint v0.10.1
+[1m[92m  Downloaded[0m wezterm-dynamic v0.2.1
+[1m[92m  Downloaded[0m signal-hook v0.3.18
+[1m[92m  Downloaded[0m dunce v1.0.5
+[1m[92m  Downloaded[0m once_cell v1.21.4
+[1m[92m  Downloaded[0m owo-colors v4.4.0
+[1m[92m  Downloaded[0m palette_derive v0.7.7
+[1m[92m  Downloaded[0m parking_lot_core v0.9.12
+[1m[92m  Downloaded[0m unicode-segmentation v1.13.3
+[1m[92m  Downloaded[0m wasm-bindgen-shared v0.2.108
+[1m[92m  Downloaded[0m parking_lot v0.12.5
+[1m[92m  Downloaded[0m pbkdf2 v0.13.0
+[1m[92m  Downloaded[0m rustls v0.23.46
+[1m[92m  Downloaded[0m tracing v0.1.44
+[1m[92m  Downloaded[0m palette v0.7.7
+[1m[92m  Downloaded[0m potential_utf v0.1.6
+[1m[92m  Downloaded[0m rustix v1.1.6
+[1m[92m  Downloaded[0m object v0.37.3
+[1m[92m  Downloaded[0m phf_macros v0.11.3
+[1m[92m  Downloaded[0m powerfmt v0.2.0
+[1m[92m  Downloaded[0m ratatui-macros v0.7.2
+[1m[92m  Downloaded[0m sha1 v0.10.7
+[1m[92m  Downloaded[0m zerovec-derive v0.11.6
+[1m[92m  Downloaded[0m portable-atomic v1.15.0
+[1m[92m  Downloaded[0m rcgen v0.13.2
+[1m[92m  Downloaded[0m endi v1.1.1
+[1m[92m  Downloaded[0m regex v1.13.1
+[1m[92m  Downloaded[0m slab v0.4.12
+[1m[92m  Downloaded[0m ratatui-termina v0.1.0
+[1m[92m  Downloaded[0m wezterm-dynamic-derive v0.1.1
+[1m[92m  Downloaded[0m curve25519-dalek-derive v0.1.1
+[1m[92m  Downloaded[0m either v1.18.0
+[1m[92m  Downloaded[0m ratatui-widgets v0.3.2
+[1m[92m  Downloaded[0m enumflags2 v0.7.12
+[1m[92m  Downloaded[0m futures-io v0.3.34
+[1m[92m  Downloaded[0m phf_generator v0.11.3
+[1m[92m  Downloaded[0m zvariant_derive v5.15.1
+[1m[92m  Downloaded[0m rand_core v0.9.5
+[1m[92m  Downloaded[0m rand_core v0.10.1
+[1m[92m  Downloaded[0m ratatui-termwiz v0.1.2
+[1m[92m  Downloaded[0m signal-hook-registry v1.4.8
+[1m[92m  Downloaded[0m zmij v1.0.23
+[1m[92m  Downloaded[0m data-encoding-macro v0.1.21
+[1m[92m  Downloaded[0m data-encoding-macro-internal v0.1.19
+[1m[92m  Downloaded[0m delegate-attr v0.3.1
+[1m[92m  Downloaded[0m derive_more-impl v2.1.1
+[1m[92m  Downloaded[0m filedescriptor v0.8.3
+[1m[92m  Downloaded[0m futures-executor v0.3.34
+[1m[92m  Downloaded[0m futures-lite v2.6.1
+[1m[92m  Downloaded[0m heck v0.5.0
+[1m[92m  Downloaded[0m libsqlite3-sys v0.39.1
+[1m[92m  Downloaded[0m smallvec v1.16.1
+[1m[92m  Downloaded[0m zerovec v0.11.8
+[1m[92m  Downloaded[0m ed25519 v3.0.0
+[1m[92m  Downloaded[0m zvariant_utils v4.2.0
+[1m[92m  Downloaded[0m data-encoding v2.11.1
+[1m[92m  Downloaded[0m find-msvc-tools v0.1.13
+[1m[92m  Downloaded[0m futures-macro v0.3.34
+[1m[92m  Downloaded[0m hashlink v0.12.2
+[1m[92m  Downloaded[0m hex v0.4.3
+[1m[92m  Downloaded[0m linux-raw-sys v0.12.1
+[1m[92m  Downloaded[0m synstructure v0.13.2
+[1m[92m  Downloaded[0m fixedbitset v0.4.2
+[1m[92m  Downloaded[0m futures-timer v3.0.3
+[1m[92m  Downloaded[0m pin-project v1.1.13
+[1m[92m  Downloaded[0m hex_fmt v0.3.0
+[1m[92m  Downloaded[0m hickory-resolver v0.26.3
+[1m[92m  Downloaded[0m strum_macros v0.28.0
+[1m[92m  Downloaded[0m futures-rustls v0.26.0
+[1m[92m  Downloaded[0m hmac v0.13.0
+[1m[92m  Downloaded[0m futures-util v0.3.34
+[1m[92m  Downloaded[0m flutter_rust_bridge v2.13.0
+[1m[92m  Downloaded[0m hkdf v0.13.0
+[1m[92m  Downloaded[0m regex-automata v0.4.18
+[1m[92m  Downloaded[0m synstructure v0.14.0
+[1m[92m  Downloaded[0m ratatui-textarea v0.9.5
+[1m[92m  Downloaded[0m darling_macro v0.24.1
+[1m[92m  Downloaded[0m thiserror v1.0.69
+[1m[92m  Downloaded[0m finl_unicode v1.5.0
+[1m[92m  Downloaded[0m thiserror v2.0.20
+[1m[92m  Downloaded[0m zvariant v5.15.1
+[1m[92m  Downloaded[0m dart-sys v4.1.5
+[1m[92m  Downloaded[0m ed25519-dalek v3.0.0
+[1m[92m  Downloaded[0m darling v0.24.1
+[1m[92m  Downloaded[0m wezterm-input-types v0.1.0
+[1m[92m  Downloaded[0m darling_core v0.24.1
+[1m[92m  Downloaded[0m hashbrown v0.17.1
+[1m[92m  Downloaded[0m serde_json v1.0.157
+[1m[92m  Downloaded[0m hashbrown v0.16.1
+[1m[92m  Downloaded[0m winnow v1.0.4
+[1m[92m  Downloaded[0m gimli v0.32.3
+[1m[92m  Downloaded[0m ring v0.17.14
+[1m[92m  Downloaded[0m syn v2.0.119
+[1m[92m  Downloaded[0m regex-syntax v0.8.11
+[1m[92m  Downloaded[0m termwiz v0.23.3
+[1m[92m  Downloaded[0m diesel v2.4.1
+[1m[92m  Downloaded[0m deltae v0.3.2
+[1m[92m  Downloaded[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[1m[92m  Downloaded[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.26
+[1m[92m   Compiling[0m libc v0.2.192
+[1m[92m    Checking[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m serde_core v1.0.230
+[1m[92m    Checking[0m pin-project-lite v0.2.17
+[1m[92m   Compiling[0m serde v1.0.230
+[1m[92m    Checking[0m log v0.4.34
+[1m[92m    Checking[0m memchr v2.8.3
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m    Checking[0m futures-core v0.3.34
+[1m[92m    Checking[0m typenum v1.20.1
+[1m[92m    Checking[0m critical-section v1.2.0
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m    Checking[0m futures-io v0.3.34
+[1m[92m   Compiling[0m find-msvc-tools v0.1.13
+[1m[92m    Checking[0m slab v0.4.12
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m    Checking[0m once_cell v1.21.4
+[1m[92m    Checking[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m cc v1.4.7
+[1m[92m    Checking[0m errno v0.3.14
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m    Checking[0m signal-hook-registry v1.4.8
+[1m[92m    Checking[0m futures-channel v0.3.34
+[1m[92m    Checking[0m smallvec v1.16.1
+[1m[92m    Checking[0m tracing-core v0.1.36
+[1m[92m    Checking[0m futures-task v0.3.34
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m    Checking[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m    Checking[0m mio v1.2.6
+[1m[92m   Compiling[0m serde_derive v1.0.230
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m    Checking[0m futures-util v0.3.34
+[1m[92m    Checking[0m tracing v0.1.44
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m    Checking[0m rand_core v0.10.1
+[1m[92m    Checking[0m subtle v2.6.1
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m    Checking[0m zerofrom v0.1.8
+[1m[92m    Checking[0m stable_deref_trait v1.2.1
+[1m[92m    Checking[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m getrandom v0.4.4
+[1m[92m    Checking[0m yoke v0.8.3
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m    Checking[0m crypto-common v0.2.2
+[1m[92m    Checking[0m socket2 v0.6.5
+[1m[92m    Checking[0m bytes v1.12.1
+[1m[92m   Compiling[0m autocfg v1.5.1
+[1m[92m    Checking[0m zeroize v1.9.0
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m    Checking[0m zerovec v0.11.8
+[1m[92m    Checking[0m cmov v0.5.4
+[1m[92m    Checking[0m foldhash v0.2.0
+[1m[92m    Checking[0m ctutils v0.4.7
+[1m[92m    Checking[0m block-buffer v0.12.1
+[1m[92m    Checking[0m const-oid v0.10.2
+[1m[92m    Checking[0m tokio v1.55.0
+[1m[92m    Checking[0m tinystr v0.8.4
+[1m[92m    Checking[0m equivalent v1.0.2
+[1m[92m    Checking[0m litemap v0.8.3
+[1m[92m    Checking[0m writeable v0.6.4
+[1m[92m    Checking[0m digest v0.11.3
+[1m[92m    Checking[0m potential_utf v0.1.6
+[1m[92m    Checking[0m icu_locale_core v2.3.0
+[1m[92m    Checking[0m zerotrie v0.2.5
+[1m[92m    Checking[0m utf8_iter v1.0.4
+[1m[92m    Checking[0m either v1.18.0
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m    Checking[0m icu_collections v2.3.0
+[1m[92m    Checking[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m semver v1.0.28
+[1m[92m    Checking[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m    Checking[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m rustc_version v0.4.1
+[1m[92m    Checking[0m chacha20 v0.10.2
+[1m[92m    Checking[0m allocator-api2 v0.2.21
+[1m[92m    Checking[0m untrusted v0.9.0
+[1m[92m    Checking[0m data-encoding v2.11.1
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m    Checking[0m scopeguard v1.2.0
+[1m[92m    Checking[0m rand v0.10.3
+[1m[92m    Checking[0m lock_api v0.4.14
+[1m[92m    Checking[0m icu_properties v2.3.0
+[1m[92m    Checking[0m icu_normalizer v2.3.0
+[1m[92m    Checking[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m    Checking[0m bitflags v2.13.2
+[1m[92m    Checking[0m parking_lot v0.12.5
+[1m[92m    Checking[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m    Checking[0m hashbrown v0.17.1
+[1m[92m    Checking[0m idna_adapter v1.2.2
+[1m[92m    Checking[0m idna v1.1.0
+[1m[92m    Checking[0m hmac v0.13.0
+[1m[92m    Checking[0m getrandom v0.2.17
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m    Checking[0m url v2.5.9
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m    Checking[0m futures v0.3.34
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m    Checking[0m sha2 v0.11.3
+[1m[92m   Compiling[0m syn v1.0.109
+[1m[92m    Checking[0m fnv v1.0.7
+[1m[92m    Checking[0m hkdf v0.13.0
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m    Checking[0m itoa v1.0.18
+[1m[92m    Checking[0m unsigned-varint v0.8.0
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m    Checking[0m signature v3.0.0
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m    Checking[0m ed25519 v3.0.0
+[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
+[1m[92m    Checking[0m pin-project v1.1.13
+[1m[92m    Checking[0m prost v0.14.4
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m    Checking[0m byteorder v1.5.0
+[1m[92m    Checking[0m const-str v0.4.3
+[1m[92m    Checking[0m data-encoding-macro v0.1.21
+[1m[92m    Checking[0m ed25519-dalek v3.0.0
+[1m[92m    Checking[0m multihash v0.19.5
+[1m[92m    Checking[0m base256emoji v1.0.2
+[1m[92m    Checking[0m base45 v3.2.0
+[1m[92m    Checking[0m base-x v0.2.11
+[1m[92m    Checking[0m bs58 v0.5.1
+[1m[92m    Checking[0m asn1_der v0.7.7
+[1m[92m    Checking[0m multibase v0.9.3
+[1m[92m    Checking[0m arrayref v0.3.9
+[1m[92m    Checking[0m web-time v1.1.0
+[1m[92m    Checking[0m futures-timer v3.0.3
+[1m[92m    Checking[0m rw-stream-sink v0.5.0
+[1m[92m    Checking[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m    Checking[0m parking v2.2.1
+[1m[92m    Checking[0m crypto-common v0.1.7
+[1m[92m    Checking[0m hashlink v0.12.2
+[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m cfg_aliases v0.2.2
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m    Checking[0m http v1.5.0
+[1m[92m   Compiling[0m cmake v0.1.58
+[1m[92m   Compiling[0m fs_extra v1.3.0
+[1m[92m    Checking[0m linux-raw-sys v0.12.1
+[1m[92m    Checking[0m deranged v0.5.8
+[1m[92m    Checking[0m num_threads v0.1.7
+[1m[92m    Checking[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m dunce v1.0.5
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m    Checking[0m time v0.3.55
+[1m[92m    Checking[0m base64 v0.22.1
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m ident_case v1.0.1
+[1m[92m    Checking[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m    Checking[0m libp2p-identity v0.3.0
+[1m[92m    Checking[0m multiaddr v0.19.0
+[1m[92m    Checking[0m event-listener v5.4.2
+[1m[92m    Checking[0m concurrent-queue v2.5.0
+[1m[92m    Checking[0m libp2p-core v0.44.0
+[1m[92m    Checking[0m num-integer v0.1.47
+[1m[92m    Checking[0m ipnet v2.12.2
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m    Checking[0m fastrand v2.5.0
+[1m[92m    Checking[0m libp2p-swarm v0.48.0
+[1m[92m    Checking[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m toml_edit v0.25.19+spec-1.1.0
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m enumflags2_derive v0.7.12
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m paste v1.0.15
+[1m[92m    Checking[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m proc-macro-crate v3.5.0
+[1m[92m    Checking[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m zvariant_utils v4.2.0
+[1m[92m    Checking[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m    Checking[0m lazy_static v1.5.0
+[1m[92m   Compiling[0m rustversion v1.0.23
+[1m[92m    Checking[0m digest v0.10.7
+[1m[92m   Compiling[0m zvariant_derive v5.15.1
+[1m[92m    Checking[0m futures-lite v2.6.1
+[1m[92m    Checking[0m http-body v1.1.0
+[1m[92m    Checking[0m asynchronous-codec v0.7.0
+[1m[92m    Checking[0m rustls-pki-types v1.15.1
+[1m[92m   Compiling[0m async-trait v0.1.92
+[1m[92m    Checking[0m aho-corasick v1.1.5
+[1m[92m    Checking[0m ryu v1.0.23
+[1m[92m    Checking[0m regex-syntax v0.8.11
+[1m[92m    Checking[0m minimal-lexical v0.2.1
+[1m[92m    Checking[0m tinyvec v1.13.3
+[1m[92m    Checking[0m nom v7.1.3
+[1m[92m    Checking[0m netlink-packet-core v0.8.2
+[1m[92m    Checking[0m regex-automata v0.4.18
+[1m[92m    Checking[0m async-channel v2.5.0
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m    Checking[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m async-io v2.6.0
+[1m[92m    Checking[0m uuid v1.26.1
+[1m[92m   Compiling[0m synstructure v0.13.2
+[1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m    Checking[0m tower-service v0.3.3
+[1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+[1m[92m    Checking[0m castaway v0.2.4
+[1m[92m    Checking[0m rusticata-macros v4.1.0
+[1m[92m    Checking[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m enumflags2 v0.7.12
+[1m[92m    Checking[0m polling v3.11.0
+[1m[92m   Compiling[0m zcheapstr v1.4.0
+[1m[92m    Checking[0m futures-bounded v0.3.0
+[1m[92m    Checking[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m    Checking[0m hashbrown v0.16.1
+[1m[92m    Checking[0m block-padding v0.4.2
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+[1m[92m    Checking[0m async-task v4.8.0
+[1m[92m    Checking[0m httpdate v1.0.3
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m    Checking[0m try-lock v0.2.5
+[1m[92m    Checking[0m hex v0.4.3
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m    Checking[0m unicode-width v0.2.3
+[1m[92m   Compiling[0m vcpkg v0.2.15
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m   Compiling[0m endi v1.1.1
+[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[1m[92m   Compiling[0m zvariant v5.15.1
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m    Checking[0m unicode-truncate v2.0.1
+[1m[92m   Compiling[0m convert_case v0.10.0
+[1m[92m    Checking[0m want v0.3.1
+[1m[92m    Checking[0m asn1-rs v0.7.2
+[1m[92m    Checking[0m inout v0.2.6
+[1m[92m    Checking[0m strum v0.28.0
+[1m[92m    Checking[0m kasuari v0.4.12
+[1m[92m    Checking[0m h2 v0.4.19
+[1m[92m    Checking[0m netlink-proto v0.12.2
+[1m[92m    Checking[0m compact_str v0.9.1
+[1m[92m    Checking[0m netlink-packet-route v0.28.0
+[1m[92m    Checking[0m http-body-util v0.1.5
+[1m[92m    Checking[0m prefix-trie v0.8.4
+[1m[92m    Checking[0m lru v0.18.4
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m   Compiling[0m serde_json v1.0.157
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m indoc v2.0.7
+[1m[92m    Checking[0m ppv-lite86 v0.2.21
+[1m[92m    Checking[0m ratatui-core v0.1.2
+[1m[92m    Checking[0m rtnetlink v0.20.0
+[1m[92m    Checking[0m hickory-proto v0.26.3
+[1m[92m    Checking[0m hyper v1.11.1
+[1m[92m    Checking[0m async-signal v0.2.15
+[1m[92m   Compiling[0m zbus_names v4.3.5
+[1m[92m    Checking[0m cipher v0.5.2
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m    Checking[0m rand_core v0.9.5
+[1m[92m    Checking[0m async-lock v3.5.0
+[1m[92m    Checking[0m piper v0.2.5
+[1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m    Checking[0m adler2 v2.0.1
+[1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m litrs v1.0.0
+[1m[92m    Checking[0m siphasher v1.0.3
+[1m[92m    Checking[0m gimli v0.32.3
+[1m[92m   Compiling[0m document-features v0.2.12
+[1m[92m    Checking[0m fastbloom v0.17.0
+[1m[92m    Checking[0m miniz_oxide v0.8.9
+[1m[92m    Checking[0m async-process v2.6.0
+[1m[92m    Checking[0m blocking v1.7.0
+[1m[92m    Checking[0m rand_chacha v0.9.0
+[1m[92m    Checking[0m derive_more v2.1.1
+[1m[92m    Checking[0m signal-hook-mio v0.2.5
+[1m[92m    Checking[0m addr2line v0.25.1
+[1m[92m    Checking[0m hyper-util v0.1.20
+[1m[92m   Compiling[0m zbus_macros v5.19.0
+[1m[92m    Checking[0m if-watch v3.2.2
+[1m[92m    Checking[0m der-parser v10.0.0
+[1m[92m    Checking[0m async-executor v1.14.1
+[1m[92m    Checking[0m matchers v0.2.0
+[1m[92m    Checking[0m num-rational v0.4.2
+[1m[92m    Checking[0m sharded-slab v0.1.7
+[1m[92m    Checking[0m async-broadcast v0.7.2
+[1m[92m    Checking[0m num-iter v0.1.46
+[1m[92m    Checking[0m yasna v0.5.2
+[1m[92m    Checking[0m pem v3.0.6
+[1m[92m   Compiling[0m quinn v0.11.12
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m    Checking[0m crossbeam-channel v0.5.17
+[1m[92m    Checking[0m num-complex v0.4.6
+[1m[92m   Compiling[0m alsa-sys v0.4.0
+[1m[92m    Checking[0m line-clipping v0.3.8
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m    Checking[0m rand_pcg v0.10.2
+[1m[92m   Compiling[0m async-recursion v1.2.0
+[1m[92m   Compiling[0m serde_repr v0.1.21
+[1m[92m    Checking[0m tracing-log v0.2.0
+[1m[92m    Checking[0m ordered-stream v0.2.0
+[1m[92m    Checking[0m thread_local v1.1.10
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m    Checking[0m tower-layer v0.3.3
+[1m[92m    Checking[0m rustc-hash v2.1.3
+[1m[92m    Checking[0m xml-rs v0.8.29
+[1m[92m    Checking[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m    Checking[0m tagptr v0.2.0
+[1m[92m    Checking[0m rustc-demangle v0.1.28
+[1m[92m    Checking[0m lru-slab v0.1.3
+[1m[92m    Checking[0m nu-ansi-term v0.50.3
+[1m[92m    Checking[0m cpubits v0.1.1
+[1m[92m    Checking[0m mime v0.3.17
+[1m[92m    Checking[0m tracing-subscriber v0.3.23
+[1m[92m    Checking[0m aes v0.9.4
+[1m[92m    Checking[0m backtrace v0.3.76
+[1m[92m    Checking[0m xmltree v0.10.3
+[1m[92m    Checking[0m moka v0.12.16
+[1m[92m    Checking[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m    Checking[0m zbus v5.19.0
+[1m[92m    Checking[0m ratatui-widgets v0.3.2
+[1m[92m    Checking[0m num v0.4.3
+[1m[92m    Checking[0m rcgen v0.13.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m    Checking[0m x509-parser v0.18.1
+[1m[92m    Checking[0m crossterm v0.29.0
+[1m[92m    Checking[0m rand v0.9.5
+[1m[92m    Checking[0m hickory-net v0.26.3
+[1m[92m    Checking[0m cbc v0.2.1
+[1m[92m    Checking[0m sha1 v0.10.7
+[1m[92m    Checking[0m blake2 v0.10.6
+[1m[92m    Checking[0m sha2 v0.10.9
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m    Checking[0m attohttpc v0.30.1
+[1m[92m    Checking[0m inout v0.1.4
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m    Checking[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m dart-sys v4.1.5
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m    Checking[0m anstyle v1.0.14
+[1m[92m    Checking[0m iana-time-zone v0.1.65
+[1m[92m    Checking[0m anstyle-query v1.1.5
+[1m[92m    Checking[0m colorchoice v1.0.5
+[1m[92m    Checking[0m nohash-hasher v0.2.0
+[1m[92m    Checking[0m yasna v0.6.0
+[1m[92m   Compiling[0m diesel v2.4.1
+[1m[92m   Compiling[0m build-target v0.4.0
+[1m[92m    Checking[0m sync_wrapper v1.0.2
+[1m[92m    Checking[0m resolv-conf v0.7.6
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m    Checking[0m is_terminal_polyfill v1.70.2
+[1m[92m    Checking[0m hickory-resolver v0.26.3
+[1m[92m    Checking[0m anstream v1.0.0
+[1m[92m   Compiling[0m md-5 v0.10.6
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m    Checking[0m yamux v0.14.0
+[1m[92m    Checking[0m chrono v0.4.46
+[1m[92m    Checking[0m secret-service v5.2.0
+[1m[92m    Checking[0m libp2p-request-response v0.30.0
+[1m[92m    Checking[0m cipher v0.4.4
+[1m[92m    Checking[0m igd-next v0.17.1
+[1m[92m    Checking[0m tungstenite v0.29.0
+[1m[92m    Checking[0m uint v0.10.1
+[1m[92m    Checking[0m ratatui-crossterm v0.1.2
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m    Checking[0m tracing-error v0.2.1
+[1m[92m    Checking[0m regex v1.13.1
+[1m[92m    Checking[0m universal-hash v0.5.1
+[1m[92m    Checking[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m    Checking[0m num_cpus v1.17.0
+[1m[92m    Checking[0m memory-stats v1.2.0
+[1m[92m    Checking[0m sysinfo v0.38.4
+[1m[92m    Checking[0m keyring-core v1.1.0
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m    Checking[0m downcast-rs v2.0.2
+[1m[92m    Checking[0m hex_fmt v0.3.0
+[1m[92m    Checking[0m clap_lex v1.1.1
+[1m[92m    Checking[0m owo-colors v4.4.0
+[1m[92m    Checking[0m atomic v0.5.3
+[1m[92m    Checking[0m indenter v0.3.4
+[1m[92m    Checking[0m base64 v0.23.1
+[1m[92m    Checking[0m sqlstate v0.2.0
+[1m[92m    Checking[0m opaque-debug v0.3.1
+[1m[92m    Checking[0m libp2p-gossipsub v0.50.1
+[1m[92m    Checking[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m    Checking[0m allo-isolate v0.1.27
+[1m[92m    Checking[0m clap_builder v4.6.10
+[1m[92m    Checking[0m libp2p-memory-connection-limits v0.6.0
+[1m[92m    Checking[0m zbus-secret-service-keyring-store v1.0.1
+[1m[92m    Checking[0m threadpool v1.8.1
+[1m[92m    Checking[0m libp2p-noise v0.47.0
+[1m[92m    Checking[0m alsa v0.11.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m    Checking[0m tokio-tungstenite v0.29.0
+[1m[92m    Checking[0m libp2p-kad v0.49.0
+[1m[92m    Checking[0m libp2p-upnp v0.7.0
+[1m[92m    Checking[0m chacha20 v0.9.1
+[1m[92m    Checking[0m libp2p-autonat v0.16.0
+[1m[92m    Checking[0m libp2p-dns v0.45.0
+[1m[92m    Checking[0m libp2p-yamux v0.48.0
+[1m[92m    Checking[0m tower v0.5.3
+[1m[92m    Checking[0m axum-core v0.5.6
+[1m[92m    Checking[0m ratatui-macros v0.7.2
+[1m[92m    Checking[0m libp2p-tcp v0.45.0
+[1m[92m    Checking[0m libp2p-mdns v0.49.0
+[1m[92m    Checking[0m libp2p-relay v0.22.0
+[1m[92m    Checking[0m libp2p-identify v0.48.0
+[1m[92m    Checking[0m libp2p-dcutr v0.15.0
+[1m[92m    Checking[0m serde_urlencoded v0.7.1
+[1m[92m    Checking[0m libp2p-allow-block-list v0.7.0
+[1m[92m    Checking[0m libp2p-connection-limits v0.7.0
+[1m[92m    Checking[0m libp2p-ping v0.48.0
+[1m[92m    Checking[0m netdev v0.31.0
+[1m[92m    Checking[0m aead v0.5.2
+[1m[92m    Checking[0m serde_path_to_error v0.1.20
+[1m[92m   Compiling[0m clap_derive v4.6.9
+[1m[92m   Compiling[0m delegate-attr v0.3.1
+[1m[92m   Compiling[0m petname-macros v3.2.0
+[1m[92m    Checking[0m http-range-header v0.4.2
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m    Checking[0m matchit v0.8.4
+[1m[92m    Checking[0m dasp_sample v0.11.0
+[1m[92m    Checking[0m clap v4.6.10
+[1m[92m    Checking[0m axum v0.8.9
+[1m[92m    Checking[0m tower-http v0.7.1
+[1m[92m    Checking[0m petname v3.2.0
+[1m[92m    Checking[0m chacha20poly1305 v0.10.1
+[1m[92m    Checking[0m natpmp v0.5.0
+[1m[92m    Checking[0m ratatui v0.30.2
+[1m[92m    Checking[0m keyring v4.2.0
+[1m[92m    Checking[0m color-eyre v0.6.5
+[1m[92m    Checking[0m ratatui-textarea v0.9.5
+[1m[92m    Checking[0m pbkdf2 v0.13.0
+[1m[92m    Checking[0m tempfile v3.27.0
+[1m[92m   Compiling[0m serial_test_derive v4.0.1
+[1m[92m    Checking[0m serial_test v4.0.1
+[1m[92m    Checking[0m diesel_migrations v2.4.0
+[1m[92m    Checking[0m rustls-webpki v0.103.16
+[1m[92m    Checking[0m futures-rustls v0.26.0
+[1m[92m    Checking[0m quinn-proto v0.11.19
+[1m[92m    Checking[0m libp2p-tls v0.7.0
+[1m[92m    Checking[0m libp2p-quic v0.14.0
+[1m[92m    Checking[0m libp2p v0.57.1
+[1m[92m    Checking[0m p2p-app-test-support v0.1.0 (/home/runner/work/p2p_app/p2p_app/crates/test-support)
+[1m[91merror[0m[1m: casting `u64` to `usize` may truncate the value on targets with 32-bit wide pointers[0m
+  [1m[94m--> [0mtests/attachment_resume.rs:41:34
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m         let first: Vec<u8> = (0..FILE_CHUNK_SIZE as usize)
+   [1m[94m|[0m                                  [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+   [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#cast_possible_truncation
+   [1m[94m= [0m[1mnote[0m: `-D clippy::cast-possible-truncation` implied by `-D clippy::pedantic`
+   [1m[94m= [0m[1mhelp[0m: to override `-D clippy::pedantic` add `#[allow(clippy::cast_possible_truncation)]`
+[1m[96mhelp[0m: ... or use `try_from` and handle the error accordingly
+   [1m[94m|[0m
+[1m[94m41[0m [91m- [0m        let first: Vec<u8> = (0..[91mFILE_CHUNK_SIZE as usize[0m)
+[1m[94m41[0m [92m+ [0m        let first: Vec<u8> = (0..[92musize::try_from(FILE_CHUNK_SIZE)[0m)
+   [1m[94m|[0m
+
+[1m[91merror[0m[1m: using a potentially dangerous silent `as` conversion[0m
+  [1m[94m--> [0mtests/attachment_resume.rs:41:34
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m         let first: Vec<u8> = (0..FILE_CHUNK_SIZE as usize)
+   [1m[94m|[0m                                  [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a safe wrapper for this conversion
+   [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#as_conversions
+   [1m[94m= [0m[1mnote[0m: requested on the command line with `-D clippy::as-conversions`
+
+[1m[91merror[0m[1m: allocating a local array larger than 16384 bytes[0m
+  [1m[94m--> [0mtests/attachment_resume.rs:90:32
+   [1m[94m|[0m
+[1m[94m90[0m [1m[94m|[0m         write_partial(&small, &[2u8; FILE_CHUNK_SIZE as usize]); // longer than the size
+   [1m[94m|[0m                                [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider allocating on the heap with `vec![2u8; FILE_CHUNK_SIZE as usize].into_boxed_slice()`
+   [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#large_stack_arrays
+   [1m[94m= [0m[1mnote[0m: `-D clippy::large-stack-arrays` implied by `-D clippy::pedantic`
+   [1m[94m= [0m[1mhelp[0m: to override `-D clippy::pedantic` add `#[allow(clippy::large_stack_arrays)]`
+
+[1m[91merror[0m[1m: casting `u64` to `usize` may truncate the value on targets with 32-bit wide pointers[0m
+  [1m[94m--> [0mtests/attachment_resume.rs:90:38
+   [1m[94m|[0m
+[1m[94m90[0m [1m[94m|[0m         write_partial(&small, &[2u8; FILE_CHUNK_SIZE as usize]); // longer than the size
+   [1m[94m|[0m                                      [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+   [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#cast_possible_truncation
+
+[1m[91merror[0m[1m: using a potentially dangerous silent `as` conversion[0m
+  [1m[94m--> [0mtests/attachment_resume.rs:90:38
+   [1m[94m|[0m
+[1m[94m90[0m [1m[94m|[0m         write_partial(&small, &[2u8; FILE_CHUNK_SIZE as usize]); // longer than the size
+   [1m[94m|[0m                                      [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a safe wrapper for this conversion
+   [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#as_conversions
+
+[1m[91merror[0m[1m: using a potentially dangerous silent `as` conversion[0m
+  [1m[94m--> [0mtests/attachment_resume.rs:91:71
+   [1m[94m|[0m
+[1m[94m91[0m [1m[94m|[0m         let receiving = ReceivingFile::new(&small, "small.bin", None, payload.len() as u64)
+   [1m[94m|[0m                                                                       [1m[91m^^^^^^^^^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: consider using a safe wrapper for this conversion
+   [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#as_conversions
+
+[1m[33mwarning[0m[1m: field assignment outside of initializer for an instance created with Default::default()[0m
+   [1m[94m--> [0mtests/attachment_resume.rs:113:9
+    [1m[94m|[0m
+[1m[94m113[0m [1m[94m|[0m         meta.attachment = Some(attachment);
+    [1m[94m|[0m         [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: consider initializing the variable with `p2p_app::MessageMeta { attachment: Some(attachment), ..Default::default() }` and removing relevant reassignments
+   [1m[94m--> [0mtests/attachment_resume.rs:112:9
+    [1m[94m|[0m
+[1m[94m112[0m [1m[94m|[0m         let mut meta = MessageMeta::default();
+    [1m[94m|[0m         [1m[92m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#field_reassign_with_default
+    [1m[94m= [0m[1mnote[0m: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+[1m[91merror[0m[1m: allocating a local array larger than 16384 bytes[0m
+   [1m[94m--> [0mtests/attachment_resume.rs:105:33
+    [1m[94m|[0m
+[1m[94m105[0m [1m[94m|[0m         write_partial(&wanted, &[3u8; FILE_CHUNK_SIZE as usize]);
+    [1m[94m|[0m                                 [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider allocating on the heap with `vec![3u8; FILE_CHUNK_SIZE as usize].into_boxed_slice()`
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#large_stack_arrays
+
+[1m[91merror[0m[1m: casting `u64` to `usize` may truncate the value on targets with 32-bit wide pointers[0m
+   [1m[94m--> [0mtests/attachment_resume.rs:105:39
+    [1m[94m|[0m
+[1m[94m105[0m [1m[94m|[0m         write_partial(&wanted, &[3u8; FILE_CHUNK_SIZE as usize]);
+    [1m[94m|[0m                                       [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#cast_possible_truncation
+
+[1m[91merror[0m[1m: using a potentially dangerous silent `as` conversion[0m
+   [1m[94m--> [0mtests/attachment_resume.rs:105:39
+    [1m[94m|[0m
+[1m[94m105[0m [1m[94m|[0m         write_partial(&wanted, &[3u8; FILE_CHUNK_SIZE as usize]);
+    [1m[94m|[0m                                       [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a safe wrapper for this conversion
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#as_conversions
+
+[1m[91merror[0m[1m: allocating a local array larger than 16384 bytes[0m
+   [1m[94m--> [0mtests/attachment_resume.rs:126:31
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m         write_partial(&dead, &[4u8; FILE_CHUNK_SIZE as usize]);
+    [1m[94m|[0m                               [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider allocating on the heap with `vec![4u8; FILE_CHUNK_SIZE as usize].into_boxed_slice()`
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#large_stack_arrays
+
+[1m[91merror[0m[1m: casting `u64` to `usize` may truncate the value on targets with 32-bit wide pointers[0m
+   [1m[94m--> [0mtests/attachment_resume.rs:126:37
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m         write_partial(&dead, &[4u8; FILE_CHUNK_SIZE as usize]);
+    [1m[94m|[0m                                     [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#cast_possible_truncation
+
+[1m[91merror[0m[1m: using a potentially dangerous silent `as` conversion[0m
+   [1m[94m--> [0mtests/attachment_resume.rs:126:37
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m         write_partial(&dead, &[4u8; FILE_CHUNK_SIZE as usize]);
+    [1m[94m|[0m                                     [1m[91m^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: consider using a safe wrapper for this conversion
+    [1m[94m= [0m[1mhelp[0m: for further information visit https://clippy.rust-lang.org/rust-1.101.0/index.html#as_conversions
+
+[1m[33mwarning[0m: `p2p_app` (test "attachment_resume") generated 1 warning
+[1m[91merror[0m: could not compile `p2p_app` (test "attachment_resume") due to 12 previous errors; 1 warning emitted
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+Exit code: 101
+
+--- frb-codegen [FAIL (exit 1)] ---
+[1m[92m    Updating[0m crates.io index
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m flutter_rust_bridge_codegen v2.13.0
+[1m[92m  Installing[0m flutter_rust_bridge_codegen v2.13.0
+[1m[92m    Updating[0m crates.io index
+[1m[33mwarning[0m: package `futures-util v0.3.29` in Cargo.lock is yanked in registry `crates-io`
+[1m[33mwarning[0m: package `pin-project-lite v0.2.13` in Cargo.lock is yanked in registry `crates-io`
+[1m[92m    Updating[0m crates.io index
+[1m[92m Downloading[0m crates ...
+[1m[92m  Downloaded[0m adler v1.0.2
+[1m[92m  Downloaded[0m anstream v0.6.15
+[1m[92m  Downloaded[0m addr2line v0.20.0
+[1m[92m  Downloaded[0m anstyle v1.0.1
+[1m[92m  Downloaded[0m aho-corasick v1.0.3
+[1m[92m  Downloaded[0m cpufeatures v0.2.12
+[1m[92m  Downloaded[0m crypto-common v0.1.6
+[1m[92m  Downloaded[0m serde_derive v1.0.217
+[1m[92m  Downloaded[0m cfg-if v1.0.0
+[1m[92m  Downloaded[0m clap_derive v4.4.7
+[1m[92m  Downloaded[0m colored v1.9.4
+[1m[92m  Downloaded[0m crossbeam-utils v0.8.16
+[1m[92m  Downloaded[0m convert_case v0.5.0
+[1m[92m  Downloaded[0m version_check v0.9.4
+[1m[92m  Downloaded[0m cargo_toml v0.21.0
+[1m[92m  Downloaded[0m clap v4.4.8
+[1m[92m  Downloaded[0m cc v1.0.82
+[1m[92m  Downloaded[0m log v0.4.19
+[1m[92m  Downloaded[0m walkdir v2.4.0
+[1m[92m  Downloaded[0m memchr v2.5.0
+[1m[92m  Downloaded[0m crossbeam-channel v0.5.8
+[1m[92m  Downloaded[0m serde_spanned v0.6.8
+[1m[92m  Downloaded[0m utf8parse v0.2.1
+[1m[92m  Downloaded[0m clap_builder v4.4.8
+[1m[92m  Downloaded[0m indexmap v2.7.1
+[1m[92m  Downloaded[0m chrono v0.4.26
+[1m[92m  Downloaded[0m cbindgen v0.28.0
+[1m[92m  Downloaded[0m object v0.31.1
+[1m[92m  Downloaded[0m parking_lot v0.12.1
+[1m[92m  Downloaded[0m lock_api v0.4.10
+[1m[92m  Downloaded[0m clap_lex v0.6.0
+[1m[92m  Downloaded[0m num-traits v0.2.16
+[1m[92m  Downloaded[0m pathdiff v0.2.1
+[1m[92m  Downloaded[0m quote v1.0.37
+[1m[92m  Downloaded[0m autocfg v1.1.0
+[1m[92m  Downloaded[0m cargo-platform v0.1.3
+[1m[92m  Downloaded[0m equivalent v1.0.1
+[1m[92m  Downloaded[0m ryu v1.0.15
+[1m[92m  Downloaded[0m same-file v1.0.6
+[1m[92m  Downloaded[0m colorchoice v1.0.0
+[1m[92m  Downloaded[0m futures-core v0.3.29
+[1m[92m  Downloaded[0m heck v0.4.1
+[1m[92m  Downloaded[0m include_dir v0.7.3
+[1m[92m  Downloaded[0m notify-debouncer-mini v0.4.1
+[1m[92m  Downloaded[0m enum-iterator v1.4.1
+[1m[92m  Downloaded[0m inotify-sys v0.1.5
+[1m[92m  Downloaded[0m enum-iterator-derive v1.2.1
+[1m[92m  Downloaded[0m filetime v0.2.23
+[1m[92m  Downloaded[0m futures-task v0.3.29
+[1m[92m  Downloaded[0m fastrand v2.0.0
+[1m[92m  Downloaded[0m serial_test_derive v2.0.0
+[1m[92m  Downloaded[0m itoa v1.0.9
+[1m[92m  Downloaded[0m sha1 v0.10.6
+[1m[92m  Downloaded[0m is-terminal v0.4.9
+[1m[92m  Downloaded[0m lazy_static v1.4.0
+[1m[92m  Downloaded[0m futures-sink v0.3.29
+[1m[92m  Downloaded[0m include_dir_macros v0.7.3
+[1m[92m  Downloaded[0m pin-utils v0.1.0
+[1m[92m  Downloaded[0m anstyle-query v1.0.0
+[1m[92m  Downloaded[0m indicatif-log-bridge v0.2.3
+[1m[92m  Downloaded[0m enum_dispatch v0.3.12
+[1m[92m  Downloaded[0m is_terminal_polyfill v1.70.1
+[1m[92m  Downloaded[0m either v1.9.0
+[1m[92m  Downloaded[0m futures-io v0.3.29
+[1m[92m  Downloaded[0m glob v0.3.1
+[1m[92m  Downloaded[0m rustversion v1.0.14
+[1m[92m  Downloaded[0m toml_datetime v0.6.8
+[1m[92m  Downloaded[0m cargo_metadata v0.14.2
+[1m[92m  Downloaded[0m futures-channel v0.3.29
+[1m[92m  Downloaded[0m iana-time-zone v0.1.57
+[1m[92m  Downloaded[0m rustc-demangle v0.1.23
+[1m[92m  Downloaded[0m semver v1.0.18
+[1m[92m  Downloaded[0m strum_macros v0.26.4
+[1m[92m  Downloaded[0m camino v1.1.6
+[1m[92m  Downloaded[0m futures-executor v0.3.29
+[1m[92m  Downloaded[0m notify v6.1.1
+[1m[92m  Downloaded[0m parking_lot_core v0.9.8
+[1m[92m  Downloaded[0m pin-project-lite v0.2.13
+[1m[92m  Downloaded[0m once_cell v1.18.0
+[1m[92m  Downloaded[0m anstyle-parse v0.2.1
+[1m[92m  Downloaded[0m bitflags v2.4.0
+[1m[92m  Downloaded[0m console v0.16.0
+[1m[92m  Downloaded[0m paste v1.0.14
+[1m[92m  Downloaded[0m dashmap v5.5.3
+[1m[92m  Downloaded[0m derivative v2.2.0
+[1m[92m  Downloaded[0m proc-macro2 v1.0.85
+[1m[92m  Downloaded[0m unicode-ident v1.0.11
+[1m[92m  Downloaded[0m anyhow v1.0.86
+[1m[92m  Downloaded[0m futures v0.3.29
+[1m[92m  Downloaded[0m miniz_oxide v0.7.1
+[1m[92m  Downloaded[0m inotify v0.9.6
+[1m[92m  Downloaded[0m indicatif v0.18.0
+[1m[92m  Downloaded[0m serde v1.0.217
+[1m[92m  Downloaded[0m backtrace v0.3.68
+[1m[92m  Downloaded[0m mio v0.8.11
+[1m[92m  Downloaded[0m serial_test v2.0.0
+[1m[92m  Downloaded[0m winnow v0.7.2
+[1m[92m  Downloaded[0m hashbrown v0.14.2
+[1m[92m  Downloaded[0m hashbrown v0.15.2
+[1m[92m  Downloaded[0m itertools v0.10.5
+[1m[92m  Downloaded[0m serde_json v1.0.108
+[1m[92m  Downloaded[0m portable-atomic v1.8.0
+[1m[92m  Downloaded[0m futures-util v0.3.29
+[1m[92m  Downloaded[0m strum v0.26.3
+[1m[92m  Downloaded[0m topological-sort v0.2.2
+[1m[92m  Downloaded[0m strsim v0.10.0
+[1m[92m  Downloaded[0m regex v1.9.3
+[1m[92m  Downloaded[0m gimli v0.27.3
+[1m[92m  Downloaded[0m fern v0.6.2
+[1m[92m  Downloaded[0m rustix v0.38.8
+[1m[92m  Downloaded[0m regex-syntax v0.7.4
+[1m[92m  Downloaded[0m regex-automata v0.3.6
+[1m[92m  Downloaded[0m unit-prefix v0.5.1
+[1m[92m  Downloaded[0m libc v0.2.153
+[1m[92m  Downloaded[0m slab v0.4.9
+[1m[92m  Downloaded[0m linux-raw-sys v0.4.5
+[1m[92m  Downloaded[0m time v0.1.45
+[1m[92m  Downloaded[0m typenum v1.17.0
+[1m[92m  Downloaded[0m smallvec v1.11.0
+[1m[92m  Downloaded[0m tempfile v3.7.1
+[1m[92m  Downloaded[0m toml v0.5.11
+[1m[92m  Downloaded[0m toml v0.8.20
+[1m[92m  Downloaded[0m unsafe-libyaml v0.2.11
+[1m[92m  Downloaded[0m serde_yaml v0.9.29
+[1m[92m  Downloaded[0m toml_edit v0.22.24
+[1m[92m  Downloaded[0m syn v2.0.85
+[1m[92m  Downloaded[0m unicode-width v0.2.1
+[1m[92m   Compiling[0m proc-macro2 v1.0.85
+[1m[92m   Compiling[0m unicode-ident v1.0.11
+[1m[92m   Compiling[0m libc v0.2.153
+[1m[92m   Compiling[0m autocfg v1.1.0
+[1m[92m   Compiling[0m serde v1.0.217
+[1m[92m   Compiling[0m cfg-if v1.0.0
+[1m[92m   Compiling[0m memchr v2.5.0
+[1m[92m   Compiling[0m log v0.4.19
+[1m[92m   Compiling[0m futures-core v0.3.29
+[1m[92m   Compiling[0m quote v1.0.37
+[1m[92m   Compiling[0m version_check v0.9.4
+[1m[92m   Compiling[0m typenum v1.17.0
+[1m[92m   Compiling[0m syn v2.0.85
+[1m[92m   Compiling[0m rustix v0.38.8
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m slab v0.4.9
+[1m[92m   Compiling[0m futures-channel v0.3.29
+[1m[92m   Compiling[0m futures-task v0.3.29
+[1m[92m   Compiling[0m bitflags v2.4.0
+[1m[92m   Compiling[0m equivalent v1.0.1
+[1m[92m   Compiling[0m hashbrown v0.15.2
+[1m[92m   Compiling[0m linux-raw-sys v0.4.5
+[1m[92m   Compiling[0m indexmap v2.7.1
+[1m[92m   Compiling[0m lock_api v0.4.10
+[1m[92m   Compiling[0m futures-util v0.3.29
+[1m[92m   Compiling[0m parking_lot_core v0.9.8
+[1m[92m   Compiling[0m once_cell v1.18.0
+[1m[92m   Compiling[0m futures-sink v0.3.29
+[1m[92m   Compiling[0m crossbeam-utils v0.8.16
+[1m[92m   Compiling[0m cc v1.0.82
+[1m[92m   Compiling[0m num-traits v0.2.16
+[1m[92m   Compiling[0m futures-io v0.3.29
+[1m[92m   Compiling[0m smallvec v1.11.0
+[1m[92m   Compiling[0m serde_json v1.0.108
+[1m[92m   Compiling[0m portable-atomic v1.8.0
+[1m[92m   Compiling[0m utf8parse v0.2.1
+[1m[92m   Compiling[0m pin-project-lite v0.2.13
+[1m[92m   Compiling[0m itoa v1.0.9
+[1m[92m   Compiling[0m pin-utils v0.1.0
+[1m[92m   Compiling[0m ryu v1.0.15
+[1m[92m   Compiling[0m winnow v0.7.2
+[1m[92m   Compiling[0m serde_derive v1.0.217
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m anstyle-parse v0.2.1
+[1m[92m   Compiling[0m backtrace v0.3.68
+[1m[92m   Compiling[0m inotify-sys v0.1.5
+[1m[92m   Compiling[0m bitflags v1.3.2
+[1m[92m   Compiling[0m adler v1.0.2
+[1m[92m   Compiling[0m camino v1.1.6
+[1m[92m   Compiling[0m unicode-width v0.2.1
+[1m[92m   Compiling[0m same-file v1.0.6
+[1m[92m   Compiling[0m anstyle v1.0.1
+[1m[92m   Compiling[0m gimli v0.27.3
+[1m[92m   Compiling[0m syn v1.0.109
+[1m[92m   Compiling[0m anstyle-query v1.0.0
+[1m[92m   Compiling[0m colorchoice v1.0.0
+[1m[92m   Compiling[0m rustversion v1.0.14
+[1m[92m   Compiling[0m lazy_static v1.4.0
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.1
+[1m[92m   Compiling[0m semver v1.0.18
+[1m[92m   Compiling[0m anstream v0.6.15
+[1m[92m   Compiling[0m console v0.16.0
+[1m[92m   Compiling[0m walkdir v2.4.0
+[1m[92m   Compiling[0m futures-executor v0.3.29
+[1m[92m   Compiling[0m miniz_oxide v0.7.1
+[1m[92m   Compiling[0m inotify v0.9.6
+[1m[92m   Compiling[0m serde_spanned v0.6.8
+[1m[92m   Compiling[0m toml_datetime v0.6.8
+[1m[92m   Compiling[0m addr2line v0.20.0
+[1m[92m   Compiling[0m toml_edit v0.22.24
+[1m[92m   Compiling[0m crossbeam-channel v0.5.8
+[1m[92m   Compiling[0m crypto-common v0.1.6
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m is-terminal v0.4.9
+[1m[92m   Compiling[0m object v0.31.1
+[1m[92m   Compiling[0m aho-corasick v1.0.3
+[1m[92m   Compiling[0m toml v0.8.20
+[1m[92m   Compiling[0m filetime v0.2.23
+[1m[92m   Compiling[0m time v0.1.45
+[1m[92m   Compiling[0m mio v0.8.11
+[1m[92m   Compiling[0m hashbrown v0.14.2
+[1m[92m   Compiling[0m iana-time-zone v0.1.57
+[1m[92m   Compiling[0m rustc-demangle v0.1.23
+[1m[92m   Compiling[0m regex-syntax v0.7.4
+[1m[92m   Compiling[0m paste v1.0.14
+[1m[92m   Compiling[0m heck v0.4.1
+[1m[92m   Compiling[0m cbindgen v0.28.0
+[1m[92m   Compiling[0m unit-prefix v0.5.1
+[1m[92m   Compiling[0m anyhow v1.0.86
+[1m[92m   Compiling[0m clap_lex v0.6.0
+[1m[92m   Compiling[0m fastrand v2.0.0
+[1m[92m   Compiling[0m strsim v0.10.0
+[1m[92m   Compiling[0m tempfile v3.7.1
+[1m[92m   Compiling[0m regex-automata v0.3.6
+[1m[92m   Compiling[0m clap_builder v4.4.8
+[1m[92m   Compiling[0m indicatif v0.18.0
+[1m[92m   Compiling[0m clap_derive v4.4.7
+[1m[92m   Compiling[0m dashmap v5.5.3
+[1m[92m   Compiling[0m chrono v0.4.26
+[1m[92m   Compiling[0m notify v6.1.1
+[1m[92m   Compiling[0m colored v1.9.4
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m cargo-platform v0.1.3
+[1m[92m   Compiling[0m futures v0.3.29
+[1m[92m   Compiling[0m parking_lot v0.12.1
+[1m[92m   Compiling[0m serial_test_derive v2.0.0
+[1m[92m   Compiling[0m enum-iterator-derive v1.2.1
+[1m[92m   Compiling[0m include_dir_macros v0.7.3
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m cpufeatures v0.2.12
+[1m[92m   Compiling[0m unsafe-libyaml v0.2.11
+[1m[92m   Compiling[0m either v1.9.0
+[1m[92m   Compiling[0m serde_yaml v0.9.29
+[1m[92m   Compiling[0m itertools v0.10.5
+[1m[92m   Compiling[0m enum_dispatch v0.3.12
+[1m[92m   Compiling[0m derivative v2.2.0
+[1m[92m   Compiling[0m sha1 v0.10.6
+[1m[92m   Compiling[0m strum_macros v0.26.4
+[1m[92m   Compiling[0m include_dir v0.7.3
+[1m[92m   Compiling[0m enum-iterator v1.4.1
+[1m[92m   Compiling[0m serial_test v2.0.0
+[1m[92m   Compiling[0m cargo_metadata v0.14.2
+[1m[92m   Compiling[0m notify-debouncer-mini v0.4.1
+[1m[92m   Compiling[0m fern v0.6.2
+[1m[92m   Compiling[0m clap v4.4.8
+[1m[92m   Compiling[0m indicatif-log-bridge v0.2.3
+[1m[92m   Compiling[0m regex v1.9.3
+[1m[92m   Compiling[0m cargo_toml v0.21.0
+[1m[92m   Compiling[0m toml v0.5.11
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m topological-sort v0.2.2
+[1m[92m   Compiling[0m convert_case v0.5.0
+[1m[92m   Compiling[0m pathdiff v0.2.1
+[1m[92m   Compiling[0m strum v0.26.3
+[1m[92m   Compiling[0m glob v0.3.1
+[1m[92m   Compiling[0m flutter_rust_bridge_codegen v2.13.0
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 59.38s
+[1m[92m  Installing[0m /home/runner/.cargo/bin/flutter_rust_bridge_codegen
+[1m[92m   Installed[0m package `flutter_rust_bridge_codegen v2.13.0` (executable `flutter_rust_bridge_codegen`)
+[2027-01-01T17:02:51.076Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/commands/fvm.rs:28] Has .fvmrc but no fvm binary installation, thus skip using fvm.
+[2027-01-01T17:02:51.175Z WARN /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/commands/command_runner.rs:217] command=cd "/home/runner/work/p2p_app/p2p_app" && RUSTFLAGS="--cfg frb_expand" "cargo" "expand" "--lib" "--theme=none" "--ugly" "--features" "mobile" stdout= stderr=[1m[91merror[0m: no such command: `expand`
+
+help: view all installed commands with `cargo --list`
+help: find a package to install `expand` with `cargo search cargo-expand`
+
+[2027-01-01T17:02:51.175Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/commands/cargo_expand/real.rs:115] Cargo expand is not installed. Automatically install and re-run.
+[2027-01-01T17:04:32.375Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/hir/flat/transformer/merge_duplicate_transformer/mod.rs:72] There are still multiple objects with same key after merging, thus randomly pick one. This is an issue only if the object is indeed used. (key="FormatClipboardMessageParams", objects={"name":"crate::mobile_api/FormatClipboardMessageParams","visibility":"Public","sources":["Normal"],"mirror":false}, {"name":"crate::web::params::location/FormatClipboardMessageParams","visibility":"Public","sources":["Normal"],"mirror":false})
+[2027-01-01T17:04:32.380Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/mir/parser/ty/enum_or_struct.rs:73] Skip parsing enum_or_struct `NamespacedName { namespace: Namespace { joined_path: "crate::groups::topic" }, name: "EmptyGroupName" }` because of error (e=struct with unit fields are not supported yet, what about using `struct EmptyGroupName {}` or `#[frb(opaque)] struct EmptyGroupName;` instead)
+[2027-01-01T17:04:32.383Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/mir/parser/ty/enum_or_struct.rs:73] Skip parsing enum_or_struct `NamespacedName { namespace: Namespace { joined_path: "crate::behavior" }, name: "AppBehaviourEvent" }` because of error (e=qself "<gossipsub :: Behaviour>" in "< gossipsub :: Behaviour as :: libp2p :: swarm :: derive_prelude :: NetworkBehaviour > :: ToSwarm", and all qself syntax, is unsupported)
+[2027-01-01T17:04:32.385Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/mir/parser/ty/enum_or_struct.rs:73] Skip parsing enum_or_struct `NamespacedName { namespace: Namespace { joined_path: "crate::logging" }, name: "TuiTracingLayer" }` because of error (e=struct with unit fields are not supported yet, what about using `struct TuiTracingLayer {}` or `#[frb(opaque)] struct TuiTracingLayer;` instead)
+[2027-01-01T17:04:32.399Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/mir/parser/ty/lifetimeable.rs:52] To handle some types, `enable_lifetime: true` may need to be set. Please visit https://fzyzcjy.github.io/flutter_rust_bridge/guides/lifetimes for more details
+[2027-01-01T17:04:32.400Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/mir/parser/ty/enum_or_struct.rs:73] Skip parsing enum_or_struct `NamespacedName { namespace: Namespace { joined_path: "crate::groups::topic" }, name: "EmptyGroupName" }` because of error (e=struct with unit fields are not supported yet, what about using `struct EmptyGroupName {}` or `#[frb(opaque)] struct EmptyGroupName;` instead)
+[2027-01-01T17:04:32.403Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/mir/parser/ty/enum_or_struct.rs:73] Skip parsing enum_or_struct `NamespacedName { namespace: Namespace { joined_path: "crate::behavior" }, name: "AppBehaviourEvent" }` because of error (e=qself "<gossipsub :: Behaviour>" in "< gossipsub :: Behaviour as :: libp2p :: swarm :: derive_prelude :: NetworkBehaviour > :: ToSwarm", and all qself syntax, is unsupported)
+[2027-01-01T17:04:32.406Z INFO /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/flutter_rust_bridge_codegen-2.13.0/src/library/codegen/parser/mir/parser/ty/enum_or_struct.rs:73] Skip parsing enum_or_struct `NamespacedName { namespace: Namespace { joined_path: "crate::logging" }, name: "TuiTracingLayer" }` because of error (e=struct with unit fields are not supported yet, what about using `struct TuiTracingLayer {}` or `#[frb(opaque)] struct TuiTracingLayer;` instead)
+Done!
+normalized: added clippy allowlist
+normalized: dart import groups (0 file(s) adjusted)
+Warning: Package resolution error when reading "analysis_options.yaml" file for "apps/flutter_app/lib/src/rust/api.dart":
+Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/p2p_app/p2p_app/apps/flutter_app/analysis_options.yaml".
+Warning: Package resolution error when reading "analysis_options.yaml" file for "apps/flutter_app/lib/src/rust/api/identity.dart":
+Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/p2p_app/p2p_app/apps/flutter_app/analysis_options.yaml".
+Warning: Package resolution error when reading "analysis_options.yaml" file for "apps/flutter_app/lib/src/rust/api/notices/friend.dart":
+Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/p2p_app/p2p_app/apps/flutter_app/analysis_options.yaml".
+Warning: Package resolution error when reading "analysis_options.yaml" file for "apps/flutter_app/lib/src/rust/location/track.dart":
+Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/p2p_app/p2p_app/apps/flutter_app/analysis_options.yaml".
+Warning: Package resolution error when reading "analysis_options.yaml" file for "apps/flutter_app/lib/src/rust/net_diag/quality.dart":
+Failed to resolve package URI "package:flutter_lints/flutter.yaml" in include at "/home/runner/work/p2p_app/p2p_app/apps/flutter_app/analysis_options.yaml".
+Formatted 29 files (0 changed) in 0.19 seconds.
+diff --git a/apps/flutter_app/lib/src/rust/frb_generated.dart b/apps/flutter_app/lib/src/rust/frb_generated.dart
+index 01b4791f..b76cf480 100644
+--- a/apps/flutter_app/lib/src/rust/frb_generated.dart
++++ b/apps/flutter_app/lib/src/rust/frb_generated.dart
+@@ -17,6 +17,7 @@ import 'connected.dart';
+ 
+ import 'dart:async';
+ import 'dart:convert';
++
+ import 'direct_invite.dart';
+ import 'frb_generated.dart';
+ import 'frb_generated.io.dart'
+@@ -31,6 +32,7 @@ import 'network_config.dart';
+ import 'notifications.dart';
+ 
+ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
++
+ import 'reactions.dart';
+ import 'reply.dart';
+ import 'settings.dart';
+diff --git a/apps/flutter_app/lib/src/rust/frb_generated.io.dart b/apps/flutter_app/lib/src/rust/frb_generated.io.dart
+index 8cef1183..15e8f84f 100644
+--- a/apps/flutter_app/lib/src/rust/frb_generated.io.dart
++++ b/apps/flutter_app/lib/src/rust/frb_generated.io.dart
+@@ -18,6 +18,7 @@ import 'connected.dart';
+ import 'dart:async';
+ import 'dart:convert';
+ import 'dart:ffi' as ffi;
++
+ import 'direct_invite.dart';
+ import 'frb_generated.dart';
+ import 'location.dart';
+@@ -28,7 +29,9 @@ import 'net_diag.dart';
+ import 'net_diag/quality.dart';
+ import 'network_config.dart';
+ import 'notifications.dart';
++
+ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
++
+ import 'reactions.dart';
+ import 'reply.dart';
+ import 'settings.dart';
+diff --git a/apps/flutter_app/lib/src/rust/frb_generated.web.dart b/apps/flutter_app/lib/src/rust/frb_generated.web.dart
+index 2113876c..1532f052 100644
+--- a/apps/flutter_app/lib/src/rust/frb_generated.web.dart
++++ b/apps/flutter_app/lib/src/rust/frb_generated.web.dart
+@@ -20,6 +20,7 @@ import 'connected.dart';
+ 
+ import 'dart:async';
+ import 'dart:convert';
++
+ import 'direct_invite.dart';
+ import 'frb_generated.dart';
+ import 'location.dart';
+@@ -30,7 +31,9 @@ import 'net_diag.dart';
+ import 'net_diag/quality.dart';
+ import 'network_config.dart';
+ import 'notifications.dart';
++
+ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
++
+ import 'reactions.dart';
+ import 'reply.dart';
+ import 'settings.dart';
+diff --git a/apps/flutter_app/lib/src/rust/mobile_api.dart b/apps/flutter_app/lib/src/rust/mobile_api.dart
+index e4ce629e..cacb19ac 100644
+--- a/apps/flutter_app/lib/src/rust/mobile_api.dart
++++ b/apps/flutter_app/lib/src/rust/mobile_api.dart
+@@ -7,6 +7,7 @@ import 'frb_generated.dart';
+ import 'mobile_node.dart';
+ 
+ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
++
+ import 'reply.dart';
+ 
+ // These functions are ignored because they are not marked as `pub`: `contact_device_from`, `contact_row_from`, `device_info_from`, `reply_sender_label`
+diff --git a/apps/flutter_app/lib/src/rust/mobile_node.dart b/apps/flutter_app/lib/src/rust/mobile_node.dart
+index 14c3d6fc..cfa2ccb8 100644
+--- a/apps/flutter_app/lib/src/rust/mobile_node.dart
++++ b/apps/flutter_app/lib/src/rust/mobile_node.dart
+@@ -8,6 +8,7 @@ import 'frb_generated.dart';
+ import 'notifications.dart';
+ 
+ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
++
+ import 'reactions.dart';
+ import 'reply.dart';
+ import 'shares.dart';
+Exit code: 1
+
+
+============================================================
+Phase 2 - Test & Build
+============================================================
+
+--- test [FAIL (exit 101)] ---
+[1m[92m   Compiling[0m unicode-ident v1.0.26
+[1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m libc v0.2.192
+[1m[92m   Compiling[0m serde_core v1.0.230
+[1m[92m   Compiling[0m pin-project-lite v0.2.17
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m critical-section v1.2.0
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m errno v0.3.14
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m signal-hook-registry v1.4.8
+[1m[92m   Compiling[0m smallvec v1.16.1
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m futures-task v0.3.34
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m mio v1.2.6
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m rand_core v0.10.1
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m stable_deref_trait v1.2.1
+[1m[92m   Compiling[0m getrandom v0.4.4
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m socket2 v0.6.5
+[1m[92m   Compiling[0m zeroize v1.9.0
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m cmov v0.5.4
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m ctutils v0.4.7
+[1m[92m   Compiling[0m litemap v0.8.3
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m const-oid v0.10.2
+[1m[92m   Compiling[0m writeable v0.6.4
+[1m[92m   Compiling[0m serde_derive v1.0.230
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m serde v1.0.230
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m   Compiling[0m zerovec v0.11.8
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m utf8_iter v1.0.4
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m tokio v1.55.0
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m   Compiling[0m chacha20 v0.10.2
+[1m[92m   Compiling[0m untrusted v0.9.0
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m data-encoding v2.11.1
+[1m[92m   Compiling[0m allocator-api2 v0.2.21
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m rand v0.10.3
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m hmac v0.13.0
+[1m[92m   Compiling[0m getrandom v0.2.17
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m sha2 v0.11.3
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m hkdf v0.13.0
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m unsigned-varint v0.8.0
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m   Compiling[0m syn v1.0.109
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m signature v3.0.0
+[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
+[1m[92m   Compiling[0m ed25519 v3.0.0
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m   Compiling[0m const-str v0.4.3
+[1m[92m   Compiling[0m byteorder v1.5.0
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
+[1m[92m   Compiling[0m data-encoding-macro v0.1.21
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m base-x v0.2.11
+[1m[92m   Compiling[0m bs58 v0.5.1
+[1m[92m   Compiling[0m base45 v3.2.0
+[1m[92m   Compiling[0m asn1_der v0.7.7
+[1m[92m   Compiling[0m arrayref v0.3.9
+[1m[92m   Compiling[0m web-time v1.1.0
+[1m[92m   Compiling[0m multibase v0.9.3
+[1m[92m   Compiling[0m futures-timer v3.0.3
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
+[1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m parking v2.2.1
+[1m[92m   Compiling[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m http v1.5.0
+[1m[92m   Compiling[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m deranged v0.5.8
+[1m[92m   Compiling[0m num_threads v0.1.7
+[1m[92m   Compiling[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m   Compiling[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m   Compiling[0m concurrent-queue v2.5.0
+[1m[92m   Compiling[0m event-listener v5.4.2
+[1m[92m   Compiling[0m num-integer v0.1.47
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m fastrand v2.5.0
+[1m[92m   Compiling[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m toml_edit v0.25.19+spec-1.1.0
+[1m[92m   Compiling[0m enumflags2_derive v0.7.12
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m   Compiling[0m proc-macro-crate v3.5.0
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m zvariant_utils v4.2.0
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m lazy_static v1.5.0
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m futures-lite v2.6.1
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m http-body v1.1.0
+[1m[92m   Compiling[0m zvariant_derive v5.15.1
+[1m[92m   Compiling[0m asynchronous-codec v0.7.0
+[1m[92m   Compiling[0m async-trait v0.1.92
+[1m[92m   Compiling[0m rustls-pki-types v1.15.1
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m tinyvec v1.13.3
+[1m[92m   Compiling[0m ryu v1.0.23
+[1m[92m   Compiling[0m minimal-lexical v0.2.1
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m endi v1.1.1
+[1m[92m   Compiling[0m nom v7.1.3
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m netlink-packet-core v0.8.2
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m uuid v1.26.1
+[1m[92m   Compiling[0m synstructure v0.13.2
+[1m[92m   Compiling[0m tower-service v0.3.3
+[1m[92m   Compiling[0m castaway v0.2.4
+[1m[92m   Compiling[0m rusticata-macros v4.1.0
+[1m[92m   Compiling[0m rustls-webpki v0.103.16
+[1m[92m   Compiling[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+[1m[92m   Compiling[0m polling v3.11.0
+[1m[92m   Compiling[0m enumflags2 v0.7.12
+[1m[92m   Compiling[0m zcheapstr v1.4.0
+[1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+[1m[92m   Compiling[0m block-padding v0.4.2
+[1m[92m   Compiling[0m unicode-width v0.2.3
+[1m[92m   Compiling[0m async-task v4.8.0
+[1m[92m   Compiling[0m httpdate v1.0.3
+[1m[92m   Compiling[0m try-lock v0.2.5
+[1m[92m   Compiling[0m want v0.3.1
+[1m[92m   Compiling[0m unicode-truncate v2.0.1
+[1m[92m   Compiling[0m strum v0.28.0
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m inout v0.2.6
+[1m[92m   Compiling[0m asn1-rs v0.7.2
+[1m[92m   Compiling[0m kasuari v0.4.12
+[1m[92m   Compiling[0m h2 v0.4.19
+[1m[92m   Compiling[0m netlink-proto v0.12.2
+[1m[92m   Compiling[0m zvariant v5.15.1
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m   Compiling[0m async-io v2.6.0
+[1m[92m   Compiling[0m compact_str v0.9.1
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m   Compiling[0m netlink-packet-route v0.28.0
+[1m[92m   Compiling[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m convert_case v0.10.0
+[1m[92m   Compiling[0m prefix-trie v0.8.4
+[1m[92m   Compiling[0m lru v0.18.4
+[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m ppv-lite86 v0.2.21
+[1m[92m   Compiling[0m ratatui-core v0.1.2
+[1m[92m   Compiling[0m hickory-proto v0.26.3
+[1m[92m   Compiling[0m rtnetlink v0.20.0
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m   Compiling[0m hyper v1.11.1
+[1m[92m   Compiling[0m async-signal v0.2.15
+[1m[92m   Compiling[0m zbus_names v4.3.5
+[1m[92m   Compiling[0m cipher v0.5.2
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m   Compiling[0m rand_core v0.9.5
+[1m[92m   Compiling[0m async-lock v3.5.0
+[1m[92m   Compiling[0m piper v0.2.5
+[1m[92m   Compiling[0m gimli v0.32.3
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m siphasher v1.0.3
+[1m[92m   Compiling[0m fastbloom v0.17.0
+[1m[92m   Compiling[0m async-process v2.6.0
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m blocking v1.7.0
+[1m[92m   Compiling[0m rand_chacha v0.9.0
+[1m[92m   Compiling[0m signal-hook-mio v0.2.5
+[1m[92m   Compiling[0m serde_json v1.0.157
+[1m[92m   Compiling[0m if-watch v3.2.2
+[1m[92m   Compiling[0m zbus_macros v5.19.0
+[1m[92m   Compiling[0m hyper-util v0.1.20
+[1m[92m   Compiling[0m addr2line v0.25.1
+[1m[92m   Compiling[0m derive_more v2.1.1
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m   Compiling[0m der-parser v10.0.0
+[1m[92m   Compiling[0m async-executor v1.14.1
+[1m[92m   Compiling[0m matchers v0.2.0
+[1m[92m   Compiling[0m num-rational v0.4.2
+[1m[92m   Compiling[0m sharded-slab v0.1.7
+[1m[92m   Compiling[0m async-broadcast v0.7.2
+[1m[92m   Compiling[0m yasna v0.5.2
+[1m[92m   Compiling[0m num-iter v0.1.46
+[1m[92m   Compiling[0m pem v3.0.6
+[1m[92m   Compiling[0m crossbeam-channel v0.5.17
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m num-complex v0.4.6
+[1m[92m   Compiling[0m line-clipping v0.3.8
+[1m[92m   Compiling[0m serde_repr v0.1.21
+[1m[92m   Compiling[0m async-recursion v1.2.0
+[1m[92m   Compiling[0m rand_pcg v0.10.2
+[1m[92m   Compiling[0m tracing-log v0.2.0
+[1m[92m   Compiling[0m ordered-stream v0.2.0
+[1m[92m   Compiling[0m thread_local v1.1.10
+[1m[92m   Compiling[0m lru-slab v0.1.3
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m cpubits v0.1.1
+[1m[92m   Compiling[0m rustc-demangle v0.1.28
+[1m[92m   Compiling[0m nu-ansi-term v0.50.3
+[1m[92m   Compiling[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m mime v0.3.17
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m xml-rs v0.8.29
+[1m[92m   Compiling[0m tagptr v0.2.0
+[1m[92m   Compiling[0m quinn-proto v0.11.19
+[1m[92m   Compiling[0m moka v0.12.16
+[1m[92m   Compiling[0m xmltree v0.10.3
+[1m[92m   Compiling[0m backtrace v0.3.76
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m   Compiling[0m aes v0.9.4
+[1m[92m   Compiling[0m zbus v5.19.0
+[1m[92m   Compiling[0m num v0.4.3
+[1m[92m   Compiling[0m ratatui-widgets v0.3.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m   Compiling[0m rcgen v0.13.2
+[1m[92m   Compiling[0m x509-parser v0.18.1
+[1m[92m   Compiling[0m crossterm v0.29.0
+[1m[92m   Compiling[0m rand v0.9.5
+[1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m cbc v0.2.1
+[1m[92m   Compiling[0m hickory-net v0.26.3
+[1m[92m   Compiling[0m futures-rustls v0.26.0
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m sha1 v0.10.7
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m   Compiling[0m attohttpc v0.30.1
+[1m[92m   Compiling[0m inout v0.1.4
+[1m[92m   Compiling[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m resolv-conf v0.7.6
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m iana-time-zone v0.1.65
+[1m[92m   Compiling[0m anstyle-query v1.1.5
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m nohash-hasher v0.2.0
+[1m[92m   Compiling[0m yasna v0.6.0
+[1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m yamux v0.14.0
+[1m[92m   Compiling[0m chrono v0.4.46
+[1m[92m   Compiling[0m libp2p-tls v0.7.0
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m   Compiling[0m hickory-resolver v0.26.3
+[1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m cipher v0.4.4
+[1m[92m   Compiling[0m secret-service v5.2.0
+[1m[92m   Compiling[0m igd-next v0.17.1
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m tungstenite v0.29.0
+[1m[92m   Compiling[0m quinn v0.11.12
+[1m[92m   Compiling[0m uint v0.10.1
+[1m[92m   Compiling[0m ratatui-crossterm v0.1.2
+[1m[92m   Compiling[0m md-5 v0.10.6
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m   Compiling[0m alsa-sys v0.4.0
+[1m[92m   Compiling[0m tracing-error v0.2.1
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m universal-hash v0.5.1
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m num_cpus v1.17.0
+[1m[92m   Compiling[0m sysinfo v0.38.4
+[1m[92m   Compiling[0m memory-stats v1.2.0
+[1m[92m   Compiling[0m keyring-core v1.1.0
+[1m[92m   Compiling[0m owo-colors v4.4.0
+[1m[92m   Compiling[0m opaque-debug v0.3.1
+[1m[92m   Compiling[0m base64 v0.23.1
+[1m[92m   Compiling[0m indenter v0.3.4
+[1m[92m   Compiling[0m clap_lex v1.1.1
+[1m[92m   Compiling[0m sqlstate v0.2.0
+[1m[92m   Compiling[0m atomic v0.5.3
+[1m[92m   Compiling[0m hex_fmt v0.3.0
+[1m[92m   Compiling[0m downcast-rs v2.0.2
+[1m[92m   Compiling[0m allo-isolate v0.1.27
+[1m[92m   Compiling[0m diesel v2.4.1
+[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m   Compiling[0m clap_builder v4.6.10
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m   Compiling[0m libp2p-memory-connection-limits v0.6.0
+[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m zbus-secret-service-keyring-store v1.0.1
+[1m[92m   Compiling[0m threadpool v1.8.1
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m alsa v0.11.0
+[1m[92m   Compiling[0m libp2p-quic v0.14.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m   Compiling[0m libp2p-kad v0.49.0
+[1m[92m   Compiling[0m tokio-tungstenite v0.29.0
+[1m[92m   Compiling[0m libp2p-upnp v0.7.0
+[1m[92m   Compiling[0m chacha20 v0.9.1
+[1m[92m   Compiling[0m libp2p-autonat v0.16.0
+[1m[92m   Compiling[0m dart-sys v4.1.5
+[1m[92m   Compiling[0m libp2p-dns v0.45.0
+[1m[92m   Compiling[0m libp2p-yamux v0.48.0
+[1m[92m   Compiling[0m axum-core v0.5.6
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m ratatui-macros v0.7.2
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m libp2p-relay v0.22.0
+[1m[92m   Compiling[0m libp2p-identify v0.48.0
+[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
+[1m[92m   Compiling[0m serde_urlencoded v0.7.1
+[1m[92m   Compiling[0m netdev v0.31.0
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
+[1m[92m   Compiling[0m libp2p-ping v0.48.0
+[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
+[1m[92m   Compiling[0m aead v0.5.2
+[1m[92m   Compiling[0m serde_path_to_error v0.1.20
+[1m[92m   Compiling[0m clap_derive v4.6.9
+[1m[92m   Compiling[0m petname-macros v3.2.0
+[1m[92m   Compiling[0m delegate-attr v0.3.1
+[1m[92m   Compiling[0m matchit v0.8.4
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m dasp_sample v0.11.0
+[1m[92m   Compiling[0m http-range-header v0.4.2
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m   Compiling[0m tower-http v0.7.1
+[1m[92m   Compiling[0m clap v4.6.10
+[1m[92m   Compiling[0m axum v0.8.9
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m   Compiling[0m petname v3.2.0
+[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[92m   Compiling[0m natpmp v0.5.0
+[1m[92m   Compiling[0m ratatui v0.30.2
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m   Compiling[0m keyring v4.2.0
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m ratatui-textarea v0.9.5
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
+[1m[92m   Compiling[0m pbkdf2 v0.13.0
+[1m[92m   Compiling[0m tempfile v3.27.0
+[1m[92m   Compiling[0m serial_test_derive v4.0.1
+[1m[92m   Compiling[0m serial_test v4.0.1
+[1m[92m   Compiling[0m p2p-app-test-support v0.1.0 (/home/runner/work/p2p_app/p2p_app/crates/test-support)
+[1m[33mwarning[0m[1m: unused variable: `seen`[0m
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_main_loop.rs:147:16
+    [1m[94m|[0m
+[1m[94m147[0m [1m[94m|[0m     let (b, d, seen) = organize_receipts(&[]);
+    [1m[94m|[0m                [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_seen`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `seen`[0m
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_main_loop.rs:162:16
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m     let (b, d, seen) = organize_receipts(&receipts);
+    [1m[94m|[0m                [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_seen`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `seen`[0m
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_main_loop.rs:178:16
+    [1m[94m|[0m
+[1m[94m178[0m [1m[94m|[0m     let (b, d, seen) = organize_receipts(&receipts);
+    [1m[94m|[0m                [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_seen`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `seen`[0m
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_main_loop.rs:224:16
+    [1m[94m|[0m
+[1m[94m224[0m [1m[94m|[0m     let (b, d, seen) = organize_receipts(&receipts);
+    [1m[94m|[0m                [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_seen`[0m
+
+[1m[33mwarning[0m[1m: unused variable: `seen`[0m
+   [1m[94m--> [0msrc/bin/tui/../../../tests/unit/unit_bin_tui_main_loop.rs:249:16
+    [1m[94m|[0m
+[1m[94m249[0m [1m[94m|[0m     let (b, d, seen) = organize_receipts(&receipts);
+    [1m[94m|[0m                [1m[33m^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_seen`[0m
+
+[1m[91merror[E0004][0m[1m: non-exhaustive patterns: `SwarmCommand::SendGroupSeenReceipt { .. }` not covered[0m
+   [1m[94m--> [0mtests/tui_binary_integration.rs:76:11
+    [1m[94m|[0m
+[1m[94m 76[0m [1m[94m|[0m     match cloned {
+    [1m[94m|[0m           [1m[91m^^^^^^[0m [1m[91mpattern `SwarmCommand::SendGroupSeenReceipt { .. }` not covered[0m
+    [1m[94m|[0m
+[1m[92mnote[0m: `SwarmCommand` defined here
+   [1m[94m--> [0msrc/types/swarm_command.rs:7:1
+    [1m[94m|[0m
+[1m[94m  7[0m [1m[94m|[0m pub enum SwarmCommand {
+    [1m[94m|[0m [1m[92m^^^^^^^^^^^^^^^^^^^^^[0m
+[1m[94m...[0m
+[1m[94m159[0m [1m[94m|[0m     SendGroupSeenReceipt {
+    [1m[94m|[0m     [1m[94m--------------------[0m [1m[94mnot covered[0m
+    [1m[94m= [0m[1mnote[0m: the matched value is of type `SwarmCommand`
+[1m[96mhelp[0m: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    [1m[94m|[0m
+[1m[94m103[0m [92m~ [0m        | SwarmCommand::ApplyDhtMode => panic!("Expected Publish")[92m,[0m
+[1m[94m104[0m [92m~         SwarmCommand::SendGroupSeenReceipt { .. } => todo!()[0m,
+    [1m[94m|[0m
+
+[1mFor more information about this error, try `rustc --explain E0004`.[0m
+[1m[91merror[0m: could not compile `p2p_app` (test "tui_binary_integration") due to 1 previous error
+[1m[33mwarning[0m: build failed, waiting for other jobs to finish...
+[1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" test) generated 5 warnings (run `cargo fix --bin "p2p_chat_tui" -p p2p_app --tests` to apply 5 suggestions)
+Exit code: 101
+
+--- build [PASS] ---
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m unicode-ident v1.0.26
+[1m[92m   Compiling[0m libc v0.2.192
+[1m[92m   Compiling[0m cfg-if v1.0.5
+[1m[92m   Compiling[0m serde_core v1.0.230
+[1m[92m   Compiling[0m pin-project-lite v0.2.17
+[1m[92m   Compiling[0m serde v1.0.230
+[1m[92m   Compiling[0m log v0.4.34
+[1m[92m   Compiling[0m memchr v2.8.3
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m typenum v1.20.1
+[1m[92m   Compiling[0m critical-section v1.2.0
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m find-msvc-tools v0.1.13
+[1m[92m   Compiling[0m shlex v2.0.1
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m jobserver v0.1.35
+[1m[92m   Compiling[0m cc v1.4.7
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m futures-sink v0.3.34
+[1m[92m   Compiling[0m errno v0.3.14
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m signal-hook-registry v1.4.8
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m serde_derive v1.0.230
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m smallvec v1.16.1
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m futures-task v0.3.34
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m hybrid-array v0.4.15
+[1m[92m   Compiling[0m mio v1.2.6
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m rand_core v0.10.1
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m   Compiling[0m cpufeatures v0.3.1
+[1m[92m   Compiling[0m stable_deref_trait v1.2.1
+[1m[92m   Compiling[0m getrandom v0.4.4
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m crypto-common v0.2.2
+[1m[92m   Compiling[0m socket2 v0.6.5
+[1m[92m   Compiling[0m zerovec v0.11.8
+[1m[92m   Compiling[0m autocfg v1.5.1
+[1m[92m   Compiling[0m zeroize v1.9.0
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m   Compiling[0m foldhash v0.2.0
+[1m[92m   Compiling[0m cmov v0.5.4
+[1m[92m   Compiling[0m ctutils v0.4.7
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m tokio v1.55.0
+[1m[92m   Compiling[0m block-buffer v0.12.1
+[1m[92m   Compiling[0m writeable v0.6.4
+[1m[92m   Compiling[0m equivalent v1.0.2
+[1m[92m   Compiling[0m litemap v0.8.3
+[1m[92m   Compiling[0m const-oid v0.10.2
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m digest v0.11.3
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m icu_normalizer_data v2.3.0
+[1m[92m   Compiling[0m utf8_iter v1.0.4
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m icu_properties_data v2.3.0
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m static_assertions v1.1.0
+[1m[92m   Compiling[0m semver v1.0.28
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m percent-encoding v2.3.2
+[1m[92m   Compiling[0m rustc_version v0.4.1
+[1m[92m   Compiling[0m chacha20 v0.10.2
+[1m[92m   Compiling[0m data-encoding v2.11.1
+[1m[92m   Compiling[0m untrusted v0.9.0
+[1m[92m   Compiling[0m allocator-api2 v0.2.21
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m rand v0.10.3
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m scopeguard v1.2.0
+[1m[92m   Compiling[0m lock_api v0.4.14
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m heck v0.5.0
+[1m[92m   Compiling[0m version_check v0.9.5
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m generic-array v0.14.7
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m hmac v0.13.0
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m getrandom v0.2.17
+[1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m   Compiling[0m sha2 v0.11.3
+[1m[92m   Compiling[0m syn v1.0.109
+[1m[92m   Compiling[0m fnv v1.0.7
+[1m[92m   Compiling[0m hkdf v0.13.0
+[1m[92m   Compiling[0m itertools v0.14.0
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m   Compiling[0m unsigned-varint v0.8.0
+[1m[92m   Compiling[0m itoa v1.0.18
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m pkg-config v0.3.34
+[1m[92m   Compiling[0m signature v3.0.0
+[1m[92m   Compiling[0m ed25519 v3.0.0
+[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m   Compiling[0m byteorder v1.5.0
+[1m[92m   Compiling[0m const-str v0.4.3
+[1m[92m   Compiling[0m data-encoding-macro v0.1.21
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m base45 v3.2.0
+[1m[92m   Compiling[0m bs58 v0.5.1
+[1m[92m   Compiling[0m asn1_der v0.7.7
+[1m[92m   Compiling[0m base-x v0.2.11
+[1m[92m   Compiling[0m multibase v0.9.3
+[1m[92m   Compiling[0m arrayref v0.3.9
+[1m[92m   Compiling[0m futures-timer v3.0.3
+[1m[92m   Compiling[0m web-time v1.1.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
+[1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m parking v2.2.1
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m crypto-common v0.1.7
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m time-core v0.1.9
+[1m[92m   Compiling[0m cfg_aliases v0.2.2
+[1m[92m   Compiling[0m num-conv v0.2.2
+[1m[92m   Compiling[0m http v1.5.0
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m time-macros v0.2.32
+[1m[92m   Compiling[0m cmake v0.1.58
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m   Compiling[0m fs_extra v1.3.0
+[1m[92m   Compiling[0m deranged v0.5.8
+[1m[92m   Compiling[0m num_threads v0.1.7
+[1m[92m   Compiling[0m powerfmt v0.2.0
+[1m[92m   Compiling[0m dunce v1.0.5
+[1m[92m   Compiling[0m aws-lc-sys v0.45.0
+[1m[92m   Compiling[0m base64 v0.22.1
+[1m[92m   Compiling[0m atomic-waker v1.1.2
+[1m[92m   Compiling[0m strsim v0.11.1
+[1m[92m   Compiling[0m time v0.3.55
+[1m[92m   Compiling[0m linux-raw-sys v0.12.1
+[1m[92m   Compiling[0m ident_case v1.0.1
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m indexmap v2.14.2
+[1m[92m   Compiling[0m event-listener v5.4.2
+[1m[92m   Compiling[0m concurrent-queue v2.5.0
+[1m[92m   Compiling[0m num-integer v0.1.47
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m toml_edit v0.25.19+spec-1.1.0
+[1m[92m   Compiling[0m enumflags2_derive v0.7.12
+[1m[92m   Compiling[0m aws-lc-rs v1.18.1
+[1m[92m   Compiling[0m fastrand v2.5.0
+[1m[92m   Compiling[0m getrandom v0.3.4
+[1m[92m   Compiling[0m paste v1.0.15
+[1m[92m   Compiling[0m cpufeatures v0.2.17
+[1m[92m   Compiling[0m proc-macro-crate v3.5.0
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m num-bigint v0.4.8
+[1m[92m   Compiling[0m zvariant_utils v4.2.0
+[1m[92m   Compiling[0m block-buffer v0.10.4
+[1m[92m   Compiling[0m httparse v1.10.1
+[1m[92m   Compiling[0m rustversion v1.0.23
+[1m[92m   Compiling[0m lazy_static v1.5.0
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m zvariant_derive v5.15.1
+[1m[92m   Compiling[0m futures-lite v2.6.1
+[1m[92m   Compiling[0m http-body v1.1.0
+[1m[92m   Compiling[0m asynchronous-codec v0.7.0
+[1m[92m   Compiling[0m rustls-pki-types v1.15.1
+[1m[92m   Compiling[0m async-trait v0.1.92
+[1m[92m   Compiling[0m aho-corasick v1.1.5
+[1m[92m   Compiling[0m tinyvec v1.13.3
+[1m[92m   Compiling[0m ryu v1.0.23
+[1m[92m   Compiling[0m minimal-lexical v0.2.1
+[1m[92m   Compiling[0m regex-syntax v0.8.11
+[1m[92m   Compiling[0m nom v7.1.3
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m netlink-packet-core v0.8.2
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m tokio-util v0.7.19
+[1m[92m   Compiling[0m async-io v2.6.0
+[1m[92m   Compiling[0m uuid v1.26.1
+[1m[92m   Compiling[0m synstructure v0.13.2
+[1m[92m   Compiling[0m zerocopy v0.8.63
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m rustls v0.23.46
+[1m[92m   Compiling[0m tower-service v0.3.3
+[1m[92m   Compiling[0m asn1-rs-derive v0.6.0
+[1m[92m   Compiling[0m castaway v0.2.4
+[1m[92m   Compiling[0m rusticata-macros v4.1.0
+[1m[92m   Compiling[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m polling v3.11.0
+[1m[92m   Compiling[0m enumflags2 v0.7.12
+[1m[92m   Compiling[0m zcheapstr v1.4.0
+[1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m strum_macros v0.28.0
+[1m[92m   Compiling[0m hashbrown v0.16.1
+[1m[92m   Compiling[0m block-padding v0.4.2
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m asn1-rs-impl v0.2.0
+[1m[92m   Compiling[0m zmij v1.0.23
+[1m[92m   Compiling[0m instability v0.3.13
+[1m[92m   Compiling[0m endi v1.1.1
+[1m[92m   Compiling[0m httpdate v1.0.3
+[1m[92m   Compiling[0m unicode-segmentation v1.13.3
+[1m[92m   Compiling[0m signal-hook v0.3.18
+[1m[92m   Compiling[0m async-task v4.8.0
+[1m[92m   Compiling[0m vcpkg v0.2.15
+[1m[92m   Compiling[0m libm v0.2.16
+[1m[92m   Compiling[0m hex v0.4.3
+[1m[92m   Compiling[0m unicode-width v0.2.3
+[1m[92m   Compiling[0m sqlcipher-src v419.0.6+sqlcipher-4.19.0-sqlite-3.53.4-libtomcrypt-1.18.2
+[1m[92m   Compiling[0m try-lock v0.2.5
+[1m[92m   Compiling[0m want v0.3.1
+[1m[92m   Compiling[0m unicode-truncate v2.0.1
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m   Compiling[0m convert_case v0.10.0
+[1m[92m   Compiling[0m zvariant v5.15.1
+[1m[92m   Compiling[0m asn1-rs v0.7.2
+[1m[92m   Compiling[0m inout v0.2.6
+[1m[92m   Compiling[0m kasuari v0.4.12
+[1m[92m   Compiling[0m strum v0.28.0
+[1m[92m   Compiling[0m netlink-proto v0.12.2
+[1m[92m   Compiling[0m h2 v0.4.19
+[1m[92m   Compiling[0m compact_str v0.9.1
+[1m[92m   Compiling[0m netlink-packet-route v0.28.0
+[1m[92m   Compiling[0m http-body-util v0.1.5
+[1m[92m   Compiling[0m prefix-trie v0.8.4
+[1m[92m   Compiling[0m lru v0.18.4
+[1m[92m   Compiling[0m object v0.37.3
+[1m[92m   Compiling[0m crossbeam-epoch v0.9.21
+[1m[92m   Compiling[0m oid-registry v0.8.1
+[1m[92m   Compiling[0m indoc v2.0.7
+[1m[92m   Compiling[0m serde_json v1.0.157
+[1m[92m   Compiling[0m ratatui-core v0.1.2
+[1m[92m   Compiling[0m rtnetlink v0.20.0
+[1m[92m   Compiling[0m hickory-proto v0.26.3
+[1m[92m   Compiling[0m ppv-lite86 v0.2.21
+[1m[92m   Compiling[0m hyper v1.11.1
+[1m[92m   Compiling[0m async-signal v0.2.15
+[1m[92m   Compiling[0m cipher v0.5.2
+[1m[92m   Compiling[0m zbus_names v4.3.5
+[1m[92m   Compiling[0m derive_more-impl v2.1.1
+[1m[92m   Compiling[0m rand_core v0.9.5
+[1m[92m   Compiling[0m piper v0.2.5
+[1m[92m   Compiling[0m async-lock v3.5.0
+[1m[92m   Compiling[0m quinn-udp v0.5.16
+[1m[92m   Compiling[0m siphasher v1.0.3
+[1m[92m   Compiling[0m gimli v0.32.3
+[1m[92m   Compiling[0m adler2 v2.0.1
+[1m[92m   Compiling[0m litrs v1.0.0
+[1m[92m   Compiling[0m crunchy v0.2.4
+[1m[92m   Compiling[0m document-features v0.2.12
+[1m[92m   Compiling[0m miniz_oxide v0.8.9
+[1m[92m   Compiling[0m fastbloom v0.17.0
+[1m[92m   Compiling[0m async-process v2.6.0
+[1m[92m   Compiling[0m addr2line v0.25.1
+[1m[92m   Compiling[0m blocking v1.7.0
+[1m[92m   Compiling[0m rand_chacha v0.9.0
+[1m[92m   Compiling[0m derive_more v2.1.1
+[1m[92m   Compiling[0m signal-hook-mio v0.2.5
+[1m[92m   Compiling[0m zbus_macros v5.19.0
+[1m[92m   Compiling[0m hyper-util v0.1.20
+[1m[92m   Compiling[0m if-watch v3.2.2
+[1m[92m   Compiling[0m der-parser v10.0.0
+[1m[92m   Compiling[0m async-executor v1.14.1
+[1m[92m   Compiling[0m matchers v0.2.0
+[1m[92m   Compiling[0m sharded-slab v0.1.7
+[1m[92m   Compiling[0m num-rational v0.4.2
+[1m[92m   Compiling[0m async-broadcast v0.7.2
+[1m[92m   Compiling[0m num-iter v0.1.46
+[1m[92m   Compiling[0m yasna v0.5.2
+[1m[92m   Compiling[0m pem v3.0.6
+[1m[92m   Compiling[0m quinn v0.11.12
+[1m[92m   Compiling[0m crossbeam-channel v0.5.17
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m num-complex v0.4.6
+[1m[92m   Compiling[0m alsa-sys v0.4.0
+[1m[92m   Compiling[0m line-clipping v0.3.8
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m rand_pcg v0.10.2
+[1m[92m   Compiling[0m tracing-log v0.2.0
+[1m[92m   Compiling[0m async-recursion v1.2.0
+[1m[92m   Compiling[0m serde_repr v0.1.21
+[1m[92m   Compiling[0m ordered-stream v0.2.0
+[1m[92m   Compiling[0m thread_local v1.1.10
+[1m[92m   Compiling[0m cpubits v0.1.1
+[1m[92m   Compiling[0m nu-ansi-term v0.50.3
+[1m[92m   Compiling[0m utf8parse v0.2.2
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m   Compiling[0m mime v0.3.17
+[1m[92m   Compiling[0m unicase v2.10.0
+[1m[92m   Compiling[0m rustc-hash v2.1.3
+[1m[92m   Compiling[0m xml-rs v0.8.29
+[1m[92m   Compiling[0m tagptr v0.2.0
+[1m[92m   Compiling[0m lru-slab v0.1.3
+[1m[92m   Compiling[0m tower-layer v0.3.3
+[1m[92m   Compiling[0m rustc-demangle v0.1.28
+[1m[92m   Compiling[0m xmltree v0.10.3
+[1m[92m   Compiling[0m backtrace v0.3.76
+[1m[92m   Compiling[0m moka v0.12.16
+[1m[92m   Compiling[0m mime_guess v2.0.5
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m anstyle-parse v1.0.0
+[1m[92m   Compiling[0m zbus v5.19.0
+[1m[92m   Compiling[0m aes v0.9.4
+[1m[92m   Compiling[0m num v0.4.3
+[1m[92m   Compiling[0m ratatui-widgets v0.3.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m   Compiling[0m rcgen v0.13.2
+[1m[92m   Compiling[0m x509-parser v0.18.1
+[1m[92m   Compiling[0m crossterm v0.29.0
+[1m[92m   Compiling[0m rand v0.9.5
+[1m[92m   Compiling[0m cbc v0.2.1
+[1m[92m   Compiling[0m hickory-net v0.26.3
+[1m[92m   Compiling[0m sha1 v0.10.7
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m   Compiling[0m attohttpc v0.30.1
+[1m[92m   Compiling[0m inout v0.1.4
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m   Compiling[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m dart-sys v4.1.5
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m   Compiling[0m anstyle-query v1.1.5
+[1m[92m   Compiling[0m colorchoice v1.0.5
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m   Compiling[0m build-target v0.4.0
+[1m[92m   Compiling[0m diesel v2.4.1
+[1m[92m   Compiling[0m nohash-hasher v0.2.0
+[1m[92m   Compiling[0m yasna v0.6.0
+[1m[92m   Compiling[0m sync_wrapper v1.0.2
+[1m[92m   Compiling[0m is_terminal_polyfill v1.70.2
+[1m[92m   Compiling[0m resolv-conf v0.7.6
+[1m[92m   Compiling[0m anstyle v1.0.14
+[1m[92m   Compiling[0m iana-time-zone v0.1.65
+[1m[92m   Compiling[0m anstream v1.0.0
+[1m[92m   Compiling[0m chrono v0.4.46
+[1m[92m   Compiling[0m hickory-resolver v0.26.3
+[1m[92m   Compiling[0m yamux v0.14.0
+[1m[92m   Compiling[0m md-5 v0.10.6
+[1m[92m   Compiling[0m flutter_rust_bridge v2.13.0
+[1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m igd-next v0.17.1
+[1m[92m   Compiling[0m cipher v0.4.4
+[1m[92m   Compiling[0m tungstenite v0.29.0
+[1m[92m   Compiling[0m secret-service v5.2.0
+[1m[92m   Compiling[0m uint v0.10.1
+[1m[92m   Compiling[0m ratatui-crossterm v0.1.2
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m   Compiling[0m tracing-error v0.2.1
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m universal-hash v0.5.1
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m   Compiling[0m memory-stats v1.2.0
+[1m[92m   Compiling[0m sysinfo v0.38.4
+[1m[92m   Compiling[0m num_cpus v1.17.0
+[1m[92m   Compiling[0m keyring-core v1.1.0
+[1m[92m   Compiling[0m indenter v0.3.4
+[1m[92m   Compiling[0m clap_lex v1.1.1
+[1m[92m   Compiling[0m hex_fmt v0.3.0
+[1m[92m   Compiling[0m atomic v0.5.3
+[1m[92m   Compiling[0m sqlstate v0.2.0
+[1m[92m   Compiling[0m cpal v0.18.2
+[1m[92m   Compiling[0m base64 v0.23.1
+[1m[92m   Compiling[0m downcast-rs v2.0.2
+[1m[92m   Compiling[0m owo-colors v4.4.0
+[1m[92m   Compiling[0m opaque-debug v0.3.1
+[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m flutter_rust_bridge_macros v2.13.0
+[1m[92m   Compiling[0m allo-isolate v0.1.27
+[1m[92m   Compiling[0m clap_builder v4.6.10
+[1m[92m   Compiling[0m zbus-secret-service-keyring-store v1.0.1
+[1m[92m   Compiling[0m libp2p-memory-connection-limits v0.6.0
+[1m[92m   Compiling[0m threadpool v1.8.1
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m alsa v0.11.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m   Compiling[0m libp2p-kad v0.49.0
+[1m[92m   Compiling[0m tokio-tungstenite v0.29.0
+[1m[92m   Compiling[0m chacha20 v0.9.1
+[1m[92m   Compiling[0m libp2p-upnp v0.7.0
+[1m[92m   Compiling[0m libp2p-autonat v0.16.0
+[1m[92m   Compiling[0m libp2p-dns v0.45.0
+[1m[92m   Compiling[0m libp2p-yamux v0.48.0
+[1m[92m   Compiling[0m tower v0.5.3
+[1m[92m   Compiling[0m axum-core v0.5.6
+[1m[92m   Compiling[0m ratatui-macros v0.7.2
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m libp2p-dcutr v0.15.0
+[1m[92m   Compiling[0m libp2p-identify v0.48.0
+[1m[92m   Compiling[0m libp2p-relay v0.22.0
+[1m[92m   Compiling[0m serde_urlencoded v0.7.1
+[1m[92m   Compiling[0m netdev v0.31.0
+[1m[92m   Compiling[0m rustls-webpki v0.103.16
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
+[1m[92m   Compiling[0m libp2p-ping v0.48.0
+[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
+[1m[92m   Compiling[0m aead v0.5.2
+[1m[92m   Compiling[0m serde_path_to_error v0.1.20
+[1m[92m   Compiling[0m clap_derive v4.6.9
+[1m[92m   Compiling[0m petname-macros v3.2.0
+[1m[92m   Compiling[0m delegate-attr v0.3.1
+[1m[92m   Compiling[0m dasp_sample v0.11.0
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m matchit v0.8.4
+[1m[92m   Compiling[0m http-range-header v0.4.2
+[1m[92m   Compiling[0m axum v0.8.9
+[1m[92m   Compiling[0m tower-http v0.7.1
+[1m[92m   Compiling[0m futures-rustls v0.26.0
+[1m[92m   Compiling[0m quinn-proto v0.11.19
+[1m[92m   Compiling[0m libp2p-tls v0.7.0
+[1m[92m   Compiling[0m clap v4.6.10
+[1m[92m   Compiling[0m petname v3.2.0
+[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
+[1m[92m   Compiling[0m natpmp v0.5.0
+[1m[92m   Compiling[0m libp2p-quic v0.14.0
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[92m   Compiling[0m ratatui v0.30.2
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
+[1m[92m   Compiling[0m keyring v4.2.0
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m ratatui-textarea v0.9.5
+[1m[92m   Compiling[0m pbkdf2 v0.13.0
+[1m[92m    Finished[0m `release` profile [optimized] target(s) in 4m 35s
+Exit code: 0
+
+--- minimal [PASS] ---
+[1m[92m   Compiling[0m proc-macro2 v1.0.107
+[1m[92m   Compiling[0m quote v1.0.47
+[1m[92m   Compiling[0m cc v1.4.7
+[1m[92m   Compiling[0m serde_core v1.0.230
+[1m[92m   Compiling[0m futures-core v0.3.34
+[1m[92m   Compiling[0m portable-atomic v1.15.0
+[1m[92m   Compiling[0m futures-channel v0.3.34
+[1m[92m   Compiling[0m slab v0.4.12
+[1m[92m   Compiling[0m syn v3.0.10
+[1m[92m   Compiling[0m syn v2.0.119
+[1m[92m   Compiling[0m futures-io v0.3.34
+[1m[92m   Compiling[0m subtle v2.6.1
+[1m[92m   Compiling[0m once_cell v1.21.4
+[1m[92m   Compiling[0m bytes v1.12.1
+[1m[92m   Compiling[0m smallvec v1.16.1
+[1m[92m   Compiling[0m tracing-core v0.1.36
+[1m[92m   Compiling[0m anyhow v1.0.104
+[1m[92m   Compiling[0m ring v0.17.14
+[1m[92m   Compiling[0m syn v1.0.109
+[1m[92m   Compiling[0m form_urlencoded v1.2.3
+[1m[92m   Compiling[0m data-encoding-macro-internal v0.1.19
+[1m[92m   Compiling[0m synstructure v0.14.0
+[1m[92m   Compiling[0m parking_lot_core v0.9.12
+[1m[92m   Compiling[0m data-encoding-macro v0.1.21
+[1m[92m   Compiling[0m mio v1.2.6
+[1m[92m   Compiling[0m tracing-attributes v0.1.31
+[1m[92m   Compiling[0m curve25519-dalek-derive v0.1.1
+[1m[92m   Compiling[0m pin-project-internal v1.1.13
+[1m[92m   Compiling[0m zerofrom-derive v0.1.8
+[1m[92m   Compiling[0m yoke-derive v0.8.3
+[1m[92m   Compiling[0m futures-macro v0.3.34
+[1m[92m   Compiling[0m zerovec-derive v0.11.6
+[1m[92m   Compiling[0m zerofrom v0.1.8
+[1m[92m   Compiling[0m displaydoc v0.2.7
+[1m[92m   Compiling[0m futures-util v0.3.34
+[1m[92m   Compiling[0m yoke v0.8.3
+[1m[92m   Compiling[0m serde_derive v1.0.230
+[1m[92m   Compiling[0m thiserror-impl v2.0.20
+[1m[92m   Compiling[0m zerovec v0.11.8
+[1m[92m   Compiling[0m tinystr v0.8.4
+[1m[92m   Compiling[0m icu_locale_core v2.3.0
+[1m[92m   Compiling[0m thiserror v2.0.20
+[1m[92m   Compiling[0m potential_utf v0.1.6
+[1m[92m   Compiling[0m zerotrie v0.2.5
+[1m[92m   Compiling[0m icu_collections v2.3.0
+[1m[92m   Compiling[0m icu_provider v2.3.1
+[1m[92m   Compiling[0m tracing v0.1.44
+[1m[92m   Compiling[0m futures-executor v0.3.34
+[1m[92m   Compiling[0m icu_normalizer v2.3.0
+[1m[92m   Compiling[0m icu_properties v2.3.0
+[1m[92m   Compiling[0m serde v1.0.230
+[1m[92m   Compiling[0m futures v0.3.34
+[1m[92m   Compiling[0m curve25519-dalek v5.1.0
+[1m[92m   Compiling[0m prost-derive v0.14.4
+[1m[92m   Compiling[0m pin-project v1.1.13
+[1m[92m   Compiling[0m idna_adapter v1.2.2
+[1m[92m   Compiling[0m idna v1.1.0
+[1m[92m   Compiling[0m match-lookup v0.1.3
+[1m[92m   Compiling[0m prost v0.14.4
+[1m[92m   Compiling[0m base256emoji v1.0.2
+[1m[92m   Compiling[0m url v2.5.9
+[1m[92m   Compiling[0m ed25519-dalek v3.0.0
+[1m[92m   Compiling[0m multihash v0.19.5
+[1m[92m   Compiling[0m tokio-macros v2.7.2
+[1m[92m   Compiling[0m multibase v0.9.3
+[1m[92m   Compiling[0m libp2p-identity v0.3.0
+[1m[92m   Compiling[0m tokio v1.55.0
+[1m[92m   Compiling[0m parking_lot v0.12.5
+[1m[92m   Compiling[0m multiaddr v0.19.0
+[1m[92m   Compiling[0m rw-stream-sink v0.5.0
+[1m[92m   Compiling[0m multistream-select v0.14.0
+[1m[92m   Compiling[0m either v1.18.0
+[1m[92m   Compiling[0m hashbrown v0.17.1
+[1m[92m   Compiling[0m libp2p-core v0.44.0
+[1m[92m   Compiling[0m hashlink v0.12.2
+[1m[92m   Compiling[0m libp2p-swarm-derive v0.36.0
+[1m[92m   Compiling[0m bitflags v2.13.2
+[1m[92m   Compiling[0m libsqlite3-sys v0.39.1
+[1m[92m   Compiling[0m darling_core v0.24.1
+[1m[92m   Compiling[0m thiserror-impl v1.0.69
+[1m[92m   Compiling[0m crossbeam-utils v0.8.23
+[1m[92m   Compiling[0m winnow v1.0.4
+[1m[92m   Compiling[0m toml_parser v1.1.5+spec-1.1.0
+[1m[92m   Compiling[0m thiserror v1.0.69
+[1m[92m   Compiling[0m digest v0.10.7
+[1m[92m   Compiling[0m nix v0.30.1
+[1m[92m   Compiling[0m libp2p-swarm v0.48.0
+[1m[92m   Compiling[0m netlink-sys v0.8.8
+[1m[92m   Compiling[0m netlink-proto v0.12.2
+[1m[92m   Compiling[0m darling_macro v0.24.1
+[1m[92m   Compiling[0m netlink-packet-route v0.28.0
+[1m[92m   Compiling[0m num-traits v0.2.19
+[1m[92m   Compiling[0m toml_datetime v1.1.3+spec-1.1.0
+[1m[92m   Compiling[0m serde_spanned v1.1.3
+[1m[92m   Compiling[0m ipnet v2.12.2
+[1m[92m   Compiling[0m event-listener v5.4.2
+[1m[92m   Compiling[0m toml v1.2.1+spec-1.1.0
+[1m[92m   Compiling[0m darling v0.24.1
+[1m[92m   Compiling[0m asynchronous-codec v0.7.0
+[1m[92m   Compiling[0m serde_json v1.0.157
+[1m[92m   Compiling[0m regex-automata v0.4.18
+[1m[92m   Compiling[0m tracing-subscriber v0.3.23
+[1m[92m   Compiling[0m snow v0.10.0 (/home/runner/work/p2p_app/p2p_app/vendor/snow-0.10.0)
+[1m[92m   Compiling[0m rtnetlink v0.20.0
+[1m[92m   Compiling[0m concurrent-queue v2.5.0
+[1m[92m   Compiling[0m dsl_auto_type v0.3.0
+[1m[92m   Compiling[0m event-listener-strategy v0.5.4
+[1m[92m   Compiling[0m sha2 v0.10.9
+[1m[92m   Compiling[0m if-watch v3.2.2
+[1m[92m   Compiling[0m blake2 v0.10.6
+[1m[92m   Compiling[0m diesel_table_macro_syntax v0.4.0
+[1m[92m   Compiling[0m diesel_attribute_parser v0.1.0
+[1m[92m   Compiling[0m chrono v0.4.46
+[1m[92m   Compiling[0m hickory-proto v0.26.3
+[1m[92m   Compiling[0m diesel_derives v2.4.0
+[1m[92m   Compiling[0m yamux v0.14.0
+[1m[92m   Compiling[0m diesel v2.4.1
+[1m[92m   Compiling[0m migrations_internals v2.4.0
+[1m[92m   Compiling[0m async-channel v2.5.0
+[1m[92m   Compiling[0m regex v1.13.1
+[1m[92m   Compiling[0m tracing-error v0.2.1
+[1m[92m   Compiling[0m prost-codec v0.4.0
+[1m[92m   Compiling[0m universal-hash v0.5.1
+[1m[92m   Compiling[0m futures-bounded v0.3.0
+[1m[92m   Compiling[0m x25519-dalek v3.0.0
+[1m[92m   Compiling[0m cbor4ii v1.2.3
+[1m[92m   Compiling[0m network-interface v2.0.5
+[1m[92m   Compiling[0m libp2p-gossipsub v0.50.1
+[1m[92m   Compiling[0m libp2p-request-response v0.30.0
+[1m[92m   Compiling[0m eyre v0.6.14
+[1m[92m   Compiling[0m poly1305 v0.8.0
+[1m[92m   Compiling[0m color-spantrace v0.3.0
+[1m[92m   Compiling[0m libp2p-memory-connection-limits v0.6.0
+[1m[92m   Compiling[0m libp2p-noise v0.47.0
+[1m[92m   Compiling[0m migrations_macros v2.4.0
+[1m[92m   Compiling[0m libp2p-yamux v0.48.0
+[1m[92m   Compiling[0m libp2p-mdns v0.49.0
+[1m[92m   Compiling[0m libp2p-tcp v0.45.0
+[1m[92m   Compiling[0m libp2p-ping v0.48.0
+[1m[92m   Compiling[0m libp2p-allow-block-list v0.7.0
+[1m[92m   Compiling[0m libp2p-connection-limits v0.7.0
+[1m[92m   Compiling[0m petname-macros v3.2.0
+[1m[92m   Compiling[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m   Compiling[0m petname v3.2.0
+[1m[92m   Compiling[0m libp2p v0.57.1
+[1m[92m   Compiling[0m chacha20poly1305 v0.10.1
+[1m[92m   Compiling[0m color-eyre v0.6.5
+[1m[92m   Compiling[0m diesel_migrations v2.4.0
+[1m[33mwarning[0m[1m: unused import: `p2plog_debug`[0m
+ [1m[94m--> [0msrc/swarm_handler.rs:8:5
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m     p2plog_debug,
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused import: `std::collections::HashMap`[0m
+  [1m[94m--> [0msrc/swarm_handler.rs:12:5
+   [1m[94m|[0m
+[1m[94m12[0m [1m[94m|[0m use std::collections::HashMap;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused imports: `Mutex` and `OnceLock`[0m
+  [1m[94m--> [0msrc/swarm_handler.rs:13:17
+   [1m[94m|[0m
+[1m[94m13[0m [1m[94m|[0m use std::sync::{Mutex, OnceLock};
+   [1m[94m|[0m                 [1m[33m^^^^^[0m  [1m[33m^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused imports: `bootstrap_addrs`, `maybe_announce`, and `refresh_dht_routing`[0m
+  [1m[94m--> [0msrc/swarm_handler/connection.rs:13:39
+   [1m[94m|[0m
+[1m[94m13[0m [1m[94m|[0m use crate::swarm_handler::discovery::{bootstrap_addrs, maybe_announce, refresh_dht_routing};
+   [1m[94m|[0m                                       [1m[33m^^^^^^^^^^^^^^^[0m  [1m[33m^^^^^^^^^^^^^^[0m  [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `super::dispatch::dial_peer`[0m
+ [1m[94m--> [0msrc/swarm_handler/discovery.rs:8:5
+  [1m[94m|[0m
+[1m[94m8[0m [1m[94m|[0m use super::dispatch::dial_peer;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `crate::p2plog_debug`[0m
+  [1m[94m--> [0msrc/swarm_handler/discovery.rs:12:5
+   [1m[94m|[0m
+[1m[94m12[0m [1m[94m|[0m use crate::p2plog_debug;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `super::connection::AnnouncedConnections`[0m
+ [1m[94m--> [0msrc/swarm_handler/ingress.rs:6:5
+  [1m[94m|[0m
+[1m[94m6[0m [1m[94m|[0m use super::connection::AnnouncedConnections;
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused import: `crate::p2plog_debug`[0m
+  [1m[94m--> [0msrc/swarm_handler/ingress.rs:10:5
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m use crate::p2plog_debug;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: unused variable: `announced`[0m
+   [1m[94m--> [0msrc/swarm_handler/events.rs:239:5
+    [1m[94m|[0m
+[1m[94m239[0m [1m[94m|[0m     announced: &mut AnnouncedConnections,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_announced`[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: unused variable: `event_tx`[0m
+   [1m[94m--> [0msrc/swarm_handler/events.rs:273:5
+    [1m[94m|[0m
+[1m[94m273[0m [1m[94m|[0m     event_tx: &mpsc::Sender<SwarmEvent>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^[0m [1m[33mhelp: if this is intentional, prefix it with an underscore: `_event_tx`[0m
+
+[1m[33mwarning[0m[1m: method `is_announced` is never used[0m
+  [1m[94m--> [0msrc/swarm_handler/connection.rs:35:19
+   [1m[94m|[0m
+[1m[94m27[0m [1m[94m|[0m impl AnnouncedConnections {
+   [1m[94m|[0m [1m[94m-------------------------[0m [1m[94mmethod in this implementation[0m
+[1m[94m...[0m
+[1m[94m35[0m [1m[94m|[0m     pub(super) fn is_announced(&self, peer_id: &str) -> bool {
+   [1m[94m|[0m                   [1m[33m^^^^^^^^^^^^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+[1m[33mwarning[0m[1m: function `refresh_dht_routing` is never used[0m
+  [1m[94m--> [0msrc/swarm_handler/discovery.rs:18:15
+   [1m[94m|[0m
+[1m[94m18[0m [1m[94m|[0m pub(super) fn refresh_dht_routing(_swarm: &mut Swarm<AppBehaviour>) {}
+   [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `maybe_announce` is never used[0m
+   [1m[94m--> [0msrc/swarm_handler/discovery.rs:201:15
+    [1m[94m|[0m
+[1m[94m201[0m [1m[94m|[0m pub(super) fn maybe_announce(_swarm: &mut Swarm<AppBehaviour>) {}
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `bootstrap_addrs` is never used[0m
+   [1m[94m--> [0msrc/swarm_handler/discovery.rs:250:15
+    [1m[94m|[0m
+[1m[94m250[0m [1m[94m|[0m pub(super) fn bootstrap_addrs() -> Vec<libp2p::Multiaddr> {
+    [1m[94m|[0m               [1m[33m^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: function `is_supported_dial_addr` is never used[0m
+  [1m[94m--> [0msrc/swarm_handler/ingress.rs:69:4
+   [1m[94m|[0m
+[1m[94m69[0m [1m[94m|[0m fn is_supported_dial_addr(addr: &libp2p::Multiaddr) -> bool {
+   [1m[94m|[0m    [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m: `p2p_app` (lib) generated 15 warnings (run `cargo fix --lib -p p2p_app` to apply 10 suggestions)
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 46.77s
+Exit code: 0
+
+
+============================================================
+Phase 3 - Security & Documentation
+============================================================
+
+--- audit [FAIL (exit 1)] ---
+[0m[0m[1m[32m    Fetching[0m advisory database from `https://github.com/RustSec/advisory-db.git`
+[0m[0m[1m[32m      Loaded[0m 1728 security advisories (from /home/runner/.cargo/advisory-db)
+[0m[0m[1m[32m    Updating[0m crates.io index
+[0m[0m[1m[32m    Scanning[0m Cargo.lock for vulnerabilities (641 crate dependencies)
+[0m[0m[1m[31mCrate:    [0m zbus
+[0m[0m[1m[31mVersion:  [0m 5.19.0
+[0m[0m[1m[31mTitle:    [0m A deadlock can stop a D-Bus service from answering calls
+[0m[0m[1m[31mDate:     [0m 2026-12-31
+[0m[0m[1m[31mID:       [0m RUSTSEC-2026-0752
+[0m[0m[1m[31mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0752
+[0m[0m[1m[31mSeverity: [0m 5.5 (medium)
+[0m[0m[1m[31mSolution: [0m Upgrade to ^5.19.3 OR >=6.12.0 (patched)
+
+[0m[0m[1m[31mCrate:    [0m zbus
+[0m[0m[1m[31mVersion:  [0m 5.19.0
+[0m[0m[1m[31mTitle:    [0m One message can cut a program off from D-Bus or use up its memory
+[0m[0m[1m[31mDate:     [0m 2026-12-29
+[0m[0m[1m[31mID:       [0m RUSTSEC-2026-0740
+[0m[0m[1m[31mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0740
+[0m[0m[1m[31mSeverity: [0m 5.5 (medium)
+[0m[0m[1m[31mSolution: [0m Upgrade to ^5.19.2 OR >=6.10.0 (patched)
+
+[0m[0m[1m[31mCrate:    [0m zvariant
+[0m[0m[1m[31mVersion:  [0m 5.15.1
+[0m[0m[1m[31mTitle:    [0m Untrusted data can use up memory or cause a panic
+[0m[0m[1m[31mDate:     [0m 2026-12-29
+[0m[0m[1m[31mID:       [0m RUSTSEC-2026-0741
+[0m[0m[1m[31mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0741
+[0m[0m[1m[31mSeverity: [0m 5.5 (medium)
+[0m[0m[1m[31mSolution: [0m Upgrade to >=5.15.2 (patched)
+
+[0m[0m[1m[33mCrate:    [0m chrono
+[0m[0m[1m[33mVersion:  [0m 0.4.46
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m chrono is unmaintained
+[0m[0m[1m[33mDate:     [0m 2026-09-14
+[0m[0m[1m[33mID:       [0m RUSTSEC-2026-0543
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0543
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m paste
+[0m[0m[1m[33mVersion:  [0m 1.0.15
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m paste - no longer maintained
+[0m[0m[1m[33mDate:     [0m 2024-10-07
+[0m[0m[1m[33mID:       [0m RUSTSEC-2024-0436
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2024-0436
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m zbus_names
+[0m[0m[1m[33mVersion:  [0m 4.3.5
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m `zbus_names` is unmaintained
+[0m[0m[1m[33mDate:     [0m 2026-10-16
+[0m[0m[1m[33mID:       [0m RUSTSEC-2026-0371
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0371
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m zvariant
+[0m[0m[1m[33mVersion:  [0m 5.15.1
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m `zvariant` is unmaintained
+[0m[0m[1m[33mDate:     [0m 2026-10-16
+[0m[0m[1m[33mID:       [0m RUSTSEC-2026-0370
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0370
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m zvariant_derive
+[0m[0m[1m[33mVersion:  [0m 5.15.1
+[0m[0m[1m[33mWarning:  [0m unmaintained
+[0m[0m[1m[33mTitle:    [0m `zvariant_derive` is unmaintained
+[0m[0m[1m[33mDate:     [0m 2026-10-16
+[0m[0m[1m[33mID:       [0m RUSTSEC-2026-0372
+[0m[0m[1m[33mURL:      [0m https://rustsec.org/advisories/RUSTSEC-2026-0372
+[0m[0m[1m[31mSolution: [0m No fixed upgrade is available!
+
+[0m[0m[1m[33mCrate:    [0m pin-project-lite
+[0m[0m[1m[33mVersion:  [0m 0.2.17
+[0m[0m[1m[33mWarning:  [0m yanked
+
+[0m[0m[1m[33mCrate:    [0m yoke-derive
+[0m[0m[1m[33mVersion:  [0m 0.8.3
+[0m[0m[1m[33mWarning:  [0m yanked
+
+[0m[0m[1m[31merror:[0m 3 vulnerabilities found!
+[0m[0m[1m[33mwarning:[0m 7 allowed warnings found
+Exit code: 1
+
+--- doclinks [PASS] ---
+ok: 547 relative link(s) across 214 Markdown file(s) resolve
+Exit code: 0
+
+--- docs [PASS] ---
+[1m[92m   Compiling[0m rustix v1.1.6
+[1m[92m    Checking[0m polling v3.11.0
+[1m[92m    Checking[0m crossterm v0.29.0
+[1m[92m    Checking[0m async-io v2.6.0
+[1m[92m    Checking[0m async-signal v0.2.15
+[1m[92m    Checking[0m async-process v2.6.0
+[1m[92m    Checking[0m ratatui-crossterm v0.1.2
+[1m[92m    Checking[0m zbus v5.19.0
+[1m[92m    Checking[0m ratatui v0.30.2
+[1m[92m    Checking[0m ratatui-textarea v0.9.5
+[1m[92m    Checking[0m secret-service v5.2.0
+[1m[92m    Checking[0m zbus-secret-service-keyring-store v1.0.1
+[1m[92m    Checking[0m keyring v4.2.0
+[1m[92m    Checking[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[92m Documenting[0m p2p_app v0.1.0 (/home/runner/work/p2p_app/p2p_app)
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/api/shares.rs:455:5
+    [1m[94m|[0m
+[1m[94m455[0m [1m[94m|[0m     pub peer_id: String,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: requested on the command line with `-W missing-docs`
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/api/shares.rs:456:5
+    [1m[94m|[0m
+[1m[94m456[0m [1m[94m|[0m     pub offer: crate::shares::ShareOffer,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+ [1m[94m--> [0msrc/api/interop.rs:9:5
+  [1m[94m|[0m
+[1m[94m9[0m [1m[94m|[0m     pub id: i32,
+  [1m[94m|[0m     [1m[33m^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:10:5
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m     pub transport: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:11:5
+   [1m[94m|[0m
+[1m[94m11[0m [1m[94m|[0m     pub external_id: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:12:5
+   [1m[94m|[0m
+[1m[94m12[0m [1m[94m|[0m     pub direction: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:13:5
+   [1m[94m|[0m
+[1m[94m13[0m [1m[94m|[0m     pub body: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:14:5
+   [1m[94m|[0m
+[1m[94m14[0m [1m[94m|[0m     pub sent_at: Option<String>,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:15:5
+   [1m[94m|[0m
+[1m[94m15[0m [1m[94m|[0m     pub created_at: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:35:5
+   [1m[94m|[0m
+[1m[94m35[0m [1m[94m|[0m     pub msg_id_hex: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:36:5
+   [1m[94m|[0m
+[1m[94m36[0m [1m[94m|[0m     pub friend_number: i32,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:37:5
+   [1m[94m|[0m
+[1m[94m37[0m [1m[94m|[0m     pub body: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:38:5
+   [1m[94m|[0m
+[1m[94m38[0m [1m[94m|[0m     pub created_at: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:39:5
+   [1m[94m|[0m
+[1m[94m39[0m [1m[94m|[0m     pub last_sent_at: Option<String>,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/api/interop.rs:40:5
+   [1m[94m|[0m
+[1m[94m40[0m [1m[94m|[0m     pub attempts: i32,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:18:1
+   [1m[94m|[0m
+[1m[94m18[0m [1m[94m|[0m pub const DEFAULT_MAX_ROWS: i64 = 500;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:19:1
+   [1m[94m|[0m
+[1m[94m19[0m [1m[94m|[0m pub const DEFAULT_MAX_AGE_DAYS: i64 = 30;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:20:1
+   [1m[94m|[0m
+[1m[94m20[0m [1m[94m|[0m pub const DEFAULT_HINT_LIMIT: i64 = 64;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:23:1
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m pub struct DhtRoutingHint {
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:24:5
+   [1m[94m|[0m
+[1m[94m24[0m [1m[94m|[0m     pub peer_id: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:25:5
+   [1m[94m|[0m
+[1m[94m25[0m [1m[94m|[0m     pub addresses: Vec<String>,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:26:5
+   [1m[94m|[0m
+[1m[94m26[0m [1m[94m|[0m     pub last_seen: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:27:5
+   [1m[94m|[0m
+[1m[94m27[0m [1m[94m|[0m     pub last_success: Option<String>,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/dht_routing_cache.rs:28:5
+   [1m[94m|[0m
+[1m[94m28[0m [1m[94m|[0m     pub source: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:10:1
+   [1m[94m|[0m
+[1m[94m10[0m [1m[94m|[0m pub const TOX_PUBLIC_KEY_SIZE: usize = 32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:11:1
+   [1m[94m|[0m
+[1m[94m11[0m [1m[94m|[0m pub const TOX_NOSPAM_SIZE: usize = 4;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:12:1
+   [1m[94m|[0m
+[1m[94m12[0m [1m[94m|[0m pub const TOX_ADDRESS_SIZE: usize = TOX_PUBLIC_KEY_SIZE + TOX_NOSPAM_SIZE + 2;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:14:1
+   [1m[94m|[0m
+[1m[94m14[0m [1m[94m|[0m pub const TOX_MESSAGE_TYPE_NORMAL: i32 = 0;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:15:1
+   [1m[94m|[0m
+[1m[94m15[0m [1m[94m|[0m pub const TOX_MESSAGE_TYPE_ACTION: i32 = 1;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:16:1
+   [1m[94m|[0m
+[1m[94m16[0m [1m[94m|[0m pub const TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK: i32 = 2;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:17:1
+   [1m[94m|[0m
+[1m[94m17[0m [1m[94m|[0m pub const TOX_CONNECTION_NONE: i32 = 0;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:18:1
+   [1m[94m|[0m
+[1m[94m18[0m [1m[94m|[0m pub const TOX_SAVEDATA_TYPE_TOX_SAVE: i32 = 1;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:19:1
+   [1m[94m|[0m
+[1m[94m19[0m [1m[94m|[0m pub const TOX_HASH_LENGTH: usize = 32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:20:1
+   [1m[94m|[0m
+[1m[94m20[0m [1m[94m|[0m pub const TOX_FILE_KIND_DATA: u32 = 0;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:21:1
+   [1m[94m|[0m
+[1m[94m21[0m [1m[94m|[0m pub const TOX_FILE_KIND_FTV2: u32 = 16;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:22:1
+   [1m[94m|[0m
+[1m[94m22[0m [1m[94m|[0m pub const TOX_FILE_CONTROL_RESUME: i32 = 0;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:23:1
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m pub const TOX_FILE_CONTROL_CANCEL: i32 = 2;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:26:1
+   [1m[94m|[0m
+[1m[94m26[0m [1m[94m|[0m pub struct Tox {
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:31:1
+   [1m[94m|[0m
+[1m[94m31[0m [1m[94m|[0m pub struct Tox_Options {
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:35:1
+   [1m[94m|[0m
+[1m[94m35[0m [1m[94m|[0m pub type Tox_Err_New = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:36:1
+   [1m[94m|[0m
+[1m[94m36[0m [1m[94m|[0m pub type Tox_Err_Friend_Add = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:37:1
+   [1m[94m|[0m
+[1m[94m37[0m [1m[94m|[0m pub type Tox_Err_Friend_Send_Message = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:38:1
+   [1m[94m|[0m
+[1m[94m38[0m [1m[94m|[0m pub type Tox_Err_Friend_Query = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:39:1
+   [1m[94m|[0m
+[1m[94m39[0m [1m[94m|[0m pub type Tox_Err_Friend_Get_Public_Key = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:40:1
+   [1m[94m|[0m
+[1m[94m40[0m [1m[94m|[0m pub type Tox_Err_Friend_By_Public_Key = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:41:1
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m pub type Tox_Err_Bootstrap = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:42:1
+   [1m[94m|[0m
+[1m[94m42[0m [1m[94m|[0m pub type Tox_Err_Get_Port = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:43:1
+   [1m[94m|[0m
+[1m[94m43[0m [1m[94m|[0m pub type Tox_Err_Options_New = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:44:1
+   [1m[94m|[0m
+[1m[94m44[0m [1m[94m|[0m pub type Tox_Savedata_Type = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:45:1
+   [1m[94m|[0m
+[1m[94m45[0m [1m[94m|[0m pub type Tox_Connection = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:46:1
+   [1m[94m|[0m
+[1m[94m46[0m [1m[94m|[0m pub type Tox_Message_Type = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:47:1
+   [1m[94m|[0m
+[1m[94m47[0m [1m[94m|[0m pub type Tox_File_Control = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:48:1
+   [1m[94m|[0m
+[1m[94m48[0m [1m[94m|[0m pub type Tox_Err_File_Send = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:49:1
+   [1m[94m|[0m
+[1m[94m49[0m [1m[94m|[0m pub type Tox_Err_File_Control = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:50:1
+   [1m[94m|[0m
+[1m[94m50[0m [1m[94m|[0m pub type Tox_Err_File_Send_Chunk = i32;
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:52:1
+   [1m[94m|[0m
+[1m[94m52[0m [1m[94m|[0m pub type tox_file_recv_cb = unsafe extern "C" fn(
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:62:1
+   [1m[94m|[0m
+[1m[94m62[0m [1m[94m|[0m pub type tox_file_recv_chunk_cb = unsafe extern "C" fn(
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:71:1
+   [1m[94m|[0m
+[1m[94m71[0m [1m[94m|[0m pub type tox_file_chunk_request_cb = unsafe extern "C" fn(
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:80:1
+   [1m[94m|[0m
+[1m[94m80[0m [1m[94m|[0m pub type tox_friend_request_cb = unsafe extern "C" fn(
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a type alias[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:87:1
+   [1m[94m|[0m
+[1m[94m87[0m [1m[94m|[0m pub type tox_friend_message_cb = unsafe extern "C" fn(
+   [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:97:5
+   [1m[94m|[0m
+[1m[94m97[0m [1m[94m|[0m     pub fn tox_options_new(error: *mut Tox_Err_Options_New) -> *mut Tox_Options;
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:98:5
+   [1m[94m|[0m
+[1m[94m98[0m [1m[94m|[0m     pub fn tox_options_free(options: *mut Tox_Options);
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+  [1m[94m--> [0msrc/interop/tox_sys.rs:99:5
+   [1m[94m|[0m
+[1m[94m99[0m [1m[94m|[0m     pub fn tox_options_default(options: *mut Tox_Options);
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:100:5
+    [1m[94m|[0m
+[1m[94m100[0m [1m[94m|[0m     pub fn tox_options_set_savedata_type(options: *mut Tox_Options, type_: Tox_Savedata_Type);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:101:5
+    [1m[94m|[0m
+[1m[94m101[0m [1m[94m|[0m     pub fn tox_options_set_savedata_data(options: *mut Tox_Options, data: *const u8, length: usize);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:102:5
+    [1m[94m|[0m
+[1m[94m102[0m [1m[94m|[0m     pub fn tox_get_savedata_size(tox: *const Tox) -> usize;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:103:5
+    [1m[94m|[0m
+[1m[94m103[0m [1m[94m|[0m     pub fn tox_get_savedata(tox: *const Tox, savedata: *mut u8);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:105:5
+    [1m[94m|[0m
+[1m[94m105[0m [1m[94m|[0m     pub fn tox_new(options: *const Tox_Options, error: *mut Tox_Err_New) -> *mut Tox;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:106:5
+    [1m[94m|[0m
+[1m[94m106[0m [1m[94m|[0m     pub fn tox_kill(tox: *mut Tox);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:107:5
+    [1m[94m|[0m
+[1m[94m107[0m [1m[94m|[0m     pub fn tox_iteration_interval(tox: *const Tox) -> u32;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:108:5
+    [1m[94m|[0m
+[1m[94m108[0m [1m[94m|[0m     pub fn tox_iterate(tox: *mut Tox, user_data: *mut c_void);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:109:5
+    [1m[94m|[0m
+[1m[94m109[0m [1m[94m|[0m     pub fn tox_self_get_address(tox: *const Tox, address: *mut u8);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:110:5
+    [1m[94m|[0m
+[1m[94m110[0m [1m[94m|[0m     pub fn tox_self_get_public_key(tox: *const Tox, public_key: *mut u8);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:111:5
+    [1m[94m|[0m
+[1m[94m111[0m [1m[94m|[0m     pub fn tox_self_get_udp_port(tox: *const Tox, error: *mut Tox_Err_Get_Port) -> u16;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:112:5
+    [1m[94m|[0m
+[1m[94m112[0m [1m[94m|[0m     pub fn tox_self_get_connection_status(tox: *const Tox) -> Tox_Connection;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:113:5
+    [1m[94m|[0m
+[1m[94m113[0m [1m[94m|[0m     pub fn tox_messagev3_get_new_message_id(msg_id: *mut u8) -> bool;
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:114:5
+    [1m[94m|[0m
+[1m[94m114[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_bootstrap(
+[1m[94m115[0m [1m[94m|[0m [1m[33m|[0m         tox: *mut Tox,
+[1m[94m116[0m [1m[94m|[0m [1m[33m|[0m         host: *const core::ffi::c_char,
+[1m[94m117[0m [1m[94m|[0m [1m[33m|[0m         port: u16,
+[1m[94m118[0m [1m[94m|[0m [1m[33m|[0m         public_key: *const u8,
+[1m[94m119[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_Bootstrap,
+[1m[94m120[0m [1m[94m|[0m [1m[33m|[0m     ) -> bool;
+    [1m[94m|[0m [1m[33m|______________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:121:5
+    [1m[94m|[0m
+[1m[94m121[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_friend_add_norequest(
+[1m[94m122[0m [1m[94m|[0m [1m[33m|[0m         tox: *mut Tox,
+[1m[94m123[0m [1m[94m|[0m [1m[33m|[0m         public_key: *const u8,
+[1m[94m124[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_Friend_Add,
+[1m[94m125[0m [1m[94m|[0m [1m[33m|[0m     ) -> u32;
+    [1m[94m|[0m [1m[33m|_____________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:126:5
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_friend_by_public_key(
+[1m[94m127[0m [1m[94m|[0m [1m[33m|[0m         tox: *const Tox,
+[1m[94m128[0m [1m[94m|[0m [1m[33m|[0m         public_key: *const u8,
+[1m[94m129[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_Friend_By_Public_Key,
+[1m[94m130[0m [1m[94m|[0m [1m[33m|[0m     ) -> u32;
+    [1m[94m|[0m [1m[33m|_____________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:131:5
+    [1m[94m|[0m
+[1m[94m131[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_friend_send_message(
+[1m[94m132[0m [1m[94m|[0m [1m[33m|[0m         tox: *mut Tox,
+[1m[94m133[0m [1m[94m|[0m [1m[33m|[0m         friend_number: u32,
+[1m[94m134[0m [1m[94m|[0m [1m[33m|[0m         type_: Tox_Message_Type,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m137[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_Friend_Send_Message,
+[1m[94m138[0m [1m[94m|[0m [1m[33m|[0m     ) -> u32;
+    [1m[94m|[0m [1m[33m|_____________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:139:5
+    [1m[94m|[0m
+[1m[94m139[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_friend_get_connection_status(
+[1m[94m140[0m [1m[94m|[0m [1m[33m|[0m         tox: *const Tox,
+[1m[94m141[0m [1m[94m|[0m [1m[33m|[0m         friend_number: u32,
+[1m[94m142[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_Friend_Query,
+[1m[94m143[0m [1m[94m|[0m [1m[33m|[0m     ) -> Tox_Connection;
+    [1m[94m|[0m [1m[33m|________________________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:144:5
+    [1m[94m|[0m
+[1m[94m144[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_friend_get_public_key(
+[1m[94m145[0m [1m[94m|[0m [1m[33m|[0m         tox: *const Tox,
+[1m[94m146[0m [1m[94m|[0m [1m[33m|[0m         friend_number: u32,
+[1m[94m147[0m [1m[94m|[0m [1m[33m|[0m         public_key: *mut u8,
+[1m[94m148[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_Friend_Get_Public_Key,
+[1m[94m149[0m [1m[94m|[0m [1m[33m|[0m     ) -> bool;
+    [1m[94m|[0m [1m[33m|______________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:150:5
+    [1m[94m|[0m
+[1m[94m150[0m [1m[94m|[0m     pub fn tox_callback_friend_request(tox: *mut Tox, callback: tox_friend_request_cb);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:151:5
+    [1m[94m|[0m
+[1m[94m151[0m [1m[94m|[0m     pub fn tox_callback_friend_message(tox: *mut Tox, callback: tox_friend_message_cb);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:152:5
+    [1m[94m|[0m
+[1m[94m152[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_file_send(
+[1m[94m153[0m [1m[94m|[0m [1m[33m|[0m         tox: *mut Tox,
+[1m[94m154[0m [1m[94m|[0m [1m[33m|[0m         friend_number: u32,
+[1m[94m155[0m [1m[94m|[0m [1m[33m|[0m         kind: u32,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m160[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_File_Send,
+[1m[94m161[0m [1m[94m|[0m [1m[33m|[0m     ) -> u32;
+    [1m[94m|[0m [1m[33m|_____________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:162:5
+    [1m[94m|[0m
+[1m[94m162[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_file_send_chunk(
+[1m[94m163[0m [1m[94m|[0m [1m[33m|[0m         tox: *mut Tox,
+[1m[94m164[0m [1m[94m|[0m [1m[33m|[0m         friend_number: u32,
+[1m[94m165[0m [1m[94m|[0m [1m[33m|[0m         file_number: u32,
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m169[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_File_Send_Chunk,
+[1m[94m170[0m [1m[94m|[0m [1m[33m|[0m     ) -> bool;
+    [1m[94m|[0m [1m[33m|______________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:171:5
+    [1m[94m|[0m
+[1m[94m171[0m [1m[94m|[0m [1m[33m/[0m     pub fn tox_file_control(
+[1m[94m172[0m [1m[94m|[0m [1m[33m|[0m         tox: *mut Tox,
+[1m[94m173[0m [1m[94m|[0m [1m[33m|[0m         friend_number: u32,
+[1m[94m174[0m [1m[94m|[0m [1m[33m|[0m         file_number: u32,
+[1m[94m175[0m [1m[94m|[0m [1m[33m|[0m         control: Tox_File_Control,
+[1m[94m176[0m [1m[94m|[0m [1m[33m|[0m         error: *mut Tox_Err_File_Control,
+[1m[94m177[0m [1m[94m|[0m [1m[33m|[0m     ) -> bool;
+    [1m[94m|[0m [1m[33m|______________^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:178:5
+    [1m[94m|[0m
+[1m[94m178[0m [1m[94m|[0m     pub fn tox_callback_file_recv(tox: *mut Tox, callback: tox_file_recv_cb);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:179:5
+    [1m[94m|[0m
+[1m[94m179[0m [1m[94m|[0m     pub fn tox_callback_file_recv_chunk(tox: *mut Tox, callback: tox_file_recv_chunk_cb);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/interop/tox_sys.rs:180:5
+    [1m[94m|[0m
+[1m[94m180[0m [1m[94m|[0m     pub fn tox_callback_file_chunk_request(tox: *mut Tox, callback: tox_file_chunk_request_cb);
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/mobile_api.rs:38:5
+   [1m[94m|[0m
+[1m[94m38[0m [1m[94m|[0m     pub label: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+  [1m[94m--> [0msrc/mobile_api.rs:39:5
+   [1m[94m|[0m
+[1m[94m39[0m [1m[94m|[0m     pub detail: String,
+   [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:102:5
+    [1m[94m|[0m
+[1m[94m102[0m [1m[94m|[0m     pub sender_nickname: Option<String>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:103:5
+    [1m[94m|[0m
+[1m[94m103[0m [1m[94m|[0m     pub peer_id: Option<String>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:104:5
+    [1m[94m|[0m
+[1m[94m104[0m [1m[94m|[0m     pub is_own: bool,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:105:5
+    [1m[94m|[0m
+[1m[94m105[0m [1m[94m|[0m     pub content: String,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:106:5
+    [1m[94m|[0m
+[1m[94m106[0m [1m[94m|[0m     pub edited: bool,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:107:5
+    [1m[94m|[0m
+[1m[94m107[0m [1m[94m|[0m     pub timestamp: String,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:108:5
+    [1m[94m|[0m
+[1m[94m108[0m [1m[94m|[0m     pub reply: Option<crate::ReplyRef>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:109:5
+    [1m[94m|[0m
+[1m[94m109[0m [1m[94m|[0m     pub attachment_name: Option<String>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a struct field[0m
+   [1m[94m--> [0msrc/mobile_api.rs:110:5
+    [1m[94m|[0m
+[1m[94m110[0m [1m[94m|[0m     pub attachment_size: Option<u64>,
+    [1m[94m|[0m     [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/mobile_node/interactions.rs:197:1
+    [1m[94m|[0m
+[1m[94m197[0m [1m[94m|[0m #[flutter_rust_bridge::frb(ignore)]
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: this warning originates in the attribute macro `flutter_rust_bridge::frb` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+   [1m[94m--> [0msrc/settings.rs:124:5
+    [1m[94m|[0m
+[1m[94m124[0m [1m[94m|[0m     Unset,
+    [1m[94m|[0m     [1m[33m^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+   [1m[94m--> [0msrc/settings.rs:125:5
+    [1m[94m|[0m
+[1m[94m125[0m [1m[94m|[0m     Enabled,
+    [1m[94m|[0m     [1m[33m^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+   [1m[94m--> [0msrc/settings.rs:126:5
+    [1m[94m|[0m
+[1m[94m126[0m [1m[94m|[0m     Disabled,
+    [1m[94m|[0m     [1m[33m^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+   [1m[94m--> [0msrc/settings.rs:153:5
+    [1m[94m|[0m
+[1m[94m153[0m [1m[94m|[0m     Off,
+    [1m[94m|[0m     [1m[33m^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+   [1m[94m--> [0msrc/settings.rs:154:5
+    [1m[94m|[0m
+[1m[94m154[0m [1m[94m|[0m     Public,
+    [1m[94m|[0m     [1m[33m^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a variant[0m
+   [1m[94m--> [0msrc/settings.rs:155:5
+    [1m[94m|[0m
+[1m[94m155[0m [1m[94m|[0m     Private,
+    [1m[94m|[0m     [1m[33m^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+   [1m[94m--> [0msrc/tui_helpers/contacts_table.rs:259:1
+    [1m[94m|[0m
+[1m[94m259[0m [1m[94m|[0m pub const CONTACTS_NO_DISCOVERED_LABEL: &str = "No discovered peers.";
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+   [1m[94m--> [0msrc/tui_helpers/contacts_table.rs:260:1
+    [1m[94m|[0m
+[1m[94m260[0m [1m[94m|[0m pub const CONTACTS_EMPTY_LABEL: &str = "No contacts yet.";
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a constant[0m
+   [1m[94m--> [0msrc/tui_helpers/contacts_table.rs:261:1
+    [1m[94m|[0m
+[1m[94m261[0m [1m[94m|[0m pub const CONTACTS_NO_MATCH_LABEL: &str = "No contacts match.";
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/tui_helpers/contacts_table.rs:264:1
+    [1m[94m|[0m
+[1m[94m264[0m [1m[94m|[0m pub fn contacts_friends_section_label(count: usize) -> String {
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: missing documentation for a function[0m
+   [1m[94m--> [0msrc/tui_helpers/contacts_table.rs:269:1
+    [1m[94m|[0m
+[1m[94m269[0m [1m[94m|[0m pub fn contacts_discovered_section_label(count: usize) -> String {
+    [1m[94m|[0m [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+
+[1m[33mwarning[0m[1m: public documentation for `version` links to private item `INVITE_VERSION`[0m
+  [1m[94m--> [0msrc/direct_invite.rs:41:35
+   [1m[94m|[0m
+[1m[94m41[0m [1m[94m|[0m     /// Format version; must be [`INVITE_VERSION`].
+   [1m[94m|[0m                                   [1m[33m^^^^^^^^^^^^^^[0m [1m[33mthis item is private[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: this link will resolve properly if you pass `--document-private-items`
+   [1m[94m= [0m[1mnote[0m: `#[warn(rustdoc::private_intra_doc_links)]` on by default
+
+[1m[33mwarning[0m[1m: unresolved link to `GroupMessage`[0m
+  [1m[94m--> [0msrc/groups/topic.rs:28:40
+   [1m[94m|[0m
+[1m[94m28[0m [1m[94m|[0m /// traffic. Answers re-publish real [`GroupMessage`]s on the main group topic.
+   [1m[94m|[0m                                        [1m[33m^^^^^^^^^^^^[0m [1m[33mno item named `GroupMessage` in scope[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+   [1m[94m= [0m[1mnote[0m: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+
+[1m[33mwarning[0m[1m: unresolved link to `provision_my_user`[0m
+  [1m[94m--> [0msrc/identity/binding.rs:23:8
+   [1m[94m|[0m
+[1m[94m23[0m [1m[94m|[0m /// ([`provision_my_user`], [`mint_device_binding`]) build the message through
+   [1m[94m|[0m        [1m[33m^^^^^^^^^^^^^^^^^[0m [1m[33mno item named `provision_my_user` in scope[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+[1m[33mwarning[0m[1m: unresolved link to `LocationShare::message_body`[0m
+  [1m[94m--> [0msrc/location/track.rs:40:12
+   [1m[94m|[0m
+[1m[94m40[0m [1m[94m|[0m /// with [`LocationShare::message_body`], so Rust is the only owner of both
+   [1m[94m|[0m            [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mno item named `LocationShare` in scope[0m
+
+[1m[33mwarning[0m[1m: public documentation for `port_mapping_fallback` links to private item `MAPPING_LIFETIME_SECS`[0m
+ [1m[94m--> [0msrc/port_mapping_fallback.rs:7:21
+  [1m[94m|[0m
+[1m[94m7[0m [1m[94m|[0m //! UDP, lifetime [`MAPPING_LIFETIME_SECS`]), falling back to a minimal PCP
+  [1m[94m|[0m                     [1m[33m^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mthis item is private[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: this link will resolve properly if you pass `--document-private-items`
+
+[1m[33mwarning[0m[1m: public documentation for `set_visibility` links to private item `effective_public_write`[0m
+   [1m[94m--> [0msrc/shares/store.rs:124:29
+    [1m[94m|[0m
+[1m[94m124[0m [1m[94m|[0m /// is normalised through [`effective_public_write`], making anonymous writes
+    [1m[94m|[0m                             [1m[33m^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mthis item is private[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: this link will resolve properly if you pass `--document-private-items`
+
+[1m[33mwarning[0m[1m: unresolved link to `gossipsub::MessageAuthenticity::Signed`[0m
+  [1m[94m--> [0msrc/swarm_handler.rs:63:27
+   [1m[94m|[0m
+[1m[94m63[0m [1m[94m|[0m /// Gossipsub runs with [`gossipsub::MessageAuthenticity::Signed`], so `source`
+   [1m[94m|[0m                           [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mno item named `gossipsub` in scope[0m
+
+[1m[33mwarning[0m[1m: unresolved link to `is_nickname_only`[0m
+   [1m[94m--> [0msrc/types/swarm_event.rs:230:23
+    [1m[94m|[0m
+[1m[94m230[0m [1m[94m|[0m     /// update (see [`is_nickname_only`]). Such events must never become chat
+    [1m[94m|[0m                       [1m[33m^^^^^^^^^^^^^^^^[0m [1m[33mno item named `is_nickname_only` in scope[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+[1m[33mwarning[0m: `p2p_app` (lib doc) generated 121 warnings
+[1m[33mwarning[0m[1m: missing documentation for the crate[0m
+   [1m[94m--> [0msrc/bin/tox_trifa_smoke.rs:1:1
+    [1m[94m|[0m
+[1m[94m  1[0m [1m[94m|[0m [1m[33m/[0m use p2p_app::interop::tox::{TOX_HASH_LENGTH, TOX_MESSAGE_TYPE_HIGH_LEVEL_ACK, ToxNode};
+[1m[94m  2[0m [1m[94m|[0m [1m[33m|[0m use std::time::{Duration, Instant};
+[1m[94m  3[0m [1m[94m|[0m [1m[33m|[0m
+[1m[94m  4[0m [1m[94m|[0m [1m[33m|[0m fn parse_peer(hex: &str) -> Result<[u8; 32], String> {
+[1m[94m...[0m   [1m[33m|[0m
+[1m[94m123[0m [1m[94m|[0m [1m[33m|[0m     run(&mut node, &save_path, peer_tox_id.as_deref(), &message)
+[1m[94m124[0m [1m[94m|[0m [1m[33m|[0m }
+    [1m[94m|[0m [1m[33m|_^[0m
+    [1m[94m|[0m
+    [1m[94m= [0m[1mnote[0m: requested on the command line with `-W missing-docs`
+
+[1m[33mwarning[0m: `p2p_app` (bin "tox_trifa_smoke" doc) generated 1 warning
+[1m[33mwarning[0m[1m: unresolved link to `command_events::process_swarm_event`[0m
+ [1m[94m--> [0msrc/bin/tui/command_processor.rs:4:36
+  [1m[94m|[0m
+[1m[94m4[0m [1m[94m|[0m //! Swarm events fan out through [`command_events::process_swarm_event`]; the
+  [1m[94m|[0m                                    [1m[33m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m [1m[33mno item named `command_events` in scope[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mnote[0m: `#[warn(rustdoc::broken_intra_doc_links)]` on by default
+
+[1m[33mwarning[0m[1m: unresolved link to `event_appliers`[0m
+ [1m[94m--> [0msrc/bin/tui/command_processor.rs:5:47
+  [1m[94m|[0m
+[1m[94m5[0m [1m[94m|[0m //! pure state mutations it applies live in [`event_appliers`]. This module only
+  [1m[94m|[0m                                               [1m[33m^^^^^^^^^^^^^^[0m [1m[33mno item named `event_appliers` in scope[0m
+  [1m[94m|[0m
+  [1m[94m= [0m[1mhelp[0m: to escape `[` and `]` characters, add '\' before them like `\[` or `\]`
+
+[1m[33mwarning[0m: `p2p_app` (bin "p2p_chat_tui" doc) generated 2 warnings
+[1m[92m    Finished[0m `dev` profile [unoptimized + debuginfo] target(s) in 12.87s
+[1m[92m   Generated[0m /home/runner/work/p2p_app/p2p_app/target/doc/p2p_app/index.html and 4 other files
+Exit code: 0
+
