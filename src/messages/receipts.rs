@@ -104,11 +104,7 @@ pub fn seen_message_ids(
     let conn = &mut crate::sqlite_connect()?;
     let ids: Vec<String> = message_receipts::table
         .filter(message_receipts::msg_id.eq_any(msg_ids))
-        .filter(
-            message_receipts::kind
-                .eq(RECEIPT_KIND_SEEN)
-                .or(message_receipts::kind.eq(RECEIPT_KIND_SEEN_GROUP)),
-        )
+        .filter(message_receipts::kind.eq_any([RECEIPT_KIND_SEEN, RECEIPT_KIND_SEEN_GROUP]))
         .select(message_receipts::msg_id)
         .distinct()
         .load(conn)
