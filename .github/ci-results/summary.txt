@@ -3,13 +3,13 @@ SUMMARY
 ============================================================
 check      exit  result
 fmt        0     PASS
-clippy     101   FAIL (exit 101)
+clippy     0     PASS
 frb-codegen 1     FAIL (exit 1)
-test       101   FAIL (exit 101)
-build      0     PASS
-minimal    0     PASS
-audit      1     FAIL (exit 1)
-doclinks   0     PASS
-docs       0     PASS
-overall: FAIL (4/9 checks failed)
+test       ?     FAIL (exit ?)
+build      ?     FAIL (exit ?)
+minimal    ?     FAIL (exit ?)
+audit      ?     FAIL (exit ?)
+doclinks   ?     FAIL (exit ?)
+docs       ?     FAIL (exit ?)
+overall: FAIL (7/9 checks failed)
 ============================================================
