@@ -110,9 +110,9 @@ pub fn mark_group_seen(group_id: String, msg_id: String) -> Result<bool, String>
     crate::mobile_node::send_group_seen_receipt(group_id, msg_id)
 }
 
-/// Which of the given message ids a recipient marked as read (kind-2). The
-/// batched counterpart of the delivery tick: the DM screen decorates its
-/// loaded rows in one round trip instead of a query per row.
+/// Which of the given message ids a recipient marked as read (seen kinds 2/4).
+/// The batched counterpart of the delivery tick: chat screens decorate loaded
+/// rows in one round trip instead of a query per row.
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn dm_seen_message_ids(msg_ids: Vec<String>) -> Vec<String> {
