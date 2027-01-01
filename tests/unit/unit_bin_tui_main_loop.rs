@@ -202,6 +202,22 @@ fn test_organize_receipts_seen_kind_2() {
 }
 
 #[test]
+fn test_organize_receipts_seen_kind_4_group() {
+    let receipts = [MessageReceipt {
+        id: 1,
+        msg_id: "grp-seen".to_string(),
+        peer_id: "peer-c".to_string(),
+        kind: p2p_app::messages::RECEIPT_KIND_SEEN_GROUP,
+        confirmed_at: 400.0,
+        created_at: dt("2024-01-01 12:00:00"),
+    }];
+    let (b, d, seen) = organize_receipts(&receipts);
+    assert_eq!(b.len(), 0);
+    assert_eq!(d.len(), 1, "a group read implies delivery");
+    assert!(seen.contains("grp-seen"));
+}
+
+#[test]
 fn test_organize_receipts_mixed() {
     let receipts = [
         MessageReceipt {

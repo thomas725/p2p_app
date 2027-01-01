@@ -116,7 +116,9 @@ fn organize_receipts(
                 .or_default()
                 .insert(peer_id, confirmed_at);
         } else {
-            if r.kind == p2p_app::messages::RECEIPT_KIND_SEEN {
+            if r.kind == p2p_app::messages::RECEIPT_KIND_SEEN
+                || r.kind == p2p_app::messages::RECEIPT_KIND_SEEN_GROUP
+            {
                 seen.insert(msg_id.clone());
             }
             dm.insert(msg_id, (peer_id, confirmed_at));
