@@ -6,6 +6,19 @@
 use crate::PeerRecord;
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
+/// Render-side mirror of the message-search results overlay: the query that
+/// produced the hits, one preview line per hit (`preview_line` output) and
+/// the highlighted hit.
+#[derive(Clone, Debug, Default)]
+pub struct MessageSearchView {
+    /// The submitted query (shown in the overlay title).
+    pub query: String,
+    /// Canonical transcript preview per hit, oldest-first.
+    pub lines: Vec<String>,
+    /// Highlighted hit index (`j`/`k` move it, Enter jumps to it).
+    pub cursor: usize,
+}
+
 /// Minimum state needed to render a TUI frame
 #[derive(Clone, Debug)]
 pub struct TuiRenderState {
@@ -71,6 +84,9 @@ pub struct TuiRenderState {
     pub contact_nickname_target: Option<String>,
     /// Whether mouse is captured (for text input)
     pub mouse_capture: bool,
+    /// Message-search results overlay (TUI `Ctrl+F`); `None` when no search
+    /// is shown. `lines` are canonical transcript previews (`preview_line`).
+    pub message_search: Option<MessageSearchView>,
     /// Whether the terminal delivers kitty-keyboard encoding (selects the
     /// Peer-Info shortcut hint: Ctrl+I vs Ctrl+P on a Direct tab)
     pub kitty_keyboard_active: bool,
@@ -246,6 +262,7 @@ impl TuiRenderState {
             input_text: String::new(),
             log_messages: VecDeque::new(),
             input_mode: crate::InputMode::Chat,
+            message_search: None,
             nickname_peer_id: String::new(),
             contact_nickname_target: None,
             mouse_capture: false,
@@ -368,6 +385,12 @@ impl TuiRenderState {
     #[must_use]
     pub const fn is_searching_contacts(&self) -> bool {
         matches!(self.input_mode, crate::InputMode::SearchingContacts)
+    }
+
+    /// True while the shared text input captures a message-search query.
+    #[must_use]
+    pub const fn is_searching_messages(&self) -> bool {
+        matches!(self.input_mode, crate::InputMode::SearchingMessages)
     }
 
     /// Create with sample data for testing

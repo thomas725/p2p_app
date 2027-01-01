@@ -29,13 +29,13 @@ pub const fn shortcuts_text(tab_content: &TabContent, kitty: bool) -> &'static s
             "Tab: next | n: nickname | Ctrl+P: peer info | d: dial | Ctrl+D: find peer ID | Ctrl+F: friend request | Ctrl+G: generate invite | Ctrl+V: accept invite | b/r: add bootstrap/relay | x: remove | m/l/p: DHT mode | a: any IP | e: edit IPs | t: theme | c: accent | s: sound | o: desktop alert | E: db encryption | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Direct(_) if kitty => {
-            "Tab: next | Ctrl+Up/Down: select | Ctrl+I/Ctrl+P: Peer Info | Ctrl+R: reply | Ctrl+Y: react | Ctrl+C: copy | Ctrl+O: open file | Ctrl+G: open map | Ctrl+L: export GPX | PgUp/PgDn: scroll | Home/End: jump | Enter: send | Del: delete sent | Ctrl+E: edit sent | F12: mouse | ?: help | Ctrl+Q: quit"
+            "Tab: next | Ctrl+Up/Down: select | Ctrl+I/Ctrl+P: Peer Info | Ctrl+R: reply | Ctrl+Y: react | Ctrl+C: copy | Ctrl+F: search | Ctrl+O: open file | Ctrl+G: open map | Ctrl+L: export GPX | PgUp/PgDn: scroll | Home/End: jump | Enter: send | Del: delete sent | Ctrl+E: edit sent | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Direct(_) => {
-            "Tab: next | Ctrl+Up/Down: select | Ctrl+P: Peer Info | Ctrl+R: reply | Ctrl+Y: react | Ctrl+C: copy | Ctrl+O: open file | Ctrl+G: open map | Ctrl+L: export GPX | PgUp/PgDn: scroll | Home/End: jump | Enter: send | Del: delete sent | Ctrl+E: edit sent | F12: mouse | ?: help | Ctrl+Q: quit"
+            "Tab: next | Ctrl+Up/Down: select | Ctrl+P: Peer Info | Ctrl+R: reply | Ctrl+Y: react | Ctrl+C: copy | Ctrl+F: search | Ctrl+O: open file | Ctrl+G: open map | Ctrl+L: export GPX | PgUp/PgDn: scroll | Home/End: jump | Enter: send | Del: delete sent | Ctrl+E: edit sent | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Chat | TabContent::GroupChat(_) => {
-            "Tab: next | Ctrl+Up/Down: select | Ctrl+P: Peer Info | Ctrl+R: reply | Ctrl+Y: react | Ctrl+C: copy | Ctrl+O: open file | Ctrl+G: open map | PgUp/PgDn: scroll | Home/End: jump | Enter: send | Del: delete sent | Ctrl+E: edit sent | F12: mouse | ?: help | Ctrl+Q: quit"
+            "Tab: next | Ctrl+Up/Down: select | Ctrl+P: Peer Info | Ctrl+R: reply | Ctrl+Y: react | Ctrl+C: copy | Ctrl+F: search | Ctrl+O: open file | Ctrl+G: open map | PgUp/PgDn: scroll | Home/End: jump | Enter: send | Del: delete sent | Ctrl+E: edit sent | F12: mouse | ?: help | Ctrl+Q: quit"
         }
         TabContent::Log => {
             "Tab: next | PgUp/PgDn: scroll | Home/End: jump | Ctrl+C: copy all | c: clear logs | F12: mouse | ?: help | Ctrl+Q: quit"
@@ -67,6 +67,7 @@ Chat / DM / Group: Ctrl+R -> reply | Ctrl+Y -> react | Ctrl+C -> copy (OSC 52)
 Reaction prompt: 1-6 quick emoji | Enter custom token | Esc cancel
 Chat / DM / Group: Ctrl+O -> open attachment | Ctrl+G -> open the selected row's canonical map | Del -> delete sent (local) | Ctrl+E -> edit sent (local)
 Chat / DM / Group: /file <path> -> attach and send a local file
+Chat / DM / Group: Ctrl+F -> search this conversation (j/k move | Enter jumps | Esc closes)
 DM: Ctrl+I (kitty) / Ctrl+P -> partner's Peer Info
 DM: Ctrl+L -> export this device's location track to GPX
 Chat / Group: Ctrl+P -> newest/sender target (unchanged by selection) | Contacts: Ctrl+P -> selected peer
@@ -79,7 +80,7 @@ Shares: Up/Down share | Left/Right peer | Ctrl+Up/Down grant | Ctrl+Left/Right f
 Log: Ctrl+C copy all logs | c clear logs
 Settings: n nickname | d dial | Ctrl+D find peer ID | Ctrl+F friend request | Ctrl+G generate invite | Ctrl+V accept invite | b/r add bootstrap/relay | x remove | m/l/p DHT mode | a any IP | e edit IPs | t dark/light | c accent | s sound | o desktop alert | E db encryption
 
-Prompts own the input; Esc unwinds one layer: active prompt/editor -> reply draft -> message selection -> Chat. Full reference: KEYBOARD_SHORTCUTS.md"
+Prompts own the input; Esc unwinds one layer: popup -> message-search results/query -> active prompt/editor -> reply draft -> message selection -> Chat. Full reference: KEYBOARD_SHORTCUTS.md"
 }
 
 /// Render the dedicated, larger popup used by [`shortcuts_help_text`].

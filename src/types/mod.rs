@@ -52,6 +52,10 @@ pub enum InputMode {
     CreatingGroup,
     /// Capturing a Contacts-tab search query (filters the contact table).
     SearchingContacts,
+    /// Capturing a message-history search query (Ctrl+F on a chat tab; the
+    /// scope is the active conversation and the results are listed with a
+    /// jump-to-row cursor afterwards).
+    SearchingMessages,
     /// Capturing a peer multiaddr to dial (manual peer address entry, US-053).
     DialingPeer,
     /// Capturing a public `PeerId` to look up via Kademlia peer routing.
@@ -116,6 +120,7 @@ impl InputMode {
                 | Self::RenamingShareEntry
                 | Self::ExportingLocationTrack
                 | Self::AcceptingDirectInvite
+                | Self::SearchingMessages
         )
     }
 }

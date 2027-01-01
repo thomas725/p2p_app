@@ -99,6 +99,54 @@ pub fn render_frame(f: &mut ratatui::Frame, state: &mut TuiRenderState) {
             render_popup(f, text.clone(), state.palette);
         }
     }
+
+    render_message_search_overlay(f, state);
+}
+
+/// Message-search results overlay (TUI `Ctrl+F`).
+///
+/// A centered, bordered list of the canonical transcript previews with the
+/// highlighted hit. An empty result still shows, so a "no matches" answer is
+/// visible feedback.
+pub fn render_message_search_overlay(f: &mut ratatui::Frame, state: &TuiRenderState) {
+    use ratatui::widgets::{Clear, List, ListItem, ListState};
+
+    let Some(view) = state.message_search.as_ref() else {
+        return;
+    };
+    let area = f.area();
+    let w = area.width.saturating_mul(70) / 100;
+    let h = area.height.saturating_mul(40) / 100;
+    let popup = Rect {
+        x: area.x.saturating_add(area.width.saturating_sub(w) / 2),
+        y: area.y.saturating_add(area.height.saturating_sub(h) / 2),
+        width: w.max(20).min(area.width),
+        height: h.max(6).min(area.height),
+    };
+
+    f.render_widget(Clear, popup);
+    let title = if view.lines.is_empty() {
+        format!("Search: no matches for \"{}\"", view.query)
+    } else {
+        format!(
+            "Search \"{}\" - {} hit(s) - j/k move, Enter jumps, Esc closes",
+            view.query,
+            view.lines.len()
+        )
+    };
+    let items: Vec<ListItem> = view
+        .lines
+        .iter()
+        .map(|line| ListItem::new(line.as_str()))
+        .collect();
+    let list = List::new(items)
+        .block(bordered_block(title))
+        .highlight_style(Style::default().bg(state.palette.selection_bg()));
+    let mut list_state = ListState::default();
+    list_state.select(
+        (!view.lines.is_empty()).then(|| view.cursor.min(view.lines.len().saturating_sub(1))),
+    );
+    f.render_stateful_widget(list, popup, &mut list_state);
 }
 
 /// Render the tab bar
@@ -184,6 +232,8 @@ pub fn render_input_section(
         "Create or Join Group".to_string()
     } else if state.is_searching_contacts() {
         "Search Contacts".to_string()
+    } else if state.is_searching_messages() {
+        "Search Messages".to_string()
     } else if state.is_editing_contact_nickname() {
         let label = state
             .contact_nickname_target
