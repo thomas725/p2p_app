@@ -9,7 +9,7 @@
 use super::AppBehaviour;
 use crate::file_transfer::maybe_start_fetch;
 use crate::types::SwarmEvent;
-use crate::{current_timestamp, p2plog_debug};
+use crate::{current_timestamp, p2plog_debug, p2plog_info};
 use libp2p::swarm::Swarm;
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock, PoisonError};
@@ -362,8 +362,14 @@ pub(super) fn retry_outbox_rows(
 /// Retry every pending sealed DM and prune expired rows (periodic sweep).
 pub(super) fn flush_pending_outbox(swarm: &mut Swarm<AppBehaviour>) {
     match crate::dm_outbox::prune_expired() {
-        Ok(0) | Err(_) => {}
-        Ok(n) => p2plog_debug(format!("Pruned {n} expired DMs from outbox")),
+        Ok(0) => {}
+        Err(e) => p2plog_debug(format!("Failed to prune expired DMs from outbox: {e}")),
+        // Info-level on purpose: an expired row is a message this device gave
+        // up on (recipient offline past the 7-day window). The sender should
+        // be able to see that in the Log tab, not only in debug output.
+        Ok(n) => p2plog_info(format!(
+            "Dropped {n} DM(s) that expired undelivered after 7 days in the outbox"
+        )),
     }
     match crate::dm_outbox::pending() {
         Ok(rows) => retry_outbox_rows(rows, swarm),

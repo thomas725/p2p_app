@@ -68,6 +68,66 @@ Deferred until the project moves to a PR flow:
 - Flutter Linux desktop app (package + notifications + tray) — **done** (desktop-session tray click still manual). Record: [`archive/2026-12-12_backlog_cleanup_done_items.md`](archive/2026-12-12_backlog_cleanup_done_items.md).
 - Call media transport — **transport + browser/Android/Linux desktop/TUI adapters shipped; iOS/macOS/Windows waived**. Record: [`archive/2026-12-12_backlog_cleanup_done_items.md`](archive/2026-12-12_backlog_cleanup_done_items.md) and [`archive/2026-11-22_call_media_transport.md`](archive/2026-11-22_call_media_transport.md).
 
+### Everything-app gap analysis (2027-01-01)
+
+Audited against the "serverless everything-app" goal (Android + Linux desktop +
+Linux terminal, no central servers). What already ships is broad: messaging
+(broadcast/DM/group with replies, edits, reactions, typing, ticks, unread,
+attachments), sealed-DM E2E + a store-and-forward outbox, content-addressed
+attachments, versioned file shares / folder sync, device-centric location
+sharing, voice calls with working audio adapters on Linux/Android/web/TUI,
+accounts with device binding + signed claims, discovery (mDNS, public DHT,
+direct invites, relay/DCUtR/AutoNAT), opt-in at-rest encryption, blocklist,
+and a web display client. The gaps below are ranked by how much they block
+the "everything-app" claim; all policy/formatting stays in Rust per the
+house rules.
+
+- [ ] **Own-device message sync** — devices of one account are separate peers
+  with no history sync (see the known-limitations table). The sealed DM lane
+  and sibling-device claim authority already exist; account-level history sync
+  could ride them. Biggest everyday gap for a multi-device user.
+- [ ] **Message retraction ("delete for everyone")** — local delete is a
+  tombstone only (by design). Add a wire-level retract: DM lane for DMs,
+  signed gossipsub payload for group/broadcast; recipient marks the row hidden
+  with a `retracted` marker on every reload path, both frontends.
+- [ ] **Offline delivery via guardian peers (the serverless answer to
+  battery-powered, intermittently-online mobiles)** — today only the
+  *sender's* device holds undelivered traffic (the sealed-DM outbox, 7-day
+  expiry). A phone that is asleep/offline past that window silently loses its
+  DMs, and nothing at all holds group traffic or share updates for an offline
+  peer. Verified absent: no mailbox/guardian/proxy mechanism exists anywhere
+  in the codebase. Design direction, reusing what already ships:
+  (a) **own devices are automatic guardians** — devices bound to the same
+  account (device-binding + signed sibling claims already exist) hold sealed
+  envelopes for each other and push them on reconnect; recipient-side dedup
+  (`messages::incoming_dm_exists`) already makes redelivery safe;
+  (b) **friend devices as opt-in proxies** — a friend explicitly grants
+  "use my device as a mailbox" (per-friend consent + storage quota/eviction
+  policy; the verified-user ACL pattern from shares and the blocklist gates
+  apply), so an always-on desktop can relay for a friend's sleeping phone;
+  (c) the wire lane reuses the sealed DM envelope — guardians store
+  US-042-sealed bytes only, so they can never read message bodies; they do
+  see sender/recipient ids and timing (metadata note for the consent copy);
+  (d) extend later to group backfill-via-guardian and share blob hosting.
+  Near-term prerequisite regardless of (a)/(b): surface an explicit
+  "expired undelivered" state on the message row itself (the prune is now
+  logged at info level; see this commit) instead of the row keeping its
+  sent-but-never-delivered look.
+- [ ] **Message-history search** — no search surface exists anywhere. Rust-core
+  query (`LIKE` first, FTS5 later) + FRB/web arms + a search prompt (TUI) and
+  field (Flutter), scoped to the open conversation.
+- [ ] **Group/broadcast E2E encryption** — gossipsub payloads are plaintext
+  (multi-recipient, by design). Sender-keys or an MLS-style group-key scheme;
+  research first, this is the largest protocol item.
+- [ ] **Voice notes** — the files lane already stores arbitrary blobs and the
+  call-audio capture adapters exist on every supported target; a recorded
+  voice-note attachment (`[voice] {duration}` chip, Rust-owned formatting) is
+  mostly UI + capture glue.
+- [ ] **Channels (multiple broadcast topics)** — broadcast is a single global
+  topic (`CHAT_TOPIC = "test-net"`). Everything-app wants joinable named
+  channels; includes picking a proper topic name before wider release and
+  migrating the `messages.topic` column so old history stays visible.
+
 ## Records (shipped; details in archive/)
 
 ### File shares / folder sync UI — **shipped**
@@ -86,6 +146,29 @@ own archive entries.
 ---
 
 ## P2 — polish
+
+From the 2027-01-01 gap analysis above (context there):
+
+- [ ] **Read receipts (opt-in)** — receipt plumbing already exists
+  (kinds 0/1); add a "seen" kind with a privacy toggle in Settings.
+- [ ] **Group delivery indicators** — group rows hardcode
+  `ChatMessage.confirmed = false`; per-member acks would need a group ack
+  payload on the group topic.
+- [ ] **Resume interrupted attachment pulls** — `.part` partials are GC'd at
+  the next restart instead of resumed from the last chunk.
+- [ ] **Chat transcript export** (text/JSON) beyond the location GPX export —
+  Rust-owned formatter, both frontends.
+- [ ] **Image thumbnails in Flutter chat bubbles** (TUI stays chip-only).
+- [ ] **Swarm e2e flake under full-suite parallel load** —
+  `test_spawn_handler_dm_store_and_forward_on_reconnect` times out on its 60 s
+  delivery wait when all 21 swarm tests run in parallel on a many-core box
+  (passes in isolation, twice verified 2027-01-01). The handler log shows
+  `Failed to record DM retry attempt: failed to read DM attempt count` —
+  SQLite contention is the likely cause: `build_test_swarm_with_db_identity`
+  resolves the *default* DB (a shared `sqlite_1.db` in the repo root, which
+  also leaves a stray `sqlite_1.db.key` sidecar behind after runs) instead of
+  a per-test temp DB. Candidate fix: isolated DBs for the swarm e2e lane or
+  `serial_test` serialization of the spawn-handler tests.
 
 - [ ] **Rename `peer_id` to `device_id` across code/protocol/storage**: UI labels now say "Device ID" (peer id = per-install/device libp2p identity; user id = account). Rename the internal name everywhere later (Rust fields, DB columns/migrations, wire payloads, FRB/web, TUI/Flutter code, docs) to avoid coder confusion. Big compatibility touch — plan carefully.
 
@@ -191,6 +274,7 @@ here so they are not mistaken for unfinished work.
 | No message sync between a user's own devices | A user's devices are separate peers; syncing them needs one of the user's own devices online within the gap window. Out of scope by decision (`archive/2026-09-02_backlog.md` §11). |
 | The browser is a display client, never a node | The Rust core is not compiled to WASM. By decision — see [`web_frontend.md`](web_frontend.md). |
 | DMs are readable by a store-and-forward holder | US-042 seals DM bodies per recipient; a holder sees only the envelope (see `e2e_encryption.md`). |
+| A DM to a peer offline >7 days is dropped | The sender-side outbox expires after 7 days; the prune is logged (info) but the local message row keeps looking sent. Tracked in the gap analysis above (mailbox/guardian peers). |
 | The web frontend's HTTP Basic credentials are not encrypted on the wire | The server has no TLS of its own (it is a LAN display client). Put a TLS-terminating reverse proxy in front for any exposure beyond a trusted LAN; the browser-native credential dialog and the session cookie already keep the secret out of URLs, history and logs. |
 | At-rest DB encryption (full) | Steps 1-6 shipped (key management, SQLCipher wiring, migration, TUI toggle, Flutter web selector, passphrase startup wiring, OS keychain wiring) but the feature stays opt-in. Enabling by default is a product decision; OS keychain mode depends on platform keychain availability. Identity-derived and passphrase modes work today. See the P1 item. |
 | `cargo outdated` probe currently errors | `cargo outdated --depth 1` currently fails with a `libsqlite3-sys` links conflict in the temp probe (observed 2026-12-14), so row count is unknown; last known rows were informational only. See the dependency lane above. |
