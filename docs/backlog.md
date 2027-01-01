@@ -113,9 +113,6 @@ house rules.
   "expired undelivered" state on the message row itself (the prune is now
   logged at info level; see this commit) instead of the row keeping its
   sent-but-never-delivered look.
-- [ ] **Message-history search** — no search surface exists anywhere. Rust-core
-  query (`LIKE` first, FTS5 later) + FRB/web arms + a search prompt (TUI) and
-  field (Flutter), scoped to the open conversation.
 - [ ] **Group/broadcast E2E encryption** — gossipsub payloads are plaintext
   (multi-recipient, by design). Sender-keys or an MLS-style group-key scheme;
   research first, this is the largest protocol item.
@@ -287,6 +284,7 @@ here so they are not mistaken for unfinished work.
 
 | Item | When | Where |
 |---|---|---|
+| Message-history search (conversation-scoped, Rust-owned; TUI `Ctrl+F` overlay + jump, Flutter dialogs + tap-to-jump) | 2027-01-01 | [`archive/2027-01-01_message_history_search.md`](archive/2027-01-01_message_history_search.md) |
 | Web `shortIdTail` routed in top-level dispatch; wrong expectation fixed + value regression test | 2026-12-11 | `ae537a14`, `415568fa` |
 | TUI share shortcut-help test aligned with real `R rename` binding | 2026-12-11 | `3528b68a` |
 | Flutter settings widget-test unused import removed (`flutter analyze` clean) | 2026-12-11 | `e1cb6d0a` |

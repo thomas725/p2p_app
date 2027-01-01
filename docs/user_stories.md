@@ -49,6 +49,13 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Validation feedback:** As a user, invalid group/share/network/nickname input
   shows a clear error and keeps my entered text so I can correct it. (Flutter
   dialog/inline-error tests; TUI prompt tests)
+- **Message search:** As a user, I can search the stored history of the
+  conversation I have open (broadcast, DM or group) and jump to a match; the
+  matches are formatted by Rust from the same transcript rules (sender label,
+  attachment chip, edited/e2e markers) in both frontends. (Rust
+  messages/groups search unit tests + facade test; TUI search-state, key-map
+  and overlay render tests; Flutter `chat_search_test.dart` incl. the
+  blank-query, empty-result and failure paths)
 
 - **Location sharing:** As a user, I can share a one-off or continued location
   in a DM with selected devices of my account; the app validates cadence/expiry

@@ -1695,7 +1695,7 @@ mod render_tests {
             "Ctrl+C -> copy (OSC 52)",
             "Ctrl+C copy all logs",
             "Ctrl+P -> newest/sender target (unchanged by selection)",
-            "Esc unwinds one layer: active prompt/editor -> reply draft -> message selection -> Chat",
+            "Esc unwinds one layer: popup -> message-search results/query -> active prompt/editor -> reply draft -> message selection -> Chat",
             "Ctrl+I (kitty) / Ctrl+P",
             "Info: Ctrl+P -> connected peer / bound device",
             "click a peer row for its Peer Info",
@@ -1706,6 +1706,7 @@ mod render_tests {
             "o desktop alert",
             "c create | b bind/clear folder | A add file | R rename | s snapshot | u publish | p private/public | w anon writes",
             "/file <path>",
+            "Ctrl+F -> search this conversation",
             "Ctrl+Q",
             "KEYBOARD_SHORTCUTS.md",
         ] {
@@ -3837,4 +3838,68 @@ fn test_render_shares_shows_discovered_offers_even_without_a_local_share() {
         "got: {text:?}"
     );
     assert!(text.contains("Connected peers (2):"), "got: {text:?}");
+}
+
+#[cfg(test)]
+mod message_search_render_tests {
+    use p2p_app::tui_render::render_message_search_overlay;
+    use p2p_app::tui_render_state::{MessageSearchView, TuiRenderState};
+    use ratatui::{Terminal, backend::TestBackend};
+
+    fn draw(state: &TuiRenderState) -> String {
+        let mut terminal = Terminal::new(TestBackend::new(100, 30)).unwrap();
+        terminal
+            .draw(|f| render_message_search_overlay(f, state))
+            .unwrap();
+        let buffer = terminal.backend().buffer();
+        buffer
+            .content()
+            .iter()
+            .map(ratatui::buffer::Cell::symbol)
+            .collect()
+    }
+
+    #[test]
+    fn search_overlay_lists_hits_and_documents_the_keys() {
+        let state = TuiRenderState {
+            message_search: Some(MessageSearchView {
+                query: "needle".to_string(),
+                lines: vec![
+                    "10:01 [TestUser] first needle".to_string(),
+                    "10:02 [Peer] second needle".to_string(),
+                ],
+                cursor: 1,
+            }),
+            ..TuiRenderState::default()
+        };
+        let text = draw(&state);
+        assert!(
+            text.contains("Search \"needle\" - 2 hit(s)"),
+            "title documents the query and key map: {text}"
+        );
+        assert!(text.contains("first needle"), "got: {text}");
+        assert!(text.contains("second needle"), "got: {text}");
+        assert!(text.contains("Enter jumps"), "got: {text}");
+    }
+
+    #[test]
+    fn search_overlay_no_matches_is_visible_feedback() {
+        let state = TuiRenderState {
+            message_search: Some(MessageSearchView {
+                query: "zzz".to_string(),
+                lines: Vec::new(),
+                cursor: 0,
+            }),
+            ..TuiRenderState::default()
+        };
+        let text = draw(&state);
+        assert!(text.contains("no matches for \"zzz\""), "got: {text}");
+    }
+
+    #[test]
+    fn search_overlay_absent_without_results() {
+        let state = TuiRenderState::default();
+        let text = draw(&state);
+        assert!(!text.contains("Search"), "got: {text}");
+    }
 }

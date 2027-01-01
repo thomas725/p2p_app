@@ -94,7 +94,12 @@ pub(super) async fn handle_esc_key(state: &SharedState, render_tx: &mpsc::Sender
         let _ = render_tx.send(RenderEvent).await;
         return;
     }
-    if s.cancel_edit_message() {
+    if s.close_message_search() {
+        p2plog_debug("Closed message search results".to_string());
+    } else if s.is_searching_messages() {
+        s.cancel_message_search_editor();
+        p2plog_debug("Cancelled message search query".to_string());
+    } else if s.cancel_edit_message() {
         p2plog_debug("Cancelled message edit".to_string());
     } else if s.cancel_reaction() {
         p2plog_debug("Cancelled reaction".to_string());

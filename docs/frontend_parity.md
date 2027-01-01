@@ -17,6 +17,7 @@ Legend: ✅ parity / present, ⚠️ partial or different UX, ❌ missing, `N/A`
 | Delivery/latency display | ✅ | ✅ | Rust-owned formatting. |
 | Attachments | ✅ | ✅ | |
 | Unread counts / jump to latest | ✅ | ✅ | TUI keyboard; Flutter button/banner. |
+| Message-history search | ✅ | ✅ | Same Rust scoped query (`search_chat_messages`); TUI `Ctrl+F` + `j`/`k`/Enter jump, Flutter search dialog + tap-to-jump. |
 | Logs view/copy/clear | ✅ | ✅ | |
 
 ## People / identity

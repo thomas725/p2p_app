@@ -94,6 +94,7 @@ mod tui {
     pub mod render_loop;
     pub mod scroll_handlers;
     pub mod scroll_selection;
+    pub mod search_actions;
     pub mod settings_actions;
     pub mod share_actions;
     pub mod state;

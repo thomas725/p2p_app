@@ -75,6 +75,8 @@ pub fn render_input_section(
         "Create or Join Group - Enter to confirm, Esc to cancel".to_string()
     } else if state.is_searching_contacts() {
         "Search Contacts - Enter to keep, Esc to clear".to_string()
+    } else if state.is_searching_messages() {
+        "Search Messages - Enter to search, Esc to cancel".to_string()
     } else if state.is_editing_contact_nickname() {
         let label = state
             .contact_nickname_prompt

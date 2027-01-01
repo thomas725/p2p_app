@@ -7,9 +7,14 @@ use std::time::{Duration, Instant};
 mod contacts;
 mod editing;
 mod init;
+mod message_search;
 mod prompts;
 mod shares;
 mod transcript;
+
+#[cfg(test)]
+pub use message_search::MessageSearchHit;
+pub use message_search::MessageSearchState;
 
 /// Channel capacity for inter-task communication (events per task)
 pub const CHANNEL_CAPACITY: usize = 100;
@@ -346,6 +351,11 @@ pub struct AppState {
     /// stable identity, not an index, so a trim or local deletion can never
     /// silently retarget a chat verb to a different message.
     pub message_selection: HashMap<String, MessageSelection>,
+
+    /// Message-search results overlay (Ctrl+F on a chat tab). Present only
+    /// after a query was submitted; the query editor itself is the
+    /// `InputMode::SearchingMessages` phase.
+    pub message_search: Option<MessageSearchState>,
 
     /// Incoming device-binding intro awaiting the account holder's decision
     /// (TUI user decision: like the mobile dialog, accepting is explicit — a

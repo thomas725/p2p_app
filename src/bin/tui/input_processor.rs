@@ -25,6 +25,7 @@ use super::peer_lookup_actions::{
 use super::peer_trust_actions::friend_request_last_lookup;
 use super::prompt_actions::handle_current_prompt;
 use super::scroll_handlers::handle_mouse_scroll;
+use super::search_actions::handle_message_search_keys;
 use super::settings_actions::{handle_add_network_peer_submission, submit_public_dht_addresses};
 use super::share_actions::{
     confirm_add_share_files, confirm_create_share, confirm_share_binding, confirm_share_grant,
@@ -276,16 +277,16 @@ async fn handle_key_dispatch(
         return;
     }
 
+    // Message search: `Ctrl+F` opens the query box on chat tabs; once results
+    // are shown the overlay owns navigation, Enter (jump) and dismissal.
+    if handle_message_search_keys(&key_event, is_ctrl, &tab, s) {
+        return;
+    }
+
     // `Ctrl+N` edits the owner-side name this install uses for a user contact.
     // Bare `n` stays the Contacts name-sort shortcut; the modifier keeps the
     // two policies distinct and never steals text from an open editor.
-    if is_ctrl
-        && !s.is_modal_editor()
-        && !s.is_searching_contacts()
-        && on_contacts
-        && matches!(key_event.code, crossterm::event::KeyCode::Char('n' | 'N'))
-    {
-        arm_contact_nickname_edit(s);
+    if handle_contact_nickname_chord(&key_event, is_ctrl, on_contacts, s) {
         return;
     }
 
@@ -378,6 +379,9 @@ async fn handle_enter_dispatch(
     if s.is_searching_contacts() {
         s.end_contact_search(true);
         p2plog_debug("Applied Contacts search".to_string());
+    } else if s.is_searching_messages() {
+        s.submit_message_search(&tab);
+        p2plog_debug("Ran message search".to_string());
     } else if s.is_editing_contact_nickname() {
         confirm_contact_nickname_edit(s);
     } else if s.is_editing_nickname() {
@@ -518,3 +522,24 @@ pub async fn process_input_event(
 #[cfg(test)]
 #[path = "../../../tests/unit/unit_bin_tui_input_processor.rs"]
 mod tests;
+
+/// `Ctrl+N` on Contacts opens the owner-side contact-nickname editor (bare
+/// `n` stays the name sort). Kept as a helper so `handle_key_dispatch` stays
+/// inside its line budget.
+fn handle_contact_nickname_chord(
+    key_event: &crossterm::event::KeyEvent,
+    is_ctrl: bool,
+    on_contacts: bool,
+    s: &mut super::state::AppState,
+) -> bool {
+    if is_ctrl
+        && !s.is_modal_editor()
+        && !s.is_searching_contacts()
+        && on_contacts
+        && matches!(key_event.code, crossterm::event::KeyCode::Char('n' | 'N'))
+    {
+        arm_contact_nickname_edit(s);
+        return true;
+    }
+    false
+}

@@ -115,6 +115,8 @@ Flutter's "N new" jump button in DM and group chats.
 | `Esc` in **Chat** / **DM** / **Group chat** | Clear the active conversation's reply draft, then that conversation's message selection, one press per layer |
 | `Delete` in **Chat** / **DM** / **Group chat** | Hide your selected sent row (newest sent if none selected), local only |
 | `Ctrl+E` in **Chat** / **DM** / **Group chat** | Edit your selected sent row (newest sent if none selected), local only |
+| `Ctrl+F` in **Chat** / **DM** / **Group chat** | Search the active conversation's stored history (query box: Enter runs it, Esc cancels) |
+| `j`/`k`, arrows, `Enter`, `Esc` on the search overlay | Move the result highlight, jump the transcript to that row (revealing it like `Ctrl+Up`/`Ctrl+Down`), close the overlay; any other key closes it and falls through to the composer |
 
 `Ctrl+R`, `Ctrl+Y`, `Ctrl+C`, `Ctrl+O`, `Ctrl+G`, `Delete` and `Ctrl+E` all act on
 the selected row (newest if none selected). On a DM tab that row is always from the

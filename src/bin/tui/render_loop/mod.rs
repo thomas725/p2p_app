@@ -129,6 +129,7 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
         input_text: state.chat_input.lines().join("\n"),
         log_messages: get_tui_logs().into_iter().collect(),
         input_mode: state.input_mode,
+        message_search: message_search_view(state),
         nickname_peer_id: state.editing_nickname_peer.clone().unwrap_or_default(),
         contact_nickname_target: state
             .contact_nickname_prompt
@@ -344,6 +345,22 @@ pub fn spawn_render_loop(
                 let _ = stdout.flush();
             }
         }
+    })
+}
+
+/// Project the message-search overlay into its render view: the query plus
+/// one canonical one-line preview per hit (`reply::preview_line` bounds a
+/// transcript row to a single line, like the reply chips).
+fn message_search_view(state: &AppState) -> Option<p2p_app::tui_render_state::MessageSearchView> {
+    let search = state.message_search.as_ref()?;
+    Some(p2p_app::tui_render_state::MessageSearchView {
+        query: search.query.clone(),
+        lines: search
+            .hits
+            .iter()
+            .map(|hit| p2p_app::reply::preview_line(&hit.line))
+            .collect(),
+        cursor: search.cursor,
     })
 }
 
