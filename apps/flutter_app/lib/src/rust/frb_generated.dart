@@ -28,6 +28,7 @@ import 'net_diag.dart';
 import 'net_diag/quality.dart';
 import 'network_config.dart';
 import 'notifications.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'reactions.dart';
 import 'reply.dart';

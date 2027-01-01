@@ -803,6 +803,31 @@ async fn expect_share_update(
 /// manifest, then a stale submission that is rejected and retried at the
 /// current revision. A current-thread runtime keeps each handler on the same
 /// thread-local test database as the assertions.
+/// Offer + discovery + manifest-request leg of the share e2e test, split out
+/// so the test body stays under clippy's `too_many_lines` limit.
+async fn verify_share_offer_roundtrip(
+    event_rx_b: &mut tokio::sync::mpsc::Receiver<SwarmEvent>,
+    cmd_tx_b: &tokio::sync::mpsc::Sender<SwarmCommand>,
+    peer_a: &libp2p::PeerId,
+    share_id: &str,
+    expected_name: &str,
+) {
+    let advertised = expect_share_offer(event_rx_b, share_id).await;
+    assert_eq!(advertised.name, expected_name);
+    assert!(advertised.public_write);
+
+    cmd_tx_b
+        .send(SwarmCommand::ListShares {
+            peer_id: peer_a.to_string(),
+        })
+        .await
+        .unwrap();
+    assert_eq!(
+        expect_share_offer(event_rx_b, share_id).await.share_id,
+        share_id
+    );
+}
+
 #[tokio::test(flavor = "current_thread")]
 async fn test_spawn_handler_share_offer_manifest_and_revision_retry() {
     use p2p_app::shares::{self, ShareKind, ShareManifest};
@@ -837,22 +862,14 @@ async fn test_spawn_handler_share_offer_manifest_and_revision_retry() {
         })
         .await
         .unwrap();
-    let advertised = expect_share_offer(&mut event_rx_b, &share.share_id).await;
-    assert_eq!(advertised.name, "Wire docs");
-    assert!(advertised.public_write);
-
-    cmd_tx_b
-        .send(SwarmCommand::ListShares {
-            peer_id: peer_a.to_string(),
-        })
-        .await
-        .unwrap();
-    assert_eq!(
-        expect_share_offer(&mut event_rx_b, &share.share_id)
-            .await
-            .share_id,
-        share.share_id
-    );
+    verify_share_offer_roundtrip(
+        &mut event_rx_b,
+        &cmd_tx_b,
+        &peer_a,
+        &share.share_id,
+        "Wire docs",
+    )
+    .await;
 
     cmd_tx_b
         .send(SwarmCommand::RequestShareManifest {

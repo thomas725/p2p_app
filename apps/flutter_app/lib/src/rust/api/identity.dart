@@ -6,6 +6,7 @@
 import '../frb_generated.dart';
 import '../mobile_api.dart';
 import '../reactions.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Set the local user's nickname.

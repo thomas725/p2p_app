@@ -14,6 +14,7 @@ import '../notifications.dart';
 import '../reply.dart';
 import '../shares.dart';
 import '../theme.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 /// Initialize the mobile database at the given path and return peer info.

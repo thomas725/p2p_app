@@ -145,14 +145,17 @@ pub(super) async fn handle_identify_received(
 
     // Send our nickname to confirmed app peers (nickname exchange). This used
     // to happen on PeerConnected in the frontends, which leaked greetings to
-    // random DHT peers.
+    // random DHT peers. The greeting carries no `msg_id` on purpose: an ack
+    // would otherwise surface as a phantom `Receipt` on the sender for an id
+    // that never belonged to a stored message (and greetings are never queued
+    // in the outbox, so nothing needs an ack to be cleared).
     let nickname = crate::nickname::get_self_nickname().ok().flatten();
     let dm = crate::behavior::DirectMessage {
         content: String::new(),
         timestamp: chrono::Utc::now().timestamp(),
         sent_at: None,
         nickname,
-        msg_id: Some(crate::gen_msg_id()),
+        msg_id: None,
         ack_for: None,
         received_at: None,
         group_id: None,
