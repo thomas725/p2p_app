@@ -74,6 +74,7 @@ fn dispatch_routed(method: &str, params: Value) -> Result<Value, String> {
         | "loadDmMessages"
         | "searchChatMessages"
         | "exportChatTranscript"
+        | "markDmSeen"
         | "deleteMessage"
         | "editMessage"
         | "sendTyping"
@@ -117,6 +118,7 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
         | "addNetworkPeer"
         | "removeNetworkPeer"
         | "setLanOnly"
+        | "setReadReceipts"
         | "dhtModeLabel"
         | "dhtModeSubtitle"
         | "setDhtMode"
@@ -211,6 +213,7 @@ fn dispatch_routed_tail(method: &str, params: Value) -> Result<Value, String> {
 fn no_param_helpers(method: &str) -> Option<Result<Value, String>> {
     let result = match method {
         "getLanOnly" => ok(api::get_lan_only()),
+        "getReadReceipts" => ok(api::get_read_receipts()),
         "getDhtMode" => ok(api::get_dht_mode()),
         "getPublicDhtChoice" => ok(api::get_public_dht_choice()),
         "getPublicDhtAddresses" => json(Ok(api::get_public_dht_addresses())),

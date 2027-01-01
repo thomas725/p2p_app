@@ -65,6 +65,21 @@ pub struct SearchChatMessagesParams {
     pub limit: i64,
 }
 
+/// Read receipt for one DM (fire-and-forget; sent only when enabled).
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MarkDmSeenParams {
+    pub peer_id: String,
+    pub msg_id: String,
+}
+
+/// Settings toggle for sending read receipts ("seen", kind 2).
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReadReceiptsParams {
+    pub enabled: bool,
+}
+
 /// Transcript export over one conversation: same scope rule as search
 /// (`group_id` wins, then `peer_id`, both absent = broadcast chat).
 #[derive(serde::Deserialize)]

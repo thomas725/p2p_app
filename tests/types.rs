@@ -46,6 +46,7 @@ fn swarm_event_receipt() {
     let ev = SwarmEvent::Receipt {
         peer_id: "12D3KooWABC".into(),
         ack_for: "msg-001".into(),
+        kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
         received_at: Some(1_234_567_890.0),
     };
     assert!(format!("{ev:?}").contains("Receipt"));
@@ -165,6 +166,7 @@ fn direct_message_fields() {
         nickname: Some("bob".into()),
         msg_id: Some("id2".into()),
         ack_for: Some("orig_id".into()),
+        seen_for: None,
         received_at: Some(2000.0),
         group_id: None,
         attachment: None,

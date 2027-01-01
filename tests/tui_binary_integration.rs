@@ -88,6 +88,7 @@ fn test_swarm_command_variants() {
         | SwarmCommand::SendFriendRequest { .. }
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
+        | SwarmCommand::SendSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }
@@ -156,6 +157,7 @@ fn test_swarm_event_variants() {
     let receipt = SwarmEvent::Receipt {
         peer_id: "ReceiptPeer".to_string(),
         ack_for: "ack-msg-123".to_string(),
+        kind: p2p_app::messages::RECEIPT_KIND_DELIVERY_DM,
         received_at: Some(1_234_567_890.0),
     };
 
@@ -273,6 +275,7 @@ fn test_direct_message_struct() {
         nickname: Some("DMNick".to_string()),
         msg_id: Some("dm-msg-1".to_string()),
         ack_for: Some("original-msg".to_string()),
+        seen_for: None,
         received_at: Some(1_234_567_891.0),
         group_id: None,
         attachment: None,

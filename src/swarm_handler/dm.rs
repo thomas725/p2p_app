@@ -48,6 +48,19 @@ async fn handle_empty_dm_control(
             .send(SwarmEvent::Receipt {
                 peer_id: peer_id_str.to_string(),
                 ack_for: ack_for.clone(),
+                kind: crate::messages::RECEIPT_KIND_DELIVERY_DM,
+                received_at: request.received_at,
+            })
+            .await;
+    } else if let Some(seen_for) = &request.seen_for {
+        // Read receipt (kind 2, opt-in): the peer viewed a message it received
+        // from us. Surface it as a `Receipt` event the frontends persist and
+        // render as "seen"; nothing is stored as a chat row here.
+        let _ = event_tx
+            .send(SwarmEvent::Receipt {
+                peer_id: peer_id_str.to_string(),
+                ack_for: seen_for.clone(),
+                kind: crate::messages::RECEIPT_KIND_SEEN,
                 received_at: request.received_at,
             })
             .await;
@@ -69,7 +82,7 @@ async fn handle_empty_dm_control(
             }))
             .await;
     } else {
-        p2plog_debug("Dropped empty DM with no ack_for or nickname".to_string());
+        p2plog_debug("Dropped empty DM with no ack_for, seen_for or nickname".to_string());
     }
 }
 
@@ -244,6 +257,35 @@ async fn handle_dm_request(
     send_dm_ack(swarm, channel, ack_for);
 }
 
+/// Send an opt-in read receipt ("seen") for `msg_id` to its original sender on
+/// the DM lane. Fire-and-forget: control DMs never enter the outbox, so an
+/// offline peer simply never learns (acceptable for read receipts). Like every
+/// outbound lane, a blocked peer is skipped at the swarm boundary.
+pub(super) fn send_seen_receipt(peer_id: &str, msg_id: &str, swarm: &mut Swarm<AppBehaviour>) {
+    let Ok(peer) = peer_id.parse::<libp2p::PeerId>() else {
+        p2plog_debug(format!("Seen receipt for unparseable peer {peer_id}"));
+        return;
+    };
+    if crate::blocklist::is_blocked(peer_id) {
+        p2plog_debug(format!(
+            "Refusing to send seen receipt to blocked peer {peer_id}"
+        ));
+        return;
+    }
+    // No `msg_id`: the auto-ack for this control DM must not surface as a
+    // phantom receipt on the reader's side (same rule as the greeting).
+    let dm = crate::behavior::DirectMessage {
+        content: String::new(),
+        timestamp: chrono::Utc::now().timestamp(),
+        seen_for: Some(msg_id.to_string()),
+        ..crate::behavior::DirectMessage::default()
+    };
+    let _ = swarm
+        .behaviour_mut()
+        .request_response
+        .send_request(&peer, dm);
+}
+
 /// Handle an ack from the recipient: clear the outbox row and notify the UI.
 async fn handle_dm_response(
     response: crate::DirectMessage,
@@ -261,6 +303,7 @@ async fn handle_dm_response(
             .send(SwarmEvent::Receipt {
                 peer_id: peer_id_str.to_string(),
                 ack_for,
+                kind: crate::messages::RECEIPT_KIND_DELIVERY_DM,
                 received_at: response.received_at,
             })
             .await;
@@ -294,6 +337,7 @@ pub(super) fn make_ack_dm(content: String, ack_for: Option<String>) -> crate::Di
         nickname: None,
         msg_id: None,
         ack_for,
+        seen_for: None,
         received_at: Some(current_timestamp()),
         group_id: None,
         attachment: None,

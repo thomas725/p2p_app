@@ -4,6 +4,14 @@ use crate::generated::models_insertable::NewMessageReceipt;
 use color_eyre::eyre::Context;
 use diesel::{BoolExpressionMethods, ExpressionMethods, QueryDsl, RunQueryDsl as _};
 
+/// Broadcast delivery ack (back-fills `broadcast_recipients.confirmed_at`).
+pub const RECEIPT_KIND_DELIVERY_BROADCAST: i32 = 0;
+/// DM delivery ack (the "ok" response the receiver sends per inbound DM).
+pub const RECEIPT_KIND_DELIVERY_DM: i32 = 1;
+/// Read receipt ("seen"): the recipient viewed the message. Opt-in — only
+/// sent when the reader enabled read receipts in Settings.
+pub const RECEIPT_KIND_SEEN: i32 = 2;
+
 /// Save a delivery/read receipt (idempotent on msg/peer/kind).
 ///
 /// # Errors
@@ -68,6 +76,28 @@ pub fn confirmed_message_ids(
         .distinct()
         .load(conn)
         .wrap_err("failed to load confirmed message ids")?;
+    Ok(ids.into_iter().collect())
+}
+
+/// The subset of `msg_ids` a recipient has marked as read (kind 2).
+///
+/// # Errors
+/// Returns an error if the database query fails.
+pub fn seen_message_ids(
+    msg_ids: &[String],
+) -> color_eyre::Result<std::collections::HashSet<String>> {
+    use crate::generated::schema::message_receipts;
+    if msg_ids.is_empty() {
+        return Ok(std::collections::HashSet::new());
+    }
+    let conn = &mut crate::sqlite_connect()?;
+    let ids: Vec<String> = message_receipts::table
+        .filter(message_receipts::msg_id.eq_any(msg_ids))
+        .filter(message_receipts::kind.eq(RECEIPT_KIND_SEEN))
+        .select(message_receipts::msg_id)
+        .distinct()
+        .load(conn)
+        .wrap_err("failed to load seen message ids")?;
     Ok(ids.into_iter().collect())
 }
 

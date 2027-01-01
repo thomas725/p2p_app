@@ -420,6 +420,7 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::SendFriendRequest { .. }
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
+        | SwarmCommand::SendSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }
@@ -473,6 +474,7 @@ fn test_swarm_command_variants_all() {
         | SwarmCommand::SendFriendRequest { .. }
         | SwarmCommand::RespondFriendRequest { .. }
         | SwarmCommand::SendTyping { .. }
+        | SwarmCommand::SendSeenReceipt { .. }
         | SwarmCommand::SendReaction { .. }
         | SwarmCommand::DisconnectPeer { .. }
         | SwarmCommand::StartCallMedia { .. }

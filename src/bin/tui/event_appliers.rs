@@ -127,24 +127,14 @@ pub(super) fn apply_dm_to_state(
 }
 
 /// Pure: check if a receipt is for a DM message already seen in this session.
+/// Production receipt handling reads the authoritative kind off the event, so
+/// this survives for the state-based unit tests.
+#[cfg(test)]
 pub(super) fn is_dm_receipt(state: &AppState, ack_for: &str) -> bool {
     state.dm_message_ids.values().any(|ids| {
         ids.iter()
             .any(|id| id.as_ref().is_some_and(|v| v == ack_for))
     })
-}
-
-/// Resolve a receipt's kind from the DB first, then from live session state.
-///
-/// A receipt can arrive for a message sent in an earlier session, before any DM
-/// transcript was loaded. The DB knows the difference between an outgoing DM
-/// and a broadcast; in-memory ids are only a fallback for a message that has
-/// not been persisted yet (or when the DB is unavailable).
-pub(super) fn resolve_receipt_is_dm(state: &AppState, ack_for: &str) -> bool {
-    match p2p_app::messages::message_is_dm(ack_for) {
-        Ok(Some(is_dm)) => is_dm,
-        Ok(None) | Err(_) => is_dm_receipt(state, ack_for),
-    }
 }
 
 /// Pure state mutation for receipts

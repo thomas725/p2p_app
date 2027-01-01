@@ -54,17 +54,17 @@ pub(super) fn process_event_for_mobile(ev: &SwarmEvent) -> Option<SwarmCommand> 
             None
         }
         SwarmEvent::Receipt {
-            peer_id, ack_for, ..
+            peer_id,
+            ack_for,
+            kind,
+            ..
         } => {
             // Persist the receipt like the TUI does, so delivery state survives
-            // restart and the Broadcast column's "confirmed" counts are not lost.
+            // restart and the Broadcast column's "confirmed" counts are not
+            // lost. The event's kind is authoritative (0 broadcast ack,
+            // 1 DM ack, 2 read receipt) — no DB re-derivation needed.
             let at = crate::current_timestamp();
-            let is_dm = match crate::messages::message_is_dm(ack_for) {
-                Ok(Some(is_dm)) => is_dm,
-                _ => false,
-            };
-            let kind = i32::from(is_dm);
-            if let Err(e) = crate::messages::save_receipt(ack_for, peer_id, kind, at) {
+            if let Err(e) = crate::messages::save_receipt(ack_for, peer_id, *kind, at) {
                 p2plog_debug(format!("Failed to save receipt: {e}"));
             }
             None

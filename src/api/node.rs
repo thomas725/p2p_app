@@ -125,6 +125,24 @@ pub fn set_lan_only(enabled: bool) -> Result<(), String> {
     crate::settings::set_lan_only(enabled)
 }
 
+/// Whether read receipts (kind-2 "seen") are enabled. Off by default; both
+/// frontends show this as the Settings privacy toggle.
+#[must_use]
+pub fn get_read_receipts() -> bool {
+    crate::settings::read_receipts_enabled()
+}
+
+/// Enable or disable sending read receipts (Settings privacy toggle).
+///
+/// Applies immediately: the API layer consults the persisted flag before
+/// queueing any "seen" receipt. Incoming receipts are recorded either way.
+///
+/// # Errors
+/// Returns an error if the database write fails.
+pub fn set_read_receipts(enabled: bool) -> Result<(), String> {
+    crate::settings::set_read_receipts_enabled(enabled)
+}
+
 /// DHT/discovery mode (`off`, `public`, or `private`).
 #[must_use]
 pub fn get_dht_mode() -> String {

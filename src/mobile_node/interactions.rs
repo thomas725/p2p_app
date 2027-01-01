@@ -178,6 +178,20 @@ pub fn send_typing(peer_id: String, is_typing: bool) -> Result<(), String> {
     Ok(())
 }
 
+/// Queue an opt-in read receipt ("seen") for one message. The privacy toggle
+/// is enforced here (Rust owns the policy, not the caller): when read
+/// receipts are disabled nothing is queued and `false` is returned.
+#[flutter_rust_bridge::frb(ignore)]
+pub fn send_seen_receipt(peer_id: String, msg_id: String) -> Result<bool, String> {
+    if !crate::settings::read_receipts_enabled() {
+        return Ok(false);
+    }
+    if !try_send_cmd(SwarmCommand::SendSeenReceipt { peer_id, msg_id }) {
+        return Err("Failed to queue seen receipt: node not running".into());
+    }
+    Ok(true)
+}
+
 /// Toggle this install's reaction on a message and sync the change to the peers
 /// that hold it (US-008). The local change is applied before queueing, so the UI
 /// can refresh from the returned summaries even if the node is offline; a failed

@@ -25,6 +25,10 @@ pub enum SwarmEvent {
         peer_id: String,
         /// Message ID this receipt is acknowledging
         ack_for: String,
+        /// Receipt kind: 0 = broadcast delivery ack, 1 = DM delivery ack,
+        /// 2 = read receipt ("seen", opt-in). Consumers persist and render by
+        /// this kind instead of re-deriving it from the DB.
+        kind: i32,
         /// Timestamp (seconds since epoch) when the peer received the message
         received_at: Option<f64>,
     },

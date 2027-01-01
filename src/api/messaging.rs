@@ -62,6 +62,8 @@ pub fn mark_broadcast_viewed() -> Result<(), String> {
 
 /// Locally hide one sent message (broadcast, DM, or group message).
 ///
+/// Locally hide one sent message (broadcast, DM, or group message).
+///
 /// Writes a tombstone only when the row was sent by us and is not already
 /// hidden; incoming rows are never deletable. Nothing leaves this device:
 /// `is_group` just picks which local table to stamp. History loaders and
@@ -82,6 +84,19 @@ pub fn delete_message(message_id: i32, is_group: bool) -> Result<(), String> {
     } else {
         Err(format!("no deletable sent message with id {message_id}"))
     }
+}
+
+/// Send an opt-in read receipt ("seen") for one DM we received.
+///
+/// Rust owns the policy: nothing is sent when read receipts are disabled in
+/// Settings (the call then returns `false`). The receipt travels on the DM
+/// lane fire-and-forget, so an offline sender simply never learns.
+///
+/// # Errors
+/// Returns an error if the node is not running and the receipt could not be
+/// queued.
+pub fn mark_dm_seen(peer_id: String, msg_id: String) -> Result<bool, String> {
+    crate::mobile_node::send_seen_receipt(peer_id, msg_id)
 }
 
 /// Locally replace the body of one sent message (broadcast, DM, or group).

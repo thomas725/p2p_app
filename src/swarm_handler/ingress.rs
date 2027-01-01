@@ -157,6 +157,7 @@ pub(super) async fn handle_identify_received(
         nickname,
         msg_id: None,
         ack_for: None,
+        seen_for: None,
         received_at: None,
         group_id: None,
         attachment: None,

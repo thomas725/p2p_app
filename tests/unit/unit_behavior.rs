@@ -124,6 +124,7 @@ fn direct_message_json_roundtrip() {
         nickname: Some("nick".to_string()),
         msg_id: Some("m1".to_string()),
         ack_for: Some("ack".to_string()),
+        seen_for: None,
         received_at: Some(3.4),
         group_id: None,
         attachment: None,

@@ -18,6 +18,11 @@ use serde::{Deserialize, Serialize};
 
 /// `app_settings.key` for LAN-only mode (US-051).
 const KEY_LAN_ONLY: &str = "lan_only";
+
+/// Read-receipt opt-in (kind-2 "seen"): `1` = send read receipts when the user
+/// views a DM, `0`/absent = never send them. Off by default so an existing
+/// install never starts reporting reading behaviour without consent.
+const KEY_READ_RECEIPTS: &str = "read_receipts";
 /// `app_settings.key` for public-DHT discovery opt-in.
 const KEY_PUBLIC_DHT: &str = "public_dht";
 /// `app_settings.key` for the DHT/discovery mode (`off`/`public`/`private`).
@@ -85,6 +90,28 @@ pub fn lan_only() -> bool {
 /// Returns a human-readable error if the database write fails.
 pub fn set_lan_only(enabled: bool) -> Result<(), String> {
     set(KEY_LAN_ONLY, if enabled { "1" } else { "0" })
+}
+
+/// Whether read receipts (kind-2 "seen") are enabled.
+///
+/// Default `false`: an existing install keeps its privacy (no
+/// reading-behaviour reporting) until the user opts in. Incoming receipts
+/// are still recorded either way — recording what a peer chose to tell us
+/// is passive.
+#[must_use]
+pub fn read_receipts_enabled() -> bool {
+    get(KEY_READ_RECEIPTS).is_some_and(|v| matches!(v.as_str(), "1" | "true" | "yes" | "on"))
+}
+
+/// Enable or disable sending read receipts (the Settings privacy toggle).
+///
+/// The value is stored as `"1"`/`"0"`; [`read_receipts_enabled`] is the only
+/// reader, and the API layer consults it before queueing a receipt.
+///
+/// # Errors
+/// Returns a human-readable error if the database write fails.
+pub fn set_read_receipts_enabled(enabled: bool) -> Result<(), String> {
+    set(KEY_READ_RECEIPTS, if enabled { "1" } else { "0" })
 }
 
 /// The persisted public-DHT discovery choice.

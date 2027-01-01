@@ -566,8 +566,9 @@ pub fn save_incoming_message(data: IncomingMessageData) -> Result<ChatMessage, S
 mod interactions;
 pub use interactions::{
     accept_device_binding, get_reactions, respond_friend_request, send_call_media,
-    send_call_signal, send_device_binding_intro, send_friend_request, send_typing,
-    set_call_media_mute, start_call, start_call_media, stop_call_media, toggle_reaction,
+    send_call_signal, send_device_binding_intro, send_friend_request, send_seen_receipt,
+    send_typing, set_call_media_mute, start_call, start_call_media, stop_call_media,
+    toggle_reaction,
 };
 
 #[flutter_rust_bridge::frb(ignore)]

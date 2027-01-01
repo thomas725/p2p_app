@@ -143,6 +143,17 @@ pub enum SwarmCommand {
         /// Whether the local user started or stopped composing.
         is_typing: bool,
     },
+    /// Send an opt-in read receipt ("seen") for one message over the DM lane.
+    /// Fire-and-forget like the typing lane: if the peer is offline the
+    /// receipt is lost (control DMs never enter the outbox). Policy — whether
+    /// read receipts are sent at all — is enforced by the API layer that
+    /// queues this, not by the swarm.
+    SendSeenReceipt {
+        /// Peer that sent the original message (the receipt's destination)
+        peer_id: String,
+        /// The original message's `msg_id` the reader has viewed
+        msg_id: String,
+    },
     /// Send a reaction change to a peer over the dedicated reaction lane
     /// (US-008). The command carries full peer lists because a DM reaction goes
     /// only to the partner while a broadcast/group reaction fans out to every

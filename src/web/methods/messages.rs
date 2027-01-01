@@ -6,8 +6,9 @@ use serde_json::Value;
 
 use super::super::params::{
     DeleteMessageParams, EditMessageParams, EmojiParams, ExportChatTranscriptParams, LimitParams,
-    MsgIdParams, PeerLimitParams, PreviewLineParams, ReactionParams, SaveIncomingParams,
-    SearchChatMessagesParams, SendDmParams, SendParams, ShortIdTailParams, TypingParams,
+    MarkDmSeenParams, MsgIdParams, PeerLimitParams, PreviewLineParams, ReactionParams,
+    SaveIncomingParams, SearchChatMessagesParams, SendDmParams, SendParams, ShortIdTailParams,
+    TypingParams,
 };
 
 pub(super) fn messages(method: &str, params: Value) -> Result<Value, String> {
@@ -37,6 +38,10 @@ pub(super) fn messages(method: &str, params: Value) -> Result<Value, String> {
         "exportChatTranscript" => {
             let p: ExportChatTranscriptParams = parse(params)?;
             json(api::export_chat_transcript(p.peer_id, p.group_id, p.limit))
+        }
+        "markDmSeen" => {
+            let p: MarkDmSeenParams = parse(params)?;
+            json(api::mark_dm_seen(p.peer_id, p.msg_id))
         }
         "deleteMessage" => {
             let p: DeleteMessageParams = parse(params)?;

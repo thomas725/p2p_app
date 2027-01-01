@@ -6,7 +6,7 @@ use serde_json::Value;
 
 use super::super::params::{
     DbEncryptionModeParams, DhtModeParams, IdParams, LanOnlyParams, NetworkPeerParams,
-    PublicDhtAddressesParams, PublicDhtEnabledParams,
+    PublicDhtAddressesParams, PublicDhtEnabledParams, ReadReceiptsParams,
 };
 
 pub(super) fn network_config(method: &str, params: Value) -> Result<Value, String> {
@@ -23,6 +23,10 @@ pub(super) fn network_config(method: &str, params: Value) -> Result<Value, Strin
         "setLanOnly" => {
             let p: LanOnlyParams = parse(params)?;
             json(api::set_lan_only(p.enabled))
+        }
+        "setReadReceipts" => {
+            let p: ReadReceiptsParams = parse(params)?;
+            json(api::set_read_receipts(p.enabled))
         }
         "dhtModeLabel" => {
             let p: DhtModeParams = parse(params)?;

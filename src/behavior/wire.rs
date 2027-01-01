@@ -22,6 +22,10 @@ pub struct DirectMessage {
     pub msg_id: Option<String>,
     /// Receipt target (delivery acknowledgment only — never a reply id, US-006)
     pub ack_for: Option<String>,
+    /// Read-receipt target (kind-2 "seen"): the sender of that message learns
+    /// the recipient viewed it. Only sent when the reader enabled read
+    /// receipts in Settings; like `ack_for`, never a reply id.
+    pub seen_for: Option<String>,
     /// Optional timestamp of when this message was received
     pub received_at: Option<f64>,
     /// Stable `group_id` a private-group DM is attributed to; `None` = plain DM

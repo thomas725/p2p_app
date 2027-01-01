@@ -57,10 +57,16 @@ pub(super) fn event_to_json(ev: SwarmEvent) -> SwarmEventJson {
         #[cfg(feature = "nat")]
         SwarmEvent::HolePunchResult { peer_id, success } => hole_punch_event_json(peer_id, success),
         SwarmEvent::Receipt {
-            peer_id, ack_for, ..
+            peer_id,
+            ack_for,
+            kind,
+            ..
         } => SwarmEventJson {
             peer_id: Some(peer_id),
             msg_id: Some(ack_for),
+            // Receipt kind rides in `content`: "0" broadcast ack, "1" DM ack,
+            // "2" read receipt — frontends parse it to tick confirmed vs seen.
+            content: Some(kind.to_string()),
             ..event_with_type("receipt")
         },
         SwarmEvent::PeerDiscovered { peer_id, addresses } => SwarmEventJson {
