@@ -196,7 +196,8 @@ pub use tui_render_state::{
 #[cfg(feature = "tui")]
 pub use tui_tabs::{DmTab, DynamicTabs, TabContent};
 pub use types::{
-    AutoScrollFlags, DisplayMessage, GroupMessageEvent, InputMode, MessageEvent, PeerRecord,
+    AutoScrollFlags, DeviceId, DisplayMessage, GroupMessageEvent, InputMode, MessageEvent,
+    PeerRecord,
     StringMap, StringSet, SwarmCommand, SwarmEvent, usize_limit_to_i64,
 };
 

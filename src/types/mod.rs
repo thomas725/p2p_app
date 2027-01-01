@@ -159,11 +159,18 @@ pub struct DisplayMessage {
     pub sender_peer_id: Option<String>,
 }
 
+/// A device's libp2p peer ID (the UI's "Device ID"; the account is `user_id`).
+///
+/// New code should name device-scoped ids with this alias. The field name
+/// `peer_id` is retained during the staged rename (see
+/// `docs/device_id_rename_plan.md`).
+pub type DeviceId = String;
+
 /// Peer record with identification and timestamps.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PeerRecord {
-    /// The peer's libp2p peer ID.
-    pub peer_id: String,
+    /// The peer's libp2p peer ID (its device id).
+    pub peer_id: DeviceId,
     /// Timestamp (RFC 3339) when this peer was first seen.
     pub first_seen: String,
     /// Timestamp (RFC 3339) when this peer was last seen.

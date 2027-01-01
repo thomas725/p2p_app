@@ -76,13 +76,12 @@ pub fn is_image_attachment(mime: Option<&str>, name: &str) -> bool {
         let mime = mime.trim().to_ascii_lowercase();
         return mime.starts_with("image/") && mime != "image/svg+xml";
     }
-    match name.rsplit('.').next() {
-        Some(ext) => matches!(
+    name.rsplit('.').next().is_some_and(|ext| {
+        matches!(
             ext.to_ascii_lowercase().as_str(),
             "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" | "avif"
-        ),
-        None => false,
-    }
+        )
+    })
 }
 
 /// Human-readable byte size: `512 B`, `1.5 KiB`, `64 MiB` — binary units
