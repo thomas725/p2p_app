@@ -16,6 +16,12 @@ pub const RECEIPT_KIND_DELIVERY_GROUP: i32 = 3;
 /// Group read receipt ("seen", opt-in) for one group message.
 pub const RECEIPT_KIND_SEEN_GROUP: i32 = 4;
 
+/// Whether a receipt kind represents a read/seen acknowledgment.
+#[must_use]
+pub const fn is_seen_receipt_kind(kind: i32) -> bool {
+    matches!(kind, RECEIPT_KIND_SEEN | RECEIPT_KIND_SEEN_GROUP)
+}
+
 /// Save a delivery/read receipt (idempotent on msg/peer/kind).
 ///
 /// # Errors

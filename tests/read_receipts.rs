@@ -13,6 +13,20 @@ fn receipt_kinds_keep_their_wire_values() {
     assert_eq!(RECEIPT_KIND_SEEN, 2);
     assert_eq!(RECEIPT_KIND_DELIVERY_GROUP, 3);
     assert_eq!(RECEIPT_KIND_SEEN_GROUP, 4);
+
+    assert!(p2p_app::messages::is_seen_receipt_kind(RECEIPT_KIND_SEEN));
+    assert!(p2p_app::messages::is_seen_receipt_kind(
+        RECEIPT_KIND_SEEN_GROUP
+    ));
+    assert!(!p2p_app::messages::is_seen_receipt_kind(
+        RECEIPT_KIND_DELIVERY_DM
+    ));
+    assert!(!p2p_app::messages::is_seen_receipt_kind(
+        RECEIPT_KIND_DELIVERY_BROADCAST
+    ));
+    assert!(!p2p_app::messages::is_seen_receipt_kind(
+        RECEIPT_KIND_DELIVERY_GROUP
+    ));
 }
 
 #[test]
