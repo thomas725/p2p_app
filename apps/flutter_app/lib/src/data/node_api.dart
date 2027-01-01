@@ -270,6 +270,21 @@ abstract class NodeApi {
   /// Persist the LAN-only toggle (US-051). Applies on next node start.
   Future<void> setLanOnly({required bool enabled});
 
+  /// Whether read receipts ("seen") are enabled. Off by default; the Settings
+  /// privacy toggle. Rust refuses to send receipts while this is false.
+  Future<bool> getReadReceipts();
+
+  /// Persist the read-receipts privacy toggle. Applies immediately.
+  Future<void> setReadReceipts({required bool enabled});
+
+  /// Send an opt-in read receipt for one DM we received. Rust owns the
+  /// policy: returns false (and sends nothing) when the toggle is off.
+  Future<bool> markDmSeen({required String peerId, required String msgId});
+
+  /// Which of the given message ids a recipient marked as read (kind-2), in
+  /// one batched round trip (DM seen decorations on history load).
+  Future<List<String>> dmSeenMessageIds({required List<String> msgIds});
+
   /// DHT/discovery mode: `off`, `public`, or `private`.
   Future<String> getDhtMode();
 

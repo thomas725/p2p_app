@@ -65,6 +65,13 @@ pub struct SearchChatMessagesParams {
     pub limit: i64,
 }
 
+/// Batched seen lookup (kind-2 ids among the sent messages given).
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DmSeenMessageIdsParams {
+    pub msg_ids: Vec<String>,
+}
+
 /// Read receipt for one DM (fire-and-forget; sent only when enabled).
 #[derive(serde::Deserialize)]
 #[serde(rename_all = "camelCase")]

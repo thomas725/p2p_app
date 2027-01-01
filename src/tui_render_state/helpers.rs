@@ -302,6 +302,20 @@ pub fn dm_receipt_prefix(
     }
 }
 
+/// Read-receipt suffix for one outgoing DM: `" (seen)"` when a recipient
+/// marked it read (kind-2), empty otherwise. Appended after the body so the
+/// line reads `v hello (seen)`.
+#[must_use]
+pub fn dm_seen_suffix<S: std::hash::BuildHasher>(
+    msg_id: Option<&str>,
+    dm_seen: &std::collections::HashSet<String, S>,
+) -> &'static str {
+    match msg_id {
+        Some(msg_id) if dm_seen.contains(msg_id) => " (seen)",
+        _ => "",
+    }
+}
+
 /// Render the aggregated reactions on one message as a compact inline suffix,
 /// e.g. `"  [👍 2] [❤️ 1*]"`.
 ///

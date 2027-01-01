@@ -71,6 +71,8 @@ Future<void> markBroadcastViewed() =>
 
 /// Locally hide one sent message (broadcast, DM, or group message).
 ///
+/// Locally hide one sent message (broadcast, DM, or group message).
+///
 /// Writes a tombstone only when the row was sent by us and is not already
 /// hidden; incoming rows are never deletable. Nothing leaves this device:
 /// `is_group` just picks which local table to stamp. History loaders and
@@ -85,6 +87,27 @@ Future<void> deleteMessage({required int messageId, required bool isGroup}) =>
       messageId: messageId,
       isGroup: isGroup,
     );
+
+/// Send an opt-in read receipt ("seen") for one DM we received.
+///
+/// Rust owns the policy: nothing is sent when read receipts are disabled in
+/// Settings (the call then returns `false`). The receipt travels on the DM
+/// lane fire-and-forget, so an offline sender simply never learns.
+///
+/// # Errors
+/// Returns an error if the node is not running and the receipt could not be
+/// queued.
+Future<bool> markDmSeen({required String peerId, required String msgId}) =>
+    RustLib.instance.api.crateApiMessagingMarkDmSeen(
+      peerId: peerId,
+      msgId: msgId,
+    );
+
+/// Which of the given message ids a recipient marked as read (kind-2). The
+/// batched counterpart of the delivery tick: the DM screen decorates its
+/// loaded rows in one round trip instead of a query per row.
+List<String> dmSeenMessageIds({required List<String> msgIds}) =>
+    RustLib.instance.api.crateApiMessagingDmSeenMessageIds(msgIds: msgIds);
 
 /// Locally replace the body of one sent message (broadcast, DM, or group).
 ///

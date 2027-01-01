@@ -23,6 +23,9 @@ pub(super) fn handle_settings_shortcut(c: char, s: &mut super::state::AppState) 
         'c' => cycle_theme_accent(s),
         's' => toggle_notification_sound(s),
         'o' => toggle_notification_desktop(s),
+        // Read receipts (Settings `v`): the opt-in privacy toggle. Rust owns
+        // the policy — `mark_dm_seen` refuses to queue while this is off.
+        'v' => toggle_read_receipts(s),
         'E' => {
             s.toggle_db_encryption_mode();
             p2plog_debug("Toggled DB encryption mode".to_string());
@@ -133,6 +136,18 @@ fn toggle_notification_sound(s: &mut super::state::AppState) {
         Ok(()) => p2plog_debug(format!("Notification sound set to {next}")),
         Err(error) => {
             s.popup = Some(p2p_app::fmt::settings_notification_not_saved_notice(&error));
+        }
+    }
+}
+
+/// Toggle the read-receipts privacy switch (Settings `v`). Same persistence
+/// path as the Flutter Settings toggle; applies immediately.
+fn toggle_read_receipts(s: &mut super::state::AppState) {
+    let next = !p2p_app::settings::read_receipts_enabled();
+    match p2p_app::api::set_read_receipts(next) {
+        Ok(()) => p2plog_debug(format!("Read receipts set to {next}")),
+        Err(error) => {
+            s.popup = Some(format!("Read-receipts setting not saved: {error}"));
         }
     }
 }

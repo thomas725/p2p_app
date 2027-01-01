@@ -39,7 +39,7 @@ ChatMessage _message(
   id: id,
   content: content,
   msgId: msgId,
-  peerId: peerId ?? 'peer-1',
+  peerId: peerId ?? (sent ? null : 'peer-1'),
   senderNickname: sender,
   origin: ChatMessageOrigin(isBroadcast: isBroadcast, sent: sent),
   edited: false,
@@ -979,5 +979,88 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Message Alice...'), findsOneWidget);
+  });
+
+  testWidgets(
+    'opening the Dm marks the newest inbound message seen (kind-2 receipt)',
+    (tester) async {
+      final history = [
+        _message(
+          1,
+          'older from peer',
+          msgId: 'dm-seen-0',
+          peerId: 'peer-1',
+          sender: 'Alice',
+        ),
+        _message(
+          2,
+          'newest from peer',
+          msgId: 'dm-seen-1',
+          peerId: 'peer-1',
+          sender: 'Alice',
+        ),
+      ];
+      final fake = FakeNodeApi();
+      fake.loadDmMessagesOverride = (_, _) => history;
+      fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+      nodeApi = fake;
+      startEventPolling();
+      addTearDown(stopEventPolling);
+
+      await tester.pumpWidget(
+        MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+      );
+      await tester.pumpAndSettle();
+
+      // The whole conversation was marked read by one receipt for the newest
+      // inbound row (older rows are implied seen by ordering).
+      expect(fake.markDmSeenCalls, [('peer-1', 'dm-seen-1')]);
+    },
+  );
+
+  testWidgets('a kind-2 receipt event decorations flips on the tick and eye', (
+    tester,
+  ) async {
+    final history = [
+      _message(
+        1,
+        'mine',
+        sent: true,
+        msgId: 'dm-mine-1',
+        sender: 'You',
+      ),
+    ];
+    final fake = FakeNodeApi();
+    fake.loadDmMessagesOverride = (_, _) => history;
+    fake.loadBroadcastMessagesOverride = (_) => const <ChatMessage>[];
+    fake.seenMessageIds = {'dm-mine-1'};
+    nodeApi = fake;
+    startEventPolling();
+    addTearDown(stopEventPolling);
+
+    await tester.pumpWidget(
+      MaterialApp(home: DmChatScreen(peer: _peer(), serviceRunning: true)),
+    );
+    await tester.pumpAndSettle();
+
+    // Reload-decorated: the row carries both the tick and the seen eye.
+    expect(find.text('mine'), findsOneWidget);
+    expect(find.byIcon(Icons.done_all), findsOneWidget);
+    expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
+
+    // The second seen-decoration path: a live kind-2 receipt for another row.
+    final mine2 = _message(2, 'mine two', sent: true, msgId: 'dm-mine-2');
+    fake.loadDmMessagesOverride = (_, _) => [mine2];
+    fake.deliverEvent(
+      const SwarmEventJson(
+        eventType: 'receipt',
+        content: '2',
+        peerId: 'peer-1',
+        msgId: 'dm-mine-2',
+        encrypted: false,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.visibility_outlined), findsWidgets);
   });
 }

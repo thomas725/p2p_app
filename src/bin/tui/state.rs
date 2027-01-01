@@ -115,6 +115,8 @@ pub struct InitialStateData {
     pub broadcast_receipts: HashMap<String, HashMap<String, f64>>,
     /// DM receipts: `msg_id` -> (`source_peer`, `received_at`).
     pub dm_receipts: HashMap<String, (String, f64)>,
+    /// Wire ids of our own sent DMs a recipient marked as read (kind-2).
+    pub dm_seen: std::collections::HashSet<String>,
     /// Known groups with member counts.
     pub groups: Vec<p2p_app::groups::GroupSummary>,
 }
@@ -186,6 +188,10 @@ pub struct AppState {
     pub dm_history_loaded: HashSet<String>,
     // DM receipts: msg_id -> (peer_id, received_at epoch seconds).
     pub dm_receipts: HashMap<String, (String, f64)>,
+    // Wire ids of our own sent DMs a recipient marked as read (kind-2,
+    // opt-in). A read implies delivery, so those ids are in `dm_receipts`
+    // too; this set only drives the "(seen)" suffix.
+    pub dm_seen: HashSet<String>,
     // Aggregated reactions by wire msg_id (US-008), refreshed on history loads
     // and on live `reaction` events from the swarm.
     pub reactions: HashMap<String, Vec<p2p_app::reactions::ReactionSummary>>,

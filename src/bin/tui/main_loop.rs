@@ -95,10 +95,17 @@ fn deduplicate_peers(peers: &[KnownPeer]) -> VecDeque<p2p_app::PeerRecord> {
     result
 }
 
-/// Pure: organize flat receipt list into broadcast and DM maps
-fn organize_receipts(receipts: &[MessageReceipt]) -> (BroadcastReceipts, DmReceipts) {
+/// Pure: organize flat receipt list into broadcast, DM and seen (kind-2) sets
+fn organize_receipts(
+    receipts: &[MessageReceipt],
+) -> (
+    BroadcastReceipts,
+    DmReceipts,
+    std::collections::HashSet<String>,
+) {
     let mut broadcast: HashMap<String, HashMap<String, f64>> = HashMap::new();
     let mut dm: HashMap<String, (String, f64)> = HashMap::new();
+    let mut seen: std::collections::HashSet<String> = std::collections::HashSet::new();
     for r in receipts {
         let msg_id = r.msg_id.clone();
         let peer_id = r.peer_id.clone();
@@ -109,10 +116,13 @@ fn organize_receipts(receipts: &[MessageReceipt]) -> (BroadcastReceipts, DmRecei
                 .or_default()
                 .insert(peer_id, confirmed_at);
         } else {
+            if r.kind == p2p_app::messages::RECEIPT_KIND_SEEN {
+                seen.insert(msg_id.clone());
+            }
             dm.insert(msg_id, (peer_id, confirmed_at));
         }
     }
-    (broadcast, dm)
+    (broadcast, dm, seen)
 }
 
 /// Runs the TUI task architecture.
@@ -239,18 +249,26 @@ fn initialize_state(
     peers_vec.sort_by(|a, b| b.last_seen.cmp(&a.last_seen));
     initial_peers = peers_vec.into();
 
-    let (loaded_broadcast_receipts, loaded_dm_receipts) = p2p_app::load_receipts().map_or_else(
-        |_| (HashMap::new(), HashMap::new()),
-        |receipts| {
-            let (br, dr) = organize_receipts(&receipts);
-            p2plog_debug(format!(
-                "Loaded {} broadcast receipts and {} DM receipts from database",
-                br.len(),
-                dr.len()
-            ));
-            (br, dr)
-        },
-    );
+    let (loaded_broadcast_receipts, loaded_dm_receipts, loaded_dm_seen) = p2p_app::load_receipts()
+        .map_or_else(
+            |_| {
+                (
+                    HashMap::new(),
+                    HashMap::new(),
+                    std::collections::HashSet::new(),
+                )
+            },
+            |receipts| {
+                let (br, dr, seen) = organize_receipts(&receipts);
+                p2plog_debug(format!(
+                    "Loaded {} broadcast receipts and {} DM receipts ({} seen) from database",
+                    br.len(),
+                    dr.len(),
+                    seen.len()
+                ));
+                (br, dr, seen)
+            },
+        );
 
     let local_peer_id =
         p2p_app::get_local_peer_id().map_or_else(|_| "unknown".to_string(), |id| id.to_string());
@@ -271,6 +289,7 @@ fn initialize_state(
             peers: initial_peers,
             broadcast_receipts: loaded_broadcast_receipts,
             dm_receipts: loaded_dm_receipts,
+            dm_seen: loaded_dm_seen,
             groups: initial_groups.clone(),
         },
     );

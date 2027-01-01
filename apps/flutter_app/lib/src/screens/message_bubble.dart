@@ -5,6 +5,7 @@ class MessageBubble extends StatelessWidget {
     super.key,
     required this.message,
     required this.isOwn,
+    this.seen,
     this.selected = false,
     this.selectionMode = false,
     this.onDoubleTap,
@@ -17,6 +18,10 @@ class MessageBubble extends StatelessWidget {
   });
   final ChatMessage message;
   final bool isOwn;
+
+  /// Whether a kind-2 read receipt exists for this row (the owning screen's
+  /// decoration set); `null`/`false` render no eye icon.
+  final bool? seen;
   final bool selected;
   final bool selectionMode;
   final VoidCallback? onDoubleTap;
@@ -318,6 +323,18 @@ class MessageBubble extends StatelessWidget {
               size: 12,
               color: fg.withAlpha(150),
               semanticLabel: 'Delivered',
+            ),
+          ],
+          // Read receipt (kind-2, opt-in): the recipient viewed this outgoing
+          // message. Implies delivery, so it renders beside the tick. The
+          // screen owns the decoration set and passes it in.
+          if (isOwn && seen == true) ...[
+            const SizedBox(width: 4),
+            Icon(
+              Icons.visibility_outlined,
+              size: 12,
+              color: fg.withAlpha(150),
+              semanticLabel: 'Seen',
             ),
           ],
         ],

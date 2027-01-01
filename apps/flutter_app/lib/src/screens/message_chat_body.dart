@@ -23,6 +23,7 @@ class MessageChatBody extends StatefulWidget {
     this.onOpenAttachment,
     this.onReact,
     this.onLocationLinkError,
+    this.seenMsgIds,
   });
 
   final List<ChatMessage> messages;
@@ -51,6 +52,10 @@ class MessageChatBody extends StatefulWidget {
   /// Single-tap body action. The owning screen resolves the peer (message
   /// sender in broadcast/group, conversation partner in DM), so the shared
   /// bubble never guesses which id a row means. Null while selecting.
+  /// Wire ids of own rows a recipient marked read (kind-2), when the owning
+  /// screen tracks them (DM only today); `null` renders no seen icons.
+  final Set<String>? seenMsgIds;
+
   final void Function(ChatMessage)? onBubbleBodyTap;
   final void Function(ChatMessage)? onOpenAttachment;
 
@@ -224,6 +229,9 @@ class MessageChatBodyState extends State<MessageChatBody> {
       child: MessageBubble(
         message: message,
         isOwn: message.peerId == null,
+        seen: message.msgId == null
+            ? null
+            : widget.seenMsgIds?.contains(message.msgId),
         selected: widget.selectedIndices.contains(i),
         selectionMode: widget.selectionMode,
         onDoubleTap: () => widget.onBubbleDoubleTap(i),

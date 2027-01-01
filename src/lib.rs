@@ -190,8 +190,8 @@ pub use tui_render::{render_chat_content, render_frame, render_tabs};
 #[cfg(feature = "tui")]
 pub use tui_render_state::{
     TuiRenderState, broadcast_receipt_prefix, calc_visible_list_items, calc_visible_strings,
-    count_lines, dm_receipt_prefix, get_tab_content, list_item_lines, max_list_scroll_offset,
-    reveal_list_item_offset, row_to_visible_index,
+    count_lines, dm_receipt_prefix, dm_seen_suffix, get_tab_content, list_item_lines,
+    max_list_scroll_offset, reveal_list_item_offset, row_to_visible_index,
 };
 #[cfg(feature = "tui")]
 pub use tui_tabs::{DmTab, DynamicTabs, TabContent};

@@ -203,6 +203,16 @@ extension _SettingsSections on _SettingsState {
               onChanged: (v) =>
                   _setNotifications(sound: _notifications.sound, desktop: v),
             ),
+            SwitchListTile(
+              key: const Key('read-receipts-toggle'),
+              title: const Text('Read receipts'),
+              subtitle: const Text(
+                'Let peers know when you have read their direct messages. '
+                'Off by default; Rust sends nothing while this is off.',
+              ),
+              value: _readReceipts,
+              onChanged: _setReadReceipts,
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               child: Align(

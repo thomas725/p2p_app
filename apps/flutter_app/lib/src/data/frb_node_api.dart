@@ -323,6 +323,20 @@ class FrbNodeApi implements NodeApi {
   @override
   Future<void> setLanOnly({required bool enabled}) =>
       bridge.setLanOnly(enabled: enabled);
+  @override
+  Future<bool> getReadReceipts() => bridge.getReadReceipts();
+
+  @override
+  Future<void> setReadReceipts({required bool enabled}) =>
+      bridge.setReadReceipts(enabled: enabled);
+
+  @override
+  Future<bool> markDmSeen({required String peerId, required String msgId}) =>
+      bridge.markDmSeen(peerId: peerId, msgId: msgId);
+
+  @override
+  Future<List<String>> dmSeenMessageIds({required List<String> msgIds}) =>
+      Future.value(bridge.dmSeenMessageIds(msgIds: msgIds));
 
   @override
   Future<String> dhtModeLabel({required String mode}) async =>

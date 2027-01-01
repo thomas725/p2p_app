@@ -99,6 +99,18 @@ pub fn mark_dm_seen(peer_id: String, msg_id: String) -> Result<bool, String> {
     crate::mobile_node::send_seen_receipt(peer_id, msg_id)
 }
 
+/// Which of the given message ids a recipient marked as read (kind-2). The
+/// batched counterpart of the delivery tick: the DM screen decorates its
+/// loaded rows in one round trip instead of a query per row.
+#[must_use]
+#[flutter_rust_bridge::frb(sync)]
+pub fn dm_seen_message_ids(msg_ids: Vec<String>) -> Vec<String> {
+    crate::messages::seen_message_ids(&msg_ids)
+        .unwrap_or_default()
+        .into_iter()
+        .collect()
+}
+
 /// Locally replace the body of one sent message (broadcast, DM, or group).
 ///
 /// Only a sent, non-deleted row is editable; incoming rows keep their copy.

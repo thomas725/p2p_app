@@ -98,6 +98,9 @@ class _DmChatScreenState extends State<DmChatScreen>
   final _chatBodyKey = GlobalKey<MessageChatBodyState>();
   bool _loading = true;
 
+  /// Wire ids of our own sent rows a recipient marked read (kind-2).
+  final Set<String> _seenMsgIds = {};
+
   /// Incremented for every history load. A reply that arrives after an earlier
   /// load was kicked off is stale: applying it would clobber messages received
   /// live while the fetch was in flight.
@@ -223,6 +226,9 @@ class _DmChatScreenState extends State<DmChatScreen>
           ..addAll(live);
         _loading = false;
       });
+      unawaited(_loadSeenIds());
+      // Opening the conversation reads its newest inbound row.
+      unawaited(_markConversationRead());
       scrollToBottom(_scrollController);
     } catch (_) {
       if (!mounted || generation != _historyGeneration) return;
@@ -359,9 +365,12 @@ class _DmChatScreenState extends State<DmChatScreen>
     }
     if (event.eventType == 'receipt') {
       // The peer acknowledged one of our DMs (or someone acknowledged a
-      // broadcast): tick our own copy, then keep forwarding so the broadcast
-      // chat under us sees it too.
-      if (event.msgId != null) {
+      // broadcast). A kind-2 receipt ("seen", the opt-in read receipt) marks
+      // the row read instead of re-ticking delivery; anything else confirms.
+      final kind = int.tryParse(event.content ?? '');
+      if (event.msgId != null && kind == 2) {
+        _markSeen(event.msgId!);
+      } else if (event.msgId != null) {
         _markConfirmed(event.msgId!);
       }
       _previousSink?.call(event);
@@ -413,6 +422,66 @@ class _DmChatScreenState extends State<DmChatScreen>
     setState(() => _messages[idx] = _messages[idx].withConfirmed(true));
   }
 
+  /// Load the kind-2 (read) receipt ids for this conversation's sent rows in
+  /// one batched round trip, so a reload restores the seen decorations.
+  Future<void> _loadSeenIds() async {
+    try {
+      final sentIds = _messages
+          .where((m) => m.origin.sent && m.msgId != null)
+          .map((m) => m.msgId!)
+          .toList(growable: false);
+      if (sentIds.isEmpty) return;
+      final seen = await nodeApi
+          .dmSeenMessageIds(msgIds: sentIds)
+          .catchError((Object _) => const <String>[]);
+      if (!mounted || seen.isEmpty) return;
+      setState(() {
+        _seenMsgIds.addAll(seen);
+        // A read implies delivery; mirror the live path in case a transport
+        // returned un-decorated rows for seen ids.
+        for (var i = 0; i < _messages.length; i++) {
+          final id = _messages[i].msgId;
+          if (id != null && seen.contains(id) && !_messages[i].confirmed) {
+            _messages[i] = _messages[i].withConfirmed(true);
+          }
+        }
+      });
+    } catch (e) {
+      debugPrint('Failed to load seen receipts: $e');
+    }
+  }
+
+  /// Send the read receipt for the newest inbound (peer-sent) row, if any.
+  /// Fire-and-forget: the privacy toggle in Settings decides whether Rust
+  /// actually queues a receipt.
+  Future<void> _markConversationRead() async {
+    ChatMessage? newestInbound;
+    for (final m in _messages.reversed) {
+      if (!m.origin.sent && m.msgId != null) {
+        newestInbound = m;
+        break;
+      }
+    }
+    if (newestInbound == null) return;
+    try {
+      await nodeApi.markDmSeen(peerId: _peerId, msgId: newestInbound.msgId!);
+    } catch (_) {
+      // A missing node or a busy queue never breaks viewing the chat.
+    }
+  }
+
+  /// Mark the message a kind-2 receipt reported as read. A no-op when the id
+  /// belongs to a message this screen doesn't show or is already seen; a read
+  /// implies delivery, so the confirmed tick flips in the same copy.
+  void _markSeen(String msgId) {
+    final idx = confirmedMessageIndex(_messages, msgId);
+    if (idx < 0 || _seenMsgIds.contains(msgId)) return;
+    setState(() {
+      _seenMsgIds.add(msgId);
+      _messages[idx] = _messages[idx].withConfirmed(true);
+    });
+  }
+
   /// Refresh the chips for a live reaction event (US-008) on any row with the
   /// matching wire id. No-op for ids this screen does not display.
   Future<void> _applyReaction(String msgId) async {
@@ -450,6 +519,11 @@ class _DmChatScreenState extends State<DmChatScreen>
         if (!atBottom) unreadCount++;
       });
       scrollToBottom(_scrollController);
+      // The conversation is on screen, so the newest inbound row is read.
+      // Rust refuses (returns false) while the privacy toggle is off.
+      if (msg.msgId != null) {
+        unawaited(nodeApi.markDmSeen(peerId: _peerId, msgId: msg.msgId!));
+      }
     } catch (e) {
       debugPrint('Failed to persist incoming DM: $e');
     }
@@ -651,6 +725,7 @@ class _DmChatScreenState extends State<DmChatScreen>
           MessageChatBody(
             key: _chatBodyKey,
             messages: _messages,
+            seenMsgIds: _seenMsgIds,
             scrollController: _scrollController,
             loading: _loading,
             emptyText: ChatPlaceholders.noDmMessages,

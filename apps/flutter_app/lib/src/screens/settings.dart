@@ -192,6 +192,10 @@ class _SettingsState extends State<Settings> {
   late final TextEditingController _publicDhtAddressController;
   late final TextEditingController _peerLookupController;
   AppTheme _theme = themeNotifier.value;
+
+  /// Read-receipts privacy toggle (off by default; Rust owns the policy).
+  bool _readReceipts = false;
+
   NotificationSettings _notifications = const NotificationSettings(
     sound: true,
     desktop: false,
@@ -216,6 +220,7 @@ class _SettingsState extends State<Settings> {
     _refreshPublicDht();
     _refreshEncryptionMode();
     _refreshNotifications();
+    _refreshReadReceipts();
     _refreshToxPublicKey();
   }
 
@@ -226,6 +231,31 @@ class _SettingsState extends State<Settings> {
       if (mounted) setState(() => _toxPublicKey = key);
     } catch (e) {
       debugPrint('Failed to load tox public key: $e');
+    }
+  }
+
+  /// Load the read-receipts privacy toggle (off by default). Best-effort.
+  Future<void> _refreshReadReceipts() async {
+    try {
+      final enabled = await nodeApi.getReadReceipts();
+      if (mounted) setState(() => _readReceipts = enabled);
+    } catch (e) {
+      debugPrint('Failed to load read-receipts setting: $e');
+    }
+  }
+
+  /// Persist the read-receipts privacy toggle, reverting on error.
+  Future<void> _setReadReceipts(bool enabled) async {
+    final previous = _readReceipts;
+    setState(() => _readReceipts = enabled);
+    try {
+      await nodeApi.setReadReceipts(enabled: enabled);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _readReceipts = previous);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Read-receipts setting not saved: $e')),
+      );
     }
   }
 

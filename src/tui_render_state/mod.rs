@@ -69,6 +69,8 @@ pub struct TuiRenderState {
     pub dm_message_ids: BTreeMap<String, VecDeque<Option<String>>>,
     /// DM receipt status per peer: (`source_peer`, timestamp)
     pub dm_receipts: HashMap<String, (String, f64)>,
+    /// Wire ids of our own sent DMs a recipient marked as read (kind-2).
+    pub dm_seen: std::collections::HashSet<String>,
     /// Peer IDs currently showing a live typing indicator (US-009).
     pub typing_peer_ids: std::collections::HashSet<String>,
     /// Current input text in message box
@@ -238,6 +240,7 @@ impl TuiRenderState {
             dm_messages: BTreeMap::new(),
             dm_message_ids: BTreeMap::new(),
             dm_receipts: HashMap::new(),
+            dm_seen: std::collections::HashSet::new(),
             typing_peer_ids: std::collections::HashSet::new(),
             group_summaries: Vec::new(),
             group_messages: BTreeMap::new(),
@@ -472,8 +475,8 @@ mod helpers;
 use helpers::contacts_for_peers;
 pub use helpers::{
     broadcast_receipt_prefix, calc_visible_list_items, calc_visible_strings, count_lines,
-    dm_receipt_prefix, get_tab_content, list_item_lines, max_list_scroll_offset, reaction_suffix,
-    reveal_list_item_offset, row_to_visible_index, selected_visible_index,
+    dm_receipt_prefix, dm_seen_suffix, get_tab_content, list_item_lines, max_list_scroll_offset,
+    reaction_suffix, reveal_list_item_offset, row_to_visible_index, selected_visible_index,
 };
 
 #[cfg(test)]

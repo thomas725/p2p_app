@@ -403,6 +403,14 @@ fn settings_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
             "no"
         }
     )));
+    settings.push(SettingsLine::plain(format!(
+        "Read receipts: {}  (v to toggle)",
+        if crate::settings::read_receipts_enabled() {
+            "yes"
+        } else {
+            "no"
+        }
+    )));
     settings.push(SettingsLine::plain(""));
     render_network_peers(&mut settings, state);
     settings

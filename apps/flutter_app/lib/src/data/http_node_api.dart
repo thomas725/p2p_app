@@ -1028,6 +1028,28 @@ class HttpNodeApi implements NodeApi {
   }
 
   @override
+  Future<bool> getReadReceipts() async =>
+      await _call('getReadReceipts') as bool;
+
+  @override
+  Future<void> setReadReceipts({required bool enabled}) async {
+    await _call('setReadReceipts', {'enabled': enabled});
+  }
+
+  @override
+  Future<bool> markDmSeen({
+    required String peerId,
+    required String msgId,
+  }) async =>
+      await _call('markDmSeen', {'peerId': peerId, 'msgId': msgId}) as bool;
+
+  @override
+  Future<List<String>> dmSeenMessageIds({required List<String> msgIds}) async =>
+      ((await _call('dmSeenMessageIds', {'msgIds': msgIds})) as List<dynamic>)
+          .whereType<String>()
+          .toList();
+
+  @override
   Future<String> dhtModeLabel({required String mode}) =>
       _dhtModeLabelMemo.loadMemoized(
         mode,

@@ -860,6 +860,44 @@ class FakeNodeApi implements NodeApi {
   /// read back without stubbing.
   bool lanOnly = false;
 
+  /// In-memory read-receipts toggle; [setReadReceipts] updates it, and
+  /// [markDmSeen] records the call so a test can assert the policy.
+  bool readReceipts = false;
+
+  /// PeerId/msgId pairs [markDmSeen] was called with, in call order.
+  final List<(String, String)> markDmSeenCalls = [];
+
+  @override
+  Future<bool> getReadReceipts() async {
+    _record('getReadReceipts');
+    return readReceipts;
+  }
+
+  @override
+  Future<void> setReadReceipts({required bool enabled}) async {
+    _record('setReadReceipts', enabled);
+    readReceipts = enabled;
+  }
+
+  @override
+  Future<bool> markDmSeen({
+    required String peerId,
+    required String msgId,
+  }) async {
+    _record('markDmSeen', msgId);
+    markDmSeenCalls.add((peerId, msgId));
+    return readReceipts;
+  }
+
+  /// Wire ids the fake reports as seen by [dmSeenMessageIds]; tests seed it.
+  Set<String> seenMessageIds = {};
+
+  @override
+  Future<List<String>> dmSeenMessageIds({required List<String> msgIds}) async {
+    _record('dmSeenMessageIds', msgIds.length);
+    return msgIds.where(seenMessageIds.contains).toList();
+  }
+
   @override
   Future<bool> getLanOnly() async {
     _record('getLanOnly');

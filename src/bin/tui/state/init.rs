@@ -44,6 +44,7 @@ impl AppState {
             message_db_ids: data.message_db_ids,
             broadcast_receipts: data.broadcast_receipts,
             dm_receipts: data.dm_receipts,
+            dm_seen: data.dm_seen,
             peers: data.peers,
             group_summaries: data.groups,
             own_nickname,

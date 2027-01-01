@@ -115,6 +115,21 @@ Future<bool> getLanOnly() => RustLib.instance.api.crateApiNodeGetLanOnly();
 Future<void> setLanOnly({required bool enabled}) =>
     RustLib.instance.api.crateApiNodeSetLanOnly(enabled: enabled);
 
+/// Whether read receipts (kind-2 "seen") are enabled. Off by default; both
+/// frontends show this as the Settings privacy toggle.
+Future<bool> getReadReceipts() =>
+    RustLib.instance.api.crateApiNodeGetReadReceipts();
+
+/// Enable or disable sending read receipts (Settings privacy toggle).
+///
+/// Applies immediately: the API layer consults the persisted flag before
+/// queueing any "seen" receipt. Incoming receipts are recorded either way.
+///
+/// # Errors
+/// Returns an error if the database write fails.
+Future<void> setReadReceipts({required bool enabled}) =>
+    RustLib.instance.api.crateApiNodeSetReadReceipts(enabled: enabled);
+
 /// DHT/discovery mode (`off`, `public`, or `private`).
 Future<String> getDhtMode() => RustLib.instance.api.crateApiNodeGetDhtMode();
 

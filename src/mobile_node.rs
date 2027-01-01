@@ -94,7 +94,9 @@ pub struct ChatMessage {
     pub attachment: Option<MobileAttachment>,
     /// True when the body arrived sealed end to end (US-042).
     pub encrypted: bool,
-    /// True once a recipient acknowledged this (outgoing) message.
+    /// True once a recipient acknowledged this (outgoing) message. A kind-2
+    /// read receipt lands here too (a read implies delivery); the "seen"
+    /// distinction is answered by [`crate::api::dm_seen_message_ids`].
     pub confirmed: bool,
     /// True when the body was edited locally after sending (US-005).
     pub edited: bool,

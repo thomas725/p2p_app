@@ -67,7 +67,9 @@ class ChatMessage {
   /// True when the body arrived sealed end to end (US-042).
   final bool encrypted;
 
-  /// True once a recipient acknowledged this (outgoing) message.
+  /// True once a recipient acknowledged this (outgoing) message. A kind-2
+  /// read receipt lands here too (a read implies delivery); the "seen"
+  /// distinction is answered by [`crate::api::dm_seen_message_ids`].
   final bool confirmed;
 
   /// True when the body was edited locally after sending (US-005).

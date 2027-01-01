@@ -185,6 +185,40 @@ void main() {
       ),
     );
     expect(find.byIcon(Icons.done_all), findsOneWidget);
+    expect(find.byIcon(Icons.visibility_outlined), findsNothing);
+  });
+
+  testWidgets('own seen bubbles show the seen eye beside the tick', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MessageBubble(
+            message: chatMessage(confirmed: true),
+            isOwn: true,
+            seen: true,
+          ),
+        ),
+      ),
+    );
+    expect(find.byIcon(Icons.done_all), findsOneWidget);
+    expect(find.byIcon(Icons.visibility_outlined), findsOneWidget);
+  });
+
+  testWidgets('incoming seen bubbles never show the seen eye', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: MessageBubble(
+            message: chatMessage(confirmed: true, peerId: 'peer-abc'),
+            isOwn: false,
+            seen: true,
+          ),
+        ),
+      ),
+    );
+    expect(find.byIcon(Icons.visibility_outlined), findsNothing);
   });
 
   testWidgets('unconfirmed and incoming bubbles show no tick', (tester) async {

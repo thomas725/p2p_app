@@ -3,7 +3,7 @@
 use crate::tui_render::{bordered_block, render_unread_banner};
 use crate::tui_render_state::{
     TuiRenderState, broadcast_receipt_prefix, calc_visible_list_items, dm_receipt_prefix,
-    reaction_suffix, selected_visible_index,
+    dm_seen_suffix, reaction_suffix, selected_visible_index,
 };
 use ratatui::{
     layout::{Constraint, Direction, Layout, Rect},
@@ -203,8 +203,9 @@ fn render_dm_conversation_pane(
                 .and_then(|ids| ids.get(global_idx))
                 .and_then(|id| id.as_deref());
             let prefix = dm_receipt_prefix(msg_id, &state.dm_receipts);
+            let seen = dm_seen_suffix(msg_id, &state.dm_seen);
             let reactions = reaction_suffix(msg_id, &state.reactions);
-            ListItem::new(format!("{prefix}{m}{reactions}"))
+            ListItem::new(format!("{prefix}{m}{seen}{reactions}"))
         })
         .collect();
 

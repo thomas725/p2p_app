@@ -27,9 +27,7 @@ pub(super) async fn process_swarm_event(
             drop(s);
         }
         SwarmEvent::DirectMessage(msg) => {
-            let mut s = state.lock().await;
-            handle_incoming_message(&mut s, msg, true);
-            drop(s);
+            handle_incoming_dm(state, swarm_cmd_tx, msg).await;
         }
         SwarmEvent::GroupMessage(msg) => handle_group_message(state, msg).await,
         SwarmEvent::GroupInvite {
@@ -485,6 +483,35 @@ pub(super) async fn handle_group_invite(
     set_popup(state, p2p_app::fmt::group_joined_notice(&display_name)).await;
 }
 
+/// Apply one inbound DM. Read receipts (opt-in, kind 2): when the message
+/// lands while its conversation tab is open, the newest row has been seen and
+/// the receipt command is queued (the privacy toggle gates the actual send).
+async fn handle_incoming_dm(
+    state: &SharedState,
+    swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
+    msg: p2p_app::MessageEvent,
+) {
+    let seen_candidate = (msg.peer_id.clone(), msg.msg_id.clone());
+    let mut s = state.lock().await;
+    let tab_is_this_dm = matches!(
+        s.dynamic_tabs.tab_index_to_content(s.active_tab),
+        p2p_app::tui_tabs::TabContent::Direct(ref peer) if *peer == seen_candidate.0
+    );
+    handle_incoming_message(&mut s, msg, true);
+    drop(s);
+    if tab_is_this_dm
+        && let Some(msg_id) = seen_candidate.1
+        && p2p_app::settings::read_receipts_enabled()
+    {
+        let _ = swarm_cmd_tx
+            .send(SwarmCommand::SendSeenReceipt {
+                peer_id: seen_candidate.0,
+                msg_id,
+            })
+            .await;
+    }
+}
+
 /// Receipt ack or read receipt: destructure and delegate. The event's kind
 /// is authoritative (0 broadcast ack, 1 DM ack, 2 read receipt).
 async fn handle_receipt_event(swarm_event: SwarmEvent, state: &SharedState) {
@@ -501,8 +528,9 @@ async fn handle_receipt_event(swarm_event: SwarmEvent, state: &SharedState) {
 
 /// Receipt ack or read receipt: update the in-memory reply state, then persist
 /// it to the DB. The event's `kind` is authoritative (0 broadcast ack, 1 DM
-/// ack, 2 read receipt); the in-memory confirmed tick only applies to
-/// delivery kinds — a "seen" receipt marks the row read, not re-confirmed.
+/// ack, 2 read receipt); a read implies delivery, so kind-2 rows tick the
+/// confirmed marker *and* land in the `dm_seen` set that drives the
+/// "(seen)" suffix.
 pub(super) async fn handle_receipt(
     state: &SharedState,
     peer_id: String,
@@ -512,9 +540,10 @@ pub(super) async fn handle_receipt(
     let mut s = state.lock().await;
     let at = p2p_app::current_timestamp();
 
-    let is_dm = kind == p2p_app::messages::RECEIPT_KIND_DELIVERY_DM;
-    if kind != p2p_app::messages::RECEIPT_KIND_SEEN {
-        apply_receipt_to_state(&mut s, &ack_for, &peer_id, at, is_dm);
+    let is_dm = kind != p2p_app::messages::RECEIPT_KIND_DELIVERY_BROADCAST;
+    apply_receipt_to_state(&mut s, &ack_for, &peer_id, at, is_dm);
+    if kind == p2p_app::messages::RECEIPT_KIND_SEEN {
+        s.dm_seen.insert(ack_for.clone());
     }
     drop(s);
     let _ = p2p_app::save_receipt(&ack_for, &peer_id, kind, at);
