@@ -17,6 +17,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2027-01-01_message_history_search.md](2027-01-01_message_history_search.md) | Conversation-scoped message search in Rust core + TUI/Flutter/web with jump-to-row | 2027-01-01 |
 | [2027-01-01_swarm_e2e_db_isolation.md](2027-01-01_swarm_e2e_db_isolation.md) | Per-test temp DBs for the swarm spawn-handler lane (root cause of the e2e DM-timeout flake) | 2027-01-01 |
 | [2027-01-01_chat_transcript_export.md](2027-01-01_chat_transcript_export.md) | Rust-owned text transcript export wired to FRB/web/TUI (Ctrl+X) and Flutter | 2027-01-01 |
+| [2027-01-01_attachment_pull_resume.md](2027-01-01_attachment_pull_resume.md) | Resumable `.part` partials: chunk-aligned resume + GC keeps referenced progress | 2027-01-01 |
 | [2026-08-29_tui_peerinfo_tab_and_peer_table.md](2026-08-29_tui_peerinfo_tab_and_peer_table.md) | TUI PeerInfo tab + the sortable peer table | 2026-08-29 |
 | [2026-09-01_tui_polish_and_peer_perf.md](2026-09-01_tui_polish_and_peer_perf.md) | ConnectedTracker, paging, stateful `Table`, display-name memoization | 2026-09-01 |
 | [2026-09-02_mobile_frb_flutter_parity.md](2026-09-02_mobile_frb_flutter_parity.md) | Sortable peer table, single-round-trip stats, FRB 2.13.0 | 2026-09-02 |
