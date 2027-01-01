@@ -146,8 +146,6 @@ own archive entries.
 
 From the 2027-01-01 gap analysis above (context there):
 
-- [ ] **Read receipts (opt-in)** — receipt plumbing already exists
-  (kinds 0/1); add a "seen" kind with a privacy toggle in Settings.
 - [ ] **Group delivery indicators** — group rows hardcode
   `ChatMessage.confirmed = false`; per-member acks would need a group ack
   payload on the group topic.
