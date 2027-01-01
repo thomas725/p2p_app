@@ -195,6 +195,38 @@ fn build_test_swarm_with_db_identity() -> (libp2p::Swarm<p2p_app::AppBehaviour>,
     build_test_swarm_with_identity(keypair)
 }
 
+/// Isolated per-test database for the spawn-handler e2e lane.
+///
+/// The spawn-handler tests run in parallel; without this they all resolve the
+/// *default* DB (a shared `sqlite_1.db` in the repo root) and the SQLite write
+/// contention starves the DM retry/outbox bookkeeping ("failed to read DM
+/// attempt count"), which surfaces as delivery-wait timeouts. Each test gets
+/// its own temp DB instead. The plain `#[tokio::test]` runtime is
+/// current-thread, so the spawned handler task stays on this thread and sees
+/// the thread-local URL; the guard resets the URL on exit because the test
+/// harness reuses threads. Keep the guard first in the test body: the
+/// `build_test_swarm_with_db_identity` tests read the identity from the DB.
+struct IsolatedSwarmDb {
+    _dir: tempfile::TempDir,
+}
+
+impl IsolatedSwarmDb {
+    fn init() -> Self {
+        let dir = tempfile::TempDir::new().expect("temp dir for swarm test db");
+        let db_path = dir.path().join("swarm-test.db");
+        p2p_app::db::set_db_url(db_path.to_str().expect("utf8 db path"));
+        p2p_app::db::init_database().expect("init swarm test db");
+        Self { _dir: dir }
+    }
+}
+
+impl Drop for IsolatedSwarmDb {
+    fn drop(&mut self) {
+        p2p_app::db::release_db_lock();
+        p2p_app::db::reset_db_url();
+    }
+}
+
 /// Connect two swarms, subscribe to the chat topic, and wait for the gossipsub
 /// subscription handshake to complete.
 async fn connect_swarms(
@@ -299,6 +331,7 @@ async fn connect_swarms(
 
 #[tokio::test]
 async fn test_spawn_handler_broadcast_message() {
+    let _db = IsolatedSwarmDb::init();
     let (mut swarm_a, peer_a) = build_test_swarm();
     let (mut swarm_b, peer_b) = build_test_swarm();
 
@@ -336,6 +369,7 @@ async fn test_spawn_handler_broadcast_message() {
 
 #[tokio::test]
 async fn test_spawn_handler_direct_message() {
+    let _db = IsolatedSwarmDb::init();
     let (mut swarm_a, peer_a) = build_test_swarm();
     // The receiver's swarm identity must match the DB identity used to open
     // the US-042 envelope.
@@ -386,6 +420,7 @@ async fn test_spawn_handler_direct_message() {
 /// in the outbox, delivered when the peers reconnect, and cleared on the ack.
 #[tokio::test]
 async fn test_spawn_handler_dm_store_and_forward_on_reconnect() {
+    let _db = IsolatedSwarmDb::init();
     let (swarm_a, _peer_a) = build_test_swarm();
     let (mut swarm_b, peer_b) = build_test_swarm_with_db_identity();
 
@@ -490,6 +525,7 @@ async fn test_spawn_handler_dm_store_and_forward_on_reconnect() {
 /// silently dropped.
 #[tokio::test]
 async fn test_spawn_handler_nickname_only_dm_surfaces() {
+    let _db = IsolatedSwarmDb::init();
     let (mut swarm_a, peer_a) = build_test_swarm();
     let (mut swarm_b, peer_b) = build_test_swarm();
 
@@ -532,6 +568,7 @@ async fn test_spawn_handler_nickname_only_dm_surfaces() {
 /// a `Receipt` event on the sender's side.
 #[tokio::test]
 async fn test_spawn_handler_direct_message_receipt() {
+    let _db = IsolatedSwarmDb::init();
     let (mut swarm_a, peer_a) = build_test_swarm();
     // B opens the sealed DM before replying with the delivery ack.
     let (mut swarm_b, peer_b) = build_test_swarm_with_db_identity();
@@ -589,6 +626,7 @@ async fn test_spawn_handler_direct_message_receipt() {
 /// should surface as a `Receipt` event for the original broadcaster.
 #[tokio::test]
 async fn test_spawn_handler_broadcast_receipt() {
+    let _db = IsolatedSwarmDb::init();
     let (mut swarm_a, peer_a) = build_test_swarm();
     let (mut swarm_b, peer_b) = build_test_swarm();
 
@@ -644,6 +682,7 @@ async fn test_spawn_handler_broadcast_receipt() {
 /// and the frontend gets decoded PCM with the authenticated peer/call ids.
 #[tokio::test]
 async fn test_spawn_handler_call_media_roundtrip() {
+    let _db = IsolatedSwarmDb::init();
     let (mut swarm_a, peer_a) = build_test_swarm();
     let (mut swarm_b, peer_b) = build_test_swarm();
     connect_swarms(&mut swarm_a, &peer_a, &mut swarm_b, &peer_b).await;
@@ -768,6 +807,7 @@ async fn expect_share_update(
 async fn test_spawn_handler_share_offer_manifest_and_revision_retry() {
     use p2p_app::shares::{self, ShareKind, ShareManifest};
 
+    let _db = IsolatedSwarmDb::init();
     let (mut swarm_a, peer_a) = build_test_swarm();
     let (mut swarm_b, peer_b) = build_test_swarm();
     connect_swarms(&mut swarm_a, &peer_a, &mut swarm_b, &peer_b).await;
@@ -1158,6 +1198,7 @@ fn test_share_blob_pull_applies_with_separate_node_databases() {
 /// ignored: no request is sent and the handler keeps running.
 #[tokio::test]
 async fn test_send_dm_invalid_peer_id_is_ignored() {
+    let _db = IsolatedSwarmDb::init();
     let (swarm, _peer_id) = build_test_swarm();
     let (handle, _event_rx, cmd_tx) = spawn_swarm_handler(swarm, CHAT_TOPIC.to_string());
 
@@ -1196,6 +1237,7 @@ async fn test_send_dm_invalid_peer_id_is_ignored() {
 /// gossipsub, which the handler logs and otherwise ignores.
 #[tokio::test]
 async fn test_publish_with_no_peers_logs_error_and_continues() {
+    let _db = IsolatedSwarmDb::init();
     let (swarm, _peer_id) = build_test_swarm();
     let (handle, _event_rx, cmd_tx) = spawn_swarm_handler(swarm, "unsubscribed-topic".to_string());
 
@@ -1235,6 +1277,7 @@ async fn test_publish_with_no_peers_logs_error_and_continues() {
 /// bound the wait with a timeout rather than asserting a specific outcome.
 #[tokio::test]
 async fn test_handler_survives_command_sender_drop() {
+    let _db = IsolatedSwarmDb::init();
     let (swarm, _peer_id) = build_test_swarm();
     let (handle, _event_rx, cmd_tx) = spawn_swarm_handler(swarm, CHAT_TOPIC.to_string());
 
