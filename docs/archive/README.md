@@ -20,6 +20,7 @@ record. Every file carries an `ARCHIVED` banner at the top.
 | [2027-01-01_attachment_pull_resume.md](2027-01-01_attachment_pull_resume.md) | Resumable `.part` partials: chunk-aligned resume + GC keeps referenced progress | 2027-01-01 |
 | [2027-01-01_read_receipts.md](2027-01-01_read_receipts.md) | Opt-in kind-2 read receipts ("seen") with a Rust-owned privacy toggle, wired to TUI/Flutter/web | 2027-01-01 |
 | [2027-01-01_group_delivery_receipts.md](2027-01-01_group_delivery_receipts.md) | Group delivery/read receipts (kinds 3/4) on the group topic; group rows finally tick | 2027-01-01 |
+| [2027-01-01_attachment_thumbnails.md](2027-01-01_attachment_thumbnails.md) | Rust-decided image thumbnails above Flutter attachment chips (TUI chip-only) | 2027-01-01 |
 | [2026-08-29_tui_peerinfo_tab_and_peer_table.md](2026-08-29_tui_peerinfo_tab_and_peer_table.md) | TUI PeerInfo tab + the sortable peer table | 2026-08-29 |
 | [2026-09-01_tui_polish_and_peer_perf.md](2026-09-01_tui_polish_and_peer_perf.md) | ConnectedTracker, paging, stateful `Table`, display-name memoization | 2026-09-01 |
 | [2026-09-02_mobile_frb_flutter_parity.md](2026-09-02_mobile_frb_flutter_parity.md) | Sortable peer table, single-round-trip stats, FRB 2.13.0 | 2026-09-02 |
