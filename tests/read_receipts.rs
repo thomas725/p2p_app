@@ -68,3 +68,27 @@ fn mark_dm_seen_respects_the_privacy_toggle_without_a_node() {
         assert!(err.contains("node not running"), "{err}");
     });
 }
+
+#[test]
+fn group_seen_receipts_are_queryable_and_imply_delivery() {
+    test_utils::with_test_db(|| {
+        let at = p2p_app::current_timestamp();
+        save_receipt("g-seen", "peer-r", RECEIPT_KIND_SEEN_GROUP, at).expect("save group seen");
+        save_receipt("g-acked", "peer-r", RECEIPT_KIND_DELIVERY_GROUP, at).expect("save group ack");
+
+        let seen = seen_message_ids(&["g-seen".into(), "g-acked".into()]).expect("query");
+        assert!(
+            seen.contains("g-seen"),
+            "a kind-4 row is returned by the seen query"
+        );
+        assert!(
+            !seen.contains("g-acked"),
+            "a group delivery ack is not a read receipt"
+        );
+
+        let confirmed =
+            p2p_app::messages::confirmed_message_ids(&["g-seen".into(), "g-acked".into()])
+                .expect("query");
+        assert!(confirmed.contains("g-seen") && confirmed.contains("g-acked"));
+    });
+}
