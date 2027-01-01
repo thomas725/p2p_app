@@ -153,8 +153,6 @@ From the 2027-01-01 gap analysis above (context there):
   payload on the group topic.
 - [ ] **Resume interrupted attachment pulls** — `.part` partials are GC'd at
   the next restart instead of resumed from the last chunk.
-- [ ] **Chat transcript export** (text/JSON) beyond the location GPX export —
-  Rust-owned formatter, both frontends.
 - [ ] **Image thumbnails in Flutter chat bubbles** (TUI stays chip-only).
 - [ ] **Rename `peer_id` to `device_id` across code/protocol/storage**: UI labels now say "Device ID" (peer id = per-install/device libp2p identity; user id = account). Rename the internal name everywhere later (Rust fields, DB columns/migrations, wire payloads, FRB/web, TUI/Flutter code, docs) to avoid coder confusion. Big compatibility touch — plan carefully.
 
