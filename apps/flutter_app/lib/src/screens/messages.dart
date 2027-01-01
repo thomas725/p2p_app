@@ -422,6 +422,13 @@ Future<int> _copyMessages(
 int confirmedMessageIndex(List<ChatMessage> messages, String msgId) =>
     messages.indexWhere((m) => m.sent && m.msgId == msgId);
 
+/// Whether a receipt kind means "seen/read" (DM kind 2, group kind 4).
+/// Mirrors Rust receipt-kind constants; persistence/semantics stay in Rust.
+bool receiptKindIsSeen(String? content) {
+  final kind = int.tryParse(content ?? '');
+  return kind == 2 || kind == 4;
+}
+
 /// Toggle [emoji] on the row with [msgId] through Rust and replace it with the
 /// returned canonical chips. The owning [messages] list is mutated in place so
 /// the caller can `setState`. The wire id is the stable target: an in-flight

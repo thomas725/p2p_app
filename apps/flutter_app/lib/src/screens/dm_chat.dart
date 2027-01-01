@@ -365,10 +365,9 @@ class _DmChatScreenState extends State<DmChatScreen>
     }
     if (event.eventType == 'receipt') {
       // The peer acknowledged one of our DMs (or someone acknowledged a
-      // broadcast). A kind-2 receipt ("seen", the opt-in read receipt) marks
-      // the row read instead of re-ticking delivery; anything else confirms.
-      final kind = int.tryParse(event.content ?? '');
-      if (event.msgId != null && kind == 2) {
+      // broadcast). A seen receipt marks the row read instead of re-ticking
+      // delivery; anything else confirms.
+      if (event.msgId != null && receiptKindIsSeen(event.content)) {
         _markSeen(event.msgId!);
       } else if (event.msgId != null) {
         _markConfirmed(event.msgId!);

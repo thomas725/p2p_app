@@ -338,8 +338,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       return;
     }
     if (event.eventType == 'receipt') {
-      final kind = int.tryParse(event.content ?? '');
-      if (event.msgId != null && (kind == 2 || kind == 4)) {
+      if (event.msgId != null && receiptKindIsSeen(event.content)) {
         _markSeen(event.msgId!);
       } else if (event.msgId != null) {
         _markConfirmed(event.msgId!);
