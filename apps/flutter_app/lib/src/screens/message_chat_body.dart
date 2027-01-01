@@ -63,11 +63,36 @@ class MessageChatBody extends StatefulWidget {
   final void Function(String)? onLocationLinkError;
 
   @override
-  State<MessageChatBody> createState() => _MessageChatBodyState();
+  State<MessageChatBody> createState() => MessageChatBodyState();
 }
 
-class _MessageChatBodyState extends State<MessageChatBody> {
+/// Public so chat screens can hold a `GlobalKey<MessageChatBodyState>` and
+/// scroll to a searched message (`jumpToMessage`).
+class MessageChatBodyState extends State<MessageChatBody> {
   String? _unreadLabel;
+
+  /// One GlobalKey per loaded message row, keyed by the DB row id so a
+  /// search hit (which carries the same id) can be revealed with
+  /// `Scrollable.ensureVisible`. Pruned in [build] to the live rows.
+  final Map<int, GlobalKey> _bubbleKeys = {};
+
+  /// Ids that already received their key in this build pass (see
+  /// [build]: duplicate ids must not share one GlobalKey).
+  final Set<int> _keyedIds = {};
+
+  /// Scroll the conversation to the row with DB id [messageId], if loaded.
+  ///
+  /// Used by the search flow: a hit's `messageId` is the same row id the
+  /// loaded history carries. Rows outside the loaded window are a no-op.
+  void jumpToMessage(int messageId) {
+    final target = _bubbleKeys[messageId]?.currentContext;
+    if (target == null) return;
+    Scrollable.ensureVisible(
+      target,
+      duration: const Duration(milliseconds: 250),
+      alignment: 0.3,
+    );
+  }
 
   @override
   void initState() {
@@ -158,6 +183,14 @@ class _MessageChatBodyState extends State<MessageChatBody> {
   Widget _messagesView() {
     if (widget.loading) return const Center(child: CircularProgressIndicator());
     final messages = widget.messages;
+    // Drop GlobalKeys for rows that left the loaded window (history reload,
+    // local delete) so the jump registry never outgrows the live list.
+    final liveIds = messages.map((m) => m.id).toSet();
+    _bubbleKeys.removeWhere((id, _) => !liveIds.contains(id));
+    // A conversation can transiently hold two rows with the same id (a live
+    // optimistic row plus its DB copy). Only the first occurrence gets a
+    // GlobalKey; a repeated id must never mount one key twice.
+    _keyedIds.clear();
     if (messages.isEmpty) {
       return Center(
         child: Text(
@@ -183,24 +216,30 @@ class _MessageChatBodyState extends State<MessageChatBody> {
     final message = widget.messages[i];
     final canReact =
         widget.onReact != null && message.msgId?.isNotEmpty == true;
-    return MessageBubble(
-      message: message,
-      isOwn: message.peerId == null,
-      selected: widget.selectedIndices.contains(i),
-      selectionMode: widget.selectionMode,
-      onDoubleTap: () => widget.onBubbleDoubleTap(i),
-      onTap: () => widget.onBubbleTap(i),
-      onBodyTap: !widget.selectionMode && widget.onBubbleBodyTap != null
-          ? () => widget.onBubbleBodyTap!(message)
-          : null,
-      onOpenPeerInfo: widget.onOpenPeerInfo,
-      onOpenAttachment: widget.onOpenAttachment == null
-          ? null
-          : () => widget.onOpenAttachment!(message),
-      onReact: canReact
-          ? (emoji) => widget.onReact!(message.msgId!, emoji)
-          : null,
-      onLocationLinkError: widget.onLocationLinkError,
+    final GlobalKey? bubbleKey = _keyedIds.add(message.id)
+        ? _bubbleKeys.putIfAbsent(message.id, GlobalKey.new)
+        : null;
+    return KeyedSubtree(
+      key: bubbleKey,
+      child: MessageBubble(
+        message: message,
+        isOwn: message.peerId == null,
+        selected: widget.selectedIndices.contains(i),
+        selectionMode: widget.selectionMode,
+        onDoubleTap: () => widget.onBubbleDoubleTap(i),
+        onTap: () => widget.onBubbleTap(i),
+        onBodyTap: !widget.selectionMode && widget.onBubbleBodyTap != null
+            ? () => widget.onBubbleBodyTap!(message)
+            : null,
+        onOpenPeerInfo: widget.onOpenPeerInfo,
+        onOpenAttachment: widget.onOpenAttachment == null
+            ? null
+            : () => widget.onOpenAttachment!(message),
+        onReact: canReact
+            ? (emoji) => widget.onReact!(message.msgId!, emoji)
+            : null,
+        onLocationLinkError: widget.onLocationLinkError,
+      ),
     );
   }
 

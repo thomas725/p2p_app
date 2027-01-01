@@ -128,6 +128,16 @@ abstract class NodeApi {
     required int limit,
   });
 
+  /// Search this conversation's stored history (scope: [groupId] wins, then
+  /// [peerId], both null means the broadcast chat). Results are fully
+  /// Rust-formatted display rows; a blank query returns no rows.
+  Future<List<ChatSearchResult>> searchChatMessages({
+    String? peerId,
+    String? groupId,
+    required String query,
+    int limit = 100,
+  });
+
   /// Locally hide one sent message (broadcast/DM when [isGroup] is false,
   /// group message when it is true). This is a tombstone on this device only:
   /// no retraction is sent and other peers keep their copy.

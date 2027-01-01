@@ -20,6 +20,7 @@ part 'broadcast_chat.dart';
 part 'message_input_bar.dart';
 part 'message_chat_body.dart';
 part 'message_bubble.dart';
+part 'chat_search_dialog.dart';
 
 // ────────────────────────────────────────────────────────────────────────────
 // Shared chat-list behavior (at-bottom tracking, unread counting, selection)

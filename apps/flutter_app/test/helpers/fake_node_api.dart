@@ -498,6 +498,24 @@ class FakeNodeApi implements NodeApi {
   /// Returned by [loadDmMessages] when set; otherwise the call throws.
   List<ChatMessage> Function(String peerId, int limit)? loadDmMessagesOverride;
 
+  @override
+  Future<List<ChatSearchResult>> searchChatMessages({
+    String? peerId,
+    String? groupId,
+    required String query,
+    int limit = 100,
+  }) async {
+    _record('searchChatMessages', query);
+    final override = searchChatMessagesOverride;
+    if (override == null) {
+      throw UnimplementedError('set searchChatMessagesOverride in this test');
+    }
+    return override(query);
+  }
+
+  /// Returned by [searchChatMessages] when set; otherwise the call throws.
+  List<ChatSearchResult> Function(String query)? searchChatMessagesOverride;
+
   /// Called by [deleteMessage]. Tests may leave it unset and assert via [calls]
   /// instead; an override is useful for injecting a failure.
   Future<void> Function(int messageId, bool isGroup)? deleteMessageOverride;

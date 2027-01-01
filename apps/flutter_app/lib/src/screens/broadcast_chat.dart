@@ -67,6 +67,9 @@ class BroadcastChat extends StatefulWidget {
 class _BroadcastChatState extends State<BroadcastChat> {
   final _controller = TextEditingController();
 
+  /// Reveals the searched message row (`MessageChatBody.jumpToMessage`).
+  final _chatBodyKey = GlobalKey<MessageChatBodyState>();
+
   @override
   void dispose() {
     _controller.dispose();
@@ -109,6 +112,19 @@ class _BroadcastChatState extends State<BroadcastChat> {
                     ),
                   ),
                   const Spacer(),
+                  IconButton(
+                    key: const Key('broadcast-search'),
+                    icon: const Icon(Icons.search, size: 20),
+                    tooltip: 'Search conversation',
+                    color: cs.onPrimaryContainer,
+                    onPressed: () => unawaited(
+                      showChatSearchDialog(
+                        context,
+                        onJump: (hit) => _chatBodyKey.currentState
+                            ?.jumpToMessage(hit.messageId),
+                      ),
+                    ),
+                  ),
                   if (!widget.serviceRunning)
                     Text(
                       ChatPlaceholders.offline,
@@ -123,6 +139,7 @@ class _BroadcastChatState extends State<BroadcastChat> {
           ),
         ),
         MessageChatBody(
+          key: _chatBodyKey,
           messages: widget.messages,
           scrollController: widget.scrollController,
           loading: false,

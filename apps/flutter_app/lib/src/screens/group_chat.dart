@@ -56,6 +56,9 @@ class _GroupChatScreenState extends State<GroupChatScreen>
   final List<ChatMessage> _messages = [];
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+
+  /// Reveals the searched message row (`MessageChatBody.jumpToMessage`).
+  final _chatBodyKey = GlobalKey<MessageChatBodyState>();
   bool _loading = true;
 
   /// Incremented per initial history load so a reply arriving after the fetch
@@ -393,6 +396,19 @@ class _GroupChatScreenState extends State<GroupChatScreen>
 
   List<Widget> _actions() {
     return [
+      IconButton(
+        key: const Key('group-search'),
+        icon: const Icon(Icons.search),
+        tooltip: 'Search conversation',
+        onPressed: () => unawaited(
+          showChatSearchDialog(
+            context,
+            groupId: _groupId,
+            onJump: (hit) =>
+                _chatBodyKey.currentState?.jumpToMessage(hit.messageId),
+          ),
+        ),
+      ),
       Padding(
         padding: const EdgeInsets.only(right: 16),
         child: Center(
@@ -419,6 +435,7 @@ class _GroupChatScreenState extends State<GroupChatScreen>
       body: Column(
         children: [
           MessageChatBody(
+            key: _chatBodyKey,
             messages: _messages,
             scrollController: _scrollController,
             loading: _loading,

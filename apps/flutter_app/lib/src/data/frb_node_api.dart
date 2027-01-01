@@ -141,6 +141,19 @@ class FrbNodeApi implements NodeApi {
   );
 
   @override
+  Future<List<ChatSearchResult>> searchChatMessages({
+    String? peerId,
+    String? groupId,
+    required String query,
+    int limit = 100,
+  }) => bridge.searchChatMessages(
+    peerId: peerId,
+    groupId: groupId,
+    query: query,
+    limit: PlatformInt64Util.from(limit),
+  );
+
+  @override
   Future<void> deleteMessage({required int messageId, required bool isGroup}) =>
       bridge.deleteMessage(messageId: messageId, isGroup: isGroup);
 

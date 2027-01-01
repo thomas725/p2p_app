@@ -92,6 +92,9 @@ class _DmChatScreenState extends State<DmChatScreen>
 
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
+
+  /// Reveals the searched message row (`MessageChatBody.jumpToMessage`).
+  final _chatBodyKey = GlobalKey<MessageChatBodyState>();
   bool _loading = true;
 
   /// Incremented for every history load. A reply that arrives after an earlier
@@ -645,6 +648,7 @@ class _DmChatScreenState extends State<DmChatScreen>
           if (_broadcasts.isNotEmpty)
             Expanded(flex: 1, child: _buildBroadcastPane()),
           MessageChatBody(
+            key: _chatBodyKey,
             messages: _messages,
             scrollController: _scrollController,
             loading: _loading,
@@ -692,6 +696,19 @@ class _DmChatScreenState extends State<DmChatScreen>
 
   List<Widget> _actions() {
     return [
+      IconButton(
+        key: const Key('dm-search'),
+        icon: const Icon(Icons.search),
+        tooltip: 'Search conversation',
+        onPressed: () => unawaited(
+          showChatSearchDialog(
+            context,
+            peerId: _peerId,
+            onJump: (hit) =>
+                _chatBodyKey.currentState?.jumpToMessage(hit.messageId),
+          ),
+        ),
+      ),
       IconButton(
         key: const Key('dm-location'),
         icon: const Icon(Icons.location_on_outlined),

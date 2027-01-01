@@ -369,6 +369,22 @@ class HttpNodeApi implements NodeApi {
     );
   }
 
+  /// Decode a Rust-built search hit. Every display string (sender label,
+  /// snippet, timestamp) is produced server-side; the web client only reads.
+  static ChatSearchResult chatSearchResultFromJson(dynamic raw) {
+    final m = raw as Map<String, dynamic>;
+    return ChatSearchResult(
+      messageId: m['messageId'] as int,
+      isGroup: m['isGroup'] as bool? ?? false,
+      groupId: m['groupId'] as String?,
+      peerId: m['peerId'] as String?,
+      senderLabel: m['senderLabel'] as String,
+      snippet: m['snippet'] as String,
+      timestamp: m['timestamp'] as String,
+      sent: m['sent'] as bool? ?? false,
+    );
+  }
+
   /// Parse the aggregated reaction chips attached to a JSON message row. The
   /// canonical shape is produced by Rust (`ReactionSummary`), so the web client
   /// only decodes it; it never assembles counts or "mine" flags itself.
@@ -785,6 +801,22 @@ class HttpNodeApi implements NodeApi {
   }) async => _list(
     await _call('loadDmMessages', {'peerId': peerId, 'limit': limit}),
     chatMessageFromJson,
+  );
+
+  @override
+  Future<List<ChatSearchResult>> searchChatMessages({
+    String? peerId,
+    String? groupId,
+    required String query,
+    int limit = 100,
+  }) async => _list(
+    await _call('searchChatMessages', {
+      'peerId': peerId,
+      'groupId': groupId,
+      'query': query,
+      'limit': limit,
+    }),
+    chatSearchResultFromJson,
   );
 
   @override
