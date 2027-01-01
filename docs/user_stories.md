@@ -43,6 +43,12 @@ Open engineering/product work lives in [`backlog.md`](backlog.md).
 - **Reactions:** As a user, I can react to messages with quick/custom emoji and
   see reaction counts update in chat views. (Rust reaction validation/tests;
   Flutter/TUI reaction UI)
+
+- **Read receipts (opt-in):** As a user, I can enable read receipts in Settings
+  and, when enabled, mark DMs/group messages as seen and see read (seen) state
+  in addition to delivery. Read receipts are off by default and no seen receipt
+  is sent while disabled. (Rust receipt kind/policy/query tests; Flutter DM/group
+  seen-tick tests; TUI receipt summary/render tests)
 - **Empty chat states:** As a user, an empty broadcast/DM/group chat shows a
   clear placeholder. (TUI render tests; Flutter chat screens use Rust-owned
   placeholder strings)
