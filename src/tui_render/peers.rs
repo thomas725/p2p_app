@@ -97,7 +97,7 @@ fn contacts_width_rows(
         .collect();
     if start == 0 {
         data_rows.push(crate::tui_helpers::PeerTableRow {
-            peer_id: String::new(),
+            device_id: String::new(),
             display_name: contacts_friends_section_label(friends),
             dm_count: 0,
             broadcast_count: 0,
@@ -107,7 +107,7 @@ fn contacts_width_rows(
     }
     if friend_plan_len == 0 && start <= 1 && 1 < end {
         data_rows.push(crate::tui_helpers::PeerTableRow {
-            peer_id: String::new(),
+            device_id: String::new(),
             display_name: format!("  {CONTACTS_NO_FRIENDS_LABEL}"),
             dm_count: 0,
             broadcast_count: 0,
@@ -118,7 +118,7 @@ fn contacts_width_rows(
     let discovered_header = friends_end;
     if start <= discovered_header && discovered_header < end {
         data_rows.push(crate::tui_helpers::PeerTableRow {
-            peer_id: String::new(),
+            device_id: String::new(),
             display_name: contacts_discovered_section_label(discovered),
             dm_count: 0,
             broadcast_count: 0,
@@ -131,7 +131,7 @@ fn contacts_width_rows(
         && discovered_header.saturating_add(1) < end
     {
         data_rows.push(crate::tui_helpers::PeerTableRow {
-            peer_id: String::new(),
+            device_id: String::new(),
             display_name: format!("  {CONTACTS_NO_DISCOVERED_LABEL}"),
             dm_count: 0,
             broadcast_count: 0,

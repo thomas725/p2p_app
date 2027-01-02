@@ -154,7 +154,7 @@ impl AppState {
     /// the exact device of a selected device row.
     pub fn selected_contact_peer_id(&self) -> Option<String> {
         self.selected_contact_ref()
-            .and_then(|row| row.peer_id(&self.contacts).map(str::to_owned))
+            .and_then(|row| row.device_id(&self.contacts).map(str::to_owned))
     }
 
     /// The contact ID owning the current selection (used to preserve the

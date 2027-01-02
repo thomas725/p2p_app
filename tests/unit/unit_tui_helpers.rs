@@ -306,7 +306,7 @@ fn contact_row_ref_resolves_peer_and_contact_ids() {
         ),
     ];
     assert_eq!(
-        ContactTableRowRef::Contact(0).peer_id(&contacts),
+        ContactTableRowRef::Contact(0).device_id(&contacts),
         Some("a1")
     );
     assert_eq!(
@@ -317,9 +317,9 @@ fn contact_row_ref_resolves_peer_and_contact_ids() {
         contact_idx: 1,
         device_idx: 1,
     };
-    assert_eq!(device.peer_id(&contacts), Some("b2"));
+    assert_eq!(device.device_id(&contacts), Some("b2"));
     assert_eq!(device.contact_id(&contacts), Some("bob"));
-    assert_eq!(ContactTableRowRef::Contact(9).peer_id(&contacts), None);
+    assert_eq!(ContactTableRowRef::Contact(9).device_id(&contacts), None);
 }
 
 #[test]
@@ -381,7 +381,7 @@ fn contact_table_row_maps_device_subrows() {
             device_idx: 0,
         },
     );
-    assert_eq!(device1.peer_id, "b1");
+    assert_eq!(device1.device_id, "b1");
     assert_eq!(device1.display_name, "  Laptop");
     assert_eq!(device1.last_seen, "l1");
     assert_eq!(device1.first_seen, "s1");
@@ -398,7 +398,7 @@ fn contact_table_row_maps_device_subrows() {
             device_idx: 1,
         },
     );
-    assert_eq!(device2.peer_id, "b2");
+    assert_eq!(device2.device_id, "b2");
     assert_eq!(device2.display_name, "  Phone");
     assert_eq!(device2.last_seen, "l2");
 }

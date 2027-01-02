@@ -4,8 +4,8 @@ use crate::types::StringSet;
 
 /// A single row of the peers table, mirroring Flutter's peer list.
 pub struct PeerTableRow {
-    /// Stable peer ID, also the sort tie-breaker.
-    pub peer_id: String,
+    /// Stable device ID, also the sort tie-breaker.
+    pub device_id: String,
     /// Cached display name (local → received → generated petname).
     pub display_name: String,
     /// Number of direct messages exchanged with this peer.
@@ -38,7 +38,7 @@ impl PeerTableRow {
     /// Build a row from the display strings and counts held by the TUI state.
     #[must_use]
     pub fn new(
-        peer_id: &str,
+        device_id: &str,
         display_name: &str,
         dm_count: usize,
         broadcast_count: usize,
@@ -46,7 +46,7 @@ impl PeerTableRow {
         first_seen: &str,
     ) -> Self {
         Self {
-            peer_id: peer_id.to_string(),
+            device_id: device_id.to_string(),
             display_name: display_name.to_string(),
             dm_count,
             broadcast_count,
@@ -75,10 +75,10 @@ pub enum ContactTableRowRef {
 }
 
 impl ContactTableRowRef {
-    /// The peer ID this row targets: the contact's best device, or the exact
+    /// The device ID this row targets: the contact's best device, or the exact
     /// device of a device row.
     #[must_use]
-    pub fn peer_id(self, contacts: &[crate::contacts::ContactRow]) -> Option<&str> {
+    pub fn device_id(self, contacts: &[crate::contacts::ContactRow]) -> Option<&str> {
         match self {
             Self::Contact(idx) => contacts
                 .get(idx)

@@ -41,7 +41,7 @@ pub(in crate::tui) fn handle_peer_row_click(state: &mut AppState, row: u16, req_
         return false;
     };
     if let Some(contact_row) = plan.get(plan_idx)
-        && let Some(peer_id) = contact_row.peer_id(&state.contacts)
+        && let Some(peer_id) = contact_row.device_id(&state.contacts)
     {
         let peer_id = peer_id.to_string();
         state.peer_selection = plan_idx;
