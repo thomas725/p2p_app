@@ -51,7 +51,7 @@ fn settings_peer_row(state: &AppState, peer_id: &str, nth: usize) -> (u16, u16) 
     );
     let (column, lines) = if settings_lines
         .iter()
-        .any(|line| line.peer_id.as_deref() == Some(peer_id))
+        .any(|line| line.device_id.as_deref() == Some(peer_id))
     {
         (settings_rect.x, settings_lines)
     } else {
@@ -60,7 +60,7 @@ fn settings_peer_row(state: &AppState, peer_id: &str, nth: usize) -> (u16, u16) 
     let index = lines
         .iter()
         .enumerate()
-        .filter(|(_, line)| line.peer_id.as_deref() == Some(peer_id))
+        .filter(|(_, line)| line.device_id.as_deref() == Some(peer_id))
         .nth(nth)
         .map_or_else(|| panic!("no Info row for {peer_id}"), |(index, _)| index);
     (
@@ -83,7 +83,7 @@ fn settings_info_row(state: &AppState, prefix: &str) -> u16 {
     );
     let index = info_lines
         .iter()
-        .position(|line| line.text.starts_with(prefix) && line.peer_id.is_none())
+        .position(|line| line.text.starts_with(prefix) && line.device_id.is_none())
         .unwrap_or_else(|| panic!("no informational Info row {prefix:?}"));
     u16::try_from(index.saturating_add(2)).unwrap()
 }

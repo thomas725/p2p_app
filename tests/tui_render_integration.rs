@@ -2092,7 +2092,7 @@ mod render_tests {
             let lines = settings_visual_lines(&state, 120);
             let targets: Vec<&str> = lines
                 .iter()
-                .filter_map(|line| line.peer_id.as_deref())
+                .filter_map(|line| line.device_id.as_deref())
                 .collect();
             assert_eq!(
                 targets,
@@ -2102,7 +2102,7 @@ mod render_tests {
             assert!(
                 lines
                     .iter()
-                    .filter(|line| line.peer_id.is_some())
+                    .filter(|line| line.device_id.is_some())
                     .all(|line| line.text.starts_with("› ")),
                 "every peer row carries Flutter's click affordance"
             );
@@ -2123,7 +2123,7 @@ mod render_tests {
             let lines = settings_visual_lines(&state, 120);
             let peer_line = lines
                 .iter()
-                .find(|line| line.peer_id.as_deref() == Some(peer_id))
+                .find(|line| line.device_id.as_deref() == Some(peer_id))
                 .expect("connected peer row");
 
             let suffix = p2p_app::fmt::peer_id_suffix(peer_id);
@@ -2147,7 +2147,7 @@ mod render_tests {
             let lines = settings_visual_lines(&state, 120);
             let peer_line = lines
                 .iter()
-                .find(|line| line.peer_id.as_deref() == Some(peer_id))
+                .find(|line| line.device_id.as_deref() == Some(peer_id))
                 .expect("connected peer row");
 
             let expected = p2p_app::fmt::short_peer_id(peer_id);
@@ -2168,7 +2168,7 @@ mod render_tests {
             let lines = settings_visual_lines(&state, 20);
             let wrapped: Vec<&p2p_app::tui_render::SettingsLine> = lines
                 .iter()
-                .filter(|line| line.peer_id.as_deref() == Some(peer_id))
+                .filter(|line| line.device_id.as_deref() == Some(peer_id))
                 .collect();
             assert!(
                 wrapped.len() > 1,
@@ -2183,7 +2183,7 @@ mod render_tests {
             assert!(
                 wrapped
                     .iter()
-                    .all(|line| line.peer_id.as_deref() == Some(peer_id)),
+                    .all(|line| line.device_id.as_deref() == Some(peer_id)),
                 "continuation rows stay clickable"
             );
         });
@@ -2210,7 +2210,7 @@ mod render_tests {
                     .find(|line| line.text.starts_with(prefix))
                     .unwrap_or_else(|| panic!("missing {prefix:?} row in {lines:?}"));
                 assert_eq!(
-                    line.peer_id, None,
+                    line.device_id, None,
                     "informational row {prefix:?} must not look clickable"
                 );
             }

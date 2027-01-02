@@ -19,14 +19,14 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 ///
 /// Rendering and mouse hit-testing both consume [`settings_pane_visual_lines`]
 /// at the same widths, so a wrapped peer row stays clickable on every line it
-/// occupies. Rows without a `peer_id` are informational and ignore clicks.
+/// occupies. Rows without a `device_id` are informational and ignore clicks.
 /// Section headers are styled distinctly by the renderer.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SettingsLine {
     /// Exact text rendered on this visual row.
     pub text: String,
-    /// Peer whose Peer Info this row opens.
-    pub peer_id: Option<String>,
+    /// Device whose Peer Info this row opens.
+    pub device_id: Option<String>,
     /// Whether this row is a section header (rendered in bold).
     pub section: bool,
 }
@@ -37,7 +37,7 @@ impl SettingsLine {
     pub fn plain(text: impl Into<String>) -> Self {
         Self {
             text: text.into(),
-            peer_id: None,
+            device_id: None,
             section: false,
         }
     }
@@ -47,17 +47,17 @@ impl SettingsLine {
     pub fn section(text: impl Into<String>) -> Self {
         Self {
             text: text.into(),
-            peer_id: None,
+            device_id: None,
             section: true,
         }
     }
 
     /// A peer row, marked with Flutter's `›` affordance.
     #[must_use]
-    pub fn peer(text: impl Into<String>, peer_id: impl Into<String>) -> Self {
+    pub fn peer(text: impl Into<String>, device_id: impl Into<String>) -> Self {
         Self {
             text: text.into(),
-            peer_id: Some(peer_id.into()),
+            device_id: Some(device_id.into()),
             section: false,
         }
     }
@@ -107,7 +107,7 @@ fn push_word(
     has_word: &mut bool,
     line: &SettingsLine,
 ) {
-    let peer_id = line.peer_id.as_ref();
+    let device_id = line.device_id.as_ref();
     let section = line.section;
     let word_width = word.width();
     let separator = usize::from(*has_word);
@@ -128,7 +128,7 @@ fn push_word(
     if *has_word {
         rows.push(SettingsLine {
             text: std::mem::take(current),
-            peer_id: peer_id.cloned(),
+            device_id: device_id.cloned(),
             section,
         });
         *current_width = 0;
@@ -148,7 +148,7 @@ fn push_word(
             if *has_word {
                 rows.push(SettingsLine {
                     text: std::mem::take(current),
-                    peer_id: peer_id.cloned(),
+                    device_id: device_id.cloned(),
                     section,
                 });
             }
@@ -181,7 +181,7 @@ fn wrap_settings_line(line: SettingsLine, width: usize) -> Vec<SettingsLine> {
     // Keep the `› ` affordance with the first wrapped line, just like leading
     // whitespace. Continuation rows keep only the peer target, so the marker is
     // never repeated on every line of a long name.
-    let (prefix, body) = if line.peer_id.is_some() {
+    let (prefix, body) = if line.device_id.is_some() {
         match body.strip_prefix("› ") {
             Some(rest) => (format!("{indent}› "), rest),
             None => (indent, body),
@@ -207,14 +207,14 @@ fn wrap_settings_line(line: SettingsLine, width: usize) -> Vec<SettingsLine> {
     if has_word || !current.is_empty() {
         rows.push(SettingsLine {
             text: current,
-            peer_id: line.peer_id.clone(),
+            device_id: line.device_id.clone(),
             section: line.section,
         });
     }
     if rows.is_empty() {
         rows.push(SettingsLine {
             text: String::new(),
-            peer_id: line.peer_id,
+            device_id: line.device_id,
             section: line.section,
         });
     }
@@ -555,7 +555,7 @@ pub fn settings_click_peer_target(
     };
     lines
         .get(usize::from(mouse_row).saturating_sub(2))
-        .and_then(|line| line.peer_id.clone())
+        .and_then(|line| line.device_id.clone())
 }
 
 fn render_settings_pane(
