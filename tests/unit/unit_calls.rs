@@ -5,7 +5,7 @@ use crate::behavior::{CallSignal, CallSignalKind};
 fn outgoing_session_starts_calling() {
     let s = CallSession::outgoing("peer-1");
     assert_ne!(s.call_id, "");
-    assert_eq!(s.peer_id, "peer-1");
+    assert_eq!(s.device_id, "peer-1");
     assert_eq!(s.state, CallState::Calling);
     assert!(s.is_active());
 }
@@ -14,7 +14,7 @@ fn outgoing_session_starts_calling() {
 fn incoming_session_starts_ringing() {
     let s = CallSession::incoming("c1", "peer-1");
     assert_eq!(s.call_id, "c1");
-    assert_eq!(s.peer_id, "peer-1");
+    assert_eq!(s.device_id, "peer-1");
     assert_eq!(s.state, CallState::Ringing);
     assert!(s.is_active());
 }

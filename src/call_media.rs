@@ -153,8 +153,8 @@ impl JitterBuffer {
 pub struct MediaSession {
     /// Session id minted by the caller; echoed on every frame.
     pub call_id: String,
-    /// Peer this session's audio is exchanged with.
-    pub peer_id: String,
+    /// Device this session's audio is exchanged with.
+    pub device_id: String,
     next_seq: u64,
     muted: bool,
     inbound: JitterBuffer,
@@ -163,10 +163,10 @@ pub struct MediaSession {
 impl MediaSession {
     /// Open a media session for one already-accepted call.
     #[must_use]
-    pub fn new(call_id: String, peer_id: String) -> Self {
+    pub fn new(call_id: String, device_id: String) -> Self {
         Self {
             call_id,
-            peer_id,
+            device_id,
             next_seq: 0,
             muted: false,
             inbound: JitterBuffer::default(),
@@ -179,8 +179,8 @@ impl MediaSession {
     /// foreign peer or a stale call id must never tear down or inject into a
     /// different call's audio.
     #[must_use]
-    pub fn is_for(&self, call_id: &str, peer_id: &str) -> bool {
-        self.call_id == call_id && self.peer_id == peer_id
+    pub fn is_for(&self, call_id: &str, device_id: &str) -> bool {
+        self.call_id == call_id && self.device_id == device_id
     }
 
     /// Mute or unmute outgoing audio (inbound audio is unaffected).

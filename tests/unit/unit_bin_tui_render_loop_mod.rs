@@ -550,7 +550,7 @@ fn test_call_overlay_renders_each_state() {
         let mut s = app_state();
         s.call_session = Some(p2p_app::CallSession {
             call_id: "call-1".to_string(),
-            peer_id: "bob-d1".to_string(),
+            device_id: "bob-d1".to_string(),
             state,
         });
         let text = super::popup::call_overlay_text(&s).expect("overlay text");
@@ -560,7 +560,7 @@ fn test_call_overlay_renders_each_state() {
     let mut s = app_state();
     s.call_session = Some(p2p_app::CallSession {
         call_id: "call-1".to_string(),
-        peer_id: "bob-d1".to_string(),
+        device_id: "bob-d1".to_string(),
         state: p2p_app::CallState::Ended,
     });
     assert_eq!(super::popup::call_overlay_text(&s), None);

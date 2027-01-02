@@ -2411,7 +2411,7 @@ async fn test_call_invite_adopts_ringing_session() {
     .await;
     let session = assert_call_session(&state, Some(p2p_app::CallState::Ringing)).await;
     assert_eq!(session.call_id, "call-1");
-    assert_eq!(session.peer_id, "bob-d1");
+    assert_eq!(session.device_id, "bob-d1");
 }
 
 #[tokio::test]
@@ -2460,7 +2460,7 @@ async fn test_call_invite_retransmit_of_active_call_is_not_rejected() {
     );
     let session = assert_call_session(&state, Some(p2p_app::CallState::Ringing)).await;
     assert_eq!(session.call_id, "live-call");
-    assert_eq!(session.peer_id, "alice-d1");
+    assert_eq!(session.device_id, "alice-d1");
 }
 
 #[tokio::test]
@@ -2468,7 +2468,7 @@ async fn test_call_invite_adopted_after_settled_session() {
     let mut app = test_app_state();
     app.call_session = Some(p2p_app::CallSession {
         call_id: "ended-call".to_string(),
-        peer_id: "alice-d1".to_string(),
+        device_id: "alice-d1".to_string(),
         state: p2p_app::CallState::Ended,
     });
     let state = Arc::new(Mutex::new(app));

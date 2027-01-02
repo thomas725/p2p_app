@@ -83,7 +83,7 @@ pub(super) fn call_overlay_text(state: &AppState) -> Option<String> {
     if !session.is_active() {
         return None;
     }
-    let peer = p2p_app::get_peer_display_name_or_short(&session.peer_id);
+    let peer = p2p_app::get_peer_display_name_or_short(&session.device_id);
     match session.state {
         p2p_app::CallState::Ringing => Some(format!(
             "Incoming call from {peer}\n\

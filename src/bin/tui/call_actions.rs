@@ -212,7 +212,7 @@ pub(super) async fn handle_call_overlay_key(
     };
     let (call_id, peer_id, call_state) = (
         session.call_id.clone(),
-        session.peer_id.clone(),
+        session.device_id.clone(),
         session.state,
     );
     drop(s);

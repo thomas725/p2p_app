@@ -284,7 +284,7 @@ fn send_call_media(
     if session.call_id != call_id {
         return;
     }
-    let Ok(peer) = session.peer_id.parse::<libp2p::PeerId>() else {
+    let Ok(peer) = session.device_id.parse::<libp2p::PeerId>() else {
         return;
     };
     let Some(frame) = session.next_frame(pcm) else {

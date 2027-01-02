@@ -1,6 +1,8 @@
 # `peer_id` → `device_id` rename — migration plan
 
-Status: **plan only** (drafted 2027-01-01). The rename itself is a
+Status: **in progress** (drafted 2027-01-01; stage 1 landed, plus the
+internal call-session slice of stage 2: `CallSession`/`MediaSession` now
+use `device_id`). The rename itself is a
 compatibility-touching change and must not be started as a drive-by. This
 doc records the measured blast radius and the staged order that keeps every
 intermediate tree green and interop-safe.

@@ -616,7 +616,7 @@ async fn test_call_overlay_swallows_wheel_and_tab_click() {
     let mut s = overlay_contacts_state();
     s.call_session = Some(p2p_app::CallSession {
         call_id: "call-mouse".to_string(),
-        peer_id: "bob-d1".to_string(),
+        device_id: "bob-d1".to_string(),
         state: p2p_app::CallState::InCall,
     });
     assert_mouse_is_inert(s, "In call with", 1, |s| {
@@ -3344,7 +3344,7 @@ fn call_state(peer: &str, state: p2p_app::CallState) -> AppState {
     let mut s = test_app_state();
     s.call_session = Some(p2p_app::CallSession {
         call_id: "call-1".to_string(),
-        peer_id: peer.to_string(),
+        device_id: peer.to_string(),
         state,
     });
     s
@@ -3425,7 +3425,7 @@ async fn test_c_key_on_contacts_starts_outgoing_call() {
 
     let s = state.lock().await;
     assert!(s.call_session.is_some());
-    assert_eq!(s.call_session.as_ref().unwrap().peer_id, "bob-d1");
+    assert_eq!(s.call_session.as_ref().unwrap().device_id, "bob-d1");
     assert_eq!(
         s.call_session.as_ref().unwrap().state,
         p2p_app::CallState::Calling
@@ -3487,7 +3487,7 @@ async fn test_c_key_on_peer_info_starts_outgoing_call() {
 
     let s = state.lock().await;
     assert!(s.call_session.is_some());
-    assert_eq!(s.call_session.as_ref().unwrap().peer_id, "bob-d1");
+    assert_eq!(s.call_session.as_ref().unwrap().device_id, "bob-d1");
     drop(s);
     assert_send_call_signal(&mut swarm_cmd_rx, "bob-d1", p2p_app::CallSignalKind::Invite);
 }

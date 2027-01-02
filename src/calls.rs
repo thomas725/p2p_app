@@ -26,7 +26,7 @@ pub enum CallState {
     Ended,
 }
 
-/// A single call session between this install and one peer.
+/// A single call session between this install and one device.
 ///
 /// One session at a time (mirrors the single-slot device-binding prompt). A
 /// default value is `Ended` with empty ids — the "no active call" sentinel.
@@ -34,29 +34,29 @@ pub enum CallState {
 pub struct CallSession {
     /// End-to-end session id (minted by the caller; echoed by every signal).
     pub call_id: String,
-    /// The peer this call is (or was) with.
-    pub peer_id: String,
+    /// The device (libp2p peer) this call is (or was) with.
+    pub device_id: String,
     /// The local side's view of the session.
     pub state: CallState,
 }
 
 impl CallSession {
-    /// Start an outgoing call to `peer_id`, minting a fresh session id.
+    /// Start an outgoing call to `device_id`, minting a fresh session id.
     #[must_use]
-    pub fn outgoing(peer_id: &str) -> Self {
+    pub fn outgoing(device_id: &str) -> Self {
         Self {
             call_id: crate::gen_msg_id(),
-            peer_id: peer_id.to_string(),
+            device_id: device_id.to_string(),
             state: CallState::Calling,
         }
     }
 
-    /// Adopt an incoming invite from `peer_id` into a ringing session.
+    /// Adopt an incoming invite from `device_id` into a ringing session.
     #[must_use]
-    pub fn incoming(call_id: &str, peer_id: &str) -> Self {
+    pub fn incoming(call_id: &str, device_id: &str) -> Self {
         Self {
             call_id: call_id.to_string(),
-            peer_id: peer_id.to_string(),
+            device_id: device_id.to_string(),
             state: CallState::Ringing,
         }
     }
