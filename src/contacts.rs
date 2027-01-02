@@ -93,13 +93,13 @@ pub struct ContactRow {
 }
 
 impl ContactRow {
-    /// Peer ID of the row's most-recently-seen device.
+    /// Device ID of the row's most-recently-seen device.
     ///
     /// Single-device contacts (the common case) return that one device. For
     /// multi-device contacts this is the DM/PeerInfo target until explicit
     /// per-device expand lands.
     #[must_use]
-    pub fn best_device_peer_id(&self) -> Option<&str> {
+    pub fn best_device_id(&self) -> Option<&str> {
         self.device_rows.first().map(|d| d.peer_id.as_str())
     }
 

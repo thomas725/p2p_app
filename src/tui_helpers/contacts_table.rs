@@ -82,7 +82,7 @@ impl ContactTableRowRef {
         match self {
             Self::Contact(idx) => contacts
                 .get(idx)
-                .and_then(crate::contacts::ContactRow::best_device_peer_id),
+                .and_then(crate::contacts::ContactRow::best_device_id),
             Self::Device {
                 contact_idx,
                 device_idx,
