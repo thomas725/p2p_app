@@ -7,7 +7,7 @@ struct DeviceRow {
 }
 
 impl BoundDeviceRow for DeviceRow {
-    fn peer_id(&self) -> &str {
+    fn device_id(&self) -> &str {
         self.peer_id
     }
 
@@ -43,7 +43,10 @@ fn sort_bound_devices_orders_by_peer_then_bound_at() {
         },
     ];
     let sorted = sort_bound_devices(rows);
-    let got: Vec<(&str, &str)> = sorted.iter().map(|r| (r.peer_id(), r.bound_at())).collect();
+    let got: Vec<(&str, &str)> = sorted
+        .iter()
+        .map(|r| (r.device_id(), r.bound_at()))
+        .collect();
     assert_eq!(
         got,
         vec![

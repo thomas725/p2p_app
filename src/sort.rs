@@ -86,20 +86,20 @@ pub fn canonical_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
         .collect()
 }
 
-/// A bound-device row sortable by peer ID then bind timestamp.
+/// A bound-device row sortable by device ID then bind timestamp.
 pub trait BoundDeviceRow {
-    /// Peer/device ID.
-    fn peer_id(&self) -> &str;
+    /// Device ID.
+    fn device_id(&self) -> &str;
     /// Canonical `%Y-%m-%d %H:%M:%S` bind timestamp.
     fn bound_at(&self) -> &str;
 }
 
-/// Sort bound devices by peer ID, then `bound_at`.
+/// Sort bound devices by device ID, then `bound_at`.
 #[must_use]
 pub fn sort_bound_devices<T: BoundDeviceRow>(mut devices: Vec<T>) -> Vec<T> {
     devices.sort_by(|a, b| {
-        a.peer_id()
-            .cmp(b.peer_id())
+        a.device_id()
+            .cmp(b.device_id())
             .then_with(|| a.bound_at().cmp(b.bound_at()))
     });
     devices

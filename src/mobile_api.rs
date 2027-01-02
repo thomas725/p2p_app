@@ -430,7 +430,7 @@ pub fn circuit_listen_addrs(listen_addrs: Vec<String>) -> Vec<String> {
 
 #[flutter_rust_bridge::frb(ignore)]
 impl crate::sort::BoundDeviceRow for MobileDeviceInfo {
-    fn peer_id(&self) -> &str {
+    fn device_id(&self) -> &str {
         &self.peer_id
     }
 
@@ -439,7 +439,7 @@ impl crate::sort::BoundDeviceRow for MobileDeviceInfo {
     }
 }
 
-/// Sort bound devices the way the TUI does: peer ID first, then `bound_at`
+/// Sort bound devices the way the TUI does: device ID first, then `bound_at`
 /// as a stable tie-break. Both keys are compared as strings (peer IDs are
 /// ASCII and `bound_at` is a canonical `%Y-%m-%d %H:%M:%S` timestamp, so
 /// lexicographic order matches chronological order).
