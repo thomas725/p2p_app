@@ -246,7 +246,7 @@ pub fn render_input_section(
         } else {
             "Edit Nickname"
         };
-        format!("{label} ({})", short_peer_id(&state.nickname_peer_id))
+        format!("{label} ({})", short_peer_id(&state.nickname_device_id))
     } else if let Some(preview) = state.reply_preview.as_deref() {
         format!("Reply: {preview}")
     } else {

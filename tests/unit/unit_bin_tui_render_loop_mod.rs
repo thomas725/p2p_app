@@ -249,7 +249,7 @@ fn test_app_state_to_render_state_editing_nickname() {
     let rs = app_state_to_render_state(&state);
     assert!(rs.is_editing_nickname());
     assert!(!rs.is_editing_local_nickname());
-    assert_eq!(rs.nickname_peer_id, "peer-edit");
+    assert_eq!(rs.nickname_device_id, "peer-edit");
 
     // The local-nickname flavor carries the same target but a distinct mode, so
     // the input-section title reads "Local Nickname" instead of "Edit Nickname".
@@ -257,7 +257,7 @@ fn test_app_state_to_render_state_editing_nickname() {
     let rs = app_state_to_render_state(&state);
     assert!(rs.is_editing_nickname());
     assert!(rs.is_editing_local_nickname());
-    assert_eq!(rs.nickname_peer_id, "peer-edit");
+    assert_eq!(rs.nickname_device_id, "peer-edit");
 }
 
 #[test]

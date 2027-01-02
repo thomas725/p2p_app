@@ -1341,7 +1341,7 @@ mod render_tests {
     fn test_render_input_section_titles_nickname_flavors() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::with_sample_data();
-        state.nickname_peer_id = "peer-abcd1234".to_string();
+        state.nickname_device_id = "peer-abcd1234".to_string();
         let tab = TabContent::Chat;
 
         let buffer_text = |terminal: &Terminal<TestBackend>| -> String {
@@ -3469,10 +3469,10 @@ fn test_state_editing_nickname() {
     let mut state = p2p_app::tui_render_state::TuiRenderState::new();
     assert!(!state.is_editing_nickname());
     state.input_mode = p2p_app::InputMode::EditingNickname;
-    state.nickname_peer_id = "peer-1".to_string();
+    state.nickname_device_id = "peer-1".to_string();
     assert!(state.is_editing_nickname());
     assert!(!state.is_editing_local_nickname());
-    assert_eq!(state.nickname_peer_id, "peer-1");
+    assert_eq!(state.nickname_device_id, "peer-1");
 
     // The local-nickname mode counts as a nickname edit too, but is
     // distinguishable so the input-section title can say which flavor it is.

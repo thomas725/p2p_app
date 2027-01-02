@@ -131,7 +131,7 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
         log_messages: get_tui_logs().into_iter().collect(),
         input_mode: state.input_mode,
         message_search: message_search_view(state),
-        nickname_peer_id: state.editing_nickname_peer.clone().unwrap_or_default(),
+        nickname_device_id: state.editing_nickname_peer.clone().unwrap_or_default(),
         contact_nickname_target: state
             .contact_nickname_prompt
             .as_ref()

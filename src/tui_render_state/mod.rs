@@ -80,7 +80,7 @@ pub struct TuiRenderState {
     /// What the shared text input is currently capturing (chat/nickname/group).
     pub input_mode: crate::InputMode,
     /// Peer ID being edited (when `input_mode` is [`crate::InputMode::EditingNickname`])
-    pub nickname_peer_id: String,
+    pub nickname_device_id: String,
     /// Display label of the user contact whose owner-side nickname is being
     /// edited (`None` outside the Contacts-tab nickname prompt).
     pub contact_nickname_target: Option<String>,
@@ -266,7 +266,7 @@ impl TuiRenderState {
             log_messages: VecDeque::new(),
             input_mode: crate::InputMode::Chat,
             message_search: None,
-            nickname_peer_id: String::new(),
+            nickname_device_id: String::new(),
             contact_nickname_target: None,
             mouse_capture: false,
             kitty_keyboard_active: false,
@@ -343,7 +343,7 @@ impl TuiRenderState {
         matches!(self.input_mode, crate::InputMode::EditingShareGrant)
     }
 
-    /// True while the editor sets the local display name of `nickname_peer_id`.
+    /// True while the editor sets the local display name of `nickname_device_id`.
     #[must_use]
     pub const fn is_editing_local_nickname(&self) -> bool {
         matches!(self.input_mode, crate::InputMode::EditingLocalNickname)
