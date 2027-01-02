@@ -107,7 +107,7 @@ pub struct TuiRenderState {
     /// Message IDs for group messages per group
     pub group_message_ids: BTreeMap<String, VecDeque<Option<String>>>,
     /// Sender peer ID for each group message (None = sent by local user)
-    pub group_message_peer_ids: BTreeMap<String, VecDeque<Option<String>>>,
+    pub group_message_device_ids: BTreeMap<String, VecDeque<Option<String>>>,
     /// Scroll state per group chat: (offset, `auto_scroll`)
     pub group_scroll_state: BTreeMap<String, (usize, bool)>,
     /// Unread group messages per group while that chat is scrolled up
@@ -245,7 +245,7 @@ impl TuiRenderState {
             group_summaries: Vec::new(),
             group_messages: BTreeMap::new(),
             group_message_ids: BTreeMap::new(),
-            group_message_peer_ids: BTreeMap::new(),
+            group_message_device_ids: BTreeMap::new(),
             group_scroll_state: BTreeMap::new(),
             group_unread_count: BTreeMap::new(),
             group_selection: 0,

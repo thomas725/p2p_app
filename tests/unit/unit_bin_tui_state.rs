@@ -451,7 +451,7 @@ fn test_delete_prompt_removal_is_scoped_to_dm_and_group() {
         .group_message_db_ids
         .insert("g1".into(), VecDeque::from([Some(13), None]));
     state
-        .group_message_peer_ids
+        .group_message_device_ids
         .insert("g1".into(), VecDeque::from([None, Some("p2".into())]));
 
     assert_eq!(
@@ -477,7 +477,7 @@ fn test_delete_prompt_removal_is_scoped_to_dm_and_group() {
     );
     assert_eq!(state.group_message_db_ids["g1"], VecDeque::from([None]));
     assert_eq!(
-        state.group_message_peer_ids["g1"],
+        state.group_message_device_ids["g1"],
         VecDeque::from([Some("p2".into())])
     );
     assert_eq!(state.dm_message_db_ids["p1"], VecDeque::from([Some(11)]));

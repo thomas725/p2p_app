@@ -135,7 +135,7 @@ impl AppState {
                 .rev()
                 .find_map(|message| message.sender_peer_id.clone()),
             TabContent::GroupChat(group_id) => self
-                .group_message_peer_ids
+                .group_message_device_ids
                 .get(group_id)
                 .and_then(|ids| ids.iter().rev().find_map(Clone::clone)),
             TabContent::Settings => {

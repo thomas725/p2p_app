@@ -33,7 +33,7 @@ pub(super) fn handle_message_click(
             if let Some(rel) = p2p_app::row_to_visible_index(&line_counts, 2, click_row) {
                 let actual_idx = start.saturating_add(rel);
                 if let Some(peer_id) = state
-                    .group_message_peer_ids
+                    .group_message_device_ids
                     .get(group_id)
                     .and_then(|ids| ids.get(actual_idx))
                     .and_then(Clone::clone)

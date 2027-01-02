@@ -64,7 +64,7 @@ impl AppState {
                 if let Some(msgs) = self.group_messages.get_mut(group_id) {
                     let _ = msgs.remove(idx);
                 }
-                if let Some(ids) = self.group_message_peer_ids.get_mut(group_id) {
+                if let Some(ids) = self.group_message_device_ids.get_mut(group_id) {
                     let _ = ids.remove(idx);
                 }
                 if let Some(msgs) = self.group_messages.get(group_id)

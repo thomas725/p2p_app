@@ -8,8 +8,8 @@ render-only `SettingsLine`, the internal `BoundDeviceRow` trait,
 `ContactRow::best_device_id`, `TuiRenderState`'s
 `nickname_device_id`/`typing_device_ids`/`connected_device_ids`/
 `message_device_ids`, the connected-tracker accessors,
-`settings_device_target`, and `settings_click_device_target` now use
-`device_id`). The
+`settings_device_target`, `settings_click_device_target`, and
+`group_message_device_ids` now use `device_id`). The
 rename itself is a
 compatibility-touching change and must not be started as a drive-by. This
 doc records the measured blast radius and the staged order that keeps every

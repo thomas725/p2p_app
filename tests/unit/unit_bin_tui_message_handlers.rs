@@ -704,7 +704,7 @@ fn test_send_group_reports_queue_failure_when_node_channel_closed() {
         );
         assert!(
             state
-                .group_message_peer_ids
+                .group_message_device_ids
                 .get(group_id)
                 .is_none_or(VecDeque::is_empty),
             "queue failure must drop the group peer-id slot too"
@@ -826,7 +826,7 @@ fn test_restore_unsent_group_restores_draft_and_removes_unsent_row() {
     assert_eq!(state.group_messages["grp-1"].len(), 0);
     assert_eq!(state.group_message_ids["grp-1"].len(), 0);
     assert_eq!(state.group_message_db_ids["grp-1"].len(), 0);
-    assert_eq!(state.group_message_peer_ids["grp-1"].len(), 0);
+    assert_eq!(state.group_message_device_ids["grp-1"].len(), 0);
     assert_eq!(state.chat_input.lines().join("\n"), "group msg");
 }
 

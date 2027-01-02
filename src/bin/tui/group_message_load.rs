@@ -80,7 +80,7 @@ pub fn load_group_messages_for(state: &mut AppState, group_id: &str) {
             .group_message_db_ids
             .insert(group_id.to_string(), message_db_ids);
         state
-            .group_message_peer_ids
+            .group_message_device_ids
             .insert(group_id.to_string(), peer_ids);
         state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::GroupChat(
             group_id.to_string(),

@@ -1751,7 +1751,7 @@ async fn test_ctrl_p_in_group_chat_opens_newest_known_sender() {
         "g-1".to_string(),
         std::collections::VecDeque::from([None, None, None]),
     );
-    initial.group_message_peer_ids.insert(
+    initial.group_message_device_ids.insert(
         "g-1".to_string(),
         std::collections::VecDeque::from([
             None,
@@ -4174,7 +4174,7 @@ async fn test_ctrl_e_on_group_with_only_incoming_message_shows_noop_popup() {
         "g-incoming".to_string(),
         std::collections::VecDeque::from([None]),
     );
-    s.group_message_peer_ids.insert(
+    s.group_message_device_ids.insert(
         "g-incoming".to_string(),
         std::collections::VecDeque::from([Some("peer-remote".to_string())]),
     );
@@ -4266,7 +4266,7 @@ async fn test_delete_key_on_group_with_only_incoming_message_shows_noop_popup() 
         "g-incoming".to_string(),
         std::collections::VecDeque::from([None]),
     );
-    s.group_message_peer_ids.insert(
+    s.group_message_device_ids.insert(
         "g-incoming".to_string(),
         std::collections::VecDeque::from([Some("peer-remote".to_string())]),
     );
@@ -4326,7 +4326,7 @@ async fn test_delete_key_arms_prompt_on_dm_and_group_tabs() {
         "g-1".to_string(),
         std::collections::VecDeque::from([Some(11)]),
     );
-    s.group_message_peer_ids
+    s.group_message_device_ids
         .insert("g-1".to_string(), std::collections::VecDeque::from([None]));
     drop(s);
 
@@ -4962,7 +4962,7 @@ fn test_delete_key_then_n_cancels_group_delete() {
                 "g-n".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids
+            s.group_message_device_ids
                 .insert("g-n".to_string(), std::collections::VecDeque::from([None]));
             let state = Arc::new(Mutex::new(s));
             let (swarm_cmd_tx, _) = mpsc::channel(4);
@@ -5023,7 +5023,7 @@ fn test_delete_key_then_esc_cancels_group_delete() {
                 "g-esc".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids.insert(
+            s.group_message_device_ids.insert(
                 "g-esc".to_string(),
                 std::collections::VecDeque::from([None]),
             );
@@ -5168,7 +5168,7 @@ fn test_delete_key_then_enter_deletes_sent_group_message() {
                 "g-flow-enter".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids.insert(
+            s.group_message_device_ids.insert(
                 "g-flow-enter".to_string(),
                 std::collections::VecDeque::from([None]),
             );
@@ -5235,7 +5235,7 @@ fn test_delete_key_then_y_deletes_sent_group_message() {
                 "g-flow".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids.insert(
+            s.group_message_device_ids.insert(
                 "g-flow".to_string(),
                 std::collections::VecDeque::from([None]),
             );
@@ -5302,7 +5302,7 @@ fn test_delete_confirmation_accepts_y_key_for_group() {
                 "g-y".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids
+            s.group_message_device_ids
                 .insert("g-y".to_string(), std::collections::VecDeque::from([None]));
             s.begin_delete_message(
                 saved.id,
@@ -5370,7 +5370,7 @@ fn test_delete_confirmation_accepts_enter_key_for_group() {
                 "g-enter".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids.insert(
+            s.group_message_device_ids.insert(
                 "g-enter".to_string(),
                 std::collections::VecDeque::from([None]),
             );
@@ -5831,7 +5831,7 @@ fn test_ctrl_e_and_enter_replace_group_db_body_without_swarm_traffic() {
                 "g-edit".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids.insert(
+            s.group_message_device_ids.insert(
                 "g-edit".to_string(),
                 std::collections::VecDeque::from([None]),
             );
@@ -5978,7 +5978,7 @@ fn test_delete_confirmation_tombstones_group_row_and_removes_line() {
                 "g-del".to_string(),
                 std::collections::VecDeque::from([Some(saved.id)]),
             );
-            s.group_message_peer_ids.insert(
+            s.group_message_device_ids.insert(
                 "g-del".to_string(),
                 std::collections::VecDeque::from([None]),
             );
@@ -6003,7 +6003,7 @@ fn test_delete_confirmation_tombstones_group_row_and_removes_line() {
             let s = state.lock().await;
             assert_eq!(s.group_messages["g-del"].len(), 0);
             assert_eq!(s.group_message_db_ids["g-del"].len(), 0);
-            assert_eq!(s.group_message_peer_ids["g-del"].len(), 0);
+            assert_eq!(s.group_message_device_ids["g-del"].len(), 0);
             assert!(s.delete_message_prompt.is_none());
         });
     });

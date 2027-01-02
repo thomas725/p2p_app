@@ -242,7 +242,7 @@ pub struct AppState {
     // DB row IDs aligned with group_messages[group_id] / group_message_ids[group_id].
     pub group_message_db_ids: HashMap<String, VecDeque<Option<i32>>>,
     // Sender peer ID for each group message (None = sent by local user).
-    pub group_message_peer_ids: HashMap<String, VecDeque<Option<String>>>,
+    pub group_message_device_ids: HashMap<String, VecDeque<Option<String>>>,
     // Scroll state per group chat: group_id -> (scroll_offset, auto_scroll).
     pub group_scroll_state: HashMap<String, (usize, bool)>,
     // Unread group messages per group while that chat is scrolled up
@@ -640,7 +640,7 @@ impl AppState {
         self.group_messages.remove(group_id);
         self.group_message_ids.remove(group_id);
         self.group_message_db_ids.remove(group_id);
-        self.group_message_peer_ids.remove(group_id);
+        self.group_message_device_ids.remove(group_id);
         self.group_scroll_state.remove(group_id);
         self.group_unread_count.remove(group_id);
         self.reply_drafts.remove(&format!("group:{group_id}"));

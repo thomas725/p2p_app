@@ -180,7 +180,7 @@ fn push_outgoing_group_message_to_state(state: &mut AppState, group: OutgoingGro
         .or_default()
         .push_back(None);
     state
-        .group_message_peer_ids
+        .group_message_device_ids
         .entry(group_id.to_string())
         .or_default()
         .push_back(None);
@@ -192,7 +192,7 @@ fn push_outgoing_group_message_to_state(state: &mut AppState, group: OutgoingGro
     if let Some(ids) = state.group_message_db_ids.get_mut(group_id) {
         trim_history(ids, MAX_MESSAGE_HISTORY);
     }
-    if let Some(ids) = state.group_message_peer_ids.get_mut(group_id) {
+    if let Some(ids) = state.group_message_device_ids.get_mut(group_id) {
         trim_history(ids, MAX_MESSAGE_HISTORY);
     }
     state.invalidate_rendered_selection(&p2p_app::tui_tabs::TabContent::GroupChat(
