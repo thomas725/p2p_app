@@ -47,7 +47,7 @@ async fn handle_enter_key(
             state.chat_input.insert_str("\n");
         }
     } else if matches!(tab_content, p2p_app::tui_tabs::TabContent::Contacts) {
-        if let Some(peer_id) = state.selected_contact_peer_id() {
+        if let Some(peer_id) = state.selected_contact_device_id() {
             load_dm_messages(state, &peer_id);
             let tab_idx = state.open_dm_tab(&peer_id);
             state.switch_to_tab(tab_idx);

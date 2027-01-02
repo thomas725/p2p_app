@@ -9,8 +9,9 @@ render-only `SettingsLine`, the internal `BoundDeviceRow` trait,
 `nickname_device_id`/`typing_device_ids`/`connected_device_ids`/
 `message_device_ids`, the connected-tracker accessors,
 `settings_device_target`, `settings_click_device_target`,
-`group_message_device_ids`, `share_device_ids`, and the
-`selected/share_device_selection` family now use `device_id`). The
+`group_message_device_ids`, `share_device_ids`, the
+`selected/share_device_selection` family, and
+`selected_contact_device_id` now use `device_id`). The
 rename itself is a
 compatibility-touching change and must not be started as a drive-by. This
 doc records the measured blast radius and the staged order that keeps every

@@ -66,7 +66,7 @@ pub(super) async fn start_call_for_tab(
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) {
     if let Some(peer_id) = match tab {
-        p2p_app::tui_tabs::TabContent::Contacts => s.selected_contact_peer_id(),
+        p2p_app::tui_tabs::TabContent::Contacts => s.selected_contact_device_id(),
         p2p_app::tui_tabs::TabContent::PeerInfo(pid) => Some(pid.clone()),
         _ => None,
     } {

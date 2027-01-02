@@ -127,7 +127,7 @@ impl AppState {
         use p2p_app::tui_tabs::TabContent;
 
         match tab {
-            TabContent::Contacts => self.selected_contact_peer_id(),
+            TabContent::Contacts => self.selected_contact_device_id(),
             TabContent::Direct(peer_id) => Some(peer_id.clone()),
             TabContent::Chat => self
                 .messages
@@ -150,9 +150,9 @@ impl AppState {
         }
     }
 
-    /// The peer ID the current selection targets: the contact's best device, or
+    /// The device ID the current selection targets: the contact's best device, or
     /// the exact device of a selected device row.
-    pub fn selected_contact_peer_id(&self) -> Option<String> {
+    pub fn selected_contact_device_id(&self) -> Option<String> {
         self.selected_contact_ref()
             .and_then(|row| row.device_id(&self.contacts).map(str::to_owned))
     }

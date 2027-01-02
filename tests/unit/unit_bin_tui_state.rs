@@ -965,7 +965,7 @@ fn selected_contact_helpers_resolve_device_rows() {
     // Contact row -> best device.
     state.peer_selection = 1;
     assert_eq!(
-        state.selected_contact_peer_id(),
+        state.selected_contact_device_id(),
         Some("bob-Laptop".to_string())
     );
     assert_eq!(state.selected_contact_id(), Some("bob".to_string()));
@@ -973,7 +973,7 @@ fn selected_contact_helpers_resolve_device_rows() {
     // Device row -> that exact device (plan index 2 = Laptop).
     state.peer_selection = 2;
     assert_eq!(
-        state.selected_contact_peer_id(),
+        state.selected_contact_device_id(),
         Some("bob-Laptop".to_string())
     );
     assert_eq!(state.selected_contact_id(), Some("bob".to_string()));
@@ -981,14 +981,14 @@ fn selected_contact_helpers_resolve_device_rows() {
     // Second device row (plan index 3 = Phone).
     state.peer_selection = 3;
     assert_eq!(
-        state.selected_contact_peer_id(),
+        state.selected_contact_device_id(),
         Some("bob-Phone".to_string())
     );
     assert_eq!(state.selected_contact_id(), Some("bob".to_string()));
 
     // Out-of-range selection resolves to nothing.
     state.peer_selection = 99;
-    assert_eq!(state.selected_contact_peer_id(), None);
+    assert_eq!(state.selected_contact_device_id(), None);
 }
 
 // ── load_and_format_messages ───────────────────────────────────────────

@@ -137,7 +137,7 @@ fn send_device_intro_for_tab(
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) {
     let Some(peer_id) = (match tab {
-        TabContent::Contacts => s.selected_contact_peer_id(),
+        TabContent::Contacts => s.selected_contact_device_id(),
         TabContent::PeerInfo(pid) => Some(pid.clone()),
         _ => None,
     }) else {
