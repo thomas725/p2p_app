@@ -7,7 +7,7 @@ pub(super) fn render_popup_text(state: &AppState) -> Option<String> {
         .device_binding_prompt
         .as_ref()
         .map(|p| {
-            let display = p2p_app::get_peer_display_name_or_short(&p.peer_id);
+            let display = p2p_app::get_peer_display_name_or_short(&p.device_id);
             format!(
                 "Link device to my account?\n\
                  \nAllow {display} to join your account as a device?\n\

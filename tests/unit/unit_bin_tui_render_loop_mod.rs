@@ -330,7 +330,7 @@ fn test_device_binding_prompt_renders_and_wins_over_popup() {
 
     // An active device-binding prompt replaces any ad-hoc popup text.
     state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-        peer_id: "12D3Koooprompt-peer".to_string(),
+        device_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1, 2, 3],
     });
     let text = super::popup::render_popup_text(&state).expect("prompt text");
@@ -363,7 +363,7 @@ fn test_device_binding_prompt_shows_resolved_peer_name() {
 
     let mut state = app_state();
     state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-        peer_id: peer_id.to_string(),
+        device_id: peer_id.to_string(),
         device_pubkey: vec![1, 2, 3],
     });
     let text = super::popup::render_popup_text(&state).expect("prompt text");
@@ -387,7 +387,7 @@ fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
         .to_string();
     state.friend_request_prompt = Some(crate::tui::state::FriendRequestPrompt {
         request_id: "req-1".to_string(),
-        peer_id: "12D3Koooprompt-peer".to_string(),
+        device_id: "12D3Koooprompt-peer".to_string(),
         display_label: Some("Alice".to_string()),
         notice: notice.clone(),
     });
@@ -407,7 +407,7 @@ fn test_friend_request_prompt_renders_and_ranks_below_device_binding() {
 
     // A device-binding intro still outranks the friend prompt.
     state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-        peer_id: "12D3Koooprompt-peer".to_string(),
+        device_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1],
     });
     let text = super::popup::render_popup_text(&state).expect("device prompt wins");
@@ -438,7 +438,7 @@ fn test_group_leave_prompt_renders_and_ranks_below_device_binding() {
 
     // An incoming device-binding intro still outranks the leave prompt.
     state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-        peer_id: "12D3Koooprompt-peer".to_string(),
+        device_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1],
     });
     let text = super::popup::render_popup_text(&state).expect("device prompt wins");
@@ -577,7 +577,7 @@ fn test_render_popup_text_call_overlay_beats_popup_and_loses_to_device_prompt() 
 
     // The device-binding prompt outranks the call overlay.
     state.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-        peer_id: "12D3Koooprompt-peer".to_string(),
+        device_id: "12D3Koooprompt-peer".to_string(),
         device_pubkey: vec![1],
     });
     let text = super::popup::render_popup_text(&state).expect("prompt wins over overlay");

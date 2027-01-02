@@ -1,7 +1,7 @@
 //! Prompt and editor state structs for the TUI.
 
 pub struct DeviceBindingPrompt {
-    pub peer_id: String,
+    pub device_id: String,
     pub device_pubkey: Vec<u8>,
 }
 
@@ -9,7 +9,7 @@ pub struct DeviceBindingPrompt {
 #[derive(Clone)]
 pub struct FriendRequestPrompt {
     pub request_id: String,
-    pub peer_id: String,
+    pub device_id: String,
     pub display_label: Option<String>,
     /// Rust-owned notice from the incoming event, including any unverified
     /// account hint. Frontends render it verbatim instead of rebuilding text.

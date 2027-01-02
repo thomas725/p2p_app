@@ -606,7 +606,7 @@ async fn handle_device_binding_intro(state: &SharedState, peer_id: String, devic
     let mut s = state.lock().await;
     if s.device_binding_prompt.is_none() {
         s.device_binding_prompt = Some(super::state::DeviceBindingPrompt {
-            peer_id,
+            device_id: peer_id,
             device_pubkey,
         });
     } else {

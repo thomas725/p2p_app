@@ -1537,7 +1537,7 @@ fn test_process_swarm_event_friend_request_incoming_enqueues_prompt() {
         let s = state.lock().await;
         let prompt = s.friend_request_prompt.as_ref().expect("prompt enqueued");
         assert_eq!(prompt.request_id, "req-1");
-        assert_eq!(prompt.peer_id, "peer-1");
+        assert_eq!(prompt.device_id, "peer-1");
         assert_eq!(prompt.display_label.as_deref(), Some("Alice"));
         assert_eq!(prompt.notice, "Alice wants to connect");
     });
@@ -1934,7 +1934,7 @@ async fn test_friend_request_incoming_queues_behind_active_prompts() {
     {
         let mut s = state.lock().await;
         s.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-            peer_id: "12D3KooWbinding".to_string(),
+            device_id: "12D3KooWbinding".to_string(),
             device_pubkey: vec![1, 2, 3],
         });
     }

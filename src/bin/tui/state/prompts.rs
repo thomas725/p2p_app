@@ -224,7 +224,7 @@ impl AppState {
         }
         let prompt = FriendRequestPrompt {
             request_id,
-            peer_id,
+            device_id: peer_id,
             display_label,
             notice,
         };

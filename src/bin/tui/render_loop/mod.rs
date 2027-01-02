@@ -113,7 +113,7 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
             p.display_label
                 .clone()
                 .filter(|v| !v.trim().is_empty())
-                .unwrap_or_else(|| p2p_app::fmt::peer_id_suffix(&p.peer_id))
+                .unwrap_or_else(|| p2p_app::fmt::peer_id_suffix(&p.device_id))
         }),
         expanded_contact_ids: state.expanded_contact_ids.clone(),
         blocked_peers: state.blocked_peers.clone(),

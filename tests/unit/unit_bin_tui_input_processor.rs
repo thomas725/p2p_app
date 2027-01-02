@@ -533,7 +533,7 @@ fn overlay_contacts_state() -> AppState {
 async fn test_device_binding_prompt_swallows_wheel_and_tab_click() {
     let mut s = overlay_contacts_state();
     s.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-        peer_id: "target-device".to_string(),
+        device_id: "target-device".to_string(),
         device_pubkey: vec![0xAB, 0xCD],
     });
     assert_mouse_is_inert(s, "Link device to my account?", 1, |s| {
@@ -541,7 +541,7 @@ async fn test_device_binding_prompt_swallows_wheel_and_tab_click() {
             .device_binding_prompt
             .as_ref()
             .expect("prompt still owns the screen");
-        assert_eq!(prompt.peer_id, "target-device");
+        assert_eq!(prompt.device_id, "target-device");
         assert_eq!(prompt.device_pubkey, vec![0xAB, 0xCD]);
         assert_eq!(s.active_tab, 1);
         assert_eq!(s.peer_selection, 0);
@@ -2814,7 +2814,7 @@ async fn test_i_key_on_device_row_opens_peer_info_for_exact_device() {
 fn prompt_state(peer: &str) -> AppState {
     let mut s = test_app_state();
     s.device_binding_prompt = Some(crate::tui::state::DeviceBindingPrompt {
-        peer_id: peer.to_string(),
+        device_id: peer.to_string(),
         device_pubkey: vec![0xAB, 0xCD],
     });
     s

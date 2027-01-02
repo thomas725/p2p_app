@@ -41,10 +41,10 @@ pub(super) async fn respond_friend_request_prompt(
     // Read the proof while the invite is still pending: the swarm handler takes
     // it after the queued decision, so waiting until then would race.
     let account_proof =
-        p2p_app::friend_request::pending_incoming_proof(&prompt.request_id, &prompt.peer_id);
+        p2p_app::friend_request::pending_incoming_proof(&prompt.request_id, &prompt.device_id);
     // `responder` is the inviter whose signed invite this decision answers:
     // Rust matches it against the stored invite's sender before it signs.
-    let responder = prompt.peer_id.clone();
+    let responder = prompt.device_id.clone();
     if let Err(e) = p2p_app::friend_request::queue_decision_async(
         &prompt.request_id,
         &responder,
@@ -74,14 +74,14 @@ pub(super) async fn respond_friend_request_prompt(
         // the swarm handler applies the same idempotent operation before it
         // sends the signed decision, so a dropped ack cannot desync the two.
         if let Err(e) = p2p_app::friend_request::accept_contact(
-            &prompt.peer_id,
+            &prompt.device_id,
             prompt.display_label.as_deref(),
             account_proof.as_ref(),
         ) {
             s.popup = Some(format!("Could not save accepted friend: {e}"));
-        } else if !s.peers.iter().any(|p| p.peer_id == prompt.peer_id) {
+        } else if !s.peers.iter().any(|p| p.peer_id == prompt.device_id) {
             let now = p2p_app::now_timestamp();
-            super::event_appliers::add_peer_to_state_list(&mut s, &prompt.peer_id, &now, &now);
+            super::event_appliers::add_peer_to_state_list(&mut s, &prompt.device_id, &now, &now);
             s.resort_peers();
         }
     }
@@ -89,7 +89,7 @@ pub(super) async fn respond_friend_request_prompt(
     p2plog_debug(format!(
         "{} friend request from {}",
         if accepted { "Accepted" } else { "Declined" },
-        p2p_app::fmt::peer_id_suffix(&prompt.peer_id)
+        p2p_app::fmt::peer_id_suffix(&prompt.device_id)
     ));
 }
 
@@ -108,17 +108,17 @@ pub async fn accept_device_binding_prompt(
     let Some(prompt) = prompt else {
         return;
     };
-    match p2p_app::identity::mint_device_binding(&prompt.peer_id, &prompt.device_pubkey) {
+    match p2p_app::identity::mint_device_binding(&prompt.device_id, &prompt.device_pubkey) {
         Ok(request) => {
             let _ = swarm_cmd_tx
                 .send(SwarmCommand::SendDeviceBinding {
-                    peer_id: prompt.peer_id.clone(),
+                    peer_id: prompt.device_id.clone(),
                     request: Box::new(request),
                 })
                 .await;
             p2plog_debug(format!(
                 "Accepted device-binding intro from {}",
-                p2p_app::fmt::peer_id_suffix(&prompt.peer_id)
+                p2p_app::fmt::peer_id_suffix(&prompt.device_id)
             ));
             // Accepting bound the intro's device into our user: refresh the
             // identity/settings display (device-set grew).
@@ -131,7 +131,7 @@ pub async fn accept_device_binding_prompt(
             let mut s = state.lock().await;
             s.popup = Some(format!(
                 "Could not accept device binding from {}: {e}",
-                p2p_app::fmt::peer_id_suffix(&prompt.peer_id)
+                p2p_app::fmt::peer_id_suffix(&prompt.device_id)
             ));
             s.promote_friend_request_prompt();
         }
