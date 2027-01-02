@@ -637,7 +637,7 @@ async fn send_broadcast_message(
     if queued {
         let recipients: Vec<String> = state
             .connected
-            .connected_peer_ids()
+            .connected_device_ids()
             .map(str::to_owned)
             .collect();
         if !recipients.is_empty() {

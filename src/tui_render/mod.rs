@@ -281,7 +281,7 @@ pub fn status_bar_text(connected: bool, mouse_capture: bool) -> String {
 
 /// Render status bar
 pub fn render_status_bar(f: &mut ratatui::Frame, area: Rect, state: &TuiRenderState) {
-    let connected = !state.connected_peer_ids.is_empty()
+    let connected = !state.connected_device_ids.is_empty()
         || (!state.local_peer_id.is_empty() && state.local_peer_id != "unknown");
     let status = Paragraph::new(status_bar_text(connected, state.mouse_capture));
     f.render_widget(status, area);

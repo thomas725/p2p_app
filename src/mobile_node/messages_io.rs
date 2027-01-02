@@ -95,7 +95,7 @@ pub(super) fn save_outgoing_broadcast_attached(
     // Attribute this broadcast to every peer that was online to receive it.
     let connected: Vec<String> = CONNECTED_PEERS
         .lock()
-        .map_or_default(|t| t.connected_peer_ids().map(str::to_owned).collect());
+        .map_or_default(|t| t.connected_device_ids().map(str::to_owned).collect());
     if !connected.is_empty() {
         let _ = crate::peers::record_broadcast_recipients(&msg_id, &connected);
     }

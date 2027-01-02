@@ -117,9 +117,9 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
         }),
         expanded_contact_ids: state.expanded_contact_ids.clone(),
         blocked_peers: state.blocked_peers.clone(),
-        connected_peer_ids: state
+        connected_device_ids: state
             .connected
-            .connected_peer_ids()
+            .connected_device_ids()
             .map(str::to_owned)
             .collect(),
         dm_messages: cloned_log(&state.dm_messages),

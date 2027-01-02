@@ -1,4 +1,4 @@
-use super::{ConnectedTracker, LastConnection, sorted_connected_peer_ids};
+use super::{ConnectedTracker, LastConnection, sorted_connected_device_ids};
 
 #[test]
 fn starts_empty() {
@@ -14,13 +14,13 @@ fn records_connections_and_disconnections() {
     t.on_peer_connected("p1".to_string());
     t.on_peer_connected("p2".to_string());
     assert_eq!(t.len(), 2);
-    assert!(t.connected_peer_ids().any(|id| id == "p1"));
-    assert!(t.connected_peer_ids().any(|id| id == "p2"));
-    assert!(!t.connected_peer_ids().any(|id| id == "p3"));
+    assert!(t.connected_device_ids().any(|id| id == "p1"));
+    assert!(t.connected_device_ids().any(|id| id == "p2"));
+    assert!(!t.connected_device_ids().any(|id| id == "p3"));
 
     t.on_peer_disconnected("p1", 123.0);
     assert_eq!(t.len(), 1);
-    assert!(!t.connected_peer_ids().any(|id| id == "p1"));
+    assert!(!t.connected_device_ids().any(|id| id == "p1"));
     assert_eq!(t.last_disconnection(), Some(("p1", 123.0)));
 }
 
@@ -53,32 +53,32 @@ fn duplicate_connect_is_idempotent() {
 }
 
 #[test]
-fn connected_peer_ids_iterates_current_set() {
+fn connected_device_ids_iterates_current_set() {
     let mut t = ConnectedTracker::new();
     t.on_peer_connected("a".to_string());
     t.on_peer_connected("b".to_string());
-    let mut ids: Vec<&str> = t.connected_peer_ids().collect();
+    let mut ids: Vec<&str> = t.connected_device_ids().collect();
     ids.sort_unstable();
     assert_eq!(ids, vec!["a", "b"]);
     t.on_peer_disconnected("a", 1.0);
-    assert_eq!(t.connected_peer_ids().count(), 1);
+    assert_eq!(t.connected_device_ids().count(), 1);
 }
 
 #[test]
-fn sorted_connected_peer_ids_is_deterministic_and_tracks_disconnects() {
+fn sorted_connected_device_ids_is_deterministic_and_tracks_disconnects() {
     let mut t = ConnectedTracker::new();
     for peer in ["peer-c", "peer-a", "peer-b"] {
         t.on_peer_connected(peer.to_string());
     }
     assert_eq!(
-        t.sorted_connected_peer_ids(),
+        t.sorted_connected_device_ids(),
         vec!["peer-a", "peer-b", "peer-c"]
     );
 
     t.on_peer_disconnected("peer-a", 1.0);
-    assert_eq!(t.sorted_connected_peer_ids(), vec!["peer-b", "peer-c"]);
+    assert_eq!(t.sorted_connected_device_ids(), vec!["peer-b", "peer-c"]);
     assert!(
-        t.sorted_connected_peer_ids()
+        t.sorted_connected_device_ids()
             .iter()
             .all(|id| id != "peer-a")
     );
@@ -152,8 +152,8 @@ fn last_connection_new_uses_display_name() {
 }
 
 #[test]
-fn sorted_connected_peer_ids_empty() {
-    let ids = sorted_connected_peer_ids(&std::collections::HashSet::new());
+fn sorted_connected_device_ids_empty() {
+    let ids = sorted_connected_device_ids(&std::collections::HashSet::new());
     assert_eq!(ids.len(), 0);
 }
 

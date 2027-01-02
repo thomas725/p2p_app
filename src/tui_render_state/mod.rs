@@ -62,7 +62,7 @@ pub struct TuiRenderState {
     /// `broadcast_recipients`), driving the peers-table "Broadcast" column.
     pub broadcast_sent_to_peer: HashMap<String, usize>,
     /// Peer IDs currently connected (subset of `peers`)
-    pub connected_peer_ids: std::collections::HashSet<String>,
+    pub connected_device_ids: std::collections::HashSet<String>,
     /// Direct messages per peer
     pub dm_messages: BTreeMap<String, VecDeque<String>>,
     /// Message IDs for DMs per peer
@@ -236,7 +236,7 @@ impl TuiRenderState {
             expanded_contact_ids: std::collections::HashSet::new(),
             blocked_peers: std::collections::HashSet::new(),
             broadcast_sent_to_peer: HashMap::new(),
-            connected_peer_ids: std::collections::HashSet::new(),
+            connected_device_ids: std::collections::HashSet::new(),
             dm_messages: BTreeMap::new(),
             dm_message_ids: BTreeMap::new(),
             dm_receipts: HashMap::new(),
@@ -437,7 +437,7 @@ impl TuiRenderState {
         };
         state.contacts = contacts_for_peers(&state.peers);
         state.contacts_all = state.contacts.clone();
-        state.connected_peer_ids = state.peers.iter().map(|p| p.peer_id.clone()).collect();
+        state.connected_device_ids = state.peers.iter().map(|p| p.peer_id.clone()).collect();
         state
     }
 

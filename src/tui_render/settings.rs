@@ -418,7 +418,7 @@ fn settings_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
 
 /// Identity, status and network rows in the right pane.
 fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
-    let connected = state.connected_peer_ids.len();
+    let connected = state.connected_device_ids.len();
 
     let mut info: Vec<SettingsLine> = Vec::new();
     info.push(SettingsLine::section("Identity"));
@@ -464,7 +464,7 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
         state.network_size
     )));
     info.push(SettingsLine::plain(format!("Connected peers: {connected}")));
-    if state.connected_peer_ids.is_empty() {
+    if state.connected_device_ids.is_empty() {
         // Only ever show "currently connected" peers. When none are connected,
         // say when we last were (this session's record, else the most recently
         // seen known peer) instead of listing stale peers as connected.
@@ -478,7 +478,7 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
             None => info.push(SettingsLine::plain("  Last connection lost: Never")),
         }
     } else {
-        let connected_peers = sorted_settings_peer_ids(&state.connected_peer_ids);
+        let connected_peers = sorted_settings_peer_ids(&state.connected_device_ids);
         for peer_id in connected_peers {
             let display = crate::get_peer_display_name_or_short(&peer_id);
             info.push(SettingsLine::peer(format!("› {display}"), peer_id));

@@ -27,7 +27,7 @@ fn test_app_state_to_render_state_defaults() {
     assert_eq!(rs.input_text, "");
     assert!(!rs.is_editing_nickname());
     assert_eq!(rs.network_size, "Small");
-    assert_eq!(rs.connected_peer_ids.len(), 0);
+    assert_eq!(rs.connected_device_ids.len(), 0);
     assert!(rs.mouse_capture);
     assert_eq!(rs.popup, None);
     assert_eq!(rs.chat_scroll_offset, 0);
@@ -36,7 +36,7 @@ fn test_app_state_to_render_state_defaults() {
 }
 
 #[test]
-fn test_app_state_to_render_state_connected_peer_ids() {
+fn test_app_state_to_render_state_connected_device_ids() {
     let mut state = app_state();
     state.peers.push_back(p2p_app::PeerRecord {
         peer_id: "connected-peer".to_string(),
@@ -53,8 +53,8 @@ fn test_app_state_to_render_state_connected_peer_ids() {
         .on_peer_connected("connected-peer".to_string());
 
     let rs = app_state_to_render_state(&state);
-    assert!(rs.connected_peer_ids.contains("connected-peer"));
-    assert!(!rs.connected_peer_ids.contains("disconnected-peer"));
+    assert!(rs.connected_device_ids.contains("connected-peer"));
+    assert!(!rs.connected_device_ids.contains("disconnected-peer"));
     assert_eq!(rs.peers.len(), 2);
 }
 
@@ -67,7 +67,7 @@ fn test_app_state_to_render_state_network_size_follows_connections() {
         state.connected.on_peer_connected(format!("peer-{idx}"));
     }
     let rs = app_state_to_render_state(&state);
-    assert_eq!(rs.connected_peer_ids.len(), 4);
+    assert_eq!(rs.connected_device_ids.len(), 4);
     assert_eq!(rs.network_size, "Medium");
 
     for idx in 4..16 {
@@ -97,7 +97,7 @@ fn test_app_state_to_render_state_last_disconnection() {
     state.connected.on_peer_disconnected("p1", 1234.0);
 
     let rs = app_state_to_render_state(&state);
-    assert_eq!(rs.connected_peer_ids.len(), 0);
+    assert_eq!(rs.connected_device_ids.len(), 0);
     assert_eq!(rs.last_connection_peer.as_deref(), Some("p1"));
     assert_eq!(rs.last_connection_lost, Some(1234.0));
 }
@@ -171,7 +171,7 @@ fn test_app_state_to_render_state_peers() {
     assert_eq!(rs.peers[0].peer_id, "p1");
     assert_eq!(rs.peer_selection, 1);
     // connected peer count reflects the connected-peer set, not the raw connection counter.
-    assert_eq!(rs.connected_peer_ids.len(), 2);
+    assert_eq!(rs.connected_device_ids.len(), 2);
 }
 
 #[test]

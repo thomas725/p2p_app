@@ -114,7 +114,7 @@ impl AppState {
     /// Connected peers in the canonical order used by the Shares network pane.
     #[must_use]
     pub fn share_peer_ids(&self) -> Vec<String> {
-        self.connected.sorted_connected_peer_ids()
+        self.connected.sorted_connected_device_ids()
     }
 
     /// Peer the Shares network actions target, if any peer is connected.

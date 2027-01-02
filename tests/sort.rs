@@ -95,14 +95,14 @@ fn select_connected_peer_sorts_and_dedupes_unsorted_input() {
 }
 
 #[test]
-fn sorted_connected_peer_ids_dedupes_and_sorts() {
+fn sorted_connected_device_ids_dedupes_and_sorts() {
     use std::collections::HashSet;
     let connected: HashSet<String> = ["peer-b", "peer-a", "peer-b"]
         .into_iter()
         .map(str::to_owned)
         .collect();
     assert_eq!(
-        p2p_app::connected::sorted_connected_peer_ids(&connected),
+        p2p_app::connected::sorted_connected_device_ids(&connected),
         vec!["peer-a".to_string(), "peer-b".to_string()]
     );
 }

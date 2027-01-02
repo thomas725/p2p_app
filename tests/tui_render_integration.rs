@@ -1864,7 +1864,7 @@ mod render_tests {
         let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
         let mut state = TuiRenderState::new();
         let peer_id = "12D3KooWConnectedPeerDisplayFallbackRender";
-        state.connected_peer_ids.insert(peer_id.to_string());
+        state.connected_device_ids.insert(peer_id.to_string());
 
         terminal
             .draw(|f| render_settings_content(f, f.area(), &state))
@@ -1883,12 +1883,12 @@ mod render_tests {
     }
 
     #[test]
-    fn test_render_settings_content_connected_peer_count_uses_connected_peer_ids() {
+    fn test_render_settings_content_connected_peer_count_uses_connected_device_ids() {
         let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
         let mut state = TuiRenderState::new();
-        // Connected count is derived from connected_peer_ids.
+        // Connected count is derived from connected_device_ids.
         state
-            .connected_peer_ids
+            .connected_device_ids
             .insert("12D3KooWCountRegressionPeer".to_string());
 
         terminal
@@ -2079,7 +2079,7 @@ mod render_tests {
     fn test_settings_visual_lines_orders_peer_rows_by_peer_id() {
         with_settings_db(|| {
             let mut state = TuiRenderState::new();
-            state.connected_peer_ids = HashSet::from([
+            state.connected_device_ids = HashSet::from([
                 "peer-z".to_string(),
                 "peer-a".to_string(),
                 "peer-m".to_string(),
@@ -2118,7 +2118,7 @@ mod render_tests {
             p2p_app::nickname::set_peer_local_nickname(peer_id, "Alice").expect("set nickname");
 
             let mut state = TuiRenderState::new();
-            state.connected_peer_ids = HashSet::from([peer_id.to_string()]);
+            state.connected_device_ids = HashSet::from([peer_id.to_string()]);
 
             let lines = settings_visual_lines(&state, 120);
             let peer_line = lines
@@ -2142,7 +2142,7 @@ mod render_tests {
         with_settings_db(|| {
             let peer_id = "12D3KooWUnknownPeerForSettingsRender";
             let mut state = TuiRenderState::new();
-            state.connected_peer_ids = HashSet::from([peer_id.to_string()]);
+            state.connected_device_ids = HashSet::from([peer_id.to_string()]);
 
             let lines = settings_visual_lines(&state, 120);
             let peer_line = lines
@@ -2163,7 +2163,7 @@ mod render_tests {
             let peer_id = "peer-wrap-target";
             p2p_app::set_peer_local_nickname(peer_id, "long-local-nickname1").unwrap();
             let mut state = TuiRenderState::new();
-            state.connected_peer_ids.insert(peer_id.to_string());
+            state.connected_device_ids.insert(peer_id.to_string());
 
             let lines = settings_visual_lines(&state, 20);
             let wrapped: Vec<&p2p_app::tui_render::SettingsLine> = lines
@@ -2222,7 +2222,7 @@ mod render_tests {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
         state
-            .connected_peer_ids
+            .connected_device_ids
             .insert("12D3KooWH123456".to_string());
         state.add_peer(
             "12D3KooWH123456",
@@ -2248,7 +2248,7 @@ mod render_tests {
     fn test_render_settings_content_known_but_not_connected_is_not_listed() {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::new();
-        // A known peer that is NOT in connected_peer_ids must not appear as a
+        // A known peer that is NOT in connected_device_ids must not appear as a
         // currently connected peer.
         state.add_peer(
             "12D3KooWH123456",
@@ -3442,10 +3442,10 @@ fn test_get_tab_content_different_tabs() {
 // ── TuiRenderState field access tests ────────────────────────────────────────
 
 #[test]
-fn test_state_connected_peer_ids_default() {
+fn test_state_connected_device_ids_default() {
     let state = p2p_app::tui_render_state::TuiRenderState::new();
-    assert!(state.connected_peer_ids.is_empty());
-    assert_eq!(state.connected_peer_ids.len(), 0);
+    assert!(state.connected_device_ids.is_empty());
+    assert_eq!(state.connected_device_ids.len(), 0);
 }
 
 #[test]
@@ -3509,7 +3509,7 @@ fn test_state_default_equals_new() {
     let b = p2p_app::tui_render_state::TuiRenderState::new();
     assert_eq!(a.tab_titles, b.tab_titles);
     assert_eq!(a.active_tab, b.active_tab);
-    assert_eq!(a.connected_peer_ids, b.connected_peer_ids);
+    assert_eq!(a.connected_device_ids, b.connected_device_ids);
 }
 
 // ── Contacts muted markers (US-054) ─────────────────────────────────────────
