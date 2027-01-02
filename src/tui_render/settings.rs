@@ -530,13 +530,13 @@ pub fn settings_visual_lines(state: &TuiRenderState, width: usize) -> Vec<Settin
     settings.into_iter().chain(info).collect()
 }
 
-/// Resolve a click on the Info tab to a peer row, using the exact same
+/// Resolve a click on the Info tab to a device row, using the exact same
 /// horizontal split and wrapping as [`render_settings_content`].
 ///
 /// `mouse_row`/`mouse_column` are absolute terminal coordinates; the content
 /// pane starts at row 1 with its border on that row, hence the `-2` row offset.
 #[must_use]
-pub fn settings_click_peer_target(
+pub fn settings_click_device_target(
     state: &TuiRenderState,
     terminal_width: u16,
     mouse_row: u16,

@@ -222,7 +222,7 @@ pub(in crate::tui) fn handle_settings_row_click(
     mouse_column: u16,
 ) -> bool {
     let render_state = super::render_loop::app_state_to_render_state(state);
-    let Some(peer_id) = p2p_app::tui_render::settings_click_peer_target(
+    let Some(peer_id) = p2p_app::tui_render::settings_click_device_target(
         &render_state,
         u16::try_from(state.terminal_width).unwrap_or(u16::MAX),
         mouse_row,
