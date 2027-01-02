@@ -1199,7 +1199,7 @@ mod render_tests {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::with_sample_data();
         state.add_dm_message("Alice", "<Alice> Hello!");
-        state.typing_peer_ids.insert("Alice".to_string());
+        state.typing_device_ids.insert("Alice".to_string());
 
         terminal
             .draw(|f| render_dm_content(f, f.area(), "Alice", &mut state))
@@ -1218,7 +1218,7 @@ mod render_tests {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::with_sample_data();
         state.add_dm_message("Alice", "<Alice> Hello!");
-        state.typing_peer_ids.insert("Alice".to_string());
+        state.typing_device_ids.insert("Alice".to_string());
 
         terminal
             .draw(|f| render_dm_content(f, f.area(), "Alice", &mut state))
@@ -1232,7 +1232,7 @@ mod render_tests {
             .collect();
         assert!(text.contains("typing…"), "buffer: {text}");
 
-        state.typing_peer_ids.remove("Alice");
+        state.typing_device_ids.remove("Alice");
         terminal
             .draw(|f| render_dm_content(f, f.area(), "Alice", &mut state))
             .unwrap();

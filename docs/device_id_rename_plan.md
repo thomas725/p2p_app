@@ -5,8 +5,8 @@ internal slices: `CallSession`/`MediaSession`, the TUI
 device-binding/friend-request prompt structs, the TUI contacts-table
 row (`PeerTableRow`/`ContactTableRowRef`), `TabContent::device_id`, the
 render-only `SettingsLine`, the internal `BoundDeviceRow` trait,
-`ContactRow::best_device_id`, and `TuiRenderState::nickname_device_id`
-now use `device_id`). The
+`ContactRow::best_device_id`, and `TuiRenderState`'s
+`nickname_device_id`/`typing_device_ids` now use `device_id`). The
 rename itself is a
 compatibility-touching change and must not be started as a drive-by. This
 doc records the measured blast radius and the staged order that keeps every

@@ -71,8 +71,8 @@ pub struct TuiRenderState {
     pub dm_receipts: HashMap<String, (String, f64)>,
     /// Wire ids of our own sent DMs a recipient marked as read (kind-2).
     pub dm_seen: std::collections::HashSet<String>,
-    /// Peer IDs currently showing a live typing indicator (US-009).
-    pub typing_peer_ids: std::collections::HashSet<String>,
+    /// Device IDs currently showing a live typing indicator (US-009).
+    pub typing_device_ids: std::collections::HashSet<String>,
     /// Current input text in message box
     pub input_text: String,
     /// Logs shown in the debug tab
@@ -241,7 +241,7 @@ impl TuiRenderState {
             dm_message_ids: BTreeMap::new(),
             dm_receipts: HashMap::new(),
             dm_seen: std::collections::HashSet::new(),
-            typing_peer_ids: std::collections::HashSet::new(),
+            typing_device_ids: std::collections::HashSet::new(),
             group_summaries: Vec::new(),
             group_messages: BTreeMap::new(),
             group_message_ids: BTreeMap::new(),

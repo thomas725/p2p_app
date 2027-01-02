@@ -77,7 +77,7 @@ pub fn render_dm_content(
     let dm_area = *chunks.get(1).unwrap_or(&default_rect);
 
     let short_id = crate::get_peer_display_name_or_short(peer_id);
-    let dm_title = if state.typing_peer_ids.contains(peer_id) {
+    let dm_title = if state.typing_device_ids.contains(peer_id) {
         format!("DM: {short_id} — typing…")
     } else {
         format!("DM: {short_id}")
