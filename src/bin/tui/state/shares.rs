@@ -119,9 +119,9 @@ impl AppState {
 
     /// Peer the Shares network actions target, if any peer is connected.
     #[must_use]
-    pub fn selected_share_peer_id(&self) -> Option<String> {
+    pub fn selected_share_device_id(&self) -> Option<String> {
         self.share_device_ids()
-            .get(self.share_peer_selection)
+            .get(self.share_device_selection)
             .cloned()
     }
 
@@ -129,29 +129,29 @@ impl AppState {
     ///
     /// When `preferred` is still connected, keep it selected so connect/disconnect
     /// churn does not retarget share actions to a different peer.
-    pub fn clamp_share_peer_selection(&mut self, preferred: Option<&str>) {
+    pub fn clamp_share_device_selection(&mut self, preferred: Option<&str>) {
         let ids = self.share_device_ids();
         if ids.is_empty() {
-            self.share_peer_selection = 0;
+            self.share_device_selection = 0;
             return;
         }
         if let Some(selected) = p2p_app::connected::select_preferred_peer(&ids, preferred)
             && let Some(idx) = ids.iter().position(|id| id == selected)
         {
-            self.share_peer_selection = idx;
+            self.share_device_selection = idx;
             return;
         }
-        self.share_peer_selection = self.share_peer_selection.min(ids.len().saturating_sub(1));
+        self.share_device_selection = self.share_device_selection.min(ids.len().saturating_sub(1));
     }
 
     /// Move the Shares network-peer cursor with Left/Right.
-    pub fn move_share_peer_selection(&mut self, key: crossterm::event::KeyCode) {
+    pub fn move_share_device_selection(&mut self, key: crossterm::event::KeyCode) {
         use crossterm::event::KeyCode;
         let last = self.share_device_ids().len().saturating_sub(1);
-        self.share_peer_selection = match key {
-            KeyCode::Left => self.share_peer_selection.saturating_sub(1),
-            KeyCode::Right => self.share_peer_selection.saturating_add(1).min(last),
-            _ => self.share_peer_selection,
+        self.share_device_selection = match key {
+            KeyCode::Left => self.share_device_selection.saturating_sub(1),
+            KeyCode::Right => self.share_device_selection.saturating_add(1).min(last),
+            _ => self.share_device_selection,
         };
     }
 

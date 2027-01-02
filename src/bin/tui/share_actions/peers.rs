@@ -5,7 +5,7 @@ use tokio::sync::mpsc;
 
 /// Left/Right move the Shares network-peer cursor. Modal editors own every key,
 /// so grant/nickname prompts never move the target underneath the user.
-pub fn handle_share_peer_selection_key(
+pub fn handle_share_device_selection_key(
     key_event: &crossterm::event::KeyEvent,
     s: &mut super::super::state::AppState,
     tab: &p2p_app::tui_tabs::TabContent,
@@ -19,7 +19,7 @@ pub fn handle_share_peer_selection_key(
     if !matches!(key_event.code, KeyCode::Left | KeyCode::Right) {
         return false;
     }
-    s.move_share_peer_selection(key_event.code);
+    s.move_share_device_selection(key_event.code);
     true
 }
 
@@ -29,7 +29,7 @@ pub fn share_action_target(s: &super::super::state::AppState) -> Option<(String,
         .shares
         .get(s.share_selection)
         .map(|share| share.share_id.clone())?;
-    let peer_id = s.selected_share_peer_id()?;
+    let peer_id = s.selected_share_device_id()?;
     Some((share_id, peer_id))
 }
 

@@ -61,7 +61,7 @@ pub fn discover_peer_shares(
     s: &mut super::super::state::AppState,
     swarm_cmd_tx: &mpsc::Sender<SwarmCommand>,
 ) {
-    let Some(peer_id) = s.selected_share_peer_id() else {
+    let Some(peer_id) = s.selected_share_device_id() else {
         s.popup = Some(p2p_app::fmt::share_discovery_no_peer_notice().to_string());
         return;
     };

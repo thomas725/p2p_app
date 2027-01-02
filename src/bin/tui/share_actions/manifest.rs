@@ -95,7 +95,7 @@ pub fn confirm_share_rename(
         s.popup = Some(p2p_app::fmt::share_manifest_new_path_required_notice().to_string());
         return;
     }
-    let Some(peer_id) = s.selected_share_peer_id() else {
+    let Some(peer_id) = s.selected_share_device_id() else {
         s.popup = Some(p2p_app::fmt::share_rename_peer_required_notice().to_string());
         return;
     };
@@ -254,7 +254,7 @@ pub fn publish_share_snapshot(
         s.popup = Some(p2p_app::fmt::share_initial_revision_no_previous_notice().to_string());
         return;
     };
-    let Some(peer_id) = s.selected_share_peer_id() else {
+    let Some(peer_id) = s.selected_share_device_id() else {
         s.popup = Some(p2p_app::fmt::share_connected_peer_required_notice().to_string());
         return;
     };

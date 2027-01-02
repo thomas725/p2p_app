@@ -156,7 +156,7 @@ fn push_peer_lines(lines: &mut Vec<String>, state: &TuiRenderState) {
     for (index, peer_id) in state.share_device_ids.iter().enumerate() {
         let marker = if index
             == state
-                .share_peer_selection
+                .share_device_selection
                 .min(state.share_device_ids.len().saturating_sub(1))
         {
             ">"

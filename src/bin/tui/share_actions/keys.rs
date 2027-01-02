@@ -33,7 +33,7 @@ pub fn handle_shares_tab_keys(
     {
         return true;
     }
-    super::peers::handle_share_peer_selection_key(key_event, s, tab)
+    super::peers::handle_share_device_selection_key(key_event, s, tab)
 }
 
 /// Plain (non-modified) shortcuts owned by the Shares tab. Splitting them out

@@ -136,7 +136,7 @@ pub struct TuiRenderState {
     /// Connected peers in canonical order, used by the Shares network pane.
     pub share_device_ids: Vec<String>,
     /// Highlighted connected peer for Shares network actions.
-    pub share_peer_selection: usize,
+    pub share_device_selection: usize,
     /// Offers advertised by peers and not yet accepted into the local list.
     pub discovered_shares: Vec<crate::shares::DiscoveredShare>,
     /// Highlighted advertised offer on the Shares tab.
@@ -259,7 +259,7 @@ impl TuiRenderState {
             share_grant_mode: None,
             share_event_notice: None,
             share_device_ids: Vec::new(),
-            share_peer_selection: 0,
+            share_device_selection: 0,
             discovered_shares: Vec::new(),
             share_discovery_selection: 0,
             input_text: String::new(),

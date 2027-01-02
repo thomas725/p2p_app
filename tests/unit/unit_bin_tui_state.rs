@@ -1811,40 +1811,40 @@ fn share_add_files_prompt_captures_its_target_and_cancels_on_tab_switch() {
 }
 
 #[test]
-fn share_peer_selection_uses_canonical_order_and_clamps() {
+fn share_device_selection_uses_canonical_order_and_clamps() {
     use crossterm::event::KeyCode;
 
     let mut s = test_app_state();
     assert_eq!(s.share_device_ids(), Vec::<String>::new());
-    assert!(s.selected_share_peer_id().is_none());
+    assert!(s.selected_share_device_id().is_none());
 
     for peer in ["peer-c", "peer-a", "peer-b"] {
         s.connected.on_peer_connected(peer.to_string());
     }
     assert_eq!(s.share_device_ids(), vec!["peer-a", "peer-b", "peer-c"]);
-    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
+    assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-a"));
 
-    s.move_share_peer_selection(KeyCode::Right);
-    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-b"));
-    s.move_share_peer_selection(KeyCode::Left);
-    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
+    s.move_share_device_selection(KeyCode::Right);
+    assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-b"));
+    s.move_share_device_selection(KeyCode::Left);
+    assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-a"));
 
     // With no preferred peer, selection falls back to the first connected peer.
-    s.share_peer_selection = usize::MAX;
-    s.clamp_share_peer_selection(None);
-    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
+    s.share_device_selection = usize::MAX;
+    s.clamp_share_device_selection(None);
+    assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-a"));
 
     // preferred peer is kept when still connected (matches TUI call sites)
-    s.share_peer_selection = 0;
-    s.clamp_share_peer_selection(Some("peer-b"));
-    assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-b"));
+    s.share_device_selection = 0;
+    s.clamp_share_device_selection(Some("peer-b"));
+    assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-b"));
 
     for peer in ["peer-a", "peer-b", "peer-c"] {
         s.connected.on_peer_disconnected(peer, 1.0);
     }
-    s.clamp_share_peer_selection(None);
-    assert_eq!(s.share_peer_selection, 0);
-    assert!(s.selected_share_peer_id().is_none());
+    s.clamp_share_device_selection(None);
+    assert_eq!(s.share_device_selection, 0);
+    assert!(s.selected_share_device_id().is_none());
 }
 
 // ── discovered peer shares ────────────────────────────────────────────────

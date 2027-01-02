@@ -280,7 +280,7 @@ pub struct AppState {
     pub share_event_notice: Option<String>,
     /// Peer targeted by the Shares tab's network actions. Indexes the canonical
     /// sorted connected-peer list, never the `HashSet` iteration order.
-    pub share_peer_selection: usize,
+    pub share_device_selection: usize,
     /// Offers announced by peers, keyed by `(peer_id, share_id)`. Nothing is
     /// persisted until the user explicitly accepts one with `Enter`.
     pub discovered_shares: Vec<p2p_app::shares::DiscoveredShare>,

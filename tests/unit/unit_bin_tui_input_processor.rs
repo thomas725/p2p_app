@@ -9636,7 +9636,7 @@ fn test_share_network_keys_select_peer_and_queue_canonical_commands() {
                 .state
                 .lock()
                 .await
-                .selected_share_peer_id()
+                .selected_share_device_id()
                 .as_deref(),
             Some("peer-b")
         );
@@ -9757,7 +9757,7 @@ fn test_share_network_keys_are_inert_while_grant_editor_is_open() {
         {
             let s = session.state.lock().await;
             assert!(s.is_editing_share_grant());
-            assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
+            assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-a"));
             assert_eq!(s.chat_input.lines().join("\n"), "mo");
             assert_eq!(s.share_selection, 0);
         }
@@ -9802,13 +9802,13 @@ fn test_share_manifest_deletion_publishes_canonical_revision_through_real_keys()
         {
             let s = session.state.lock().await;
             assert_eq!(s.share_manifest_selection, 1);
-            assert_eq!(s.share_peer_selection, 0);
+            assert_eq!(s.share_device_selection, 0);
         }
         assert!(!session.press_code(KeyCode::Right).await);
         {
             let s = session.state.lock().await;
             assert_eq!(s.share_manifest_selection, 1);
-            assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-b"));
+            assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-b"));
         }
 
         assert!(!session.press_char('d').await);
@@ -9957,7 +9957,7 @@ fn test_share_manifest_deletion_keys_are_inert_while_a_modal_prompt_is_open() {
             assert!(s.is_creating_share());
             assert_eq!(s.share_manifest_selection, 0);
             assert_eq!(s.share_deleted_paths.len(), 0);
-            assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
+            assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-a"));
         }
         assert_eq!(session.drain_commands().len(), 0);
     });
@@ -10306,7 +10306,7 @@ async fn test_share_discovery_cursor_keys_move_only_the_offer_selection() {
         assert_eq!(s.share_selection, 0);
         assert_eq!(s.share_grant_selection, 0);
         assert_eq!(s.share_manifest_selection, 0);
-        assert_eq!(s.share_peer_selection, 0);
+        assert_eq!(s.share_device_selection, 0);
     }
     assert_eq!(session.drain_commands().len(), 0);
 }
@@ -10468,7 +10468,7 @@ fn test_share_bind_snapshot_and_publish_through_real_keys() {
             .to_string_lossy()
             .into_owned();
         state.connected.on_peer_connected("peer-a".to_string());
-        state.clamp_share_peer_selection(None);
+        state.clamp_share_device_selection(None);
         let mut session = KeySession::new(state);
 
         let frame = session.frame_text().await;
@@ -11042,7 +11042,7 @@ fn test_share_bind_snapshot_and_publish_keys_are_inert_while_a_prompt_is_open() 
         let (_db_dir, mut state, share_id) =
             share_db_state("owner", p2p_app::shares::ShareKind::Public, false, &[]);
         state.connected.on_peer_connected("peer-a".to_string());
-        state.clamp_share_peer_selection(None);
+        state.clamp_share_device_selection(None);
         let mut session = KeySession::new(state);
 
         assert!(!session.press_char('b').await);

@@ -2020,7 +2020,7 @@ async fn test_friend_request_resolved_clears_matching_prompt_and_promotes_queue(
 }
 
 #[test]
-fn test_process_swarm_event_share_peer_selection_clamps() {
+fn test_process_swarm_event_share_device_selection_clamps() {
     let _guard = p2p_app_test_support::test_db_lock()
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
@@ -2033,7 +2033,7 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
     rt.block_on(async {
         let state = Arc::new(Mutex::new(test_app_state()));
         let (swarm_cmd_tx, _swarm_cmd_rx) = mpsc::channel(8);
-        state.lock().await.share_peer_selection = usize::MAX;
+        state.lock().await.share_device_selection = usize::MAX;
 
         process_swarm_event(
             SwarmEvent::PeerConnected("peer-b".to_string()),
@@ -2043,8 +2043,8 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
         .await;
         {
             let s = state.lock().await;
-            assert_eq!(s.share_peer_selection, 0);
-            assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-b"));
+            assert_eq!(s.share_device_selection, 0);
+            assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-b"));
         }
 
         process_swarm_event(
@@ -2064,8 +2064,8 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
         .await;
         {
             let s = state.lock().await;
-            assert_eq!(s.share_peer_selection, 0);
-            assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-b"));
+            assert_eq!(s.share_device_selection, 0);
+            assert_eq!(s.selected_share_device_id().as_deref(), Some("peer-b"));
         }
 
         process_swarm_event(
@@ -2079,8 +2079,8 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
         .await;
         let s = state.lock().await;
         assert_eq!(s.share_device_ids(), Vec::<String>::new());
-        assert_eq!(s.share_peer_selection, 0);
-        assert!(s.selected_share_peer_id().is_none());
+        assert_eq!(s.share_device_selection, 0);
+        assert!(s.selected_share_device_id().is_none());
     });
 
     p2p_app::db::release_db_lock();
