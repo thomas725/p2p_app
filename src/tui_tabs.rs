@@ -325,9 +325,9 @@ pub enum TabContent {
 }
 
 impl TabContent {
-    /// Extract peer ID if this is a Direct or `PeerInfo` tab
+    /// Extract device ID if this is a Direct or `PeerInfo` tab
     #[must_use]
-    pub fn peer_id(&self) -> Option<&str> {
+    pub fn device_id(&self) -> Option<&str> {
         match self {
             Self::Direct(id) | Self::PeerInfo(id) => Some(id),
             _ => None,

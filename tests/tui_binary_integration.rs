@@ -186,16 +186,16 @@ fn test_tab_content_variants() {
     use p2p_app::tui_tabs::TabContent;
 
     let chat = TabContent::Chat;
-    assert_eq!(chat.peer_id(), None);
+    assert_eq!(chat.device_id(), None);
 
     let direct = TabContent::Direct("peer123".to_string());
-    assert_eq!(direct.peer_id(), Some("peer123"));
+    assert_eq!(direct.device_id(), Some("peer123"));
 
     let peers = TabContent::Contacts;
-    assert_eq!(peers.peer_id(), None);
+    assert_eq!(peers.device_id(), None);
 
     let log = TabContent::Log;
-    assert_eq!(log.peer_id(), None);
+    assert_eq!(log.device_id(), None);
 
     // Test Debug
     assert!(format!("{chat:?}").contains("Chat"));

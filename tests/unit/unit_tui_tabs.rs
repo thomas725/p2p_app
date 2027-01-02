@@ -104,20 +104,20 @@ fn test_dynamic_tabs_dm_tab_titles() {
 #[test]
 fn test_tab_content_peer_id() {
     assert_eq!(
-        TabContent::Direct("peer1".to_string()).peer_id(),
+        TabContent::Direct("peer1".to_string()).device_id(),
         Some("peer1")
     );
     assert_eq!(
-        TabContent::PeerInfo("peer1".to_string()).peer_id(),
+        TabContent::PeerInfo("peer1".to_string()).device_id(),
         Some("peer1")
     );
-    assert_eq!(TabContent::Chat.peer_id(), None);
-    assert_eq!(TabContent::Contacts.peer_id(), None);
-    assert_eq!(TabContent::Groups.peer_id(), None);
-    assert_eq!(TabContent::GroupChat("g1".to_string()).peer_id(), None);
-    assert_eq!(TabContent::Log.peer_id(), None);
-    assert_eq!(TabContent::Settings.peer_id(), None);
-    assert_eq!(TabContent::Shares.peer_id(), None);
+    assert_eq!(TabContent::Chat.device_id(), None);
+    assert_eq!(TabContent::Contacts.device_id(), None);
+    assert_eq!(TabContent::Groups.device_id(), None);
+    assert_eq!(TabContent::GroupChat("g1".to_string()).device_id(), None);
+    assert_eq!(TabContent::Log.device_id(), None);
+    assert_eq!(TabContent::Settings.device_id(), None);
+    assert_eq!(TabContent::Shares.device_id(), None);
 }
 
 #[test]

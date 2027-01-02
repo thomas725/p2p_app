@@ -319,16 +319,16 @@ mod tests {
     #[test]
     fn test_tab_content_peer_id() {
         let direct = p2p_app::tui_tabs::TabContent::Direct("peer123".to_string());
-        assert_eq!(direct.peer_id(), Some("peer123"));
+        assert_eq!(direct.device_id(), Some("peer123"));
 
         let chat = p2p_app::tui_tabs::TabContent::Chat;
-        assert_eq!(chat.peer_id(), None);
+        assert_eq!(chat.device_id(), None);
 
         let peers = p2p_app::tui_tabs::TabContent::Contacts;
-        assert_eq!(peers.peer_id(), None);
+        assert_eq!(peers.device_id(), None);
 
         let log = p2p_app::tui_tabs::TabContent::Log;
-        assert_eq!(log.peer_id(), None);
+        assert_eq!(log.device_id(), None);
     }
 
     #[test]
