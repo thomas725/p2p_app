@@ -69,17 +69,17 @@ pub fn sort_rows_by_column<T: SortableRow>(
     keyed.into_iter().map(|(row, _)| row).collect()
 }
 
-/// Sort peer IDs in canonical ASCII lexicographic order.
+/// Sort device IDs in canonical ASCII lexicographic order.
 #[must_use]
-pub fn sort_peer_ids(mut peer_ids: Vec<String>) -> Vec<String> {
-    peer_ids.sort();
-    peer_ids
+pub fn sort_device_ids(mut device_ids: Vec<String>) -> Vec<String> {
+    device_ids.sort();
+    device_ids
 }
 
-/// Dedupe and sort peer IDs in canonical ASCII lexicographic order.
+/// Dedupe and sort device IDs in canonical ASCII lexicographic order.
 #[must_use]
-pub fn canonical_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
-    peer_ids
+pub fn canonical_device_ids(device_ids: Vec<String>) -> Vec<String> {
+    device_ids
         .into_iter()
         .collect::<std::collections::BTreeSet<_>>()
         .into_iter()

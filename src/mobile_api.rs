@@ -401,14 +401,14 @@ pub fn sort_contacts(
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn sort_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
-    crate::sort::sort_peer_ids(peer_ids)
+    crate::sort::sort_device_ids(peer_ids)
 }
 
 /// Dedupe and sort peer IDs in canonical ASCII lexicographic order.
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn canonical_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
-    crate::sort::canonical_peer_ids(peer_ids)
+    crate::sort::canonical_device_ids(peer_ids)
 }
 
 /// Pick the preferred connected peer when still present, otherwise the first
@@ -416,7 +416,7 @@ pub fn canonical_peer_ids(peer_ids: Vec<String>) -> Vec<String> {
 #[must_use]
 #[flutter_rust_bridge::frb(sync)]
 pub fn select_connected_peer(peer_ids: Vec<String>, preferred: Option<String>) -> Option<String> {
-    let sorted = crate::sort::canonical_peer_ids(peer_ids);
+    let sorted = crate::sort::canonical_device_ids(peer_ids);
     crate::connected::select_preferred_peer(&sorted, preferred.as_deref()).map(str::to_owned)
 }
 

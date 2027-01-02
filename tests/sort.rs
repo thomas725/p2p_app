@@ -1,4 +1,4 @@
-use p2p_app::sort::{BoundDeviceRow, sort_bound_devices, sort_peer_ids};
+use p2p_app::sort::{BoundDeviceRow, sort_bound_devices, sort_device_ids};
 
 #[derive(Clone)]
 struct DeviceRow {
@@ -17,13 +17,13 @@ impl BoundDeviceRow for DeviceRow {
 }
 
 #[test]
-fn sort_peer_ids_is_ascii_lexicographic() {
+fn sort_device_ids_is_ascii_lexicographic() {
     let ids = vec![
         "peer-b".to_string(),
         "peer-a".to_string(),
         "peer-c".to_string(),
     ];
-    assert_eq!(sort_peer_ids(ids), vec!["peer-a", "peer-b", "peer-c"]);
+    assert_eq!(sort_device_ids(ids), vec!["peer-a", "peer-b", "peer-c"]);
 }
 
 #[test]
