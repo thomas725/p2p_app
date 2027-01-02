@@ -144,7 +144,7 @@ impl AppState {
                     .connected_device_ids()
                     .map(str::to_owned)
                     .collect();
-                p2p_app::tui_render::settings_peer_target(&connected, &self.own_user_devices)
+                p2p_app::tui_render::settings_device_target(&connected, &self.own_user_devices)
             }
             _ => None,
         }

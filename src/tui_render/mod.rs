@@ -15,8 +15,8 @@ pub use log::render_log_content;
 pub use peer_info::render_peer_info_content;
 pub use peers::render_peers_content;
 pub use settings::{
-    SettingsLine, render_settings_content, settings_click_peer_target, settings_pane_rects,
-    settings_pane_visual_lines, settings_peer_target, settings_visual_lines,
+    SettingsLine, render_settings_content, settings_click_peer_target, settings_device_target,
+    settings_pane_rects, settings_pane_visual_lines, settings_visual_lines,
     sorted_settings_device_ids, sorted_settings_peer_ids,
 };
 pub use shares::render_shares_content;

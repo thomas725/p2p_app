@@ -6,8 +6,9 @@ device-binding/friend-request prompt structs, the TUI contacts-table
 row (`PeerTableRow`/`ContactTableRowRef`), `TabContent::device_id`, the
 render-only `SettingsLine`, the internal `BoundDeviceRow` trait,
 `ContactRow::best_device_id`, `TuiRenderState`'s
-`nickname_device_id`/`typing_device_ids`/`connected_device_ids`, and the
-connected-tracker accessors now use `device_id`). The
+`nickname_device_id`/`typing_device_ids`/`connected_device_ids`, the
+connected-tracker accessors, and `settings_device_target` now use
+`device_id`). The
 rename itself is a
 compatibility-touching change and must not be started as a drive-by. This
 doc records the measured blast radius and the staged order that keeps every

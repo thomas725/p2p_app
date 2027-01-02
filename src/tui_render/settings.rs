@@ -79,11 +79,11 @@ pub fn sorted_settings_peer_ids<S: BuildHasher>(connected: &HashSet<String, S>) 
     ids
 }
 
-/// The peer `Ctrl+P` opens on Settings: first connected peer, else first bound
-/// device. Both lists are sorted by peer ID so the result never depends on
+/// The device `Ctrl+P` opens on Settings: first connected device, else first
+/// bound device. Both lists are sorted by device ID so the result never depends on
 /// `HashSet` iteration order or DB row order.
 #[must_use]
-pub fn settings_peer_target<S: BuildHasher>(
+pub fn settings_device_target<S: BuildHasher>(
     connected: &HashSet<String, S>,
     devices: &[(String, String)],
 ) -> Option<String> {
