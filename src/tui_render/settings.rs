@@ -71,14 +71,6 @@ pub fn sorted_settings_device_ids(devices: &[(String, String)]) -> Vec<String> {
     ids
 }
 
-/// Currently connected peers in deterministic peer-ID order.
-#[must_use]
-pub fn sorted_settings_peer_ids<S: BuildHasher>(connected: &HashSet<String, S>) -> Vec<String> {
-    let mut ids: Vec<String> = connected.iter().cloned().collect();
-    ids.sort();
-    ids
-}
-
 /// The device `Ctrl+P` opens on Settings: first connected device, else first
 /// bound device. Both lists are sorted by device ID so the result never depends on
 /// `HashSet` iteration order or DB row order.
@@ -87,7 +79,7 @@ pub fn settings_device_target<S: BuildHasher>(
     connected: &HashSet<String, S>,
     devices: &[(String, String)],
 ) -> Option<String> {
-    sorted_settings_peer_ids(connected)
+    crate::connected::sorted_connected_device_ids(connected)
         .into_iter()
         .next()
         .or_else(|| sorted_settings_device_ids(devices).into_iter().next())
@@ -478,7 +470,8 @@ fn info_pane_logical_lines(state: &TuiRenderState) -> Vec<SettingsLine> {
             None => info.push(SettingsLine::plain("  Last connection lost: Never")),
         }
     } else {
-        let connected_peers = sorted_settings_peer_ids(&state.connected_device_ids);
+        let connected_peers =
+            crate::connected::sorted_connected_device_ids(&state.connected_device_ids);
         for peer_id in connected_peers {
             let display = crate::get_peer_display_name_or_short(&peer_id);
             info.push(SettingsLine::peer(format!("› {display}"), peer_id));

@@ -17,7 +17,7 @@ pub use peers::render_peers_content;
 pub use settings::{
     SettingsLine, render_settings_content, settings_click_device_target, settings_device_target,
     settings_pane_rects, settings_pane_visual_lines, settings_visual_lines,
-    sorted_settings_device_ids, sorted_settings_peer_ids,
+    sorted_settings_device_ids,
 };
 pub use shares::render_shares_content;
 pub use shortcuts::{
