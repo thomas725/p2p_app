@@ -134,7 +134,7 @@ pub struct TuiRenderState {
     /// tab so swarm activity is visible without the Log tab.
     pub share_event_notice: Option<String>,
     /// Connected peers in canonical order, used by the Shares network pane.
-    pub share_peer_ids: Vec<String>,
+    pub share_device_ids: Vec<String>,
     /// Highlighted connected peer for Shares network actions.
     pub share_peer_selection: usize,
     /// Offers advertised by peers and not yet accepted into the local list.
@@ -258,7 +258,7 @@ impl TuiRenderState {
             share_grant_action: None,
             share_grant_mode: None,
             share_event_notice: None,
-            share_peer_ids: Vec::new(),
+            share_device_ids: Vec::new(),
             share_peer_selection: 0,
             discovered_shares: Vec::new(),
             share_discovery_selection: 0,

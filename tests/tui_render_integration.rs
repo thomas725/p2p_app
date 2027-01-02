@@ -3039,7 +3039,7 @@ fn test_render_shares_no_connected_peers_shows_rust_placeholder() {
         manifest: None,
     }];
     state.share_selection = 0;
-    state.share_peer_ids.clear();
+    state.share_device_ids.clear();
 
     terminal
         .draw(|f| render_shares_content(f, f.area(), &state))
@@ -3809,7 +3809,7 @@ fn test_render_shares_shows_discovered_offers_even_without_a_local_share() {
         },
     ];
     state.share_discovery_selection = 1;
-    state.share_peer_ids = vec!["peer-a".to_string(), "peer-b".to_string()];
+    state.share_device_ids = vec!["peer-a".to_string(), "peer-b".to_string()];
 
     terminal
         .draw(|f| render_shares_content(f, f.area(), &state))

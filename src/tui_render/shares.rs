@@ -142,19 +142,22 @@ fn push_manifest_lines(lines: &mut Vec<String>, share: &Share, state: &TuiRender
 /// Connected peers in canonical order, with the network-action keys.
 fn push_peer_lines(lines: &mut Vec<String>, state: &TuiRenderState) {
     lines.push(String::new());
-    lines.push(format!("Connected peers ({}):", state.share_peer_ids.len()));
-    if state.share_peer_ids.is_empty() {
+    lines.push(format!(
+        "Connected peers ({}):",
+        state.share_device_ids.len()
+    ));
+    if state.share_device_ids.is_empty() {
         lines.push(format!(
             "  {}",
             crate::fmt::share_network_no_peers_placeholder()
         ));
         return;
     }
-    for (index, peer_id) in state.share_peer_ids.iter().enumerate() {
+    for (index, peer_id) in state.share_device_ids.iter().enumerate() {
         let marker = if index
             == state
                 .share_peer_selection
-                .min(state.share_peer_ids.len().saturating_sub(1))
+                .min(state.share_device_ids.len().saturating_sub(1))
         {
             ">"
         } else {

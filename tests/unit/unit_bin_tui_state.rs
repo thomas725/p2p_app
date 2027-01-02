@@ -1815,13 +1815,13 @@ fn share_peer_selection_uses_canonical_order_and_clamps() {
     use crossterm::event::KeyCode;
 
     let mut s = test_app_state();
-    assert_eq!(s.share_peer_ids(), Vec::<String>::new());
+    assert_eq!(s.share_device_ids(), Vec::<String>::new());
     assert!(s.selected_share_peer_id().is_none());
 
     for peer in ["peer-c", "peer-a", "peer-b"] {
         s.connected.on_peer_connected(peer.to_string());
     }
-    assert_eq!(s.share_peer_ids(), vec!["peer-a", "peer-b", "peer-c"]);
+    assert_eq!(s.share_device_ids(), vec!["peer-a", "peer-b", "peer-c"]);
     assert_eq!(s.selected_share_peer_id().as_deref(), Some("peer-a"));
 
     s.move_share_peer_selection(KeyCode::Right);

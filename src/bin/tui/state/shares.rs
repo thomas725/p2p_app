@@ -113,14 +113,14 @@ impl AppState {
 
     /// Connected peers in the canonical order used by the Shares network pane.
     #[must_use]
-    pub fn share_peer_ids(&self) -> Vec<String> {
+    pub fn share_device_ids(&self) -> Vec<String> {
         self.connected.sorted_connected_device_ids()
     }
 
     /// Peer the Shares network actions target, if any peer is connected.
     #[must_use]
     pub fn selected_share_peer_id(&self) -> Option<String> {
-        self.share_peer_ids()
+        self.share_device_ids()
             .get(self.share_peer_selection)
             .cloned()
     }
@@ -130,7 +130,7 @@ impl AppState {
     /// When `preferred` is still connected, keep it selected so connect/disconnect
     /// churn does not retarget share actions to a different peer.
     pub fn clamp_share_peer_selection(&mut self, preferred: Option<&str>) {
-        let ids = self.share_peer_ids();
+        let ids = self.share_device_ids();
         if ids.is_empty() {
             self.share_peer_selection = 0;
             return;
@@ -147,7 +147,7 @@ impl AppState {
     /// Move the Shares network-peer cursor with Left/Right.
     pub fn move_share_peer_selection(&mut self, key: crossterm::event::KeyCode) {
         use crossterm::event::KeyCode;
-        let last = self.share_peer_ids().len().saturating_sub(1);
+        let last = self.share_device_ids().len().saturating_sub(1);
         self.share_peer_selection = match key {
             KeyCode::Left => self.share_peer_selection.saturating_sub(1),
             KeyCode::Right => self.share_peer_selection.saturating_add(1).min(last),

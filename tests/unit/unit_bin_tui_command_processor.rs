@@ -2078,7 +2078,7 @@ fn test_process_swarm_event_share_peer_selection_clamps() {
         )
         .await;
         let s = state.lock().await;
-        assert_eq!(s.share_peer_ids(), Vec::<String>::new());
+        assert_eq!(s.share_device_ids(), Vec::<String>::new());
         assert_eq!(s.share_peer_selection, 0);
         assert!(s.selected_share_peer_id().is_none());
     });
