@@ -747,7 +747,7 @@ async fn test_spawn_handler_group_delivery_receipt() {
         loop {
             match event_rx_b.recv().await {
                 Some(SwarmEvent::GroupMessage(_)) => break true,
-                Some(_) => continue,
+                Some(_) => {}
                 None => break false,
             }
         }

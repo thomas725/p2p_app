@@ -197,8 +197,7 @@ pub use tui_render_state::{
 pub use tui_tabs::{DmTab, DynamicTabs, TabContent};
 pub use types::{
     AutoScrollFlags, DeviceId, DisplayMessage, GroupMessageEvent, InputMode, MessageEvent,
-    PeerRecord,
-    StringMap, StringSet, SwarmCommand, SwarmEvent, usize_limit_to_i64,
+    PeerRecord, StringMap, StringSet, SwarmCommand, SwarmEvent, usize_limit_to_i64,
 };
 
 use diesel_migrations::{EmbeddedMigrations, embed_migrations};

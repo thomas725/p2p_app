@@ -10,6 +10,10 @@ use std::collections::HashSet;
 use std::io::Write as _;
 use std::time::{Duration, SystemTime};
 
+fn chunk_len() -> usize {
+    usize::try_from(FILE_CHUNK_SIZE).expect("chunk size fits usize")
+}
+
 fn write_partial(file_id: &str, bytes: &[u8]) {
     let path = p2p_app::files::files_dir()
         .expect("files dir")
@@ -38,7 +42,7 @@ fn age_partial_beyond_grace(file_id: &str) {
 #[test]
 fn resume_continues_from_a_chunk_aligned_partial() {
     test_utils::with_test_db(|| {
-        let first: Vec<u8> = (0..FILE_CHUNK_SIZE as usize)
+        let first: Vec<u8> = (0..chunk_len())
             .map(|i| u8::try_from(i % 251).unwrap())
             .collect();
         let second: Vec<u8> = vec![7u8; 1024];
@@ -87,9 +91,14 @@ fn misaligned_or_oversized_partials_restart_from_zero() {
 
         let payload = vec![2u8; 4096];
         let small = p2p_app::files::hash_bytes(&payload);
-        write_partial(&small, &[2u8; FILE_CHUNK_SIZE as usize]); // longer than the size
-        let receiving = ReceivingFile::new(&small, "small.bin", None, payload.len() as u64)
-            .expect("open oversized partial");
+        write_partial(&small, &vec![2u8; chunk_len()]); // longer than the size
+        let receiving = ReceivingFile::new(
+            &small,
+            "small.bin",
+            None,
+            u64::try_from(payload.len()).expect("payload len fits u64"),
+        )
+        .expect("open oversized partial");
         assert_eq!(
             receiving.received, 0,
             "a partial longer than the advertised size is discarded"
@@ -102,15 +111,17 @@ fn gc_keeps_referenced_partials_and_sweeps_unreferenced_ones() {
     test_utils::with_test_db(|| {
         // A message row referencing a partial makes it resumable progress.
         let wanted = p2p_app::files::hash_bytes(&[3u8; 5000]);
-        write_partial(&wanted, &[3u8; FILE_CHUNK_SIZE as usize]);
+        write_partial(&wanted, &vec![3u8; chunk_len()]);
         let attachment = p2p_app::files::MessageAttachment {
             file_id: wanted.clone(),
             name: "wanted.bin".to_string(),
             size: 5000,
             mime: None,
         };
-        let mut meta = MessageMeta::default();
-        meta.attachment = Some(attachment);
+        let meta = MessageMeta {
+            attachment: Some(attachment),
+            ..Default::default()
+        };
         p2p_app::save_message_with_meta(
             "body",
             Some("peer-gc"),
@@ -123,7 +134,7 @@ fn gc_keeps_referenced_partials_and_sweeps_unreferenced_ones() {
 
         // An unreferenced partial of the same age must be swept.
         let dead = p2p_app::files::hash_bytes(&[4u8; 6000]);
-        write_partial(&dead, &[4u8; FILE_CHUNK_SIZE as usize]);
+        write_partial(&dead, &vec![4u8; chunk_len()]);
 
         age_partial_beyond_grace(&wanted);
         age_partial_beyond_grace(&dead);
