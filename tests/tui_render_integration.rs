@@ -1163,10 +1163,10 @@ mod render_tests {
         let mut terminal = create_test_terminal();
         let mut state = TuiRenderState::with_sample_data();
         state.messages.clear();
-        state.message_peer_ids.clear();
+        state.message_device_ids.clear();
         state.message_ids.clear();
         state.messages.push_back("public hello".into());
-        state.message_peer_ids.push_back(Some("Alice".into()));
+        state.message_device_ids.push_back(Some("Alice".into()));
         state.message_ids.push_back(Some("bc-1".into()));
         state.reactions.insert(
             "bc-1".to_string(),

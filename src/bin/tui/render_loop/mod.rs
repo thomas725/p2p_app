@@ -89,7 +89,7 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
     let reply_preview = state
         .reply_draft(&active_tab_content)
         .map(p2p_app::reply::quoted_header);
-    let (messages, message_peer_ids) = message_texts(&state.messages);
+    let (messages, message_device_ids) = message_texts(&state.messages);
     let (last_connection_lost, last_connection_peer) = last_disconnection(state);
     let peers = render_peer_records(&state.peers);
     let (share_grant_action, share_grant_mode) = share_grant_render_meta(state);
@@ -98,7 +98,7 @@ pub(super) fn app_state_to_render_state(state: &AppState) -> p2p_app::TuiRenderS
         tab_titles,
         active_tab: state.active_tab,
         messages,
-        message_peer_ids,
+        message_device_ids,
         message_ids: state.message_ids.clone(),
         broadcast_receipts: state.broadcast_receipts.clone(),
         reactions: state.reactions.clone(),

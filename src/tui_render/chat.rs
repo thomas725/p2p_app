@@ -111,7 +111,7 @@ fn render_dm_broadcast_pane(
     for (idx, (msg, sender_id)) in state
         .messages
         .iter()
-        .zip(state.message_peer_ids.iter())
+        .zip(state.message_device_ids.iter())
         .enumerate()
     {
         if sender_id.as_ref().is_some_and(|id| id == peer_id) {
